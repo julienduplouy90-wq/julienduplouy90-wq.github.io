@@ -4,6 +4,7 @@ import { Carnet } from "./tests/Carnet";
 import { Neon } from "./tests/Neon";
 import { Film3h12, FILM_SECONDS } from "./film/Film3h12";
 import { Film3h12v2, V2_SECONDS } from "./film2/Film3h12v2";
+import { ShortBipolaire, BIPOLAIRE_SECONDS } from "./short/Bipolaire";
 
 const FPS = 30;
 const DURATION = 17 * FPS;
@@ -11,6 +12,7 @@ const DURATION = 17 * FPS;
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition id="Short-Bipolaire" component={ShortBipolaire} durationInFrames={BIPOLAIRE_SECONDS * FPS} fps={FPS} width={1080} height={1920} />
       <Composition id="Film-3h12-v2" component={Film3h12v2} durationInFrames={Math.round(V2_SECONDS * FPS)} fps={FPS} width={1920} height={1080} />
       <Composition id="Film-3h12" component={Film3h12} durationInFrames={FILM_SECONDS * FPS} fps={FPS} width={1920} height={1080} />
       <Composition id="Test-A-NuitDouce" component={NuitDouce} durationInFrames={DURATION} fps={FPS} width={1920} height={1080} />

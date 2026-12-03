@@ -8,14 +8,17 @@ export { ACCENT, GREY, HAND, INK, LIGHT, PAPER, Paper, lerp, prog, useT, circle 
 const ZoomCtx = createContext(1);
 
 /** Camera: shows world point (cx, cy) at screen centre with zoom z, plus optional shake (px). */
-export const Cam = ({ cx = 960, cy = 540, z = 1, shake = 0, children }: { cx?: number; cy?: number; z?: number; shake?: number; children: React.ReactNode }) => {
+export const Cam = ({ cx, cy, z = 1, shake = 0, children }: { cx?: number; cy?: number; z?: number; shake?: number; children: React.ReactNode }) => {
   const frame = useCurrentFrame();
+  const { width: W, height: H } = useVideoConfig();
+  cx = cx ?? W / 2;
+  cy = cy ?? H / 2;
   const k = Math.floor(frame / 2);
   const sx = shake ? (random(`sx${k}`) * 2 - 1) * shake : 0;
   const sy = shake ? (random(`sy${k}`) * 2 - 1) * shake : 0;
   return (
-    <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-      <g transform={`translate(${960 - cx * z + sx} ${540 - cy * z + sy}) scale(${z})`}>
+    <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+      <g transform={`translate(${W / 2 - cx * z + sx} ${H / 2 - cy * z + sy}) scale(${z})`}>
         <ZoomCtx.Provider value={z}>{children}</ZoomCtx.Provider>
       </g>
     </svg>
@@ -23,11 +26,14 @@ export const Cam = ({ cx = 960, cy = 540, z = 1, shake = 0, children }: { cx?: n
 };
 
 /** Screen-space SVG layer (titles, flashes). */
-export const Screen = ({ children }: { children: React.ReactNode }) => (
-  <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-    {children}
-  </svg>
-);
+export const Screen = ({ children }: { children: React.ReactNode }) => {
+  const { width, height } = useVideoConfig();
+  return (
+    <svg width={width} height={height} style={{ position: "absolute", inset: 0 }}>
+      {children}
+    </svg>
+  );
+};
 
 /** Self-drawing ink. On screen the stroke is `width × √zoom`, so close-ups get bolder but not huge. */
 export const Ink = ({ d, p = 1, color = INK, width = 7, fill = "none", opacity = 1 }: { d: string; p?: number; color?: string; width?: number; fill?: string; opacity?: number }) => {
@@ -68,11 +74,13 @@ export const tween = (t: number, times: number[], values: number[]) =>
 export const Title = ({ text, t, at, until = 999, y = 170, size = 110, color = INK, rotate = -2, pop: forced }: { text: string; t: number; at: number; until?: number; y?: number; size?: number; color?: string; rotate?: number; pop?: number }) => {
   const sprung = usePop(at, 9);
   const pop = forced ?? sprung;
+  const { width } = useVideoConfig();
+  const X = width / 2;
   if (t < at || t > until) return null;
   const out = interpolate(t, [until - 0.25, until], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const common = { x: 960, y, fontFamily: HAND, fontWeight: 700, fontSize: size, textAnchor: "middle" as const };
+  const common = { x: X, y, fontFamily: HAND, fontWeight: 700, fontSize: size, textAnchor: "middle" as const };
   return (
-    <g transform={`translate(960 ${y}) rotate(${rotate}) scale(${pop}) translate(-960 ${-y})`} opacity={out}>
+    <g transform={`translate(${X} ${y}) rotate(${rotate}) scale(${pop}) translate(${-X} ${-y})`} opacity={out}>
       <text {...common} fill="none" stroke={PAPER} strokeWidth={size * 0.24} strokeLinejoin="round">
         {text}
       </text>
@@ -85,9 +93,10 @@ export const Title = ({ text, t, at, until = 999, y = 170, size = 110, color = I
 
 /** White flash on impacts (fades in 0.25 s). */
 export const Flash = ({ t, at, strength = 0.85 }: { t: number; at: number; strength?: number }) => {
+  const { width, height } = useVideoConfig();
   const o = interpolate(t, [at, at + 0.04, at + 0.25], [0, strength, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   if (o <= 0) return null;
-  return <rect x={0} y={0} width={1920} height={1080} fill="#FFFFFF" opacity={o} />;
+  return <rect x={0} y={0} width={width} height={height} fill="#FFFFFF" opacity={o} />;
 };
 
 /** Radiating impact lines around (x, y). */
