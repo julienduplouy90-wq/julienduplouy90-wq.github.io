@@ -4,9 +4,9 @@ Films animés **sans voix**, rapides et visuellement explicites (environ 1 à 3 
 
 ## Style « Carnet »
 - **Fond** : papier `#F5F0E6`, lignes horizontales `#D8CFBF` tous les 74 px, marge rose `#E9A99A` à x = 140. Le papier ne bouge jamais.
-- **Encre** : `#222`, trait de 7 px (5 px pour les détails, 10 px pour les éléments forts), bouts et angles arrondis. Aucun remplissage, tout est au trait.
+- **Encre** : `#222`, trait de 7 px (5 px pour les détails, 10 px pour les éléments forts), bouts et angles arrondis. Remplissages seulement en couleur papier (pour masquer) ou pour les barres de la batterie.
 - **Couleur d'accent** : rouge-orangé `#E4572E`, réservé à l'émotion (stress, cœur, mot clé). Au plus 1 ou 2 éléments rouges à l'écran en même temps. Un jaune `#F2C14E` est permis pour la lumière qui apaise (une lampe), au plus une fois par film.
-- **Personnage, Plume** : tête ronde de 60 px de rayon, corps, bras et jambes en traits simples, yeux en deux points (ronds pleins de 8 px). Pas de bouche, sauf pour un bâillement (un petit « o »). L'émotion passe par les yeux, la posture, et les traits qui tremblent.
+- **Personnage, Plume** : grosse tête ronde (rayon 100 dans `cast.tsx`), corps, bras et jambes en traits simples. Visage expressif : yeux, sourcils, bouche, rougeurs rouges, goutte de sueur (voir `Head` dans `src/film2/cast.tsx`).
 - **Police** : Caveat 700 (manuscrite), en noir ou en rouge. 64 à 80 px pour le texte principal, 40 px pour les petites lignes.
 
 ## Règle n°1 : compréhensible sans le son
@@ -26,8 +26,8 @@ Films animés **sans voix**, rapides et visuellement explicites (environ 1 à 3 
 - Une onomatopée écrite (« CLAC ! », « pouf ») est permise pour un geste clé.
 
 ## Texte à l'écran
-- Écrit à la main : chaque texte apparaît lettre par lettre en 15 à 25 images, puis reste au moins 2,5 s.
-- Toujours au même endroit du cadre pour un même film : en haut au centre (y ≈ 160), sauf les calculs griffonnés dans la marge.
+- Les titres apparaissent d'un coup avec un « pop » (gros, en haut, légèrement penchés) et restent au moins 2 s. Les textes de la liste s'écrivent lettre par lettre.
+- En haut au centre (y ≈ 120 à 170), sauf la ligne finale en bas.
 - Jamais plus de 10 mots à la fois.
 
 ## Son
