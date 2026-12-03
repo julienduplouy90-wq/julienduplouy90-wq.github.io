@@ -2,7 +2,9 @@
 
 ## Format retenu
 
-**« Ce qui se passe dans ta tête quand… »** : vidéos longues de 7 à 9 minutes, animées, sans visage. Un narrateur calme parle directement au spectateur (« tu ») et explique un phénomène que tout le monde vit (ruminations, procrastination, anxiété, fatigue mentale…). L'explication s'appuie sur des sources fiables (HAS, Inserm, OMS, méta-analyses), puis la vidéo se termine par 2 ou 3 gestes concrets.
+**Courts films animés sans voix (2 min 30 à 4 min), style carnet à l'encre.** Un personnage, Plume, vit une situation que tout le monde connaît (ruminations, procrastination, anxiété, fatigue mentale…). L'émotion monte, un geste simple renverse la situation, puis la solution est montrée en image. Quelques mots écrits à la main, de la musique et des bruitages, aucune narration. Les faits s'appuient sur des sources fiables (HAS, Inserm, OMS), citées dans la description.
+
+*(Format choisi le 3 décembre 2026, style B « Carnet ». L'ancienne version narrée est archivée dans `archive-script-narre.md`.)*
 
 Pourquoi ce format :
 - En anglais, il existe déjà de grosses chaînes animées de psychologie (Psych2Go, PsychToons, Apex Psychology). En français, la recherche n'a trouvé aucune équivalente : les chaînes existantes (PsyLab, La Chaîne de Za) sont filmées ou en format essai.
