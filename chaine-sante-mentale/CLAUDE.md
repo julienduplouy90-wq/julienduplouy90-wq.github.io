@@ -1,6 +1,6 @@
 # Chaîne santé mentale — règles des vidéos
 
-Films animés **sans voix** (2 min 30 à 4 min) sur la santé mentale, en français. Les histoires viennent de `scenes.md`, en suivant `script-rules.md`. Le rendu se fait avec Remotion (`src/`), à partir du style de référence `src/tests/Carnet.tsx`.
+Films animés **sans voix**, rapides et visuellement explicites (environ 1 à 3 min) sur la santé mentale, en français. Les histoires viennent de `scenes.md`, en suivant `script-rules.md`. Le rendu se fait avec Remotion. **Référence : `src/film2/`** (kit2 = caméra et effets, cast = personnage et symboles, shots = un composant par plan).
 
 ## Style « Carnet »
 - **Fond** : papier `#F5F0E6`, lignes horizontales `#D8CFBF` tous les 74 px, marge rose `#E9A99A` à x = 140. Le papier ne bouge jamais.
@@ -9,12 +9,21 @@ Films animés **sans voix** (2 min 30 à 4 min) sur la santé mentale, en franç
 - **Personnage, Plume** : tête ronde de 60 px de rayon, corps, bras et jambes en traits simples, yeux en deux points (ronds pleins de 8 px). Pas de bouche, sauf pour un bâillement (un petit « o »). L'émotion passe par les yeux, la posture, et les traits qui tremblent.
 - **Police** : Caveat 700 (manuscrite), en noir ou en rouge. 64 à 80 px pour le texte principal, 40 px pour les petites lignes.
 
+## Règle n°1 : compréhensible sans le son
+- Chaque idée passe par un **symbole universel** : horloge, batterie, cœur, goutte de sueur, boule de nœuds, case cochée, soleil. Pas d'idée abstraite sans image.
+- Le visage de Plume dit toujours l'émotion : yeux (fermés / ouverts / écarquillés), sourcils (inquiets / détendus), bouche (sourire, plate, tremblante, « o », bâillement), rougeurs, sueur.
+
+## Rythme et caméra
+- **Un plan = une idée = 1 à 3 s.** Les coupes sont franches. Il ne faut jamais plus de 3 s sans nouvel élément.
+- Alterner plans larges, gros plans (zoom 2,5×) et très gros plans (4×) : un objet clé (réveil, yeux, cœur) a toujours droit à son très gros plan.
+- La caméra est toujours en léger mouvement (zoom lent de 5 à 10 %). Pendant le stress, elle tremble (3 à 12 px).
+- Pendant la montée, un montage rapide avec des plans de 1,2 s. Au twist, **gel de l'image et silence complet** pendant 1 s.
+- Pour changer de lieu, on tourne la page (glissement de 0,4 s).
+
 ## Mouvement
-- Tout ce qui apparaît **se dessine** (stroke-dashoffset), en 12 à 22 images, avec une courbe ease-out cubic. Rien ne surgit d'un coup, sauf les yeux qui s'ouvrent.
-- Ce qui disparaît s'efface en 8 à 12 images de fondu.
-- La caméra glisse latéralement sur une page plus large que l'écran (ease-in-out cubic, 15 à 25 images). Pour changer de lieu, on tourne la page.
-- Il y a toujours un mouvement vivant : légère ondulation de la feuille (±1,5 px), respiration du personnage, flottement des « z ».
-- Le stress se traduit par des traits qui tremblent (bruit de ±2 à 4 px qui change toutes les 2 images) et un rythme qui accélère. Le calme se traduit par des traits stables et des mouvements lents.
+- Tout se dessine **vite** (0,25 à 0,4 s, ease-out). Les apparitions importantes font un « pop » avec rebond (spring).
+- Les impacts (réveil, yeux qui s'ouvrent, CLAC) ont des traits d'impact, un flash blanc et un bruitage.
+- Une onomatopée écrite (« CLAC ! », « pouf ») est permise pour un geste clé.
 
 ## Texte à l'écran
 - Écrit à la main : chaque texte apparaît lettre par lettre en 15 à 25 images, puis reste au moins 2,5 s.
@@ -22,8 +31,8 @@ Films animés **sans voix** (2 min 30 à 4 min) sur la santé mentale, en franç
 - Jamais plus de 10 mots à la fois.
 
 ## Son
-- Musique : un morceau calme et instrumental de la YouTube Audio Library, à −14 dB sous les bruitages. Coupure franche au twist, reprise douce ensuite.
-- Bruitages dans `public/sfx/` : `tick.wav` (horloge), `pop.wav` (yeux, apparition), `whoosh.wav` (passage), `heartbeat.wav` (stress), `chime.wav` (apaisement), `drone.wav` (nappe tendue), `page.wav` (page qui tourne). Un bruitage tombe sur l'image exacte de son action.
+- Musique : un morceau rythmé de la YouTube Audio Library qui suit l'histoire (calme, montée, coupure au twist, reprise douce), sous les bruitages. Les pics restent sous −0,5 dB.
+- Bruitages dans `public/sfx/` : `tick.wav` (horloge), `pop.wav` (yeux, apparition), `whoosh.wav` (passage), `heartbeat.wav` (stress), `chime.wav` (apaisement), `drone.wav` (nappe tendue), `page.wav` (page qui tourne), `boom.wav` (impact), `click.wav` (interrupteur), `ding.wav` (case cochée), `scribble.wav` (écriture), `drain.wav` (batterie qui baisse), `puff.wav`, `yawn.wav`, `laugh.wav`. Un bruitage tombe sur l'image exacte de son action.
 
 ## Cadre
 - 1920×1080, 30 fps. Marge de sécurité de 80 px : aucun texte ne touche les bords.

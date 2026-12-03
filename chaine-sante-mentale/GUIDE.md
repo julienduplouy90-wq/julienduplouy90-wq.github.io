@@ -14,7 +14,7 @@ Ce dossier, `chaine-sante-mentale/`, est ton dossier **Channel**. Ouvre-le dans 
 | 6. Voix off | ⏭️ inutile (format sans voix) | — |
 | 7. Trois clips de test (Prompt 6) | ✅ | `out/test-*.mp4` |
 | 7. Style en mémoire (Prompt 7) | ✅ Carnet, sans voix | `CLAUDE.md` |
-| 7. Film complet (Prompt 8, version sans voix) | ✅ v1, avec une musique **provisoire** à remplacer | `src/film/`, `out/film-3h12.mp4` |
+| 7. Film complet (Prompt 8, version sans voix) | ✅ v2 dynamique (1 min 14), musique **provisoire** à remplacer | `src/film2/`, `out/film-3h12-v2.mp4` |
 | 8. Titres, miniatures (Prompt 9) | ⏳ | — |
 
 ## Les prompts, prêts à coller
@@ -43,9 +43,9 @@ Ce dossier, `chaine-sante-mentale/`, est ton dossier **Channel**. Ouvre-le dans 
 
 ## Remplacer la musique provisoire
 1. Mets ton morceau de la YouTube Audio Library dans `public/` (par exemple `public/musique.mp3`).
-2. Dans `src/film/Film3h12.tsx`, remplace `musique-provisoire.mp3` par son nom.
-3. La coupure au twist (80 s) et la reprise à 100 s sont gérées dans le code : elles s'appliquent toutes seules.
-4. `npx remotion render src/index.ts Film-3h12 out/film-3h12.mp4`
+2. Dans `src/film2/Film3h12v2.tsx`, remplace `musique-provisoire-v2.mp3` par son nom.
+3. Idéalement, choisis un morceau qui monte en tension, et demande à Claude de couper le son de 0:34 à 0:38 (le gel et le CLAC).
+4. `npx remotion render src/index.ts Film-3h12-v2 out/film-3h12-v2.mp4`
 
 ## Commandes utiles
 - `npm install`, puis `npm run studio` : ouvre Remotion Studio.
