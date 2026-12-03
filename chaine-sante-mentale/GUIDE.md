@@ -14,7 +14,7 @@ Ce dossier, `chaine-sante-mentale/`, est ton dossier **Channel**. Ouvre-le dans 
 | 6. Voix off | ⏭️ inutile (format sans voix) | — |
 | 7. Trois clips de test (Prompt 6) | ✅ | `out/test-*.mp4` |
 | 7. Style en mémoire (Prompt 7) | ✅ Carnet, sans voix | `CLAUDE.md` |
-| 7. Film complet (Prompt 8, version sans voix) | ⏳ il faut un morceau de la YouTube Audio Library dans `public/` | — |
+| 7. Film complet (Prompt 8, version sans voix) | ✅ v1, avec une musique **provisoire** à remplacer | `src/film/`, `out/film-3h12.mp4` |
 | 8. Titres, miniatures (Prompt 9) | ⏳ | — |
 
 ## Les prompts, prêts à coller
@@ -40,6 +40,12 @@ Ce dossier, `chaine-sante-mentale/`, est ton dossier **Channel**. Ouvre-le dans 
 - Les sources et le 3114 vont dans la description, à chaque vidéo.
 - YouTube peut ajouter automatiquement un panneau « informations de santé » ou un panneau d'aide en cas de crise : c'est normal.
 - Monétisation : 1 000 abonnés + 4 000 h de visionnage sur 12 mois (8 000 h pour les nouvelles chaînes à partir du 1er février 2027, d'après le tutoriel).
+
+## Remplacer la musique provisoire
+1. Mets ton morceau de la YouTube Audio Library dans `public/` (par exemple `public/musique.mp3`).
+2. Dans `src/film/Film3h12.tsx`, remplace `musique-provisoire.mp3` par son nom.
+3. La coupure au twist (80 s) et la reprise à 100 s sont gérées dans le code : elles s'appliquent toutes seules.
+4. `npx remotion render src/index.ts Film-3h12 out/film-3h12.mp4`
 
 ## Commandes utiles
 - `npm install`, puis `npm run studio` : ouvre Remotion Studio.

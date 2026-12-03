@@ -2,6 +2,7 @@ import { Composition } from "remotion";
 import { NuitDouce } from "./tests/NuitDouce";
 import { Carnet } from "./tests/Carnet";
 import { Neon } from "./tests/Neon";
+import { Film3h12, FILM_SECONDS } from "./film/Film3h12";
 
 const FPS = 30;
 const DURATION = 17 * FPS;
@@ -9,6 +10,7 @@ const DURATION = 17 * FPS;
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition id="Film-3h12" component={Film3h12} durationInFrames={FILM_SECONDS * FPS} fps={FPS} width={1920} height={1080} />
       <Composition id="Test-A-NuitDouce" component={NuitDouce} durationInFrames={DURATION} fps={FPS} width={1920} height={1080} />
       <Composition id="Test-B-Carnet" component={Carnet} durationInFrames={DURATION} fps={FPS} width={1920} height={1080} />
       <Composition id="Test-C-Neon" component={Neon} durationInFrames={DURATION} fps={FPS} width={1920} height={1080} />
