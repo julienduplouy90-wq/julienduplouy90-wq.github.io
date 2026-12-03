@@ -1,0 +1,297 @@
+[
+ {
+  "word": "Il",
+  "start": 0.171,
+  "end": 0.211
+ },
+ {
+  "word": "est",
+  "start": 0.271,
+  "end": 0.351
+ },
+ {
+  "word": "trois",
+  "start": 0.391,
+  "end": 0.552
+ },
+ {
+  "word": "heures",
+  "start": 0.572,
+  "end": 0.752
+ },
+ {
+  "word": "douze",
+  "start": 0.772,
+  "end": 1.012
+ },
+ {
+  "word": "du",
+  "start": 1.052,
+  "end": 1.193
+ },
+ {
+  "word": "matin.",
+  "start": 1.213,
+  "end": 1.933
+ },
+ {
+  "word": "Tu",
+  "start": 1.953,
+  "end": 2.054
+ },
+ {
+  "word": "as",
+  "start": 2.094,
+  "end": 2.154
+ },
+ {
+  "word": "les",
+  "start": 2.214,
+  "end": 2.314
+ },
+ {
+  "word": "yeux",
+  "start": 2.334,
+  "end": 2.474
+ },
+ {
+  "word": "grands",
+  "start": 2.494,
+  "end": 2.735
+ },
+ {
+  "word": "ouverts",
+  "start": 2.795,
+  "end": 3.095
+ },
+ {
+  "word": "dans",
+  "start": 3.115,
+  "end": 3.315
+ },
+ {
+  "word": "le",
+  "start": 3.355,
+  "end": 3.475
+ },
+ {
+  "word": "noir.",
+  "start": 3.536,
+  "end": 4.256
+ },
+ {
+  "word": "Tout",
+  "start": 4.297,
+  "end": 4.477
+ },
+ {
+  "word": "est",
+  "start": 4.517,
+  "end": 4.617
+ },
+ {
+  "word": "silencieux.",
+  "start": 4.637,
+  "end": 5.578
+ },
+ {
+  "word": "Et",
+  "start": 5.638,
+  "end": 5.758
+ },
+ {
+  "word": "ton",
+  "start": 5.778,
+  "end": 5.919
+ },
+ {
+  "word": "cerveau,",
+  "start": 5.959,
+  "end": 6.66
+ },
+ {
+  "word": "lui,",
+  "start": 6.7,
+  "end": 7.1
+ },
+ {
+  "word": "a",
+  "start": 7.14,
+  "end": 7.2
+ },
+ {
+  "word": "décidé",
+  "start": 7.26,
+  "end": 7.681
+ },
+ {
+  "word": "que",
+  "start": 7.701,
+  "end": 7.881
+ },
+ {
+  "word": "c'était",
+  "start": 7.901,
+  "end": 8.262
+ },
+ {
+  "word": "le",
+  "start": 8.302,
+  "end": 8.362
+ },
+ {
+  "word": "moment",
+  "start": 8.382,
+  "end": 8.622
+ },
+ {
+  "word": "parfait",
+  "start": 8.662,
+  "end": 9.043
+ },
+ {
+  "word": "pour",
+  "start": 9.083,
+  "end": 9.303
+ },
+ {
+  "word": "repenser",
+  "start": 9.323,
+  "end": 9.704
+ },
+ {
+  "word": "à",
+  "start": 9.724,
+  "end": 9.744
+ },
+ {
+  "word": "ce",
+  "start": 9.884,
+  "end": 10.024
+ },
+ {
+  "word": "mail",
+  "start": 10.064,
+  "end": 10.244
+ },
+ {
+  "word": "que",
+  "start": 10.384,
+  "end": 10.525
+ },
+ {
+  "word": "tu",
+  "start": 10.545,
+  "end": 10.685
+ },
+ {
+  "word": "n'as",
+  "start": 10.705,
+  "end": 10.825
+ },
+ {
+  "word": "pas",
+  "start": 10.865,
+  "end": 11.005
+ },
+ {
+  "word": "envoyé.",
+  "start": 11.045,
+  "end": 11.966
+ },
+ {
+  "word": "Puis",
+  "start": 11.987,
+  "end": 12.227
+ },
+ {
+  "word": "à",
+  "start": 12.267,
+  "end": 12.347
+ },
+ {
+  "word": "cette",
+  "start": 12.387,
+  "end": 12.607
+ },
+ {
+  "word": "phrase",
+  "start": 12.667,
+  "end": 12.908
+ },
+ {
+  "word": "un",
+  "start": 12.968,
+  "end": 13.068
+ },
+ {
+  "word": "peu",
+  "start": 13.088,
+  "end": 13.228
+ },
+ {
+  "word": "bizarre",
+  "start": 13.248,
+  "end": 13.609
+ },
+ {
+  "word": "que",
+  "start": 13.629,
+  "end": 13.789
+ },
+ {
+  "word": "tu",
+  "start": 13.829,
+  "end": 13.929
+ },
+ {
+  "word": "as",
+  "start": 13.989,
+  "end": 14.029
+ },
+ {
+  "word": "dite",
+  "start": 14.069,
+  "end": 14.229
+ },
+ {
+  "word": "il",
+  "start": 14.269,
+  "end": 14.39
+ },
+ {
+  "word": "y",
+  "start": 14.41,
+  "end": 14.43
+ },
+ {
+  "word": "a",
+  "start": 14.51,
+  "end": 14.59
+ },
+ {
+  "word": "quatre",
+  "start": 14.63,
+  "end": 14.87
+ },
+ {
+  "word": "ans.",
+  "start": 14.93,
+  "end": 15.832
+ },
+ {
+  "word": "Tu",
+  "start": 15.852,
+  "end": 16.032
+ },
+ {
+  "word": "regardes",
+  "start": 16.072,
+  "end": 16.532
+ },
+ {
+  "word": "l'heure.",
+  "start": 16.552,
+  "end": 16.853
+ }
+]
