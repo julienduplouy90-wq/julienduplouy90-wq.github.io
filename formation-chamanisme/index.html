@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/fonts/fonts.css?v=68ec48d5">
-<link rel="stylesheet" href="/styles.css?v=3857efa7">
+<link rel="stylesheet" href="/styles.css?v=62322af8">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": ["Organization", "EducationalOrganization"],
@@ -90,7 +90,7 @@
 <p>Faire la rencontre d'un <a href="/animal-totem/">animal de pouvoir</a>, d'abord pour soi, puis pour quelqu'un d'autre : c'est le premier pas vers une pratique tournée aussi vers l'autre.</p>
 
 <!--avis:formation-->
-<h2>Ce qu'en disent les participants</h2>
+<h2 id="avis">Ce qu'en disent les participants</h2>
 <div class="avis-grid">
 <figure class="avis-card reveal">
 <p class="avis-stars" role="img" aria-label="5 sur 5">★★★★★</p>
@@ -186,5 +186,9 @@
   }
 })();
 </script>
+<!--avis:badge-->
+<a class="avis-badge" href="#avis" aria-label="5,0 sur 5, 2 avis Google : voir les avis"><span class="avis-badge-star" aria-hidden="true">★</span><strong>5,0</strong><span>· 2 avis</span></a>
+<script>(function(){var b=document.querySelector('.avis-badge'),s=document.getElementById('avis');if(!b||!s||!('IntersectionObserver' in window))return;new IntersectionObserver(function(x){b.classList.toggle('is-hidden',x[0].isIntersecting)},{threshold:.2}).observe(s);})();</script>
+<!--/avis:badge-->
 </body>
 </html>
