@@ -9,6 +9,11 @@ ErrorDocument 404 /404.html
   RewriteRule ^(.*)$ https://tambouloup.fr/$1 [R=301,L]
 </IfModule>
 
+# Dossier de rédaction (scripts, playbook) : présent dans le dépôt, jamais servi.
+<IfModule mod_alias.c>
+  RedirectMatch 404 ^/_redaction(/|$)
+</IfModule>
+
 <Files "demandes.csv">
   Require all denied
 </Files>
@@ -20,6 +25,7 @@ ErrorDocument 404 /404.html
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
   ExpiresByType image/svg+xml "access plus 1 month"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/css "access plus 1 week"

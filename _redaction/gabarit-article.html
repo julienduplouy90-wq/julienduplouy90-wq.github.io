@@ -1,0 +1,206 @@
+<!-- GABARIT D'ARTICLE TAMBOULOUP — copier vers blog/<slug>/index.html et remplacer chaque {{…}}. Voir _redaction/PLAYBOOK-ARTICLES.md. Supprimer ce commentaire. -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE_SEO ≤ 60 car., mot-clé en tête}}</title>
+<meta name="description" content="{{META_DESCRIPTION 140-155 car.}}">
+<meta name="author" content="Alexandre Godgenger">
+<meta name="theme-color" content="#102124">
+<link rel="canonical" href="https://tambouloup.fr/blog/{{SLUG}}/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Tambouloup">
+<meta property="og:url" content="https://tambouloup.fr/blog/{{SLUG}}/">
+<meta property="og:title" content="{{TITRE_ARTICLE (= h1 sans balises)}}">
+<meta property="og:description" content="{{META_DESCRIPTION 140-155 car.}}">
+<meta property="og:image" content="https://tambouloup.fr/blog/{{SLUG}}/couverture.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ALT_COUVERTURE}}">
+<meta property="article:published_time" content="{{AAAA-MM-JJ}}T08:00:00+01:00">
+<meta property="article:modified_time" content="{{AAAA-MM-JJ}}T08:00:00+01:00">
+<meta property="article:author" content="https://tambouloup.fr/alexandre/">
+<meta property="article:section" content="Chamanisme">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{TITRE_ARTICLE (= h1 sans balises)}}">
+<meta name="twitter:description" content="{{META_DESCRIPTION 140-155 car.}}">
+<meta name="twitter:image" content="https://tambouloup.fr/blog/{{SLUG}}/couverture.webp">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/fonts/fonts.css?v=68ec48d5">
+<link rel="stylesheet" href="/styles.css?v=f99ecd21">
+<link rel="preload" as="image" href="/blog/{{SLUG}}/couverture.webp" type="image/webp">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": ["Organization", "EducationalOrganization"],
+  "@id": "https://tambouloup.fr/#org",
+  "name": "Tambouloup — L'école du chaman",
+  "alternateName": "École de chamanisme Tambouloup",
+  "url": "https://tambouloup.fr/",
+  "logo": "https://tambouloup.fr/favicon.svg",
+  "image": "https://tambouloup.fr/tambouloup-loup.jpeg",
+  "telephone": "+33664977749",
+  "founder": {"@type": "Person", "@id": "https://alexandre-godgenger.fr/#alexandre", "name": "Alexandre Godgenger", "url": "https://tambouloup.fr/alexandre/"},
+  "address": {"@type": "PostalAddress", "streetAddress": "Au Mélilot, chemin des Humas", "postalCode": "65200", "addressLocality": "Gerde", "addressRegion": "Occitanie", "addressCountry": "FR"},
+  "areaServed": "FR"
+}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://tambouloup.fr/"}, {"@type": "ListItem", "position": 2, "name": "Le blog", "item": "https://tambouloup.fr/blog/"}, {"@type": "ListItem", "position": 3, "name": "{{FIL_ARIANE_COURT}}"}]}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://tambouloup.fr/blog/{{SLUG}}/#article",
+  "headline": "{{TITRE_ARTICLE (= h1 sans balises)}}",
+  "description": "{{META_DESCRIPTION 140-155 car.}}",
+  "image": {"@type": "ImageObject", "url": "https://tambouloup.fr/blog/{{SLUG}}/couverture.webp", "width": 1200, "height": 630},
+  "datePublished": "{{AAAA-MM-JJ}}T08:00:00+01:00",
+  "dateModified": "{{AAAA-MM-JJ}}T08:00:00+01:00",
+  "author": {"@type": "Person", "@id": "https://alexandre-godgenger.fr/#alexandre", "name": "Alexandre Godgenger", "url": "https://tambouloup.fr/alexandre/", "jobTitle": "Fondateur de Tambouloup, enseignant en pratiques chamaniques"},
+  "publisher": {"@id": "https://tambouloup.fr/#org"},
+  "isPartOf": {"@type": "Blog", "@id": "https://tambouloup.fr/blog/#blog", "name": "Le blog de Tambouloup", "url": "https://tambouloup.fr/blog/"},
+  "mainEntityOfPage": "https://tambouloup.fr/blog/{{SLUG}}/",
+  "inLanguage": "fr-FR",
+  "articleSection": "Chamanisme",
+  "keywords": ["{{MOT_CLE_PRINCIPAL}}", "{{SECONDAIRE_1}}", "{{SECONDAIRE_2}}", "{{SECONDAIRE_3}}"],
+  "about": [{"@type": "Thing", "name": "{{SUJET}}"}, {"@type": "Thing", "name": "Chamanisme"}]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "{{QUESTION_1}}", "acceptedAnswer": {"@type": "Answer", "text": "{{REPONSE_1 (texte identique à la FAQ visible)}}"}},
+    {"@type": "Question", "name": "{{QUESTION_2}}", "acceptedAnswer": {"@type": "Answer", "text": "{{REPONSE_2}}"}},
+    {"@type": "Question", "name": "{{QUESTION_3}}", "acceptedAnswer": {"@type": "Answer", "text": "{{REPONSE_3}}"}}
+  ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+<a class="wordmark" href="/" aria-label="Tambouloup, accueil"><span class="wordmark-mark" aria-hidden="true">◒</span><span>TAMBOULOUP</span></a>
+<nav class="main-nav" id="menu" aria-label="Navigation principale">
+<a href="/chamanisme/">Le chamanisme</a>
+<a href="/formation-chamanisme/">La formation</a>
+<a href="/voyage-chamanique/">Le voyage</a>
+<a href="/animal-totem/">L'animal de pouvoir</a>
+<a href="/faq/">FAQ</a>
+</nav>
+<div class="header-right">
+<a class="header-contact" href="tel:+33664977749" aria-label="Appeler Alexandre Godgenger"><span class="contact-label">Contact</span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">☰</button>
+</div>
+</header>
+<main id="contenu">
+<section class="page-head">
+<nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <a href="/blog/">Le blog</a> <span aria-hidden="true">›</span> <span aria-current="page">{{FIL_ARIANE_COURT}}</span></nav>
+<h1>{{DEBUT_DU_TITRE}} <em>{{FIN_EN_ITALIQUE}}</em></h1>
+<p class="lede">{{CHAPEAU 2-3 phrases}}</p>
+<p class="post-meta"><span>Publié le <time datetime="{{AAAA-MM-JJ}}">{{JJ mois AAAA}}</time></span><span>Par <a href="/alexandre/">Alexandre Godgenger</a>, fondateur de Tambouloup</span><span>Lecture : {{N}} min</span></p>
+</section>
+<article class="prose">
+
+<figure class="post-cover">
+<img src="/blog/{{SLUG}}/couverture.webp" alt="{{ALT_COUVERTURE}}" width="1200" height="630" fetchpriority="high" decoding="async">
+</figure>
+
+<div class="en-bref">
+<p class="eyebrow">En bref</p>
+<p>{{REPONSE DIRECTE 2-3 phrases, extractible telle quelle}}</p>
+</div>
+
+<h2>{{H2 sous forme de question réellement posée ?}}</h2>
+<p>{{Texte. Liens internes : /voyage-chamanique/ /tambour-chamanique/ /animal-totem/ /formation-chamanisme/ /alexandre/ /chamanisme/ /chamane/ /faq/}}</p>
+
+<!-- Autres h2/h3, listes <ul>/<ol>, tableau éventuel :
+<div class="table-wrap"><table><caption class="visually-hidden">…</caption><thead><tr><th scope="col">…</th></tr></thead><tbody><tr><td>…</td></tr></tbody></table></div>
+-->
+
+<h2 id="faq">Questions fréquentes sur {{SUJET}}</h2>
+<details class="faq-item" open>
+<summary><h3>{{QUESTION_1}}</h3></summary>
+<p>{{REPONSE_1}}</p>
+</details>
+<details class="faq-item">
+<summary><h3>{{QUESTION_2}}</h3></summary>
+<p>{{REPONSE_2}}</p>
+</details>
+<details class="faq-item">
+<summary><h3>{{QUESTION_3}}</h3></summary>
+<p>{{REPONSE_3}}</p>
+</details>
+
+<h2>Sources</h2>
+<ul class="sources">
+<li>{{Affirmation} : <a href="{{URL vérifiée 200}}" target="_blank" rel="noopener">{{Nom de la source}}</a>.</li>
+</ul>
+
+</article>
+
+<div class="cta-panel reveal">
+<p class="eyebrow"><span></span> PRÊT À FRANCHIR LE SEUIL ?</p>
+<h2>Apprendre le voyage lors <em>d'un stage.</em></h2>
+<p>Deux jours d'initiation au voyage chamanique, dans les Pyrénées, ouverts à toute la France.</p>
+<div class="cta-actions">
+<a class="button button-primary" href="/formation-chamanisme/">Découvrir la formation <span aria-hidden="true">→</span></a>
+<a class="button button-accent" href="/rappel/">Être rappelé <span aria-hidden="true">☎</span></a>
+</div>
+</div>
+</main>
+<footer>
+<div class="footer-grid">
+<div class="footer-brand">
+<a class="wordmark footer-wordmark" href="/"><span class="wordmark-mark" aria-hidden="true">◒</span><span>TAMBOULOUP</span></a>
+<p>L'école du chaman — initiation aux pratiques chamaniques.<br>Gerde · Hautes-Pyrénées · accueil de toute la France.</p>
+</div>
+<nav class="footer-nav" aria-label="Plan du site">
+<a href="/">Accueil</a>
+<a href="/chamanisme/">Le chamanisme</a>
+<a href="/formation-chamanisme/">La formation</a>
+<a href="/voyage-chamanique/">Le voyage chamanique</a>
+<a href="/animal-totem/">L'animal de pouvoir</a>
+<a href="/tambour-chamanique/">Le tambour chamanique</a>
+<a href="/chamane/">Qu'est-ce qu'un chamane ?</a>
+<a href="/faq/">Questions fréquentes</a>
+<a href="/blog/">Le blog</a>
+<a href="/alexandre/">Alexandre Godgenger</a>
+<a href="/mentions-legales/">Mentions légales</a>
+</nav>
+<div class="footer-contact">
+<p><a href="tel:+33664977749">06 64 97 77 49</a><br>Au Mélilot, chemin des Humas<br>65200 Gerde</p>
+</div>
+</div>
+</footer>
+<script>
+(function(){
+  var toggle=document.querySelector('.nav-toggle');
+  var nav=document.getElementById('menu');
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');
+    toggle.textContent=open?'✕':'☰';
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&nav.classList.contains('is-open')){toggle.click();}
+  });
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){entry.target.classList.remove('reveal-pending');io.unobserve(entry.target);}
+      });
+    },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){
+      if(el.getBoundingClientRect().top>window.innerHeight){el.classList.add('reveal-pending');io.observe(el);}
+    });
+  }
+})();
+</script>
+<!--avis:badge-->
+<a class="avis-badge" href="/#avis" aria-label="5,0 sur 5, 2 avis Google : voir les avis"><span class="avis-badge-star" aria-hidden="true">★</span><strong>5,0</strong><span>· 2 avis</span></a>
+<!--/avis:badge-->
+</body>
+</html>
