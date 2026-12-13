@@ -7,8 +7,7 @@
 <meta name="description" content="Entre tes planches de palette et les dimensions voulues : liste des pièces, plan de découpe, vis, terre et plantations, et ce qui te manque. Gratuit, sans compte.">
 <!-- Site provisoire : non indexé. Passer à « index, follow » à l'ouverture publique (voir README.md). -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141516" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#141615">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Le Jardin en Palettes">
@@ -25,10 +24,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../assets/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261214c">
+<link rel="stylesheet" href="../assets/site.css?v=20261214d">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Configurateur de jardinière en palettes", "applicationCategory": "DesignApplication", "operatingSystem": "Navigateur web", "inLanguage": "fr-FR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Calcule la liste des pièces, le plan de découpe, la quincaillerie et vérifie si un stock de planches de palette suffit pour une jardinière aux dimensions choisies."}]}</script>
-<script src="../assets/site.js?v=20261214c" defer></script>
-<script src="../assets/configurateur.js?v=20261214c" defer></script>
+<script src="../assets/site.js?v=20261214d" defer></script>
+<script src="../assets/configurateur.js?v=20261214d" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -48,7 +47,7 @@
 .dim label{font-weight:600}
 .dim .u{position:relative}.dim .u::after{content:"cm";position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--mut);pointer-events:none}
 .dim .u input{padding-right:28px}
-input[type=range]{width:100%;height:40px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+input[type=range]{width:100%;margin:0;height:40px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--acc);border:3px solid var(--soft);box-shadow:0 1px 4px rgba(0,0,0,.3)}
 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
@@ -67,7 +66,7 @@ input[type=number],input[type=text],select{font:16px Archivo,sans-serif;min-heig
 .pp{margin-top:14px}.pp .lab{font-weight:600;margin:0 0 6px}.pp .chips{display:inline-flex;margin:0 6px 0 0;vertical-align:middle}.ppo{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);vertical-align:middle;margin-top:6px}.ppo input{width:5em;min-height:40px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
 .chip{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:500 14px Archivo,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 #hsug .chips{margin:4px 0 0}
 details.more{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}
 details.more>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none;gap:8px}
@@ -172,6 +171,14 @@ ol.steps{padding-left:1.4em;margin:0}ol.steps li{margin-bottom:10px}
   .board,tr,li,.views,.verdict,.kpis{break-inside:avoid}
   ol.steps{list-style:none;padding:0;counter-reset:s}ol.steps li{counter-increment:s}ol.steps li::before{content:"☐  " counter(s) ". ";font-weight:700}
 }
+/* Petits écrans : curseur sur toute la largeur sous le libellé, modèles sur une ligne qui défile */
+@media(max-width:480px){
+.dim{grid-template-columns:minmax(0,1fr) 5.4em;grid-template-areas:"l n" "r r";gap:2px 10px;margin-bottom:8px}
+.dim label{grid-area:l}.dim input[type=range]{grid-area:r;height:34px}.dim .u{grid-area:n}
+#presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;mask-image:linear-gradient(90deg,#000 85%,transparent)}
+#presets::-webkit-scrollbar{display:none}#presets .chip{flex:none}
+}
+@media(max-width:380px){.seg{grid-template-columns:minmax(0,1fr)}.seg button{min-height:48px}}
 </style>
 <section class="band"><div class="wrap">
   <h1 class="noprint">Ta jardinière en palettes</h1>

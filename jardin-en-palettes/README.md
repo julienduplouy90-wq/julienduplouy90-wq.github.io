@@ -33,8 +33,9 @@ Vidéos YouTube : voir `YOUTUBE.md` (quelle vidéo renvoie vers quelle page, mod
 - `api/stat.php` : compteur de pages vues et d'actions par jour, sans cookie ni adresse IP. Lecture : `api/stats.php?cle=…`.
 - `api/config.php` (non versionné) : à créer sur le serveur depuis `api/config.sample.php` (clés, expéditeur, adresse du site).
 - `.htaccess` : HTTPS, 404, cache, en-tête `noindex` provisoire.
+- Thème : sombre uniquement (`color-scheme:dark` dans `site.css`, couleurs de secours sombres). Texte sur fond vert : `var(--onacc)`.
 - `sw.js` + `manifest.webmanifest` : application installable et utilisable hors connexion. Changer `VERSION` dans `sw.js` et le `?v=` des liens vers `assets/` dans toutes les pages à chaque mise à jour des scripts ou styles.
-- `assets/img/` : images des cartes et de l'accueil, exportées des dessins du site (jardinière 3D, composteur, poulailler, serre). Les régénérer quand un dessin change ; elles seront remplacées par de vraies photos des réalisations.
+- `assets/img/` : images des cartes et de l'accueil, exportées des dessins du site en thème sombre sur un dégradé vert foncé commun (jardinière 3D, composteur, poulailler, serre). Les régénérer quand un dessin change ; elles seront remplacées par de vraies photos des réalisations.
 
 ## En ligne (provisoire)
 
