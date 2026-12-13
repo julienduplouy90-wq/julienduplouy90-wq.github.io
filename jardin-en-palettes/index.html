@@ -188,6 +188,15 @@ details.help{margin-top:12px;font-size:15px}
 details.help summary{cursor:pointer;font-weight:600;min-height:32px}
 details.help dt{font-weight:700;margin-top:8px}details.help dd{margin:0;color:var(--mut)}
 .printhead{display:none}
+
+.eco{margin-top:12px;padding:12px 14px;border:2px solid var(--ink);border-radius:3px;background:var(--soft);box-shadow:4px 4px 0 var(--hl);font-size:15px}
+.eco b{display:block;font-size:20px}
+.ftab td.n{white-space:nowrap}
+.mark summary{font-weight:700}
+#markA{margin:8px 0 0;padding:10px 12px;border-left:5px solid var(--line);background:var(--bg);font-size:15px}
+#markA:empty{display:none}
+#markA.ok{border-color:var(--ok)}#markA.ko{border-color:var(--bad)}#markA.mid{border-color:var(--hl)}
+.load{margin-top:10px;padding:10px 12px;border-left:5px solid var(--bad);background:var(--soft);font-size:15px}
 .srow input[type=number]{-moz-appearance:textfield;appearance:textfield}.srow input::-webkit-inner-spin-button,.srow input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .f{display:block}.f span,.chk .mob{display:none}
 @media(max-width:600px){.f span{display:block;font-size:12px;color:var(--mut);line-height:1.2;margin-bottom:2px}.chk .mob{display:inline}.chk .desk{display:none}.srow .chk{grid-column:span 3}}
@@ -249,6 +258,18 @@ details.help dt{font-weight:700;margin-top:8px}details.help dd{margin:0;color:va
           <button class="btn alt" id="reset3" type="button">Revenir à 3 palettes</button>
         </div>
         <p class="small" style="margin:10px 0 0">Palette Europe démontée = dimensions standard EPAL : 8 planches de 1200 mm (4 de 145 mm et 4 de 100 mm de large), 3 traverses de 800 mm, 22 mm d'épaisseur, et 9 dés (blocs) qui servent de pieds. Mesure les tiennes et coche « Mesuré » : deux palettes de même taille n'ont pas forcément les mêmes planches.</p>
+        <details class="help mark"><summary>Avant de compter une palette : vérifie son marquage</summary>
+          <svg viewBox="0 0 320 110" role="img" aria-label="Exemple de tampon de palette : un rectangle avec le code du pays et du fabricant, et les lettres HT et DB" style="width:100%;max-width:320px;height:auto;display:block;margin:10px 0">
+            <rect x="4" y="4" width="312" height="102" rx="6" fill="var(--wood)" stroke="var(--ink)" stroke-width="2.5"/>
+            <line x1="96" y1="4" x2="96" y2="106" stroke="var(--ink)" stroke-width="2"/>
+            <g fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"><path d="M50 88 V30"/><path d="M50 40 q-16 -4 -20 -18 q16 2 20 18"/><path d="M50 40 q16 -4 20 -18 q-16 2 -20 18"/><path d="M50 60 q-16 -4 -20 -18 q16 2 20 18"/><path d="M50 60 q16 -4 20 -18 q-16 2 -20 18"/></g>
+            <text x="112" y="46" font-family="Archivo,sans-serif" font-weight="800" font-size="26" fill="var(--ink)">FR – 123456</text>
+            <text x="112" y="88" font-family="Archivo,sans-serif" font-weight="800" font-size="30" fill="var(--ink)">HT   DB</text>
+          </svg>
+          <p class="small" style="margin:0 0 8px">Le tampon est sur les dés ou sur le côté de la palette : code du pays, numéro du fabricant, puis le traitement. Touche ce que tu vois :</p>
+          <div class="chips" id="markQ"></div>
+          <p id="markA" aria-live="polite"></p>
+        </details>
         <div class="inv"><button class="btn" id="invBtn" type="button">Que puis-je construire avec ce stock ?</button><div id="inv" aria-live="polite"></div></div>
       </div>
       <h2 class="step"><span>2</span>Ce que je veux</h2>
@@ -305,6 +326,7 @@ details.help dt{font-weight:700;margin-top:8px}details.help dd{margin:0;color:va
         <div class="fig" style="min-height:170px"><svg id="topSvg" role="img" aria-label="Vue de dessus du fond"></svg></div>
       </div>
       <div class="kpis" id="kpis"></div>
+      <div class="eco" id="eco"></div>
       <ul class="warn" id="warns"></ul>
     </div>
   </div>
@@ -345,6 +367,10 @@ ol.steps{padding-left:1.4em}ol.steps li{margin-bottom:10px}
       <div id="cuts"></div>
       <div id="chutes"></div>
     </div>
+  </div>
+  <div class="res" style="margin-top:28px">
+    <div><h2>Remplir le bac</h2><div id="fill"></div></div>
+    <div><h2>Que planter dedans ?</h2><div id="plant"></div></div>
   </div>
   <div class="res" style="margin-top:28px">
     <div><h2>Montage pas à pas</h2><ol class="steps" id="steps"></ol></div>
@@ -605,7 +631,7 @@ function placeOne(boards,pc,t){
   }
   return best;
 }
-function put(b,pc){b.used=b.cuts.length?b.used+st.kerf+pc.len:pc.len;b.cuts.push(pc);if(!pc.flex&&!pc.exact&&pc.minW>0&&b.w>pc.minW+2)pc.ripTo=pc.minW}
+function put(b,pc){pc.bw=b.w;pc.bt=b.t;b.used=b.cuts.length?b.used+st.kerf+pc.len:pc.len;b.cuts.push(pc);if(!pc.flex&&!pc.exact&&pc.minW>0&&b.w>pc.minW+2)pc.ripTo=pc.minW}
 function supply(boards,w,len){let n=0;boards.forEach(b=>{if(b.w!==w)return;const rem=b.cuts.length?b.l-b.used-st.kerf:b.l;if(rem>=len)n+=1+Math.floor((rem-len)/(len+st.kerf))});return n}
 
 function pack(B,d,copies=1){
@@ -720,7 +746,8 @@ function drawTop(svg){
   o+=`<text x="${x0+bw+8}" y="${y0+bh/2+5}" font-size="18" fill="var(--pen)">${fmt(st.W)}</text>`;
   svg.innerHTML=`<style>text{paint-order:stroke;stroke:var(--soft);stroke-width:4px;font-family:Kalam,cursive}</style>`+o;
 }
-let HERO=null;
+let HERO=null,LAST={cost:0,newWood:0};
+const shareText=()=>LAST.newWood>0?`Mon bac en palettes : ${eur(LAST.cost)} de fournitures au lieu d'environ ${eur(Math.round(LAST.newWood+LAST.cost))} en bois neuf. Calculé avec mes propres planches :`:'Mon bac en palettes, calculé avec mes propres planches :';
 function evalWith(over,copies=1){const save=st;st={...st,...over};try{const B=getBoards(),d=design(B);return {B,d,r:pack(B,d,copies)}}finally{st=save}}
 function drawAll(){
   drawFront($('#frontSvg'),false);drawTop($('#topSvg'));
@@ -799,8 +826,46 @@ function render(){
     stp.push(`Mets le bac en place et remplis-le : branches et carton au fond, puis compost et terreau.`);
   }
   $('#steps').innerHTML=stp.map(s=>`<li>${esc(s)}</li>`).join('');
+  /* ---------- terre, poids, plantations, économies ---------- */
+  const inL=st.L-2*d.t,inW=st.W-2*d.t;
+  const tas=r.inst.filter(p=>p.name==='Tasseau de fond'&&p.bw),fondH=st.pose==='terrasse'?(tas.length?Math.max(...tas.map(p=>p.bw)):100)+d.t:0;
+  const fillH=Math.max(0,st.H-fondH-30),V=inL*inW*fillH/1e6,area=st.L*st.W/1e6;
+  const woodV=r.used.reduce((s,b)=>s+b.cuts.reduce((x,c)=>x+c.len*(c.ripTo||b.w)*b.t,0),0)/1e9+(st.pose==='terrasse'?d.nFeet*145*100*78/1e9:0);
+  const woodKg=woodV*480,woodM2=r.used.reduce((s,b)=>s+b.cuts.reduce((x,c)=>x+c.len*(c.ripTo||b.w),0),0)/1e6;
+  const kgLo=Math.round(V*.7+woodKg),kgHi=Math.round(V*1.2+woodKg),perM2=kgHi/area;
+  const bag=40,priceL=.2,L0=v=>Math.round(v);
+  let fh='';
+  if(empty||V<=0){fh='<p class="small">Ajuste les dimensions pour calculer la terre.</p>'}
+  else{
+    fh+=`<p>Volume à remplir : <b>${L0(V)} litres</b> (jusqu'à 3 cm sous le bord${st.pose==='terrasse'?', au-dessus du fond':''}).</p>`;
+    let layers;
+    if(st.pose==='terrasse'){const drain=inL*inW*50/1e6;layers=[['Billes d\'argile ou graviers (drainage, 5 cm)',drain,'à acheter'],['Mélange terreau (2/3) et compost (1/3)',Math.max(0,V-drain),'à acheter']]}
+    else if(fillH>=250)layers=[['Branches, bois mort, tiges coupées (au fond)',V*.3,'gratuit, du jardin'],['Feuilles mortes, tontes sèches, carton brun',V*.2,'gratuit'],['Compost',V*.2,'maison ou à acheter'],['Terre du jardin mélangée à du terreau (en surface)',V*.3,'à acheter en partie']];
+    else layers=[['Terreau',V*.67,'à acheter'],['Compost',V*.33,'maison ou à acheter']];
+    fh+=`<table class="stack ftab"><thead><tr><th>Couche (du bas vers le haut)</th><th>Volume</th><th>Source</th></tr></thead><tbody>${layers.map(l=>`<tr><td data-l="Couche">${esc(l[0])}</td><td class="n" data-l="Volume">${L0(l[1])} L</td><td data-l="Source">${esc(l[2])}</td></tr>`).join('')}</tbody></table>`;
+    const allBags=Math.ceil(V/bag);
+    if(st.pose!=='terrasse'&&fillH>=250){const buy=Math.ceil(V*.3/bag);fh+=`<p class="small">Remplissage en lasagnes : les couches du bas se décomposent et nourrissent le bac pendant des années. Tu n'achètes qu'environ <b>${buy} sac${buy>1?'s':''} de ${bag} L</b> au lieu de ${allBags}, soit environ ${eur((allBags-buy)*bag*priceL)} d'économie sur le terreau. La terre se tasse : prévois d'en rajouter au printemps suivant.</p>`}
+    else fh+=`<p class="small">Soit environ ${allBags} sac${allBags>1?'s':''} de ${bag} L.</p>`;
+    fh+=`<p>Poids une fois rempli et arrosé : <b>environ ${kgLo} à ${kgHi} kg</b>, dont ${Math.round(woodKg)} kg de bois.</p>`;
+    if(st.pose==='terrasse'&&perM2>350)fh+=`<div class="load">Attention : environ ${Math.round(perM2)} kg/m², plus que la charge courante prévue pour un balcon (environ 350 kg/m²). Sur un balcon, réduis la hauteur ou demande l'avis du syndic. Sur une dalle au sol, pas de souci.</div>`;
+  }
+  $('#fill').innerHTML=fh;
+  const CULT=[
+    {n:'Tomates',a:500,b:600,p:40,tip:'avec un tuteur, côté le plus ensoleillé'},
+    {n:'Courgettes',a:800,b:800,p:40,tip:'un pied prend vite toute la place'},
+    {n:'Salades',a:250,b:250,p:15,tip:'à ressemer toutes les 3 semaines'},
+    {n:'Fraisiers',a:300,b:300,p:20,tip:'vivaces, en place pour 3 ans'},
+    {n:'Aromatiques (basilic, persil…)',a:250,b:250,p:20,tip:'en bordure, faciles à cueillir'},
+    {n:'Carottes',rang:200,p:30,tip:'en rangs, éclaircir à 3–5 cm'},
+    {n:'Radis',rang:150,p:15,tip:'en rangs, prêts en 4 semaines'}];
+  const depth=st.pose==='terrasse'?fillH:Infinity;
+  const rows=(w,sp)=>w>=sp*.5?Math.max(1,Math.floor(w/sp)):0,grid=(a,b)=>Math.max(Math.floor(inL/a)*rows(inW,b),Math.floor(inL/b)*rows(inW,a));
+  $('#plant').innerHTML=empty||V<=0?'':`<p class="small" style="margin-top:-4px">${st.pose==='terrasse'?`Profondeur de terre : ${fmt(fillH)}.`:'Sans fond, les racines descendent dans le sol : la profondeur ne limite pas.'} Surface de culture : ${(inL*inW/1e6).toLocaleString('fr-FR',{maximumFractionDigits:2})} m².</p><table class="stack ftab"><thead><tr><th>Culture</th><th>Si tu ne mets que ça</th><th>Conseil</th></tr></thead><tbody>${CULT.map(c=>{let q;if(depth<c.p*10)q=`<span class="miss">trop peu profond (${c.p} cm mini)</span>`;else if(c.rang){const n=Math.floor(inW/c.rang);q=n?`${n} rang${n>1?'s':''} de ${fmt(inL)}`:'trop étroit'}else{const n=grid(c.a,c.b);q=n?`${n} pied${n>1?'s':''}`:'<span class="small">trop petit</span>'}return `<tr><td data-l="Culture">${esc(c.n)}</td><td data-l="Quantité">${q}</td><td data-l="Conseil">${esc(c.tip)}</td></tr>`}).join('')}</tbody></table><p class="small">Mélange les cultures : par exemple des tomates au fond, des salades et du basilic devant. Les quantités sont données pour un bac planté d'une seule culture.</p>`;
+  const newWood=woodM2*20+(st.pose==='terrasse'?d.nFeet*2:0),saved=newWood;
+  LAST={cost,newWood};
+  $('#eco').innerHTML=empty||r.miss.length?'':`<b>≈ ${eur(Math.round(saved))} économisés</b>Ce bac te coûte ${eur(cost)} de fournitures, au lieu d'environ ${eur(Math.round(newWood+cost))} avec du bois neuf (${woodM2.toLocaleString('fr-FR',{maximumFractionDigits:1})} m² de planches de pin traité, prix indicatif).`;
   const url=shareURL();
-  $('#waBtn').href='https://wa.me/?text='+encodeURIComponent('Regarde ma jardinière en palettes, calculée avec mes planches : '+url);
+  $('#waBtn').href='https://wa.me/?text='+encodeURIComponent(shareText()+' '+url);
   $('#printhead').innerHTML=`<h1>Fiche d'atelier : ${esc($('#pName').value||'Jardinière')}</h1><p>Bac de ${num(st.L)} × ${num(st.W)} × ${num(st.H)} cm (cotes extérieures), ${st.pose==='terrasse'?'sur terrasse, avec fond et pieds':'posé sur la terre, sans fond'} · Le Jardin en Palettes · ${new Date().toLocaleDateString('fr-FR')}</p><p class="url">Rouvrir ce plan : ${esc(url)}</p>`;
   $('#mbar').className=v.className.replace('verdict','').trim()+' noprint';$('#mbarT').textContent=v.firstChild?v.firstChild.textContent:'';
   $('#topCap').textContent='Vue de dessus (longueur × profondeur), '+(st.pose==='terrasse'?'fond à claire-voie':'sans fond');
@@ -857,11 +922,25 @@ $('#pList').addEventListener('click',e=>{const o=e.target.closest('[data-open]')
   if(x){a.splice(+x.dataset.rm,1);setP(a);projUI()}});
 
 $('#shareBtn').addEventListener('click',async()=>{const url=shareURL(),msg=$('#shareMsg');msg.textContent='';
-  if(navigator.share){try{await navigator.share({title:'Ma jardinière en palettes',text:'Mon bac en palettes, calculé avec mes planches :',url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  if(navigator.share){try{await navigator.share({title:'Ma jardinière en palettes',text:shareText(),url});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);msg.textContent='Lien copié : colle-le où tu veux. Il contient tout le projet, dimensions et stock compris.'}
   catch(e){msg.innerHTML='Copie ce lien : <input type="text" readonly aria-label="Lien de partage">';const i=msg.querySelector('input');i.value=url;i.select()}});
 $('#printBtn').addEventListener('click',()=>window.print());
-$('#waBtn').addEventListener('click',()=>{$('#waBtn').href='https://wa.me/?text='+encodeURIComponent('Regarde ma jardinière en palettes, calculée avec mes planches : '+shareURL())});
+$('#waBtn').addEventListener('click',()=>{$('#waBtn').href='https://wa.me/?text='+encodeURIComponent(shareText()+' '+shareURL())});
+/* ---------- guide des marquages ---------- */
+const MARKS=[
+  ['HT','ok',"HT (Heat Treatment) : le bois a été chauffé à cœur, sans produit chimique. C'est la palette à choisir pour un potager."],
+  ['KD','ok',"KD (Kiln Dried) : bois séché au séchoir, souvent associé à HT. Bon signe."],
+  ['DB','mid',"DB (Debarked) : bois écorcé. Ce n'est pas un traitement : cherche aussi HT sur le tampon."],
+  ['EPAL','mid',"Logo ovale EPAL : palette Europe aux dimensions standard (1200 × 800 mm), bois de bonne qualité. Vérifie la présence de HT sur le tampon à côté."],
+  ['MB','ko',"MB : fumigation au bromure de méthyle, un pesticide. Interdit pour cet usage dans l'Union européenne depuis 2010, mais on trouve encore d'anciennes palettes ou des palettes importées. À écarter."],
+  ['Pas de marquage','mid',"Pas de tampon : origine et traitement inconnus. Réserve-la à ce qui ne touche ni la terre ni les légumes (étagère à outils, banc)."],
+  ['Palette bleue, rouge…','ko',"Palette de couleur : c'est en général une palette de location qui appartient au loueur. La garder revient à la voler, et elle est souvent traitée. Laisse-la."],
+  ['Taches, odeur, moisissure','ko',"Taches d'huile ou de produit, odeur chimique, moisissure : la palette a transporté autre chose que des marchandises propres. À écarter, quel que soit le tampon."]];
+$('#markQ').innerHTML=MARKS.map((m,i)=>`<button type="button" class="chip" data-mk="${i}" aria-pressed="false">${esc(m[0])}</button>`).join('');
+$('#markQ').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(!b)return;const m=MARKS[+b.dataset.mk];
+  $('#markQ').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));
+  const a=$('#markA');a.className=m[1];a.textContent=(m[1]==='ok'?'✔ ':m[1]==='ko'?'✘ ':'? ')+m[2]});
 $('#pName').addEventListener('change',render);
 window.addEventListener('beforeprint',render);
 $('#mbarB').addEventListener('click',()=>$('#plan').scrollIntoView({behavior:'smooth'}));

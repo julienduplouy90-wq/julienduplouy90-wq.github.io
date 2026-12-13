@@ -67,6 +67,8 @@ Une seule erreur dans un plan suffit pour que quelqu'un rate sa construction et 
 
 > **Fait le 2026-12-13 (lot 2)** : partage par lien (le projet complet est encodé dans l'adresse, `?p=…`, plus bouton WhatsApp ; le projet précédent du destinataire est rangé dans « Mes projets »), fiche d'atelier imprimable (en-tête, vues, pièces et étapes à cocher, plan de découpe en couleur), mode inverse « Que puis-je construire avec ce stock ? » (plus grand bac possible sans refente et nombre de bacs identiques par modèle), 5 préréglages, parcours en 3 étapes, barre de résultat fixe sur mobile, aide sur les réglages, dessin d'accueil fixe, en-tête compact et champs du stock libellés sur mobile.
 
+> **Fait le 2026-12-13 (lot 3)** : section « Remplir le bac » (volume utile, remplissage en lasagnes pour un bac sans fond d'au moins 25 cm, ou drainage puis terreau et compost pour un bac à fond ; nombre de sacs de 40 L, économie sur le terreau, poids rempli et alerte au-delà d'environ 350 kg/m² pour un balcon), tableau « Que planter dedans ? » (7 cultures, nombre de pieds ou de rangs, profondeur minimale contrôlée pour un bac à fond), compteur d'économies par rapport au bois neuf (environ 20 €/m² de pin traité, prix indicatif) repris dans les messages de partage, guide interactif des marquages de palettes (HT, KD, DB, EPAL, MB, sans tampon, palette de couleur, taches).
+
 Classées par effet sur le bouche-à-oreille.
 
 1. **Le partage par lien.** Aujourd'hui, un projet ne vit que dans ton navigateur. Avec un lien « Voici mon bac, calculé avec mes palettes », chaque utilisateur devient un recommandeur.
