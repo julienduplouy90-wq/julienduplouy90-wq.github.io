@@ -16,6 +16,8 @@ Objectif : une application que les gens recommandent à tout le monde.
 
 ## 1. Erreurs de calcul et de conception (à corriger en premier)
 
+> **Corrigé le 2026-12-13 (lot 1)** : les 12 points ci-dessous sont traités dans `index.html`. Nouveau moteur : combinaison automatique des largeurs et hauteurs « sans refente » proposées, montants d'angle en L, montants intermédiaires et aboutage au-delà de la longueur des planches, option sans fond / terrasse avec pieds en dés, lattes calculées avec leur largeur réelle, bouts recoupés, planches inutilisables comptées sur le total, feutre géotextile, unités en cm. L'état du navigateur passe de la clé `jep-courant` à `jep-v2` ; les anciens projets enregistrés restent lisibles.
+
 Une seule erreur dans un plan suffit pour que quelqu'un rate sa construction et ne recommande jamais l'outil.
 
 1. **Le réglage par défaut impose une refente.** 50 cm de haut avec des planches de 14,5 cm donne 4 rangs (58 cm) : le dernier rang doit être refendu à 6,5 cm, soit **16 pièces à refendre** dès la première visite.

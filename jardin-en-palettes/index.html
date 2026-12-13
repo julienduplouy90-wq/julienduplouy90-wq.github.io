@@ -153,7 +153,7 @@ a.post:hover h3{text-decoration:underline;text-decoration-color:var(--hl);text-d
 .cfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
 .panel{background:var(--soft);border:1.5px solid var(--ink);border-radius:3px;padding:18px;margin-bottom:18px}
 .panel h3{margin-bottom:10px}
-.dim{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin-bottom:8px}
+.dim{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin-bottom:8px}
 .dim label{font-weight:600}
 input[type=range]{width:100%;accent-color:var(--ink);height:44px}
 input[type=number],input[type=text],select{font:16px Archivo,sans-serif;min-height:44px;padding:0 8px;border:1.5px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);width:100%}
@@ -171,6 +171,10 @@ input[type=number],input[type=text],select{font:16px Archivo,sans-serif;min-heig
 .verdict{border-radius:3px;padding:14px 16px;font-weight:700;margin-bottom:14px;border:2px solid;background:var(--soft);font-size:18px}
 .verdict.ok{border-color:var(--ok);color:var(--ok)}
 .verdict.ko{border-color:var(--bad);color:var(--bad)}
+.verdict.info{border-color:var(--pen);color:var(--pen)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 10px;font-size:14px}
+.chip{min-height:44px;padding:0 12px;border:1.5px solid var(--ink);border-radius:999px;background:var(--soft);color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--hl);color:#1b1b1b}
 .verdict span{display:block;font-weight:400;color:var(--ink);font-size:15px;margin-top:4px}
 .figs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .figs .fig{background:var(--soft);border:1.5px solid var(--ink);border-radius:3px}
@@ -186,28 +190,30 @@ input[type=number],input[type=text],select{font:16px Archivo,sans-serif;min-heig
 </style>
 <section class="band"><div class="wrap">
   <h1>Configurateur de jardinière</h1>
-  <p class="small" style="margin-top:-6px">Bac rectangulaire en planches de palette, montants d'angle intérieurs, fond à claire-voie. Cotes extérieures du bac fini.</p>
+  <p class="small" style="margin-top:-6px">Bac rectangulaire en planches de palette, montants d'angle en L à l'intérieur, avec ou sans fond. Cotes extérieures du bac fini.</p>
   <div class="cfg">
     <div>
       <div class="panel">
         <h3>Dimensions du bac</h3>
-        <svg viewBox="0 0 300 160" style="width:100%;max-width:340px;height:auto;display:block;margin:0 0 10px" role="img" aria-label="Schéma : la longueur est le grand côté, la profondeur va de l'avant à l'arrière, la hauteur va du sol au bord">
+        <svg viewBox="0 0 340 160" style="width:100%;max-width:340px;height:auto;display:block;margin:0 0 10px" role="img" aria-label="Schéma : la longueur est le grand côté, la profondeur va de l'avant à l'arrière, la hauteur va du sol au bord">
           <g fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"><path d="M50 120 L210 120 L260 90 L260 40 L100 40 L50 70 Z" fill="var(--wood)"/><path d="M50 70 L210 70 L260 40 M210 70 L210 120"/></g>
           <g stroke="var(--pen)" stroke-width="1.5" fill="var(--pen)" font-family="Kalam,cursive" font-size="17"><line x1="50" y1="136" x2="210" y2="136"/><text x="130" y="155" text-anchor="middle" stroke="none">longueur</text><line x1="220" y1="128" x2="270" y2="98"/><text x="232" y="146" stroke="none">profondeur</text><line x1="36" y1="70" x2="36" y2="120"/><text x="30" y="60" text-anchor="middle" stroke="none">hauteur</text></g>
         </svg>
-        <div class="dim"><label for="rL">Longueur</label><input type="range" id="rL" min="40" max="200" step="1"><input type="number" id="nL" min="40" max="200" aria-label="Longueur en cm"></div>
-        <div class="dim"><label for="rW">Profondeur</label><input type="range" id="rW" min="25" max="80" step="1"><input type="number" id="nW" min="25" max="80" aria-label="Profondeur en cm"></div>
-        <div class="dim"><label for="rH">Hauteur</label><input type="range" id="rH" min="15" max="90" step="1"><input type="number" id="nH" min="15" max="90" aria-label="Hauteur en cm"></div>
-        <p class="small" style="margin:0">En centimètres. L'épaisseur des planches se règle dans ton stock, plus bas.</p>
+        <div class="dim"><label for="rL">Longueur (cm)</label><input type="range" id="rL" min="40" max="240" step="1"><input type="number" id="nL" min="40" max="240" aria-label="Longueur en cm"></div>
+        <div class="dim"><label for="rW">Profondeur (cm)</label><input type="range" id="rW" min="25" max="80" step="1"><input type="number" id="nW" min="25" max="80" aria-label="Profondeur en cm"></div>
+        <div class="dim"><label for="rH">Hauteur (cm)</label><input type="range" id="rH" min="15" max="90" step="1"><input type="number" id="nH" min="15" max="90" aria-label="Hauteur en cm"></div>
+        <div id="hsug"></div>
+        <p class="small" style="margin:0">Cotes extérieures en centimètres. Les dimensions des planches se règlent dans ton stock, plus bas, en millimètres.</p>
       </div>
       <div class="panel">
         <h3>Options de fabrication</h3>
         <div class="opts">
+          <div style="grid-column:1/-1"><label for="oPose">Où sera posé le bac ?</label><select id="oPose"><option value="terre">Sur la terre : sans fond (le plus courant au potager)</option><option value="terrasse">Sur une terrasse ou une dalle : fond à claire-voie et pieds</option></select></div>
           <div><label for="oWW">Planches des parois</label><select id="oWW"></select></div>
           <div><label for="oGap">Jour entre lattes du fond</label><select id="oGap"><option value="5">5 mm</option><option value="10">10 mm</option><option value="15">15 mm</option></select></div>
+          <div><label for="oTrim">Bouts abîmés à recouper</label><select id="oTrim"><option value="0">aucun</option><option value="10">1 cm à chaque bout</option><option value="20">2 cm à chaque bout</option></select></div>
+          <div><label for="oLoss">Planches inutilisables</label><select id="oLoss"><option value="0">0 %</option><option value="10">10 %</option><option value="20">20 %</option><option value="30">30 %</option></select></div>
           <div><label for="oKerf">Trait de scie</label><select id="oKerf"><option value="2">2 mm</option><option value="3">3 mm</option><option value="4">4 mm</option></select></div>
-          <div><label for="oLoss">Planches abîmées</label><select id="oLoss"><option value="0">0 %</option><option value="10">10 %</option><option value="20">20 %</option><option value="30">30 %</option></select></div>
-          <div><label for="oUnit">Affichage</label><select id="oUnit"><option value="cm">centimètres</option><option value="mm">millimètres</option><option value="in">pouces</option></select></div>
         </div>
       </div>
       <div class="panel">
@@ -219,7 +225,7 @@ input[type=number],input[type=text],select{font:16px Archivo,sans-serif;min-heig
           <button class="btn alt" id="addGrp" type="button">+ Planches à mesurer</button>
           <button class="btn alt" id="reset3" type="button">Revenir à 3 palettes</button>
         </div>
-        <p class="small" style="margin:10px 0 0">Palette Europe démontée = dimensions standard EPAL (8 planches de 1200 mm et 3 de 800 mm, 22 mm d'épaisseur). Mesure les tiennes et coche « Mesuré » : deux palettes de même taille n'ont pas forcément les mêmes planches.</p>
+        <p class="small" style="margin:10px 0 0">Palette Europe démontée = dimensions standard EPAL : 8 planches de 1200 mm (4 de 145 mm et 4 de 100 mm de large), 3 traverses de 800 mm, 22 mm d'épaisseur, et 9 dés (blocs) qui servent de pieds. Mesure les tiennes et coche « Mesuré » : deux palettes de même taille n'ont pas forcément les mêmes planches.</p>
       </div>
       <div class="panel">
         <h3>Mes projets</h3>
@@ -233,7 +239,7 @@ input[type=number],input[type=text],select{font:16px Archivo,sans-serif;min-heig
       <div class="figs">
         <p class="cap">Vue de face</p>
         <div class="fig" style="min-height:250px"><svg id="frontSvg" role="img" aria-label="Vue de face de la jardinière"></svg></div>
-        <p class="cap">Vue de dessus (longueur × profondeur), fond à claire-voie</p>
+        <p class="cap" id="topCap">Vue de dessus (longueur × profondeur)</p>
         <div class="fig" style="min-height:170px"><svg id="topSvg" role="img" aria-label="Vue de dessus du fond"></svg></div>
       </div>
       <div class="kpis" id="kpis"></div>
@@ -408,80 +414,196 @@ footer p{margin:0}
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const COL=['#f4b860','#9fd18b','#8cc7e8','#f29e8e','#d3b3f0','#f2d16b'];
-const palette=()=>[{n:'Planche 1200 large',l:1200,w:145,t:22,q:4,m:false},{n:'Planche 1200 étroite',l:1200,w:100,t:22,q:4,m:false},{n:'Traverse 800',l:800,w:145,t:22,q:3,m:false}];
+const COL=['#f4b860','#9fd18b','#8cc7e8','#f29e8e','#d3b3f0','#f2d16b','#c9d97a','#f5a3c7','#a3e0d8','#e8c39e'];
+const clone=o=>JSON.parse(JSON.stringify(o));
+/* Palette Europe EPAL démontée : 5 planches de dessus + 3 de dessous (4 de 145 mm, 4 de 100 mm), 3 traverses, 9 dés */
+const palette=()=>[
+  {n:'Planche 1200 large',l:1200,w:145,t:22,q:4,m:false,k:'planche'},
+  {n:'Planche 1200 étroite',l:1200,w:100,t:22,q:4,m:false,k:'planche'},
+  {n:'Traverse 800',l:800,w:145,t:22,q:3,m:false,k:'planche'},
+  {n:'Dé (bloc)',l:145,w:100,t:78,q:9,m:false,k:'de'}];
 const three=()=>palette().map(g=>({...g,q:g.q*3}));
-let st={L:1200,W:400,H:500,unit:'cm',kerf:3,loss:10,gap:10,ww:0,stock:three()};
-try{const s=JSON.parse(localStorage.getItem('jep-courant'));if(s&&s.stock)st={...st,...s}}catch(e){}
-
-const fmt=mm=>{mm=Math.round(mm);if(st.unit==='mm')return mm+' mm';if(st.unit==='in')return (mm/25.4).toLocaleString('fr-FR',{maximumFractionDigits:1})+' po';return (mm/10).toLocaleString('fr-FR',{maximumFractionDigits:1})+' cm'};
+const DEF={L:1180,W:600,H:435,kerf:3,loss:10,gap:10,ww:'auto',pose:'terre',trim:10,stock:three()};
+function norm(s){
+  const o={...clone(DEF),...s};
+  if(o.ww===0||o.ww==='0'||o.ww==null)o.ww='auto';
+  if(!['terre','terrasse'].includes(o.pose))o.pose='terre';
+  o.stock=(Array.isArray(o.stock)?o.stock:[]).map(g=>({n:String(g.n||'Planches'),l:+g.l||0,w:+g.w||0,t:+g.t||0,q:Math.max(0,Math.round(+g.q||0)),m:!!g.m,k:(g.k==='de'||(!g.k&&+g.t>=50))?'de':'planche'}));
+  delete o.unit;
+  return o;
+}
+const KEY='jep-v2';
+let st=clone(DEF);
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.stock)st=norm(s)}catch(e){}
+const isDe=g=>g.k==='de';
+const num=mm=>(Math.round(mm)/10).toLocaleString('fr-FR',{maximumFractionDigits:1});
+const fmt=mm=>num(mm)+' cm';
 const eur=v=>v.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const plural=(n,a,b)=>n>1?b:a;
 
 /* ---------- moteur de calcul (indépendant de l'interface) ---------- */
-function widths(stock){const m={};stock.forEach(g=>{if(g.q>0)m[g.w]=(m[g.w]||0)+g.l*g.q});return Object.keys(m).map(Number).sort((a,b)=>m[b]-m[a]||b-a)}
-function wallW(){const ws=widths(st.stock);return ws.includes(+st.ww)?+st.ww:(ws[0]||100)}
-function refT(ww){const g=st.stock.filter(g=>+g.w===ww&&g.q>0).sort((a,b)=>b.l*b.q-a.l*a.q)[0];return g?+g.t:22}
-function design(){
-  const {L,W,H,gap}=st,ww=wallW(),t=refT(ww);
-  const rows=Math.max(1,Math.ceil(H/ww)),last=H-(rows-1)*ww,rip=last<ww;
-  const ripN=rip?'dernier rang refendu à '+fmt(last):'';
-  const inner=L-2*t,post=L>1000?6:4,slats=Math.max(2,Math.ceil((inner+gap)/(ww+gap)));
-  const P=[
-    {id:'A',name:'Paroi longue',len:L,qty:rows*2,minW:ww,wall:true,note:ripN},
-    {id:'B',name:'Paroi de bout',len:W-2*t,qty:rows*2,minW:ww,wall:true,note:ripN},
-    {id:'C',name:"Montant d'angle",len:H,qty:post,minW:0,wall:false,note:post>4?'dont 2 montants centraux de renfort':''},
-    {id:'D',name:'Tasseau de fond',len:inner,qty:2,minW:0,wall:false,note:'vissé en bas des parois longues'},
-    {id:'E',name:'Latte de fond',len:W-2*t,qty:slats,minW:0,wall:false,note:'jour de '+gap+' mm pour le drainage'}];
-  return {P,ww,t,rows,last,rip,post,slats};
-}
-function pack(P,t){
+/* Planches disponibles : bouts recoupés, planches inutilisables retirées sur le total (méthode du plus fort reste) */
+function getBoards(){
+  const gs=st.stock.map((g,gi)=>({g,gi})).filter(x=>!isDe(x.g)&&x.g.q>0&&x.g.l>2*st.trim+50&&x.g.w>=20&&x.g.t>0);
+  const raw=gs.map(x=>x.g.q*st.loss/100),fl=raw.map(Math.floor);
+  const removed=Math.round(gs.reduce((s,x)=>s+x.g.q,0)*st.loss/100);
+  let left=removed-fl.reduce((a,b)=>a+b,0);
+  raw.map((r,i)=>[r-fl[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(left>0&&fl[i]<gs[i].g.q){fl[i]++;left--}});
   const boards=[];
-  st.stock.forEach((g,gi)=>{const q=Math.floor(g.q*(1-st.loss/100));for(let i=0;i<q;i++)boards.push({gi,l:+g.l,w:+g.w,t:+g.t,used:0,cuts:[]})});
-  const inst=[];P.forEach(p=>{for(let i=1;i<=p.qty;i++)inst.push({...p,lab:p.id+i})});
-  inst.sort((a,b)=>b.minW-a.minW||b.len-a.len);
-  const miss=[],warn=new Set();
-  for(const pc of inst){
-    let best=null,bs=Infinity;
-    for(const b of boards){
-      if(b.w<pc.minW)continue;
-      const need=b.cuts.length?b.used+st.kerf+pc.len:pc.len;
-      if(need>b.l)continue;
-      const sc=(b.l-need)+(pc.wall&&b.t!==t?1e6:0)+(pc.minW===0?b.w*.5:0)+(b.cuts.length?0:1);
-      if(sc<bs){bs=sc;best=b}
+  gs.forEach((x,i)=>{for(let k=0;k<x.g.q-fl[i];k++)boards.push({gi:x.gi,l:x.g.l-2*st.trim,raw:x.g.l,w:x.g.w,t:x.g.t,used:0,cuts:[]})});
+  const des=st.stock.filter(isDe).reduce((s,g)=>s+g.q,0);
+  return {boards,removed,des};
+}
+function refT(w){const g=st.stock.filter(g=>!isDe(g)&&+g.w===w&&g.q>0).sort((a,b)=>b.l*b.q-a.l*a.q)[0];return g?+g.t:22}
+function plankWidths(){const m={};st.stock.forEach(g=>{if(!isDe(g)&&g.q>0&&g.w>0)m[g.w]=(m[g.w]||0)+g.l*g.q});return Object.keys(m).map(Number).sort((a,b)=>m[b]-m[a]||b-a)}
+
+/* Rangs des parois : combinaison de largeurs qui atteint la hauteur avec le moins de refente, en tenant compte du stock */
+function rowPlan(boards){
+  const H=st.H,lin={};
+  boards.forEach(b=>{lin[b.w]=(lin[b.w]||0)+b.l});
+  let ws=Object.keys(lin).map(Number).sort((a,b)=>lin[b]-lin[a]||b-a).slice(0,3);
+  if(st.ww!=='auto'&&ws.includes(+st.ww))ws=[+st.ww];
+  if(!ws.length)ws=[145];
+  const t=refT(ws[0]),wallLen=2*st.L+2*(st.W-2*t),maxw=Math.max(...ws);
+  const best={sc:Infinity},exact=new Map(),cnt=ws.map(()=>0);
+  (function rec(i,S){
+    if(i===ws.length){
+      const rows=cnt.reduce((a,b)=>a+b,0);if(!rows)return;
+      let pen=0;ws.forEach((w,j)=>{pen+=Math.max(0,cnt[j]*wallLen*1.08-(lin[w]||0))});
+      if(!pen&&rows<=10&&S>=150&&S<=900){const prev=exact.get(S);if(!prev||prev.rows>rows)exact.set(S,{rows,cnt:[...cnt]})}
+      if(S<H-2)return;
+      const wmin=Math.min(...ws.filter((w,j)=>cnt[j]));
+      if(S-wmin>=H-2)return;
+      const rip=Math.max(0,S-H),sc=pen*50+rip*20+rows*40;
+      if(sc<best.sc){best.sc=sc;best.cnt=[...cnt];best.S=S;best.rip=rip}
+      return;
     }
-    if(!best){
-      const maxL=Math.max(0,...boards.filter(b=>b.w>=pc.minW).map(b=>b.l));
-      miss.push({...pc,why:maxL<pc.len?'short':'none',maxL});continue;
-    }
-    best.used=best.cuts.length?best.used+st.kerf+pc.len:pc.len;
-    best.cuts.push(pc);
-    if(pc.wall&&best.t!==t)warn.add('Épaisseurs différentes : certaines pièces de paroi viennent de planches de '+best.t+' mm au lieu de '+t+' mm. Garde la même épaisseur sur une même face.');
+    for(let c=0;c<=12;c++){const S2=S+c*ws[i];if(c>0&&S2>Math.max(H,900)+maxw)break;cnt[i]=c;rec(i+1,S2)}
+    cnt[i]=0;
+  })(0,0);
+  const list=[];best.cnt.forEach((c,j)=>{for(let k=0;k<c;k++)list.push(ws[j])});
+  list.sort((a,b)=>b-a);
+  const rows=list.map(w=>({w,h:w}));
+  if(best.rip>0)rows[rows.length-1].h=rows[rows.length-1].w-best.rip;
+  const desc=c=>ws.map((w,j)=>c[j]?c[j]+' × '+num(w):'').filter(Boolean).join(' + ');
+  return {rows,rip:best.rip,t,ws,exact:[...exact].map(([S,v])=>({S,rows:v.rows,desc:desc(v.cnt)})).sort((a,b)=>a.S-b.S)};
+}
+
+function design(B){
+  const {boards}=B,rp=rowPlan(boards),t=rp.t,L=st.L,W=st.W,H=st.H;
+  const wsAll=[...new Set(boards.map(b=>b.w))].sort((a,b)=>a-b);
+  const wp=wsAll.find(w=>w>=70)||wsAll[wsAll.length-1]||100,tp=refT(wp);
+  const wp2=Math.min(wp,Math.floor((W-2*t-2*tp)/2)-5);
+  const maxFor=h=>Math.max(0,...boards.filter(b=>b.w>=h-2).map(b=>b.l));
+  const maxWall=Math.min(...rp.rows.map(r=>maxFor(r.h)));
+  let m=L>1000?1:0;
+  if(maxWall>0&&L>maxWall)m=Math.max(m,Math.ceil(L/maxWall)-1);
+  const xs=[];for(let i=1;i<=m;i++)xs.push(L*i/(m+1));
+  const P=[0,...xs,L];
+  const segsFor=right=>{
+    const pts=right?P.map(p=>L-p).reverse():P,out=[];let i=0;
+    while(i<pts.length-1){let j=i+1;while(j+1<pts.length&&pts[j+1]-pts[i]<=maxWall+.5)j++;out.push([pts[i],pts[j]]);i=j}
+    return right?out.map(([a,b])=>[L-b,L-a]).reverse():out;
+  };
+  const inst=[];let cross=0,joints=false;
+  const top=rp.rows.length-1;
+  rp.rows.forEach((r,ri)=>{
+    const sg=segsFor(ri%2===1);r.segs=sg;if(sg.length>1)joints=true;
+    const ripN=r.h<r.w?'refendue à '+fmt(r.h):'';
+    for(let side=0;side<2;side++)sg.forEach(([a,b])=>{
+      inst.push({key:'A'+Math.round(b-a)+'-'+r.h,name:'Paroi longue'+(r.h<r.w?', rang du haut':''),len:b-a,minW:r.h,wall:true,note:[ripN,sg.length>1?'aboutée sur montant':''].filter(Boolean).join(', ')});
+      cross+=xs.filter(x=>x>a+1&&x<b-1).length;
+    });
+    for(let side=0;side<2;side++)inst.push({key:'B'+r.h,name:'Paroi de bout'+(r.h<r.w?', rang du haut':''),len:W-2*t,minW:r.h,wall:true,note:ripN});
+  });
+  for(let i=0;i<4;i++)inst.push({key:'C1',name:"Montant d'angle, côté long",len:H,minW:wp,flex:true,note:'2 par coin, vissés en L'});
+  for(let i=0;i<4;i++)inst.push({key:'C2',name:"Montant d'angle, côté bout",len:H,minW:Math.max(20,wp2),flex:wp2>=wp,note:wp2<wp?'refendu à '+fmt(wp2)+' (bac étroit)':'2 par coin, vissés en L'});
+  for(let i=0;i<2*m;i++)inst.push({key:'D',name:'Montant intermédiaire',len:H,minW:wp,flex:true,note:joints?'reçoit les jonctions des planches':'empêche les parois de bomber'});
+  const bays=[];let s0=t+wp;xs.forEach(x=>{bays.push([s0,x-wp/2]);s0=x+wp/2});bays.push([s0,L-t-wp]);
+  if(st.pose==='terrasse')bays.forEach(([a,b])=>{if(b-a>50)for(let i=0;i<2;i++)inst.push({key:'E'+Math.round(b-a),name:'Tasseau de fond',len:b-a,minW:0,flex:true,note:'entre les montants, en bas des parois longues'})});
+  return {rp,t,wp,wp2,tp,m,xs,bays,inst,cross,joints,nFeet:4+2*m,maxWall};
+}
+
+function placeOne(boards,pc,t){
+  let best=null,bs=Infinity;
+  for(const b of boards){
+    if(pc.exact&&b.w!==pc.exact)continue;
+    if(b.w<pc.minW-2)continue;
+    const need=b.cuts.length?b.used+st.kerf+pc.len:pc.len;
+    if(need>b.l+.5)continue;
+    let sc=(b.l-need)*.2+(b.cuts.length?0:300);
+    sc+=pc.minW>0?(b.w-pc.minW)*(pc.flex?2:20):b.w*2;
+    if(pc.wall&&Math.abs(b.t-t)>1)sc+=1e6;
+    if(sc<bs){bs=sc;best=b}
   }
+  return best;
+}
+function put(b,pc){b.used=b.cuts.length?b.used+st.kerf+pc.len:pc.len;b.cuts.push(pc);if(!pc.flex&&!pc.exact&&pc.minW>0&&b.w>pc.minW+2)pc.ripTo=pc.minW}
+function supply(boards,w,len){let n=0;boards.forEach(b=>{if(b.w!==w)return;const rem=b.cuts.length?b.l-b.used-st.kerf:b.l;if(rem>=len)n+=1+Math.floor((rem-len)/(len+st.kerf))});return n}
+
+function pack(B,d){
+  const boards=B.boards.map(b=>({...b,cuts:[],used:0}));
+  const inst=d.inst.map(p=>({...p}));
+  const miss=[],warn=new Set();
+  [...inst].sort((a,b)=>(!!b.wall-!!a.wall)||b.minW-a.minW||b.len-a.len).forEach(pc=>{
+    const b=placeOne(boards,pc,d.t);
+    if(!b){miss.push(pc);return}
+    put(b,pc);
+    if(pc.wall&&Math.abs(b.t-d.t)>1)warn.add('Épaisseurs différentes : certaines pièces de paroi viennent de planches de '+b.t+' mm au lieu de '+d.t+' mm. Garde la même épaisseur sur une même face.');
+  });
+  let lat=null;
+  if(st.pose==='terrasse'){
+    const len=st.W-2*d.t,cands=[...new Set(boards.map(b=>b.w))];
+    /* par travée : le nombre de lattes dont le jour réel (aux deux bouts et entre lattes) est le plus proche du jour voulu, 3 mm minimum */
+    const plan=w=>{let dev=0;const per=d.bays.map(([a,b])=>{const c=b-a;let best=0,bd=Infinity;for(let n=Math.floor((c-3)/(w+3));n>=1;n--){const g=(c-n*w)/(n+1),dd=Math.abs(g-st.gap);if(dd<bd){bd=dd;best=n}}if(best)dev+=bd*best;return best});const n=per.reduce((x,y)=>x+y,0);return {w,per,n,dev:n?dev/n:Infinity,sup:supply(boards,w,len)}};
+    const ps=cands.map(plan).filter(p=>p.n>0);
+    const ok=ps.filter(p=>p.sup>=p.n).sort((a,b)=>a.dev-b.dev||a.n-b.n);
+    lat=ok[0]||ps.sort((a,b)=>b.sup/b.n-a.sup/a.n)[0]||null;
+    if(lat){
+      const gaps=d.bays.map(([a,b],i)=>lat.per[i]?(b-a-lat.per[i]*lat.w)/(lat.per[i]+1):0);
+      lat.gaps=gaps;lat.gap=Math.round(gaps.reduce((s,g,i)=>s+g*lat.per[i],0)/Math.max(1,lat.n));
+      for(let i=0;i<lat.n;i++){const pc={key:'F',name:'Latte de fond',len,minW:lat.w,exact:lat.w,note:''};inst.push(pc);const b=placeOne(boards,pc,d.t);if(b)put(b,pc);else miss.push(pc)}
+    }
+    for(let i=0;i<d.nFeet;i++){const pc={key:'G',name:'Pied (dé de palette)',len:0,minW:0,foot:true,note:'sous les coins et les montants intermédiaires'};inst.push(pc);if(i>=B.des)miss.push(pc)}
+  }
+  /* repères : une lettre par type de pièce, dans l'ordre de montage */
+  const groups=[];const byKey={};
+  inst.forEach(p=>{if(!byKey[p.key]){byKey[p.key]={id:String.fromCharCode(65+groups.length),name:p.name,len:p.len,minW:p.minW,flex:p.flex,foot:p.foot,note:p.note,qty:0,col:COL[groups.length%COL.length]};groups.push(byKey[p.key])}const g=byKey[p.key];g.qty++;p.lab=g.id+g.qty;p.gid=g.id;p.col=g.col});
+  if(lat)lat.id=byKey.F&&byKey.F.id;
+  inst.forEach(p=>{if(p.ripTo)byKey[p.key].rip=(byKey[p.key].rip||0)+1});
   const used=boards.filter(b=>b.cuts.length);
   const pl=used.reduce((s,b)=>s+b.cuts.reduce((x,c)=>x+c.len,0),0),bl=used.reduce((s,b)=>s+b.l,0);
-  return {used,miss,warn:[...warn],util:bl?pl/bl:0,free:boards.length-used.length,total:boards.length};
+  const rips=inst.filter(p=>p.ripTo).length;
+  return {used,miss,warn:[...warn],util:bl?pl/bl:0,free:boards.length-used.length,total:boards.length,groups,byKey,lat,rips,inst};
 }
-function hardware(d){
-  const {L,W,H}=st,wallPcs=d.rows*4;
-  const vis=wallPcs*4+(d.post>4?d.rows*2*2:0)+2*Math.ceil((L-2*d.t)/250)+d.slats*2;
-  const box=Math.ceil(vis/50)*50,film=Math.ceil(2*(L+W)*H/1e6*1.1*10)/10;
-  return [
-    {a:'Vis bois inox ou zinguées 4 × 40 mm',q:vis+' vis (boîte de '+box+')',c:box*.05},
-    {a:'Film à bulles ou géotextile pour les parois',q:film.toLocaleString('fr-FR')+' m²',c:film*3},
-    {a:'Agrafes pour fixer le film',q:'1 boîte',c:4},
-    {a:'Huile ou lasure extérieure (facultatif)',q:'0,5 L',c:9}];
+
+function hardware(d,r){
+  const lim=d.t+d.tp-4,sl=[80,70,60,50,45,40,35,30].find(x=>x<=lim)||30;
+  const wallPieces=d.inst.filter(p=>p.wall).length,perCorner=Math.max(3,Math.ceil(st.H/150));
+  let vis=wallPieces*4+d.cross*2+4*perCorner;
+  if(st.pose==='terrasse'){d.bays.forEach(([a,b])=>{vis+=2*Math.max(2,Math.ceil((b-a)/250))});vis+=(r.lat?r.lat.n:0)*2}
+  const box=Math.ceil(vis/50)*50,feutre=Math.ceil(2*(st.L+st.W)*st.H/1e6*1.1*10)/10;
+  const out=[
+    {a:'Vis bois extérieur (inox ou zinguées) 4 × '+sl+' mm',q:vis+' vis (boîte de '+box+')',c:box*.05},
+    {a:"Feutre géotextile pour l'intérieur des parois (ou bâche épaisse sans PVC)",q:feutre.toLocaleString('fr-FR')+' m²',c:feutre*2.5},
+    {a:'Agrafes pour fixer le feutre',q:'1 boîte',c:4}];
+  if(st.pose==='terrasse')out.push({a:'Vis 5 × 80 mm pour fixer les pieds',q:2*d.nFeet+' vis',c:2*d.nFeet*.12});
+  else{const g=Math.ceil(st.L*st.W/1e6*1.1*10)/10;out.push({a:'Grillage anti-taupes sous le bac',q:g.toLocaleString('fr-FR')+' m²',c:g*4,opt:true})}
+  out.push({a:'Huile ou lasure extérieure',q:'0,5 L',c:9,opt:true});
+  return {items:out,perCorner,sl};
 }
 
 /* ---------- dessin ---------- */
+let CTX=null;
 function drawFront(svg,plants){
-  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
-  const d=design(),m={l:24,r:86,t:plants?H*.34:18,b:46};
-  const s=Math.min((W-m.l-m.r)/st.L,(H-m.t-m.b)/st.H),bw=st.L*s,bh=st.H*s,x0=m.l+(W-m.l-m.r-bw)/2,y0=H-m.b-bh;
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H||!CTX)return;
+  const {d}=CTX,feet=st.pose==='terrasse'?78:0,m={l:24,r:112,t:plants?H*.34:18,b:46};
+  const s=Math.min((W-m.l-m.r)/st.L,(H-m.t-m.b)/(st.H+feet)),bw=st.L*s,bh=st.H*s,fh=feet*s,x0=m.l+(W-m.l-m.r-bw)/2,y0=H-m.b-fh-bh;
   let o='';
   if(plants){
     let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
     const n=Math.max(4,Math.round(bw/45));
-    for(let i=0;i<n;i++){const cx=x0+bw*(i+.5)/n,h=(H-bh-m.b-10)*(.55+rnd()*.4);
+    for(let i=0;i<n;i++){const cx=x0+bw*(i+.5)/n,h=Math.max(20,(y0-10)*(.55+rnd()*.4));
       o+=`<path d="M${cx} ${y0+4} Q${cx-4} ${y0-h*.5} ${cx+(rnd()-.5)*10} ${y0-h}" stroke="var(--leaf)" stroke-width="2" fill="none"/>`;
       for(let k=0;k<3;k++){const ly=y0-h*(.3+k*.25),dir=k%2?1:-1,lw=14+rnd()*14;o+=`<ellipse cx="${cx+dir*lw*.6}" cy="${ly}" rx="${lw*.8}" ry="${lw*.34}" transform="rotate(${dir*-28} ${cx+dir*lw*.6} ${ly})" fill="color-mix(in srgb,var(--leaf) 22%,transparent)" stroke="var(--leaf)" stroke-width="1.6"/>`}
       if(i%2===0)o+=`<circle cx="${cx+6}" cy="${y0-h*.62}" r="${5+rnd()*3}" fill="#d6452b" stroke="var(--ink)" stroke-width="1"/>`;
@@ -489,16 +611,21 @@ function drawFront(svg,plants){
     o+=`<path d="M${x0+4} ${y0+2} q${bw/4} -9 ${bw/2} -3 t${bw/2-8} 0" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
   }
   const tones=['var(--wood)','var(--wood2)','var(--wood)'];
-  for(let r=0;r<d.rows;r++){
-    const rh=(r===d.rows-1?d.last:d.ww)*s,y=y0+bh-(r*d.ww*s)-rh;
-    o+=`<rect x="${x0}" y="${y}" width="${bw}" height="${rh-1.5}" fill="${tones[r%3]}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  const posts=[d.t+d.wp/2,st.L-d.t-d.wp/2,...d.xs];
+  let yAcc=y0+bh;
+  d.rp.rows.forEach((r,ri)=>{
+    const rh=r.h*s,y=yAcc-rh;
+    o+=`<rect x="${x0}" y="${y}" width="${bw}" height="${Math.max(1,rh-1.5)}" fill="${tones[ri%3]}" stroke="var(--ink)" stroke-width="1.5"/>`;
     for(let g=1;g<3;g++)o+=`<line x1="${x0+6}" x2="${x0+bw-6}" y1="${y+rh*g/3}" y2="${y+rh*g/3+(g-1.5)*3}" stroke="var(--ink)" stroke-opacity=".15"/>`;
-    [0.1,0.5,0.9].forEach(f=>{if(d.post>4||f!==.5)o+=`<circle cx="${x0+bw*f}" cy="${y+rh/2}" r="2" fill="var(--ink)" opacity=".55"/>`});
-  }
-  const pw=Math.max(3,d.ww*.7*s);
-  [x0+d.t*s,x0+bw-d.t*s-pw].concat(d.post>4?[x0+bw/2-pw/2]:[]).forEach(px=>o+=`<rect x="${px}" y="${y0}" width="${pw}" height="${bh}" fill="none" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".55"/>`);
+    (r.segs||[]).slice(0,-1).forEach(([,b])=>o+=`<line x1="${x0+b*s}" x2="${x0+b*s}" y1="${y}" y2="${y+rh-1.5}" stroke="var(--ink)" stroke-width="2.5"/>`);
+    posts.forEach(px=>o+=`<circle cx="${x0+px*s}" cy="${y+rh/2}" r="2" fill="var(--ink)" opacity=".55"/>`);
+    yAcc=y;
+  });
+  const pw=d.wp*s;
+  [x0+d.t*s,x0+(st.L-d.t-d.wp)*s,...d.xs.map(x=>x0+(x-d.wp/2)*s)].forEach(px=>o+=`<rect x="${px}" y="${y0}" width="${pw}" height="${bh}" fill="none" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".55"/>`);
+  if(feet){const fw=Math.max(4,100*s);[0,st.L-100,...d.xs.map(x=>x-50)].forEach(fx=>o+=`<rect x="${x0+fx*s}" y="${y0+bh}" width="${fw}" height="${fh}" fill="var(--wood3)" stroke="var(--ink)" stroke-width="1.5"/>`);o+=`<line x1="${x0-10}" x2="${x0+bw+10}" y1="${y0+bh+fh}" y2="${y0+bh+fh}" stroke="var(--ink)" stroke-width="1"/>`}
   {
-    const yd=y0+bh+22,xd=x0+bw+22;
+    const yd=y0+bh+fh+22,xd=x0+bw+22;
     o+=`<line x1="${x0}" x2="${x0+bw}" y1="${yd}" y2="${yd}" stroke="var(--pen)"/><line x1="${x0}" x2="${x0}" y1="${yd-6}" y2="${yd+6}" stroke="var(--pen)"/><line x1="${x0+bw}" x2="${x0+bw}" y1="${yd-6}" y2="${yd+6}" stroke="var(--pen)"/>`;
     o+=`<text x="${x0+bw/2}" y="${yd-6}" text-anchor="middle" font-size="18" fill="var(--pen)">${fmt(st.L)}</text>`;
     o+=`<line x1="${xd}" x2="${xd}" y1="${y0}" y2="${y0+bh}" stroke="var(--pen)"/><line x1="${xd-6}" x2="${xd+6}" y1="${y0}" y2="${y0}" stroke="var(--pen)"/><line x1="${xd-6}" x2="${xd+6}" y1="${y0+bh}" y2="${y0+bh}" stroke="var(--pen)"/>`;
@@ -507,85 +634,131 @@ function drawFront(svg,plants){
   svg.innerHTML=`<style>text{paint-order:stroke;stroke:var(--soft);stroke-width:4px;font-family:Kalam,cursive}</style>`+o;
 }
 function drawTop(svg){
-  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
-  const d=design(),m={l:24,r:86,t:14,b:14};
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H||!CTX)return;
+  const {d,r}=CTX,m={l:24,r:100,t:14,b:14};
   const s=Math.min((W-m.l-m.r)/st.L,(H-m.t-m.b)/st.W),bw=st.L*s,bh=st.W*s,x0=m.l+(W-m.l-m.r-bw)/2,y0=m.t+(H-m.t-m.b-bh)/2,t=d.t*s;
-  let o=`<rect x="${x0}" y="${y0}" width="${bw}" height="${bh}" fill="var(--wood2)" stroke="var(--ink)" stroke-width="1.5"/><rect x="${x0+t}" y="${y0+t}" width="${bw-2*t}" height="${bh-2*t}" fill="var(--bg)"/>`;
-  const step=(st.L-2*d.t)/d.slats;
-  for(let i=0;i<d.slats;i++){const sx=x0+t+i*step*s,sw=Math.min(d.ww,step-st.gap*.4)*s;o+=`<rect x="${sx+.5}" y="${y0+t}" width="${Math.max(1,sw-1)}" height="${bh-2*t}" fill="${i%2?'var(--wood)':'var(--wood2)'}" stroke="var(--ink)" stroke-width=".8"/>`}
+  const terre=st.pose!=='terrasse';
+  let o=`<rect x="${x0}" y="${y0}" width="${bw}" height="${bh}" fill="var(--wood2)" stroke="var(--ink)" stroke-width="1.5"/><rect x="${x0+t}" y="${y0+t}" width="${bw-2*t}" height="${bh-2*t}" fill="${terre?'color-mix(in srgb,#7a5230 30%,var(--bg))':'var(--bg)'}"/>`;
+  if(!terre&&r.lat){
+    d.bays.forEach(([a,b],i)=>{const n=r.lat.per[i],g=r.lat.gaps[i];for(let k=0;k<n;k++){const sx=a+g+k*(r.lat.w+g);o+=`<rect x="${x0+sx*s}" y="${y0+t}" width="${Math.max(1,r.lat.w*s)}" height="${bh-2*t}" fill="${k%2?'var(--wood)':'var(--wood2)'}" stroke="var(--ink)" stroke-width=".8"/>`}});
+  }
+  const R=(x,y,w,h)=>`<rect x="${x0+x*s}" y="${y0+y*s}" width="${Math.max(1,w*s)}" height="${Math.max(1,h*s)}" fill="var(--wood3)" stroke="var(--ink)" stroke-width="1"/>`;
+  const L=st.L,Wd=st.W,T=d.t,wp=d.wp,wp2=Math.max(20,d.wp2),tp=d.tp;
+  [[0,0],[1,0],[0,1],[1,1]].forEach(([fx,fy])=>{
+    const x1=fx?L-T-wp:T,y1=fy?Wd-T-tp:T;o+=R(x1,y1,wp,tp);
+    const x2=fx?L-T-tp:T,y2=fy?Wd-T-tp-wp2:T+tp;o+=R(x2,y2,tp,wp2);
+  });
+  d.xs.forEach(x=>{o+=R(x-wp/2,T,wp,tp)+R(x-wp/2,Wd-T-tp,wp,tp)});
+  if(terre)o+=`<text x="${x0+bw/2}" y="${y0+bh/2+6}" text-anchor="middle" font-size="${Math.min(17,Math.max(11,bw/14))}" fill="var(--ink)">sans fond</text>`;
   o+=`<text x="${x0+bw+8}" y="${y0+bh/2+5}" font-size="18" fill="var(--pen)">${fmt(st.W)}</text>`;
   svg.innerHTML=`<style>text{paint-order:stroke;stroke:var(--soft);stroke-width:4px;font-family:Kalam,cursive}</style>`+o;
 }
+function drawAll(){drawFront($('#frontSvg'),false);drawTop($('#topSvg'));drawFront($('#heroSvg'),true)}
 
 /* ---------- interface ---------- */
 function stockUI(){
-  $('#stock').innerHTML=st.stock.map((g,i)=>`<div class="srow"><input class="nm" type="text" id="s${i}n" data-i="${i}" data-k="n" value="${esc(g.n)}" aria-label="Nom du groupe"><input type="number" id="s${i}l" data-i="${i}" data-k="l" value="${esc(g.l)}" min="100" aria-label="Longueur mm"><input type="number" id="s${i}w" data-i="${i}" data-k="w" value="${esc(g.w)}" min="20" aria-label="Largeur mm"><input type="number" id="s${i}t" data-i="${i}" data-k="t" value="${esc(g.t)}" min="8" aria-label="Épaisseur mm"><input type="number" id="s${i}q" data-i="${i}" data-k="q" value="${esc(g.q)}" min="0" aria-label="Quantité"><label class="chk"><input type="checkbox" data-i="${i}" data-k="m" ${g.m?'checked':''}>oui</label><button class="x" type="button" data-del="${i}" aria-label="Supprimer le groupe">×</button></div>`).join('')||'<p class="small">Aucune planche. Ajoute une palette ou un groupe.</p>';
+  $('#stock').innerHTML=st.stock.map((g,i)=>`<div class="srow"><input class="nm" type="text" id="s${i}n" data-i="${i}" data-k="n" value="${esc(g.n)}" aria-label="Nom du groupe"><input type="number" id="s${i}l" data-i="${i}" data-k="l" value="${esc(g.l)}" min="${isDe(g)?50:100}" aria-label="Longueur mm"><input type="number" id="s${i}w" data-i="${i}" data-k="w" value="${esc(g.w)}" min="20" aria-label="Largeur mm"><input type="number" id="s${i}t" data-i="${i}" data-k="t" value="${esc(g.t)}" min="8" aria-label="Épaisseur mm"><input type="number" id="s${i}q" data-i="${i}" data-k="q" value="${esc(g.q)}" min="0" aria-label="Quantité"><label class="chk"><input type="checkbox" data-i="${i}" data-k="m" ${g.m?'checked':''}>oui</label><button class="x" type="button" data-del="${i}" aria-label="Supprimer le groupe">×</button></div>`).join('')||'<p class="small">Aucune planche. Ajoute une palette ou un groupe.</p>';
 }
-function wwUI(){const ws=widths(st.stock),cur=wallW();$('#oWW').innerHTML=ws.map(w=>`<option value="${w}" ${w===cur?'selected':''}>Larg. ${w} mm</option>`).join('')}
-function syncDims(){['L','W','H'].forEach(k=>{$('#r'+k).value=st[k]/10;$('#n'+k).value=st[k]/10});$('#oGap').value=st.gap;$('#oKerf').value=st.kerf;$('#oLoss').value=st.loss;$('#oUnit').value=st.unit}
+function wwUI(){const ws=plankWidths();$('#oWW').innerHTML=`<option value="auto">Automatique : le moins de refente</option>`+ws.map(w=>`<option value="${w}">Seulement ${w} mm de large</option>`).join('');$('#oWW').value=ws.includes(+st.ww)?String(st.ww):'auto'}
+function syncDims(){['L','W','H'].forEach(k=>{$('#r'+k).value=st[k]/10;$('#n'+k).value=st[k]/10});$('#oGap').value=st.gap;$('#oKerf').value=st.kerf;$('#oLoss').value=st.loss;$('#oPose').value=st.pose;$('#oTrim').value=st.trim;$('#oGap').disabled=st.pose!=='terrasse'}
 
 function render(){
-  const d=design(),r=pack(d.P,d.t),hw=hardware(d);
+  const B=getBoards(),d=design(B),r=pack(B,d),hw=hardware(d,r);
+  CTX={d,r};
+  const empty=!B.boards.length;
   const std=st.stock.some(g=>!g.m&&g.q>0);
+  /* hauteurs sans refente */
+  const ex=d.rp.exact,near=[...ex].sort((a,b)=>Math.abs(a.S-st.H)-Math.abs(b.S-st.H)).slice(0,4).sort((a,b)=>a.S-b.S);
+  $('#hsug').innerHTML=empty||!near.length?'':`<div class="chips"><span class="small">Sans refente avec ton stock :</span>${near.map(e=>`<button type="button" class="chip" data-h="${e.S}" aria-pressed="${Math.abs(e.S-st.H)<=2}" title="${esc(e.desc)} cm">${num(e.S)} cm</button>`).join('')}</div>`;
   const v=$('#verdict');
-  if(!r.miss.length){v.className='verdict ok';v.innerHTML=`Ton stock suffit pour cette jardinière<span>${r.used.length} planches utilisées sur ${r.total} disponibles. ${std?'Calcul basé en partie sur des dimensions standard : mesure tes planches pour confirmer.':'Calcul basé sur tes mesures réelles.'}</span>`}
-  else{const short=r.miss.filter(x=>x.why==='short'),lin=r.miss.reduce((s,x)=>s+x.len,0);v.className='verdict ko';v.innerHTML=`Stock insuffisant : il manque ${r.miss.length} pièce${r.miss.length>1?'s':''}<span>${short.length?`Planches trop courtes : la pièce ${esc(short[0].name.toLowerCase())} fait ${fmt(short[0].len)}, ta plus longue planche utilisable ${fmt(short[0].maxL)}. `:''}Il faut environ ${fmt(lin)} de planches en plus${d.ww?` (dont pièces de parois en ${d.ww} mm de large)`:''}.</span>`}
-  const plcs=d.P.reduce((s,p)=>s+p.qty,0),hours=1+plcs*.08+(d.rip?.5:0);
-  $('#kpis').innerHTML=`<div><b>${Math.round(r.util*100)} %</b><small>du bois utilisé</small></div><div><b>${plcs}</b><small>pièces à couper</small></div><div><b>${hours.toLocaleString('fr-FR',{maximumFractionDigits:1})} h</b><small>de fabrication env.</small></div><div><b>${eur(hw.reduce((s,h)=>s+h.c,0))}</b><small>de fournitures</small></div>`;
-  const W=[...r.warn];
-  if(st.H>1.5*st.W)W.push("Bac haut et peu profond : risque de basculement une fois rempli. Élargis-le ou fixe-le à un mur.");
-  if(d.post>4)W.push('Longueur supérieure à 100 cm : 2 montants centraux ajoutés pour éviter que les parois ne se bombent sous la poussée de la terre.');
-  if(d.rip)W.push('Le dernier rang doit être refendu à '+fmt(d.last)+' de large (scie circulaire ou sauteuse).');
-  if(st.W-2*d.t<150)W.push('Profondeur intérieure très faible : peu de terre, elle séchera vite.');
-  $('#warns').innerHTML=W.map(w=>`<li>${esc(w)}</li>`).join('');
-  $('#parts').innerHTML=d.P.map((p,i)=>`<tr><td data-l="Repère"><span class="rep" style="background:${COL[i]}">${p.id}</span></td><td data-l="Pièce">${esc(p.name)}</td><td class="n" data-l="Qté">${p.qty}</td><td class="n" data-l="Longueur">${fmt(p.len)}</td><td class="n" data-l="Largeur">${p.minW?fmt(p.minW):'libre'}</td><td data-l="Remarque">${esc(p.note)}</td></tr>`).join('');
-  $('#hw').innerHTML=hw.map(h=>`<tr><td data-l="Article">${esc(h.a)}</td><td data-l="Quantité">${esc(h.q)}</td><td class="n" data-l="Coût">${eur(h.c)}</td></tr>`).join('');
-  $('#tools').textContent='Scie sabre ou scie égoïne, visseuse, mètre, équerre, crayon, agrafeuse'+(d.rip?', scie circulaire ou sauteuse pour refendre':'')+', gants et lunettes. Difficulté : facile.';
-  const idx=Object.fromEntries(d.P.map((p,i)=>[p.id,i]));
-  $('#cuts').innerHTML=r.used.map((b,i)=>{const g=st.stock[b.gi];return `<div class="board"><div class="bl"><span><b>Planche ${i+1}</b> · ${esc(g.n)}</span><span class="small">${fmt(b.l)} × ${b.w} × ${b.t} mm</span></div><div class="bar">${b.cuts.map(c=>`<span style="width:${c.len/b.l*100}%;background:${COL[idx[c.id]]}" title="${esc(c.name)} ${fmt(c.len)}">${c.lab}</span>`).join('')}</div></div>`}).join('')+(r.miss.length?`<p class="miss">Pièces sans planche : ${r.miss.map(x=>x.lab).join(', ')}</p>`:'');
+  const perPal=8*(1200-2*st.trim)+3*(800-2*st.trim);
+  if(empty){v.className='verdict info';v.innerHTML=`Commence par ajouter tes palettes<span>Clique sur « + 1 palette Europe démontée » ou entre tes propres planches dans « Mon stock de planches », plus bas.</span>`}
+  else if(!r.miss.length){const feetTxt=st.pose==='terrasse'?` et ${d.nFeet} dés en pieds`:'';v.className='verdict ok';v.innerHTML=`Ton stock suffit pour cette jardinière<span>${r.used.length} planches utilisées sur ${r.total} disponibles${feetTxt}${B.removed?` (${B.removed} ${plural(B.removed,'planche mise','planches mises')} de côté comme inutilisables)`:''}. ${std?'Calcul basé en partie sur des dimensions standard : mesure tes planches pour confirmer.':'Calcul basé sur tes mesures réelles.'}</span>`}
+  else{
+    const mg={};r.miss.forEach(p=>{mg[p.gid]=(mg[p.gid]||0)+1});
+    const lines=Object.keys(mg).sort().map(id=>{const g=r.groups.find(x=>x.id===id);return g.foot?`${mg[id]} × pied (dé de palette)`:`${mg[id]} × ${g.name.toLowerCase()} de ${fmt(g.len)}${g.minW&&!g.flex?` (${fmt(g.minW)} de large)`:''}`});
+    const lin=r.miss.filter(p=>!p.foot).reduce((s,p)=>s+p.len,0),pal=Math.ceil(lin/perPal);
+    const maxL=Math.max(0,...B.boards.map(b=>b.l)),tooLong=r.miss.find(p=>!p.foot&&p.len>maxL);
+    v.className='verdict ko';
+    v.innerHTML=`Stock insuffisant : il manque ${r.miss.length} ${plural(r.miss.length,'pièce','pièces')}<span>${lines.map(esc).join(' · ')}.${tooLong?` La pièce ${esc(tooLong.name.toLowerCase())} fait ${fmt(tooLong.len)}, plus que ta plus longue planche utilisable (${fmt(maxL)}).`:''}${lin?` Il te faudrait environ ${pal} ${plural(pal,'palette Europe','palettes Europe')} de plus.`:''}${r.miss.some(p=>p.foot)?' À défaut de dés, des cales en bois ou des briques font l\'affaire.':''}</span>`;
+  }
+  const plcs=r.inst.filter(p=>!p.foot).length,hours=1+plcs*.08+r.rips*.05+(st.pose==='terrasse'?.5:0);
+  const cost=hw.items.filter(h=>!h.opt).reduce((s,h)=>s+h.c,0);
+  $('#kpis').innerHTML=`<div><b>${Math.round(r.util*100)} %</b><small>du bois utilisé</small></div><div><b>${plcs}</b><small>pièces à couper</small></div><div><b>${hours.toLocaleString('fr-FR',{maximumFractionDigits:1})} h</b><small>de fabrication env.</small></div><div><b>${eur(cost)}</b><small>de fournitures</small></div>`;
+  const Wn=[...r.warn];
+  if(st.H>1.5*st.W)Wn.push("Bac haut et peu profond : risque de basculement une fois rempli. Élargis-le ou fixe-le à un mur.");
+  if(d.rp.rip>0){const alt=near.filter(e=>Math.abs(e.S-st.H)>2).map(e=>fmt(e.S));Wn.push(`Le rang du haut doit être refendu à ${fmt(d.rp.rows[d.rp.rows.length-1].h)} de large (pièces marquées ↓, scie circulaire ou sauteuse).${alt.length?' Pour l\'éviter, choisis une hauteur sans refente : '+alt.slice(0,3).join(', ')+'.':''}`)}
+  if(d.joints)Wn.push(`Tes planches font au plus ${fmt(d.maxWall)} une fois les bouts recoupés : les parois longues sont aboutées, et chaque jonction tombe au milieu d'un montant intermédiaire${d.m>1?', en alternant d\'un rang à l\'autre':''}.`);
+  else if(d.m>0)Wn.push(`Longueur supérieure à 100 cm : ${2*d.m} montants intermédiaires ajoutés pour éviter que les parois ne bombent sous la poussée de la terre.`);
+  if(d.joints&&d.wp<80)Wn.push('Montants étroits : les jonctions n\'ont que '+fmt(d.wp/2)+' d\'appui de chaque côté. Double les montants intermédiaires si tu peux.');
+  if(d.wp2<40)Wn.push('Bac très étroit : la place manque pour des montants en L. Élargis le bac ou visse un seul montant par coin.');
+  if(st.W-2*d.t<150)Wn.push('Profondeur intérieure très faible : peu de terre, elle séchera vite.');
+  if(st.pose==='terrasse'&&r.lat&&Math.abs(r.lat.gap-st.gap)>4)Wn.push(`Avec des lattes de ${fmt(r.lat.w)}, le jour réel entre les lattes du fond est d'environ ${r.lat.gap} mm.`);
+  $('#warns').innerHTML=empty?'':Wn.map(w=>`<li>${esc(w)}</li>`).join('');
+  $('#parts').innerHTML=r.groups.map(g=>`<tr><td data-l="Repère"><span class="rep" style="background:${g.col}">${g.id}</span></td><td data-l="Pièce">${esc(g.name)}</td><td class="n" data-l="Qté">${g.qty}</td><td class="n" data-l="Longueur">${g.foot?'dé entier':fmt(g.len)}</td><td class="n" data-l="Largeur">${g.foot?'—':!g.minW?'libre':g.flex?'≥ '+fmt(g.minW):fmt(g.minW)}</td><td data-l="Remarque">${esc([g.note,g.rip?g.rip+' à refendre ↓':''].filter(Boolean).join(' · '))}</td></tr>`).join('');
+  $('#hw').innerHTML=hw.items.map(h=>`<tr><td data-l="Article">${esc(h.a)}</td><td data-l="Quantité">${esc(h.q)}${h.opt?' <span class="small">(facultatif)</span>':''}</td><td class="n" data-l="Coût">${eur(h.c)}</td></tr>`).join('');
+  $('#tools').textContent='Scie sabre ou scie égoïne, visseuse, mètre, équerre, crayon, agrafeuse'+(r.rips?', scie circulaire ou sauteuse pour refendre':'')+', gants et lunettes. Difficulté : facile.';
+  $('#cuts').innerHTML=r.used.map((b,i)=>{const g=st.stock[b.gi];return `<div class="board"><div class="bl"><span><b>Planche ${i+1}</b> · ${esc(g.n)}</span><span class="small">${fmt(b.raw)} × ${b.w} × ${b.t} mm${st.trim?` · ${fmt(b.l)} utiles`:''}</span></div><div class="bar">${b.cuts.map(c=>`<span style="width:${c.len/b.l*100}%;background:${c.col}" title="${esc(c.name)} ${fmt(c.len)}${c.ripTo?' · refendre à '+fmt(c.ripTo):''}">${c.lab}${c.ripTo?' ↓':''}</span>`).join('')}</div></div>`}).join('')+(r.miss.filter(p=>!p.foot).length?`<p class="miss">Pièces sans planche : ${r.miss.filter(p=>!p.foot).map(x=>x.lab).join(', ')}</p>`:'');
   const ch=r.used.map(b=>b.l-b.used).filter(x=>x>=300).sort((a,b)=>b-a);
-  $('#chutes').innerHTML=`<p class="small">${ch.length?'Chutes réutilisables (≥ 30 cm) : '+ch.map(fmt).join(', ')+'.':'Pas de chute de plus de 30 cm.'} ${r.free} planche${r.free>1?'s':''} reste${r.free>1?'nt':''} intacte${r.free>1?'s':''} dans ton stock.</p>`;
-  const st1=[
-    `Vérifie chaque planche à l'aimant, retire ou enfonce les bouts de clous, puis trie-les selon le plan de découpe.`,
-    `Coupe toutes les pièces en suivant le plan de découpe et numérote-les au crayon (A1, A2…). Mesure deux fois, coupe une fois.`,
-    `Assemble une paroi longue : pose ${d.rows} pièces A côte à côte, face extérieure en dessous, et visse 2 montants C aux extrémités, en retrait de ${fmt(d.t)}${d.post>4?', plus 1 montant central':''}. Fais la deuxième paroi longue pareil.`,
-    `Relie les deux parois longues avec les pièces B : elles se vissent dans les montants d'angle, entre les parois longues. Contrôle l'équerrage en mesurant les deux diagonales.`,
-    `Visse un tasseau D en bas de chaque paroi longue, côté intérieur, à fleur du bas.`,
-    `Pose les ${d.slats} lattes E sur les tasseaux en laissant ${st.gap} mm entre elles pour le drainage, et visse-les.`,
-    `Agrafe le film ou le géotextile contre les parois intérieures, sans couvrir le fond.`,
-    `Mets le bac en place sur un sol plat, ajoute une couche drainante (graviers ou billes d'argile) puis le terreau.`];
-  $('#steps').innerHTML=st1.map(s=>`<li>${esc(s)}</li>`).join('');
-  drawFront($('#frontSvg'),false);drawTop($('#topSvg'));drawFront($('#heroSvg'),true);
-  try{localStorage.setItem('jep-courant',JSON.stringify(st))}catch(e){}
+  $('#chutes').innerHTML=`<p class="small">${ch.length?'Chutes réutilisables (≥ 30 cm) : '+ch.map(fmt).join(', ')+'.':'Pas de chute de plus de 30 cm.'} ${r.free} ${plural(r.free,'planche reste intacte','planches restent intactes')} dans ton stock.${st.pose==='terrasse'?` ${Math.max(0,B.des-d.nFeet)} ${plural(Math.max(0,B.des-d.nFeet),'dé restant','dés restants')}.`:''}</p>`;
+  /* montage */
+  const id=k=>r.byKey[k]?r.byKey[k].id:'';
+  const rowsDesc=(()=>{const c={};d.rp.rows.forEach(x=>{const k=fmt(x.h);c[k]=(c[k]||0)+1});return Object.entries(c).map(([k,n])=>`${n} ${plural(n,'rang','rangs')} de ${k}`).join(' et ')})();
+  const A=r.groups.filter(g=>g.name.startsWith('Paroi longue')).map(g=>g.id),Bs=r.groups.filter(g=>g.name.startsWith('Paroi de bout')).map(g=>g.id);
+  const lst=a=>a.length>1?a.slice(0,-1).join(', ')+' et '+a[a.length-1]:a[0]||'';
+  const stp=[];
+  stp.push(`Passe un aimant sur chaque planche et retire ou enfonce les bouts de clous.${st.trim?` Recoupe ${num(st.trim)} cm à chaque bout : c'est là que les planches de palette sont souvent fendues ou trouées par les clous.`:''}`);
+  stp.push(`Coupe toutes les pièces en suivant le plan de découpe et numérote-les au crayon (A1, A2…). Mesure deux fois, coupe une fois.${r.rips?` Refends à la scie circulaire ou à la sauteuse les ${r.rips} pièces marquées ↓.`:''}`);
+  stp.push(`Prépare les 4 montants d'angle : pour chaque coin, visse une pièce ${id('C2')} sur le chant d'une pièce ${id('C1')}, en L, avec ${hw.perCorner} vis.`);
+  stp.push(`Monte une paroi longue à plat, face extérieure contre le sol : pose les pièces ${lst(A)} les unes au-dessus des autres (${rowsDesc}${d.rp.rip?', la refendue en haut':''}). Visse les montants d'angle côté ${id('C1')} contre la paroi, à ${fmt(d.t)} de chaque extrémité pour laisser la place aux parois de bout${d.m?`, puis ${d.m>1?'les montants intermédiaires':'le montant intermédiaire'} ${id('D')} centré${d.m>1?'s':''} à ${d.xs.map(fmt).join(', ')} du bord`:''}.${d.joints?' Les jonctions des planches tombent au milieu des montants intermédiaires.':''} Fais la deuxième paroi longue pareil.`);
+  stp.push(`Relie les deux parois longues avec les pièces ${lst(Bs)} : elles se placent entre les parois longues et se vissent dans les montants d'angle. Contrôle l'équerrage : les deux diagonales doivent être égales.`);
+  if(st.pose==='terrasse'){
+    if(r.byKey[Object.keys(r.byKey).find(k=>k[0]==='E')])stp.push(`Visse les tasseaux ${r.groups.filter(g=>g.name==='Tasseau de fond').map(g=>g.id).join(', ')} en bas des parois longues, côté intérieur, entre les montants, à fleur du bas.`);
+    if(r.lat)stp.push(`Pose les ${r.lat.n} lattes ${r.lat.id} sur les tasseaux, espacées d'environ ${r.lat.gap} mm pour le drainage, et visse-les.`);
+    stp.push(`Retourne le bac et visse un dé sous chaque coin${d.m?' et sous chaque montant intermédiaire':''} (${d.nFeet} pieds) : le fond ne touche plus la dalle et l'eau s'écoule.`);
+    stp.push(`Agrafe le feutre géotextile contre les parois intérieures et sur les lattes.`);
+    stp.push(`Mets le bac en place, ajoute une couche drainante (graviers ou billes d'argile) puis le terreau.`);
+  }else{
+    stp.push(`Prépare l'emplacement : enlève l'herbe, ameublis la terre et mets de niveau. En cas de taupes ou de campagnols, agrafe un grillage sous le bac.`);
+    stp.push(`Agrafe le feutre géotextile contre les parois intérieures, sans couvrir le fond : la terre du bac doit toucher le sol pour l'eau et les vers de terre.`);
+    stp.push(`Mets le bac en place et remplis-le : branches et carton au fond, puis compost et terreau.`);
+  }
+  $('#steps').innerHTML=stp.map(s=>`<li>${esc(s)}</li>`).join('');
+  $('#topCap').textContent='Vue de dessus (longueur × profondeur), '+(st.pose==='terrasse'?'fond à claire-voie':'sans fond');
+  drawAll();
+  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
 }
 function full(){stockUI();wwUI();syncDims();render()}
 
-const clamp=(k,v)=>{const lim={L:[40,200],W:[25,80],H:[15,90]}[k];return Math.min(lim[1],Math.max(lim[0],Math.round(+v||lim[0])))*10};
+const LIM={L:[40,240],W:[25,80],H:[15,90]};
+const clamp=(k,v)=>{const lim=LIM[k];return Math.min(lim[1],Math.max(lim[0],Math.round((+v||lim[0])*10)/10))*10};
 ['L','W','H'].forEach(k=>{
   $('#r'+k).addEventListener('input',e=>{st[k]=clamp(k,e.target.value);$('#n'+k).value=st[k]/10;render()});
   $('#n'+k).addEventListener('change',e=>{st[k]=clamp(k,e.target.value);$('#r'+k).value=st[k]/10;e.target.value=st[k]/10;render()});
 });
-$('#oWW').addEventListener('change',e=>{st.ww=+e.target.value;render()});
+$('#hsug').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;st.H=+b.dataset.h;syncDims();render()});
+$('#oWW').addEventListener('change',e=>{st.ww=e.target.value==='auto'?'auto':+e.target.value;render()});
+$('#oPose').addEventListener('change',e=>{st.pose=e.target.value;syncDims();render()});
+$('#oTrim').addEventListener('change',e=>{st.trim=+e.target.value;render()});
 $('#oGap').addEventListener('change',e=>{st.gap=+e.target.value;render()});
 $('#oKerf').addEventListener('change',e=>{st.kerf=+e.target.value;render()});
 $('#oLoss').addEventListener('change',e=>{st.loss=+e.target.value;render()});
-$('#oUnit').addEventListener('change',e=>{st.unit=e.target.value;render()});
 $('#stock').addEventListener('change',e=>{const el=e.target,i=+el.dataset.i,k=el.dataset.k;if(isNaN(i)||!k)return;const g=st.stock[i];
   if(k==='n')g.n=el.value;else if(k==='m')g.m=el.checked;else{g[k]=Math.max(0,Math.round(+el.value||0));if(k!=='q')g.m=true}
   stockUI();wwUI();render()});
 $('#stock').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;st.stock.splice(+b.dataset.del,1);full()});
-$('#addPal').addEventListener('click',()=>{palette().forEach(p=>{const g=st.stock.find(x=>!x.m&&x.l===p.l&&x.w===p.w&&x.t===p.t);if(g)g.q+=p.q;else st.stock.push(p)});full()});
-$('#addGrp').addEventListener('click',()=>{st.stock.push({n:'Planches mesurées',l:1000,w:90,t:18,q:4,m:true});full()});
-$('#reset3').addEventListener('click',()=>{st.stock=three();st.ww=0;full()});
+$('#addPal').addEventListener('click',()=>{palette().forEach(p=>{const g=st.stock.find(x=>!x.m&&x.k===p.k&&x.l===p.l&&x.w===p.w&&x.t===p.t);if(g)g.q+=p.q;else st.stock.push(p)});full()});
+$('#addGrp').addEventListener('click',()=>{st.stock.push({n:'Planches mesurées',l:1000,w:90,t:18,q:4,m:true,k:'planche'});full()});
+$('#reset3').addEventListener('click',()=>{st.stock=three();st.ww='auto';full()});
 
 const PK='jep-projets';
 const getP=()=>{try{return JSON.parse(localStorage.getItem(PK))||[]}catch(e){return []}};
 const setP=a=>{try{localStorage.setItem(PK,JSON.stringify(a));return true}catch(e){return false}};
-function projUI(){const a=getP();$('#pList').innerHTML=a.length?a.map((p,i)=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1"><b>${esc(p.name)}</b> <span class="small">${p.s.L/10} × ${p.s.W/10} × ${p.s.H/10} cm</span></span><button class="btn alt" style="min-height:40px" data-open="${i}" type="button">Ouvrir</button><button class="x" data-rm="${i}" type="button" aria-label="Supprimer le projet">×</button></div>`).join(''):'<p class="small" style="margin:0">Aucun projet enregistré.</p>'}
-$('#pName').value='Jardinière '+st.L/10+' × '+st.W/10+' × '+st.H/10;
-$('#pSave').addEventListener('click',()=>{const a=getP();a.unshift({name:$('#pName').value.trim()||'Jardinière',s:JSON.parse(JSON.stringify(st))});if(!setP(a))$('#pList').innerHTML='<p class="small">Sauvegarde impossible dans ce navigateur.</p>';else projUI()});
+function projUI(){const a=getP();$('#pList').innerHTML=a.length?a.map((p,i)=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1"><b>${esc(p.name)}</b> <span class="small">${num(p.s.L)} × ${num(p.s.W)} × ${num(p.s.H)} cm</span></span><button class="btn alt" style="min-height:40px" data-open="${i}" type="button">Ouvrir</button><button class="x" data-rm="${i}" type="button" aria-label="Supprimer le projet">×</button></div>`).join(''):'<p class="small" style="margin:0">Aucun projet enregistré.</p>'}
+$('#pName').value='Jardinière '+num(st.L)+' × '+num(st.W)+' × '+num(st.H);
+$('#pSave').addEventListener('click',()=>{const a=getP();a.unshift({name:$('#pName').value.trim()||'Jardinière',s:clone(st)});if(!setP(a))$('#pList').innerHTML='<p class="small">Sauvegarde impossible dans ce navigateur.</p>';else projUI()});
 $('#pList').addEventListener('click',e=>{const o=e.target.closest('[data-open]'),x=e.target.closest('[data-rm]'),a=getP();
-  if(o){st={...st,...a[+o.dataset.open].s};full();$('#pName').value=a[+o.dataset.open].name}
+  if(o){st=norm(a[+o.dataset.open].s);full();$('#pName').value=a[+o.dataset.open].name}
   if(x){a.splice(+x.dataset.rm,1);setP(a);projUI()}});
 
 $('#newsForm').addEventListener('submit',e=>{e.preventDefault();$('#newsMsg').textContent="Merci ! (Prototype : l'inscription n'est pas encore reliée à un outil d'e-mails.)"});
@@ -593,10 +766,10 @@ $('#newsForm').addEventListener('submit',e=>{e.preventDefault();$('#newsMsg').te
 const views=['accueil','configurateur','scie-sabre'];
 function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'accueil';
   document.querySelectorAll('[data-view]').forEach(m=>m.hidden=m.dataset.view!==v);
-  document.querySelectorAll('header nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(v==='scie-sabre'?'scie-sabre':v)?'page':'false'));
+  document.querySelectorAll('header nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
   render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
-const ro=new ResizeObserver(()=>{drawFront($('#frontSvg'),false);drawTop($('#topSvg'));drawFront($('#heroSvg'),true)});
+const ro=new ResizeObserver(drawAll);
 ['#frontSvg','#topSvg','#heroSvg'].forEach(s=>ro.observe($(s)));
 stockUI();wwUI();syncDims();projUI();route();
 }
