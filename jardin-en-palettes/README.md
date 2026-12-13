@@ -26,6 +26,14 @@ Scripts communs : `assets/site.js` (lettre d'information, mesure d'audience, mod
 - `.htaccess` : HTTPS, 404, cache, en-tête `noindex` provisoire.
 - `sw.js` + `manifest.webmanifest` : application installable et utilisable hors connexion. Changer `VERSION` dans `sw.js` à chaque mise à jour de `assets/`.
 
+## En ligne (provisoire)
+
+https://alive-teal-lyrebird-75.hostingersite.com/ (sous-domaine gratuit Hostinger, non indexé). Domaine et commande dans `hostinger.json`.
+
+Mettre à jour : `NODE_USE_ENV_PROXY=1 node jardin-en-palettes/deploy-hostinger.mjs` (jeton API Hostinger injecté par le proxy en session cloud, sinon `HOSTINGER_API_TOKEN`). Le déploiement par archive vide `public_html` : le script récupère d'abord `data/` et `api/config.php` sur le serveur et les remet dans l'archive. Ne jamais déployer autrement sans les sauvegarder.
+
+`api/config.php` est sur le serveur seulement (clés de `stats.php` et `abonnes.php`, à lire dans le gestionnaire de fichiers Hostinger).
+
 ## Ouverture publique (le jour du vrai domaine)
 
 1. Remplacer `noindex, nofollow` par `index, follow` dans toutes les pages, retirer le bloc `X-Robots-Tag` de `.htaccess`, remplacer `robots.txt` (modèle dans le fichier).
