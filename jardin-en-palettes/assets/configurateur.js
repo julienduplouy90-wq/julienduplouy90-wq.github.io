@@ -252,7 +252,7 @@ let HERO=null,LAST={cost:0,newWood:0};
 const shareText=()=>LAST.newWood>0?`Mon bac en palettes : ${eur(LAST.cost)} de fournitures au lieu d'environ ${eur(Math.round(LAST.newWood+LAST.cost))} en bois neuf. Calculé avec mes propres planches :`:'Mon bac en palettes, calculé avec mes propres planches :';
 function evalWith(over,copies=1){const save=st;st={...st,...over};try{const B=getBoards(),d=design(B);return {B,d,r:pack(B,d,copies)}}finally{st=save}}
 function drawAll(){
-  drawFront($('#frontSvg'),false);drawTop($('#topSvg'));
+  drawFront($('#frontSvg'),false);drawTop($('#topSvg'));draw3D();
 }
 
 /* ---------- interface ---------- */
@@ -478,7 +478,150 @@ function inverse(){
 $('#invBtn').addEventListener('click',()=>{jepStat('inverse');const box=$('#inv');box.innerHTML='<p class="small">Calcul en cours…</p>';setTimeout(()=>{box.innerHTML=inverse()},30)});
 $('#inv').addEventListener('click',e=>{const b=e.target.closest('[data-inv]');if(!b)return;const p=INV[+b.dataset.inv];Object.assign(st,{L:p.L,W:p.W,H:p.H,pose:p.pose});$('#pName').value=p.n+' '+num(st.L)+' × '+num(st.W)+' × '+num(st.H);full();$('#plan').scrollIntoView({behavior:'smooth'})});
 
+
+/* ---------- vue 3D et montage animé ----------
+   Le bac est modélisé en boîtes (une par pièce), projeté en perspective cavalière tournante et dessiné
+   du plus loin au plus proche. Chaque étape ajoute les pièces d'un geste de montage ; les pièces de
+   l'étape en cours prennent la couleur de leur repère (A, B, C…) comme dans la liste des pièces. */
+const V3={yaw:-0.45,el:0.5,stage:-1,play:null};
+function model3D(){
+  if(!CTX)return null;
+  const {d,r}=CTX,L=st.L,W=st.W,H=st.H,t=d.t,tp=d.tp,wp=d.wp,wp2=Math.max(20,d.wp2);
+  const terr=st.pose==='terrasse',zb=terr?78:0,col=k=>(r.byKey[k]||{}).col||'#ccc',lab=k=>(r.byKey[k]||{}).id||'';
+  const S=[];const add=(si,k,x0,x1,y0,y1,z0,z1)=>{(S[si]=S[si]||[]).push({k,c:col(k),id:lab(k),b:[x0,x1,y0,y1,z0,z1]})};
+  const cap=[];
+  cap.push(`Les 4 montants d'angle en L (${lab('C1')} + ${lab('C2')})`);
+  [[t,t+wp,0],[L-t-wp,L-t,1]].forEach(([a,b,right])=>[[t,t+tp],[W-t-tp,W-t]].forEach(([y0,y1],back)=>{
+    add(0,'C1',a,b,y0,y1,zb,zb+H);
+    const cx=right?[L-t-tp,L-t]:[t,t+tp],cy=back?[W-t-tp-wp2,W-t-tp]:[t+tp,t+tp+wp2];
+    add(0,'C2',cx[0],cx[1],cy[0],cy[1],zb,zb+H);
+  }));
+  const walls=(si,y0,y1)=>{let z=zb;d.rp.rows.forEach(rw=>{(rw.segs||[[0,L]]).forEach(([a,b])=>add(si,'A'+Math.round(b-a)+'-'+rw.h,a,b,y0,y1,z,z+rw.h-1));z+=rw.h});d.xs.forEach(x=>add(si,'D',x-wp/2,x+wp/2,y0<1?t:W-t-tp,y0<1?t+tp:W-t,zb,zb+H))};
+  cap.push(`Première paroi longue vissée sur les montants${d.m?` (et ${d.m} montant${d.m>1?'s':''} intermédiaire${d.m>1?'s':''} ${lab('D')})`:''}`);walls(1,0,t);
+  cap.push('Seconde paroi longue');walls(2,W-t,W);
+  cap.push(`Parois de bout ${[...new Set(d.rp.rows.map(rw=>lab('B'+rw.h)))].join(', ')}, entre les parois longues`);
+  {let z=zb;d.rp.rows.forEach(rw=>{add(3,'B'+rw.h,0,t,t,W-t,z,z+rw.h-1);add(3,'B'+rw.h,L-t,L,t,W-t,z,z+rw.h-1);z+=rw.h})}
+  let si=4;
+  if(terr){
+    const th=100;
+    cap.push('Fond : tasseaux puis lattes espacées pour le drainage');
+    d.bays.forEach(([a,b],i)=>{if(b-a>50){const k='E'+Math.round(b-a);add(si,k,a,b,t,t+t,zb,zb+th);add(si,k,a,b,W-2*t,W-t,zb,zb+th)}
+      if(r.lat&&r.lat.per[i]){const g=r.lat.gaps[i],w=r.lat.w;for(let n=0;n<r.lat.per[i];n++){const x=a+g+n*(w+g);add(si,'F',x,x+w,t,W-t,zb+th,zb+th+t)}}});
+    si++;cap.push(`${d.nFeet} pieds en dés de palette`);
+    [0,L-100,...d.xs.map(x=>x-50)].forEach(x=>[[0,145],[W-145,W]].forEach(([y0,y1])=>add(si,'G',x,x+100,y0,y1,0,78)));si++;
+  }
+  cap.push('Rempli et planté');S[si]=S[si]||[];
+  return {S,cap,L,W,H:H+zb,soil:{x0:t,x1:L-t,y0:t,y1:W-t,z:zb+H-30}};
+}
+function draw3D(){
+  const svg=$('#svg3d');if(!svg)return;const Wp=svg.clientWidth,Hp=svg.clientHeight,M=model3D();if(!Wp||!Hp||!M)return;
+  const sig=[st.L,st.W,st.H,st.pose].join();if(sig!==V3.sig&&!V3.play){V3.stage=-1;V3.sig=sig}
+  const n=M.S.length;if(V3.stage<0||V3.stage>=n)V3.stage=n-1;
+  const sl=$('#s3d');sl.max=n-1;sl.value=V3.stage;$('#c3d').textContent=`Étape ${V3.stage+1} sur ${n} : ${M.cap[V3.stage]}`;
+  const ca=Math.cos(V3.yaw),sa=Math.sin(V3.yaw),se=Math.sin(V3.el),ce=Math.cos(V3.el),cx=M.L/2,cy=M.W/2;
+  const P=(x,y,z)=>{const X=x-cx,Y=y-cy,u=X*ca+Y*sa,v=-X*sa+Y*ca;return [u,-v*se-z*ce,v]};
+  /* cadrage sur le bac entier (stable d'une étape à l'autre) */
+  let bx=[1e9,-1e9],by=[1e9,-1e9];
+  [0,M.L].forEach(x=>[0,M.W].forEach(y=>[0,M.H+(V3.stage===n-1?380:0)].forEach(z=>{const q=P(x,y,z);bx=[Math.min(bx[0],q[0]),Math.max(bx[1],q[0])];by=[Math.min(by[0],q[1]),Math.max(by[1],q[1])]})));
+  const sc=Math.min((Wp-24)/(bx[1]-bx[0]),(Hp-24)/(by[1]-by[0])),ox=(Wp-(bx[1]-bx[0])*sc)/2-bx[0]*sc,oy=(Hp-(by[1]-by[0])*sc)/2-by[0]*sc;
+  const S2=(x,y,z)=>{const q=P(x,y,z);return [ox+q[0]*sc,oy+q[1]*sc,q[2]]};
+  const items=[];
+  M.S.forEach((g,i)=>{if(i>V3.stage)return;g.forEach(p=>items.push({...p,cur:i===V3.stage&&V3.stage<n-1}))});
+  const fin=V3.stage===n-1;
+  const box=it=>{const [x0,x1,y0,y1,z0,z1]=it.b,f=it.cur?it.c:'var(--wood)';
+    const fc=[ // [normale x,y], sommets
+      [[0,-1],[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]]],[[0,1],[[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]]],
+      [[-1,0],[[x0,y0,z0],[x0,y1,z0],[x0,y1,z1],[x0,y0,z1]]],[[1,0],[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]]]];
+    let o='';
+    fc.forEach(([[nx,ny],pts])=>{const nv=-nx*sa+ny*ca;if(nv>=-1e-6)return;const shade=nx?22:8;
+      o+=`<polygon points="${pts.map(q=>S2(...q).slice(0,2).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="color-mix(in srgb,${f} ${100-shade}%,#000)"/>`});
+    o+=`<polygon points="${[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]].map(q=>S2(...q).slice(0,2).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="color-mix(in srgb,${f} 88%,#fff)"/>`;
+    return o};
+  const depth=it=>{const [x0,x1,y0,y1,z0,z1]=it.b;return S2((x0+x1)/2,(y0+y1)/2,(z0+z1)/2)[2]};
+  if(fin){const s=M.soil;items.push({soil:true,b:[s.x0,s.x1,s.y0,s.y1,s.z-2,s.z]});
+    let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+    const nx=Math.max(2,Math.round((s.x1-s.x0)/320)),ny=Math.max(1,Math.round((s.y1-s.y0)/320));
+    for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)items.push({plant:true,h:220+rnd()*160,tom:(i+j)%2===0,b:[s.x0+(i+.5)*(s.x1-s.x0)/nx,0,s.y0+(j+.5)*(s.y1-s.y0)/ny,0,s.z,s.z]});}
+  const dp=it=>it.plant?S2(it.b[0],it.b[2],it.b[4])[2]:depth(it);
+  items.sort((a,b)=>dp(b)-dp(a));
+  let o='';
+  items.forEach(it=>{
+    if(it.soil){const [x0,x1,y0,y1,,z]=it.b;o+=`<polygon points="${[[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]].map(q=>S2(...q).slice(0,2).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="#6b4a2e"/>`;return}
+    if(it.plant){const [x,y]=S2(it.b[0],it.b[2],it.b[4]),h=it.h*sc,lw=Math.max(5,90*sc);
+      o+=`<path d="M${x} ${y} q${-lw*.2} ${-h*.5} ${lw*.1} ${-h}" stroke="var(--leaf)" stroke-width="${Math.max(1.5,14*sc)}" fill="none"/>`;
+      for(let k=0;k<4;k++){const ly=y-h*(.25+k*.2),dir=k%2?1:-1;o+=`<ellipse cx="${x+dir*lw*.55}" cy="${ly}" rx="${lw*.7}" ry="${lw*.3}" transform="rotate(${dir*-25} ${x+dir*lw*.55} ${ly})" fill="color-mix(in srgb,var(--leaf) 55%,var(--soft))" stroke="var(--leaf)"/>`}
+      if(it.tom)o+=`<circle cx="${x+lw*.3}" cy="${y-h*.55}" r="${Math.max(3,40*sc)}" fill="#d6452b"/>`;return}
+    o+=`<g stroke="var(--ink)" stroke-width="${it.cur?1.4:.9}" stroke-linejoin="round"${!fin&&!it.cur?' opacity=".32"':''}>${box(it)}</g>`;
+  });
+  /* étiquettes des repères de l'étape en cours */
+  const seen=new Set();items.filter(i=>i.cur).forEach(it=>{if(seen.has(it.id))return;seen.add(it.id);const [x0,x1,y0,y1,,z1]=it.b,[x,y]=S2((x0+x1)/2,(y0+y1)/2,z1);
+    o+=`<g><circle cx="${x}" cy="${y-12}" r="11" fill="${it.c}" stroke="var(--ink)" stroke-width="1.5"/><text x="${x}" y="${y-7.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1b1b" style="font-family:Archivo,sans-serif;stroke:none">${it.id}</text></g>`});
+  svg.innerHTML=o;
+  svg.setAttribute('aria-label',`Vue 3D de la jardinière, ${$('#c3d').textContent}`);
+}
+function init3D(){
+  const svg=$('#svg3d');if(!svg)return;
+  let drag=null;
+  svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:V3.yaw,el:V3.el};svg.setPointerCapture(e.pointerId)});
+  svg.addEventListener('pointermove',e=>{if(!drag)return;V3.yaw=drag.yaw+(e.clientX-drag.x)*.01;V3.el=Math.min(1.25,Math.max(.12,drag.el+(e.clientY-drag.y)*.006));draw3D()});
+  ['pointerup','pointercancel'].forEach(t=>svg.addEventListener(t,()=>drag=null));
+  svg.addEventListener('keydown',e=>{const k={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.08],ArrowDown:[0,.08]}[e.key];if(!k)return;e.preventDefault();V3.yaw+=k[0];V3.el=Math.min(1.25,Math.max(.12,V3.el+k[1]));draw3D()});
+  const stop=()=>{clearInterval(V3.play);V3.play=null;$('#p3d').textContent='▶ Voir le montage'};
+  $('#s3d').addEventListener('input',e=>{stop();V3.stage=+e.target.value;draw3D()});
+  $('#b3dPrev').addEventListener('click',()=>{stop();V3.stage=Math.max(0,V3.stage-1);draw3D()});
+  $('#b3dNext').addEventListener('click',()=>{stop();V3.stage=Math.min(+$('#s3d').max,V3.stage+1);draw3D()});
+  $('#p3d').addEventListener('click',()=>{if(V3.play)return stop();jepStat('montage3d');V3.stage=0;draw3D();$('#p3d').textContent='❚❚ Pause';
+    V3.play=setInterval(()=>{if(V3.stage>=+$('#s3d').max)return stop();V3.stage++;draw3D()},1400)});
+}
+
+/* ---------- mode atelier ----------
+   Plein écran, gros caractères : une planche par écran (coupes à cocher), puis une étape de montage par écran.
+   L'avancement est gardé dans le navigateur pour ce projet (mêmes dimensions et même stock). */
+const AK='jep-atelier';
+const AT={i:0,lock:null};
+const atSig=()=>{const x=JSON.stringify([st.L,st.W,st.H,st.pose,st.trim,st.kerf,st.loss,st.ww,st.gap,st.stock.map(g=>[g.l,g.w,g.t,g.q])]);let h=0;for(let i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))|0;return 'p'+(h>>>0).toString(36)};
+const atGet=()=>{try{return (JSON.parse(localStorage.getItem(AK))||{})[atSig()]||{done:[],i:0}}catch(e){return {done:[],i:0}}};
+const atSet=v=>{try{const all=JSON.parse(localStorage.getItem(AK))||{};all[atSig()]=v;const ks=Object.keys(all);if(ks.length>20)delete all[ks[0]];localStorage.setItem(AK,JSON.stringify(all))}catch(e){}};
+function atCards(){
+  const {r}=CTX,cards=[];
+  r.used.forEach((b,i)=>{const g=st.stock[b.gi];cards.push({kind:'cut',title:`Planche ${i+1} sur ${r.used.length}`,sub:`${g.n} · ${fmt(b.raw)} × ${b.w} × ${b.t} mm`,b})});
+  [...document.querySelectorAll('#steps li')].forEach((li,i,a)=>cards.push({kind:'step',title:`Montage, étape ${i+1} sur ${a.length}`,text:li.textContent}));
+  return cards;
+}
+function atRender(){
+  const box=$('#atelier');if(box.hidden||!CTX)return;
+  const cards=atCards(),sv=atGet();AT.i=Math.min(Math.max(0,AT.i),cards.length-1);sv.i=AT.i;atSet(sv);
+  const c=cards[AT.i],done=new Set(sv.done);
+  const nCuts=CTX.r.used.reduce((n,b)=>n+b.cuts.length,0),nDone=CTX.r.used.reduce((n,b)=>n+b.cuts.filter(x=>done.has(x.lab)).length,0);
+  $('#atProg').textContent=`${nDone} / ${nCuts} pièces coupées`;
+  $('#atBar').style.width=(nCuts?nDone/nCuts*100:0)+'%';
+  let h=`<p class="at-k">${esc(c.title)}</p>`;
+  if(c.kind==='cut'){
+    const b=c.b;let off=st.trim;
+    h+=`<p class="at-sub">${esc(c.sub)}</p><div class="bar at-board">${b.cuts.map(x=>`<span style="width:${x.len/b.l*100}%;background:${x.col}">${x.lab}</span>`).join('')}</div>`;
+    h+=`<ol class="at-cuts">${b.cuts.map((x,j)=>{const from=off;off+=x.len+st.kerf;return `<li><label><input type="checkbox" data-lab="${x.lab}"${done.has(x.lab)?' checked':''}><span><b>${x.lab}</b> ${fmt(x.len)}${x.ripTo?` <em>↓ refendre à ${fmt(x.ripTo)}</em>`:''}<small>${esc(x.name)}${j===0&&st.trim?` · recoupe d'abord ${num(st.trim)} cm au bout`:''} · trait à ${fmt(from+x.len)} du bout</small></span></label></li>`}).join('')}</ol>`;
+    h+=`<p class="at-sub">Coche chaque pièce une fois coupée et numérotée au crayon.</p>`;
+  }else h+=`<p class="at-step">${esc(c.text)}</p>`;
+  $('#atBody').innerHTML=h;
+  $('#atPrev').disabled=AT.i===0;$('#atNext').textContent=AT.i===cards.length-1?'Terminé ✓':'Suivant ›';
+  $('#atPos').textContent=`${AT.i+1} / ${cards.length}`;
+}
+async function atOpen(){
+  const box=$('#atelier');box.hidden=false;document.body.style.overflow='hidden';AT.i=atGet().i||0;atRender();$('#atClose').focus();jepStat('atelier');
+  try{if('wakeLock' in navigator)AT.lock=await navigator.wakeLock.request('screen')}catch(e){}
+}
+function atClose(){$('#atelier').hidden=true;document.body.style.overflow='';try{AT.lock&&AT.lock.release()}catch(e){}AT.lock=null;$('#atBtn').focus()}
+function initAtelier(){
+  $('#atBtn').addEventListener('click',atOpen);$('#atClose').addEventListener('click',atClose);
+  $('#atPrev').addEventListener('click',()=>{AT.i--;atRender()});
+  $('#atNext').addEventListener('click',()=>{if(AT.i>=atCards().length-1)return atClose();AT.i++;atRender()});
+  $('#atBody').addEventListener('change',e=>{const lab=e.target.dataset.lab;if(!lab)return;const sv=atGet(),set=new Set(sv.done);e.target.checked?set.add(lab):set.delete(lab);sv.done=[...set];atSet(sv);atRender()});
+  $('#atReset').addEventListener('click',()=>{if(confirm('Tout décocher et revenir à la première planche ?')){atSet({done:[],i:0});AT.i=0;atRender()}});
+  document.addEventListener('keydown',e=>{if($('#atelier').hidden)return;if(e.key==='Escape')atClose();if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')$('#atNext').click();if(e.key==='ArrowLeft'&&AT.i>0)$('#atPrev').click()});
+  let sx=null;$('#atBody').addEventListener('pointerdown',e=>sx=e.clientX);$('#atBody').addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>70){if(dx<0)$('#atNext').click();else if(AT.i>0)$('#atPrev').click()}});
+  document.addEventListener('visibilitychange',async()=>{if(!$('#atelier').hidden&&document.visibilityState==='visible'&&'wakeLock' in navigator){try{AT.lock=await navigator.wakeLock.request('screen')}catch(e){}}});
+}
 const ro=new ResizeObserver(drawAll);
-['#frontSvg','#topSvg'].forEach(s=>ro.observe($(s)));
+['#frontSvg','#topSvg','#svg3d'].forEach(s=>ro.observe($(s)));init3D();initAtelier();
 stockUI();wwUI();syncDims();projUI();render();
 }
