@@ -11,6 +11,12 @@
     try{navigator.sendBeacon(R+'api/stat.php',body)}catch(e){}
   };
   document.addEventListener('DOMContentLoaded',()=>{
+    /* Sur téléphone, seules les premières sections restent ouvertes : la page tient en quelques écrans. */
+    const secs=document.querySelectorAll('details.sec');
+    if(matchMedia('(max-width:700px)').matches)secs.forEach(d=>{if(!d.hasAttribute('data-open'))d.open=false});
+    const openHash=()=>{try{const t=location.hash&&document.querySelector(location.hash);const d=t&&(t.matches('details.sec')?t:t.querySelector('details.sec')||t.closest('details.sec'));if(d){d.open=true;t.scrollIntoView()}}catch(e){}};
+    window.addEventListener('hashchange',openHash);openHash();
+    window.addEventListener('beforeprint',()=>secs.forEach(d=>d.open=true));
     jepStat('vue');
     /* Arrivées depuis YouTube : lien de description en ?ref=yt, ou référent youtube.com / youtu.be. Une fois par session. */
     try{

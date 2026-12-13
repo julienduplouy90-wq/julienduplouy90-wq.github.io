@@ -42,12 +42,12 @@
 .art .meta{color:var(--mut);font-size:15px;margin-bottom:18px}
 .art p,.art li{font-size:17px}
 .art h2{margin-top:36px}
-.ph{margin:24px 0;border:2px dashed var(--pen);border-radius:3px;background:var(--soft);padding:18px;display:grid;gap:4px;min-height:150px;align-content:center;justify-items:center;text-align:center}
+.ph{margin:24px 0;border:1px dashed var(--line);border-radius:14px;background:var(--soft);padding:18px;display:grid;gap:4px;min-height:150px;align-content:center;justify-items:center;text-align:center}
 .ph b{font-size:15px}.ph span{font-size:14px;color:var(--mut);max-width:32em}
-.tip{background:var(--soft);border-left:5px solid var(--hl);padding:14px 18px;margin:20px 0}
+.tip{background:var(--soft);border-left:3px solid var(--acc);border-radius:0 10px 10px 0;padding:14px 18px;margin:20px 0}
 details{border-bottom:1px solid var(--line);padding:12px 0}
 summary{cursor:pointer;font-weight:600;font-size:17px;min-height:32px}
-.cta{border:2px solid var(--ink);background:var(--soft);border-radius:3px;padding:24px;margin-top:36px;box-shadow:6px 6px 0 var(--hl)}
+.cta{border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:24px;margin-top:36px;box-shadow:none}
 .cta .btn{margin-top:8px}
 </style>
 <article class="band"><div class="art">
@@ -138,13 +138,13 @@ summary{cursor:pointer;font-weight:600;font-size:17px;min-height:32px}
 </div></article>
 
 <section class="band news"><div class="wrap">
-  <div><h2>Reçois les prochains plans dès leur sortie</h2><p class="hand" style="margin:0">Un mail quand un plan sort. C'est tout.</p></div>
+  <div><h2>Les prochains plans par mail</h2><p class="small" style="margin:0">Un mail quand un plan sort. C'est tout.</p></div>
   <form id="newsForm" action="../../api/inscription.php" method="post" novalidate>
-    <label for="newsMail" class="small" style="flex-basis:100%">Ton adresse e-mail</label>
+    <label for="newsMail" class="sr">Ton adresse e-mail</label>
     <input id="newsMail" name="email" type="email" required autocomplete="email" placeholder="prenom@exemple.fr">
     <input name="site_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
     <button class="btn" type="submit">Je m'inscris</button>
-    <p class="small" style="flex-basis:100%;margin:0">Tu recevras un mail pour confirmer. Un lien de désinscription figure dans chaque envoi. <a href="../../confidentialite/">Ce qu'on fait de ton adresse</a>.</p>
+    <p class="small" style="flex-basis:100%;margin:0">Confirmation par mail, désinscription en un clic. <a href="../../confidentialite/">Confidentialité</a></p>
     <p id="newsMsg" aria-live="polite"></p>
   </form>
 </div></section>

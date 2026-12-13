@@ -20,7 +20,9 @@ En-tête, pied de page et balises `<head>` sont recopiés dans chaque page : une
 Styles communs : `assets/site.css` (polices hébergées sur le site dans `assets/fonts/`, couleurs de secours pour les navigateurs sans `light-dark()`).
 Scripts communs : `assets/site.js` (lettre d'information, mesure d'audience, mode hors ligne).
 
-Configurateur : vue 3D avec montage pièce par pièce (glisser pour tourner, bouton lecture) et « Mode atelier » plein écran pour suivre la découpe au téléphone (cases cochées gardées dans le navigateur, écran maintenu allumé).
+Principe de design : l'expérience d'abord. Fond uni, un seul accent vert, bordures fines. Sur téléphone, les pages font au moins 25 % de moins que sur ordinateur : les sections secondaires sont des `<details class="sec">`, ouvertes sur ordinateur et repliées sur téléphone par `assets/site.js` (sauf `data-open`). Un lien vers une ancre ouvre la section visée, et toutes s'ouvrent à l'impression.
+
+Configurateur : parcours en 3 étapes (la jardinière, puis un compteur de palettes Europe, puis le plan). Les planches non standard, le tampon des palettes, la recherche « que construire » et les réglages de coupe sont repliés. Vue 3D avec montage pièce par pièce (glisser pour tourner, bouton lecture) et « Mode atelier » plein écran pour suivre la découpe au téléphone (cases cochées gardées dans le navigateur, écran maintenu allumé).
 
 Vidéos YouTube : voir `YOUTUBE.md` (quelle vidéo renvoie vers quelle page, modèle de description, lien `?ref=yt` compté comme arrivée « youtube » dans les statistiques).
 

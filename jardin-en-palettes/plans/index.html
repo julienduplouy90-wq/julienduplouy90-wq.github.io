@@ -37,16 +37,17 @@
 <main id="contenu">
 <style>
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.card{display:grid;grid-template-rows:auto 1fr auto;border:2px solid var(--ink);border-radius:3px;background:var(--soft);text-decoration:none;color:inherit;overflow:hidden}
-.card svg{display:block;width:100%;height:150px;background:var(--bg);border-bottom:2px solid var(--ink)}
+.card{display:grid;grid-template-rows:auto 1fr auto;border:1px solid var(--line);border-radius:14px;background:var(--soft);text-decoration:none;color:inherit;overflow:hidden}
+.card svg{display:block;width:100%;height:150px;background:var(--bg);border-bottom:1px solid var(--line)}
 .card div{padding:14px 16px}.card h2{font-size:22px;margin:0 0 6px}.card p{margin:0;color:var(--mut);font-size:15px}
 .card span{padding:0 16px 14px;font-weight:600}
-a.card:hover{box-shadow:6px 6px 0 var(--hl);transform:translate(-2px,-2px)}
-.tag{display:inline-block;font-size:12px;line-height:1.6;font-weight:700;background:var(--hl);color:#1b1b1b;padding:1px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+a.card:hover{border-color:var(--acc)}
+@media(max-width:600px){.card{grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto}.card svg{grid-row:1/3;height:100%;min-height:96px;border-bottom:0;border-right:1px solid var(--line)}.card div{padding:12px 14px 2px}.card h2{font-size:18px}.card p{display:none}.card span{padding:0 14px 12px;font-size:15px}}
+.tag{display:inline-block;font-size:12px;line-height:1.6;font-weight:700;background:var(--accs);color:var(--acc);padding:1px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
 </style>
 <section class="band"><div class="wrap">
   <h1>Les plans</h1>
-  <p class="hand" style="margin:-6px 0 22px">Des projets en bois de palette, pensés pour des planches de 1,20 m.</p>
+  <p class="lead">Des projets en bois de palette, pensés pour des planches de 1,20 m.</p>
   <div class="cards">
     <a class="card" href="../configurateur/"><svg viewBox="0 0 300 150" aria-hidden="true"><g stroke="currentColor" stroke-width="2"><rect x="60" y="60" width="180" height="22" fill="var(--wood)"/><rect x="60" y="82" width="180" height="22" fill="var(--wood2)"/><rect x="60" y="104" width="180" height="22" fill="var(--wood)"/></g><g stroke="var(--leaf)" stroke-width="2.5" fill="none"><path d="M100 60q-4-25 2-40M150 60q4-30-2-45M200 60q-3-22 3-35"/></g></svg><div><h2>Jardinière sur mesure <span class="tag">calculée</span></h2><p>Avec ou sans fond, toutes dimensions, calculée sur ton propre stock de planches.</p></div><span>Ouvrir le configurateur →</span></a>
     <a class="card" href="composteur/"><svg viewBox="0 0 300 150" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="var(--wood2)"><rect x="40" y="50" width="10" height="80"/><rect x="50" y="50" width="60" height="80" fill="var(--wood)"/><rect x="110" y="50" width="10" height="80"/><rect x="120" y="50" width="60" height="80" fill="var(--wood)"/><rect x="180" y="50" width="10" height="80"/><rect x="190" y="50" width="60" height="80" fill="var(--wood)"/><rect x="250" y="50" width="10" height="80"/></g><path d="M60 120q20-30 40 0M130 120q20-35 40 0" fill="#6b4a2e"/></svg><div><h2>Composteur 1 à 4 bacs <span class="tag">calculé</span></h2><p>Palettes entières et équerres : le projet le plus simple, prêt en une heure ou deux.</p></div><span>Calculer mon composteur →</span></a>
@@ -56,13 +57,13 @@ a.card:hover{box-shadow:6px 6px 0 var(--hl);transform:translate(-2px,-2px)}
   <p class="small" style="margin-top:24px">Bientôt : bac surélevé à hauteur de taille, banc de jardin, abri à bois. Inscris-toi plus bas pour être prévenu.</p>
 </div></section>
 <section class="band news"><div class="wrap">
-  <div><h2>Reçois les prochains plans dès leur sortie</h2><p class="hand" style="margin:0">Un mail quand un plan sort. C'est tout.</p></div>
+  <div><h2>Les prochains plans par mail</h2><p class="small" style="margin:0">Un mail quand un plan sort. C'est tout.</p></div>
   <form id="newsForm" action="../api/inscription.php" method="post" novalidate>
-    <label for="newsMail" class="small" style="flex-basis:100%">Ton adresse e-mail</label>
+    <label for="newsMail" class="sr">Ton adresse e-mail</label>
     <input id="newsMail" name="email" type="email" required autocomplete="email" placeholder="prenom@exemple.fr">
     <input name="site_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
     <button class="btn" type="submit">Je m'inscris</button>
-    <p class="small" style="flex-basis:100%;margin:0">Tu recevras un mail pour confirmer. Un lien de désinscription figure dans chaque envoi. <a href="../confidentialite/">Ce qu'on fait de ton adresse</a>.</p>
+    <p class="small" style="flex-basis:100%;margin:0">Confirmation par mail, désinscription en un clic. <a href="../confidentialite/">Confidentialité</a></p>
     <p id="newsMsg" aria-live="polite"></p>
   </form>
 </div></section>

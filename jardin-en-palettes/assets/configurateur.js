@@ -226,7 +226,7 @@ function drawFront(svg,plants){
     o+=`<line x1="${xd}" x2="${xd}" y1="${y0}" y2="${y0+bh}" stroke="var(--pen)"/><line x1="${xd-6}" x2="${xd+6}" y1="${y0}" y2="${y0}" stroke="var(--pen)"/><line x1="${xd-6}" x2="${xd+6}" y1="${y0+bh}" y2="${y0+bh}" stroke="var(--pen)"/>`;
     o+=`<text x="${xd+8}" y="${y0+bh/2+5}" font-size="18" fill="var(--pen)">${fmt(st.H)}</text>`;
   }
-  svg.innerHTML=`<style>text{paint-order:stroke;stroke:var(--soft);stroke-width:4px;font-family:Kalam,cursive}</style>`+o;
+  svg.innerHTML=`<style>text{paint-order:stroke;stroke:var(--soft);stroke-width:4px;font-family:Archivo,sans-serif}</style>`+o;
 }
 function drawTop(svg){
   const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H||!CTX)return;
@@ -246,7 +246,7 @@ function drawTop(svg){
   d.xs.forEach(x=>{o+=R(x-wp/2,T,wp,tp)+R(x-wp/2,Wd-T-tp,wp,tp)});
   if(terre)o+=`<text x="${x0+bw/2}" y="${y0+bh/2+6}" text-anchor="middle" font-size="${Math.min(17,Math.max(11,bw/14))}" fill="var(--ink)">sans fond</text>`;
   o+=`<text x="${x0+bw+8}" y="${y0+bh/2+5}" font-size="18" fill="var(--pen)">${fmt(st.W)}</text>`;
-  svg.innerHTML=`<style>text{paint-order:stroke;stroke:var(--soft);stroke-width:4px;font-family:Kalam,cursive}</style>`+o;
+  svg.innerHTML=`<style>text{paint-order:stroke;stroke:var(--soft);stroke-width:4px;font-family:Archivo,sans-serif}</style>`+o;
 }
 let HERO=null,LAST={cost:0,newWood:0};
 const shareText=()=>LAST.newWood>0?`Mon bac en palettes : ${eur(LAST.cost)} de fournitures au lieu d'environ ${eur(Math.round(LAST.newWood+LAST.cost))} en bois neuf. Calculé avec mes propres planches :`:'Mon bac en palettes, calculé avec mes propres planches :';
@@ -258,34 +258,38 @@ function drawAll(){
 /* ---------- interface ---------- */
 function stockUI(){
   const F=(lab,i,k,val,min,aria)=>`<label class="f"><span>${lab}</span><input type="number" id="s${i}${k}" data-i="${i}" data-k="${k}" value="${esc(val)}" min="${min}" aria-label="${aria}"></label>`;
-  $('#stock').innerHTML=st.stock.map((g,i)=>`<div class="srow"><input class="nm" type="text" id="s${i}n" data-i="${i}" data-k="n" value="${esc(g.n)}" aria-label="Nom du groupe">${F('Long. mm',i,'l',g.l,isDe(g)?50:100,'Longueur mm')}${F('Larg. mm',i,'w',g.w,20,'Largeur mm')}${F('Ép. mm',i,'t',g.t,8,'Épaisseur mm')}${F('Quantité',i,'q',g.q,0,'Quantité')}<label class="chk"><input type="checkbox" data-i="${i}" data-k="m" ${g.m?'checked':''}><span class="mob">mesuré</span><span class="desk">oui</span></label><button class="x" type="button" data-del="${i}" aria-label="Supprimer le groupe">×</button></div>`).join('')||'<p class="small">Aucune planche. Ajoute une palette ou un groupe.</p>';
+  $('#stock').innerHTML=st.stock.map((g,i)=>`<div class="srow"><input class="nm" type="text" id="s${i}n" data-i="${i}" data-k="n" value="${esc(g.n)}" aria-label="Nom du groupe">${F('Long. mm',i,'l',g.l,isDe(g)?50:100,'Longueur mm')}${F('Larg. mm',i,'w',g.w,20,'Largeur mm')}${F('Ép. mm',i,'t',g.t,8,'Épaisseur mm')}${F('Nombre',i,'q',g.q,0,'Nombre')}<button class="x" type="button" data-del="${i}" aria-label="Supprimer le groupe">×</button></div>`).join('')||'<p class="small">Aucune planche pour l\'instant.</p>';
 }
 function wwUI(){const ws=plankWidths();$('#oWW').innerHTML=`<option value="auto">Automatique : le moins de refente</option>`+ws.map(w=>`<option value="${w}">Seulement ${w} mm de large</option>`).join('');$('#oWW').value=ws.includes(+st.ww)?String(st.ww):'auto'}
-function syncDims(){['L','W','H'].forEach(k=>{$('#r'+k).value=st[k]/10;$('#n'+k).value=st[k]/10});$('#oGap').value=st.gap;$('#oKerf').value=st.kerf;$('#oLoss').value=st.loss;$('#oPose').value=st.pose;$('#oTrim').value=st.trim;$('#oGap').disabled=st.pose!=='terrasse'}
+function syncDims(){['L','W','H'].forEach(k=>{$('#r'+k).value=st[k]/10;$('#n'+k).value=st[k]/10});$('#oGap').value=st.gap;$('#oKerf').value=st.kerf;$('#oLoss').value=st.loss;document.querySelectorAll('#pose [data-pose]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pose===st.pose)));$('#oTrim').value=st.trim;$('#oGap').disabled=st.pose!=='terrasse'}
 
 function render(){
   const B=getBoards(),d=design(B),r=pack(B,d),hw=hardware(d,r);
   CTX={d,r};
+  palUI();
   const empty=!B.boards.length;
-  const std=st.stock.some(g=>!g.m&&g.q>0);
   /* hauteurs sans refente */
   const ex=d.rp.exact,near=[...ex].sort((a,b)=>Math.abs(a.S-st.H)-Math.abs(b.S-st.H)).slice(0,4).sort((a,b)=>a.S-b.S);
-  $('#hsug').innerHTML=empty||!near.length?'':`<div class="chips"><span class="small">Sans refente avec ton stock :</span>${near.map(e=>`<button type="button" class="chip" data-h="${e.S}" aria-pressed="${Math.abs(e.S-st.H)<=2}" title="${esc(e.desc)} cm">${num(e.S)} cm</button>`).join('')}</div>`;
+  $('#hsug').innerHTML=empty||!near.length?'':`<div class="chips"><span class="small">Hauteurs qui tombent juste avec tes planches :</span>${near.map(e=>`<button type="button" class="chip" data-h="${e.S}" aria-pressed="${Math.abs(e.S-st.H)<=2}" title="${esc(e.desc)} cm">${num(e.S)} cm</button>`).join('')}</div>`;
   const v=$('#verdict');
   const perPal=8*(1200-2*st.trim)+3*(800-2*st.trim);
-  if(empty){v.className='verdict info';v.innerHTML=`Commence par ajouter tes palettes<span>Clique sur « + 1 palette Europe démontée » ou entre tes propres planches dans « Mon stock de planches », plus bas.</span>`}
-  else if(!r.miss.length){const feetTxt=st.pose==='terrasse'?` et ${d.nFeet} dés en pieds`:'';v.className='verdict ok';v.innerHTML=`Ton stock suffit pour cette jardinière<span>${r.used.length} planches utilisées sur ${r.total} disponibles${feetTxt}${B.removed?` (${B.removed} ${plural(B.removed,'planche mise','planches mises')} de côté comme inutilisables)`:''}. ${std?'Calcul basé en partie sur des dimensions standard : mesure tes planches pour confirmer.':'Calcul basé sur tes mesures réelles.'}</span>`}
+  if(empty){v.className='verdict info';v.innerHTML=`<b>Ajoute tes palettes</b><span>Indique combien tu as de palettes à l'étape 2.</span>`}
+  else if(!r.miss.length){const feetTxt=st.pose==='terrasse'?` et ${d.nFeet} dés en pieds`:'';v.className='verdict ok';v.innerHTML=`<b>✓ Tes palettes suffisent</b><span>${r.used.length} planches utilisées sur ${r.total}${feetTxt}${B.removed?`, ${B.removed} mises de côté par prudence`:''}.</span>`}
   else{
     const mg={};r.miss.forEach(p=>{mg[p.gid]=(mg[p.gid]||0)+1});
     const lines=Object.keys(mg).sort().map(id=>{const g=r.groups.find(x=>x.id===id);return g.foot?`${mg[id]} × pied (dé de palette)`:`${mg[id]} × ${g.name.toLowerCase()} de ${fmt(g.len)}${g.minW&&!g.flex?` (${fmt(g.minW)} de large)`:''}`});
     const lin=r.miss.filter(p=>!p.foot).reduce((s,p)=>s+p.len,0),pal=Math.ceil(lin/perPal);
     const maxL=Math.max(0,...B.boards.map(b=>b.l)),tooLong=r.miss.find(p=>!p.foot&&p.len>maxL);
+    /* En palettes standard : nombre exact de palettes à ajouter, en refaisant le calcul */
+    const n0=palCount();let add=0;
+    if(n0!==null&&!r.miss.some(p=>p.foot&&!lin)){for(let e=1;e<=10;e++){const t=evalWith({stock:palette().map(g=>({...g,q:g.q*(n0+e)}))});if(!t.r.miss.length){add=e;break}}}
     v.className='verdict ko';
-    v.innerHTML=`Stock insuffisant : il manque ${r.miss.length} ${plural(r.miss.length,'pièce','pièces')}<span>${lines.map(esc).join(' · ')}.${tooLong?` La pièce ${esc(tooLong.name.toLowerCase())} fait ${fmt(tooLong.len)}, plus que ta plus longue planche utilisable (${fmt(maxL)}).`:''}${lin?` Il te faudrait environ ${pal} ${plural(pal,'palette Europe','palettes Europe')} de plus.`:''}${r.miss.some(p=>p.foot)?' À défaut de dés, des cales en bois ou des briques font l\'affaire.':''}</span>`;
+    if(add){v.innerHTML=`<b>Il te manque ${add} ${plural(add,'palette','palettes')}</b><span>Avec ${n0+add} palettes, ça passe : touche + à l'étape 2.</span>`}else
+    v.innerHTML=`<b>Il manque ${r.miss.length} ${plural(r.miss.length,'pièce','pièces')}</b><span>${lines.map(esc).join(' · ')}.${lin?` Il faudrait environ ${pal} ${plural(pal,'palette','palettes')} de plus.`:''}${tooLong?` La pièce ${esc(tooLong.name.toLowerCase())} fait ${fmt(tooLong.len)}, plus que ta plus longue planche utilisable (${fmt(maxL)}).`:''}${r.miss.some(p=>p.foot)?' À défaut de dés, des cales en bois ou des briques font l\'affaire.':''}</span>`;
   }
   const plcs=r.inst.filter(p=>!p.foot).length,hours=1+plcs*.08+r.rips*.05+(st.pose==='terrasse'?.5:0);
   const cost=hw.items.filter(h=>!h.opt).reduce((s,h)=>s+h.c,0);
-  $('#kpis').innerHTML=`<div><b>${Math.round(r.util*100)} %</b><small>du bois utilisé</small></div><div><b>${plcs}</b><small>pièces à couper</small></div><div><b>${hours.toLocaleString('fr-FR',{maximumFractionDigits:1})} h</b><small>de fabrication env.</small></div><div><b>${eur(cost)}</b><small>de fournitures</small></div>`;
+  $('#kpis').innerHTML=`<div><b>${plcs}</b><small>pièces</small></div><div><b>≈ ${Math.max(1,Math.round(hours*2)/2).toLocaleString('fr-FR')} h</b><small>de travail</small></div><div><b>${eur(cost)}</b><small>de fournitures</small></div>`;
   const Wn=[...r.warn];
   if(st.H>1.5*st.W)Wn.push("Bac haut et peu profond : risque de basculement une fois rempli. Élargis-le ou fixe-le à un mur.");
   if(d.rp.rip>0){const alt=near.filter(e=>Math.abs(e.S-st.H)>2).map(e=>fmt(e.S));Wn.push(`Le rang du haut doit être refendu à ${fmt(d.rp.rows[d.rp.rows.length-1].h)} de large (pièces marquées ↓, scie circulaire ou sauteuse).${alt.length?' Pour l\'éviter, choisis une hauteur sans refente : '+alt.slice(0,3).join(', ')+'.':''}`)}
@@ -296,10 +300,13 @@ function render(){
   if(st.W-2*d.t<150)Wn.push('Profondeur intérieure très faible : peu de terre, elle séchera vite.');
   if(st.pose==='terrasse'&&r.lat&&Math.abs(r.lat.gap-st.gap)>4)Wn.push(`Avec des lattes de ${fmt(r.lat.w)}, le jour réel entre les lattes du fond est d'environ ${r.lat.gap} mm.`);
   $('#warns').innerHTML=empty?'':Wn.map(w=>`<li>${esc(w)}</li>`).join('');
-  $('#parts').innerHTML=r.groups.map(g=>`<tr><td data-l="Repère"><span class="rep" style="background:${g.col}">${g.id}</span></td><td data-l="Pièce">${esc(g.name)}</td><td class="n" data-l="Qté">${g.qty}</td><td class="n" data-l="Longueur">${g.foot?'dé entier':fmt(g.len)}</td><td class="n" data-l="Largeur">${g.foot?'—':!g.minW?'libre':g.flex?'≥ '+fmt(g.minW):fmt(g.minW)}</td><td data-l="Remarque">${esc([g.note,g.rip?g.rip+' à refendre ↓':''].filter(Boolean).join(' · '))}</td></tr>`).join('');
-  $('#hw').innerHTML=hw.items.map(h=>`<tr><td data-l="Article">${esc(h.a)}</td><td data-l="Quantité">${esc(h.q)}${h.opt?' <span class="small">(facultatif)</span>':''}</td><td class="n" data-l="Coût">${eur(h.c)}</td></tr>`).join('');
-  $('#tools').textContent='Scie sabre ou scie égoïne, visseuse, mètre, équerre, crayon, agrafeuse'+(r.rips?', scie circulaire ou sauteuse pour refendre':'')+', gants et lunettes. Difficulté : facile.';
-  $('#cuts').innerHTML=r.used.map((b,i)=>{const g=st.stock[b.gi];return `<div class="board"><div class="bl"><span><b>Planche ${i+1}</b> · ${esc(g.n)}</span><span class="small">${fmt(b.raw)} × ${b.w} × ${b.t} mm${st.trim?` · ${fmt(b.l)} utiles`:''}</span></div><div class="bar">${b.cuts.map(c=>`<span style="width:${c.len/b.l*100}%;background:${c.col}" title="${esc(c.name)} ${fmt(c.len)}${c.ripTo?' · refendre à '+fmt(c.ripTo):''}">${c.lab}${c.ripTo?' ↓':''}</span>`).join('')}</div></div>`}).join('')+(r.miss.filter(p=>!p.foot).length?`<p class="miss">Pièces sans planche : ${r.miss.filter(p=>!p.foot).map(x=>x.lab).join(', ')}</p>`:'');
+  $('#parts').innerHTML=r.groups.map(g=>{const wd=g.foot||!g.minW?'':g.flex?'au moins '+fmt(g.minW)+' de large':fmt(g.minW)+' de large';const note=[wd,g.note,g.rip?g.rip+' à recouper en largeur ↓':''].filter(Boolean).join(' · ');return `<tr><td><span class="rep" style="background:${g.col}">${g.id}</span></td><td>${esc(g.name)}${note?`<small>${esc(note)}</small>`:''}</td><td class="n">${g.foot?g.qty+' dés entiers':g.qty+' × '+fmt(g.len)}</td></tr>`}).join('');
+  $('#sumParts').textContent=plcs+' pièces';
+  $('#hw').innerHTML=hw.items.map(h=>`<tr><td>${esc(h.a)}${h.opt?'<small>facultatif</small>':''}</td><td>${esc(h.q)}</td><td class="n">${eur(h.c)}</td></tr>`).join('');
+  $('#sumHw').textContent=eur(cost);
+  $('#tools').textContent='scie sabre ou égoïne, visseuse, mètre, équerre, crayon, agrafeuse'+(r.rips?', scie circulaire ou sauteuse':'')+', gants et lunettes.';
+  let prevG=-1;
+  $('#cuts').innerHTML=r.used.map((b,i)=>{const g=st.stock[b.gi];const hd=b.gi!==prevG?`<p class="bgrp">${esc(g.n)} <span>· ${fmt(b.raw)} × ${num(b.w)} cm</span></p>`:'';prevG=b.gi;return `${hd}<div class="board"><span class="bn">${i+1}</span><div class="bar">${b.cuts.map(c=>`<span style="width:${c.len/b.l*100}%;background:${c.col}" title="${esc(c.name)} ${fmt(c.len)}${c.ripTo?' · refendre à '+fmt(c.ripTo):''}">${c.lab}${c.ripTo?' ↓':''}</span>`).join('')}</div></div>`}).join('')+(r.miss.filter(p=>!p.foot).length?`<p class="miss">Pièces sans planche : ${r.miss.filter(p=>!p.foot).map(x=>x.lab).join(', ')}</p>`:'');
   const ch=r.used.map(b=>b.l-b.used).filter(x=>x>=300).sort((a,b)=>b-a);
   $('#chutes').innerHTML=`<p class="small">${ch.length?'Chutes réutilisables (≥ 30 cm) : '+ch.map(fmt).join(', ')+'.':'Pas de chute de plus de 30 cm.'} ${r.free} ${plural(r.free,'planche reste intacte','planches restent intactes')} dans ton stock.${st.pose==='terrasse'?` ${Math.max(0,B.des-d.nFeet)} ${plural(Math.max(0,B.des-d.nFeet),'dé restant','dés restants')}.`:''}</p>`;
   /* montage */
@@ -341,7 +348,7 @@ function render(){
     if(st.pose==='terrasse'){const drain=inL*inW*50/1e6;layers=[['Billes d\'argile ou graviers (drainage, 5 cm)',drain,'à acheter'],['Mélange terreau (2/3) et compost (1/3)',Math.max(0,V-drain),'à acheter']]}
     else if(fillH>=250)layers=[['Branches, bois mort, tiges coupées (au fond)',V*.3,'gratuit, du jardin'],['Feuilles mortes, tontes sèches, carton brun',V*.2,'gratuit'],['Compost',V*.2,'maison ou à acheter'],['Terre du jardin mélangée à du terreau (en surface)',V*.3,'à acheter en partie']];
     else layers=[['Terreau',V*.67,'à acheter'],['Compost',V*.33,'maison ou à acheter']];
-    fh+=`<table class="stack ftab"><thead><tr><th>Couche (du bas vers le haut)</th><th>Volume</th><th>Source</th></tr></thead><tbody>${layers.map(l=>`<tr><td data-l="Couche">${esc(l[0])}</td><td class="n" data-l="Volume">${L0(l[1])} L</td><td data-l="Source">${esc(l[2])}</td></tr>`).join('')}</tbody></table>`;
+    fh+=`<table><thead><tr><th>Du bas vers le haut</th><th class="n">Volume</th></tr></thead><tbody>${layers.map(l=>`<tr><td>${esc(l[0])}<small>${esc(l[2])}</small></td><td class="n">${L0(l[1])} L</td></tr>`).join('')}</tbody></table>`;
     const allBags=Math.ceil(V/bag);
     if(st.pose!=='terrasse'&&fillH>=250){const buy=Math.ceil(V*.3/bag);fh+=`<p class="small">Remplissage en lasagnes : les couches du bas se décomposent et nourrissent le bac pendant des années. Tu n'achètes qu'environ <b>${buy} sac${buy>1?'s':''} de ${bag} L</b> au lieu de ${allBags}, soit environ ${eur((allBags-buy)*bag*priceL)} d'économie sur le terreau. La terre se tasse : prévois d'en rajouter au printemps suivant.</p>`}
     else fh+=`<p class="small">Soit environ ${allBags} sac${allBags>1?'s':''} de ${bag} L.</p>`;
@@ -359,14 +366,14 @@ function render(){
     {n:'Radis',rang:150,p:15,tip:'en rangs, prêts en 4 semaines'}];
   const depth=st.pose==='terrasse'?fillH:Infinity;
   const rows=(w,sp)=>w>=sp*.5?Math.max(1,Math.floor(w/sp)):0,grid=(a,b)=>Math.max(Math.floor(inL/a)*rows(inW,b),Math.floor(inL/b)*rows(inW,a));
-  $('#plant').innerHTML=empty||V<=0?'':`<p class="small" style="margin-top:-4px">${st.pose==='terrasse'?`Profondeur de terre : ${fmt(fillH)}.`:'Sans fond, les racines descendent dans le sol : la profondeur ne limite pas.'} Surface de culture : ${(inL*inW/1e6).toLocaleString('fr-FR',{maximumFractionDigits:2})} m².</p><table class="stack ftab"><thead><tr><th>Culture</th><th>Si tu ne mets que ça</th><th>Conseil</th></tr></thead><tbody>${CULT.map(c=>{let q;if(depth<c.p*10)q=`<span class="miss">trop peu profond (${c.p} cm mini)</span>`;else if(c.rang){const n=Math.floor(inW/c.rang);q=n?`${n} rang${n>1?'s':''} de ${fmt(inL)}`:'trop étroit'}else{const n=grid(c.a,c.b);q=n?`${n} pied${n>1?'s':''}`:'<span class="small">trop petit</span>'}return `<tr><td data-l="Culture">${esc(c.n)}</td><td data-l="Quantité">${q}</td><td data-l="Conseil">${esc(c.tip)}</td></tr>`}).join('')}</tbody></table><p class="small">Mélange les cultures : par exemple des tomates au fond, des salades et du basilic devant. Les quantités sont données pour un bac planté d'une seule culture.</p>`;
+  $('#plant').innerHTML=empty||V<=0?'':`<p class="small" style="margin-top:-4px">${st.pose==='terrasse'?`Profondeur de terre : ${fmt(fillH)}.`:'Sans fond, les racines descendent dans le sol : la profondeur ne limite pas.'} Surface de culture : ${(inL*inW/1e6).toLocaleString('fr-FR',{maximumFractionDigits:2})} m².</p><table><thead><tr><th>Culture</th><th class="n">Si tu ne mets que ça</th></tr></thead><tbody>${CULT.map(c=>{let q;if(depth<c.p*10)q=`<span class="miss">trop peu profond (${c.p} cm mini)</span>`;else if(c.rang){const n=Math.floor(inW/c.rang);q=n?`${n} rang${n>1?'s':''} de ${fmt(inL)}`:'trop étroit'}else{const n=grid(c.a,c.b);q=n?`${n} pied${n>1?'s':''}`:'<span class="small">trop petit</span>'}return `<tr><td>${esc(c.n)}<small>${esc(c.tip)}</small></td><td class="n">${q}</td></tr>`}).join('')}</tbody></table><p class="small">Mélange les cultures : par exemple des tomates au fond, des salades et du basilic devant. Les quantités sont données pour un bac planté d'une seule culture.</p>`;
   const newWood=woodM2*20+(st.pose==='terrasse'?d.nFeet*2:0),saved=newWood;
   LAST={cost,newWood};
-  $('#eco').innerHTML=empty||r.miss.length?'':`<b>≈ ${eur(Math.round(saved))} économisés</b>Ce bac te coûte ${eur(cost)} de fournitures, au lieu d'environ ${eur(Math.round(newWood+cost))} avec du bois neuf (${woodM2.toLocaleString('fr-FR',{maximumFractionDigits:1})} m² de planches de pin traité, prix indicatif).`;
+  $('#eco').innerHTML=empty||r.miss.length?'':`<b>≈ ${eur(Math.round(saved))} économisés</b> par rapport au même bac en bois neuf.`;
   const url=shareURL();
   $('#waBtn').href='https://wa.me/?text='+encodeURIComponent(shareText()+' '+url);
   $('#printhead').innerHTML=`<h1>Fiche d'atelier : ${esc($('#pName').value||'Jardinière')}</h1><p>Bac de ${num(st.L)} × ${num(st.W)} × ${num(st.H)} cm (cotes extérieures), ${st.pose==='terrasse'?'sur terrasse, avec fond et pieds':'posé sur la terre, sans fond'} · Le Jardin en Palettes · ${new Date().toLocaleDateString('fr-FR')}</p><p class="url">Rouvrir ce plan : ${esc(url)}</p>`;
-  $('#mbar').className=v.className.replace('verdict','').trim()+' noprint';$('#mbarT').textContent=v.firstChild?v.firstChild.textContent:'';
+  $('#mbar').className=v.className.replace('verdict','').trim()+' noprint';$('#mbarT').textContent=v.firstChild?v.firstChild.textContent.replace('✓ ',''):'';
   $('#topCap').textContent='Vue de dessus (longueur × profondeur), '+(st.pose==='terrasse'?'fond à claire-voie':'sans fond');
   drawAll();
   try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
@@ -381,7 +388,7 @@ const clamp=(k,v)=>{const lim=LIM[k];return Math.min(lim[1],Math.max(lim[0],Math
 });
 $('#hsug').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;st.H=+b.dataset.h;syncDims();render()});
 $('#oWW').addEventListener('change',e=>{st.ww=e.target.value==='auto'?'auto':+e.target.value;render()});
-$('#oPose').addEventListener('change',e=>{st.pose=e.target.value;syncDims();render()});
+$('#pose').addEventListener('click',e=>{const b=e.target.closest('[data-pose]');if(!b)return;st.pose=b.dataset.pose;syncDims();render()});
 $('#oTrim').addEventListener('change',e=>{st.trim=+e.target.value;render()});
 $('#oGap').addEventListener('change',e=>{st.gap=+e.target.value;render()});
 $('#oKerf').addEventListener('change',e=>{st.kerf=+e.target.value;render()});
@@ -390,9 +397,17 @@ $('#stock').addEventListener('change',e=>{const el=e.target,i=+el.dataset.i,k=el
   if(k==='n')g.n=el.value;else if(k==='m')g.m=el.checked;else{g[k]=Math.max(0,Math.round(+el.value||0));if(k!=='q')g.m=true}
   stockUI();wwUI();render()});
 $('#stock').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;st.stock.splice(+b.dataset.del,1);full()});
-$('#addPal').addEventListener('click',()=>{palette().forEach(p=>{const g=st.stock.find(x=>!x.m&&x.k===p.k&&x.l===p.l&&x.w===p.w&&x.t===p.t);if(g)g.q+=p.q;else st.stock.push(p)});full()});
+/* Compteur de palettes : tant que le stock est fait de palettes Europe standard, il se règle en nombre de palettes */
+function palCount(){const P=palette();if(st.stock.length!==P.length)return null;let n=null;
+  for(let i=0;i<P.length;i++){const g=st.stock[i],p=P[i];if(g.m||g.l!==p.l||g.w!==p.w||g.t!==p.t||g.k!==p.k||g.q%p.q)return null;const k=g.q/p.q;if(n===null)n=k;else if(n!==k)return null}
+  return n}
+function setPal(n){st.stock=palette().map(g=>({...g,q:g.q*n}));st.ww='auto';full()}
+function palUI(){const n=palCount();$('#palBox').hidden=n===null;$('#palCustom').hidden=n!==null;
+  if(n!==null){$('#palN').textContent=n;$('#palMinus').disabled=n<=1;$('#palPlus').disabled=n>=20}}
+$('#palMinus').addEventListener('click',()=>{const n=palCount();if(n>1)setPal(n-1)});
+$('#palPlus').addEventListener('click',()=>{const n=palCount();setPal(Math.min(20,(n||0)+1))});
+$('#palBack').addEventListener('click',()=>setPal(3));
 $('#addGrp').addEventListener('click',()=>{st.stock.push({n:'Planches mesurées',l:1000,w:90,t:18,q:4,m:true,k:'planche'});full()});
-$('#reset3').addEventListener('click',()=>{st.stock=three();st.ww='auto';full()});
 
 /* ---------- partage par lien ---------- */
 const b64e=o=>{const by=new TextEncoder().encode(JSON.stringify(o));let bin='';by.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
@@ -414,7 +429,7 @@ let SHARED=null;
   history.replaceState(null,'',location.href.split(/[?#]/)[0]);
 })();
 $('#pName').value=SHARED&&SHARED.ok?SHARED.name:'Jardinière '+num(st.L)+' × '+num(st.W)+' × '+num(st.H);
-if(SHARED){const n=$('#notice');n.hidden=false;n.textContent=SHARED.ok?`Projet partagé chargé : « ${SHARED.name} ».${SHARED.prev?' Ton projet précédent est rangé dans « Mes projets ».':''}`:"Ce lien de partage est illisible : le configurateur s'ouvre sur ton dernier projet."}
+if(SHARED){const n=$('#notice');n.hidden=false;n.textContent=SHARED.ok?`Projet partagé chargé : « ${SHARED.name} ».${SHARED.prev?' Ton projet précédent est rangé dans « Mes projets enregistrés ».':''}`:"Ce lien de partage est illisible : le configurateur s'ouvre sur ton dernier projet."}
 $('#pSave').addEventListener('click',()=>{const a=getP();a.unshift({name:$('#pName').value.trim()||'Jardinière',s:clone(st)});if(!setP(a))$('#pList').innerHTML='<p class="small">Sauvegarde impossible dans ce navigateur.</p>';else projUI()});
 $('#pList').addEventListener('click',e=>{const o=e.target.closest('[data-open]'),x=e.target.closest('[data-rm]'),a=getP();
   if(o){st=norm(a[+o.dataset.open].s);full();$('#pName').value=a[+o.dataset.open].name}
@@ -443,6 +458,7 @@ $('#markQ').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');i
 $('#pName').addEventListener('change',render);
 window.addEventListener('beforeprint',render);
 $('#mbarB').addEventListener('click',()=>$('#plan').scrollIntoView({behavior:'smooth'}));
+
 
 /* ---------- préréglages ---------- */
 const PRESETS=[
