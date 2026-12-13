@@ -33,7 +33,7 @@ Vidéos YouTube : voir `YOUTUBE.md` (quelle vidéo renvoie vers quelle page, mod
 - `api/stat.php` : compteur de pages vues et d'actions par jour, sans cookie ni adresse IP. Lecture : `api/stats.php?cle=…`.
 - `api/config.php` (non versionné) : à créer sur le serveur depuis `api/config.sample.php` (clés, expéditeur, adresse du site).
 - `.htaccess` : HTTPS, 404, cache, en-tête `noindex` provisoire.
-- `sw.js` + `manifest.webmanifest` : application installable et utilisable hors connexion. Changer `VERSION` dans `sw.js` à chaque mise à jour de `assets/`.
+- `sw.js` + `manifest.webmanifest` : application installable et utilisable hors connexion. Changer `VERSION` dans `sw.js` et le `?v=` des liens vers `assets/` dans toutes les pages à chaque mise à jour des scripts ou styles.
 
 ## En ligne (provisoire)
 
