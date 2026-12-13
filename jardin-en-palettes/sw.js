@@ -1,6 +1,6 @@
 /* Mode hors ligne : pages en « réseau d'abord » (dernière version si connecté, copie sinon),
    fichiers statiques en « cache d'abord ». Changer VERSION à chaque mise à jour des assets. */
-const VERSION = 'jep-2026-12-14e';
+const VERSION = 'jep-2026-12-14f';
 const CORE = ['./', 'configurateur/', 'blog/', 'blog/demonter-palette-scie-sabre/', 'plans/', 'plans/composteur/', 'assets/site.css', 'assets/site.js', 'assets/configurateur.js',
   'assets/fonts/archivo-400.woff2', 'assets/fonts/archivo-500.woff2', 'assets/fonts/archivo-600.woff2', 'assets/fonts/archivo-800.woff2',
   'assets/fonts/kalam-400.woff2', 'assets/fonts/kalam-700.woff2', 'favicon.svg', 'icons/icon-192.png'];

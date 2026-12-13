@@ -5,10 +5,10 @@
 @font-face{font-family:Archivo;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/archivo-800.woff2) format('woff2')}
 @font-face{font-family:Kalam;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/kalam-400.woff2) format('woff2')}
 @font-face{font-family:Kalam;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/kalam-700.woff2) format('woff2')}
-/* Thème sombre uniquement (demande du 13/12/2026) : light-dark() rend toujours la valeur sombre.
+/* Thème clair uniquement (choix du 13/12/2026) : light-dark() rend toujours la valeur claire.
    Sobre et utile d'abord : fond uni, un seul accent vert, bordures fines, peu de texte sur téléphone. */
-:root{color-scheme:dark;--onacc:#0f1d13;--bg:light-dark(#f7f5f0,#141615);--grid:transparent;--ink:light-dark(#20221f,#e9e6df);--pen:light-dark(#5d6b60,#a7b5aa);--hl:light-dark(#e9b949,#c9a227);--wood:light-dark(#f1e1c4,#3a3127);--wood2:light-dark(#e6cfa6,#453a2d);--wood3:light-dark(#d9bb8c,#504333);--soft:light-dark(#ffffff,#1c1e1d);--line:light-dark(#e0dbd0,#333634);--leaf:light-dark(#3d7a3a,#79b874);--acc:light-dark(#2f6b3a,#7fbf86);--accs:light-dark(#eef4ec,#1d2a1f);--mut:light-dark(#65625a,#a9a49a);--bad:light-dark(#b42318,#ff8578);--ok:light-dark(#2f6b2a,#86d27f);--oks:light-dark(#f1f6ef,#18241a)}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--onacc:#fff;--bg:light-dark(#f7f5f0,#141615);--grid:transparent;--ink:light-dark(#20221f,#e9e6df);--pen:light-dark(#5d6b60,#a7b5aa);--hl:light-dark(#e9b949,#c9a227);--wood:light-dark(#f1e1c4,#3a3127);--wood2:light-dark(#e6cfa6,#453a2d);--wood3:light-dark(#d9bb8c,#504333);--soft:light-dark(#ffffff,#1c1e1d);--line:light-dark(#e0dbd0,#333634);--leaf:light-dark(#3d7a3a,#79b874);--acc:light-dark(#2f6b3a,#7fbf86);--accs:light-dark(#eef4ec,#1d2a1f);--mut:light-dark(#65625a,#a9a49a);--bad:light-dark(#b42318,#ff8578);--ok:light-dark(#2f6b2a,#86d27f);--oks:light-dark(#f1f6ef,#18241a)}
+
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -32,9 +32,7 @@ a{color:inherit;text-decoration-color:var(--line);text-decoration-thickness:1px;
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px}.stack td::before{content:attr(data-l);color:var(--mut)}}
 /* Navigateurs sans light-dark() (Safari < 17.5, Chrome < 123) : couleurs de secours */
 @supports not (color:light-dark(#000,#fff)){
-:root{--bg:#141615;--grid:transparent;--ink:#e9e6df;--pen:#a7b5aa;--hl:#c9a227;--wood:#3a3127;--wood2:#453a2d;--wood3:#504333;--soft:#1c1e1d;--line:#333634;--leaf:#79b874;--acc:#7fbf86;--accs:#1d2a1f;--mut:#a9a49a;--bad:#ff8578;--ok:#86d27f;--oks:#18241a}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141615;--grid:transparent;--ink:#e9e6df;--pen:#a7b5aa;--hl:#c9a227;--wood:#3a3127;--wood2:#453a2d;--wood3:#504333;--soft:#1c1e1d;--line:#333634;--leaf:#79b874;--acc:#7fbf86;--accs:#1d2a1f;--mut:#a9a49a;--bad:#ff8578;--ok:#86d27f;--oks:#18241a}}
-:root[data-theme=dark]{--bg:#141615;--grid:transparent;--ink:#e9e6df;--pen:#a7b5aa;--hl:#c9a227;--wood:#3a3127;--wood2:#453a2d;--wood3:#504333;--soft:#1c1e1d;--line:#333634;--leaf:#79b874;--acc:#7fbf86;--accs:#1d2a1f;--mut:#a9a49a;--bad:#ff8578;--ok:#86d27f;--oks:#18241a}
+:root{--bg:#f7f5f0;--grid:transparent;--ink:#20221f;--pen:#5d6b60;--hl:#e9b949;--wood:#f1e1c4;--wood2:#e6cfa6;--wood3:#d9bb8c;--soft:#ffffff;--line:#e0dbd0;--leaf:#3d7a3a;--acc:#2f6b3a;--accs:#eef4ec;--mut:#65625a;--bad:#b42318;--ok:#2f6b2a;--oks:#f1f6ef}
 }
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:6px max(5vw,16px)}
