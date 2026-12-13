@@ -122,3 +122,5 @@ Classées par effet sur le bouche-à-oreille.
 3. **Lot 3, potager** : option sans fond, terre et plantations, compteur d'économies, guide des marquages.
 4. **Lot 4, mise en ligne** : partie 5, polices hébergées sur le site, couleurs de secours, mesure d'audience, noindex puis indexation.
 5. **Lot 5, waouh** : 3D, mode atelier, nouveaux modèles, galerie, vidéos.
+
+État au 13 décembre 2026 : lots 1 à 4 faits et en ligne en provisoire. Lot 5 : vue 3D avec montage animé, mode atelier, section Plans (composteur calculé, poulailler et serre repris), suivi des arrivées depuis YouTube. Restent la galerie et les vidéos, qui attendent les photos et les tournages.

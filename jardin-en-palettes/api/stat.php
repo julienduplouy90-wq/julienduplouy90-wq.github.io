@@ -8,7 +8,7 @@ header('X-Robots-Tag: noindex');
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit; }
 $ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
 if ($ua === '' || preg_match('/bot|crawl|spider|slurp|preview|facebookexternalhit|headless|lighthouse/i', $ua)) { http_response_code(204); exit; }
-$events = ['vue','partage','whatsapp','impression','inverse','modele','inscription','montage3d','atelier'];
+$events = ['vue','partage','whatsapp','impression','inverse','modele','inscription','montage3d','atelier','youtube'];
 $e = $_POST['e'] ?? 'vue';
 if (!in_array($e, $events, true)) { http_response_code(400); exit; }
 $p = $_POST['p'] ?? '/';

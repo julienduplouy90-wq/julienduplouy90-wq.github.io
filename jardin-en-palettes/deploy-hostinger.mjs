@@ -3,7 +3,7 @@
 //   NODE_USE_ENV_PROXY=1 node jardin-en-palettes/deploy-hostinger.mjs            (session cloud : jeton injecté par le proxy)
 //   HOSTINGER_API_TOKEN=... node jardin-en-palettes/deploy-hostinger.mjs          (ailleurs)
 // Domaine : champ "domain" de hostinger.json ("auto" = sous-domaine gratuit *.hostingersite.com, écrit dans le fichier).
-// Envoie le dossier sauf les fichiers de travail (README, AUDIT, ce script, hostinger.json).
+// Envoie le dossier sauf les fichiers de travail (README, AUDIT, YOUTUBE, ce script, hostinger.json).
 // Attention : le déploiement par archive VIDE public_html. Le script récupère donc d'abord sur le serveur
 // data/abonnes.json, data/stats.json et api/config.php, et les remet dans l'archive. Si une récupération échoue
 // alors que le fichier existe, il s'arrête sans rien déployer.
@@ -66,7 +66,7 @@ for (const f of ["data/abonnes.json", "data/stats.json", "api/config.php"]) {
   console.log(`conservé : ${f}`);
 }
 const zip = join(tmpdir(), `jep-${Date.now()}.zip`);
-execFileSync("bash", ["-c", `cd "${here}" && zip -qr "${zip}" . -x README.md AUDIT.md deploy-hostinger.mjs hostinger.json 'data/*' api/config.php '*.gitignore' && cd "${keep}" && zip -qr "${zip}" .`]);
+execFileSync("bash", ["-c", `cd "${here}" && zip -qr "${zip}" . -x README.md AUDIT.md YOUTUBE.md deploy-hostinger.mjs hostinger.json 'data/*' api/config.php '*.gitignore' && cd "${keep}" && zip -qr "${zip}" .`]);
 const size = (await stat(zip)).size;
 const target = `${up.url.replace(/\/$/, "")}/site.zip?override=true`;
 const h = { "X-Auth": up.auth_key, "X-Auth-Rest": up.rest_auth_key, "Tus-Resumable": "1.0.0" };

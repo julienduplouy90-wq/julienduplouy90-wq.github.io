@@ -10,12 +10,19 @@ Site statique sans build (HTML, CSS, JS) plus trois scripts PHP qui ne tournent 
 | `/configurateur/` | `configurateur/index.html` + `assets/configurateur.js` (moteur de calcul et interface) |
 | `/blog/` | `blog/index.html` |
 | `/blog/demonter-palette-scie-sabre/` | article |
+| `/plans/` | `plans/index.html` (catalogue des plans) |
+| `/plans/composteur/` | composteur de 1 à 4 bacs, calculé dans la page (script en bas du fichier) |
+| `/plans/poulailler/`, `/plans/poulailler/plans-cotes/`, `/plans/serre-tomates/` | plans repris des pages Claude ; leurs styles sont confinés dans le bloc `.plan` de chaque page |
 | `/mentions-legales/`, `/confidentialite/` | pages légales |
 | `404.html` | page d'erreur (chemins absolus `/` : le site doit être à la racine du domaine) |
 
 En-tête, pied de page et balises `<head>` sont recopiés dans chaque page : une modification de menu se fait dans toutes.
 Styles communs : `assets/site.css` (polices hébergées sur le site dans `assets/fonts/`, couleurs de secours pour les navigateurs sans `light-dark()`).
 Scripts communs : `assets/site.js` (lettre d'information, mesure d'audience, mode hors ligne).
+
+Configurateur : vue 3D avec montage pièce par pièce (glisser pour tourner, bouton lecture) et « Mode atelier » plein écran pour suivre la découpe au téléphone (cases cochées gardées dans le navigateur, écran maintenu allumé).
+
+Vidéos YouTube : voir `YOUTUBE.md` (quelle vidéo renvoie vers quelle page, modèle de description, lien `?ref=yt` compté comme arrivée « youtube » dans les statistiques).
 
 ## Serveur (Hostinger)
 

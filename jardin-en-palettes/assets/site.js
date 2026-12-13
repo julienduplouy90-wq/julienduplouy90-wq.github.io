@@ -12,6 +12,11 @@
   };
   document.addEventListener('DOMContentLoaded',()=>{
     jepStat('vue');
+    /* Arrivées depuis YouTube : lien de description en ?ref=yt, ou référent youtube.com / youtu.be. Une fois par session. */
+    try{
+      const yt=new URLSearchParams(location.search).get('ref')==='yt'||/(^|\.)(youtube\.com|youtu\.be)$/.test(document.referrer&&new URL(document.referrer).hostname);
+      if(yt&&!sessionStorage.getItem('jep-yt')){sessionStorage.setItem('jep-yt','1');jepStat('youtube')}
+    }catch(e){}
     const f=document.getElementById('newsForm');
     if(f)f.addEventListener('submit',async e=>{
       e.preventDefault();

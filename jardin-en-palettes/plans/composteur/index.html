@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composteur en palettes : 1 à 4 bacs, palettes et matériel calculés | Le Jardin en Palettes</title>
+<meta name="description" content="Calcule ton composteur en palettes Europe : nombre de palettes, volume, équerres et vis, façade à lames amovibles ou sur charnières, et montage pas à pas.">
+<!-- Site provisoire : non indexé. Passer à « index, follow » à l'ouverture publique (voir README.md). -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141516" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Le Jardin en Palettes">
+<meta property="og:title" content="Composteur en palettes, calculé pour toi">
+<meta property="og:description" content="Calcule ton composteur en palettes Europe : nombre de palettes, volume, équerres et vis, façade à lames amovibles ou sur charnières, et montage pas à pas.">
+<meta property="og:image" content="../../og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Plan coté d'une jardinière en planches de palette">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preload" href="../../assets/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Construire un composteur en palettes", "inLanguage": "fr-FR", "totalTime": "PT2H"}]}</script>
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header><div class="wrap">
+  <a class="logo" href="../../"><i></i>Le Jardin en Palettes</a>
+  <nav aria-label="Navigation principale"><a href="../../">Accueil</a><a href="../../configurateur/">Configurateur</a><a href="../../plans/" aria-current="page">Plans</a><a href="../../blog/">Blog</a></nav>
+</div></header>
+<main id="contenu">
+<style>
+.cp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 40px;align-items:start}
+.cp-form{display:grid;gap:14px;background:var(--soft);border:2px solid var(--ink);border-radius:3px;padding:18px}
+.cp-form fieldset{border:0;padding:0;margin:0}.cp-form legend{font-weight:700;margin-bottom:6px}
+.cp-fig{background:var(--soft);border:1.5px solid var(--ink);border-radius:3px;min-height:300px;position:relative}
+.cp-fig svg{position:absolute;inset:0;width:100%;height:100%}
+.cp-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:14px 0 0}
+.cp-k div{border-top:2px solid var(--ink);padding:8px 0}.cp-k b{display:block;font-size:24px}.cp-k small{color:var(--mut)}
+.cp-res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.cp table{width:100%;border-collapse:collapse}.cp th,.cp td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}.cp th{font-size:13px;color:var(--mut);font-weight:500}.cp td.n{text-align:right;white-space:nowrap}
+.cp ol li{margin-bottom:8px}.cp .tip{background:var(--soft);border-left:5px solid var(--hl);padding:12px 16px;margin:16px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--soft);color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}.chip[aria-pressed=true]{background:var(--hl);color:#1b1b1b}
+@media(max-width:900px){.cp-top,.cp-res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cp"><div class="wrap">
+  <p class="small" style="margin:0 0 8px"><a href="../../">Accueil</a> › <a href="../">Plans</a> › Composteur</p>
+  <h1>Composteur en palettes : 1 à 4 bacs, calculé pour toi</h1>
+  <p style="max-width:44em;margin:0 0 22px">Le plus simple des projets en palettes : des palettes Europe entières, debout, assemblées par des équerres. Choisis le nombre de bacs et la façade, tout se recalcule.</p>
+  <div class="cp-top">
+    <form class="cp-form" id="cpForm" onsubmit="return false">
+      <fieldset><legend>Nombre de bacs</legend><div class="chips" id="cpN">
+        <button type="button" class="chip" data-n="1" aria-pressed="false">1 bac</button><button type="button" class="chip" data-n="2" aria-pressed="false">2 bacs</button><button type="button" class="chip" data-n="3" aria-pressed="true">3 bacs</button><button type="button" class="chip" data-n="4" aria-pressed="false">4 bacs</button></div>
+        <p class="small" style="margin:6px 0 0">3 bacs, c'est le classique : un qu'on remplit, un qui chauffe, un qui mûrit.</p></fieldset>
+      <fieldset><legend>Façade de chaque bac</legend><div class="chips" id="cpF">
+        <button type="button" class="chip" data-f="lames" aria-pressed="true">Lames amovibles</button><button type="button" class="chip" data-f="porte" aria-pressed="false">Palette sur charnières</button><button type="button" class="chip" data-f="ouvert" aria-pressed="false">Ouverte</button></div>
+        <p class="small" style="margin:6px 0 0" id="cpFtxt"></p></fieldset>
+      <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="cpG" style="width:22px;height:22px"> Grillage anti-rongeurs au fond</label>
+      <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="cpC" style="width:22px;height:22px"> Couvercle (planches sur cadre, contre la pluie battante)</label>
+    </form>
+    <div>
+      <div class="cp-fig"><svg id="cpSvg" role="img" aria-label="Dessin du composteur"></svg></div>
+      <div class="cp-k" id="cpK"></div>
+    </div>
+  </div>
+  <div class="cp-res" style="margin-top:32px">
+    <div><h2>Ce qu'il te faut</h2><table><thead><tr><th>Article</th><th>Quantité</th><th class="n">Coût</th></tr></thead><tbody id="cpList"></tbody></table><p class="small" id="cpCost"></p></div>
+    <div><h2>Montage</h2><ol id="cpSteps"></ol></div>
+  </div>
+  <h2 style="margin-top:32px">Bien composter dans ce bac</h2>
+  <ul>
+    <li><b>Alterne vert et brun.</b> Épluchures, tontes et marc de café (azote) en couches, recouverts de feuilles mortes, broyat ou carton brun (carbone), à peu près moitié-moitié en volume.</li>
+    <li><b>Ni trop sec, ni détrempé.</b> Le tas doit avoir l'humidité d'une éponge essorée. Arrose par temps sec, couvre par grosse pluie.</li>
+    <li><b>Retourne d'un bac à l'autre</b> tous les 1 à 2 mois : l'air relance la décomposition. Le compost est mûr quand il sent le sous-bois et qu'on ne reconnaît plus rien, en 6 à 12 mois.</li>
+    <li><b>À éviter</b> : viande, poisson, produits laitiers en quantité (ils attirent les nuisibles), plantes malades, cendres de charbon, litière de chat.</li>
+  </ul>
+  <div class="tip"><b>Palettes :</b> comme pour tout ce qui touche le potager, uniquement des palettes marquées HT, propres. Pas de palette de couleur (palettes louées). Voir le <a href="../../configurateur/">guide des marquages dans le configurateur</a>.</div>
+</div></section>
+<script>
+(function(){
+  const $=s=>document.querySelector(s),eur=v=>v.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+  const S={n:3,f:'lames',g:false,c:false};
+  const P={L:1200,H:800,T:144};/* palette Europe debout sur son grand côté : 1200 de long, 800 de haut, 144 d'épaisseur */
+  const FT={lames:"Des planches glissées dans des rainures : tu les enlèves une à une pour vider. La façade la plus pratique.",porte:"Une palette entière qui s'ouvre comme une porte. Simple, mais lourde à manipuler.",ouvert:"Pas de façade : le plus rapide, mais le tas s'étale et sèche plus vite."};
+  function calc(){
+    const n=S.n,side=n+1,back=n,front=S.f==='porte'?n:0,dism=S.f==='lames'?n:0,lid=S.c?Math.ceil(n/2):0;
+    const whole=side+back+front,total=whole+dism+lid;
+    const Lt=n*P.L+side*P.T,Dt=P.L+(S.f==='porte'?P.T:0),vol=n*(P.L*(P.L-P.T-(S.f==='lames'?40:0))*P.H)/1e9;
+    const junc=2*n,eq=4*junc+(S.f==='porte'?0:0);
+    const items=[[`Palettes Europe entières (HT)`,`${whole} palettes`,0],
+      ...(dism?[[`Palettes à démonter pour les lames et les rainures`,`${dism} palette${dism>1?'s':''} (8 planches de 1,20 m chacune)`,0]]:[]),
+      ...(lid?[[`Palettes à démonter pour les couvercles`,`${lid}`,0]]:[]),
+      [`Équerres galvanisées 90 × 90 mm`,`${eq}`,eq*1.1],[`Vis bois extérieur 5 × 40 mm`,`${eq*4} vis`,Math.ceil(eq*4/100)*7],
+      ...(S.f==='lames'?[[`Vis 4 × 40 pour les tasseaux de rainure`,`${n*16} vis`,Math.ceil(n*16/100)*6]]:[]),
+      ...(S.f==='porte'?[[`Charnières renforcées + loquet`,`${2*n} charnières, ${n} loquet${n>1?'s':''}`,n*12]]:[]),
+      ...(S.g?[[`Grillage galvanisé maille 13 mm, 1 m de large`,`${(Lt/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})} m`,Math.ceil(Lt/1000)*6]]:[]),
+      ...(S.c?[[`Charnières pour couvercles`,`${2*n}`,2*n*3]]:[])];
+    const cost=items.reduce((s,i)=>s+i[2],0);
+    return {n,side,back,front,dism,lid,whole,total,Lt,Dt,vol,items,cost};
+  }
+  function draw(c){
+    const svg=$('#cpSvg'),W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+    const a=.5,co=Math.cos(a),si=Math.sin(a)*.55;
+    const P2=(x,y,z)=>[x+y*co,-z-y*si];
+    const Lt=c.Lt,D=P.L,Hh=P.H;
+    const xs=[],add=(x0,x1,y0,y1,z0,z1,col)=>xs.push({b:[x0,x1,y0,y1,z0,z1],col});
+    let x=0;
+    for(let i=0;i<=c.n;i++){add(x,x+P.T,0,D,0,Hh,'var(--wood2)');x+=P.T;if(i<c.n){add(x,x+P.L,D-P.T,D,0,Hh,'var(--wood)');
+      if(S.f==='lames'){for(let k=0;k<4;k++)add(x,x+P.L,40,62,30+k*155,30+k*155+140,'var(--wood3)')}
+      if(S.f==='porte')add(x,x+P.L,-P.T,0,0,Hh,'var(--wood3)');
+      if(S.c)add(x,x+P.L,0,D,Hh,Hh+22,'color-mix(in srgb,var(--wood) 70%,#000)');
+      x+=P.L}}
+    const pts=[];xs.forEach(o=>{const [x0,x1,y0,y1,z0,z1]=o.b;[x0,x1].forEach(X=>[y0,y1].forEach(Y=>[z0,z1].forEach(Z=>pts.push(P2(X,Y,Z)))))});
+    const mx=Math.min(...pts.map(p=>p[0])),Mx=Math.max(...pts.map(p=>p[0])),my=Math.min(...pts.map(p=>p[1])),My=Math.max(...pts.map(p=>p[1]));
+    const s=Math.min((W-30)/(Mx-mx),(H-50)/(My-my)),ox=(W-(Mx-mx)*s)/2-mx*s,oy=(H-10-(My-my)*s)/2-my*s;
+    const Q=(x,y,z)=>{const p=P2(x,y,z);return (ox+p[0]*s).toFixed(1)+','+(oy+p[1]*s).toFixed(1)};
+    xs.sort((p,q)=>(q.b[2]+q.b[3])-(p.b[2]+p.b[3])||(p.b[0]-q.b[0]));
+    let o='';
+    xs.forEach(({b:[x0,x1,y0,y1,z0,z1],col})=>{
+      o+=`<g stroke="var(--ink)" stroke-width="1" stroke-linejoin="round"><polygon points="${Q(x0,y0,z0)} ${Q(x1,y0,z0)} ${Q(x1,y0,z1)} ${Q(x0,y0,z1)}" fill="${col}"/><polygon points="${Q(x1,y0,z0)} ${Q(x1,y1,z0)} ${Q(x1,y1,z1)} ${Q(x1,y0,z1)}" fill="color-mix(in srgb,${col} 78%,#000)"/><polygon points="${Q(x0,y0,z1)} ${Q(x1,y0,z1)} ${Q(x1,y1,z1)} ${Q(x0,y1,z1)}" fill="color-mix(in srgb,${col} 85%,#fff)"/></g>`});
+    const y=H-14;o+=`<text x="${W/2}" y="${y}" text-anchor="middle" font-size="16" fill="var(--pen)" style="font-family:Kalam,cursive">${(c.Lt/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})} m de long × ${(c.Dt/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})} m × 0,80 m de haut</text>`;
+    svg.innerHTML=o;
+  }
+  function render(){
+    const c=calc();
+    document.querySelectorAll('#cpN .chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===S.n));
+    document.querySelectorAll('#cpF .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.f));
+    $('#cpFtxt').textContent=FT[S.f];
+    $('#cpK').innerHTML=`<div><b>${c.total}</b><small>palettes en tout</small></div><div><b>≈ ${c.vol.toLocaleString('fr-FR',{maximumFractionDigits:1})} m³</b><small>de compost (${c.n} bac${c.n>1?'s':''})</small></div><div><b>${eur(c.cost)}</b><small>de quincaillerie</small></div><div><b>${c.n>2?'2 h':'1 h'}</b><small>de montage</small></div>`;
+    $('#cpList').innerHTML=c.items.map(i=>`<tr><td>${i[0]}</td><td>${i[1]}</td><td class="n">${i[2]?eur(i[2]):'gratuit'}</td></tr>`).join('');
+    $('#cpCost').textContent=`Un composteur en bois du commerce de même volume coûte souvent plus de 100 € par bac. Prix de la quincaillerie indicatifs.`;
+    const st=[`Choisis un coin à mi-ombre, à même la terre (les vers montent du sol), et mets-le de niveau.${S.g?' Déroule le grillage au fond et remonte-le de 10 cm sur les côtés.':''}`,
+      `Pose la première palette de côté debout, sur son grand côté (1,20 m au sol, 0,80 m de haut), puis la palette du fond contre elle, à l'intérieur. Relie-les par 2 équerres en haut et 2 en bas, côté intérieur.`,
+      `Continue : palette de côté, palette du fond, palette de côté… jusqu'à ${c.n} bac${c.n>1?'s':''}. Chaque palette intermédiaire sert de cloison à deux bacs. Contrôle l'équerrage au mètre (diagonales égales).`];
+    if(S.f==='lames')st.push(`Façade : démonte ${c.dism} palette${c.dism>1?'s':''}. Sur l'avant de chaque côté, à l'intérieur, visse deux tasseaux (des chutes de planches de 0,80 m refendues) espacés de 3 cm : c'est la rainure. Recoupe les planches de 1,20 m à la largeur entre rainures moins 1 cm, et glisse-les de bas en haut en laissant 1 cm d'air entre elles.`);
+    if(S.f==='porte')st.push(`Façade : fixe une palette entière devant chaque bac avec 2 charnières renforcées sur un côté et un loquet de l'autre. Pose-la sur une cale pendant le vissage pour qu'elle ne frotte pas au sol.`);
+    if(S.c)st.push(`Couvercles : un cadre de deux planches recouvert de lames jointives, posé sur charnières à l'arrière. Il protège des pluies battantes sans étouffer le tas.`);
+    st.push(`Commence à remplir le premier bac par une couche de branchages (20 cm) pour l'aération, puis alterne vert et brun.`);
+    $('#cpSteps').innerHTML=st.map(t=>`<li>${t}</li>`).join('');
+    draw(c);
+  }
+  $('#cpN').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){S.n=+b.dataset.n;render()}});
+  $('#cpF').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){S.f=b.dataset.f;render()}});
+  $('#cpG').addEventListener('change',e=>{S.g=e.target.checked;render()});$('#cpC').addEventListener('change',e=>{S.c=e.target.checked;render()});
+  new ResizeObserver(()=>draw(calc())).observe($('#cpSvg'));render();
+})();
+</script>
+<section class="band news"><div class="wrap">
+  <div><h2>Reçois les prochains plans dès leur sortie</h2><p class="hand" style="margin:0">Un mail quand un plan sort. C'est tout.</p></div>
+  <form id="newsForm" action="../../api/inscription.php" method="post" novalidate>
+    <label for="newsMail" class="small" style="flex-basis:100%">Ton adresse e-mail</label>
+    <input id="newsMail" name="email" type="email" required autocomplete="email" placeholder="prenom@exemple.fr">
+    <input name="site_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <button class="btn" type="submit">Je m'inscris</button>
+    <p class="small" style="flex-basis:100%;margin:0">Tu recevras un mail pour confirmer. Un lien de désinscription figure dans chaque envoi. <a href="../../confidentialite/">Ce qu'on fait de ton adresse</a>.</p>
+    <p id="newsMsg" aria-live="polite"></p>
+  </form>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <p><strong>Le Jardin en Palettes</strong> · Plans et guides de construction en bois de récupération</p>
+  <p>Plans indicatifs, non certifiés structurellement. Sans pub.</p>
+  <nav aria-label="Pages légales"><a href="../../mentions-legales/">Mentions légales</a><a href="../../confidentialite/">Confidentialité</a></nav>
+</div></footer>
+</body>
+</html>
