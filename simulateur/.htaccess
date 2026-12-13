@@ -1,0 +1,4 @@
+# Aucun fichier de données ne doit être téléchargeable directement.
+<FilesMatch "\.(csv|txt)$">
+  Require all denied
+</FilesMatch>

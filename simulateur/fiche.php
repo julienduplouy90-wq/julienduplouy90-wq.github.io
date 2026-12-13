@@ -2,19 +2,103 @@
 /* =====================================================================
    Réception automatique des fiches artisans du simulateur.
    POST /simulateur/fiche.php  (JSON : nom, email, tel, zone, lien)
+   GET  /simulateur/fiche.php?export=<clé>  -> CSV pour le Google Sheet
 
-   - Ajoute la fiche au fichier fiches-q7x2m4.csv (nom volontairement
-     non devinable), que le Google Sheet de suivi importe tout seul
-     via IMPORTDATA.
+   - Ajoute la fiche à un CSV rangé HORS de l'accès web (dossier parent
+     de public_html), ou à défaut dans simulateur/prive/ verrouillé par
+     .htaccess. Le CSV n'est lisible que par l'export à clé.
+   - La clé d'export est générée au premier passage, conservée à côté
+     du CSV (jamais dans le dépôt Git) et envoyée par email à Paysage
+     Digital avec la formule IMPORTDATA à coller dans le Google Sheet.
    - Notifie Paysage Digital par email (mail(), dispo sur Hostinger).
 
    Même mécanique que template-paysagiste/api/lead.php.
    ===================================================================== */
 
 header('Content-Type: application/json; charset=utf-8');
+header('X-Robots-Tag: noindex');
 
 const EMAIL_PAYSAGE_DIGITAL = 'julien.duplouy90@gmail.com';
-const FICHIER_CSV = __DIR__ . '/fiches-q7x2m4.csv';
+// Ancien emplacement public (avant v5) : migré puis supprimé automatiquement.
+const ANCIEN_CSV = __DIR__ . '/fiches-q7x2m4.csv';
+
+/* ---------- Dossier de données privé ---------- */
+function dossierDonnees() {
+  $racine = rtrim($_SERVER['DOCUMENT_ROOT'] ?? '', '/');
+  if ($racine !== '') {
+    $horsWeb = dirname($racine) . '/donnees-simulateur';
+    if (is_dir($horsWeb) || @mkdir($horsWeb, 0750, true)) {
+      if (is_writable($horsWeb)) return $horsWeb;
+    }
+  }
+  // Repli : sous-dossier verrouillé dans le site.
+  $prive = __DIR__ . '/prive';
+  if (!is_dir($prive)) @mkdir($prive, 0750, true);
+  if (!file_exists($prive . '/.htaccess')) {
+    @file_put_contents($prive . '/.htaccess', "Require all denied\nDeny from all\n");
+  }
+  return $prive;
+}
+
+$DOSSIER = dossierDonnees();
+$FICHIER_CSV = $DOSSIER . '/fiches.csv';
+$FICHIER_CLE = $DOSSIER . '/cle-export.txt';
+
+// Migration de l'ancien CSV public vers le dossier privé.
+if (file_exists(ANCIEN_CSV)) {
+  if (!file_exists($FICHIER_CSV)) {
+    @rename(ANCIEN_CSV, $FICHIER_CSV);
+  } else {
+    $lignes = file(ANCIEN_CSV);
+    if ($lignes) @file_put_contents($FICHIER_CSV, implode('', array_slice($lignes, 1)), FILE_APPEND | LOCK_EX);
+    @unlink(ANCIEN_CSV);
+  }
+}
+
+function urlExport($cle) {
+  $hote = $_SERVER['HTTP_HOST'] ?? 'paysagedigital.fr';
+  $chemin = strtok($_SERVER['REQUEST_URI'] ?? '/simulateur/fiche.php', '?');
+  return 'https://' . $hote . $chemin . '?export=' . $cle;
+}
+
+// Clé d'export : créée une seule fois, envoyée par email à Paysage Digital.
+if (!file_exists($FICHIER_CLE)) {
+  $cle = bin2hex(random_bytes(24));
+  if (@file_put_contents($FICHIER_CLE, $cle, LOCK_EX) !== false) {
+    @chmod($FICHIER_CLE, 0640);
+    $url = urlExport($cle);
+    @mail(
+      EMAIL_PAYSAGE_DIGITAL,
+      '=?UTF-8?B?' . base64_encode('Simulateur : nouvelle adresse du Google Sheet') . '?=',
+      implode("\n", [
+        'Les fiches artisans sont maintenant protégées.',
+        '',
+        'Dans le Google Sheet « Artisans — Simulateur Paysage Digital », remplacez',
+        'la formule IMPORTDATA par :',
+        '',
+        '=IMPORTDATA("' . $url . '")',
+        '',
+        'Gardez ce lien pour vous : il donne accès aux fiches.',
+      ]),
+      'From: noreply@' . ($_SERVER['HTTP_HOST'] ?? 'paysagedigital.fr') . "\r\n" . 'Content-Type: text/plain; charset=utf-8'
+    );
+  }
+}
+
+/* ---------- Export CSV protégé (pour IMPORTDATA) ---------- */
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && isset($_GET['export'])) {
+  $cle = file_exists($FICHIER_CLE) ? trim((string)file_get_contents($FICHIER_CLE)) : '';
+  if ($cle === '' || !hash_equals($cle, (string)$_GET['export'])) {
+    http_response_code(403);
+    echo json_encode(['ok' => false, 'error' => 'forbidden']);
+    exit;
+  }
+  header('Content-Type: text/csv; charset=utf-8');
+  header('Cache-Control: no-store');
+  if (file_exists($FICHIER_CSV)) readfile($FICHIER_CSV);
+  else echo "date,entreprise,email,telephone,zone,lien\n";
+  exit;
+}
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
   http_response_code(405);
@@ -52,8 +136,8 @@ if ($fiche['entreprise'] === '' || !filter_var($fiche['email'], FILTER_VALIDATE_
 }
 
 /* ---------- 1. Ajout au CSV (créé avec en-têtes au premier passage) ---------- */
-$nouveau = !file_exists(FICHIER_CSV);
-$f = fopen(FICHIER_CSV, 'a');
+$nouveau = !file_exists($FICHIER_CSV);
+$f = fopen($FICHIER_CSV, 'a');
 if ($f) {
   flock($f, LOCK_EX);
   if ($nouveau) {
