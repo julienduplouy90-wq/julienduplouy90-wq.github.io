@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurateur de jardinière en palettes : pièces, découpe et stock | Le Jardin en Palettes</title>
+<meta name="description" content="Entre tes planches de palette et les dimensions voulues : liste des pièces, plan de découpe, vis, terre et plantations, et ce qui te manque. Gratuit, sans compte.">
+<!-- Site provisoire : non indexé. Passer à « index, follow » à l'ouverture publique (voir README.md). -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141516" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Le Jardin en Palettes">
+<meta property="og:title" content="Configurateur de jardinière en palettes">
+<meta property="og:description" content="Entre tes planches de palette et les dimensions voulues : liste des pièces, plan de découpe, vis, terre et plantations, et ce qui te manque. Gratuit, sans compte.">
+<meta property="og:image" content="../og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Plan coté d'une jardinière en planches de palette">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="../assets/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Configurateur de jardinière en palettes", "applicationCategory": "DesignApplication", "operatingSystem": "Navigateur web", "inLanguage": "fr-FR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Calcule la liste des pièces, le plan de découpe, la quincaillerie et vérifie si un stock de planches de palette suffit pour une jardinière aux dimensions choisies."}]}</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/configurateur.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header><div class="wrap">
+  <a class="logo" href="../"><i></i>Le Jardin en Palettes</a>
+  <nav aria-label="Navigation principale"><a href="../">Accueil</a><a href="../configurateur/" aria-current="page">Configurateur</a><a href="../blog/">Blog</a></nav>
+</div></header>
+<main id="contenu">
+
+<style>
+.cfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.panel{background:var(--soft);border:1.5px solid var(--ink);border-radius:3px;padding:18px;margin-bottom:18px}
+.panel h3{margin-bottom:10px}
+.dim{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin-bottom:8px}
+.dim label{font-weight:600}
+input[type=range]{width:100%;accent-color:var(--ink);height:44px}
+input[type=number],input[type=text],select{font:16px Archivo,sans-serif;min-height:44px;padding:0 8px;border:1.5px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);width:100%}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts label{display:block;font-size:14px;font-weight:600;margin-bottom:2px}
+.srow{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,.8fr)) auto auto;gap:6px;align-items:center;margin-bottom:6px}
+.srow.head{font-size:13px;color:var(--mut);font-weight:600}
+.srow input{padding:0 6px}
+.srow .chk{display:flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap}
+.srow .chk input{width:20px;height:20px}
+.x{min-height:44px;min-width:44px;border:1.5px solid var(--line);border-radius:3px;background:transparent;color:var(--ink);cursor:pointer;font-size:18px}
+.addrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.addrow .btn{min-height:40px;font-size:15px;padding:0 14px}
+.side{position:sticky;top:72px}
+.verdict{border-radius:3px;padding:14px 16px;font-weight:700;margin-bottom:14px;border:2px solid;background:var(--soft);font-size:18px}
+.verdict.ok{border-color:var(--ok);color:var(--ok)}
+.verdict.ko{border-color:var(--bad);color:var(--bad)}
+.verdict.info{border-color:var(--pen);color:var(--pen)}
+.step{display:flex;align-items:center;gap:10px;font-size:22px;margin:4px 0 12px}
+.step span{display:grid;place-items:center;width:34px;height:34px;border:2px solid var(--pen);border-radius:50%;font:800 18px Archivo,sans-serif;color:var(--pen);flex:none}
+.inputs .step:not(:first-child){margin-top:26px}
+.inv{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+#inv{margin-top:10px}
+.icard{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.icard b{display:block}.icard .small{display:block}
+.icard.no b{color:var(--mut)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#shareMsg{flex-basis:100%;font-size:14px}
+#shareMsg input{width:100%;margin-top:6px}
+.notice{border:2px dashed var(--pen);border-radius:3px;padding:10px 14px;margin-bottom:12px;background:var(--soft);font-size:15px}
+details.help{margin-top:12px;font-size:15px}
+details.help summary{cursor:pointer;font-weight:600;min-height:32px}
+details.help dt{font-weight:700;margin-top:8px}details.help dd{margin:0;color:var(--mut)}
+.printhead{display:none}
+
+.eco{margin-top:12px;padding:12px 14px;border:2px solid var(--ink);border-radius:3px;background:var(--soft);box-shadow:4px 4px 0 var(--hl);font-size:15px}
+.eco b{display:block;font-size:20px}
+.ftab td.n{white-space:nowrap}
+.mark summary{font-weight:700}
+#markA{margin:8px 0 0;padding:10px 12px;border-left:5px solid var(--line);background:var(--bg);font-size:15px}
+#markA:empty{display:none}
+#markA.ok{border-color:var(--ok)}#markA.ko{border-color:var(--bad)}#markA.mid{border-color:var(--hl)}
+.load{margin-top:10px;padding:10px 12px;border-left:5px solid var(--bad);background:var(--soft);font-size:15px}
+.srow input[type=number]{-moz-appearance:textfield;appearance:textfield}.srow input::-webkit-inner-spin-button,.srow input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.f{display:block}.f span,.chk .mob{display:none}
+@media(max-width:600px){.f span{display:block;font-size:12px;color:var(--mut);line-height:1.2;margin-bottom:2px}.chk .mob{display:inline}.chk .desk{display:none}.srow .chk{grid-column:span 3}}
+#mbar{display:none}
+@media(max-width:900px){#mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;gap:10px;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--soft);border-top:2px solid var(--ink);font-weight:700;font-size:15px}#mbar.ok{color:var(--ok)}#mbar.ko{color:var(--bad)}#mbar.info{color:var(--pen)}#mbar .btn{min-height:44px;font-size:15px;padding:0 12px;flex:none}main[data-view=configurateur]:not([hidden]) ~ footer{padding-bottom:84px}}
+@media(max-width:600px){header{position:static}header .wrap{padding:4px 12px}.logo{font-size:18px;min-height:40px}header nav a{padding:8px;font-size:15px}}
+@media print{
+  @page{size:A4;margin:12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:none;font-size:11pt}
+  header,footer,.inputs,.noprint,#mbar,.notice{display:none!important}
+  .band{padding:0 0 6mm}
+  .cfg,.res{display:block}
+  .side{position:static}
+  .printhead{display:block;border-bottom:2px solid #000;padding-bottom:4mm;margin-bottom:5mm}
+  .printhead h1{font-size:20pt;margin:0 0 2mm}
+  .printhead p{margin:0;font-size:10pt}
+  .printhead .url{word-break:break-all;color:#444;font-size:8.5pt}
+  .figs .fig{min-height:0!important;height:62mm}
+  .board,tr,li,.figs,.safety,.verdict,.kpis{break-inside:avoid}
+  .res>div{margin-bottom:6mm}
+  ol.steps{list-style:none;padding:0;counter-reset:s}
+  ol.steps li{counter-increment:s}
+  ol.steps li::before{content:"☐  " counter(s) ". ";font-weight:700}
+  #parts td:first-child::after{content:" ☐";font-size:14pt}
+  .safety{box-shadow:none}
+}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 10px;font-size:14px}
+.chip{min-height:44px;padding:0 12px;border:1.5px solid var(--ink);border-radius:999px;background:var(--soft);color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--hl);color:#1b1b1b}
+.verdict span{display:block;font-weight:400;color:var(--ink);font-size:15px;margin-top:4px}
+.figs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.figs .fig{background:var(--soft);border:1.5px solid var(--ink);border-radius:3px}
+.figs .cap{font-size:14px;font-weight:600;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px;margin-top:12px}
+.kpis div{border-top:2px solid var(--ink);padding:8px 0}
+.kpis b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.kpis small{color:var(--mut)}
+.warn{list-style:none;padding:0;margin:12px 0 0}
+.warn li{padding:8px 12px;border-left:4px solid var(--hl);background:var(--soft);margin-bottom:6px;font-size:15px}
+@media(max-width:900px){.cfg{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){.srow{grid-template-columns:repeat(4,minmax(0,1fr)) auto;}.srow .nm{grid-column:1/-1}.srow.head{display:none}.srow{border-bottom:1px solid var(--line);padding-bottom:8px}.dim{grid-template-columns:6em minmax(0,1fr) 5em}}
+</style>
+<section class="band"><div class="wrap">
+  <h1 class="noprint">Configurateur de jardinière</h1>
+  <p class="small noprint" style="margin-top:-6px">Bac rectangulaire en planches de palette, montants d'angle en L à l'intérieur, avec ou sans fond. Cotes extérieures du bac fini.</p>
+  <div class="printhead" id="printhead"></div>
+  <div class="cfg">
+    <div class="inputs">
+      <h2 class="step"><span>1</span>Ce que j'ai</h2>
+      <div class="panel">
+        <h3>Mon stock de planches</h3>
+        <div class="srow head"><span>Groupe</span><span>Long. mm</span><span>Larg. mm</span><span>Ép. mm</span><span>Qté</span><span>Mesuré</span><span></span></div>
+        <div id="stock"></div>
+        <div class="addrow">
+          <button class="btn alt" id="addPal" type="button">+ 1 palette Europe démontée</button>
+          <button class="btn alt" id="addGrp" type="button">+ Planches à mesurer</button>
+          <button class="btn alt" id="reset3" type="button">Revenir à 3 palettes</button>
+        </div>
+        <p class="small" style="margin:10px 0 0">Palette Europe démontée = dimensions standard EPAL : 8 planches de 1200 mm (4 de 145 mm et 4 de 100 mm de large), 3 traverses de 800 mm, 22 mm d'épaisseur, et 9 dés (blocs) qui servent de pieds. Mesure les tiennes et coche « Mesuré » : deux palettes de même taille n'ont pas forcément les mêmes planches.</p>
+        <details class="help mark"><summary>Avant de compter une palette : vérifie son marquage</summary>
+          <svg viewBox="0 0 320 110" role="img" aria-label="Exemple de tampon de palette : un rectangle avec le code du pays et du fabricant, et les lettres HT et DB" style="width:100%;max-width:320px;height:auto;display:block;margin:10px 0">
+            <rect x="4" y="4" width="312" height="102" rx="6" fill="var(--wood)" stroke="var(--ink)" stroke-width="2.5"/>
+            <line x1="96" y1="4" x2="96" y2="106" stroke="var(--ink)" stroke-width="2"/>
+            <g fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"><path d="M50 88 V30"/><path d="M50 40 q-16 -4 -20 -18 q16 2 20 18"/><path d="M50 40 q16 -4 20 -18 q-16 2 -20 18"/><path d="M50 60 q-16 -4 -20 -18 q16 2 20 18"/><path d="M50 60 q16 -4 20 -18 q-16 2 -20 18"/></g>
+            <text x="112" y="46" font-family="Archivo,sans-serif" font-weight="800" font-size="26" fill="var(--ink)">FR – 123456</text>
+            <text x="112" y="88" font-family="Archivo,sans-serif" font-weight="800" font-size="30" fill="var(--ink)">HT   DB</text>
+          </svg>
+          <p class="small" style="margin:0 0 8px">Le tampon est sur les dés ou sur le côté de la palette : code du pays, numéro du fabricant, puis le traitement. Touche ce que tu vois :</p>
+          <div class="chips" id="markQ"></div>
+          <p id="markA" aria-live="polite"></p>
+        </details>
+        <div class="inv"><button class="btn" id="invBtn" type="button">Que puis-je construire avec ce stock ?</button><div id="inv" aria-live="polite"></div></div>
+      </div>
+      <h2 class="step"><span>2</span>Ce que je veux</h2>
+      <div class="panel">
+        <h3>Un modèle pour démarrer</h3>
+        <div class="chips" id="presets"></div>
+        <h3 style="margin-top:14px">Dimensions du bac</h3>
+        <svg viewBox="0 0 340 160" style="width:100%;max-width:340px;height:auto;display:block;margin:0 0 10px" role="img" aria-label="Schéma : la longueur est le grand côté, la profondeur va de l'avant à l'arrière, la hauteur va du sol au bord">
+          <g fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"><path d="M50 120 L210 120 L260 90 L260 40 L100 40 L50 70 Z" fill="var(--wood)"/><path d="M50 70 L210 70 L260 40 M210 70 L210 120"/></g>
+          <g stroke="var(--pen)" stroke-width="1.5" fill="var(--pen)" font-family="Kalam,cursive" font-size="17"><line x1="50" y1="136" x2="210" y2="136"/><text x="130" y="155" text-anchor="middle" stroke="none">longueur</text><line x1="220" y1="128" x2="270" y2="98"/><text x="232" y="146" stroke="none">profondeur</text><line x1="36" y1="70" x2="36" y2="120"/><text x="30" y="60" text-anchor="middle" stroke="none">hauteur</text></g>
+        </svg>
+        <div class="dim"><label for="rL">Longueur (cm)</label><input type="range" id="rL" min="40" max="240" step="1"><input type="number" id="nL" min="40" max="240" aria-label="Longueur en cm"></div>
+        <div class="dim"><label for="rW">Profondeur (cm)</label><input type="range" id="rW" min="25" max="80" step="1"><input type="number" id="nW" min="25" max="80" aria-label="Profondeur en cm"></div>
+        <div class="dim"><label for="rH">Hauteur (cm)</label><input type="range" id="rH" min="15" max="90" step="1"><input type="number" id="nH" min="15" max="90" aria-label="Hauteur en cm"></div>
+        <div id="hsug"></div>
+        <p class="small" style="margin:0">Cotes extérieures en centimètres. Les dimensions des planches se règlent dans ton stock, plus bas, en millimètres.</p>
+      </div>
+      <div class="panel">
+        <h3>Options de fabrication</h3>
+        <div class="opts">
+          <div style="grid-column:1/-1"><label for="oPose">Où sera posé le bac ?</label><select id="oPose"><option value="terre">Sur la terre : sans fond (le plus courant au potager)</option><option value="terrasse">Sur une terrasse ou une dalle : fond à claire-voie et pieds</option></select></div>
+          <div><label for="oWW">Planches des parois</label><select id="oWW"></select></div>
+          <div><label for="oGap">Jour entre lattes du fond</label><select id="oGap"><option value="5">5 mm</option><option value="10">10 mm</option><option value="15">15 mm</option></select></div>
+          <div><label for="oTrim">Bouts abîmés à recouper</label><select id="oTrim"><option value="0">aucun</option><option value="10">1 cm à chaque bout</option><option value="20">2 cm à chaque bout</option></select></div>
+          <div><label for="oLoss">Planches inutilisables</label><select id="oLoss"><option value="0">0 %</option><option value="10">10 %</option><option value="20">20 %</option><option value="30">30 %</option></select></div>
+          <div><label for="oKerf">Trait de scie</label><select id="oKerf"><option value="2">2 mm</option><option value="3">3 mm</option><option value="4">4 mm</option></select></div>
+        </div>
+        <details class="help"><summary>Que veulent dire ces réglages ?</summary><dl>
+          <dt>Sans fond / terrasse</dt><dd>Posé sur la terre, le bac n'a pas de fond : l'eau s'écoule et les vers de terre montent. Sur une dalle, il faut un fond à claire-voie et des pieds pour que l'eau s'évacue.</dd>
+          <dt>Planches des parois</dt><dd>En automatique, l'outil combine tes largeurs de planches pour atteindre la hauteur avec le moins de refente possible.</dd>
+          <dt>Refendre</dt><dd>Couper une planche dans le sens de la longueur pour la rendre moins large (scie circulaire ou sauteuse).</dd>
+          <dt>Jour entre lattes</dt><dd>L'espace laissé entre deux lattes du fond pour le drainage.</dd>
+          <dt>Bouts abîmés</dt><dd>Les extrémités des planches de palette sont souvent fendues ou trouées par les clous : on les recoupe avant de mesurer.</dd>
+          <dt>Planches inutilisables</dt><dd>La part de planches trop fendues, pourries ou tachées que tu mettras de côté.</dd>
+          <dt>Trait de scie</dt><dd>L'épaisseur de bois que mange la lame à chaque coupe.</dd>
+        </dl></details>
+      </div>
+      <div class="panel">
+        <h3>Mes projets</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="pName" aria-label="Nom du projet" style="flex:1 1 200px"><button class="btn" id="pSave" type="button">Enregistrer</button></div>
+        <div id="pList" style="margin-top:10px"></div>
+        <p class="small" style="margin:8px 0 0">Enregistré dans ce navigateur uniquement.</p>
+      </div>
+    </div>
+    <div class="side" id="plan">
+      <h2 class="step noprint"><span>3</span>Mon plan</h2>
+      <div id="notice" class="notice" hidden></div>
+      <div class="actions noprint"><button class="btn" id="shareBtn" type="button">Partager ce projet</button><a class="btn alt" id="waBtn" target="_blank" rel="noopener">WhatsApp</a><button class="btn alt" id="printBtn" type="button">Imprimer la fiche d'atelier</button><div id="shareMsg" aria-live="polite"></div></div>
+      <div id="verdict" class="verdict" aria-live="polite"></div>
+      <div class="figs">
+        <p class="cap">Vue de face</p>
+        <div class="fig" style="min-height:250px"><svg id="frontSvg" role="img" aria-label="Vue de face de la jardinière"></svg></div>
+        <p class="cap" id="topCap">Vue de dessus (longueur × profondeur)</p>
+        <div class="fig" style="min-height:170px"><svg id="topSvg" role="img" aria-label="Vue de dessus du fond"></svg></div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="eco" id="eco"></div>
+      <ul class="warn" id="warns"></ul>
+    </div>
+  </div>
+</div></section>
+<div id="mbar" class="noprint"><span id="mbarT"></span><button class="btn" type="button" id="mbarB">Voir mon plan ↓</button></div>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rep{display:inline-block;min-width:2.4em;text-align:center;font-weight:700;border-radius:4px;padding:0 4px;color:#1f1a14}
+.board{margin-bottom:12px}
+.board .bl{font-size:14px;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bar{display:flex;height:34px;border:2px solid var(--ink);border-radius:2px;overflow:hidden;background:repeating-linear-gradient(135deg,var(--soft) 0 6px,var(--line) 6px 8px)}
+.bar span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#1f1a14;border-right:3px solid var(--ink);overflow:hidden;white-space:nowrap}
+.miss{color:var(--bad);font-weight:600}
+ol.steps{padding-left:1.4em}ol.steps li{margin-bottom:10px}
+.safety{background:var(--soft);border:2px solid var(--ink);border-radius:3px;padding:16px 18px;box-shadow:5px 5px 0 var(--hl)}
+.safety ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:900px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="res">
+    <div>
+      <h2>Liste des pièces</h2>
+      <table class="stack"><thead><tr><th>Repère</th><th>Pièce</th><th>Qté</th><th>Longueur</th><th>Largeur</th><th>Remarque</th></tr></thead><tbody id="parts"></tbody></table>
+      <h2 style="margin-top:28px">Quincaillerie et coût</h2>
+      <table class="stack"><thead><tr><th>Article</th><th>Quantité</th><th>Coût estimé</th></tr></thead><tbody id="hw"></tbody></table>
+      <p class="small">Prix indicatifs de magasin de bricolage, à vérifier. Le bois de palette est compté gratuit.</p>
+      <h2 style="margin-top:28px">Outils</h2>
+      <p id="tools"></p>
+    </div>
+    <div>
+      <h2>Plan de découpe</h2>
+      <p class="small" style="margin-top:-6px">Chaque barre est une planche de ton stock, jamais utilisée deux fois. Les hachures sont les chutes.</p>
+      <div id="cuts"></div>
+      <div id="chutes"></div>
+    </div>
+  </div>
+  <div class="res" style="margin-top:28px">
+    <div><h2>Remplir le bac</h2><div id="fill"></div></div>
+    <div><h2>Que planter dedans ?</h2><div id="plant"></div></div>
+  </div>
+  <div class="res" style="margin-top:28px">
+    <div><h2>Montage pas à pas</h2><ol class="steps" id="steps"></ol></div>
+    <div><div class="safety"><h3>Sécurité</h3><ul>
+      <li>Gants et lunettes pour démonter et couper : les clous coupés projettent des éclats.</li>
+      <li>N'utilise que des palettes marquées HT. Écarte celles marquées MB, sans marquage, ou tachées d'huile ou de produits chimiques pour un bac à légumes.</li>
+      <li>Passe un aimant sur chaque planche avant de la scier ou de la poncer.</li>
+      <li>Protection auditive avec la scie sabre et la scie circulaire.</li>
+      <li>Un bac plein de terre humide est lourd : pose-le sur un sol plat et stable.</li>
+      <li>Ces plans sont indicatifs et ne sont pas certifiés structurellement.</li>
+    </ul></div></div>
+  </div>
+</div></section>
+
+</main>
+<footer class="band"><div class="wrap">
+  <p><strong>Le Jardin en Palettes</strong> · Plans et guides de construction en bois de récupération</p>
+  <p>Plans indicatifs, non certifiés structurellement. Sans pub.</p>
+  <nav aria-label="Pages légales"><a href="../mentions-legales/">Mentions légales</a><a href="../confidentialite/">Confidentialité</a></nav>
+</div></footer>
+</body>
+</html>

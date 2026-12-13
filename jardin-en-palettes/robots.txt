@@ -1,0 +1,6 @@
+# Site provisoire : rien n'est indexé. À l'ouverture publique, remplacer par :
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://VOTRE-DOMAINE/sitemap.xml
+User-agent: *
+Disallow: /

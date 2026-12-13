@@ -1,0 +1,35 @@
+# Le Jardin en Palettes
+
+Site statique sans build (HTML, CSS, JS) plus trois scripts PHP qui ne tournent que sur Hostinger.
+
+## Pages
+
+| Adresse | Fichier |
+|---|---|
+| `/` | `index.html` (accueil ; le dessin du héros est un SVG figé du bac de démonstration) |
+| `/configurateur/` | `configurateur/index.html` + `assets/configurateur.js` (moteur de calcul et interface) |
+| `/blog/` | `blog/index.html` |
+| `/blog/demonter-palette-scie-sabre/` | article |
+| `/mentions-legales/`, `/confidentialite/` | pages légales |
+| `404.html` | page d'erreur (chemins absolus `/` : le site doit être à la racine du domaine) |
+
+En-tête, pied de page et balises `<head>` sont recopiés dans chaque page : une modification de menu se fait dans toutes.
+Styles communs : `assets/site.css` (polices hébergées sur le site dans `assets/fonts/`, couleurs de secours pour les navigateurs sans `light-dark()`).
+Scripts communs : `assets/site.js` (lettre d'information, mesure d'audience, mode hors ligne).
+
+## Serveur (Hostinger)
+
+- `api/inscription.php` : lettre d'information à double validation. Données dans `data/abonnes.json` (dossier fermé au web par `data/.htaccess`).
+- `api/abonnes.php?cle=…` : export CSV des abonnés confirmés, avec le lien de désinscription de chacun à mettre dans chaque envoi.
+- `api/stat.php` : compteur de pages vues et d'actions par jour, sans cookie ni adresse IP. Lecture : `api/stats.php?cle=…`.
+- `api/config.php` (non versionné) : à créer sur le serveur depuis `api/config.sample.php` (clés, expéditeur, adresse du site).
+- `.htaccess` : HTTPS, 404, cache, en-tête `noindex` provisoire.
+- `sw.js` + `manifest.webmanifest` : application installable et utilisable hors connexion. Changer `VERSION` dans `sw.js` à chaque mise à jour de `assets/`.
+
+## Ouverture publique (le jour du vrai domaine)
+
+1. Remplacer `noindex, nofollow` par `index, follow` dans toutes les pages, retirer le bloc `X-Robots-Tag` de `.htaccess`, remplacer `robots.txt` (modèle dans le fichier).
+2. Rendre `og:image` absolu (`https://domaine/og.png`) et ajouter `<link rel="canonical">` et `og:url` dans chaque page.
+3. Créer `sitemap.xml` avec les 6 pages.
+4. Compléter SIRET et e-mail dans `mentions-legales/`, et `api/config.php` sur le serveur.
+5. Mettre les 3 photos manquantes de l'article.

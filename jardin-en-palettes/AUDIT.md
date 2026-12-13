@@ -113,6 +113,8 @@ Classées par effet sur le bouche-à-oreille.
 5. **Le prototype est marqué « index, follow »**.
    → Passer en `noindex` tant que le site est provisoire.
 
+> **Fait le 2026-12-13 (lot 4)** : vraies pages (`/configurateur/`, `/blog/`, article, mentions légales, confidentialité, 404), polices hébergées sur le site, couleurs de secours pour `light-dark()`, lettre d'information réelle à double validation (PHP sur Hostinger, sans service tiers), mesure d'audience sans cookie ni IP, favicon, icônes, image de partage, application installable et hors ligne, `noindex` partout tant que le site est provisoire. Restent : SIRET et e-mail dans les mentions légales, photos de l'article, puis l'ouverture publique (voir `README.md`).
+
 ## Ordre de travail proposé
 
 1. **Lot 1, fiabilité** : partie 1 en entier (points 1 à 12). Sans plans justes, rien d'autre ne compte.

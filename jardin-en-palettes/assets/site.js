@@ -1,0 +1,32 @@
+/* Le Jardin en Palettes : scripts communs (lettre, mesure d'audience sans cookie, mode hors ligne) */
+'use strict';
+(function(){
+  const R=document.documentElement.dataset.root||'';
+  const live=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname)&&!/github\.io$/.test(location.hostname);
+  /* Mesure d'audience : un simple compteur par page et par jour, sans cookie ni adresse IP (voir api/stat.php). */
+  window.jepStat=function(ev){
+    if(!live)return;
+    const path=location.pathname.slice(new URL(R||'./',location.href).pathname.length-1)||'/';
+    const body=new URLSearchParams({e:ev||'vue',p:path});
+    try{navigator.sendBeacon(R+'api/stat.php',body)}catch(e){}
+  };
+  document.addEventListener('DOMContentLoaded',()=>{
+    jepStat('vue');
+    const f=document.getElementById('newsForm');
+    if(f)f.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const msg=document.getElementById('newsMsg'),mail=f.email.value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){msg.textContent="Cette adresse e-mail ne semble pas valide.";f.email.focus();return}
+      const btn=f.querySelector('button');btn.disabled=true;msg.textContent='Envoi…';
+      try{
+        const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+        const j=await r.json();msg.textContent=j.message||'Merci !';
+        if(j.ok){f.reset();jepStat('inscription')}
+      }catch(err){msg.textContent="L'inscription n'a pas pu être envoyée. Réessaie dans un moment."}
+      btn.disabled=false;
+    });
+  });
+  /* Mode hors ligne : les pages déjà visitées restent disponibles au fond du jardin. */
+  if('serviceWorker' in navigator&&location.protocol==='https:')
+    window.addEventListener('load',()=>navigator.serviceWorker.register(R+'sw.js').catch(()=>{}));
+})();
