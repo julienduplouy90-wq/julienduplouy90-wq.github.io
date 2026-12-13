@@ -103,3 +103,8 @@ footer{background:var(--forest);color:#c9d6cb;border-top:0}footer strong{color:#
 details.sec>summary{transition:color .15s}details.sec>summary:hover{color:var(--acc)}
 @media(max-width:600px){.eyebrow{font-size:12px;margin-bottom:10px}.trust{font-size:13px;gap:4px 14px;margin-top:14px}.news .wrap{padding:18px;border-radius:16px}.panel{border-radius:16px}}
 @supports not (color:color-mix(in srgb,red,blue)){.panel{background:var(--accs)}header{background:var(--bg)}}
+
+/* Safari / iOS : boutons et champs sans le style système (texte bleu, ombre intérieure, flash au toucher) */
+button{color:inherit;-webkit-tap-highlight-color:transparent}
+a{-webkit-tap-highlight-color:transparent}
+input[type=email],input[type=number],input[type=text],input[type=search]{-webkit-appearance:none;appearance:none;box-shadow:none}
