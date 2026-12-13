@@ -14,7 +14,7 @@ const palette=()=>[
   {n:'Traverse 800',l:800,w:145,t:22,q:3,m:false,k:'planche'},
   {n:'Dé (bloc)',l:145,w:100,t:78,q:9,m:false,k:'de'}];
 const three=()=>palette().map(g=>({...g,q:g.q*3}));
-const DEF={L:1180,W:600,H:435,kerf:3,loss:10,gap:10,ww:'auto',pose:'terre',trim:10,stock:three()};
+const DEF={L:1180,W:600,H:435,kerf:3,loss:10,gap:10,ww:'auto',pose:'terre',trim:10,pp:0,stock:three()};
 function norm(s){
   const o={...clone(DEF),...s};
   if(o.ww===0||o.ww==='0'||o.ww==null)o.ww='auto';
@@ -24,6 +24,7 @@ function norm(s){
   if(o.ww!=='auto'&&!(+o.ww>0))o.ww='auto';
   [['L',400,2400],['W',250,800],['H',150,900]].forEach(([k,a,b])=>{o[k]=Math.min(b,Math.max(a,Math.round(+o[k]||DEF[k])))});
   o.stock=(Array.isArray(o.stock)?o.stock:[]).map(g=>({n:String(g.n||'Planches'),l:+g.l||0,w:+g.w||0,t:+g.t||0,q:Math.max(0,Math.round(+g.q||0)),m:!!g.m,k:(g.k==='de'||(!g.k&&+g.t>=50))?'de':'planche'}));
+  o.pp=Math.min(100,Math.max(0,Math.round((+o.pp||0)*100)/100));
   delete o.unit;
   return o;
 }
@@ -249,7 +250,7 @@ function drawTop(svg){
   svg.innerHTML=`<style>text{paint-order:stroke;stroke:var(--soft);stroke-width:4px;font-family:Archivo,sans-serif}</style>`+o;
 }
 let HERO=null,LAST={cost:0,newWood:0};
-const shareText=()=>LAST.newWood>0?`Mon bac en palettes : ${eur(LAST.cost)} de fournitures au lieu d'environ ${eur(Math.round(LAST.newWood+LAST.cost))} en bois neuf. Calculé avec mes propres planches :`:'Mon bac en palettes, calculé avec mes propres planches :';
+const shareText=()=>LAST.newWood>0?`Mon bac en palettes : ${eur(LAST.cost)} au lieu d'environ ${eur(Math.round(LAST.newWood))} en bois neuf. Calculé avec mes propres planches :`:'Mon bac en palettes, calculé avec mes propres planches :';
 function evalWith(over,copies=1){const save=st;st={...st,...over};try{const B=getBoards(),d=design(B);return {B,d,r:pack(B,d,copies)}}finally{st=save}}
 function drawAll(){
   drawFront($('#frontSvg'),false);drawTop($('#topSvg'));draw3D();
@@ -258,7 +259,7 @@ function drawAll(){
 /* ---------- interface ---------- */
 function stockUI(){
   const F=(lab,i,k,val,min,aria)=>`<label class="f"><span>${lab}</span><input type="number" id="s${i}${k}" data-i="${i}" data-k="${k}" value="${esc(val)}" min="${min}" aria-label="${aria}"></label>`;
-  $('#stock').innerHTML=st.stock.map((g,i)=>`<div class="srow"><input class="nm" type="text" id="s${i}n" data-i="${i}" data-k="n" value="${esc(g.n)}" aria-label="Nom du groupe">${F('Long. mm',i,'l',g.l,isDe(g)?50:100,'Longueur mm')}${F('Larg. mm',i,'w',g.w,20,'Largeur mm')}${F('Ép. mm',i,'t',g.t,8,'Épaisseur mm')}${F('Nombre',i,'q',g.q,0,'Nombre')}<button class="x" type="button" data-del="${i}" aria-label="Supprimer le groupe">×</button></div>`).join('')||'<p class="small">Aucune planche pour l\'instant.</p>';
+  $('#stock').innerHTML=st.stock.map((g,i)=>`<div class="srow"><input class="nm" type="text" id="s${i}n" data-i="${i}" data-k="n" value="${esc(g.n)}" aria-label="Nom du groupe">${F('Long.',i,'l',g.l,isDe(g)?50:100,'Longueur mm')}${F('Larg.',i,'w',g.w,20,'Largeur mm')}${F('Ép.',i,'t',g.t,8,'Épaisseur mm')}${F('Nombre',i,'q',g.q,0,'Nombre')}<button class="x" type="button" data-del="${i}" aria-label="Supprimer le groupe">×</button></div>`).join('')||'<p class="small">Aucune planche pour l\'instant.</p>';
 }
 function wwUI(){const ws=plankWidths();$('#oWW').innerHTML=`<option value="auto">Automatique : le moins de refente</option>`+ws.map(w=>`<option value="${w}">Seulement ${w} mm de large</option>`).join('');$('#oWW').value=ws.includes(+st.ww)?String(st.ww):'auto'}
 function syncDims(){['L','W','H'].forEach(k=>{$('#r'+k).value=st[k]/10;$('#n'+k).value=st[k]/10});$('#oGap').value=st.gap;$('#oKerf').value=st.kerf;$('#oLoss').value=st.loss;document.querySelectorAll('#pose [data-pose]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pose===st.pose)));$('#oTrim').value=st.trim;$('#oGap').disabled=st.pose!=='terrasse'}
@@ -266,7 +267,7 @@ function syncDims(){['L','W','H'].forEach(k=>{$('#r'+k).value=st[k]/10;$('#n'+k)
 function render(){
   const B=getBoards(),d=design(B),r=pack(B,d),hw=hardware(d,r);
   CTX={d,r};
-  palUI();
+  palUI();ppUI();
   const empty=!B.boards.length;
   /* hauteurs sans refente */
   const ex=d.rp.exact,near=[...ex].sort((a,b)=>Math.abs(a.S-st.H)-Math.abs(b.S-st.H)).slice(0,4).sort((a,b)=>a.S-b.S);
@@ -289,7 +290,7 @@ function render(){
   }
   const plcs=r.inst.filter(p=>!p.foot).length,hours=1+plcs*.08+r.rips*.05+(st.pose==='terrasse'?.5:0);
   const cost=hw.items.filter(h=>!h.opt).reduce((s,h)=>s+h.c,0);
-  $('#kpis').innerHTML=`<div><b>${plcs}</b><small>pièces</small></div><div><b>≈ ${Math.max(1,Math.round(hours*2)/2).toLocaleString('fr-FR')} h</b><small>de travail</small></div><div><b>${eur(cost)}</b><small>de fournitures</small></div>`;
+  $('#kpis').innerHTML=`<div><b>${plcs}</b><small>pièces</small></div><div><b>≈ ${Math.max(1,Math.round(hours*2)/2).toLocaleString('fr-FR')} h</b><small>de travail</small></div><div><b id="kTot">${eur(cost)}</b><small>au total</small></div>`;
   const Wn=[...r.warn];
   if(st.H>1.5*st.W)Wn.push("Bac haut et peu profond : risque de basculement une fois rempli. Élargis-le ou fixe-le à un mur.");
   if(d.rp.rip>0){const alt=near.filter(e=>Math.abs(e.S-st.H)>2).map(e=>fmt(e.S));Wn.push(`Le rang du haut doit être refendu à ${fmt(d.rp.rows[d.rp.rows.length-1].h)} de large (pièces marquées ↓, scie circulaire ou sauteuse).${alt.length?' Pour l\'éviter, choisis une hauteur sans refente : '+alt.slice(0,3).join(', ')+'.':''}`)}
@@ -367,9 +368,23 @@ function render(){
   const depth=st.pose==='terrasse'?fillH:Infinity;
   const rows=(w,sp)=>w>=sp*.5?Math.max(1,Math.floor(w/sp)):0,grid=(a,b)=>Math.max(Math.floor(inL/a)*rows(inW,b),Math.floor(inL/b)*rows(inW,a));
   $('#plant').innerHTML=empty||V<=0?'':`<p class="small" style="margin-top:-4px">${st.pose==='terrasse'?`Profondeur de terre : ${fmt(fillH)}.`:'Sans fond, les racines descendent dans le sol : la profondeur ne limite pas.'} Surface de culture : ${(inL*inW/1e6).toLocaleString('fr-FR',{maximumFractionDigits:2})} m².</p><table><thead><tr><th>Culture</th><th class="n">Si tu ne mets que ça</th></tr></thead><tbody>${CULT.map(c=>{let q;if(depth<c.p*10)q=`<span class="miss">trop peu profond (${c.p} cm mini)</span>`;else if(c.rang){const n=Math.floor(inW/c.rang);q=n?`${n} rang${n>1?'s':''} de ${fmt(inL)}`:'trop étroit'}else{const n=grid(c.a,c.b);q=n?`${n} pied${n>1?'s':''}`:'<span class="small">trop petit</span>'}return `<tr><td>${esc(c.n)}<small>${esc(c.tip)}</small></td><td class="n">${q}</td></tr>`}).join('')}</tbody></table><p class="small">Mélange les cultures : par exemple des tomates au fond, des salades et du basilic devant. Les quantités sont données pour un bac planté d'une seule culture.</p>`;
-  const newWood=woodM2*20+(st.pose==='terrasse'?d.nFeet*2:0),saved=newWood;
-  LAST={cost,newWood};
-  $('#eco').innerHTML=empty||r.miss.length?'':`<b>≈ ${eur(Math.round(saved))} économisés</b> par rapport au même bac en bois neuf.`;
+  const newWood=woodM2*20+(st.pose==='terrasse'?d.nFeet*2:0);
+  /* palettes nécessaires pour ce bac : la plus petite quantité qui suffit (palettes standard), sinon estimation à 11 planches par palette */
+  const n0=palCount();let need=null,est=false;
+  if(n0!==null){const ok=k=>!evalWith({stock:palette().map(g=>({...g,q:g.q*k}))}).r.miss.length;
+    if(!r.miss.length){need=n0;for(let k=1;k<n0;k++)if(ok(k)){need=k;break}}else for(let k=n0+1;k<=n0+10;k++)if(ok(k)){need=k;break}}
+  else if(!empty){need=Math.max(1,Math.ceil(r.used.length/11));est=true}
+  const palCost=need?need*st.pp:0,total=cost+palCost,saved=newWood-palCost;
+  LAST={cost:total,newWood:newWood+cost};
+  $('#kTot').textContent=eur(total);
+  $('#money').innerHTML=empty?'':`<table><tbody>
+    <tr><td>Palettes${need?`<small>${est?'environ ':''}${need} ${plural(need,'palette nécessaire','palettes nécessaires')} pour ce bac${n0!==null&&need<n0?` (tu en as ${n0}, il t'en restera ${n0-need})`:''}</small>`:''}</td><td class="n">${need?(st.pp?`${need} × ${eur(st.pp)} = ${eur(palCost)}`:'gratuites'):'—'}</td></tr>
+    <tr><td>Vis et fournitures<small>détail dans « Vis, fournitures et outils »</small></td><td class="n">${eur(cost)}</td></tr>
+    <tr><td><b>Total</b></td><td class="n"><b>${eur(total)}</b></td></tr>
+    <tr><td>Le même bac en bois neuf<small>planches de pin traité et vis, prix indicatif</small></td><td class="n">≈ ${eur(Math.round(newWood+cost))}</td></tr>
+  </tbody></table>`;
+  $('#sumMoney').textContent=eur(total);
+  $('#eco').innerHTML=empty||r.miss.length?'':saved>0?`<b>≈ ${eur(Math.round(saved))} économisés</b> par rapport au même bac en bois neuf.`:`<span class="miss">À ce prix-là, des planches neuves reviennent moins cher que les palettes.</span>`;
   const url=shareURL();
   $('#waBtn').href='https://wa.me/?text='+encodeURIComponent(shareText()+' '+url);
   $('#printhead').innerHTML=`<h1>Fiche d'atelier : ${esc($('#pName').value||'Jardinière')}</h1><p>Bac de ${num(st.L)} × ${num(st.W)} × ${num(st.H)} cm (cotes extérieures), ${st.pose==='terrasse'?'sur terrasse, avec fond et pieds':'posé sur la terre, sans fond'} · Le Jardin en Palettes · ${new Date().toLocaleDateString('fr-FR')}</p><p class="url">Rouvrir ce plan : ${esc(url)}</p>`;
@@ -407,13 +422,17 @@ function palUI(){const n=palCount();$('#palBox').hidden=n===null;$('#palCustom')
 $('#palMinus').addEventListener('click',()=>{const n=palCount();if(n>1)setPal(n-1)});
 $('#palPlus').addEventListener('click',()=>{const n=palCount();setPal(Math.min(20,(n||0)+1))});
 $('#palBack').addEventListener('click',()=>setPal(3));
+const PP=[0,3,5,8];
+function ppUI(){$('#ppC').innerHTML=PP.map(v=>`<button type="button" class="chip" data-pp="${v}" aria-pressed="${st.pp===v}">${v?eur(v).replace(',00',''):'Gratuites'}</button>`).join('');if(document.activeElement!==$('#ppN'))$('#ppN').value=PP.includes(st.pp)?'':String(st.pp).replace('.',',')}
+$('#ppC').addEventListener('click',e=>{const b=e.target.closest('[data-pp]');if(!b)return;st.pp=+b.dataset.pp;ppUI();render()});
+$('#ppN').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));st.pp=isNaN(v)?0:Math.min(100,Math.max(0,v));ppUI();render()});
 $('#addGrp').addEventListener('click',()=>{st.stock.push({n:'Planches mesurées',l:1000,w:90,t:18,q:4,m:true,k:'planche'});full()});
 
 /* ---------- partage par lien ---------- */
 const b64e=o=>{const by=new TextEncoder().encode(JSON.stringify(o));let bin='';by.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const b64d=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');const bin=atob(t);return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))))};
-const toShare=()=>({v:2,n:($('#pName').value||'').slice(0,60),L:st.L,W:st.W,H:st.H,p:st.pose==='terrasse'?1:0,ww:st.ww,tr:st.trim,lo:st.loss,k:st.kerf,g:st.gap,s:st.stock.map(g=>[String(g.n).slice(0,40),g.l,g.w,g.t,g.q,g.m?1:0,isDe(g)?1:0])});
-const fromShare=o=>({name:String(o.n||'Projet partagé').slice(0,60),s:norm({L:o.L,W:o.W,H:o.H,pose:o.p?'terrasse':'terre',ww:o.ww,trim:o.tr,loss:o.lo,kerf:o.k,gap:o.g,stock:(Array.isArray(o.s)?o.s:[]).slice(0,30).map(a=>({n:a[0],l:a[1],w:a[2],t:a[3],q:a[4],m:!!a[5],k:a[6]?'de':'planche'}))})});
+const toShare=()=>({v:2,n:($('#pName').value||'').slice(0,60),L:st.L,W:st.W,H:st.H,p:st.pose==='terrasse'?1:0,ww:st.ww,tr:st.trim,lo:st.loss,k:st.kerf,g:st.gap,pp:st.pp,s:st.stock.map(g=>[String(g.n).slice(0,40),g.l,g.w,g.t,g.q,g.m?1:0,isDe(g)?1:0])});
+const fromShare=o=>({name:String(o.n||'Projet partagé').slice(0,60),s:norm({L:o.L,W:o.W,H:o.H,pose:o.p?'terrasse':'terre',ww:o.ww,trim:o.tr,loss:o.lo,kerf:o.k,gap:o.g,pp:o.pp,stock:(Array.isArray(o.s)?o.s:[]).slice(0,30).map(a=>({n:a[0],l:a[1],w:a[2],t:a[3],q:a[4],m:!!a[5],k:a[6]?'de':'planche'}))})});
 const shareURL=()=>location.href.split(/[?#]/)[0]+'?p='+b64e(toShare());
 
 const PK='jep-projets';
@@ -538,36 +557,69 @@ function draw3D(){
   const P=(x,y,z)=>{const X=x-cx,Y=y-cy,u=X*ca+Y*sa,v=-X*sa+Y*ca;return [u,-v*se-z*ce,v]};
   /* cadrage sur le bac entier (stable d'une étape à l'autre) */
   let bx=[1e9,-1e9],by=[1e9,-1e9];
-  [0,M.L].forEach(x=>[0,M.W].forEach(y=>[0,M.H+(V3.stage===n-1?380:0)].forEach(z=>{const q=P(x,y,z);bx=[Math.min(bx[0],q[0]),Math.max(bx[1],q[0])];by=[Math.min(by[0],q[1]),Math.max(by[1],q[1])]})));
+  [0,M.L].forEach(x=>[0,M.W].forEach(y=>[0,M.H+(V3.stage===n-1?470:0)].forEach(z=>{const q=P(x,y,z);bx=[Math.min(bx[0],q[0]),Math.max(bx[1],q[0])];by=[Math.min(by[0],q[1]),Math.max(by[1],q[1])]})));
   const sc=Math.min((Wp-24)/(bx[1]-bx[0]),(Hp-24)/(by[1]-by[0])),ox=(Wp-(bx[1]-bx[0])*sc)/2-bx[0]*sc,oy=(Hp-(by[1]-by[0])*sc)/2-by[0]*sc;
   const S2=(x,y,z)=>{const q=P(x,y,z);return [ox+q[0]*sc,oy+q[1]*sc,q[2]]};
   const items=[];
   M.S.forEach((g,i)=>{if(i>V3.stage)return;g.forEach(p=>items.push({...p,cur:i===V3.stage&&V3.stage<n-1}))});
   const fin=V3.stage===n-1;
-  const box=it=>{const [x0,x1,y0,y1,z0,z1]=it.b,f=it.cur?it.c:'var(--wood)';
-    const fc=[ // [normale x,y], sommets
+  /* rendu réaliste : teinte de bois propre à chaque planche, éclairage par face, veinage, clous, ombre au sol */
+  const TONES=['#d8b98c','#cfac7c','#e2c79b','#c9a273','#d3b285','#dcc093'];
+  const hsh=b=>{let h=7;b.forEach(v=>h=(h*31+Math.round(v))|0);return Math.abs(h)};
+  const pts2=a=>a.map(q=>S2(...q).slice(0,2).map(v=>v.toFixed(1)).join(',')).join(' ');
+  const lerp=(p,q,f)=>p.map((v,i)=>v+(q[i]-v)*f);
+  const edge=fin?'rgba(78,52,30,.55)':'var(--ink)';
+  const box=it=>{const [x0,x1,y0,y1,z0,z1]=it.b,h=hsh(it.b),f=it.cur?it.c:TONES[h%TONES.length],wood=!it.cur;
+    const fc=[
       [[0,-1],[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]]],[[0,1],[[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]]],
       [[-1,0],[[x0,y0,z0],[x0,y1,z0],[x0,y1,z1],[x0,y0,z1]]],[[1,0],[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]]]];
     let o='';
-    fc.forEach(([[nx,ny],pts])=>{const nv=-nx*sa+ny*ca;if(nv>=-1e-6)return;const shade=nx?22:8;
-      o+=`<polygon points="${pts.map(q=>S2(...q).slice(0,2).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="color-mix(in srgb,${f} ${100-shade}%,#000)"/>`});
-    o+=`<polygon points="${[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]].map(q=>S2(...q).slice(0,2).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="color-mix(in srgb,${f} 88%,#fff)"/>`;
+    const face=(pts,lum)=>{const fill=lum<1?`color-mix(in srgb,${f} ${Math.round(lum*100)}%,#2a1a0c)`:`color-mix(in srgb,${f} ${Math.round((2-lum)*100)}%,#fff8ec)`;
+      o+=`<polygon points="${pts2(pts)}" fill="${fill}"/>`;
+      if(!wood)return;
+      /* veinage le long du plus grand côté de la face */
+      const d01=Math.hypot(...pts[1].map((v,i)=>v-pts[0][i])),d12=Math.hypot(...pts[2].map((v,i)=>v-pts[1][i]));
+      const [A,B,C,D]=d01>=d12?[pts[0],pts[3],pts[1],pts[2]]:[pts[0],pts[1],pts[3],pts[2]],span=Math.max(d01,d12),wide=Math.min(d01,d12);
+      if(span*sc<14)return;
+      const nl=Math.max(1,Math.min(4,Math.round(wide/40)));
+      for(let k=1;k<=nl;k++){const fr=k/(nl+1)+((h>>k)%7-3)*.012,P1=S2(...lerp(A,B,fr)),P2=S2(...lerp(C,D,fr)),mx=(P1[0]+P2[0])/2,my=(P1[1]+P2[1])/2+((h>>(k+2))%5-2)*.6;
+        o+=`<path d="M${P1[0].toFixed(1)} ${P1[1].toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${P2[0].toFixed(1)} ${P2[1].toFixed(1)}" stroke="rgba(110,70,35,.28)" stroke-width=".7" fill="none"/>`}
+      /* clous près des bouts des planches de paroi */
+      if(fin&&/^[AB]/.test(it.k)&&span>300&&wide>60){[.035,.965].forEach(t=>{const c=S2(...lerp(lerp(A,C,t),lerp(B,D,t),.5));o+=`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${Math.max(.9,5*sc).toFixed(1)}" fill="#5b5048"/>`})}
+    };
+    fc.forEach(([[nx,ny],pts])=>{const nv=-nx*sa+ny*ca;if(nv>=-1e-6)return;const u=nx*ca+ny*sa;face(pts,.80-.12*u-(ny?0:.04))});
+    face([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],1.1);
     return o};
   const depth=it=>{const [x0,x1,y0,y1,z0,z1]=it.b;return S2((x0+x1)/2,(y0+y1)/2,(z0+z1)/2)[2]};
+  let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
   if(fin){const s=M.soil;items.push({soil:true,b:[s.x0,s.x1,s.y0,s.y1,s.z-2,s.z]});
-    let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-    const nx=Math.max(2,Math.round((s.x1-s.x0)/320)),ny=Math.max(1,Math.round((s.y1-s.y0)/320));
-    for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)items.push({plant:true,h:220+rnd()*160,tom:(i+j)%2===0,b:[s.x0+(i+.5)*(s.x1-s.x0)/nx,0,s.y0+(j+.5)*(s.y1-s.y0)/ny,0,s.z,s.z]});}
-  const dp=it=>it.plant?S2(it.b[0],it.b[2],it.b[4])[2]:depth(it);
+    const nx=Math.max(2,Math.round((s.x1-s.x0)/300)),ny=Math.max(1,Math.round((s.y1-s.y0)/280));
+    for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const back=ny>1?j===ny-1:i%2===0;
+      items.push({plant:true,kind:back?'tom':(i+j)%2?'sal':'herb',h:back?300+rnd()*120:90+rnd()*40,b:[s.x0+(i+.5)*(s.x1-s.x0)/nx+(rnd()-.5)*60,0,s.y0+(j+.5)*(s.y1-s.y0)/ny+(rnd()-.5)*40,0,s.z,s.z]})}}
+  const dp=it=>it.plant?S2(it.b[0],it.b[2],it.b[4])[2]-1:depth(it);
   items.sort((a,b)=>dp(b)-dp(a));
-  let o='';
+  let o=`<defs><filter id="f3b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${Math.max(3,60*sc).toFixed(1)}"/></filter><radialGradient id="g3t" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${st.pose==='terrasse'?'#cfc8bb':'#9fbf7a'}" stop-opacity=".55"/><stop offset="1" stop-color="${st.pose==='terrasse'?'#cfc8bb':'#9fbf7a'}" stop-opacity="0"/></radialGradient></defs>`;
+  /* sol et ombre portée */
+  {const m=Math.max(M.L,M.W)*.45,g=[[-m,-m*.8,0],[M.L+m,-m*.8,0],[M.L+m,M.W+m*.8,0],[-m,M.W+m*.8,0]].map(q=>S2(...q));
+    const xs=g.map(q=>q[0]),ys=g.map(q=>q[1]);o+=`<ellipse cx="${((Math.min(...xs)+Math.max(...xs))/2).toFixed(1)}" cy="${((Math.min(...ys)+Math.max(...ys))/2).toFixed(1)}" rx="${((Math.max(...xs)-Math.min(...xs))/2).toFixed(1)}" ry="${((Math.max(...ys)-Math.min(...ys))/2).toFixed(1)}" fill="url(#g3t)"/>`;
+    o+=`<polygon points="${pts2([[-40,-20,0],[M.L+90,-20,0],[M.L+90,M.W+70,0],[-40,M.W+70,0]])}" fill="rgba(40,28,15,.35)" filter="url(#f3b)"/>`}
+  const leaf=(x,y,rx,ry,ang,col)=>`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" transform="rotate(${ang.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${col}" stroke="rgba(30,60,20,.45)" stroke-width=".6"/>`;
   items.forEach(it=>{
-    if(it.soil){const [x0,x1,y0,y1,,z]=it.b;o+=`<polygon points="${[[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]].map(q=>S2(...q).slice(0,2).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="#6b4a2e"/>`;return}
-    if(it.plant){const [x,y]=S2(it.b[0],it.b[2],it.b[4]),h=it.h*sc,lw=Math.max(5,90*sc);
-      o+=`<path d="M${x} ${y} q${-lw*.2} ${-h*.5} ${lw*.1} ${-h}" stroke="var(--leaf)" stroke-width="${Math.max(1.5,14*sc)}" fill="none"/>`;
-      for(let k=0;k<4;k++){const ly=y-h*(.25+k*.2),dir=k%2?1:-1;o+=`<ellipse cx="${x+dir*lw*.55}" cy="${ly}" rx="${lw*.7}" ry="${lw*.3}" transform="rotate(${dir*-25} ${x+dir*lw*.55} ${ly})" fill="color-mix(in srgb,var(--leaf) 55%,var(--soft))" stroke="var(--leaf)"/>`}
-      if(it.tom)o+=`<circle cx="${x+lw*.3}" cy="${y-h*.55}" r="${Math.max(3,40*sc)}" fill="#d6452b"/>`;return}
-    o+=`<g stroke="var(--ink)" stroke-width="${it.cur?1.4:.9}" stroke-linejoin="round"${!fin&&!it.cur?' opacity=".32"':''}>${box(it)}</g>`;
+    if(it.soil){const [x0,x1,y0,y1,,z]=it.b;o+=`<polygon points="${pts2([[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]])}" fill="#4a3222"/>`;
+      for(let k=0;k<70;k++){const q=S2(x0+rnd()*(x1-x0),y0+rnd()*(y1-y0),z);o+=`<ellipse cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" rx="${Math.max(.8,(6+rnd()*10)*sc).toFixed(1)}" ry="${Math.max(.5,(3+rnd()*5)*sc).toFixed(1)}" fill="${rnd()>.5?'#664632':'#35241a'}"/>`}
+      return}
+    if(it.plant){const [x,y]=S2(it.b[0],it.b[2],it.b[4]),h=it.h*sc,u=Math.max(3,60*sc);
+      const G=['#5d8f3a','#6fa547','#4f7d31','#82b552'];
+      if(it.kind==='tom'){o+=`<line x1="${x+u*.35}" y1="${y}" x2="${x+u*.35}" y2="${y-h*1.08}" stroke="#9a7449" stroke-width="${Math.max(1.2,10*sc)}" stroke-linecap="round"/>`;
+        o+=`<path d="M${x} ${y} C${x-u*.3} ${y-h*.4} ${x+u*.4} ${y-h*.6} ${x} ${y-h}" stroke="#4f7d31" stroke-width="${Math.max(1.4,12*sc)}" fill="none" stroke-linecap="round"/>`;
+        for(let k=0;k<9;k++){const t=.2+k*.09,dir=k%2?1:-1,ly=y-h*t,lx=x+dir*u*(.5+rnd()*.4);o+=leaf(lx,ly,u*(.75+rnd()*.3),u*(.32+rnd()*.1),dir*(20+rnd()*30),G[k%4])}
+        for(let k=0;k<3;k++){const tx=x+(k-1)*u*.55+u*.1,ty=y-h*(.35+k*.12),r=Math.max(2,u*.32);o+=`<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${r.toFixed(1)}" fill="#cf3b22"/><circle cx="${(tx-r*.35).toFixed(1)}" cy="${(ty-r*.35).toFixed(1)}" r="${(r*.3).toFixed(1)}" fill="rgba(255,255,255,.45)"/>`}
+        return}
+      if(it.kind==='sal'){for(let k=0;k<9;k++){const a=k/9*Math.PI*2;o+=leaf(x+Math.cos(a)*u*.55,y-u*.25+Math.sin(a)*u*.28,u*.62,u*.38,a*57.3,k%2?'#9ccc5e':'#86b84c')}
+        o+=leaf(x,y-u*.42,u*.42,u*.3,0,'#b9dd7d');return}
+      for(let k=0;k<7;k++){const a=-Math.PI/2+(k-3)*.32;o+=`<path d="M${x} ${y} L${(x+Math.cos(a)*u*1.1).toFixed(1)} ${(y+Math.sin(a)*h).toFixed(1)}" stroke="#4f7d31" stroke-width="${Math.max(.8,5*sc)}"/>`+leaf(x+Math.cos(a)*u*1.1,y+Math.sin(a)*h,u*.3,u*.18,a*57.3,G[k%4])}
+      return}
+    o+=`<g stroke="${edge}" stroke-width="${it.cur?1.4:fin?.6:.9}" stroke-linejoin="round"${!fin&&!it.cur?' opacity=".35"':''}>${box(it)}</g>`;
   });
   /* étiquettes des repères de l'étape en cours */
   const seen=new Set();items.filter(i=>i.cur).forEach(it=>{if(seen.has(it.id))return;seen.add(it.id);const [x0,x1,y0,y1,,z1]=it.b,[x,y]=S2((x0+x1)/2,(y0+y1)/2,z1);
@@ -582,11 +634,11 @@ function init3D(){
   svg.addEventListener('pointermove',e=>{if(!drag)return;V3.yaw=drag.yaw+(e.clientX-drag.x)*.01;V3.el=Math.min(1.25,Math.max(.12,drag.el+(e.clientY-drag.y)*.006));draw3D()});
   ['pointerup','pointercancel'].forEach(t=>svg.addEventListener(t,()=>drag=null));
   svg.addEventListener('keydown',e=>{const k={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.08],ArrowDown:[0,.08]}[e.key];if(!k)return;e.preventDefault();V3.yaw+=k[0];V3.el=Math.min(1.25,Math.max(.12,V3.el+k[1]));draw3D()});
-  const stop=()=>{clearInterval(V3.play);V3.play=null;$('#p3d').textContent='▶ Voir le montage'};
+  const stop=()=>{clearInterval(V3.play);V3.play=null;$('#p3d').textContent='▶\uFE0E Voir le montage'};
   $('#s3d').addEventListener('input',e=>{stop();V3.stage=+e.target.value;draw3D()});
   $('#b3dPrev').addEventListener('click',()=>{stop();V3.stage=Math.max(0,V3.stage-1);draw3D()});
   $('#b3dNext').addEventListener('click',()=>{stop();V3.stage=Math.min(+$('#s3d').max,V3.stage+1);draw3D()});
-  $('#p3d').addEventListener('click',()=>{if(V3.play)return stop();jepStat('montage3d');V3.stage=0;draw3D();$('#p3d').textContent='❚❚ Pause';
+  $('#p3d').addEventListener('click',()=>{if(V3.play)return stop();jepStat('montage3d');V3.stage=0;draw3D();$('#p3d').textContent='❚❚\uFE0E Pause';
     V3.play=setInterval(()=>{if(V3.stage>=+$('#s3d').max)return stop();V3.stage++;draw3D()},1400)});
 }
 

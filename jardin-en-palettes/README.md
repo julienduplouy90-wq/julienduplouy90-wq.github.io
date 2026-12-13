@@ -34,6 +34,7 @@ Vidéos YouTube : voir `YOUTUBE.md` (quelle vidéo renvoie vers quelle page, mod
 - `api/config.php` (non versionné) : à créer sur le serveur depuis `api/config.sample.php` (clés, expéditeur, adresse du site).
 - `.htaccess` : HTTPS, 404, cache, en-tête `noindex` provisoire.
 - `sw.js` + `manifest.webmanifest` : application installable et utilisable hors connexion. Changer `VERSION` dans `sw.js` et le `?v=` des liens vers `assets/` dans toutes les pages à chaque mise à jour des scripts ou styles.
+- `assets/img/` : images des cartes et de l'accueil, exportées des dessins du site (jardinière 3D, composteur, poulailler, serre). Les régénérer quand un dessin change ; elles seront remplacées par de vraies photos des réalisations.
 
 ## En ligne (provisoire)
 

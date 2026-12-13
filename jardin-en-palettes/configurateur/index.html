@@ -25,10 +25,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../assets/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261214b">
+<link rel="stylesheet" href="../assets/site.css?v=20261214c">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Configurateur de jardinière en palettes", "applicationCategory": "DesignApplication", "operatingSystem": "Navigateur web", "inLanguage": "fr-FR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Calcule la liste des pièces, le plan de découpe, la quincaillerie et vérifie si un stock de planches de palette suffit pour une jardinière aux dimensions choisies."}]}</script>
-<script src="../assets/site.js?v=20261214b" defer></script>
-<script src="../assets/configurateur.js?v=20261214b" defer></script>
+<script src="../assets/site.js?v=20261214c" defer></script>
+<script src="../assets/configurateur.js?v=20261214c" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -48,18 +48,23 @@
 .dim label{font-weight:600}
 .dim .u{position:relative}.dim .u::after{content:"cm";position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--mut);pointer-events:none}
 .dim .u input{padding-right:28px}
-input[type=range]{width:100%;accent-color:var(--acc);height:40px}
+input[type=range]{width:100%;height:40px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--acc);border:3px solid var(--soft);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--acc);border:3px solid var(--soft)}
 input[type=number],input[type=text],select{font:16px Archivo,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .seg button{min-height:56px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer;padding:6px 10px;text-align:left;line-height:1.25}
 .seg button small{display:block;font-weight:400;color:var(--mut);font-size:13px}
 .seg button[aria-pressed=true]{border:2px solid var(--acc);background:var(--accs)}
 .pal{display:flex;align-items:center;gap:14px}
-.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
-.stepper button{width:52px;height:52px;border:0;background:none;color:var(--ink);font:500 26px Archivo,sans-serif;cursor:pointer;border-radius:12px}
+.stepper{flex:none;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.stepper button{flex:none;width:48px;height:52px;padding:0;border:0;background:none;color:var(--ink);font:500 26px Archivo,sans-serif;cursor:pointer;border-radius:12px}
 .stepper button:disabled{opacity:.3;cursor:default}
 .stepper output{min-width:2.2em;text-align:center;font:800 26px Archivo,sans-serif}
 .pal p{margin:0}
+.pp{margin-top:14px}.pp .lab{font-weight:600;margin:0 0 6px}.pp .chips{display:inline-flex;margin:0 6px 0 0;vertical-align:middle}.ppo{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);vertical-align:middle;margin-top:6px}.ppo input{width:5em;min-height:40px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
 .chip{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:500 14px Archivo,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -97,10 +102,10 @@ details.more[open]>summary::before{content:"–"}
 .views{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .views .fig{background:var(--soft);border:1px solid var(--line);border-radius:14px;min-height:190px}
 .cap{font-size:13px;color:var(--mut);margin:6px 2px 0}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(6.5em,100%),1fr));gap:8px;margin-top:14px}
 .kpis div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.kpis b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
-.kpis small{color:var(--mut);font-size:13px}
+.kpis b{display:block;font-size:clamp(17px,5vw,22px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpis small{color:var(--mut);font-size:13px;line-height:1.3;display:block}
 .eco{margin:10px 0 0;font-size:15px}.eco:empty{display:none}.eco b{color:var(--ok)}
 .warn{list-style:none;padding:0;margin:12px 0 0}
 .warn li{padding:8px 12px;border-left:3px solid var(--hl);background:var(--soft);margin-bottom:6px;font-size:15px;border-radius:0 8px 8px 0}
@@ -141,18 +146,18 @@ ol.steps{padding-left:1.4em;margin:0}ol.steps li{margin-bottom:10px}
   .cfg{grid-template-columns:minmax(0,1fr);gap:8px}.inputs{position:static}
   #mbar{display:flex;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:6;gap:10px;align-items:center;justify-content:space-between;padding:8px 8px 8px 14px;background:var(--soft);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.12);font-weight:600;font-size:14px;line-height:1.25}
   #mbar.ok #mbarT{color:var(--ok)}#mbar.ko #mbarT{color:var(--bad)}
-  #mbar .btn{min-height:44px;flex:none}
+  #mbar .btn{min-height:44px;flex:none;padding:0 14px;font-size:15px}#mbarT{font-size:13px}
   body{padding-bottom:84px}
 }
 @media(max-width:600px){
   .panel{padding:16px;border-radius:12px}
   .dim{grid-template-columns:5.4em minmax(0,1fr) 5em;gap:8px}
   .opts{grid-template-columns:minmax(0,1fr)}
-  .srow{grid-template-columns:repeat(4,minmax(0,1fr)) auto;border-bottom:1px solid var(--line);padding-bottom:8px}.srow .nm{grid-column:1/-1}.srow.head{display:none}
+  .srow{grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);padding-bottom:8px}.srow .nm{grid-column:1/4;grid-row:1}.srow .x{grid-column:4;grid-row:1;justify-self:end}.srow.head{display:none}
   .f span{display:block;font-size:12px;color:var(--mut);line-height:1.2;margin-bottom:2px}
   .views,.desk{display:none!important}
+  .pal{flex-wrap:wrap;gap:8px 14px}
   .v3d{min-height:250px}
-  .kpis b{font-size:19px}
 }
 @media print{
   @page{size:A4;margin:12mm}
@@ -194,6 +199,7 @@ ol.steps{padding-left:1.4em;margin:0}ol.steps li{margin-bottom:10px}
           <div class="stepper"><button type="button" id="palMinus" aria-label="Une palette de moins">−</button><output id="palN" aria-live="polite">3</output><button type="button" id="palPlus" aria-label="Une palette de plus">+</button></div>
           <p><b>palettes Europe</b><br><span class="small">à démonter (120 × 80 cm)</span></p>
         </div>
+        <div class="pp"><p class="lab">Prix d'une palette</p><div class="chips" id="ppC" aria-label="Prix d'une palette"></div><label class="ppo"><span>Autre :</span><input type="text" inputmode="decimal" id="ppN" placeholder="€" aria-label="Autre prix par palette, en euros"></label></div>
         <p class="small" id="palCustom" hidden>Tu utilises tes propres planches (réglées plus bas). <button type="button" class="chip" id="palBack">Revenir aux palettes Europe</button></p>
         <details class="more" id="stockBox"><summary>Mes planches ont d'autres dimensions</summary>
           <p class="small" style="margin-top:0">Une palette Europe donne 8 planches de 120 cm (4 larges, 4 étroites), 3 traverses de 80 cm et 9 dés. Si les tiennes sont différentes, corrige les mesures (en millimètres).</p>
@@ -242,7 +248,7 @@ ol.steps{padding-left:1.4em;margin:0}ol.steps li{margin-bottom:10px}
       <div class="actions noprint"><button class="btn" id="atBtn" type="button">Mode atelier</button><button class="btn alt" id="shareBtn" type="button">Partager</button><a class="btn alt desk" id="waBtn" target="_blank" rel="noopener">WhatsApp</a><button class="btn alt desk" id="printBtn" type="button">Imprimer</button><div id="shareMsg" aria-live="polite"></div></div>
       <div class="fig3 noprint">
         <div class="fig v3d"><svg id="svg3d" role="img" tabindex="0" aria-label="Vue 3D de la jardinière"></svg></div>
-        <div class="ctl3d"><button class="btn alt" id="p3d" type="button">▶ Voir le montage</button><button class="chip desk" id="b3dPrev" type="button" aria-label="Étape précédente">‹</button><input type="range" id="s3d" min="0" max="5" value="5" aria-label="Étape de montage"><button class="chip desk" id="b3dNext" type="button" aria-label="Étape suivante">›</button><p id="c3d" class="small" aria-live="polite"></p></div>
+        <div class="ctl3d"><button class="btn alt" id="p3d" type="button">▶︎ Voir le montage</button><button class="chip desk" id="b3dPrev" type="button" aria-label="Étape précédente">‹</button><input type="range" id="s3d" min="0" max="5" value="5" aria-label="Étape de montage"><button class="chip desk" id="b3dNext" type="button" aria-label="Étape suivante">›</button><p id="c3d" class="small" aria-live="polite"></p></div>
       </div>
       <div class="views">
         <div><div class="fig"><svg id="frontSvg" role="img" aria-label="Vue de face de la jardinière"></svg></div><p class="cap">Vue de face</p></div>
@@ -258,6 +264,7 @@ ol.steps{padding-left:1.4em;margin:0}ol.steps li{margin-bottom:10px}
   <details class="sec" open data-open><summary>Pièces à couper <small id="sumParts"></small></summary><div>
     <table><thead><tr><th>Repère</th><th>Pièce</th><th class="n">Nombre × longueur</th></tr></thead><tbody id="parts"></tbody></table>
   </div></details>
+  <details class="sec" open data-open><summary>Combien ça coûte <small id="sumMoney"></small></summary><div id="money"></div></details>
   <details class="sec" open><summary>Plan de découpe <small>une barre = une planche</small></summary><div>
     <p class="small" style="margin-top:0">Les hachures sont les chutes. Le mode atelier reprend ce plan planche par planche.</p>
     <div id="cuts"></div><div id="chutes"></div>
