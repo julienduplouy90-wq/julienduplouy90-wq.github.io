@@ -172,6 +172,50 @@ input[type=number],input[type=text],select{font:16px Archivo,sans-serif;min-heig
 .verdict.ok{border-color:var(--ok);color:var(--ok)}
 .verdict.ko{border-color:var(--bad);color:var(--bad)}
 .verdict.info{border-color:var(--pen);color:var(--pen)}
+.step{display:flex;align-items:center;gap:10px;font-size:22px;margin:4px 0 12px}
+.step span{display:grid;place-items:center;width:34px;height:34px;border:2px solid var(--pen);border-radius:50%;font:800 18px Archivo,sans-serif;color:var(--pen);flex:none}
+.inputs .step:not(:first-child){margin-top:26px}
+.inv{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+#inv{margin-top:10px}
+.icard{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.icard b{display:block}.icard .small{display:block}
+.icard.no b{color:var(--mut)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#shareMsg{flex-basis:100%;font-size:14px}
+#shareMsg input{width:100%;margin-top:6px}
+.notice{border:2px dashed var(--pen);border-radius:3px;padding:10px 14px;margin-bottom:12px;background:var(--soft);font-size:15px}
+details.help{margin-top:12px;font-size:15px}
+details.help summary{cursor:pointer;font-weight:600;min-height:32px}
+details.help dt{font-weight:700;margin-top:8px}details.help dd{margin:0;color:var(--mut)}
+.printhead{display:none}
+.srow input[type=number]{-moz-appearance:textfield;appearance:textfield}.srow input::-webkit-inner-spin-button,.srow input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.f{display:block}.f span,.chk .mob{display:none}
+@media(max-width:600px){.f span{display:block;font-size:12px;color:var(--mut);line-height:1.2;margin-bottom:2px}.chk .mob{display:inline}.chk .desk{display:none}.srow .chk{grid-column:span 3}}
+#mbar{display:none}
+@media(max-width:900px){#mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;gap:10px;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--soft);border-top:2px solid var(--ink);font-weight:700;font-size:15px}#mbar.ok{color:var(--ok)}#mbar.ko{color:var(--bad)}#mbar.info{color:var(--pen)}#mbar .btn{min-height:44px;font-size:15px;padding:0 12px;flex:none}main[data-view=configurateur]:not([hidden]) ~ footer{padding-bottom:84px}}
+@media(max-width:600px){header{position:static}header .wrap{padding:4px 12px}.logo{font-size:18px;min-height:40px}header nav a{padding:8px;font-size:15px}}
+@media print{
+  @page{size:A4;margin:12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:none;font-size:11pt}
+  header,footer,.inputs,.noprint,#mbar,.notice{display:none!important}
+  .band{padding:0 0 6mm}
+  .cfg,.res{display:block}
+  .side{position:static}
+  .printhead{display:block;border-bottom:2px solid #000;padding-bottom:4mm;margin-bottom:5mm}
+  .printhead h1{font-size:20pt;margin:0 0 2mm}
+  .printhead p{margin:0;font-size:10pt}
+  .printhead .url{word-break:break-all;color:#444;font-size:8.5pt}
+  .figs .fig{min-height:0!important;height:62mm}
+  .board,tr,li,.figs,.safety,.verdict,.kpis{break-inside:avoid}
+  .res>div{margin-bottom:6mm}
+  ol.steps{list-style:none;padding:0;counter-reset:s}
+  ol.steps li{counter-increment:s}
+  ol.steps li::before{content:"☐  " counter(s) ". ";font-weight:700}
+  #parts td:first-child::after{content:" ☐";font-size:14pt}
+  .safety{box-shadow:none}
+}
+
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 10px;font-size:14px}
 .chip{min-height:44px;padding:0 12px;border:1.5px solid var(--ink);border-radius:999px;background:var(--soft);color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--hl);color:#1b1b1b}
@@ -185,16 +229,33 @@ input[type=number],input[type=text],select{font:16px Archivo,sans-serif;min-heig
 .kpis small{color:var(--mut)}
 .warn{list-style:none;padding:0;margin:12px 0 0}
 .warn li{padding:8px 12px;border-left:4px solid var(--hl);background:var(--soft);margin-bottom:6px;font-size:15px}
-@media(max-width:900px){.cfg{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}}
+@media(max-width:900px){.cfg{grid-template-columns:minmax(0,1fr)}.side{position:static}}
 @media(max-width:600px){.srow{grid-template-columns:repeat(4,minmax(0,1fr)) auto;}.srow .nm{grid-column:1/-1}.srow.head{display:none}.srow{border-bottom:1px solid var(--line);padding-bottom:8px}.dim{grid-template-columns:6em minmax(0,1fr) 5em}}
 </style>
 <section class="band"><div class="wrap">
-  <h1>Configurateur de jardinière</h1>
-  <p class="small" style="margin-top:-6px">Bac rectangulaire en planches de palette, montants d'angle en L à l'intérieur, avec ou sans fond. Cotes extérieures du bac fini.</p>
+  <h1 class="noprint">Configurateur de jardinière</h1>
+  <p class="small noprint" style="margin-top:-6px">Bac rectangulaire en planches de palette, montants d'angle en L à l'intérieur, avec ou sans fond. Cotes extérieures du bac fini.</p>
+  <div class="printhead" id="printhead"></div>
   <div class="cfg">
-    <div>
+    <div class="inputs">
+      <h2 class="step"><span>1</span>Ce que j'ai</h2>
       <div class="panel">
-        <h3>Dimensions du bac</h3>
+        <h3>Mon stock de planches</h3>
+        <div class="srow head"><span>Groupe</span><span>Long. mm</span><span>Larg. mm</span><span>Ép. mm</span><span>Qté</span><span>Mesuré</span><span></span></div>
+        <div id="stock"></div>
+        <div class="addrow">
+          <button class="btn alt" id="addPal" type="button">+ 1 palette Europe démontée</button>
+          <button class="btn alt" id="addGrp" type="button">+ Planches à mesurer</button>
+          <button class="btn alt" id="reset3" type="button">Revenir à 3 palettes</button>
+        </div>
+        <p class="small" style="margin:10px 0 0">Palette Europe démontée = dimensions standard EPAL : 8 planches de 1200 mm (4 de 145 mm et 4 de 100 mm de large), 3 traverses de 800 mm, 22 mm d'épaisseur, et 9 dés (blocs) qui servent de pieds. Mesure les tiennes et coche « Mesuré » : deux palettes de même taille n'ont pas forcément les mêmes planches.</p>
+        <div class="inv"><button class="btn" id="invBtn" type="button">Que puis-je construire avec ce stock ?</button><div id="inv" aria-live="polite"></div></div>
+      </div>
+      <h2 class="step"><span>2</span>Ce que je veux</h2>
+      <div class="panel">
+        <h3>Un modèle pour démarrer</h3>
+        <div class="chips" id="presets"></div>
+        <h3 style="margin-top:14px">Dimensions du bac</h3>
         <svg viewBox="0 0 340 160" style="width:100%;max-width:340px;height:auto;display:block;margin:0 0 10px" role="img" aria-label="Schéma : la longueur est le grand côté, la profondeur va de l'avant à l'arrière, la hauteur va du sol au bord">
           <g fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"><path d="M50 120 L210 120 L260 90 L260 40 L100 40 L50 70 Z" fill="var(--wood)"/><path d="M50 70 L210 70 L260 40 M210 70 L210 120"/></g>
           <g stroke="var(--pen)" stroke-width="1.5" fill="var(--pen)" font-family="Kalam,cursive" font-size="17"><line x1="50" y1="136" x2="210" y2="136"/><text x="130" y="155" text-anchor="middle" stroke="none">longueur</text><line x1="220" y1="128" x2="270" y2="98"/><text x="232" y="146" stroke="none">profondeur</text><line x1="36" y1="70" x2="36" y2="120"/><text x="30" y="60" text-anchor="middle" stroke="none">hauteur</text></g>
@@ -215,17 +276,15 @@ input[type=number],input[type=text],select{font:16px Archivo,sans-serif;min-heig
           <div><label for="oLoss">Planches inutilisables</label><select id="oLoss"><option value="0">0 %</option><option value="10">10 %</option><option value="20">20 %</option><option value="30">30 %</option></select></div>
           <div><label for="oKerf">Trait de scie</label><select id="oKerf"><option value="2">2 mm</option><option value="3">3 mm</option><option value="4">4 mm</option></select></div>
         </div>
-      </div>
-      <div class="panel">
-        <h3>Mon stock de planches</h3>
-        <div class="srow head"><span>Groupe</span><span>Long. mm</span><span>Larg. mm</span><span>Ép. mm</span><span>Qté</span><span>Mesuré</span><span></span></div>
-        <div id="stock"></div>
-        <div class="addrow">
-          <button class="btn alt" id="addPal" type="button">+ 1 palette Europe démontée</button>
-          <button class="btn alt" id="addGrp" type="button">+ Planches à mesurer</button>
-          <button class="btn alt" id="reset3" type="button">Revenir à 3 palettes</button>
-        </div>
-        <p class="small" style="margin:10px 0 0">Palette Europe démontée = dimensions standard EPAL : 8 planches de 1200 mm (4 de 145 mm et 4 de 100 mm de large), 3 traverses de 800 mm, 22 mm d'épaisseur, et 9 dés (blocs) qui servent de pieds. Mesure les tiennes et coche « Mesuré » : deux palettes de même taille n'ont pas forcément les mêmes planches.</p>
+        <details class="help"><summary>Que veulent dire ces réglages ?</summary><dl>
+          <dt>Sans fond / terrasse</dt><dd>Posé sur la terre, le bac n'a pas de fond : l'eau s'écoule et les vers de terre montent. Sur une dalle, il faut un fond à claire-voie et des pieds pour que l'eau s'évacue.</dd>
+          <dt>Planches des parois</dt><dd>En automatique, l'outil combine tes largeurs de planches pour atteindre la hauteur avec le moins de refente possible.</dd>
+          <dt>Refendre</dt><dd>Couper une planche dans le sens de la longueur pour la rendre moins large (scie circulaire ou sauteuse).</dd>
+          <dt>Jour entre lattes</dt><dd>L'espace laissé entre deux lattes du fond pour le drainage.</dd>
+          <dt>Bouts abîmés</dt><dd>Les extrémités des planches de palette sont souvent fendues ou trouées par les clous : on les recoupe avant de mesurer.</dd>
+          <dt>Planches inutilisables</dt><dd>La part de planches trop fendues, pourries ou tachées que tu mettras de côté.</dd>
+          <dt>Trait de scie</dt><dd>L'épaisseur de bois que mange la lame à chaque coupe.</dd>
+        </dl></details>
       </div>
       <div class="panel">
         <h3>Mes projets</h3>
@@ -234,7 +293,10 @@ input[type=number],input[type=text],select{font:16px Archivo,sans-serif;min-heig
         <p class="small" style="margin:8px 0 0">Enregistré dans ce navigateur uniquement.</p>
       </div>
     </div>
-    <div class="side">
+    <div class="side" id="plan">
+      <h2 class="step noprint"><span>3</span>Mon plan</h2>
+      <div id="notice" class="notice" hidden></div>
+      <div class="actions noprint"><button class="btn" id="shareBtn" type="button">Partager ce projet</button><a class="btn alt" id="waBtn" target="_blank" rel="noopener">WhatsApp</a><button class="btn alt" id="printBtn" type="button">Imprimer la fiche d'atelier</button><div id="shareMsg" aria-live="polite"></div></div>
       <div id="verdict" class="verdict" aria-live="polite"></div>
       <div class="figs">
         <p class="cap">Vue de face</p>
@@ -247,6 +309,7 @@ input[type=number],input[type=text],select{font:16px Archivo,sans-serif;min-heig
     </div>
   </div>
 </div></section>
+<div id="mbar" class="noprint"><span id="mbarT"></span><button class="btn" type="button" id="mbarB">Voir mon plan ↓</button></div>
 
 <style>
 .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
@@ -428,6 +491,10 @@ function norm(s){
   const o={...clone(DEF),...s};
   if(o.ww===0||o.ww==='0'||o.ww==null)o.ww='auto';
   if(!['terre','terrasse'].includes(o.pose))o.pose='terre';
+  const pick=(v,ok,d)=>ok.includes(+v)?+v:d;
+  o.trim=pick(o.trim,[0,10,20],10);o.loss=pick(o.loss,[0,10,20,30],10);o.kerf=pick(o.kerf,[2,3,4],3);o.gap=pick(o.gap,[5,10,15],10);
+  if(o.ww!=='auto'&&!(+o.ww>0))o.ww='auto';
+  [['L',400,2400],['W',250,800],['H',150,900]].forEach(([k,a,b])=>{o[k]=Math.min(b,Math.max(a,Math.round(+o[k]||DEF[k])))});
   o.stock=(Array.isArray(o.stock)?o.stock:[]).map(g=>({n:String(g.n||'Planches'),l:+g.l||0,w:+g.w||0,t:+g.t||0,q:Math.max(0,Math.round(+g.q||0)),m:!!g.m,k:(g.k==='de'||(!g.k&&+g.t>=50))?'de':'planche'}));
   delete o.unit;
   return o;
@@ -541,9 +608,9 @@ function placeOne(boards,pc,t){
 function put(b,pc){b.used=b.cuts.length?b.used+st.kerf+pc.len:pc.len;b.cuts.push(pc);if(!pc.flex&&!pc.exact&&pc.minW>0&&b.w>pc.minW+2)pc.ripTo=pc.minW}
 function supply(boards,w,len){let n=0;boards.forEach(b=>{if(b.w!==w)return;const rem=b.cuts.length?b.l-b.used-st.kerf:b.l;if(rem>=len)n+=1+Math.floor((rem-len)/(len+st.kerf))});return n}
 
-function pack(B,d){
+function pack(B,d,copies=1){
   const boards=B.boards.map(b=>({...b,cuts:[],used:0}));
-  const inst=d.inst.map(p=>({...p}));
+  const inst=[];for(let c=0;c<copies;c++)d.inst.forEach(p=>inst.push({...p}));
   const miss=[],warn=new Set();
   [...inst].sort((a,b)=>(!!b.wall-!!a.wall)||b.minW-a.minW||b.len-a.len).forEach(pc=>{
     const b=placeOne(boards,pc,d.t);
@@ -562,9 +629,9 @@ function pack(B,d){
     if(lat){
       const gaps=d.bays.map(([a,b],i)=>lat.per[i]?(b-a-lat.per[i]*lat.w)/(lat.per[i]+1):0);
       lat.gaps=gaps;lat.gap=Math.round(gaps.reduce((s,g,i)=>s+g*lat.per[i],0)/Math.max(1,lat.n));
-      for(let i=0;i<lat.n;i++){const pc={key:'F',name:'Latte de fond',len,minW:lat.w,exact:lat.w,note:''};inst.push(pc);const b=placeOne(boards,pc,d.t);if(b)put(b,pc);else miss.push(pc)}
+      for(let i=0;i<lat.n*copies;i++){const pc={key:'F',name:'Latte de fond',len,minW:lat.w,exact:lat.w,note:''};inst.push(pc);const b=placeOne(boards,pc,d.t);if(b)put(b,pc);else miss.push(pc)}
     }
-    for(let i=0;i<d.nFeet;i++){const pc={key:'G',name:'Pied (dé de palette)',len:0,minW:0,foot:true,note:'sous les coins et les montants intermédiaires'};inst.push(pc);if(i>=B.des)miss.push(pc)}
+    for(let i=0;i<d.nFeet*copies;i++){const pc={key:'G',name:'Pied (dé de palette)',len:0,minW:0,foot:true,note:'sous les coins et les montants intermédiaires'};inst.push(pc);if(i>=B.des)miss.push(pc)}
   }
   /* repères : une lettre par type de pièce, dans l'ordre de montage */
   const groups=[];const byKey={};
@@ -653,11 +720,19 @@ function drawTop(svg){
   o+=`<text x="${x0+bw+8}" y="${y0+bh/2+5}" font-size="18" fill="var(--pen)">${fmt(st.W)}</text>`;
   svg.innerHTML=`<style>text{paint-order:stroke;stroke:var(--soft);stroke-width:4px;font-family:Kalam,cursive}</style>`+o;
 }
-function drawAll(){drawFront($('#frontSvg'),false);drawTop($('#topSvg'));drawFront($('#heroSvg'),true)}
+let HERO=null;
+function evalWith(over,copies=1){const save=st;st={...st,...over};try{const B=getBoards(),d=design(B);return {B,d,r:pack(B,d,copies)}}finally{st=save}}
+function drawAll(){
+  drawFront($('#frontSvg'),false);drawTop($('#topSvg'));
+  /* le dessin de l'accueil montre toujours le bac de démonstration (3 palettes Europe), pas le projet en cours */
+  if(!HERO){const S=clone(DEF),save=st;st=S;const e=evalWith({});HERO={S,ctx:{d:e.d,r:e.r}};st=save}
+  const sv=st,sc=CTX;st=HERO.S;CTX=HERO.ctx;try{drawFront($('#heroSvg'),true)}finally{st=sv;CTX=sc}
+}
 
 /* ---------- interface ---------- */
 function stockUI(){
-  $('#stock').innerHTML=st.stock.map((g,i)=>`<div class="srow"><input class="nm" type="text" id="s${i}n" data-i="${i}" data-k="n" value="${esc(g.n)}" aria-label="Nom du groupe"><input type="number" id="s${i}l" data-i="${i}" data-k="l" value="${esc(g.l)}" min="${isDe(g)?50:100}" aria-label="Longueur mm"><input type="number" id="s${i}w" data-i="${i}" data-k="w" value="${esc(g.w)}" min="20" aria-label="Largeur mm"><input type="number" id="s${i}t" data-i="${i}" data-k="t" value="${esc(g.t)}" min="8" aria-label="Épaisseur mm"><input type="number" id="s${i}q" data-i="${i}" data-k="q" value="${esc(g.q)}" min="0" aria-label="Quantité"><label class="chk"><input type="checkbox" data-i="${i}" data-k="m" ${g.m?'checked':''}>oui</label><button class="x" type="button" data-del="${i}" aria-label="Supprimer le groupe">×</button></div>`).join('')||'<p class="small">Aucune planche. Ajoute une palette ou un groupe.</p>';
+  const F=(lab,i,k,val,min,aria)=>`<label class="f"><span>${lab}</span><input type="number" id="s${i}${k}" data-i="${i}" data-k="${k}" value="${esc(val)}" min="${min}" aria-label="${aria}"></label>`;
+  $('#stock').innerHTML=st.stock.map((g,i)=>`<div class="srow"><input class="nm" type="text" id="s${i}n" data-i="${i}" data-k="n" value="${esc(g.n)}" aria-label="Nom du groupe">${F('Long. mm',i,'l',g.l,isDe(g)?50:100,'Longueur mm')}${F('Larg. mm',i,'w',g.w,20,'Largeur mm')}${F('Ép. mm',i,'t',g.t,8,'Épaisseur mm')}${F('Quantité',i,'q',g.q,0,'Quantité')}<label class="chk"><input type="checkbox" data-i="${i}" data-k="m" ${g.m?'checked':''}><span class="mob">mesuré</span><span class="desk">oui</span></label><button class="x" type="button" data-del="${i}" aria-label="Supprimer le groupe">×</button></div>`).join('')||'<p class="small">Aucune planche. Ajoute une palette ou un groupe.</p>';
 }
 function wwUI(){const ws=plankWidths();$('#oWW').innerHTML=`<option value="auto">Automatique : le moins de refente</option>`+ws.map(w=>`<option value="${w}">Seulement ${w} mm de large</option>`).join('');$('#oWW').value=ws.includes(+st.ww)?String(st.ww):'auto'}
 function syncDims(){['L','W','H'].forEach(k=>{$('#r'+k).value=st[k]/10;$('#n'+k).value=st[k]/10});$('#oGap').value=st.gap;$('#oKerf').value=st.kerf;$('#oLoss').value=st.loss;$('#oPose').value=st.pose;$('#oTrim').value=st.trim;$('#oGap').disabled=st.pose!=='terrasse'}
@@ -724,6 +799,10 @@ function render(){
     stp.push(`Mets le bac en place et remplis-le : branches et carton au fond, puis compost et terreau.`);
   }
   $('#steps').innerHTML=stp.map(s=>`<li>${esc(s)}</li>`).join('');
+  const url=shareURL();
+  $('#waBtn').href='https://wa.me/?text='+encodeURIComponent('Regarde ma jardinière en palettes, calculée avec mes planches : '+url);
+  $('#printhead').innerHTML=`<h1>Fiche d'atelier : ${esc($('#pName').value||'Jardinière')}</h1><p>Bac de ${num(st.L)} × ${num(st.W)} × ${num(st.H)} cm (cotes extérieures), ${st.pose==='terrasse'?'sur terrasse, avec fond et pieds':'posé sur la terre, sans fond'} · Le Jardin en Palettes · ${new Date().toLocaleDateString('fr-FR')}</p><p class="url">Rouvrir ce plan : ${esc(url)}</p>`;
+  $('#mbar').className=v.className.replace('verdict','').trim()+' noprint';$('#mbarT').textContent=v.firstChild?v.firstChild.textContent:'';
   $('#topCap').textContent='Vue de dessus (longueur × profondeur), '+(st.pose==='terrasse'?'fond à claire-voie':'sans fond');
   drawAll();
   try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
@@ -751,15 +830,75 @@ $('#addPal').addEventListener('click',()=>{palette().forEach(p=>{const g=st.stoc
 $('#addGrp').addEventListener('click',()=>{st.stock.push({n:'Planches mesurées',l:1000,w:90,t:18,q:4,m:true,k:'planche'});full()});
 $('#reset3').addEventListener('click',()=>{st.stock=three();st.ww='auto';full()});
 
+/* ---------- partage par lien ---------- */
+const b64e=o=>{const by=new TextEncoder().encode(JSON.stringify(o));let bin='';by.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64d=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');const bin=atob(t);return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))))};
+const toShare=()=>({v:2,n:($('#pName').value||'').slice(0,60),L:st.L,W:st.W,H:st.H,p:st.pose==='terrasse'?1:0,ww:st.ww,tr:st.trim,lo:st.loss,k:st.kerf,g:st.gap,s:st.stock.map(g=>[String(g.n).slice(0,40),g.l,g.w,g.t,g.q,g.m?1:0,isDe(g)?1:0])});
+const fromShare=o=>({name:String(o.n||'Projet partagé').slice(0,60),s:norm({L:o.L,W:o.W,H:o.H,pose:o.p?'terrasse':'terre',ww:o.ww,trim:o.tr,loss:o.lo,kerf:o.k,gap:o.g,stock:(Array.isArray(o.s)?o.s:[]).slice(0,30).map(a=>({n:a[0],l:a[1],w:a[2],t:a[3],q:a[4],m:!!a[5],k:a[6]?'de':'planche'}))})});
+const shareURL=()=>location.href.split(/[?#]/)[0]+'?p='+b64e(toShare())+'#configurateur';
+
 const PK='jep-projets';
 const getP=()=>{try{return JSON.parse(localStorage.getItem(PK))||[]}catch(e){return []}};
 const setP=a=>{try{localStorage.setItem(PK,JSON.stringify(a));return true}catch(e){return false}};
 function projUI(){const a=getP();$('#pList').innerHTML=a.length?a.map((p,i)=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1"><b>${esc(p.name)}</b> <span class="small">${num(p.s.L)} × ${num(p.s.W)} × ${num(p.s.H)} cm</span></span><button class="btn alt" style="min-height:40px" data-open="${i}" type="button">Ouvrir</button><button class="x" data-rm="${i}" type="button" aria-label="Supprimer le projet">×</button></div>`).join(''):'<p class="small" style="margin:0">Aucun projet enregistré.</p>'}
-$('#pName').value='Jardinière '+num(st.L)+' × '+num(st.W)+' × '+num(st.H);
+let SHARED=null;
+(function(){const q=new URLSearchParams(location.search).get('p');if(!q)return;
+  try{const o=fromShare(b64d(q)),prev=localStorage.getItem(KEY);
+    if(prev){const a=getP();a.unshift({name:'Mon projet avant le lien partagé',s:norm(JSON.parse(prev))});setP(a)}
+    st=o.s;SHARED={ok:true,name:o.name,prev:!!prev};
+  }catch(e){SHARED={ok:false}}
+  history.replaceState(null,'',location.href.split(/[?#]/)[0]+'#configurateur');
+})();
+$('#pName').value=SHARED&&SHARED.ok?SHARED.name:'Jardinière '+num(st.L)+' × '+num(st.W)+' × '+num(st.H);
+if(SHARED){const n=$('#notice');n.hidden=false;n.textContent=SHARED.ok?`Projet partagé chargé : « ${SHARED.name} ».${SHARED.prev?' Ton projet précédent est rangé dans « Mes projets ».':''}`:"Ce lien de partage est illisible : le configurateur s'ouvre sur ton dernier projet."}
 $('#pSave').addEventListener('click',()=>{const a=getP();a.unshift({name:$('#pName').value.trim()||'Jardinière',s:clone(st)});if(!setP(a))$('#pList').innerHTML='<p class="small">Sauvegarde impossible dans ce navigateur.</p>';else projUI()});
 $('#pList').addEventListener('click',e=>{const o=e.target.closest('[data-open]'),x=e.target.closest('[data-rm]'),a=getP();
   if(o){st=norm(a[+o.dataset.open].s);full();$('#pName').value=a[+o.dataset.open].name}
   if(x){a.splice(+x.dataset.rm,1);setP(a);projUI()}});
+
+$('#shareBtn').addEventListener('click',async()=>{const url=shareURL(),msg=$('#shareMsg');msg.textContent='';
+  if(navigator.share){try{await navigator.share({title:'Ma jardinière en palettes',text:'Mon bac en palettes, calculé avec mes planches :',url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);msg.textContent='Lien copié : colle-le où tu veux. Il contient tout le projet, dimensions et stock compris.'}
+  catch(e){msg.innerHTML='Copie ce lien : <input type="text" readonly aria-label="Lien de partage">';const i=msg.querySelector('input');i.value=url;i.select()}});
+$('#printBtn').addEventListener('click',()=>window.print());
+$('#waBtn').addEventListener('click',()=>{$('#waBtn').href='https://wa.me/?text='+encodeURIComponent('Regarde ma jardinière en palettes, calculée avec mes planches : '+shareURL())});
+$('#pName').addEventListener('change',render);
+window.addEventListener('beforeprint',render);
+$('#mbarB').addEventListener('click',()=>$('#plan').scrollIntoView({behavior:'smooth'}));
+
+/* ---------- préréglages ---------- */
+const PRESETS=[
+  {n:'Petit bac balcon',L:800,W:400,H:290,pose:'terrasse'},
+  {n:'Bac potager',L:1180,W:600,H:435,pose:'terre'},
+  {n:'Grand bac',L:1800,W:800,H:435,pose:'terre'},
+  {n:'Carré potager',L:800,W:800,H:290,pose:'terre'},
+  {n:'Bac haut, sans se baisser',L:1180,W:600,H:725,pose:'terrasse'}];
+const snapH=o=>{const e=evalWith(o).d.rp.exact;return e.length?e.reduce((b,x)=>Math.abs(x.S-o.H)<Math.abs(b-o.H)?x.S:b,e[0].S):o.H};
+const presetOf=p=>{const o={L:p.L,W:p.W,H:p.H,pose:p.pose};o.H=snapH(o);return o};
+function applyPreset(p,name){Object.assign(st,presetOf(p));$('#pName').value=(name||p.n)+' '+num(st.L)+' × '+num(st.W)+' × '+num(st.H);full()}
+$('#presets').innerHTML=PRESETS.map((p,i)=>`<button type="button" class="chip" data-pr="${i}">${esc(p.n)}</button>`).join('');
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(b)applyPreset(PRESETS[+b.dataset.pr])});
+
+/* ---------- mode inverse : que construire avec ce stock ? ---------- */
+let INV=[];
+function maxCopies(o){let k=0;for(let c=1;c<=8;c++){const e=evalWith(o,c);if(!e.B.boards.length||e.r.miss.length)break;k=c}return k}
+function inverse(){
+  const base=evalWith({});
+  if(!base.B.boards.length)return '<p class="small">Ajoute d\'abord des planches à ton stock.</p>';
+  const Hs=[...new Set(base.d.rp.exact.map(e=>e.S).filter(S=>S>=250&&S<=600))];
+  const Ls=[1180];for(let L=600;L<=2400;L+=100)Ls.push(L);
+  const cands=[];Ls.forEach(L=>[300,400,500,600,700,800].forEach(W=>Hs.forEach(H=>cands.push({L,W,H,vol:(L-44)*(W-44)*H}))));
+  cands.sort((a,b)=>b.vol-a.vol);
+  INV=[];let big=null;
+  for(const c of cands){const e=evalWith({L:c.L,W:c.W,H:c.H});if(!e.r.miss.length&&!e.d.rp.rip){big=c;break}}
+  let h='';
+  if(big){INV.push({n:'Le plus grand bac',L:big.L,W:big.W,H:big.H,pose:st.pose});h+=`<div class="icard"><span><b>Le plus grand bac possible : ${num(big.L)} × ${num(big.W)} × ${num(big.H)} cm</b><span class="small">sans refente, environ ${Math.round(big.vol/1e6)} litres de terre</span></span><button class="btn alt" type="button" data-inv="0">Charger</button></div>`}
+  PRESETS.forEach(p=>{const o=presetOf(p),k=maxCopies(o);INV.push({...p,...o});const i=INV.length-1;
+    h+=`<div class="icard${k?'':' no'}"><span><b>${esc(p.n)} ${num(o.L)} × ${num(o.W)} × ${num(o.H)} cm</b><span class="small">${k?`Oui : ${k>1?'jusqu\'à '+k+' bacs identiques':'1 bac'}`:'Stock insuffisant pour celui-ci'}</span></span><button class="btn alt" type="button" data-inv="${i}">${k?'Charger':'Voir ce qui manque'}</button></div>`});
+  return h;
+}
+$('#invBtn').addEventListener('click',()=>{const box=$('#inv');box.innerHTML='<p class="small">Calcul en cours…</p>';setTimeout(()=>{box.innerHTML=inverse()},30)});
+$('#inv').addEventListener('click',e=>{const b=e.target.closest('[data-inv]');if(!b)return;const p=INV[+b.dataset.inv];Object.assign(st,{L:p.L,W:p.W,H:p.H,pose:p.pose});$('#pName').value=p.n+' '+num(st.L)+' × '+num(st.W)+' × '+num(st.H);full();$('#plan').scrollIntoView({behavior:'smooth'})});
 
 $('#newsForm').addEventListener('submit',e=>{e.preventDefault();$('#newsMsg').textContent="Merci ! (Prototype : l'inscription n'est pas encore reliée à un outil d'e-mails.)"});
 

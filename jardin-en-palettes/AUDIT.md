@@ -65,6 +65,8 @@ Une seule erreur dans un plan suffit pour que quelqu'un rate sa construction et 
 
 ## 3. Fonctions à ajouter, celles qui font recommander
 
+> **Fait le 2026-12-13 (lot 2)** : partage par lien (le projet complet est encodé dans l'adresse, `?p=…`, plus bouton WhatsApp ; le projet précédent du destinataire est rangé dans « Mes projets »), fiche d'atelier imprimable (en-tête, vues, pièces et étapes à cocher, plan de découpe en couleur), mode inverse « Que puis-je construire avec ce stock ? » (plus grand bac possible sans refente et nombre de bacs identiques par modèle), 5 préréglages, parcours en 3 étapes, barre de résultat fixe sur mobile, aide sur les réglages, dessin d'accueil fixe, en-tête compact et champs du stock libellés sur mobile.
+
 Classées par effet sur le bouche-à-oreille.
 
 1. **Le partage par lien.** Aujourd'hui, un projet ne vit que dans ton navigateur. Avec un lien « Voici mon bac, calculé avec mes palettes », chaque utilisateur devient un recommandeur.
