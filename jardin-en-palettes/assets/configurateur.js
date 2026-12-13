@@ -596,7 +596,9 @@ function draw3D(){
     const nx=Math.max(2,Math.round((s.x1-s.x0)/300)),ny=Math.max(1,Math.round((s.y1-s.y0)/280));
     for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const back=ny>1?j===ny-1:i%2===0;
       items.push({plant:true,kind:back?'tom':(i+j)%2?'sal':'herb',h:back?300+rnd()*120:90+rnd()*40,b:[s.x0+(i+.5)*(s.x1-s.x0)/nx+(rnd()-.5)*60,0,s.y0+(j+.5)*(s.y1-s.y0)/ny+(rnd()-.5)*40,0,s.z,s.z]})}}
-  const dp=it=>it.plant?S2(it.b[0],it.b[2],it.b[4])[2]-1:depth(it);
+  /* une plante se dessine toujours après la terre (sinon la terre recouvre le pied des plants du fond) */
+  const soilIt=items.find(i=>i.soil),soilV=soilIt?depth(soilIt):Infinity;
+  const dp=it=>it.plant?Math.min(S2(it.b[0],it.b[2],it.b[4])[2],soilV)-1:depth(it);
   items.sort((a,b)=>dp(b)-dp(a));
   let o=`<defs><filter id="f3b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${Math.max(3,60*sc).toFixed(1)}"/></filter><radialGradient id="g3t" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${st.pose==='terrasse'?'#cfc8bb':'#9fbf7a'}" stop-opacity=".55"/><stop offset="1" stop-color="${st.pose==='terrasse'?'#cfc8bb':'#9fbf7a'}" stop-opacity="0"/></radialGradient></defs>`;
   /* sol et ombre portée */
