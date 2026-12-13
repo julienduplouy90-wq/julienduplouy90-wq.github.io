@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Jardin en Palettes</title>
+<meta name="claude:search" content="Site prototype sur la construction de jardin en bois de palette : un configurateur de jardinière qui calcule la liste des pièces, le plan de découpe et vérifie si le stock de planches suffit, plus un article de blog sur le démontage d'une palette à la scie sabre. Style carnet d'atelier : papier quadrillé, plan coté à l'encre, notes manuscrites au crayon bleu. Calculateur de découpe, plan DIY, blog bricolage.">
+<meta name="description" content="Plans de jardin en bois de palette calculés à partir de ton stock : configurateur de jardinière, liste de découpe et guides pas à pas.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Le Jardin en Palettes">
+<meta property="og:title" content="Le Jardin en Palettes : plans calculés sur ton stock de palettes">
+<meta property="og:description" content="Configurateur de jardinière en palettes : liste des pièces, plan de découpe et vérification du stock. Guides pas à pas pour démonter et réutiliser les palettes.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"Le Jardin en Palettes","inLanguage":"fr-FR","description":"Plans de construction de jardin en bois de palette, calculés à partir du stock de planches de l'utilisateur."},
+{"@type":"WebApplication","name":"Configurateur de jardinière en palettes","applicationCategory":"DesignApplication","operatingSystem":"Navigateur web","inLanguage":"fr-FR","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Calcule la liste des pièces, le plan de découpe, la quincaillerie et vérifie si un stock de planches de palette suffit pour une jardinière aux dimensions choisies."},
+{"@type":"Article","headline":"Démonter une palette à la scie sabre : la méthode rapide qui garde les planches entières","inLanguage":"fr-FR","datePublished":"2026-12-11","dateModified":"2026-12-11","author":{"@type":"Person","name":"Julien"},"about":["palette","scie sabre","bois de récupération"]},
+{"@type":"HowTo","name":"Démonter une palette à la scie sabre","totalTime":"PT10M","tool":[{"@type":"HowToTool","name":"Scie sabre avec lame bimétal bois avec clous"},{"@type":"HowToTool","name":"Chasse-clou"},{"@type":"HowToTool","name":"Marteau"},{"@type":"HowToTool","name":"Tenaille"}],"step":[
+{"@type":"HowToStep","name":"Mettre la palette à hauteur","text":"Poser la palette à plat sur deux tréteaux, planches du dessus vers le haut."},
+{"@type":"HowToStep","name":"Glisser la lame","text":"Glisser la lame de la scie sabre à plat entre la planche et les dés."},
+{"@type":"HowToStep","name":"Couper les clous","text":"Couper les clous un à un en avançant le long de la planche, sans forcer."},
+{"@type":"HowToStep","name":"Répéter","text":"Faire de même avec les autres planches, puis le dessous et les traverses."},
+{"@type":"HowToStep","name":"Retirer les bouts de clous","text":"Poser la planche sur un support creux, chasser le bout de clou au chasse-clou, puis l'arracher à la tenaille."}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Combien de temps faut-il pour démonter une palette à la scie sabre ?","acceptedAnswer":{"@type":"Answer","text":"Avec un peu d'habitude, quelques minutes. C'est surtout le retrait des clous qui prend du temps."}},
+{"@type":"Question","name":"Quelle lame choisir pour démonter une palette à la scie sabre ?","acceptedAnswer":{"@type":"Answer","text":"Une lame bimétal prévue pour le bois avec clous, assez longue pour traverser toute la largeur du dé, au moins 200 mm."}},
+{"@type":"Question","name":"Les planches perdent-elles de la longueur ?","acceptedAnswer":{"@type":"Answer","text":"Non. La scie coupe les clous et pas le bois : une planche de 1200 mm reste à 1200 mm."}},
+{"@type":"Question","name":"Peut-on utiliser du bois de palette pour un potager ?","acceptedAnswer":{"@type":"Answer","text":"Oui si la palette est marquée HT (traitement thermique) et propre. Il faut écarter les palettes marquées MB, sans marquage ou tachées."}}]}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday, a carpenter's workshop notebook, not a startup
+   IDEA   squared notebook page with a dimensioned plan drawn in ink and pencil notes in the margin
+   PICTURE the planter as a line drawing with real dimension lines, plants sketched on top
+   COLOUR paper white with faint grid, black ink, pencil blue for notes, ruler yellow as highlighter, leaf green
+   TYPE   Archivo (sturdy, plain) + Kalam for handwritten notes
+   LAYOUT title and text left, plan drawing right on desktop; phone stacks title, drawing, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#141516);--grid:light-dark(rgba(43,95,171,.07),rgba(143,180,255,.06));--ink:light-dark(#1b1b1b,#ebe7df);--pen:light-dark(#2b5fab,#8fb4ff);--hl:light-dark(#f6d146,#c9a227);--wood:light-dark(#f3e3c6,#3a3127);--wood2:light-dark(#ead3ab,#453a2d);--wood3:light-dark(#dfc192,#504333);--soft:light-dark(#ffffff,#1c1d1f);--line:light-dark(#cfcac0,#3a3b3e);--leaf:light-dark(#3d7a3a,#79b874);--acc:light-dark(#2b5fab,#8fb4ff);--mut:light-dark(#5f5a52,#a9a49a);--bad:light-dark(#b42318,#ff8578);--ok:light-dark(#2f6b2a,#86d27f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(32px,4.6vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+.hand{font-family:Kalam,"Comic Sans MS",cursive;color:var(--pen);font-size:19px;line-height:1.3}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 2px}
+a{color:inherit;text-decoration-color:var(--pen);text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:3px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:600 16px Archivo,sans-serif;text-decoration:none;cursor:pointer}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+.small{font-size:14px;color:var(--mut)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px}.stack td::before{content:attr(data-l);color:var(--mut)}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:6px max(5vw,16px)}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;min-height:44px}
+.logo i{display:inline-block;width:26px;height:18px;border:2px solid currentColor;background:linear-gradient(currentColor,currentColor) 0 50%/100% 2px no-repeat}
+header nav{display:flex;flex-wrap:wrap;gap:2px}
+header nav a{text-decoration:none;padding:10px 10px;font-weight:500}
+header nav a[aria-current=page]{box-shadow:inset 0 -5px 0 var(--hl);font-weight:600}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#accueil"><i></i>Le Jardin en Palettes</a>
+  <nav aria-label="Navigation principale">
+    <a href="#accueil">Accueil</a>
+    <a href="#configurateur">Configurateur</a>
+    <a href="#scie-sabre">Blog</a>
+  </nav>
+</div></header>
+
+<!-- ============ ACCUEIL ============ -->
+<main id="v-accueil" data-view="accueil">
+<style>
+.hero .top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px 48px;align-items:center}
+.hero p.lead{font-size:18px;max-width:32em;margin:0 0 22px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.hero .fig{min-height:clamp(280px,32vw,400px)}
+.hero .note{margin:18px 0 0;transform:rotate(-1.5deg);display:inline-block}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:n}
+.how div{padding-left:44px;position:relative}
+.how div::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:-4px;width:32px;height:32px;border:2px solid var(--pen);border-radius:50%;display:grid;place-items:center;font:700 18px Kalam,cursive;color:var(--pen)}
+.how b{display:block;font-size:18px;margin-bottom:2px}
+.posts{border-top:2px solid var(--ink)}
+.post{display:grid;grid-template-columns:9em minmax(0,1fr) auto;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}
+.post .when{font-size:14px;color:var(--mut)}
+.post h3{margin:0 0 4px;font-size:22px}
+.post p{margin:0;color:var(--mut)}
+.post .go{font-weight:600;white-space:nowrap}
+a.post:hover h3{text-decoration:underline;text-decoration-color:var(--hl);text-decoration-thickness:6px;text-underline-offset:-2px}
+.news{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--soft)}
+.news .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:center}
+.news form{display:flex;flex-wrap:wrap;gap:10px}
+.news input{flex:1 1 220px;min-height:48px;font-size:16px;padding:0 14px;border-radius:3px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+#newsMsg{flex-basis:100%;margin:0;font-weight:500}
+@media(max-width:900px){.hero .top{grid-template-columns:minmax(0,1fr)}.news .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.how{grid-template-columns:minmax(0,1fr)}.post{grid-template-columns:minmax(0,1fr)}.post .go{display:none}}
+</style>
+<section class="band hero"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Des plans de jardin en palettes, calculés avec <mark>les planches que tu as déjà</mark></h1>
+      <p class="lead">Tu notes tes palettes, tu choisis tes dimensions, et tu obtiens la liste des pièces, le plan de découpe et ce qui te manque. Gratuit, sans compte.</p>
+      <div class="ctas"><a class="btn" href="#configurateur">Calculer ma jardinière</a><a href="#scie-sabre">Démonter une palette →</a></div>
+      <p class="hand note">→ ce bac est calculé avec 3 palettes Europe</p>
+    </div>
+    <div class="fig" aria-label="Plan coté d'une jardinière en planches de palette"><svg id="heroSvg" role="img"></svg></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Comment ça marche</h2>
+  <div class="how">
+    <div><b>Tu notes ton stock</b>Palettes Europe entières ou démontées, planches de récup. Les dimensions standard sont préremplies, tu les corriges avec tes mesures.</div>
+    <div><b>Tu règles ta construction</b>Longueur, profondeur, hauteur : tout se recalcule, jusqu'au nombre de vis.</div>
+    <div><b>Tu vérifies avant de scier</b>Tu sais si ton stock suffit, quelle planche couper pour quelle pièce, et ce qu'il reste en chutes.</div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Le carnet de l'atelier</h2>
+  <div class="posts">
+    <a class="post" href="#scie-sabre"><span class="when">11 déc. 2026</span><div><h3>Démonter une palette à la scie sabre</h3><p>La méthode rapide qui garde les planches entières, et comment enlever les bouts de clous.</p></div><span class="go">Lire →</span></a>
+    <div class="post"><span class="when">En chantier</span><div><h3>Le poulailler en palettes, de A à Z</h3><p>1,70 × 1,25 m sur plancher OSB, photographié étape par étape pendant la construction.</p></div><span class="go small">bientôt</span></div>
+    <div class="post"><span class="when">Printemps</span><div><h3>Une serre à tomates en palettes</h3><p>4 × 1 m et 2,50 m de haut : le plan complet et la liste de matériel.</p></div><span class="go small">bientôt</span></div>
+  </div>
+</div></section>
+
+<section class="band news"><div class="wrap">
+  <div><h2>Reçois le plan du poulailler dès qu'il est prêt</h2><p class="hand" style="margin:0">Un mail quand un plan sort. C'est tout.</p></div>
+  <form id="newsForm"><label for="newsMail" class="small" style="flex-basis:100%">Ton adresse e-mail</label><input id="newsMail" type="email" required placeholder="prenom@exemple.fr"><button class="btn" type="submit">Je m'inscris</button><p id="newsMsg" aria-live="polite"></p></form>
+</div></section>
+</main>
+
+<!-- ============ CONFIGURATEUR ============ -->
+<main id="v-configurateur" data-view="configurateur" hidden>
+<style>
+.cfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.panel{background:var(--soft);border:1.5px solid var(--ink);border-radius:3px;padding:18px;margin-bottom:18px}
+.panel h3{margin-bottom:10px}
+.dim{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin-bottom:8px}
+.dim label{font-weight:600}
+input[type=range]{width:100%;accent-color:var(--ink);height:44px}
+input[type=number],input[type=text],select{font:16px Archivo,sans-serif;min-height:44px;padding:0 8px;border:1.5px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);width:100%}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts label{display:block;font-size:14px;font-weight:600;margin-bottom:2px}
+.srow{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,.8fr)) auto auto;gap:6px;align-items:center;margin-bottom:6px}
+.srow.head{font-size:13px;color:var(--mut);font-weight:600}
+.srow input{padding:0 6px}
+.srow .chk{display:flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap}
+.srow .chk input{width:20px;height:20px}
+.x{min-height:44px;min-width:44px;border:1.5px solid var(--line);border-radius:3px;background:transparent;color:var(--ink);cursor:pointer;font-size:18px}
+.addrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.addrow .btn{min-height:40px;font-size:15px;padding:0 14px}
+.side{position:sticky;top:72px}
+.verdict{border-radius:3px;padding:14px 16px;font-weight:700;margin-bottom:14px;border:2px solid;background:var(--soft);font-size:18px}
+.verdict.ok{border-color:var(--ok);color:var(--ok)}
+.verdict.ko{border-color:var(--bad);color:var(--bad)}
+.verdict span{display:block;font-weight:400;color:var(--ink);font-size:15px;margin-top:4px}
+.figs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.figs .fig{background:var(--soft);border:1.5px solid var(--ink);border-radius:3px}
+.figs .cap{font-size:14px;font-weight:600;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px;margin-top:12px}
+.kpis div{border-top:2px solid var(--ink);padding:8px 0}
+.kpis b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.kpis small{color:var(--mut)}
+.warn{list-style:none;padding:0;margin:12px 0 0}
+.warn li{padding:8px 12px;border-left:4px solid var(--hl);background:var(--soft);margin-bottom:6px;font-size:15px}
+@media(max-width:900px){.cfg{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}}
+@media(max-width:600px){.srow{grid-template-columns:repeat(4,minmax(0,1fr)) auto;}.srow .nm{grid-column:1/-1}.srow.head{display:none}.srow{border-bottom:1px solid var(--line);padding-bottom:8px}.dim{grid-template-columns:6em minmax(0,1fr) 5em}}
+</style>
+<section class="band"><div class="wrap">
+  <h1>Configurateur de jardinière</h1>
+  <p class="small" style="margin-top:-6px">Bac rectangulaire en planches de palette, montants d'angle intérieurs, fond à claire-voie. Cotes extérieures du bac fini.</p>
+  <div class="cfg">
+    <div>
+      <div class="panel">
+        <h3>Dimensions du bac</h3>
+        <svg viewBox="0 0 300 160" style="width:100%;max-width:340px;height:auto;display:block;margin:0 0 10px" role="img" aria-label="Schéma : la longueur est le grand côté, la profondeur va de l'avant à l'arrière, la hauteur va du sol au bord">
+          <g fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"><path d="M50 120 L210 120 L260 90 L260 40 L100 40 L50 70 Z" fill="var(--wood)"/><path d="M50 70 L210 70 L260 40 M210 70 L210 120"/></g>
+          <g stroke="var(--pen)" stroke-width="1.5" fill="var(--pen)" font-family="Kalam,cursive" font-size="17"><line x1="50" y1="136" x2="210" y2="136"/><text x="130" y="155" text-anchor="middle" stroke="none">longueur</text><line x1="220" y1="128" x2="270" y2="98"/><text x="232" y="146" stroke="none">profondeur</text><line x1="36" y1="70" x2="36" y2="120"/><text x="30" y="60" text-anchor="middle" stroke="none">hauteur</text></g>
+        </svg>
+        <div class="dim"><label for="rL">Longueur</label><input type="range" id="rL" min="40" max="200" step="1"><input type="number" id="nL" min="40" max="200" aria-label="Longueur en cm"></div>
+        <div class="dim"><label for="rW">Profondeur</label><input type="range" id="rW" min="25" max="80" step="1"><input type="number" id="nW" min="25" max="80" aria-label="Profondeur en cm"></div>
+        <div class="dim"><label for="rH">Hauteur</label><input type="range" id="rH" min="15" max="90" step="1"><input type="number" id="nH" min="15" max="90" aria-label="Hauteur en cm"></div>
+        <p class="small" style="margin:0">En centimètres. L'épaisseur des planches se règle dans ton stock, plus bas.</p>
+      </div>
+      <div class="panel">
+        <h3>Options de fabrication</h3>
+        <div class="opts">
+          <div><label for="oWW">Planches des parois</label><select id="oWW"></select></div>
+          <div><label for="oGap">Jour entre lattes du fond</label><select id="oGap"><option value="5">5 mm</option><option value="10">10 mm</option><option value="15">15 mm</option></select></div>
+          <div><label for="oKerf">Trait de scie</label><select id="oKerf"><option value="2">2 mm</option><option value="3">3 mm</option><option value="4">4 mm</option></select></div>
+          <div><label for="oLoss">Planches abîmées</label><select id="oLoss"><option value="0">0 %</option><option value="10">10 %</option><option value="20">20 %</option><option value="30">30 %</option></select></div>
+          <div><label for="oUnit">Affichage</label><select id="oUnit"><option value="cm">centimètres</option><option value="mm">millimètres</option><option value="in">pouces</option></select></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Mon stock de planches</h3>
+        <div class="srow head"><span>Groupe</span><span>Long. mm</span><span>Larg. mm</span><span>Ép. mm</span><span>Qté</span><span>Mesuré</span><span></span></div>
+        <div id="stock"></div>
+        <div class="addrow">
+          <button class="btn alt" id="addPal" type="button">+ 1 palette Europe démontée</button>
+          <button class="btn alt" id="addGrp" type="button">+ Planches à mesurer</button>
+          <button class="btn alt" id="reset3" type="button">Revenir à 3 palettes</button>
+        </div>
+        <p class="small" style="margin:10px 0 0">Palette Europe démontée = dimensions standard EPAL (8 planches de 1200 mm et 3 de 800 mm, 22 mm d'épaisseur). Mesure les tiennes et coche « Mesuré » : deux palettes de même taille n'ont pas forcément les mêmes planches.</p>
+      </div>
+      <div class="panel">
+        <h3>Mes projets</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="pName" aria-label="Nom du projet" style="flex:1 1 200px"><button class="btn" id="pSave" type="button">Enregistrer</button></div>
+        <div id="pList" style="margin-top:10px"></div>
+        <p class="small" style="margin:8px 0 0">Enregistré dans ce navigateur uniquement.</p>
+      </div>
+    </div>
+    <div class="side">
+      <div id="verdict" class="verdict" aria-live="polite"></div>
+      <div class="figs">
+        <p class="cap">Vue de face</p>
+        <div class="fig" style="min-height:250px"><svg id="frontSvg" role="img" aria-label="Vue de face de la jardinière"></svg></div>
+        <p class="cap">Vue de dessus (longueur × profondeur), fond à claire-voie</p>
+        <div class="fig" style="min-height:170px"><svg id="topSvg" role="img" aria-label="Vue de dessus du fond"></svg></div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <ul class="warn" id="warns"></ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rep{display:inline-block;min-width:2.4em;text-align:center;font-weight:700;border-radius:4px;padding:0 4px;color:#1f1a14}
+.board{margin-bottom:12px}
+.board .bl{font-size:14px;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bar{display:flex;height:34px;border:2px solid var(--ink);border-radius:2px;overflow:hidden;background:repeating-linear-gradient(135deg,var(--soft) 0 6px,var(--line) 6px 8px)}
+.bar span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#1f1a14;border-right:3px solid var(--ink);overflow:hidden;white-space:nowrap}
+.miss{color:var(--bad);font-weight:600}
+ol.steps{padding-left:1.4em}ol.steps li{margin-bottom:10px}
+.safety{background:var(--soft);border:2px solid var(--ink);border-radius:3px;padding:16px 18px;box-shadow:5px 5px 0 var(--hl)}
+.safety ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:900px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="res">
+    <div>
+      <h2>Liste des pièces</h2>
+      <table class="stack"><thead><tr><th>Repère</th><th>Pièce</th><th>Qté</th><th>Longueur</th><th>Largeur</th><th>Remarque</th></tr></thead><tbody id="parts"></tbody></table>
+      <h2 style="margin-top:28px">Quincaillerie et coût</h2>
+      <table class="stack"><thead><tr><th>Article</th><th>Quantité</th><th>Coût estimé</th></tr></thead><tbody id="hw"></tbody></table>
+      <p class="small">Prix indicatifs de magasin de bricolage, à vérifier. Le bois de palette est compté gratuit.</p>
+      <h2 style="margin-top:28px">Outils</h2>
+      <p id="tools"></p>
+    </div>
+    <div>
+      <h2>Plan de découpe</h2>
+      <p class="small" style="margin-top:-6px">Chaque barre est une planche de ton stock, jamais utilisée deux fois. Les hachures sont les chutes.</p>
+      <div id="cuts"></div>
+      <div id="chutes"></div>
+    </div>
+  </div>
+  <div class="res" style="margin-top:28px">
+    <div><h2>Montage pas à pas</h2><ol class="steps" id="steps"></ol></div>
+    <div><div class="safety"><h3>Sécurité</h3><ul>
+      <li>Gants et lunettes pour démonter et couper : les clous coupés projettent des éclats.</li>
+      <li>N'utilise que des palettes marquées HT. Écarte celles marquées MB, sans marquage, ou tachées d'huile ou de produits chimiques pour un bac à légumes.</li>
+      <li>Passe un aimant sur chaque planche avant de la scier ou de la poncer.</li>
+      <li>Protection auditive avec la scie sabre et la scie circulaire.</li>
+      <li>Un bac plein de terre humide est lourd : pose-le sur un sol plat et stable.</li>
+      <li>Ces plans sont indicatifs et ne sont pas certifiés structurellement.</li>
+    </ul></div></div>
+  </div>
+</div></section>
+</main>
+
+<!-- ============ ARTICLE ============ -->
+<main id="v-scie-sabre" data-view="scie-sabre" hidden>
+<style>
+.art{max-width:720px;margin:0 auto}
+.art .meta{color:var(--mut);font-size:15px;margin-bottom:18px}
+.art p,.art li{font-size:17px}
+.art h2{margin-top:36px}
+.ph{margin:24px 0;border:2px dashed var(--pen);border-radius:3px;background:var(--soft);padding:18px;display:grid;gap:4px;min-height:150px;align-content:center;justify-items:center;text-align:center}
+.ph b{font-size:15px}.ph span{font-size:14px;color:var(--mut);max-width:32em}
+.tip{background:var(--soft);border-left:5px solid var(--hl);padding:14px 18px;margin:20px 0}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:32px}
+.cta{border:2px solid var(--ink);background:var(--soft);border-radius:3px;padding:24px;margin-top:36px;box-shadow:6px 6px 0 var(--hl)}
+.cta .btn{margin-top:8px}
+</style>
+<article class="band"><div class="art">
+  <p class="meta"><a href="#accueil">Accueil</a> › Blog › Démontage</p>
+  <h1>Démonter une palette à la scie sabre : la méthode rapide qui garde les planches entières</h1>
+  <p class="meta">Par Julien · Publié le <time datetime="2026-12-11">11 décembre 2026</time> · 7 min de lecture</p>
+  <aside class="tip" aria-label="En bref">
+    <strong>En bref</strong>
+    <ul style="margin:6px 0 0;padding-left:1.2em">
+      <li>Méthode : glisser une lame de scie sabre entre la planche et le dé, et couper les clous.</li>
+      <li>Résultat : planches entières, sans fente, en quelques minutes par palette.</li>
+      <li>Lame : bimétal « bois avec clous », au moins 200 mm.</li>
+      <li>Bouts de clous : les chasser au chasse-clou puis les arracher à la tenaille, ou les enfoncer si le bois ne sera pas poncé.</li>
+      <li>Palettes à utiliser : marquées HT. À éviter : MB, sans marquage, tachées.</li>
+    </ul>
+  </aside>
+  <p><strong>Au pied de biche, une planche sur deux finit fendue. À la scie sabre, tu ne tires plus sur le bois : tu coupes les clous entre la planche et le dé. Les planches sortent entières, sur toute leur longueur, et une palette se démonte en quelques minutes.</strong></p>
+  <p>Cette méthode a un seul défaut : les bouts de clous restent dans le bois. On voit plus bas comment les enlever proprement.</p>
+
+  <figure class="ph"><b>Photo à ajouter</b><span>Une palette posée sur tréteaux, lame de scie sabre glissée entre une planche et un dé.</span></figure>
+
+  <h2>Avant de commencer : vérifie la palette</h2>
+  <p>Toutes les palettes ne se valent pas, surtout si le bois finit dans un potager. Cherche le marquage tamponné sur les dés ou sur le côté.</p>
+  <ul>
+    <li><strong>HT</strong> (heat treatment) : le bois a été traité à la chaleur. C'est le marquage à rechercher.</li>
+    <li><strong>MB</strong> : fumigation au bromure de méthyle, un produit chimique. Ces palettes sont à écarter.</li>
+    <li><strong>DB</strong> : bois écorcé. Ça ne pose pas de problème en soi.</li>
+    <li><strong>Pas de marquage</strong> : origine inconnue. Réserve-la à des usages loin de la terre et des légumes.</li>
+  </ul>
+  <p>Laisse aussi de côté les palettes de couleur (bleues, rouges…) : ce sont en général des palettes de location qui appartiennent au loueur. Même chose pour celles tachées d'huile ou qui sentent le produit chimique. Pour aller plus loin sur les marquages, le site officiel d'<a href="https://www.epal-pallets.org" rel="noopener">EPAL</a> et celui de la <a href="https://www.ippc.int" rel="noopener">CIPV, qui gère la norme NIMP 15</a>, font référence.</p>
+
+  <h2>Le matériel</h2>
+  <ul>
+    <li>Une scie sabre, filaire ou sur batterie.</li>
+    <li>Une lame bimétal « bois avec clous », assez longue pour traverser le dé d'un côté à l'autre (vise au moins 200 mm).</li>
+    <li>Des gants, des lunettes de protection et une protection auditive.</li>
+    <li>Deux tréteaux ou une autre palette pour travailler à bonne hauteur.</li>
+    <li>Pour la suite : un marteau, un chasse-clou et une tenaille.</li>
+  </ul>
+
+  <h2>La méthode, étape par étape</h2>
+  <ol>
+    <li><strong>Mets la palette à hauteur.</strong> Pose-la à plat sur tes tréteaux, planches du dessus vers le haut. Travailler au sol, c'est le meilleur moyen de se ruiner le dos.</li>
+    <li><strong>Glisse la lame entre la planche et les dés.</strong> Lame bien à plat, contre le dessous de la planche. Tu sens tout de suite le premier clou.</li>
+    <li><strong>Coupe les clous un à un.</strong> Avance doucement le long de la planche et laisse la scie travailler sans forcer. Quand les trois points de fixation sont coupés, la planche se soulève toute seule.</li>
+    <li><strong>Passe aux planches suivantes</strong>, puis retourne la palette et fais pareil avec les planches du dessous.</li>
+    <li><strong>Sépare les traverses des dés</strong> de la même manière : la lame entre la traverse et chaque dé.</li>
+    <li><strong>Trie tout de suite.</strong> Range les planches par longueur et par largeur, et note-les. C'est ton stock, et c'est exactement ce que demande le <a href="#configurateur">configurateur</a>.</li>
+  </ol>
+  <div class="tip"><strong>À savoir :</strong> la lame chauffe et s'use vite sur le métal. Si elle ralentit ou fume, change-la plutôt que de forcer.</div>
+
+  <figure class="ph"><b>Photo à ajouter</b><span>Les planches triées en piles par longueur, une fois la palette démontée.</span></figure>
+
+  <h2>Le défaut : les bouts de clous restent dans les planches</h2>
+  <p>La scie coupe le clou au ras de la planche : il reste la tête d'un côté et un bout de tige dans le bois. Deux solutions selon ce que tu vas faire de la planche.</p>
+  <h3>Chasser les clous (la solution propre)</h3>
+  <ol>
+    <li>Pose la planche à plat sur un support creux : deux tasseaux écartés de quelques centimètres font l'affaire.</li>
+    <li>Place la pointe du chasse-clou sur le bout coupé, et tape au marteau. Le clou recule et sa tête ressort de l'autre côté.</li>
+    <li>Arrache-le à la tenaille par la tête.</li>
+  </ol>
+  <p>Un chasse-clou coûte quelques euros. Pour des clous de palette, prends-en un avec une pointe d'environ 3 mm.</p>
+  <h3>Les enfoncer (la solution rapide)</h3>
+  <p>Si la planche ne sera ni poncée ni rabotée, par exemple pour un bac ou une clôture brute, enfonce simplement le bout de clou sous la surface au chasse-clou. Il ne dépasse plus et ne gêne pas.</p>
+  <div class="tip"><strong>Avant de poncer, raboter ou scier :</strong> passe un aimant le long de chaque planche pour repérer les clous oubliés. Un bout de métal caché abîme une lame ou un rabot en une seconde.</div>
+
+  <figure class="ph"><b>Photo à ajouter</b><span>Gros plan : chasse-clou posé sur un bout de clou coupé, planche sur deux tasseaux.</span></figure>
+
+  <h2>Et le pied de biche ?</h2>
+  <p>Il fonctionne, mais il fend souvent les planches, qui sont fines et sèches. Garde-le pour les palettes très abîmées, ou pour finir de séparer une pièce récalcitrante.</p>
+
+  <h2>Les erreurs à éviter</h2>
+  <ul>
+    <li>Couper la planche au ras des dés au lieu de couper les clous : c'est rapide, mais tu perds une bonne partie de la longueur.</li>
+    <li>Travailler sans lunettes : les éclats de clou partent dans tous les sens.</li>
+    <li>Forcer avec une lame émoussée.</li>
+    <li>Poncer une planche sans avoir vérifié les clous.</li>
+    <li>Démonter sans trier : tu passes ensuite deux fois plus de temps à chercher la bonne planche.</li>
+  </ul>
+
+  <h2>Questions fréquentes</h2>
+  <details><summary>Combien de temps faut-il pour démonter une palette ?</summary><p>Avec un peu d'habitude, quelques minutes. C'est surtout le retrait des clous qui prend du temps.</p></details>
+  <details><summary>Quelle lame choisir pour la scie sabre ?</summary><p>Une lame bimétal prévue pour le bois avec clous, assez longue pour traverser toute la largeur du dé.</p></details>
+  <details><summary>Les planches perdent-elles de la longueur ?</summary><p>Non. Comme tu coupes les clous et pas le bois, une planche de 1 200 mm reste à 1 200 mm.</p></details>
+  <details><summary>Peut-on utiliser ce bois pour un potager ?</summary><p>Oui, si la palette est marquée HT et propre. Écarte les palettes MB, sans marquage ou tachées.</p></details>
+
+  <div class="cta"><h2 style="margin-top:0">Tu as démonté tes palettes ?</h2><p style="margin:0">Entre tes planches dans le configurateur : il te dit ce que tu peux construire avec, et comment les couper.</p><a class="btn" href="#configurateur">Ouvrir le configurateur</a></div>
+</div></article>
+</main>
+
+<style>
+footer{border-top:2px solid var(--ink);background:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;font-size:15px}
+footer p{margin:0}
+</style>
+<footer class="band"><div class="wrap">
+  <p><strong>Le Jardin en Palettes</strong> · Plans et guides de construction en bois de récupération</p>
+  <p>Plans indicatifs, non certifiés structurellement. Sans pub.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL=['#f4b860','#9fd18b','#8cc7e8','#f29e8e','#d3b3f0','#f2d16b'];
+const palette=()=>[{n:'Planche 1200 large',l:1200,w:145,t:22,q:4,m:false},{n:'Planche 1200 étroite',l:1200,w:100,t:22,q:4,m:false},{n:'Traverse 800',l:800,w:145,t:22,q:3,m:false}];
+const three=()=>palette().map(g=>({...g,q:g.q*3}));
+let st={L:1200,W:400,H:500,unit:'cm',kerf:3,loss:10,gap:10,ww:0,stock:three()};
+try{const s=JSON.parse(localStorage.getItem('jep-courant'));if(s&&s.stock)st={...st,...s}}catch(e){}
+
+const fmt=mm=>{mm=Math.round(mm);if(st.unit==='mm')return mm+' mm';if(st.unit==='in')return (mm/25.4).toLocaleString('fr-FR',{maximumFractionDigits:1})+' po';return (mm/10).toLocaleString('fr-FR',{maximumFractionDigits:1})+' cm'};
+const eur=v=>v.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+
+/* ---------- moteur de calcul (indépendant de l'interface) ---------- */
+function widths(stock){const m={};stock.forEach(g=>{if(g.q>0)m[g.w]=(m[g.w]||0)+g.l*g.q});return Object.keys(m).map(Number).sort((a,b)=>m[b]-m[a]||b-a)}
+function wallW(){const ws=widths(st.stock);return ws.includes(+st.ww)?+st.ww:(ws[0]||100)}
+function refT(ww){const g=st.stock.filter(g=>+g.w===ww&&g.q>0).sort((a,b)=>b.l*b.q-a.l*a.q)[0];return g?+g.t:22}
+function design(){
+  const {L,W,H,gap}=st,ww=wallW(),t=refT(ww);
+  const rows=Math.max(1,Math.ceil(H/ww)),last=H-(rows-1)*ww,rip=last<ww;
+  const ripN=rip?'dernier rang refendu à '+fmt(last):'';
+  const inner=L-2*t,post=L>1000?6:4,slats=Math.max(2,Math.ceil((inner+gap)/(ww+gap)));
+  const P=[
+    {id:'A',name:'Paroi longue',len:L,qty:rows*2,minW:ww,wall:true,note:ripN},
+    {id:'B',name:'Paroi de bout',len:W-2*t,qty:rows*2,minW:ww,wall:true,note:ripN},
+    {id:'C',name:"Montant d'angle",len:H,qty:post,minW:0,wall:false,note:post>4?'dont 2 montants centraux de renfort':''},
+    {id:'D',name:'Tasseau de fond',len:inner,qty:2,minW:0,wall:false,note:'vissé en bas des parois longues'},
+    {id:'E',name:'Latte de fond',len:W-2*t,qty:slats,minW:0,wall:false,note:'jour de '+gap+' mm pour le drainage'}];
+  return {P,ww,t,rows,last,rip,post,slats};
+}
+function pack(P,t){
+  const boards=[];
+  st.stock.forEach((g,gi)=>{const q=Math.floor(g.q*(1-st.loss/100));for(let i=0;i<q;i++)boards.push({gi,l:+g.l,w:+g.w,t:+g.t,used:0,cuts:[]})});
+  const inst=[];P.forEach(p=>{for(let i=1;i<=p.qty;i++)inst.push({...p,lab:p.id+i})});
+  inst.sort((a,b)=>b.minW-a.minW||b.len-a.len);
+  const miss=[],warn=new Set();
+  for(const pc of inst){
+    let best=null,bs=Infinity;
+    for(const b of boards){
+      if(b.w<pc.minW)continue;
+      const need=b.cuts.length?b.used+st.kerf+pc.len:pc.len;
+      if(need>b.l)continue;
+      const sc=(b.l-need)+(pc.wall&&b.t!==t?1e6:0)+(pc.minW===0?b.w*.5:0)+(b.cuts.length?0:1);
+      if(sc<bs){bs=sc;best=b}
+    }
+    if(!best){
+      const maxL=Math.max(0,...boards.filter(b=>b.w>=pc.minW).map(b=>b.l));
+      miss.push({...pc,why:maxL<pc.len?'short':'none',maxL});continue;
+    }
+    best.used=best.cuts.length?best.used+st.kerf+pc.len:pc.len;
+    best.cuts.push(pc);
+    if(pc.wall&&best.t!==t)warn.add('Épaisseurs différentes : certaines pièces de paroi viennent de planches de '+best.t+' mm au lieu de '+t+' mm. Garde la même épaisseur sur une même face.');
+  }
+  const used=boards.filter(b=>b.cuts.length);
+  const pl=used.reduce((s,b)=>s+b.cuts.reduce((x,c)=>x+c.len,0),0),bl=used.reduce((s,b)=>s+b.l,0);
+  return {used,miss,warn:[...warn],util:bl?pl/bl:0,free:boards.length-used.length,total:boards.length};
+}
+function hardware(d){
+  const {L,W,H}=st,wallPcs=d.rows*4;
+  const vis=wallPcs*4+(d.post>4?d.rows*2*2:0)+2*Math.ceil((L-2*d.t)/250)+d.slats*2;
+  const box=Math.ceil(vis/50)*50,film=Math.ceil(2*(L+W)*H/1e6*1.1*10)/10;
+  return [
+    {a:'Vis bois inox ou zinguées 4 × 40 mm',q:vis+' vis (boîte de '+box+')',c:box*.05},
+    {a:'Film à bulles ou géotextile pour les parois',q:film.toLocaleString('fr-FR')+' m²',c:film*3},
+    {a:'Agrafes pour fixer le film',q:'1 boîte',c:4},
+    {a:'Huile ou lasure extérieure (facultatif)',q:'0,5 L',c:9}];
+}
+
+/* ---------- dessin ---------- */
+function drawFront(svg,plants){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const d=design(),m={l:24,r:86,t:plants?H*.34:18,b:46};
+  const s=Math.min((W-m.l-m.r)/st.L,(H-m.t-m.b)/st.H),bw=st.L*s,bh=st.H*s,x0=m.l+(W-m.l-m.r-bw)/2,y0=H-m.b-bh;
+  let o='';
+  if(plants){
+    let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+    const n=Math.max(4,Math.round(bw/45));
+    for(let i=0;i<n;i++){const cx=x0+bw*(i+.5)/n,h=(H-bh-m.b-10)*(.55+rnd()*.4);
+      o+=`<path d="M${cx} ${y0+4} Q${cx-4} ${y0-h*.5} ${cx+(rnd()-.5)*10} ${y0-h}" stroke="var(--leaf)" stroke-width="2" fill="none"/>`;
+      for(let k=0;k<3;k++){const ly=y0-h*(.3+k*.25),dir=k%2?1:-1,lw=14+rnd()*14;o+=`<ellipse cx="${cx+dir*lw*.6}" cy="${ly}" rx="${lw*.8}" ry="${lw*.34}" transform="rotate(${dir*-28} ${cx+dir*lw*.6} ${ly})" fill="color-mix(in srgb,var(--leaf) 22%,transparent)" stroke="var(--leaf)" stroke-width="1.6"/>`}
+      if(i%2===0)o+=`<circle cx="${cx+6}" cy="${y0-h*.62}" r="${5+rnd()*3}" fill="#d6452b" stroke="var(--ink)" stroke-width="1"/>`;
+    }
+    o+=`<path d="M${x0+4} ${y0+2} q${bw/4} -9 ${bw/2} -3 t${bw/2-8} 0" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+  }
+  const tones=['var(--wood)','var(--wood2)','var(--wood)'];
+  for(let r=0;r<d.rows;r++){
+    const rh=(r===d.rows-1?d.last:d.ww)*s,y=y0+bh-(r*d.ww*s)-rh;
+    o+=`<rect x="${x0}" y="${y}" width="${bw}" height="${rh-1.5}" fill="${tones[r%3]}" stroke="var(--ink)" stroke-width="1.5"/>`;
+    for(let g=1;g<3;g++)o+=`<line x1="${x0+6}" x2="${x0+bw-6}" y1="${y+rh*g/3}" y2="${y+rh*g/3+(g-1.5)*3}" stroke="var(--ink)" stroke-opacity=".15"/>`;
+    [0.1,0.5,0.9].forEach(f=>{if(d.post>4||f!==.5)o+=`<circle cx="${x0+bw*f}" cy="${y+rh/2}" r="2" fill="var(--ink)" opacity=".55"/>`});
+  }
+  const pw=Math.max(3,d.ww*.7*s);
+  [x0+d.t*s,x0+bw-d.t*s-pw].concat(d.post>4?[x0+bw/2-pw/2]:[]).forEach(px=>o+=`<rect x="${px}" y="${y0}" width="${pw}" height="${bh}" fill="none" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".55"/>`);
+  {
+    const yd=y0+bh+22,xd=x0+bw+22;
+    o+=`<line x1="${x0}" x2="${x0+bw}" y1="${yd}" y2="${yd}" stroke="var(--pen)"/><line x1="${x0}" x2="${x0}" y1="${yd-6}" y2="${yd+6}" stroke="var(--pen)"/><line x1="${x0+bw}" x2="${x0+bw}" y1="${yd-6}" y2="${yd+6}" stroke="var(--pen)"/>`;
+    o+=`<text x="${x0+bw/2}" y="${yd-6}" text-anchor="middle" font-size="18" fill="var(--pen)">${fmt(st.L)}</text>`;
+    o+=`<line x1="${xd}" x2="${xd}" y1="${y0}" y2="${y0+bh}" stroke="var(--pen)"/><line x1="${xd-6}" x2="${xd+6}" y1="${y0}" y2="${y0}" stroke="var(--pen)"/><line x1="${xd-6}" x2="${xd+6}" y1="${y0+bh}" y2="${y0+bh}" stroke="var(--pen)"/>`;
+    o+=`<text x="${xd+8}" y="${y0+bh/2+5}" font-size="18" fill="var(--pen)">${fmt(st.H)}</text>`;
+  }
+  svg.innerHTML=`<style>text{paint-order:stroke;stroke:var(--soft);stroke-width:4px;font-family:Kalam,cursive}</style>`+o;
+}
+function drawTop(svg){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const d=design(),m={l:24,r:86,t:14,b:14};
+  const s=Math.min((W-m.l-m.r)/st.L,(H-m.t-m.b)/st.W),bw=st.L*s,bh=st.W*s,x0=m.l+(W-m.l-m.r-bw)/2,y0=m.t+(H-m.t-m.b-bh)/2,t=d.t*s;
+  let o=`<rect x="${x0}" y="${y0}" width="${bw}" height="${bh}" fill="var(--wood2)" stroke="var(--ink)" stroke-width="1.5"/><rect x="${x0+t}" y="${y0+t}" width="${bw-2*t}" height="${bh-2*t}" fill="var(--bg)"/>`;
+  const step=(st.L-2*d.t)/d.slats;
+  for(let i=0;i<d.slats;i++){const sx=x0+t+i*step*s,sw=Math.min(d.ww,step-st.gap*.4)*s;o+=`<rect x="${sx+.5}" y="${y0+t}" width="${Math.max(1,sw-1)}" height="${bh-2*t}" fill="${i%2?'var(--wood)':'var(--wood2)'}" stroke="var(--ink)" stroke-width=".8"/>`}
+  o+=`<text x="${x0+bw+8}" y="${y0+bh/2+5}" font-size="18" fill="var(--pen)">${fmt(st.W)}</text>`;
+  svg.innerHTML=`<style>text{paint-order:stroke;stroke:var(--soft);stroke-width:4px;font-family:Kalam,cursive}</style>`+o;
+}
+
+/* ---------- interface ---------- */
+function stockUI(){
+  $('#stock').innerHTML=st.stock.map((g,i)=>`<div class="srow"><input class="nm" type="text" id="s${i}n" data-i="${i}" data-k="n" value="${esc(g.n)}" aria-label="Nom du groupe"><input type="number" id="s${i}l" data-i="${i}" data-k="l" value="${esc(g.l)}" min="100" aria-label="Longueur mm"><input type="number" id="s${i}w" data-i="${i}" data-k="w" value="${esc(g.w)}" min="20" aria-label="Largeur mm"><input type="number" id="s${i}t" data-i="${i}" data-k="t" value="${esc(g.t)}" min="8" aria-label="Épaisseur mm"><input type="number" id="s${i}q" data-i="${i}" data-k="q" value="${esc(g.q)}" min="0" aria-label="Quantité"><label class="chk"><input type="checkbox" data-i="${i}" data-k="m" ${g.m?'checked':''}>oui</label><button class="x" type="button" data-del="${i}" aria-label="Supprimer le groupe">×</button></div>`).join('')||'<p class="small">Aucune planche. Ajoute une palette ou un groupe.</p>';
+}
+function wwUI(){const ws=widths(st.stock),cur=wallW();$('#oWW').innerHTML=ws.map(w=>`<option value="${w}" ${w===cur?'selected':''}>Larg. ${w} mm</option>`).join('')}
+function syncDims(){['L','W','H'].forEach(k=>{$('#r'+k).value=st[k]/10;$('#n'+k).value=st[k]/10});$('#oGap').value=st.gap;$('#oKerf').value=st.kerf;$('#oLoss').value=st.loss;$('#oUnit').value=st.unit}
+
+function render(){
+  const d=design(),r=pack(d.P,d.t),hw=hardware(d);
+  const std=st.stock.some(g=>!g.m&&g.q>0);
+  const v=$('#verdict');
+  if(!r.miss.length){v.className='verdict ok';v.innerHTML=`Ton stock suffit pour cette jardinière<span>${r.used.length} planches utilisées sur ${r.total} disponibles. ${std?'Calcul basé en partie sur des dimensions standard : mesure tes planches pour confirmer.':'Calcul basé sur tes mesures réelles.'}</span>`}
+  else{const short=r.miss.filter(x=>x.why==='short'),lin=r.miss.reduce((s,x)=>s+x.len,0);v.className='verdict ko';v.innerHTML=`Stock insuffisant : il manque ${r.miss.length} pièce${r.miss.length>1?'s':''}<span>${short.length?`Planches trop courtes : la pièce ${esc(short[0].name.toLowerCase())} fait ${fmt(short[0].len)}, ta plus longue planche utilisable ${fmt(short[0].maxL)}. `:''}Il faut environ ${fmt(lin)} de planches en plus${d.ww?` (dont pièces de parois en ${d.ww} mm de large)`:''}.</span>`}
+  const plcs=d.P.reduce((s,p)=>s+p.qty,0),hours=1+plcs*.08+(d.rip?.5:0);
+  $('#kpis').innerHTML=`<div><b>${Math.round(r.util*100)} %</b><small>du bois utilisé</small></div><div><b>${plcs}</b><small>pièces à couper</small></div><div><b>${hours.toLocaleString('fr-FR',{maximumFractionDigits:1})} h</b><small>de fabrication env.</small></div><div><b>${eur(hw.reduce((s,h)=>s+h.c,0))}</b><small>de fournitures</small></div>`;
+  const W=[...r.warn];
+  if(st.H>1.5*st.W)W.push("Bac haut et peu profond : risque de basculement une fois rempli. Élargis-le ou fixe-le à un mur.");
+  if(d.post>4)W.push('Longueur supérieure à 100 cm : 2 montants centraux ajoutés pour éviter que les parois ne se bombent sous la poussée de la terre.');
+  if(d.rip)W.push('Le dernier rang doit être refendu à '+fmt(d.last)+' de large (scie circulaire ou sauteuse).');
+  if(st.W-2*d.t<150)W.push('Profondeur intérieure très faible : peu de terre, elle séchera vite.');
+  $('#warns').innerHTML=W.map(w=>`<li>${esc(w)}</li>`).join('');
+  $('#parts').innerHTML=d.P.map((p,i)=>`<tr><td data-l="Repère"><span class="rep" style="background:${COL[i]}">${p.id}</span></td><td data-l="Pièce">${esc(p.name)}</td><td class="n" data-l="Qté">${p.qty}</td><td class="n" data-l="Longueur">${fmt(p.len)}</td><td class="n" data-l="Largeur">${p.minW?fmt(p.minW):'libre'}</td><td data-l="Remarque">${esc(p.note)}</td></tr>`).join('');
+  $('#hw').innerHTML=hw.map(h=>`<tr><td data-l="Article">${esc(h.a)}</td><td data-l="Quantité">${esc(h.q)}</td><td class="n" data-l="Coût">${eur(h.c)}</td></tr>`).join('');
+  $('#tools').textContent='Scie sabre ou scie égoïne, visseuse, mètre, équerre, crayon, agrafeuse'+(d.rip?', scie circulaire ou sauteuse pour refendre':'')+', gants et lunettes. Difficulté : facile.';
+  const idx=Object.fromEntries(d.P.map((p,i)=>[p.id,i]));
+  $('#cuts').innerHTML=r.used.map((b,i)=>{const g=st.stock[b.gi];return `<div class="board"><div class="bl"><span><b>Planche ${i+1}</b> · ${esc(g.n)}</span><span class="small">${fmt(b.l)} × ${b.w} × ${b.t} mm</span></div><div class="bar">${b.cuts.map(c=>`<span style="width:${c.len/b.l*100}%;background:${COL[idx[c.id]]}" title="${esc(c.name)} ${fmt(c.len)}">${c.lab}</span>`).join('')}</div></div>`}).join('')+(r.miss.length?`<p class="miss">Pièces sans planche : ${r.miss.map(x=>x.lab).join(', ')}</p>`:'');
+  const ch=r.used.map(b=>b.l-b.used).filter(x=>x>=300).sort((a,b)=>b-a);
+  $('#chutes').innerHTML=`<p class="small">${ch.length?'Chutes réutilisables (≥ 30 cm) : '+ch.map(fmt).join(', ')+'.':'Pas de chute de plus de 30 cm.'} ${r.free} planche${r.free>1?'s':''} reste${r.free>1?'nt':''} intacte${r.free>1?'s':''} dans ton stock.</p>`;
+  const st1=[
+    `Vérifie chaque planche à l'aimant, retire ou enfonce les bouts de clous, puis trie-les selon le plan de découpe.`,
+    `Coupe toutes les pièces en suivant le plan de découpe et numérote-les au crayon (A1, A2…). Mesure deux fois, coupe une fois.`,
+    `Assemble une paroi longue : pose ${d.rows} pièces A côte à côte, face extérieure en dessous, et visse 2 montants C aux extrémités, en retrait de ${fmt(d.t)}${d.post>4?', plus 1 montant central':''}. Fais la deuxième paroi longue pareil.`,
+    `Relie les deux parois longues avec les pièces B : elles se vissent dans les montants d'angle, entre les parois longues. Contrôle l'équerrage en mesurant les deux diagonales.`,
+    `Visse un tasseau D en bas de chaque paroi longue, côté intérieur, à fleur du bas.`,
+    `Pose les ${d.slats} lattes E sur les tasseaux en laissant ${st.gap} mm entre elles pour le drainage, et visse-les.`,
+    `Agrafe le film ou le géotextile contre les parois intérieures, sans couvrir le fond.`,
+    `Mets le bac en place sur un sol plat, ajoute une couche drainante (graviers ou billes d'argile) puis le terreau.`];
+  $('#steps').innerHTML=st1.map(s=>`<li>${esc(s)}</li>`).join('');
+  drawFront($('#frontSvg'),false);drawTop($('#topSvg'));drawFront($('#heroSvg'),true);
+  try{localStorage.setItem('jep-courant',JSON.stringify(st))}catch(e){}
+}
+function full(){stockUI();wwUI();syncDims();render()}
+
+const clamp=(k,v)=>{const lim={L:[40,200],W:[25,80],H:[15,90]}[k];return Math.min(lim[1],Math.max(lim[0],Math.round(+v||lim[0])))*10};
+['L','W','H'].forEach(k=>{
+  $('#r'+k).addEventListener('input',e=>{st[k]=clamp(k,e.target.value);$('#n'+k).value=st[k]/10;render()});
+  $('#n'+k).addEventListener('change',e=>{st[k]=clamp(k,e.target.value);$('#r'+k).value=st[k]/10;e.target.value=st[k]/10;render()});
+});
+$('#oWW').addEventListener('change',e=>{st.ww=+e.target.value;render()});
+$('#oGap').addEventListener('change',e=>{st.gap=+e.target.value;render()});
+$('#oKerf').addEventListener('change',e=>{st.kerf=+e.target.value;render()});
+$('#oLoss').addEventListener('change',e=>{st.loss=+e.target.value;render()});
+$('#oUnit').addEventListener('change',e=>{st.unit=e.target.value;render()});
+$('#stock').addEventListener('change',e=>{const el=e.target,i=+el.dataset.i,k=el.dataset.k;if(isNaN(i)||!k)return;const g=st.stock[i];
+  if(k==='n')g.n=el.value;else if(k==='m')g.m=el.checked;else{g[k]=Math.max(0,Math.round(+el.value||0));if(k!=='q')g.m=true}
+  stockUI();wwUI();render()});
+$('#stock').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;st.stock.splice(+b.dataset.del,1);full()});
+$('#addPal').addEventListener('click',()=>{palette().forEach(p=>{const g=st.stock.find(x=>!x.m&&x.l===p.l&&x.w===p.w&&x.t===p.t);if(g)g.q+=p.q;else st.stock.push(p)});full()});
+$('#addGrp').addEventListener('click',()=>{st.stock.push({n:'Planches mesurées',l:1000,w:90,t:18,q:4,m:true});full()});
+$('#reset3').addEventListener('click',()=>{st.stock=three();st.ww=0;full()});
+
+const PK='jep-projets';
+const getP=()=>{try{return JSON.parse(localStorage.getItem(PK))||[]}catch(e){return []}};
+const setP=a=>{try{localStorage.setItem(PK,JSON.stringify(a));return true}catch(e){return false}};
+function projUI(){const a=getP();$('#pList').innerHTML=a.length?a.map((p,i)=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1"><b>${esc(p.name)}</b> <span class="small">${p.s.L/10} × ${p.s.W/10} × ${p.s.H/10} cm</span></span><button class="btn alt" style="min-height:40px" data-open="${i}" type="button">Ouvrir</button><button class="x" data-rm="${i}" type="button" aria-label="Supprimer le projet">×</button></div>`).join(''):'<p class="small" style="margin:0">Aucun projet enregistré.</p>'}
+$('#pName').value='Jardinière '+st.L/10+' × '+st.W/10+' × '+st.H/10;
+$('#pSave').addEventListener('click',()=>{const a=getP();a.unshift({name:$('#pName').value.trim()||'Jardinière',s:JSON.parse(JSON.stringify(st))});if(!setP(a))$('#pList').innerHTML='<p class="small">Sauvegarde impossible dans ce navigateur.</p>';else projUI()});
+$('#pList').addEventListener('click',e=>{const o=e.target.closest('[data-open]'),x=e.target.closest('[data-rm]'),a=getP();
+  if(o){st={...st,...a[+o.dataset.open].s};full();$('#pName').value=a[+o.dataset.open].name}
+  if(x){a.splice(+x.dataset.rm,1);setP(a);projUI()}});
+
+$('#newsForm').addEventListener('submit',e=>{e.preventDefault();$('#newsMsg').textContent="Merci ! (Prototype : l'inscription n'est pas encore reliée à un outil d'e-mails.)"});
+
+const views=['accueil','configurateur','scie-sabre'];
+function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'accueil';
+  document.querySelectorAll('[data-view]').forEach(m=>m.hidden=m.dataset.view!==v);
+  document.querySelectorAll('header nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(v==='scie-sabre'?'scie-sabre':v)?'page':'false'));
+  render();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+const ro=new ResizeObserver(()=>{drawFront($('#frontSvg'),false);drawTop($('#topSvg'));drawFront($('#heroSvg'),true)});
+['#frontSvg','#topSvg','#heroSvg'].forEach(s=>ro.observe($(s)));
+stockUI();wwUI();syncDims();projUI();route();
+}
+</script>
+</body>
+</html>

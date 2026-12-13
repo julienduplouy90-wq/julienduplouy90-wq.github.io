@@ -16,6 +16,7 @@ Ce n'est pas une application unique : c'est un **conteneur de sites statiques** 
 | `paysage/` | Landing page de l'offre d'abonnement paysagistes (HTML/CSS/JS sans build). Branding centralisé dans `assets/js/config.js` ; voir `paysage/README.md` | Ce dossier |
 | `devis/` | Générateur de devis 100 % navigateur (localStorage, jsPDF vendored dans `vendor/`) ; bibliothèque de prix `PRESTATIONS` en tête de `app.js` | Ce dossier |
 | `simulateur/` | Simulateur de prix paysagiste ; `fiche.php` reçoit les fiches artisans (CSV lu par un Google Sheet via IMPORTDATA + mail) | Ce dossier |
+| `jardin-en-palettes/` | Site « Le Jardin en Palettes » (HTML/CSS/JS en un seul fichier, sans build) : configurateur de jardinière calculé sur le stock de planches de palette + article de blog. Rapatrié le 2026-12-13 depuis la page Claude « Le Jardin en Palettes » | Ce dossier |
 | `simulateur-*.zip` | Archives de `simulateur/` pour upload Hostinger : les 4 fichiers **à la racine du zip** (pas de dossier parent) | Régénérer depuis `simulateur/` à chaque changement, en nouvelle version |
 
 ## template-paysagiste
