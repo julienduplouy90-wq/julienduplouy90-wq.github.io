@@ -1,0 +1,41 @@
+:root {
+  --papier: #F6F3EC; --carte: #FFFFFF; --encre: #1E271D; --gris: #6B7268; --trait: #E6E1D6;
+  --feuille: #3F6B3B; --feuille-clair: #E4ECDD; --terracotta: #C4643A; --terracotta-clair: #F6E3D9;
+  --rouge: #B3412E; --orange: #C98A1E;
+  --serif: Georgia, 'Times New Roman', serif;
+  --nav: 64px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { background: var(--papier); color: var(--encre); font: 15px/1.4 -apple-system, 'Segoe UI', Inter, Roboto, sans-serif; -webkit-tap-highlight-color: transparent }
+button, input, select { font: inherit; color: inherit }
+button { cursor: pointer; background: none; border: 0 }
+.app { min-height: 100dvh; padding-bottom: calc(var(--nav) + env(safe-area-inset-bottom)) }
+.ecran { max-width: 640px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 18px 24px }
+.meta, .aide { font-size: 13px; color: var(--gris) }
+.titre { font-family: var(--serif); font-weight: 400; font-size: 28px; margin: 4px 0 8px }
+.intro { color: var(--gris); margin-bottom: 8px }
+.petit { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--gris); font-weight: 600; margin-bottom: 6px }
+.carte { background: var(--carte); border: 1px solid var(--trait); border-radius: 16px; padding: 14px; margin-top: 12px }
+.formulaire label { display: block; font-size: 13px; color: var(--gris); margin-top: 10px }
+.formulaire input, .formulaire select, .champ { display: block; width: 100%; margin-top: 4px; padding: 10px 12px; border: 1px solid var(--trait); border-radius: 12px; background: #fff; font-size: 16px; color: var(--encre) }
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.erreur { color: var(--rouge); font-size: 14px; margin-top: 10px }
+.bouton { display: inline-block; background: var(--encre); color: #fff; border-radius: 999px; padding: 11px 18px; font-weight: 600; font-size: 14px; text-align: center; margin-top: 12px }
+.bouton.plein { display: block; width: 100% }
+.bouton.vert { background: var(--feuille) }
+.bouton.terracotta { background: var(--terracotta) }
+.bouton.discret { background: transparent; color: var(--encre); border: 1px solid var(--trait) }
+.bouton.danger { background: transparent; color: var(--rouge); border: 1px solid var(--trait) }
+.fichier input { display: none }
+.retour, .lien { color: var(--feuille); font-weight: 600; font-size: 14px; padding: 6px 0 }
+.lien { display: block; margin: 18px auto 0 }
+.ligne { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--trait); font-size: 14px }
+.ligne:last-child { border-bottom: 0 }
+.prix { width: 80px; padding: 6px 8px; border: 1px solid var(--trait); border-radius: 8px; text-align: right }
+.texte h2 { font-size: 16px; margin: 18px 0 4px }
+.onglets { position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--nav) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: var(--papier); border-top: 1px solid var(--trait); display: flex; justify-content: space-around; z-index: 10 }
+.onglets button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; color: var(--gris) }
+.onglets .actif { color: var(--feuille); font-weight: 700 }
+.vide { text-align: center; color: var(--gris); padding: 24px 8px }
+.modale { position: fixed; inset: 0; background: rgba(30, 39, 29, .35); display: flex; align-items: flex-end; justify-content: center; z-index: 20 }
+.modale > div { background: var(--papier); width: 100%; max-width: 640px; border-radius: 20px 20px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); max-height: 90dvh; overflow: auto }

@@ -1,3 +1,4 @@
 import { render } from 'preact'
+import { App } from './ui/App'
 
-render(<p>Au potager</p>, document.getElementById('app')!)
+render(<App />, document.getElementById('app')!)
