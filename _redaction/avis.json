@@ -1,0 +1,30 @@
+{
+  "fiche": "Tambouloup (Gerde) — place_id ChIJo3xxXcIxqBIRjjZltOl1LZM",
+  "note": 5,
+  "nombre": 3,
+  "avis": [
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2w4MFUyRkdVVkZSYWtOUVgxOTNkM0JDUkhad01IYxAB",
+      "auteur": "A",
+      "nom": "A.",
+      "note": 5,
+      "texte": "Un premier pas dans un monde inconnu, entourée d'Amour, de douceur et d'écoute. Merci à Alexandre et son loup pour nous avoir permis de voyager en toute en liberté, au sein de ce petit cercle protégé . 🙏 …",
+      "date": "décembre 2026"
+    },
+    {
+      "auteur": "Anaïs Marshall",
+      "nom": "Anaïs M.",
+      "note": 5,
+      "texte": "Une expérience hors du commun entourée de bienveillance et de lumière",
+      "date": "décembre 2026"
+    },
+    {
+      "auteur": "Michel PETIT",
+      "nom": "Michel P.",
+      "note": 5,
+      "texte": "Excellente conduite du stage avec un guide aussi serein que lumineux",
+      "date": "décembre 2026"
+    }
+  ],
+  "releve": "2026-12-14"
+}
