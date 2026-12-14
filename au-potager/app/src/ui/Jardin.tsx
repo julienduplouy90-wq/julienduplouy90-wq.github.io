@@ -3,10 +3,13 @@ import { conflits } from '../domain/associations'
 import { cultureActive } from '../domain/calendrier'
 import { anneeDuMois, aujourdhui, nouvelId } from '../domain/dates'
 import { legume } from '../domain/donnees'
-import { ajusterCultures, contraindre, culturesDe, elementSous, magnetiser, nbPlantsRang, ramenerCultures } from '../domain/plan'
+import { HAUTEUR_BAC_DEFAUT } from '../domain/palette'
+import { ajusterCultures, contraindre, elementSous, magnetiser, nbPlantsRang, ramenerCultures, TAILLE_MIN, tropSerres } from '../domain/plan'
 import type { Culture, Element, LegumeId, TypeElement } from '../domain/types'
-import { etat, sauverCulture, sauverElement, supprimerElement } from './etat'
-import { BarreOutils, TYPES } from './jardin/BarreOutils'
+import { etat, sauverCulture, sauverElement } from './etat'
+import { AjoutStructure, TYPES } from './jardin/BarreOutils'
+import { PanneauElement } from './jardin/PanneauElement'
+import { aller } from './navigation'
 import { ChoixLegume } from './jardin/ChoixLegume'
 import { Cultures } from './jardin/Cultures'
 import { FicheCulture } from './jardin/FicheCulture'
@@ -16,14 +19,24 @@ import { SelecteurMois } from './jardin/SelecteurMois'
 const CULTIVABLES: TypeElement[] = ['planche', 'bac', 'serre']
 const MESSAGE_PLACEMENT = 'Place la culture sur une planche, un bac ou une serre.'
 
-export async function enregistrerElement(e: Element) {
+/**
+ * Enregistre un élément gardé dans le jardin ; ses cultures le suivent.
+ * Renvoie une explication si la taille ou la position demandée a dû être corrigée.
+ */
+export async function enregistrerElement(e: Element): Promise<string | null> {
   const j = etat.jardin.value
-  if (!j) return
+  if (!j) return null
   const propre = contraindre(e, j)
   const ancien = j.elements.find((x) => x.id === e.id) ?? propre
   await sauverElement(propre)
   for (const c of ajusterCultures(ancien, propre, etat.cultures.value)) await sauverCulture(c)
+  if (e.l < TAILLE_MIN || e.h < TAILLE_MIN) return `Taille minimale : ${TAILLE_MIN} cm.`
+  if (propre.l !== e.l || propre.h !== e.h || propre.x !== e.x || propre.y !== e.y)
+    return `L'élément reste dans le terrain (${dimTerrain(j)}). Agrandis le terrain dans Profil si besoin.`
+  return null
 }
+
+const dimTerrain = (j: { largeurCm: number; hauteurCm: number }) => `${String(j.largeurCm / 100).replace('.', ',')} × ${String(j.hauteurCm / 100).replace('.', ',')} m`
 
 /** Légume à placer, demandé depuis un autre écran (« À semer ce mois-ci »). */
 let aPlacerDemande: LegumeId | null = null
@@ -38,14 +51,20 @@ export function Jardin() {
   const [aPlacer, setAPlacer] = useState<LegumeId | null>(() => { const d = aPlacerDemande; aPlacerDemande = null; return d })
   const [fiche, setFiche] = useState<string | null>(null)
   const [message, setMessage] = useState('')
+  const [info, setInfo] = useState('')
+  const [structure, setStructure] = useState(false)
+  const [ensemble, setEnsemble] = useState(0)
   if (!j) return null
 
   const annee = anneeDuMois(mois, today)
   const mm = String(mois + 1).padStart(2, '0')
-  const date = `${annee}-${mm}-15`
+  // Mois en cours : l'état du jour ; autre mois : le milieu du mois.
+  const date = mois === Number(today.slice(5, 7)) - 1 && annee === Number(today.slice(0, 4)) ? today : `${annee}-${mm}-15`
   const visibles = etat.cultures.value.filter((c) => cultureActive(c, date))
   const paires = conflits(visibles, j)
-  const enConflit = new Set(paires.flatMap((p) => [p.a.id, p.b.id]))
+  const serres = tropSerres(visibles)
+  const enConflit = new Set([...paires, ...serres].flatMap((p) => [p.a.id, p.b.id]))
+  const nomElement = (id: string) => j.elements.find((e) => e.id === id)?.nom ?? ''
   const el = j.elements.find((e) => e.id === selection) ?? null
   const ficheC = etat.cultures.value.find((c) => c.id === fiche) ?? null
   const debutParDefaut = mois === Number(today.slice(5, 7)) - 1 ? today : `${annee}-${mm}-01`
@@ -56,9 +75,15 @@ export function Jardin() {
     const e: Element = {
       id: nouvelId(), type, nom: `${modele.nom} ${n}`,
       x: magnetiser((j!.largeurCm - modele.l) / 2), y: magnetiser((j!.hauteurCm - modele.h) / 2), l: modele.l, h: modele.h,
+      ...(type === 'bac' ? { hauteurCm: HAUTEUR_BAC_DEFAUT } : {}),
     }
-    await enregistrerElement(e)
+    setStructure(false)
+    setInfo((await enregistrerElement(e)) ?? '')
     setSelection(e.id)
+  }
+
+  async function modifierElement(e: Element) {
+    setInfo((await enregistrerElement(e)) ?? '')
   }
 
   function nouvelleCulture(id: LegumeId, e: Element, p: Partial<Culture>): Culture {
@@ -98,42 +123,58 @@ export function Jardin() {
 
   const surface = Math.round((j.largeurCm * j.hauteurCm) / 10_000)
   const lPlacer = aPlacer ? legume(aPlacer) : null
+  const nbCultivables = j.elements.filter((e) => CULTIVABLES.includes(e.type)).length
   return (
-    <main class="ecran">
-      <p class="meta">Saison {annee} · {surface} m²</p>
-      <h1 class="titre">Mon jardin</h1>
+    <main class={`ecran${el && !lPlacer ? ' avec-panneau' : ''}`}>
+      <div class="entete">
+        <div>
+          <p class="meta">Saison {annee} · {dimTerrain(j)} · {surface} m²</p>
+          <h1 class="titre">Mon jardin</h1>
+        </div>
+        <button class="puce" onClick={() => aller('recap')}>Récapitulatif</button>
+      </div>
       <SelecteurMois mois={mois} onMois={setMois} annee={(m) => anneeDuMois(m, today)} anneeCourante={Number(today.slice(0, 4))} />
       {lPlacer ? (
         <div class="bandeau">
-          <span>{lPlacer.mode === 'unite' ? `Touche une planche pour placer : ${lPlacer.nom.toLowerCase()}.` : `Trace le rang de ${lPlacer.nom.toLowerCase()} sur une planche (ou touche-la).`}</span>
+          <span>{lPlacer.mode === 'unite' ? `Touche un bac ou une planche pour placer : ${lPlacer.nom.toLowerCase()} (${lPlacer.espacementCm} cm entre plants).` : `Trace le rang de ${lPlacer.nom.toLowerCase()} sur une planche, ou touche-la.`}</span>
           <button onClick={() => { setAPlacer(null); setMessage('') }}>Annuler</button>
         </div>
       ) : (
         <div class="outils">
-          <button class="puce on" onClick={() => setChoix(true)}>+ Culture</button>
-          <BarreOutils onAjouter={ajouterElement} />
+          <button class="puce on" onClick={() => setChoix(true)} disabled={nbCultivables === 0}>+ Culture</button>
+          <button class="puce" onClick={() => setStructure(true)}>+ Structure</button>
+          <button class="puce" onClick={() => { setEnsemble((n) => n + 1); setSelection(null) }}>Tout voir</button>
         </div>
       )}
       {message && <p class="erreur" role="alert">{message}</p>}
+      {info && !message && <p class="info" role="status">{info}</p>}
       <Plan
         jardin={j}
         selection={selection}
-        onSelection={setSelection}
-        onElement={enregistrerElement}
+        onSelection={(id) => { setSelection(id); setInfo('') }}
+        onElement={modifierElement}
         onClic={clic}
         tracer={lPlacer?.mode === 'rang'}
         placement={!!lPlacer}
         onTrace={trace}
+        vueEnsemble={ensemble}
         calque={(tp, brouillon) => <Cultures cultures={suivre(visibles, brouillon)} date={date} enConflit={enConflit} taillePolice={tp} onOuvrir={(c) => setFiche(c.id)} />}
       />
-      {paires.length > 0 && (
-        <div class="carte alerte-asso">
-          {paires.map((p) => <p key={p.a.id + p.b.id}>{legume(p.a.legumeId).nom} et {legume(p.b.legumeId).nom} ne s'associent pas bien</p>)}
-        </div>
+      <p class="aide legende">Glisse un doigt sur le côté pour déplacer la vue, pince pour zoomer, touche un élément pour le régler.</p>
+      {(paires.length > 0 || serres.length > 0) && (
+        <section class="carte alerte-asso" aria-label="À corriger">
+          {serres.map((p) => {
+            const a = legume(p.a.legumeId).nom
+            const b = legume(p.b.legumeId).nom
+            const qui = a === b ? `Deux plants de ${a}` : `${a} et ${b}`
+            return <p key={'s' + p.a.id + p.b.id}>{qui} trop serrés sur {nomElement(p.a.elementId)} : {p.distanceCm} cm, il en faut {p.minimumCm}. Écarte-les ou retire un plant.</p>
+          })}
+          {paires.map((p) => <p key={p.a.id + p.b.id}>{legume(p.a.legumeId).nom} et {legume(p.b.legumeId).nom} ne s'associent pas bien sur {nomElement(p.a.elementId)} : déplace l'un des deux.</p>)}
+        </section>
       )}
-      {el && !lPlacer ? <PanneauElement e={el} onFermer={() => setSelection(null)} /> : (
-        j.elements.length === 0 && <p class="vide">Ajoute une planche, un bac ou une serre avec les boutons ci-dessus, puis fais-les glisser à leur place.</p>
-      )}
+      {nbCultivables === 0 && !el && <p class="vide">Commence par une structure : touche « + Structure », choisis un bac ou une planche, puis fais-le glisser à sa place.</p>}
+      {el && !lPlacer && <PanneauElement e={el} onModifier={modifierElement} onFermer={() => { setSelection(null); setInfo('') }} onPlacer={() => { setSelection(null); setChoix(true) }} />}
+      {structure && <AjoutStructure onAjouter={ajouterElement} onFermer={() => setStructure(false)} />}
       {choix && <ChoixLegume onFermer={() => setChoix(false)} onChoix={(id) => { setChoix(false); setSelection(null); setAPlacer(id) }} />}
       {ficheC && <FicheCulture c={ficheC} onFermer={() => setFiche(null)} />}
     </main>
@@ -146,30 +187,4 @@ function suivre(cultures: Culture[], brouillon: Element | null): Culture[] {
   if (!brouillon || !ancien) return cultures
   const bougees = new Map(ajusterCultures(ancien, brouillon, cultures).map((c) => [c.id, c]))
   return cultures.map((c) => bougees.get(c.id) ?? c)
-}
-
-function PanneauElement({ e, onFermer }: { e: Element; onFermer: () => void }) {
-  const nb = culturesDe(e.id, etat.cultures.value).length
-  const dim = (v: number) => String(v / 100).replace('.', ',')
-  const lireM = (s: string) => {
-    const v = Number(s.replace(',', '.'))
-    return Number.isFinite(v) && v > 0 ? Math.round(v * 100) : null
-  }
-  async function supprimer() {
-    const q = nb > 0 ? `Supprimer ${e.nom} et ses ${nb} cultures ? Les récoltes déjà notées sont conservées.` : `Supprimer ${e.nom} ?`
-    if (!confirm(q)) return
-    await supprimerElement(e.id)
-    onFermer()
-  }
-  return (
-    <section class="carte formulaire" aria-label={`Réglages de ${e.nom}`}>
-      <label>Nom<input value={e.nom} onChange={(ev) => enregistrerElement({ ...e, nom: ev.currentTarget.value.trim() || e.nom })} /></label>
-      <div class="deux">
-        <label>Largeur (m)<input inputMode="decimal" value={dim(e.l)} onChange={(ev) => { const v = lireM(ev.currentTarget.value); if (v) void enregistrerElement({ ...e, l: v }) }} /></label>
-        <label>Longueur (m)<input inputMode="decimal" value={dim(e.h)} onChange={(ev) => { const v = lireM(ev.currentTarget.value); if (v) void enregistrerElement({ ...e, h: v }) }} /></label>
-      </div>
-      <p class="aide">Glisse l'élément pour le déplacer, ou le rond orange pour changer sa taille.</p>
-      <button class="bouton plein danger" onClick={supprimer}>Supprimer</button>
-    </section>
-  )
 }

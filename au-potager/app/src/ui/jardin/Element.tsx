@@ -39,24 +39,37 @@ export function Element({ e, selectionne, taillePolice, onPointerDown }: Props) 
   const poignee = taillePolice * 1.6
   return (
     <g transform={`translate(${e.x} ${e.y})`} class="element" data-id={e.id}>
-      <g onPointerDown={(ev) => onPointerDown(ev as unknown as PointerEvent, 'deplacer')}>{forme}</g>
+      <g style={{ touchAction: 'none' }} onPointerDown={(ev) => onPointerDown(ev as unknown as PointerEvent, 'deplacer')}>{forme}</g>
       {selectionne && (
         <>
           <rect width={e.l} height={e.h} fill="none" stroke="#C4643A" stroke-width={taillePolice / 6} stroke-dasharray={`${taillePolice / 2} ${taillePolice / 3}`} pointer-events="none" />
-          <circle cx={e.l} cy={e.h} r={poignee / 2} fill="#fff" stroke="#C4643A" stroke-width={taillePolice / 6} class="poignee" onPointerDown={(ev) => onPointerDown(ev as unknown as PointerEvent, 'redimensionner')} />
+          <circle cx={e.l} cy={e.h} r={poignee / 2} fill="#fff" stroke="#C4643A" stroke-width={taillePolice / 6} class="poignee" style={{ touchAction: 'none' }} onPointerDown={(ev) => onPointerDown(ev as unknown as PointerEvent, 'redimensionner')} />
         </>
       )}
     </g>
   )
 }
 
+/** Largeur moyenne d'un caractère, en fraction de la taille de police (police sans empattement, gras). */
+const CHASSE = 0.6
+
+/**
+ * Nom de l'élément, posé à cheval sur son bord haut pour ne pas cacher les plantes.
+ * La police rétrécit (jusqu'à 60 %) pour tenir dans la largeur de l'élément, puis le nom est abrégé.
+ */
 export function Etiquette({ e, taillePolice }: { e: El; taillePolice: number }) {
   if (e.type === 'pelouse' || e.type === 'allee') return null
-  const largeur = e.nom.length * taillePolice * 0.58 + taillePolice
+  const marge = taillePolice * 0.5
+  const place = e.l - 2 * marge
+  const fs = Math.max(taillePolice * 0.6, Math.min(taillePolice * 0.85, place / (e.nom.length * CHASSE + 1)))
+  const maxCar = Math.max(1, Math.floor(place / (fs * CHASSE) - 1))
+  if (maxCar < 3) return null
+  const texte = e.nom.length > maxCar ? e.nom.slice(0, maxCar - 1).trimEnd() + '…' : e.nom
+  const largeur = texte.length * fs * CHASSE + fs
   return (
-    <g transform={`translate(${e.x + taillePolice * 0.4} ${e.y + taillePolice * 0.4})`} pointer-events="none">
-      <rect width={largeur} height={taillePolice * 1.5} rx={taillePolice * 0.75} fill="rgba(255,255,255,.92)" />
-      <text x={taillePolice / 2} y={taillePolice * 1.08} font-size={taillePolice} font-weight="600" fill="#1E271D">{e.nom}</text>
+    <g transform={`translate(${e.x + marge} ${e.y - fs * 0.75})`} pointer-events="none">
+      <rect width={largeur} height={fs * 1.5} rx={fs * 0.75} fill="rgba(255,255,255,.94)" stroke="rgba(30,39,29,.12)" stroke-width={fs / 14} />
+      <text x={fs / 2} y={fs * 1.08} font-size={fs} font-weight="600" fill="#1E271D">{texte}</text>
     </g>
   )
 }

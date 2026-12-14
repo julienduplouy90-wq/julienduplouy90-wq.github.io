@@ -51,7 +51,13 @@ export function Aujourdhui() {
 
       <section class="carte" aria-label="Tâches de la semaine">
         <p class="petit">Cette semaine · {restantes} {restantes > 1 ? 'tâches' : 'tâche'}</p>
-        {taches.length === 0 && <p class="aide">Rien de prévu cette semaine. Place tes cultures sur le plan pour recevoir tes tâches.</p>}
+        {taches.length === 0 && etat.cultures.value.length === 0 && (
+          <div class="demarrer">
+            <p>Ton plan est prêt : place tes premiers légumes pour recevoir tes tâches et tes dates de récolte.</p>
+            <button class="bouton vert" onClick={() => aller('jardin')}>Placer mes légumes</button>
+          </div>
+        )}
+        {taches.length === 0 && etat.cultures.value.length > 0 && <p class="aide">Rien de prévu cette semaine.</p>}
         {taches.map((t) => (
           <label class={`tache${t.faite ? ' faite' : ''}`} key={t.id}>
             <input type="checkbox" checked={t.faite} onChange={() => basculerTacheFaite(t.id)} aria-label={t.titre} />

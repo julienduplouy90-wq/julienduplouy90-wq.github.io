@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { legume } from '../../src/domain/donnees'
-import { ajusterCultures, contraindre, culturesDe, elementSous, magnetiser, nbPlantsRang, ramenerCultures, redimensionnerJardin } from '../../src/domain/plan'
+import { ajusterCultures, contraindre, culturesDe, elementSous, magnetiser, nbPlantsRang, ramenerCultures, redimensionnerJardin, tropSerres } from '../../src/domain/plan'
 import type { Element, Jardin } from '../../src/domain/types'
 import { culture } from './aides'
 
@@ -57,5 +57,12 @@ describe('géométrie du plan', () => {
     expect(r.jardin).toMatchObject({ largeurCm: 300, hauteurCm: 300 })
     expect(r.jardin.elements[0]).toMatchObject({ x: 100, l: 200 })
     expect(r.cultures[0]).toMatchObject({ x: 250, y: 50 })
+  })
+  it('repère deux plants trop serrés et donne l\'écart conseillé', () => {
+    const a = culture({ legumeId: 'tomate', id: 'a', x: 50, y: 50 })
+    const b = culture({ legumeId: 'tomate', id: 'b', x: 80, y: 50 })
+    const c = culture({ legumeId: 'tomate', id: 'c', x: 140, y: 50 })
+    const autre = culture({ legumeId: 'tomate', id: 'd', elementId: 'p2', x: 80, y: 50 })
+    expect(tropSerres([a, b, c, autre])).toEqual([{ a, b, distanceCm: 30, minimumCm: 50 }])
   })
 })

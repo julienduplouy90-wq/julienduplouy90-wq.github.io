@@ -43,4 +43,10 @@ describe('tâches de la semaine', () => {
     expect(t.map((x) => x.titre)).toEqual(['Arroser', 'Pailler'])
     expect(t[0].faite).toBe(true)
   })
+  it('regroupe les plants d\'un même légume sur un même élément', () => {
+    const cs = ['a', 'b', 'c'].map((id) => culture({ legumeId: 'laitue', id, debut: '2027-05-02' }))
+    const t = tachesSemaine({ ...vide, cultures: cs }, '2027-05-01')
+    expect(t).toHaveLength(1)
+    expect(t[0]).toMatchObject({ titre: 'Planter Laitue (3 plants)', elementId: 'p1', id: 'cg:laitue:p1:debut:2027-05-02' })
+  })
 })

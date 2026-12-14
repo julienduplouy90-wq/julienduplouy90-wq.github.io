@@ -28,6 +28,12 @@ describe('cultures sur le plan', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Octobre' }))
     expect(screen.getByText(/Saison 2026/)).toBeTruthy()
   })
+  it('montre sur le mois en cours une culture posée après le 15', async () => {
+    vi.setSystemTime(new Date('2027-06-20T12:00:00'))
+    await sauverCulture(culture({ legumeId: 'tomate', id: 't9', debut: '2027-06-20' }))
+    const { container } = render(<Jardin />)
+    expect(container.querySelectorAll('[data-culture]')).toHaveLength(1)
+  })
   it('déplace les cultures avec leur planche', async () => {
     await sauverCulture(culture({ legumeId: 'tomate', id: 't1', x: 50, y: 40 }))
     await enregistrerElement({ id: 'p1', type: 'planche', nom: 'Planche 1', x: 200, y: 100, l: 200, h: 100 })
@@ -50,7 +56,7 @@ describe('cultures sur le plan', () => {
     await sauverCulture(culture({ legumeId: 'oignon', id: 'o', mode: 'rang', debut: `${A}-04-01`, l: 50, h: 20, x: 10, y: 50 }))
     render(<Jardin />)
     fireEvent.click(screen.getByRole('button', { name: 'Juin' }))
-    expect(screen.getByText("Haricot vert et Oignon ne s'associent pas bien")).toBeTruthy()
+    expect(screen.getByText("Haricot vert et Oignon ne s'associent pas bien sur Planche 1 : déplace l'un des deux.")).toBeTruthy()
   })
   it('ouvre la fiche d\'une culture et la termine', async () => {
     await sauverCulture(culture({ legumeId: 'tomate', id: 't1', debut: `${A}-05-01` }))

@@ -1,7 +1,7 @@
 import { signal } from '@preact/signals'
 
-export type Onglet = 'aujourdhui' | 'jardin' | 'recoltes' | 'graines' | 'profil' | 'mentions'
-const ONGLETS: Onglet[] = ['aujourdhui', 'jardin', 'recoltes', 'graines', 'profil', 'mentions']
+export type Onglet = 'aujourdhui' | 'jardin' | 'recoltes' | 'graines' | 'profil' | 'mentions' | 'recap'
+const ONGLETS: Onglet[] = ['aujourdhui', 'jardin', 'recoltes', 'graines', 'profil', 'mentions', 'recap']
 
 function lire(): Onglet {
   const h = location.hash.slice(1) as Onglet

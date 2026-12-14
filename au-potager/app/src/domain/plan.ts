@@ -64,3 +64,26 @@ export function elementSous(j: Jardin, x: number, y: number): Element | null {
   }
   return null
 }
+
+/** Tolérance : deux plants sont « trop serrés » en dessous de 80 % de l'espacement conseillé. */
+const TOLERANCE_ESPACEMENT = 0.8
+
+/**
+ * Paires de plants posés à l'unité, sur le même élément, plus proches que l'espacement conseillé.
+ * L'espacement requis entre deux légumes différents est la moyenne de leurs espacements.
+ */
+export function tropSerres(cultures: Culture[]): { a: Culture; b: Culture; distanceCm: number; minimumCm: number }[] {
+  const unites = cultures.filter((c) => c.mode === 'unite')
+  const res: { a: Culture; b: Culture; distanceCm: number; minimumCm: number }[] = []
+  for (let i = 0; i < unites.length; i++) {
+    for (let k = i + 1; k < unites.length; k++) {
+      const a = unites[i]
+      const b = unites[k]
+      if (a.elementId !== b.elementId) continue
+      const minimumCm = Math.round((legume(a.legumeId).espacementCm + legume(b.legumeId).espacementCm) / 2)
+      const distanceCm = Math.round(Math.hypot(a.x - b.x, a.y - b.y))
+      if (distanceCm < minimumCm * TOLERANCE_ESPACEMENT) res.push({ a, b, distanceCm, minimumCm })
+    }
+  }
+  return res
+}

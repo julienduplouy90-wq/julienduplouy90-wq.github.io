@@ -21,6 +21,10 @@ interface Props {
   onTrace?: (r: Rect) => void
   /** Calque des cultures, dessiné au-dessus des éléments. */
   calque?: (taillePolice: number, brouillon: El | null) => ComponentChildren
+  /** Change de valeur pour revenir à la vue d'ensemble (bouton « Tout voir »). */
+  vueEnsemble?: number
+  /** Plan affiché sans aucune modification possible (récapitulatif, impression). */
+  lectureSeule?: boolean
 }
 
 type Geste =
@@ -31,16 +35,20 @@ type Geste =
 
 interface Vue { x: number; y: number; w: number }
 
-export function Plan({ jardin, selection, onSelection, onElement, onClic, tracer, placement, onTrace, calque }: Props) {
+export function Plan({ jardin, selection, onSelection, onElement, onClic, tracer, placement, onTrace, calque, vueEnsemble = 0, lectureSeule }: Props) {
   const svg = useRef<SVGSVGElement>(null)
   const marge = Math.max(jardin.largeurCm, jardin.hauteurCm) * 0.04
-  const [vue, setVue] = useState<Vue>({ x: -marge, y: -marge, w: jardin.largeurCm + 2 * marge })
+  const ensemble = (): Vue => ({ x: -marge, y: -marge, w: jardin.largeurCm + 2 * marge })
+  const [vue, setVue] = useState<Vue>(ensemble)
   const [ratio, setRatio] = useState(Math.min(1.4, (jardin.hauteurCm + 2 * marge) / (jardin.largeurCm + 2 * marge)))
   const [brouillon, setBrouillon] = useState<El | null>(null)
   const [trace, setTrace] = useState<Rect | null>(null)
   const geste = useRef<Geste | null>(null)
   const dernier = useRef<El | null>(null)
   const pointeurs = useRef(new Map<number, { x: number; y: number }>())
+
+  // Vue d'ensemble à la demande, et quand le terrain change de taille : on ne perd jamais le jardin.
+  useEffect(() => { setVue(ensemble()) }, [vueEnsemble, jardin.largeurCm, jardin.hauteurCm])
 
   useEffect(() => {
     const s = svg.current
@@ -52,22 +60,28 @@ export function Plan({ jardin, selection, onSelection, onElement, onClic, tracer
 
   const enCm = (ev: { clientX: number; clientY: number }) => {
     const s = svg.current!
-    const m = s.getScreenCTM()
+    const m = s.getScreenCTM?.()
     if (!m) return { x: 0, y: 0 }
     const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse())
     return { x: p.x, y: p.y }
   }
 
+  /** Capture le pointeur pour suivre le geste hors du plan ; sans effet si le navigateur refuse (pointeur déjà relâché). */
+  function capturer(ev: PointerEvent) {
+    try { svg.current?.setPointerCapture?.(ev.pointerId) } catch { /* rien à capturer */ }
+  }
+
   function debutElement(ev: PointerEvent, e: El, mode: 'deplacer' | 'redimensionner') {
-    if (tracer || placement) return
+    if (tracer || placement || lectureSeule) return
     ev.stopPropagation()
-    svg.current?.setPointerCapture(ev.pointerId)
+    capturer(ev)
     onSelection(e.id)
     geste.current = { type: 'element', mode, depart: enCm(ev), origine: e, bouge: false }
   }
 
   function debutFond(ev: PointerEvent) {
-    svg.current?.setPointerCapture(ev.pointerId)
+    if (lectureSeule) return
+    capturer(ev)
     pointeurs.current.set(ev.pointerId, { x: ev.clientX, y: ev.clientY })
     if (pointeurs.current.size === 2) {
       const [a, b] = [...pointeurs.current.values()]
@@ -128,7 +142,17 @@ export function Plan({ jardin, selection, onSelection, onElement, onClic, tracer
     }
   }
 
+  /** Le navigateur a repris le geste (défilement de la page) : on l'oublie, sans le traiter comme un toucher. */
+  function annuler(ev: PointerEvent) {
+    pointeurs.current.delete(ev.pointerId)
+    geste.current = null
+    dernier.current = null
+    setBrouillon(null)
+    setTrace(null)
+  }
+
   function zoomer(base: Vue, facteur: number, centre: { clientX: number; clientY: number }) {
+    // Bornes : 50 cm de large au plus près, trois fois le jardin au plus loin.
     const w = Math.min(Math.max(base.w * facteur, 50), (jardin.largeurCm + 2 * marge) * 3)
     const p = enCm(centre)
     const k = w / base.w
@@ -142,12 +166,15 @@ export function Plan({ jardin, selection, onSelection, onElement, onClic, tracer
       ref={svg}
       class="plan"
       viewBox={`${vue.x} ${vue.y} ${vue.w} ${vue.w * ratio}`}
-      style={{ aspectRatio: `1 / ${ratio}`, touchAction: 'none' }}
+      // Un doigt glissé verticalement sur le fond fait défiler la page ; les éléments, le tracé et le pincement restent au plan.
+      style={{ aspectRatio: `1 / ${ratio}`, touchAction: tracer || placement ? 'none' : 'pan-y' }}
       onPointerDown={(ev) => debutFond(ev as unknown as PointerEvent)}
       onPointerMove={(ev) => bouger(ev as unknown as PointerEvent)}
       onPointerUp={(ev) => finir(ev as unknown as PointerEvent)}
-      onPointerCancel={(ev) => finir(ev as unknown as PointerEvent)}
-      onWheel={(ev) => { ev.preventDefault(); zoomer(vue, ev.deltaY > 0 ? 1.15 : 1 / 1.15, ev) }}
+      onPointerCancel={(ev) => annuler(ev as unknown as PointerEvent)}
+      onWheel={(ev) => { if (lectureSeule) return; ev.preventDefault(); zoomer(vue, ev.deltaY > 0 ? 1.15 : 1 / 1.15, ev) }}
+      role="img"
+      aria-label={`Plan du jardin, ${jardin.elements.length} éléments`}
     >
       <Motifs echelle={1} />
       <rect x={0} y={0} width={jardin.largeurCm} height={jardin.hauteurCm} fill="url(#tx-herbe)" rx={8} />

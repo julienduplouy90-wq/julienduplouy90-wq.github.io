@@ -48,6 +48,8 @@ export interface Element {
   y: number
   l: number
   h: number
+  /** Hauteur des parois (cm), pour les bacs ; absente = HAUTEUR_BAC_DEFAUT. */
+  hauteurCm?: number
 }
 
 export interface Jardin {

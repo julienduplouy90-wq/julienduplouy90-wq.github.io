@@ -29,15 +29,30 @@ export function tachesSemaine(e: EntreeTaches, aujourdhui: string): Tache[] {
   const res: Tache[] = []
   const ajouter = (t: Omit<Tache, 'faite'>) => res.push({ ...t, faite: faites.has(t.id) })
 
+  // Les plants d'un même légume, sur le même élément et le même jour, donnent une seule tâche.
+  const groupes = new Map<string, { type: 'debut' | 'recolte'; date: string; cultures: Culture[] }>()
+  const grouper = (c: Culture, type: 'debut' | 'recolte', date: string) => {
+    const cle = `${c.legumeId}:${c.elementId}:${type}:${date}`
+    const g = groupes.get(cle) ?? { type, date, cultures: [] }
+    g.cultures.push(c)
+    groupes.set(cle, g)
+  }
   for (const c of e.cultures) {
-    const nom = legume(c.legumeId).nom
-    if (dansSemaine(c.debut)) {
-      ajouter({ id: `c:${c.id}:debut`, titre: `${c.origine === 'semis' ? 'Semer' : 'Planter'} ${nom}`, date: c.debut, elementId: c.elementId, source: 'culture' })
-    }
+    if (dansSemaine(c.debut)) grouper(c, 'debut', c.debut)
     const r = periodeRecolte(c).debut
-    if (dansSemaine(r) && (c.fin === null || r <= c.fin)) {
-      ajouter({ id: `c:${c.id}:recolte`, titre: `Commencer à récolter ${nom}`, date: r, elementId: c.elementId, source: 'culture' })
-    }
+    if (dansSemaine(r) && (c.fin === null || r <= c.fin)) grouper(c, 'recolte', r)
+  }
+  for (const [cle, g] of groupes) {
+    const c = g.cultures[0]
+    const nom = legume(c.legumeId).nom
+    const verbe = g.type === 'recolte' ? 'Commencer à récolter' : c.origine === 'semis' ? 'Semer' : 'Planter'
+    const plants = g.cultures.reduce((n, x) => n + x.nbPlants, 0)
+    const seul = g.cultures.length === 1
+    ajouter({
+      id: seul ? `c:${c.id}:${g.type}` : `cg:${cle}`,
+      titre: seul ? `${verbe} ${nom}` : `${verbe} ${nom} (${plants} plants)`,
+      date: g.date, elementId: c.elementId, source: 'culture',
+    })
   }
 
   for (const g of e.graines) {

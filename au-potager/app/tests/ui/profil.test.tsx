@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/preact'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { effacerTout, lireJardin, lister } from '../../src/store/db'
 import { charger, etat, majProfil, reinitialiserEtat, sauverCulture, sauverJardin } from '../../src/ui/etat'
 import { Profil } from '../../src/ui/Profil'
@@ -28,5 +28,13 @@ describe('profil', () => {
     fireEvent.change(screen.getByLabelText('Longueur du terrain (m)'), { target: { value: '0' } })
     expect(await screen.findByText('Indique des dimensions entre 1 et 200 mètres.')).toBeTruthy()
     expect(etat.jardin.value?.hauteurCm).toBe(500)
+  })
+  it('recommence à zéro après confirmation', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    render(<Profil />)
+    fireEvent.click(screen.getByRole('button', { name: 'Recommencer à zéro' }))
+    await waitFor(() => expect(etat.profil.value.zone).toBeNull())
+    expect(await lister('cultures')).toHaveLength(0)
+    expect(await lireJardin()).toBeNull()
   })
 })

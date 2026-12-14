@@ -8,6 +8,7 @@ import { onglet } from './navigation'
 import { Onglets } from './Onglets'
 import { PremierLancement } from './PremierLancement'
 import { Mentions, Profil } from './Profil'
+import { Recapitulatif } from './Recapitulatif'
 import { Recoltes } from './Recoltes'
 import './theme.css'
 
@@ -24,6 +25,7 @@ export function App() {
       {o === 'graines' && <Graines />}
       {o === 'profil' && <Profil />}
       {o === 'mentions' && <Mentions />}
+      {o === 'recap' && <Recapitulatif />}
       <Onglets />
     </div>
   )

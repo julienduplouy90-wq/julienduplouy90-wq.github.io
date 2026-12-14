@@ -2,8 +2,9 @@ import { useState } from 'preact/hooks'
 import { aujourdhui } from '../domain/dates'
 import { LEGUMES } from '../domain/donnees'
 import { zoneDepuisCodePostal } from '../domain/zone'
+import { effacerTout } from '../store/db'
 import { exporter, importer, verifierImport } from '../store/sauvegarde'
-import { changerTailleJardin, charger, etat, majProfil } from './etat'
+import { changerTailleJardin, charger, etat, majProfil, reinitialiserEtat } from './etat'
 import { ERREUR_DIMENSIONS, lireMetres } from './format'
 import { aller } from './navigation'
 
@@ -49,6 +50,14 @@ export function Profil() {
     setMessage('Sauvegarde importée.')
   }
 
+  async function recommencer() {
+    if (!confirm('Tout effacer sur cet appareil (plan, cultures, récoltes, graines) et recommencer ? Exporte tes données avant si tu veux les garder.')) return
+    await effacerTout()
+    reinitialiserEtat()
+    await charger()
+    location.hash = ''
+  }
+
   async function changerPrix(id: string, saisie: string) {
     const prix = { ...etat.profil.value.prixPerso }
     const n = Number(saisie.replace(/€/g, '').trim().replace(',', '.'))
@@ -82,6 +91,7 @@ export function Profil() {
         <button class="bouton plein" onClick={telecharger}>Exporter mes données</button>
         <label class="bouton plein discret fichier">Importer une sauvegarde<input type="file" accept="application/json,.json" onChange={(e) => choisirFichier(e.currentTarget.files?.[0])} /></label>
         {message && <p class="aide" role="status">{message}</p>}
+        <button class="bouton plein danger" onClick={recommencer}>Recommencer à zéro</button>
       </section>
 
       <section class="carte">

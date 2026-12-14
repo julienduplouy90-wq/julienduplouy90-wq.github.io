@@ -40,4 +40,9 @@ describe("écran Aujourd'hui", () => {
     render(<Aujourdhui />)
     expect(screen.getByRole('region', { name: 'Graines à surveiller' }).textContent).toContain('Radis')
   })
+  it('invite à placer ses premiers légumes tant que le plan est vide', () => {
+    render(<Aujourdhui />)
+    expect(screen.getByText('Ton plan est prêt : place tes premiers légumes pour recevoir tes tâches et tes dates de récolte.')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Placer mes légumes' })).toBeTruthy()
+  })
 })

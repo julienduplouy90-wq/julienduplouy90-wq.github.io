@@ -4,12 +4,14 @@ test('parcours complet, puis hors connexion', async ({ page, context }) => {
   page.on('dialog', (d) => d.accept())
   await page.goto('/')
   await page.getByLabel('Code postal').fill('65000')
+  await page.getByText('Plan vierge').click()
   await page.getByLabel('Largeur (m)').fill('6')
   await page.getByLabel('Longueur (m)').fill('4')
   await page.getByRole('button', { name: 'Dessiner mon jardin' }).click()
 
-  await page.getByRole('button', { name: '+ Planche' }).click()
-  await page.locator('svg.plan').click({ position: { x: 10, y: 10 } })
+  await page.getByRole('button', { name: '+ Structure' }).click()
+  await page.getByRole('button', { name: /Planche de culture/ }).click()
+  await page.getByRole('button', { name: 'Fermer les réglages' }).click()
   await page.getByRole('button', { name: '+ Culture' }).click()
   await page.getByRole('button', { name: 'Tomate' }).click()
   const pl = (await page.locator('.element').first().boundingBox())!
@@ -35,4 +37,14 @@ test('parcours complet, puis hors connexion', async ({ page, context }) => {
   await expect(page.getByTestId('total-kg')).toHaveText('1,5 kg')
   await page.getByRole('button', { name: 'Jardin' }).click()
   await expect(page.locator('[data-culture]')).toHaveCount(1)
+})
+
+test('modèle bacs en palettes jusqu\'au récapitulatif', async ({ page }) => {
+  await page.goto('/')
+  await page.getByLabel('Code postal').fill('65000')
+  await page.getByRole('button', { name: 'Dessiner mon jardin' }).click()
+  await expect(page.locator('.element')).toHaveCount(7)
+  await page.getByRole('button', { name: 'Récapitulatif' }).click()
+  await expect(page.getByText('8 palettes · 64 planches')).toBeVisible()
+  await expect(page.getByText('1224 L de terreau, soit 31 sacs de 40 L')).toBeVisible()
 })
