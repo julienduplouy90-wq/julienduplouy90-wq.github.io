@@ -24,6 +24,8 @@ export interface Legume {
   rendementKgParPlant: number
   consoKgParPersonneSemaine: number
   prixKg: number
+  /** Reste en place plusieurs années (fraisier). */
+  vivace?: boolean
 }
 
 export interface Zone {

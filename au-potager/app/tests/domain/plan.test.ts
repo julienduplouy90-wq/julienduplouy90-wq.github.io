@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { legume } from '../../src/domain/donnees'
-import { contraindre, culturesDe, elementSous, magnetiser, nbPlantsRang, ramenerCultures } from '../../src/domain/plan'
+import { ajusterCultures, contraindre, culturesDe, elementSous, magnetiser, nbPlantsRang, ramenerCultures, redimensionnerJardin } from '../../src/domain/plan'
 import type { Element, Jardin } from '../../src/domain/types'
 import { culture } from './aides'
 
@@ -40,5 +40,22 @@ describe('géométrie du plan', () => {
     expect(elementSous(j, 50, 50)?.id).toBe('p1')
     expect(elementSous(j, 350, 50)?.id).toBe('a')
     expect(elementSous(j, 250, 250)).toBeNull()
+  })
+  it('déplace les cultures avec leur planche', () => {
+    const avant = planche()
+    const apres = planche({ x: 200, y: 50 })
+    const tomate = culture({ legumeId: 'tomate', id: 't', x: 30, y: 40 })
+    const carottes = culture({ legumeId: 'carotte', id: 'c', mode: 'rang', x: 20, y: 60, l: 150, h: 20, nbPlants: 120 })
+    const r = ajusterCultures(avant, apres, [tomate, carottes])
+    expect(r.find((c) => c.id === 't')).toMatchObject({ x: 230, y: 90 })
+    expect(r.find((c) => c.id === 'c')).toMatchObject({ x: 220, y: 110, l: 150, h: 20, nbPlants: 120 })
+  })
+  it('change la taille du jardin en gardant planches et cultures dedans', () => {
+    const j = { ...jardin, elements: [planche({ x: 300, y: 0, l: 200 })] }
+    const tomate = culture({ legumeId: 'tomate', id: 't', x: 450, y: 50 })
+    const r = redimensionnerJardin(j, 300, 300, [tomate])
+    expect(r.jardin).toMatchObject({ largeurCm: 300, hauteurCm: 300 })
+    expect(r.jardin.elements[0]).toMatchObject({ x: 100, l: 200 })
+    expect(r.cultures[0]).toMatchObject({ x: 250, y: 50 })
   })
 })

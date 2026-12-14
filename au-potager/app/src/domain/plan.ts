@@ -36,6 +36,26 @@ export function ramenerCultures(e: Element, cultures: Culture[]): Culture[] {
   })
 }
 
+/** Cultures de l'élément après un déplacement ou un redimensionnement : elles suivent l'élément puis restent dedans. */
+export function ajusterCultures(ancien: Element, nouveau: Element, cultures: Culture[]): Culture[] {
+  const dx = nouveau.x - ancien.x
+  const dy = nouveau.y - ancien.y
+  const decalees = culturesDe(ancien.id, cultures).map((c) => ({ ...c, x: c.x + dx, y: c.y + dy }))
+  return ramenerCultures(nouveau, decalees)
+}
+
+/** Nouvelles dimensions du jardin : les éléments restent dedans, leurs cultures les suivent. */
+export function redimensionnerJardin(j: Jardin, largeurCm: number, hauteurCm: number, cultures: Culture[]): { jardin: Jardin; cultures: Culture[] } {
+  const jardin: Jardin = { ...j, largeurCm, hauteurCm, elements: [] }
+  const modifiees: Culture[] = []
+  for (const e of j.elements) {
+    const n = contraindre(e, jardin)
+    jardin.elements.push(n)
+    modifiees.push(...ajusterCultures(e, n, cultures))
+  }
+  return { jardin, cultures: modifiees }
+}
+
 /** Élément le plus haut (dernier dessiné) qui contient le point. */
 export function elementSous(j: Jardin, x: number, y: number): Element | null {
   for (let i = j.elements.length - 1; i >= 0; i--) {

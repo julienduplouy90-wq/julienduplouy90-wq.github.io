@@ -40,6 +40,15 @@ export function stade(c: Culture, iso: string): 'jeune' | 'adulte' {
   return age < 0.4 * legume(c.legumeId).joursAvantRecolte[0] ? 'jeune' : 'adulte'
 }
 
+/** Marge après la fin de récolte prévue pour une culture que le jardinier n'a pas terminée. */
+export const MARGE_FIN_JOURS = 60
+
+/** Fin réelle, ou fin implicite deux mois après la récolte prévue (jamais pour une vivace). */
+export function finEffective(c: Culture): string {
+  if (c.fin) return c.fin
+  return legume(c.legumeId).vivace ? '9999-12-31' : ajouterJours(periodeRecolte(c).fin, MARGE_FIN_JOURS)
+}
+
 export function cultureActive(c: Culture, iso: string): boolean {
-  return c.debut <= iso && (c.fin === null || iso <= c.fin)
+  return c.debut <= iso && iso <= finEffective(c)
 }

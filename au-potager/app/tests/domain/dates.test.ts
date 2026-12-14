@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ajouterJours, ajouterSemaines, dateDansAnnee, entre, formatFr, nouvelId } from '../../src/domain/dates'
+import { ajouterJours, anneeDuMois, ajouterSemaines, dateDansAnnee, entre, formatFr, nouvelId } from '../../src/domain/dates'
 
 describe('dates', () => {
   it('ajoute des semaines, y compris négatives', () => {
@@ -20,5 +20,13 @@ describe('dates', () => {
   })
   it('génère des identifiants uniques', () => {
     expect(nouvelId()).not.toBe(nouvelId())
+  })
+  it("vise l'année suivante pour préparer le printemps depuis l'automne", () => {
+    expect(anneeDuMois(2, '2026-12-14')).toBe(2027)
+    expect(anneeDuMois(11, '2026-12-14')).toBe(2026)
+    expect(anneeDuMois(9, '2026-12-14')).toBe(2026)
+    expect(anneeDuMois(9, '2027-01-10')).toBe(2026)
+    expect(anneeDuMois(0, '2027-01-10')).toBe(2027)
+    expect(anneeDuMois(8, '2027-01-10')).toBe(2027)
   })
 })

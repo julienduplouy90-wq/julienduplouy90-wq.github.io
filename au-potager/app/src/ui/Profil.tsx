@@ -3,11 +3,14 @@ import { aujourdhui } from '../domain/dates'
 import { LEGUMES } from '../domain/donnees'
 import { zoneDepuisCodePostal } from '../domain/zone'
 import { exporter, importer, verifierImport } from '../store/sauvegarde'
-import { charger, etat, majProfil } from './etat'
+import { changerTailleJardin, charger, etat, majProfil } from './etat'
+import { ERREUR_DIMENSIONS, lireMetres } from './format'
 import { aller } from './navigation'
 
 export function Profil() {
   const p = etat.profil.value
+  const j = etat.jardin.value
+  const m = (cm: number) => String(cm / 100).replace('.', ',')
   const [cp, setCp] = useState(p.zone?.codePostal ?? '')
   const [message, setMessage] = useState('')
 
@@ -16,6 +19,15 @@ export function Profil() {
     if (!z.ok) return setMessage(z.erreur)
     await majProfil({ zone: z.zone })
     setMessage('Zone mise à jour.')
+  }
+
+  async function changerTaille(cote: 'l' | 'h', saisie: string) {
+    const j = etat.jardin.value
+    if (!j) return
+    const v = lireMetres(saisie)
+    if (!v) return setMessage(ERREUR_DIMENSIONS)
+    await changerTailleJardin(cote === 'l' ? v : j.largeurCm, cote === 'h' ? v : j.hauteurCm)
+    setMessage('Taille du terrain mise à jour.')
   }
 
   async function telecharger() {
@@ -55,6 +67,12 @@ export function Profil() {
         <p class="petit">Mon jardin</p>
         <label>Code postal<input inputMode="numeric" value={cp} onInput={(e) => setCp(e.currentTarget.value)} onBlur={changerCp} /></label>
         <p class="aide">Département {p.zone?.departement} · dernière gelée moyenne vers le {p.zone?.derniereGelee.split('-').reverse().join('/')}</p>
+        {j && (
+          <div class="deux">
+            <label>Largeur du terrain (m)<input inputMode="decimal" value={m(j.largeurCm)} onChange={(e) => changerTaille('l', e.currentTarget.value)} /></label>
+            <label>Longueur du terrain (m)<input inputMode="decimal" value={m(j.hauteurCm)} onChange={(e) => changerTaille('h', e.currentTarget.value)} /></label>
+          </div>
+        )}
         <label>Personnes au foyer<input type="number" min={1} max={10} value={p.foyer} onChange={(e) => majProfil({ foyer: Math.min(10, Math.max(1, Number(e.currentTarget.value) || 1)) })} /></label>
       </section>
 

@@ -514,6 +514,7 @@
  },
  {
   "id": "fraisier",
+  "vivace": true,
   "nom": "Fraisier",
   "mode": "unite",
   "espacementCm": 35,

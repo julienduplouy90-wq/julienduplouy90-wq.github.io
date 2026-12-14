@@ -24,6 +24,11 @@ describe('associations', () => {
     const o = culture({ legumeId: 'oignon', id: 'o', debut: '2027-08-01' })
     expect(conflits([h, o], jardin)).toHaveLength(0)
   })
+  it("ignore une culture de l'an dernier jamais terminée", () => {
+    const h = culture({ legumeId: 'haricot', id: 'h', debut: '2026-05-15', fin: null })
+    const o = culture({ legumeId: 'oignon', id: 'o', debut: '2027-03-15' })
+    expect(conflits([h, o], jardin)).toHaveLength(0)
+  })
   it('liste les bonnes associations', () => {
     expect(bonnesAssociations('tomate')).toEqual(expect.arrayContaining(['basilic', 'carotte', 'persil']))
     expect(bonnesAssociations('tomate')).not.toContain('pommedeterre')

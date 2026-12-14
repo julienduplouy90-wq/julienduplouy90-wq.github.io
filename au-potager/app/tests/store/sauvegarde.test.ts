@@ -34,4 +34,21 @@ describe('sauvegarde fichier', () => {
     expect(await lister('recoltes')).toHaveLength(1)
     expect((await lireProfil()).foyer).toBe(4)
   })
+  it('refuse un fichier dont le contenu ferait planter l\'app', async () => {
+    await remplir()
+    const base = await (await exporter()).text()
+    const avec = (f: (d: any) => void) => { const d = JSON.parse(base); f(d); return JSON.stringify(d) }
+    const recent = "Cette sauvegarde vient d'une version plus récente de l'app. Mets l'app à jour puis réessaie."
+    expect(verifierImport(avec((d) => { d.cultures = [{ id: 'c1', legumeId: 'yacon', elementId: 'p1', mode: 'unite', x: 0, y: 0, nbPlants: 1, debut: '2027-05-01', fin: null, origine: 'semis' }] }))).toEqual({ ok: false, erreur: recent })
+    expect(verifierImport(avec((d) => { d.recoltes[0].kg = '1,5' })).ok).toBe(false)
+    expect(verifierImport(avec((d) => { d.recoltes[0].date = '01/07/2027' })).ok).toBe(false)
+    expect(verifierImport(avec((d) => { d.profil.zone = { codePostal: '65000', departement: '65' } })).ok).toBe(false)
+    expect(verifierImport(avec((d) => { delete d.profil.prixPerso })).ok).toBe(false)
+    expect(verifierImport(avec((d) => { delete d.profil.tachesFaites })).ok).toBe(false)
+    expect(verifierImport(avec((d) => { delete d.jardin.largeurCm })).ok).toBe(false)
+    expect(verifierImport(avec((d) => { d.jardin.elements[0].x = 'a' })).ok).toBe(false)
+    expect(verifierImport(avec((d) => { d.graines = [{ id: 'g', legumeId: 'tomate', variete: '', quantite: '', peremption: 'bientôt', provenance: '' }] })).ok).toBe(false)
+    expect(verifierImport(avec((d) => { d.version = 0 })).ok).toBe(false)
+    expect(verifierImport(base).ok).toBe(true)
+  })
 })

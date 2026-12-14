@@ -1,3 +1,4 @@
+import { finEffective } from './calendrier'
 import { ASSOCIATIONS } from './donnees'
 import type { Culture, Jardin, LegumeId } from './types'
 
@@ -6,9 +7,7 @@ function effet(a: LegumeId, b: LegumeId) {
 }
 
 function seChevauchent(a: Culture, b: Culture): boolean {
-  const finA = a.fin ?? '9999-12-31'
-  const finB = b.fin ?? '9999-12-31'
-  return a.debut <= finB && b.debut <= finA
+  return a.debut <= finEffective(b) && b.debut <= finEffective(a)
 }
 
 /** Paires de cultures mal associées, en place en même temps sur le même élément. */

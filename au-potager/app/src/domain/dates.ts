@@ -30,6 +30,18 @@ export function joursEntre(debut: string, fin: string): number {
   return Math.round((versUtc(fin) - versUtc(debut)) / JOUR_MS)
 }
 
+/**
+ * Année d'un mois (0-11) choisi dans le calendrier : fenêtre glissante des 3 mois passés
+ * aux 8 mois à venir, pour préparer le printemps depuis l'automne et revoir l'automne en janvier.
+ */
+export function anneeDuMois(mois: number, today: string): number {
+  const annee = Number(today.slice(0, 4))
+  const courant = Number(today.slice(5, 7)) - 1
+  const ecart = (mois - courant + 12) % 12
+  if (ecart <= 8) return mois < courant ? annee + 1 : annee
+  return mois > courant ? annee - 1 : annee
+}
+
 export function aujourdhui(): string {
   const d = new Date()
   return versIso(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()))

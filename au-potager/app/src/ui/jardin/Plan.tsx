@@ -20,7 +20,7 @@ interface Props {
   placement?: boolean
   onTrace?: (r: Rect) => void
   /** Calque des cultures, dessiné au-dessus des éléments. */
-  calque?: (taillePolice: number) => ComponentChildren
+  calque?: (taillePolice: number, brouillon: El | null) => ComponentChildren
 }
 
 type Geste =
@@ -154,7 +154,7 @@ export function Plan({ jardin, selection, onSelection, onElement, onClic, tracer
       {elements.map((e) => (
         <Element key={e.id} e={e} selectionne={e.id === selection} taillePolice={taillePolice} onPointerDown={(ev, mode) => debutElement(ev, e, mode)} />
       ))}
-      <g pointer-events={tracer ? 'none' : 'auto'}>{calque?.(taillePolice)}</g>
+      <g pointer-events={tracer ? 'none' : 'auto'}>{calque?.(taillePolice, brouillon)}</g>
       {elements.map((e) => <Etiquette key={e.id} e={e} taillePolice={taillePolice} />)}
       {trace && <rect x={trace.x} y={trace.y} width={trace.l} height={trace.h} fill="rgba(196,100,58,.2)" stroke="#C4643A" stroke-width={taillePolice / 6} />}
     </svg>

@@ -1,4 +1,5 @@
 import { signal } from '@preact/signals'
+import { redimensionnerJardin } from '../domain/plan'
 import type { Culture, Element, Graine, Jardin, Profil, Recolte, TacheManuelle } from '../domain/types'
 import * as db from '../store/db'
 
@@ -44,6 +45,15 @@ export async function sauverElement(e: Element) {
   const j = etat.jardin.value
   if (!j) return
   await sauverJardin({ ...j, elements: remplacer(j.elements, e) })
+}
+
+/** Nouvelles dimensions du terrain : éléments et cultures restent dedans. */
+export async function changerTailleJardin(largeurCm: number, hauteurCm: number) {
+  const j = etat.jardin.value
+  if (!j) return
+  const r = redimensionnerJardin(j, largeurCm, hauteurCm, etat.cultures.value)
+  for (const c of r.cultures) await sauverCulture(c)
+  await sauverJardin(r.jardin)
 }
 
 /** Supprime l'élément et ses cultures ; les récoltes sont conservées. */

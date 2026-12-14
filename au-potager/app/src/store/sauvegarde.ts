@@ -1,3 +1,4 @@
+import { LEGUMES } from '../domain/donnees'
 import type { Culture, Graine, Jardin, Profil, Recolte, TacheManuelle } from '../domain/types'
 import { MAGASINS, lireJardin, lireProfil, lister, ouvrir } from './db'
 
@@ -31,8 +32,26 @@ export async function exporter(): Promise<Blob> {
   return new Blob([JSON.stringify(s)], { type: 'application/json' })
 }
 
-const estObjet = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
-const listeAvecIds = (v: unknown) => Array.isArray(v) && v.every((x) => estObjet(x) && typeof x.id === 'string' && x.id !== '')
+type Objet = Record<string, unknown>
+const estObjet = (v: unknown): v is Objet => typeof v === 'object' && v !== null && !Array.isArray(v)
+const estTexte = (v: unknown): v is string => typeof v === 'string'
+const estNombre = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
+const estDate = (v: unknown) => estTexte(v) && /^\d{4}-\d{2}-\d{2}$/.test(v)
+const estMmJj = (v: unknown) => estTexte(v) && /^\d{2}-\d{2}$/.test(v)
+const ID_LEGUMES = new Set(LEGUMES.map((l) => l.id))
+
+const elementOk = (e: Objet) => estTexte(e.type) && estTexte(e.nom) && ['x', 'y', 'l', 'h'].every((k) => estNombre(e[k]))
+const cultureOk = (c: Objet) => estTexte(c.elementId) && (c.mode === 'unite' || c.mode === 'rang') && estNombre(c.x) && estNombre(c.y)
+  && estNombre(c.nbPlants) && estDate(c.debut) && (c.fin === null || estDate(c.fin)) && (c.l === undefined || estNombre(c.l)) && (c.h === undefined || estNombre(c.h))
+const recolteOk = (r: Objet) => estDate(r.date) && estNombre(r.kg) && r.kg > 0
+const graineOk = (g: Objet) => (g.peremption === null || estDate(g.peremption)) && ['variete', 'quantite', 'provenance'].every((k) => estTexte(g[k]))
+const tacheOk = (t: Objet) => estTexte(t.titre) && estDate(t.date) && (t.elementId === null || estTexte(t.elementId)) && typeof t.faite === 'boolean'
+const zoneOk = (z: unknown) => z === null || (estObjet(z) && estTexte(z.codePostal) && estTexte(z.departement) && estMmJj(z.derniereGelee) && estMmJj(z.premiereGelee))
+const profilOk = (p: unknown) => estObjet(p) && estNombre(p.foyer) && zoneOk(p.zone) && estObjet(p.prixPerso)
+  && Object.values(p.prixPerso).every(estNombre) && Array.isArray(p.tachesFaites) && p.tachesFaites.every(estTexte)
+
+const liste = (v: unknown, ok: (o: Objet) => boolean) => Array.isArray(v) && v.every((x) => estObjet(x) && estTexte(x.id) && x.id !== '' && ok(x))
+const legumesConnus = (...listes: unknown[]) => listes.every((l) => (l as Objet[]).every((x) => ID_LEGUMES.has(x.legumeId as string)))
 
 /** Contrôle le fichier sans toucher à la base. */
 export function verifierImport(texte: string): { ok: true; donnees: Sauvegarde } | { ok: false; erreur: string } {
@@ -43,12 +62,14 @@ export function verifierImport(texte: string): { ok: true; donnees: Sauvegarde }
     return { ok: false, erreur: PAS_NOUS }
   }
   if (!estObjet(d) || d.app !== 'au-potager') return { ok: false, erreur: PAS_NOUS }
-  if (typeof d.version !== 'number' || d.version > 1) return { ok: false, erreur: TROP_RECENT }
-  const jardinOk = d.jardin === null || (estObjet(d.jardin) && listeAvecIds(d.jardin.elements))
-  const listesOk = ['cultures', 'recoltes', 'graines', 'taches'].every((k) => listeAvecIds(d[k]))
-  const profilOk = estObjet(d.profil) && typeof d.profil.foyer === 'number'
-  if (!jardinOk || !listesOk || !profilOk) return { ok: false, erreur: PAS_NOUS }
-  return { ok: true, donnees: d as Sauvegarde }
+  if (estNombre(d.version) && d.version > 1) return { ok: false, erreur: TROP_RECENT }
+  if (d.version !== 1) return { ok: false, erreur: PAS_NOUS }
+  const jardinOk = d.jardin === null || (estObjet(d.jardin) && estTexte(d.jardin.id) && estNombre(d.jardin.largeurCm) && estNombre(d.jardin.hauteurCm) && liste(d.jardin.elements, elementOk))
+  const listesOk = liste(d.cultures, cultureOk) && liste(d.recoltes, recolteOk) && liste(d.graines, graineOk) && liste(d.taches, tacheOk)
+  if (!jardinOk || !listesOk || !profilOk(d.profil)) return { ok: false, erreur: PAS_NOUS }
+  // Un légume inconnu vient d'une version plus récente de la liste des légumes.
+  if (!legumesConnus(d.cultures, d.recoltes, d.graines)) return { ok: false, erreur: TROP_RECENT }
+  return { ok: true, donnees: d as unknown as Sauvegarde }
 }
 
 /** Remplace toutes les données en une seule transaction (tout ou rien). */

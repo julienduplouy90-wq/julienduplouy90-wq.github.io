@@ -1,9 +1,9 @@
 import { useState } from 'preact/hooks'
 import { conflits } from '../domain/associations'
 import { cultureActive } from '../domain/calendrier'
-import { aujourdhui, nouvelId } from '../domain/dates'
+import { anneeDuMois, aujourdhui, nouvelId } from '../domain/dates'
 import { legume } from '../domain/donnees'
-import { contraindre, culturesDe, elementSous, magnetiser, nbPlantsRang, ramenerCultures } from '../domain/plan'
+import { ajusterCultures, contraindre, culturesDe, elementSous, magnetiser, nbPlantsRang, ramenerCultures } from '../domain/plan'
 import type { Culture, Element, LegumeId, TypeElement } from '../domain/types'
 import { etat, sauverCulture, sauverElement, supprimerElement } from './etat'
 import { BarreOutils, TYPES } from './jardin/BarreOutils'
@@ -20,8 +20,9 @@ export async function enregistrerElement(e: Element) {
   const j = etat.jardin.value
   if (!j) return
   const propre = contraindre(e, j)
+  const ancien = j.elements.find((x) => x.id === e.id) ?? propre
   await sauverElement(propre)
-  for (const c of ramenerCultures(propre, etat.cultures.value)) await sauverCulture(c)
+  for (const c of ajusterCultures(ancien, propre, etat.cultures.value)) await sauverCulture(c)
 }
 
 /** Légume à placer, demandé depuis un autre écran (« À semer ce mois-ci »). */
@@ -31,7 +32,6 @@ export function demanderPlacement(id: LegumeId) { aPlacerDemande = id }
 export function Jardin() {
   const j = etat.jardin.value
   const today = aujourdhui()
-  const annee = Number(today.slice(0, 4))
   const [mois, setMois] = useState(Number(today.slice(5, 7)) - 1)
   const [selection, setSelection] = useState<string | null>(null)
   const [choix, setChoix] = useState(false)
@@ -40,6 +40,7 @@ export function Jardin() {
   const [message, setMessage] = useState('')
   if (!j) return null
 
+  const annee = anneeDuMois(mois, today)
   const mm = String(mois + 1).padStart(2, '0')
   const date = `${annee}-${mm}-15`
   const visibles = etat.cultures.value.filter((c) => cultureActive(c, date))
@@ -101,7 +102,7 @@ export function Jardin() {
     <main class="ecran">
       <p class="meta">Saison {annee} · {surface} m²</p>
       <h1 class="titre">Mon jardin</h1>
-      <SelecteurMois mois={mois} onMois={setMois} />
+      <SelecteurMois mois={mois} onMois={setMois} annee={(m) => anneeDuMois(m, today)} anneeCourante={Number(today.slice(0, 4))} />
       {lPlacer ? (
         <div class="bandeau">
           <span>{lPlacer.mode === 'unite' ? `Touche une planche pour placer : ${lPlacer.nom.toLowerCase()}.` : `Trace le rang de ${lPlacer.nom.toLowerCase()} sur une planche (ou touche-la).`}</span>
@@ -123,7 +124,7 @@ export function Jardin() {
         tracer={lPlacer?.mode === 'rang'}
         placement={!!lPlacer}
         onTrace={trace}
-        calque={(tp) => <Cultures cultures={visibles} date={date} enConflit={enConflit} taillePolice={tp} onOuvrir={(c) => setFiche(c.id)} />}
+        calque={(tp, brouillon) => <Cultures cultures={suivre(visibles, brouillon)} date={date} enConflit={enConflit} taillePolice={tp} onOuvrir={(c) => setFiche(c.id)} />}
       />
       {paires.length > 0 && (
         <div class="carte alerte-asso">
@@ -137,6 +138,14 @@ export function Jardin() {
       {ficheC && <FicheCulture c={ficheC} onFermer={() => setFiche(null)} />}
     </main>
   )
+}
+
+/** Pendant un glisser, les cultures de l'élément suivent son aperçu. */
+function suivre(cultures: Culture[], brouillon: Element | null): Culture[] {
+  const ancien = brouillon && etat.jardin.value?.elements.find((e) => e.id === brouillon.id)
+  if (!brouillon || !ancien) return cultures
+  const bougees = new Map(ajusterCultures(ancien, brouillon, cultures).map((c) => [c.id, c]))
+  return cultures.map((c) => bougees.get(c.id) ?? c)
 }
 
 function PanneauElement({ e, onFermer }: { e: Element; onFermer: () => void }) {

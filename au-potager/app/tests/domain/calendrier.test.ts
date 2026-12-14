@@ -24,6 +24,14 @@ describe('calendrier', () => {
     expect(cultureActive(c, '2027-04-30')).toBe(false)
     expect(cultureActive(c, '2027-07-15')).toBe(true)
     expect(cultureActive(c, '2027-10-01')).toBe(false)
-    expect(cultureActive({ ...c, fin: null }, '2028-01-01')).toBe(true)
+    expect(cultureActive({ ...c, fin: null }, '2027-09-15')).toBe(true)
+  })
+  it('considère une culture jamais terminée comme finie deux mois après la récolte prévue', () => {
+    const c = culture({ legumeId: 'tomate', debut: '2026-05-01', fin: null })
+    expect(cultureActive(c, '2026-09-20')).toBe(true)
+    expect(cultureActive(c, '2027-04-01')).toBe(false)
+  })
+  it('garde un fraisier en place tant qu\'il n\'est pas terminé', () => {
+    expect(cultureActive(culture({ legumeId: 'fraisier', debut: '2026-04-01', fin: null }), '2029-06-01')).toBe(true)
   })
 })

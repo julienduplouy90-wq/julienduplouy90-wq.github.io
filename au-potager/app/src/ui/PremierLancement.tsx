@@ -3,12 +3,9 @@ import { nouvelId } from '../domain/dates'
 import { zoneDepuisCodePostal } from '../domain/zone'
 import { demanderPersistance } from '../store/db'
 import { majProfil, sauverJardin } from './etat'
+import { ERREUR_DIMENSIONS, lireMetres } from './format'
 import { aller } from './navigation'
 
-const metres = (s: string) => {
-  const v = Number(s.replace(',', '.'))
-  return Number.isFinite(v) && v >= 1 && v <= 200 ? Math.round(v * 100) : null
-}
 
 export function PremierLancement() {
   const [cp, setCp] = useState('')
@@ -20,9 +17,9 @@ export function PremierLancement() {
   async function valider(dessiner: boolean) {
     const z = zoneDepuisCodePostal(cp)
     if (!z.ok) return setErreur(z.erreur)
-    const l = dessiner ? metres(larg) : 1000
-    const h = dessiner ? metres(long) : 500
-    if (!l || !h) return setErreur('Indique des dimensions entre 1 et 200 mètres.')
+    const l = dessiner ? lireMetres(larg) : 1000
+    const h = dessiner ? lireMetres(long) : 500
+    if (!l || !h) return setErreur(ERREUR_DIMENSIONS)
     const n = Math.min(10, Math.max(1, Math.round(Number(foyer)) || 2))
     await sauverJardin({ id: nouvelId(), largeurCm: l, hauteurCm: h, elements: [] })
     await majProfil({ zone: z.zone, foyer: n })
