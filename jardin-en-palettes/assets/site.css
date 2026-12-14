@@ -127,6 +127,7 @@ main .plan .tips p{border-left-color:var(--acc)}
   main .plan .hero .scroll>svg,main .plan .hero .sheet svg{min-width:0}
   main .plan .keys{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   main .plan .keys li{padding:10px 12px}
+  main .plan .keys b{white-space:normal;font-size:clamp(16px,5.2vw,22px)}
   main .plan .sheet{border-radius:14px;padding:10px 8px 8px}
 }
 main .plan .sheet>details.sec,main .plan .sheet>details.sec:last-child{border:0}
