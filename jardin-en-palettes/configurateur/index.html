@@ -24,10 +24,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../assets/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261214g">
+<link rel="stylesheet" href="../assets/site.css?v=20261214h">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Configurateur de jardinière en palettes", "applicationCategory": "DesignApplication", "operatingSystem": "Navigateur web", "inLanguage": "fr-FR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Calcule la liste des pièces, le plan de découpe, la quincaillerie et vérifie si un stock de planches de palette suffit pour une jardinière aux dimensions choisies."}]}</script>
-<script src="../assets/site.js?v=20261214g" defer></script>
-<script src="../assets/configurateur.js?v=20261214g" defer></script>
+<script src="../assets/site.js?v=20261214h" defer></script>
+<script src="../assets/configurateur.js?v=20261214h" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -152,7 +152,7 @@ ol.steps{padding-left:1.4em;margin:0}ol.steps li{margin-bottom:10px}
   .panel{padding:16px;border-radius:12px}
   .dim{grid-template-columns:5.4em minmax(0,1fr) 5em;gap:8px}
   .opts{grid-template-columns:minmax(0,1fr)}
-  .srow{grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);padding-bottom:8px}.srow .nm{grid-column:1/4;grid-row:1}.srow .x{grid-column:4;grid-row:1;justify-self:end}.srow.head{display:none}
+  .srow{grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);padding-bottom:8px}.srow .nm{grid-column:1/4;grid-row:1}.srow .x{grid-column:4;grid-row:1;justify-self:end}.srow .f{grid-column:span 2}.srow.head{display:none}
   .f span{display:block;font-size:12px;color:var(--mut);line-height:1.2;margin-bottom:2px}
   .views,.desk{display:none!important}
   .pal{flex-wrap:wrap;gap:8px 14px}
@@ -210,7 +210,7 @@ ol.steps{padding-left:1.4em;margin:0}ol.steps li{margin-bottom:10px}
         <p class="small" id="palCustom" hidden>Tu utilises tes propres planches (réglées plus bas). <button type="button" class="chip" id="palBack">Revenir aux palettes Europe</button></p>
         <details class="more" id="stockBox"><summary>Mes planches ont d'autres dimensions</summary>
           <p class="small" style="margin-top:0">Une palette Europe donne 8 planches de 120 cm (4 larges, 4 étroites), 3 traverses de 80 cm et 9 dés. Si les tiennes sont différentes, corrige les mesures (en millimètres).</p>
-          <div class="srow head"><span>Nom</span><span>Long.</span><span>Larg.</span><span>Ép.</span><span>Nombre</span><span></span></div>
+          <div class="srow head"><span>Nom</span><span>Longueur (mm)</span><span>Largeur (mm)</span><span>Épaisseur (mm)</span><span>Nombre</span><span></span></div>
           <div id="stock"></div>
           <button class="btn alt" id="addGrp" type="button">+ Ajouter des planches</button>
         </details>

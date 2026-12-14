@@ -259,7 +259,7 @@ function drawAll(){
 /* ---------- interface ---------- */
 function stockUI(){
   const F=(lab,i,k,val,min,aria)=>`<label class="f"><span>${lab}</span><input type="number" id="s${i}${k}" data-i="${i}" data-k="${k}" value="${esc(val)}" min="${min}" aria-label="${aria}"></label>`;
-  $('#stock').innerHTML=st.stock.map((g,i)=>`<div class="srow"><input class="nm" type="text" id="s${i}n" data-i="${i}" data-k="n" value="${esc(g.n)}" aria-label="Nom du groupe">${F('Long.',i,'l',g.l,isDe(g)?50:100,'Longueur mm')}${F('Larg.',i,'w',g.w,20,'Largeur mm')}${F('Ép.',i,'t',g.t,8,'Épaisseur mm')}${F('Nombre',i,'q',g.q,0,'Nombre')}<button class="x" type="button" data-del="${i}" aria-label="Supprimer le groupe">×</button></div>`).join('')||'<p class="small">Aucune planche pour l\'instant.</p>';
+  $('#stock').innerHTML=st.stock.map((g,i)=>`<div class="srow"><input class="nm" type="text" id="s${i}n" data-i="${i}" data-k="n" value="${esc(g.n)}" aria-label="Nom du groupe">${F('Longueur (mm)',i,'l',g.l,isDe(g)?50:100,'Longueur en mm')}${F('Largeur (mm)',i,'w',g.w,20,'Largeur en mm')}${F('Épaisseur (mm)',i,'t',g.t,8,'Épaisseur en mm')}${F('Nombre',i,'q',g.q,0,'Nombre')}<button class="x" type="button" data-del="${i}" aria-label="Supprimer le groupe">×</button></div>`).join('')||'<p class="small">Aucune planche pour l\'instant.</p>';
 }
 function wwUI(){const ws=plankWidths();$('#oWW').innerHTML=`<option value="auto">Automatique : le moins de refente</option>`+ws.map(w=>`<option value="${w}">Seulement ${w} mm de large</option>`).join('');$('#oWW').value=ws.includes(+st.ww)?String(st.ww):'auto'}
 function syncDims(){['L','W','H'].forEach(k=>{$('#r'+k).value=st[k]/10;$('#n'+k).value=st[k]/10});$('#oGap').value=st.gap;$('#oKerf').value=st.kerf;$('#oLoss').value=st.loss;document.querySelectorAll('#pose [data-pose]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pose===st.pose)));$('#oTrim').value=st.trim;$('#oGap').disabled=st.pose!=='terrasse'}
@@ -592,7 +592,11 @@ function draw3D(){
     return o};
   const depth=it=>{const [x0,x1,y0,y1,z0,z1]=it.b;return S2((x0+x1)/2,(y0+y1)/2,(z0+z1)/2)[2]};
   let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-  if(fin){const s=M.soil;items.push({soil:true,b:[s.x0,s.x1,s.y0,s.y1,s.z-2,s.z]});
+  if(fin){const s=M.soil;
+    /* bac rempli : les pièces entièrement sous la terre (fond, tasseaux) ne se voient plus */
+    for(let k=items.length-1;k>=0;k--){const [x0,x1,y0,y1,z0,z1]=items[k].b,mx=(x0+x1)/2,my=(y0+y1)/2;
+      if(z0>1&&z1<=s.z+1&&mx>s.x0&&mx<s.x1&&my>s.y0&&my<s.y1)items.splice(k,1)}
+    items.push({soil:true,b:[s.x0,s.x1,s.y0,s.y1,s.z-2,s.z]});
     const nx=Math.max(2,Math.round((s.x1-s.x0)/300)),ny=Math.max(1,Math.round((s.y1-s.y0)/280));
     for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const back=ny>1?j===ny-1:i%2===0;
       items.push({plant:true,kind:back?'tom':(i+j)%2?'sal':'herb',h:back?300+rnd()*120:90+rnd()*40,b:[s.x0+(i+.5)*(s.x1-s.x0)/nx+(rnd()-.5)*60,0,s.y0+(j+.5)*(s.y1-s.y0)/ny+(rnd()-.5)*40,0,s.z,s.z]})}}
