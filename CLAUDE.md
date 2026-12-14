@@ -16,6 +16,7 @@ Ce n'est pas une application unique : c'est un **conteneur de sites statiques** 
 | `paysage/` | Landing page de l'offre d'abonnement paysagistes (HTML/CSS/JS sans build). Branding centralisé dans `assets/js/config.js` ; voir `paysage/README.md` | Ce dossier |
 | `devis/` | Générateur de devis 100 % navigateur (localStorage, jsPDF vendored dans `vendor/`) ; bibliothèque de prix `PRESTATIONS` en tête de `app.js` | Ce dossier |
 | `simulateur/` | Simulateur de prix paysagiste ; `fiche.php` reçoit les fiches artisans : CSV rangé hors de `public_html` (dossier `donnees-simulateur/`, repli `simulateur/prive/`), lu par le Google Sheet via `fiche.php?export=<clé>` ; la clé est générée sur le serveur et ne doit jamais être commitée | Ce dossier |
+| `au-potager/` | App de gestion de potager (PWA Preact + TypeScript, Vite, données locales IndexedDB). Source dans `app/` (`npm test`, `npm run e2e`, `npm run images`, `npm run build`), images fournies dans `images/source/`, mise en ligne par `deploy-hostinger.mjs`. Conception : `docs/superpowers/specs/2026-12-14-au-potager-design.md` | Ce dossier |
 | `simulateur-*.zip` | Archives de `simulateur/` pour upload Hostinger : les fichiers (dont `.htaccess`) **à la racine du zip** (pas de dossier parent) | Régénérer depuis `simulateur/` à chaque changement, en nouvelle version |
 
 ## template-paysagiste
