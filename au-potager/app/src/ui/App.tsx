@@ -1,6 +1,7 @@
 import { useEffect } from 'preact/hooks'
 import { Aujourdhui } from './Aujourdhui'
 import { charger, etat } from './etat'
+import { chargerManifeste } from './images'
 import { Graines } from './Graines'
 import { Jardin } from './Jardin'
 import { onglet } from './navigation'
@@ -11,7 +12,7 @@ import { Recoltes } from './Recoltes'
 import './theme.css'
 
 export function App() {
-  useEffect(() => { void charger() }, [])
+  useEffect(() => { void charger(); void chargerManifeste() }, [])
   if (!etat.pret.value) return null
   if (!etat.profil.value.zone) return <PremierLancement />
   const o = onglet.value

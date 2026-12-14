@@ -39,3 +39,8 @@ button { cursor: pointer; background: none; border: 0 }
 .vide { text-align: center; color: var(--gris); padding: 24px 8px }
 .modale { position: fixed; inset: 0; background: rgba(30, 39, 29, .35); display: flex; align-items: flex-end; justify-content: center; z-index: 20 }
 .modale > div { background: var(--papier); width: 100%; max-width: 640px; border-radius: 20px 20px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); max-height: 90dvh; overflow: auto }
+.outils { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 10px; scrollbar-width: none }
+.puce { flex: none; font-size: 12px; border: 1px solid var(--trait); background: #fff; border-radius: 999px; padding: 6px 11px; white-space: nowrap }
+.puce.on { background: var(--encre); color: #fff; border-color: var(--encre) }
+.plan { display: block; width: 100%; max-height: 62dvh; border-radius: 16px; background: #E9E5DB; user-select: none; -webkit-user-select: none }
+.poignee { cursor: nwse-resize }
