@@ -1,4 +1,8 @@
+import { TAILLES_STANDARD } from '../../domain/presets'
 import type { TypeElement } from '../../domain/types'
+
+export type Taille = { l: number; h: number; hauteurCm?: number }
+const m = (cm: number) => String(cm / 100).replace('.', ',')
 
 /** Catalogue des structures : nom par défaut, libellé, taille de départ (cm). */
 export const TYPES: { type: TypeElement; nom: string; libelle: string; detail: string; l: number; h: number }[] = [
@@ -11,20 +15,26 @@ export const TYPES: { type: TypeElement; nom: string; libelle: string; detail: s
   { type: 'pelouse', nom: 'Pelouse', libelle: 'Pelouse', detail: '3 × 3 m', l: 300, h: 300 },
 ]
 
-export function AjoutStructure({ onAjouter, onFermer }: { onAjouter: (t: TypeElement) => void; onFermer: () => void }) {
+/** Catalogue en tailles standard : un toucher pose la structure à la première place libre. */
+export function AjoutStructure({ onAjouter, onFermer }: { onAjouter: (t: TypeElement, taille: Taille) => void; onFermer: () => void }) {
   return (
     <div class="modale" onClick={onFermer}>
       <div role="dialog" aria-label="Ajouter une structure" onClick={(e) => e.stopPropagation()}>
         <h2 class="titre">Ajouter une structure</h2>
-        <p class="aide">Elle apparaît au centre du plan : fais-la glisser à sa place, puis ajuste sa taille.</p>
-        <div class="catalogue">
-          {TYPES.map((t) => (
-            <button key={t.type} class="choix" onClick={() => onAjouter(t.type)}>
-              <span class="choix-titre">{t.libelle}</span>
-              <span class="choix-desc">{t.detail}</span>
-            </button>
-          ))}
-        </div>
+        <p class="aide">Elle se pose à la première place libre, avec un passe-pied de 40 cm. Tu pourras la déplacer ensuite.</p>
+        {TYPES.filter((t) => t.type !== 'pelouse').map((t) => (
+          <div key={t.type} class="groupe-catalogue">
+            <p class="sous-titre">{t.libelle}</p>
+            <div class="catalogue">
+              {TAILLES_STANDARD[t.type].map((x) => (
+                <button key={x.libelle} class="choix" onClick={() => onAjouter(t.type, x)}>
+                  <span class="choix-titre">{x.libelle}</span>
+                  <span class="choix-desc">{m(x.l)} × {m(x.h)} m{x.hauteurCm ? `, ${x.hauteurCm} cm de haut` : ''}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
         <button class="bouton plein discret" onClick={onFermer}>Fermer</button>
       </div>
     </div>

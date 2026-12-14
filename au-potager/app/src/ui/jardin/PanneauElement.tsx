@@ -3,6 +3,7 @@ import { aujourdhui, nouvelId } from '../../domain/dates'
 import { legume } from '../../domain/donnees'
 import { HAUTEUR_BAC_MAX, HAUTEUR_BAC_MIN, materiauxBac } from '../../domain/palette'
 import { culturesDe } from '../../domain/plan'
+import { TAILLES_STANDARD } from '../../domain/presets'
 import { hauteurBac } from '../../domain/recap'
 import type { Element } from '../../domain/types'
 import { etat, supprimerElement } from '../etat'
@@ -15,7 +16,20 @@ interface Props {
   onFermer: () => void
   /** Ouvre le choix d'un légume à placer. */
   onPlacer: () => void
+  /** Ouvre la fiche d'une culture de l'élément. */
+  onOuvrirCulture?: (id: string) => void
+  /** Quart de tour de l'élément et de ses cultures. */
+  onPivoter: () => void
 }
+
+/** Petits déplacements précis, plus sûrs au doigt qu'un glisser. */
+const PAS = 10
+const FLECHES = [
+  { nom: 'Déplacer à gauche', dx: -PAS, dy: 0, d: 'M15 5l-7 7 7 7' },
+  { nom: 'Déplacer vers le haut', dx: 0, dy: -PAS, d: 'M5 15l7-7 7 7' },
+  { nom: 'Déplacer vers le bas', dx: 0, dy: PAS, d: 'M5 9l7 7 7-7' },
+  { nom: 'Déplacer à droite', dx: PAS, dy: 0, d: 'M9 5l7 7-7 7' },
+]
 
 const dim = (cm: number) => String(cm / 100).replace('.', ',')
 const lireM = (s: string) => {
@@ -24,7 +38,7 @@ const lireM = (s: string) => {
 }
 
 /** Réglages de l'élément sélectionné, en feuille ancrée en bas de l'écran : le plan reste visible au-dessus. */
-export function PanneauElement({ e, onModifier, onFermer, onPlacer }: Props) {
+export function PanneauElement({ e, onModifier, onFermer, onPlacer, onOuvrirCulture, onPivoter }: Props) {
   const toutes = culturesDe(e.id, etat.cultures.value)
   const today = aujourdhui()
   const enPlace = toutes.filter((c) => cultureActive(c, today))
@@ -65,7 +79,31 @@ export function PanneauElement({ e, onModifier, onFermer, onPlacer }: Props) {
               onChange={(ev) => { const v = Math.round(Number(ev.currentTarget.value)); onModifier({ ...e, hauteurCm: Math.min(HAUTEUR_BAC_MAX, Math.max(HAUTEUR_BAC_MIN, Number.isFinite(v) ? v : hauteurBac(e))) }) }} /></label>
           )}
         </div>
-        <p class="aide">Mesures extérieures. Glisse l'élément pour le déplacer, ou le rond orange pour changer sa taille.</p>
+        {TAILLES_STANDARD[e.type].length > 0 && (
+          <div class="tailles" role="group" aria-label="Tailles standard">
+            {TAILLES_STANDARD[e.type].map((t) => {
+              const actif = t.l === e.l && t.h === e.h && (!t.hauteurCm || t.hauteurCm === hauteurBac(e))
+              return (
+                <button key={t.libelle} class={`puce${actif ? ' on' : ''}`} aria-pressed={actif}
+                  onClick={() => onModifier({ ...e, l: t.l, h: t.h, ...(t.hauteurCm ? { hauteurCm: t.hauteurCm } : {}) })}>
+                  {t.libelle} · {dim(t.l)} × {dim(t.h)}
+                </button>
+              )
+            })}
+          </div>
+        )}
+        <div class="deplacer">
+          <span class="aide">Déplacer de 10 cm</span>
+          <div class="fleches">
+            {FLECHES.map((f) => (
+              <button key={f.nom} class="fleche" aria-label={f.nom} onClick={() => onModifier({ ...e, x: e.x + f.dx, y: e.y + f.dy })}>
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d={f.d} fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+            ))}
+            <button class="puce" onClick={onPivoter}>Pivoter</button>
+          </div>
+        </div>
+        <p class="aide">Mesures extérieures. Tu peux aussi faire glisser l'élément sur le plan, ou son rond orange pour changer sa taille.</p>
       </details>
 
       {cultivable && (
@@ -73,7 +111,7 @@ export function PanneauElement({ e, onModifier, onFermer, onPlacer }: Props) {
           <summary>Cultures en place ({enPlace.length})</summary>
           {enPlace.length === 0 && <p class="aide">Rien en place pour l'instant.</p>}
           {enPlace.map((c) => (
-            <p class="ligne" key={c.id}><span>{legume(c.legumeId).nom}</span><span class="aide">{c.nbPlants} plant{c.nbPlants > 1 ? 's' : ''}</span></p>
+            <button class="ligne lien-culture" key={c.id} onClick={() => onOuvrirCulture?.(c.id)}><span>{legume(c.legumeId).nom}</span><span class="aide">{c.nbPlants} plant{c.nbPlants > 1 ? 's' : ''}</span></button>
           ))}
           <button class="bouton plein vert" onClick={onPlacer}>Placer un légume</button>
         </details>

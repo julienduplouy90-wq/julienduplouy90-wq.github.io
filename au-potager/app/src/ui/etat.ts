@@ -66,6 +66,17 @@ export async function supprimerElement(id: string) {
 
 export async function sauverCulture(c: Culture) { await db.enregistrer('cultures', c); etat.cultures.value = remplacer(etat.cultures.value, c) }
 export async function supprimerCulture(id: string) { await db.supprimer('cultures', id); etat.cultures.value = sans(etat.cultures.value, id) }
+/** Enregistre plusieurs cultures d'un coup : une seule mise à jour de l'écran. */
+export async function sauverCultures(cs: Culture[]) {
+  await Promise.all(cs.map((c) => db.enregistrer('cultures', c)))
+  const ids = new Set(cs.map((c) => c.id))
+  etat.cultures.value = [...etat.cultures.value.filter((c) => !ids.has(c.id)), ...cs]
+}
+export async function supprimerCultures(ids: string[]) {
+  await Promise.all(ids.map((id) => db.supprimer('cultures', id)))
+  const s = new Set(ids)
+  etat.cultures.value = etat.cultures.value.filter((c) => !s.has(c.id))
+}
 export async function sauverRecolte(r: Recolte) { await db.enregistrer('recoltes', r); etat.recoltes.value = remplacer(etat.recoltes.value, r) }
 export async function supprimerRecolte(id: string) { await db.supprimer('recoltes', id); etat.recoltes.value = sans(etat.recoltes.value, id) }
 export async function sauverGraine(g: Graine) { await db.enregistrer('graines', g); etat.graines.value = remplacer(etat.graines.value, g) }

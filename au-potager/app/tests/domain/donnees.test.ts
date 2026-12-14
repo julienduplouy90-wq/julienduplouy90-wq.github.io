@@ -59,4 +59,7 @@ describe('associations', () => {
     expect(effet('tomate', 'basilic')).toBe('bonne')
     expect(effet('haricot', 'oignon')).toBe('mauvaise')
   })
+  it('donne un écart entre rangs plus grand que l\'écart sur le rang pour les semis en ligne', () => {
+    for (const l of LEGUMES.filter((x) => x.mode === 'rang')) expect((l.entreRangsCm ?? 0) > l.espacementCm, l.id).toBe(true)
+  })
 })

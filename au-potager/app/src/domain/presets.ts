@@ -58,3 +58,24 @@ export function creerJardin(id: Modele['id'], largeurCm?: number, hauteurCm?: nu
     elements: m.elements.map((e) => ({ ...e, id: nouvelId() })),
   }
 }
+
+/** Tailles courantes par type de structure (cm), proposées en un geste dans le catalogue et les réglages. */
+export const TAILLES_STANDARD: Record<Element['type'], { libelle: string; l: number; h: number; hauteurCm?: number }[]> = {
+  bac: [
+    { libelle: 'Rehausse de palette', l: 120, h: 80, hauteurCm: 40 },
+    { libelle: 'Carré potager', l: 120, h: 120, hauteurCm: 40 },
+    { libelle: 'Demi-palette', l: 80, h: 60, hauteurCm: 40 },
+    { libelle: 'Bac long', l: 200, h: 80, hauteurCm: 40 },
+    { libelle: 'Bac surélevé', l: 120, h: 80, hauteurCm: 80 },
+  ],
+  planche: [
+    { libelle: 'Planche courte', l: 120, h: 300 },
+    { libelle: 'Planche longue', l: 120, h: 500 },
+    { libelle: 'Planche étroite', l: 80, h: 200 },
+  ],
+  serre: [{ libelle: 'Petite serre', l: 300, h: 200 }, { libelle: 'Tunnel', l: 400, h: 300 }],
+  allee: [{ libelle: 'Passe-pied', l: 300, h: 40 }, { libelle: 'Allée brouette', l: 300, h: 80 }],
+  composteur: [{ libelle: 'Composteur 1 m³', l: 100, h: 100 }, { libelle: 'Double bac', l: 200, h: 100 }],
+  recuperateur: [{ libelle: '300 L', l: 60, h: 60 }, { libelle: '1 000 L (cuve IBC)', l: 120, h: 100 }],
+  pelouse: [{ libelle: 'Pelouse', l: 300, h: 300 }],
+}

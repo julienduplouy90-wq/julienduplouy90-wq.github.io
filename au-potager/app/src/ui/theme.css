@@ -108,7 +108,7 @@ button { cursor: pointer; background: none; border: 0 }
 .actions { display: flex; gap: 8px; flex-wrap: wrap }
 .actions .bouton { flex: 1; white-space: nowrap }
 .chiffre { font-family: var(--serif); font-size: 22px; margin: 4px 0 }
-.catalogue { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px }
+.catalogue { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px }
 .choix { text-align: left; border: 1px solid var(--trait); background: #fff; border-radius: 14px; padding: 12px; display: grid; gap: 2px }
 .choix-titre { font-weight: 600; font-size: 14px }
 .choix-desc { font-size: 12px; color: var(--gris) }
@@ -138,3 +138,25 @@ a.lien { text-decoration: none }
 }
 .demarrer { background: var(--feuille-clair); border-radius: 12px; padding: 12px; font-size: 14px }
 .demarrer .bouton { margin-top: 10px }
+
+/* Placement des cultures et réglages au doigt */
+.bandeau.placement { flex-direction: column; align-items: stretch; gap: 8px }
+.bandeau.placement p { margin: 0 }
+.bandeau.placement p.erreur { color: var(--rouge) }
+.bandeau-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.bandeau-actions .puce { font-size: 13px; padding: 8px 12px }
+.bandeau-actions .puce.on { color: #fff }
+.bascule { display: inline-flex; border: 1px solid var(--trait); border-radius: 999px; background: #fff; overflow: hidden; margin-right: auto }
+.bascule button { padding: 8px 12px; font-size: 13px; color: var(--encre); font-weight: 600 }
+.bascule button[aria-pressed="true"] { background: var(--terracotta); color: #fff }
+.tailles { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px }
+.tailles .puce { font-size: 12px; padding: 8px 11px }
+.deplacer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 0 }
+.fleches { display: flex; gap: 6px; align-items: center }
+.fleche { width: 40px; height: 40px; border: 1px solid var(--trait); border-radius: 10px; background: #fff; display: grid; place-items: center; color: var(--encre) }
+.fleche:active { background: var(--terracotta-clair) }
+.groupe-catalogue { margin-bottom: 10px }
+.bandeau.placement p { min-height: 2.8em }
+.bandeau.placement p.resultat { color: var(--feuille); font-weight: 600 }
+.bandeau-actions .puce:disabled { opacity: .45 }
+.lien-culture { width: 100%; text-align: left; background: none; border-width: 0 0 1px; color: inherit; font: inherit; font-size: 14px }

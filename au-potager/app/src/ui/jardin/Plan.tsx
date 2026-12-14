@@ -29,7 +29,8 @@ interface Props {
 
 type Geste =
   | { type: 'element'; mode: 'deplacer' | 'redimensionner'; depart: { x: number; y: number }; origine: El; bouge: boolean }
-  | { type: 'vue'; depart: { x: number; y: number }; vue: Vue; bouge: boolean }
+  /** `cible` : élément non sélectionné touché ; un toucher sans glisser le sélectionne, un glisser déplace la vue. */
+  | { type: 'vue'; depart: { x: number; y: number }; vue: Vue; bouge: boolean; cible?: string }
   | { type: 'trace'; depart: { x: number; y: number } }
   | { type: 'pince'; distance: number; vue: Vue }
 
@@ -46,6 +47,7 @@ export function Plan({ jardin, selection, onSelection, onElement, onClic, tracer
   const geste = useRef<Geste | null>(null)
   const dernier = useRef<El | null>(null)
   const pointeurs = useRef(new Map<number, { x: number; y: number }>())
+  const cible = useRef<string | null>(null)
 
   // Vue d'ensemble à la demande, et quand le terrain change de taille : on ne perd jamais le jardin.
   useEffect(() => { setVue(ensemble()) }, [vueEnsemble, jardin.largeurCm, jardin.hauteurCm])
@@ -73,6 +75,8 @@ export function Plan({ jardin, selection, onSelection, onElement, onClic, tracer
 
   function debutElement(ev: PointerEvent, e: El, mode: 'deplacer' | 'redimensionner') {
     if (tracer || placement || lectureSeule) return
+    // Au doigt, un élément ne se déplace qu'une fois sélectionné : on évite de le bouger en voulant faire défiler la page.
+    if (e.id !== selection && mode === 'deplacer') { cible.current = e.id; return }
     ev.stopPropagation()
     capturer(ev)
     onSelection(e.id)
@@ -80,6 +84,8 @@ export function Plan({ jardin, selection, onSelection, onElement, onClic, tracer
   }
 
   function debutFond(ev: PointerEvent) {
+    const touche = cible.current
+    cible.current = null
     if (lectureSeule) return
     capturer(ev)
     pointeurs.current.set(ev.pointerId, { x: ev.clientX, y: ev.clientY })
@@ -88,7 +94,7 @@ export function Plan({ jardin, selection, onSelection, onElement, onClic, tracer
       geste.current = { type: 'pince', distance: Math.hypot(a.x - b.x, a.y - b.y), vue }
       return
     }
-    geste.current = tracer ? { type: 'trace', depart: enCm(ev) } : { type: 'vue', depart: { x: ev.clientX, y: ev.clientY }, vue, bouge: false }
+    geste.current = tracer ? { type: 'trace', depart: enCm(ev) } : { type: 'vue', depart: { x: ev.clientX, y: ev.clientY }, vue, bouge: false, cible: touche ?? undefined }
   }
 
   function bouger(ev: PointerEvent) {
@@ -131,6 +137,8 @@ export function Plan({ jardin, selection, onSelection, onElement, onClic, tracer
       if (g.bouge && dernier.current) onElement(dernier.current)
       dernier.current = null
       setBrouillon(null)
+    } else if (g.type === 'vue' && !g.bouge && g.cible) {
+      onSelection(g.cible)
     } else if (g.type === 'vue' && !g.bouge) {
       onSelection(null)
       const p = enCm(ev)
@@ -181,7 +189,7 @@ export function Plan({ jardin, selection, onSelection, onElement, onClic, tracer
       {elements.map((e) => (
         <Element key={e.id} e={e} selectionne={e.id === selection} taillePolice={taillePolice} onPointerDown={(ev, mode) => debutElement(ev, e, mode)} />
       ))}
-      <g pointer-events={tracer ? 'none' : 'auto'}>{calque?.(taillePolice, brouillon)}</g>
+      <g pointer-events={tracer || placement ? 'none' : 'auto'}>{calque?.(taillePolice, brouillon)}</g>
       {elements.map((e) => <Etiquette key={e.id} e={e} taillePolice={taillePolice} />)}
       {trace && <rect x={trace.x} y={trace.y} width={trace.l} height={trace.h} fill="rgba(196,100,58,.2)" stroke="#C4643A" stroke-width={taillePolice / 6} />}
     </svg>

@@ -62,6 +62,11 @@ describe('cultures sur le plan', () => {
     await sauverCulture(culture({ legumeId: 'tomate', id: 't1', debut: `${A}-05-01` }))
     const { container } = render(<Jardin />)
     fireEvent.click(screen.getByRole('button', { name: 'Juillet' }))
+    // Premier toucher : l'élément est sélectionné (un bac plein de plants reste facile à attraper au doigt).
+    fireEvent.click(container.querySelector('[data-culture]')!)
+    expect(screen.getByRole('region', { name: 'Réglages de Planche 1' })).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'Tomate' })).toBeNull()
+    // Second toucher : la fiche du plant.
     fireEvent.click(container.querySelector('[data-culture]')!)
     expect(screen.getByRole('heading', { name: 'Tomate' })).toBeTruthy()
     const fiche = within(screen.getByRole('dialog'))

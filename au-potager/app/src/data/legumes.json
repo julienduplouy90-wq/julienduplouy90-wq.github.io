@@ -79,6 +79,7 @@
  },
  {
   "id": "radis",
+  "entreRangsCm": 15,
   "nom": "Radis",
   "mode": "rang",
   "espacementCm": 5,
@@ -100,6 +101,7 @@
  },
  {
   "id": "carotte",
+  "entreRangsCm": 25,
   "nom": "Carotte",
   "mode": "rang",
   "espacementCm": 5,
@@ -121,6 +123,7 @@
  },
  {
   "id": "haricot",
+  "entreRangsCm": 40,
   "nom": "Haricot vert",
   "mode": "rang",
   "espacementCm": 10,
@@ -142,6 +145,7 @@
  },
  {
   "id": "petitpois",
+  "entreRangsCm": 40,
   "nom": "Petit pois",
   "mode": "rang",
   "espacementCm": 5,
@@ -265,6 +269,7 @@
  },
  {
   "id": "poireau",
+  "entreRangsCm": 30,
   "nom": "Poireau",
   "mode": "rang",
   "espacementCm": 15,
@@ -289,6 +294,7 @@
  },
  {
   "id": "oignon",
+  "entreRangsCm": 25,
   "nom": "Oignon",
   "mode": "rang",
   "espacementCm": 10,
@@ -313,6 +319,7 @@
  },
  {
   "id": "ail",
+  "entreRangsCm": 25,
   "nom": "Ail",
   "mode": "rang",
   "espacementCm": 10,
@@ -334,6 +341,7 @@
  },
  {
   "id": "echalote",
+  "entreRangsCm": 25,
   "nom": "Échalote",
   "mode": "rang",
   "espacementCm": 15,
@@ -376,6 +384,7 @@
  },
  {
   "id": "betterave",
+  "entreRangsCm": 30,
   "nom": "Betterave",
   "mode": "rang",
   "espacementCm": 10,
@@ -397,6 +406,7 @@
  },
  {
   "id": "epinard",
+  "entreRangsCm": 25,
   "nom": "Épinard",
   "mode": "rang",
   "espacementCm": 10,
@@ -560,6 +570,7 @@
  },
  {
   "id": "persil",
+  "entreRangsCm": 25,
   "nom": "Persil",
   "mode": "rang",
   "espacementCm": 15,
@@ -602,6 +613,7 @@
  },
  {
   "id": "navet",
+  "entreRangsCm": 25,
   "nom": "Navet",
   "mode": "rang",
   "espacementCm": 10,
@@ -626,6 +638,7 @@
  },
  {
   "id": "mache",
+  "entreRangsCm": 15,
   "nom": "Mâche",
   "mode": "rang",
   "espacementCm": 10,
@@ -647,6 +660,7 @@
  },
  {
   "id": "mais",
+  "entreRangsCm": 70,
   "nom": "Maïs",
   "mode": "rang",
   "espacementCm": 30,

@@ -39,11 +39,13 @@ export function Element({ e, selectionne, taillePolice, onPointerDown }: Props) 
   const poignee = taillePolice * 1.6
   return (
     <g transform={`translate(${e.x} ${e.y})`} class="element" data-id={e.id}>
-      <g style={{ touchAction: 'none' }} onPointerDown={(ev) => onPointerDown(ev as unknown as PointerEvent, 'deplacer')}>{forme}</g>
+      <g style={selectionne ? { touchAction: 'none' } : undefined} onPointerDown={(ev) => onPointerDown(ev as unknown as PointerEvent, 'deplacer')}>{forme}</g>
       {selectionne && (
         <>
           <rect width={e.l} height={e.h} fill="none" stroke="#C4643A" stroke-width={taillePolice / 6} stroke-dasharray={`${taillePolice / 2} ${taillePolice / 3}`} pointer-events="none" />
-          <circle cx={e.l} cy={e.h} r={poignee / 2} fill="#fff" stroke="#C4643A" stroke-width={taillePolice / 6} class="poignee" style={{ touchAction: 'none' }} onPointerDown={(ev) => onPointerDown(ev as unknown as PointerEvent, 'redimensionner')} />
+          {/* Zone de prise invisible, plus large que le rond : facile à attraper au doigt. */}
+          <circle cx={e.l} cy={e.h} r={poignee * 1.2} fill="transparent" style={{ touchAction: 'none' }} onPointerDown={(ev) => onPointerDown(ev as unknown as PointerEvent, 'redimensionner')} />
+          <circle cx={e.l} cy={e.h} r={poignee / 2} fill="#fff" stroke="#C4643A" stroke-width={taillePolice / 6} class="poignee" pointer-events="none" />
         </>
       )}
     </g>

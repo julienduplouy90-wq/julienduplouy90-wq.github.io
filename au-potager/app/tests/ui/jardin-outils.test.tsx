@@ -23,7 +23,7 @@ describe('outils du jardin', () => {
   it('regroupe les structures derrière un seul bouton', async () => {
     render(<Jardin />)
     fireEvent.click(screen.getByRole('button', { name: '+ Structure' }))
-    fireEvent.click(within(screen.getByRole('dialog', { name: 'Ajouter une structure' })).getByRole('button', { name: /Bac en palettes/ }))
+    fireEvent.click(within(screen.getByRole('dialog', { name: 'Ajouter une structure' })).getByRole('button', { name: /Rehausse de palette/ }))
     await waitFor(() => expect(etat.jardin.value?.elements.filter((e) => e.type === 'bac')).toHaveLength(2))
     expect(await screen.findByLabelText('Hauteur (cm)')).toBeTruthy()
   })

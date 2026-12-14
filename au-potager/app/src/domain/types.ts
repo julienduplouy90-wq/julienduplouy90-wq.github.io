@@ -10,6 +10,8 @@ export interface Legume {
   nom: string
   mode: ModePlacement
   espacementCm: number
+  /** Écart entre deux rangs (légumes semés en ligne) ; valeur indicative. */
+  entreRangsCm?: number
   sensibleGel: boolean
   /** Par rapport à la dernière gelée. */
   semisAbri: FenetreSemaines | null

@@ -10,15 +10,15 @@ test('parcours complet, puis hors connexion', async ({ page, context }) => {
   await page.getByRole('button', { name: 'Dessiner mon jardin' }).click()
 
   await page.getByRole('button', { name: '+ Structure' }).click()
-  await page.getByRole('button', { name: /Planche de culture/ }).click()
+  await page.getByRole('button', { name: /Planche courte/ }).click()
   await page.getByRole('button', { name: 'Fermer les réglages' }).click()
   await page.getByRole('button', { name: '+ Culture' }).click()
   await page.getByRole('button', { name: 'Tomate' }).click()
+  await page.getByRole('button', { name: 'Un par un' }).click()
   const pl = (await page.locator('.element').first().boundingBox())!
   await page.mouse.click(pl.x + pl.width / 2, pl.y + pl.height / 3)
-  await expect(page.getByRole('dialog', { name: 'Tomate' })).toBeVisible()
-  await page.getByRole('button', { name: 'Fermer' }).click()
   await expect(page.locator('[data-culture]')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Terminé' }).click()
 
   await page.getByRole('button', { name: 'Récoltes' }).click()
   await page.getByRole('button', { name: '+ Noter une récolte' }).click()
