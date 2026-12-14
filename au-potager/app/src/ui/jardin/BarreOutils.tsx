@@ -12,7 +12,7 @@ export const TYPES: { type: TypeElement; nom: string; l: number; h: number }[] =
 
 export function BarreOutils({ onAjouter }: { onAjouter: (t: TypeElement) => void }) {
   return (
-    <div class="outils" role="toolbar" aria-label="Ajouter un élément">
+    <div class="outils-int" role="toolbar" aria-label="Ajouter un élément">
       {TYPES.map((t) => (
         <button key={t.type} class="puce" onClick={() => onAjouter(t.type)}>+ {t.nom}</button>
       ))}

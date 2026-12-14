@@ -44,3 +44,10 @@ button { cursor: pointer; background: none; border: 0 }
 .puce.on { background: var(--encre); color: #fff; border-color: var(--encre) }
 .plan { display: block; width: 100%; max-height: 62dvh; border-radius: 16px; background: #E9E5DB; user-select: none; -webkit-user-select: none }
 .poignee { cursor: nwse-resize }
+.outils-int { display: contents }
+.bandeau { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--terracotta-clair); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 10px }
+.bandeau button { color: var(--terracotta); font-weight: 700 }
+.alerte-asso p { color: var(--rouge); font-size: 13px; padding: 2px 0 }
+.culture { cursor: pointer }
+.grille-legumes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px }
+.grille-legumes .puce { font-size: 14px; padding: 8px 12px }

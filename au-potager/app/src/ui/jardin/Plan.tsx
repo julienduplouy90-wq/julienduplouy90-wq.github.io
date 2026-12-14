@@ -16,9 +16,11 @@ interface Props {
   onClic?: (x: number, y: number) => void
   /** Si vrai, glisser sur le plan trace un rectangle au lieu de déplacer la vue. */
   tracer?: boolean
+  /** Si vrai, les éléments ne se sélectionnent pas : le toucher sert à placer une culture. */
+  placement?: boolean
   onTrace?: (r: Rect) => void
   /** Calque des cultures, dessiné au-dessus des éléments. */
-  children?: ComponentChildren
+  calque?: (taillePolice: number) => ComponentChildren
 }
 
 type Geste =
@@ -29,7 +31,7 @@ type Geste =
 
 interface Vue { x: number; y: number; w: number }
 
-export function Plan({ jardin, selection, onSelection, onElement, onClic, tracer, onTrace, children }: Props) {
+export function Plan({ jardin, selection, onSelection, onElement, onClic, tracer, placement, onTrace, calque }: Props) {
   const svg = useRef<SVGSVGElement>(null)
   const marge = Math.max(jardin.largeurCm, jardin.hauteurCm) * 0.04
   const [vue, setVue] = useState<Vue>({ x: -marge, y: -marge, w: jardin.largeurCm + 2 * marge })
@@ -57,8 +59,8 @@ export function Plan({ jardin, selection, onSelection, onElement, onClic, tracer
   }
 
   function debutElement(ev: PointerEvent, e: El, mode: 'deplacer' | 'redimensionner') {
+    if (tracer || placement) return
     ev.stopPropagation()
-    if (tracer) return
     svg.current?.setPointerCapture(ev.pointerId)
     onSelection(e.id)
     geste.current = { type: 'element', mode, depart: enCm(ev), origine: e, bouge: false }
@@ -152,7 +154,7 @@ export function Plan({ jardin, selection, onSelection, onElement, onClic, tracer
       {elements.map((e) => (
         <Element key={e.id} e={e} selectionne={e.id === selection} taillePolice={taillePolice} onPointerDown={(ev, mode) => debutElement(ev, e, mode)} />
       ))}
-      <g pointer-events={tracer ? 'none' : 'auto'}>{children}</g>
+      <g pointer-events={tracer ? 'none' : 'auto'}>{calque?.(taillePolice)}</g>
       {elements.map((e) => <Etiquette key={e.id} e={e} taillePolice={taillePolice} />)}
       {trace && <rect x={trace.x} y={trace.y} width={trace.l} height={trace.h} fill="rgba(196,100,58,.2)" stroke="#C4643A" stroke-width={taillePolice / 6} />}
     </svg>
