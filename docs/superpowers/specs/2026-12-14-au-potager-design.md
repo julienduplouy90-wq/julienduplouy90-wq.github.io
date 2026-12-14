@@ -1,6 +1,6 @@
 # Au potager — document de conception
 
-Date : 14 décembre 2026 · Nom provisoire : « Au potager »
+Date : 14 décembre 2026 · Nom : « Au potager » (confirmé par Julien) · Domaine proposé : aupotager.fr (libre au 14/12/2026 ; aupotager.com est pris), achat à décider par Julien
 
 Légende : les points marqués **[choix de Claude]** n'ont pas été décidés par Julien ; ils peuvent être contestés.
 
@@ -149,10 +149,12 @@ En v1, toutes les alertes (gel, canicule, péremption des graines, fenêtre de s
 - Textes légaux (mentions, CGU annonces, confidentialité) : brouillons à faire relire ; les règles exactes sur la vente occasionnelle de légumes, plants et graines entre particuliers sont à vérifier et à citer.
 - Images manquantes : utiliser des formes simples en attendant les PNG.
 
-## 11. Ordre de construction proposé
+## 11. Ordre de construction et calendrier
 
-1. Potager local : zone, plan, calendrier, tâches, récoltes, graines, hors connexion (utilisable par Julien dès cette étape).
-2. Météo et alertes.
-3. Comptes et synchronisation.
-4. Prévision des surplus et annonces (publier, chercher, contacter, modérer).
-5. Textes légaux, mise en ligne sur sous-domaine, puis vrai domaine.
+Julien veut se servir de l'app (et la filmer) pour les semis du printemps 2027. Les surplus n'arrivent qu'en été : les annonces peuvent attendre.
+
+1. **Fin janvier 2027 — potager local, réduit à l'essentiel** : premier lancement (code postal → zone), plan (planches, bacs, allées ; plants à l'unité et rangs), calendrier des semis et tâches pour les 30 légumes, saisie des récoltes, stock de graines, associations (avertissement simple), export/import, hors connexion, installable. Mis en ligne directement sur le domaine définitif si Julien l'a acheté, sinon sur sous-domaine avec export/import pour déménager.
+2. **Février 2027** : météo et alertes à l'ouverture ; finitions du plan (mois par mois, stades jeune/adulte avec les images ChatGPT).
+3. **Mars–avril 2027** : comptes, synchronisation, envoi d'e-mails depuis le domaine.
+4. **Mai 2027** : prévision des surplus, annonces (publier, chercher, contacter, modérer), textes légaux.
+5. **Juin 2027** : ouverture publique et indexation, avant les premiers gros surplus de l'été.
