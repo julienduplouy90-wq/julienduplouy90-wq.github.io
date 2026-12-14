@@ -51,3 +51,16 @@ button { cursor: pointer; background: none; border: 0 }
 .culture { cursor: pointer }
 .grille-legumes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px }
 .grille-legumes .puce { font-size: 14px; padding: 8px 12px }
+.entete { display: flex; justify-content: space-between; align-items: flex-start }
+.profil { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--trait); background: #fff; display: flex; align-items: center; justify-content: center; color: var(--encre); margin-top: 4px }
+.tache { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--trait); font-size: 15px; cursor: pointer }
+.tache input { width: 20px; height: 20px; accent-color: var(--feuille); flex: none }
+.tache.faite .tache-titre { text-decoration: line-through; color: var(--gris) }
+.tache .lieu { margin-left: auto; font-size: 12px; color: var(--gris); white-space: nowrap }
+.lien.gauche { margin: 8px 0 0 }
+.groupe + .groupe { margin-top: 10px }
+.sous-titre { font-size: 13px; font-weight: 600; margin-top: 4px }
+.groupe .grille-legumes { margin-top: 6px }
+.etat { font-size: 12px; font-weight: 600 }
+.etat.bientot { color: var(--orange) }
+.etat.perimee { color: var(--rouge) }
