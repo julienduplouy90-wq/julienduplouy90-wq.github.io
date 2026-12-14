@@ -1,5 +1,5 @@
 // Convertit les images fournies (au-potager/images/source) en WebP pour l'app (public/img) et écrit le manifeste.
-//   plantes : <legume>-<jeune|adulte>.png → img/plantes/<nom>.webp, rognées, 256 px
+//   plantes : <legume>-<jeune|adulte>.png → img/plantes/<nom>.webp, rognées, 256 px au plus (jamais agrandies)
 //   textures : texture-<nom>.(png|jpg) → img/textures/<nom>.webp, 512 px
 //   bac-palette-vide.png → img/textures/bac-palette-vide.webp, 600 px de large
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises'
@@ -28,7 +28,7 @@ for (const f of fichiers) {
     await entree.resize({ width: 600 }).webp({ quality: 80 }).toFile(join(sortie, cible))
   } else if (/^[a-z]+-(jeune|adulte)$/.test(nom)) {
     cible = `plantes/${nom}.webp`
-    await entree.trim().resize(256, 256, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 80, alphaQuality: 90 }).toFile(join(sortie, cible))
+    await entree.trim().resize(256, 256, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 80, alphaQuality: 90 }).toFile(join(sortie, cible))
   } else {
     console.warn(`ignoré (nom non reconnu) : ${f}`)
     continue
