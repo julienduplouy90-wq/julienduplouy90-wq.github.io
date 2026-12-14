@@ -1,0 +1,162 @@
+[
+ {
+  "a": "tomate",
+  "b": "basilic",
+  "effet": "bonne"
+ },
+ {
+  "a": "tomate",
+  "b": "carotte",
+  "effet": "bonne"
+ },
+ {
+  "a": "tomate",
+  "b": "persil",
+  "effet": "bonne"
+ },
+ {
+  "a": "tomate",
+  "b": "pommedeterre",
+  "effet": "mauvaise"
+ },
+ {
+  "a": "tomate",
+  "b": "fenouil",
+  "effet": "mauvaise"
+ },
+ {
+  "a": "haricot",
+  "b": "oignon",
+  "effet": "mauvaise"
+ },
+ {
+  "a": "haricot",
+  "b": "ail",
+  "effet": "mauvaise"
+ },
+ {
+  "a": "haricot",
+  "b": "echalote",
+  "effet": "mauvaise"
+ },
+ {
+  "a": "haricot",
+  "b": "poireau",
+  "effet": "mauvaise"
+ },
+ {
+  "a": "haricot",
+  "b": "carotte",
+  "effet": "bonne"
+ },
+ {
+  "a": "haricot",
+  "b": "mais",
+  "effet": "bonne"
+ },
+ {
+  "a": "haricot",
+  "b": "potiron",
+  "effet": "bonne"
+ },
+ {
+  "a": "haricot",
+  "b": "fenouil",
+  "effet": "mauvaise"
+ },
+ {
+  "a": "mais",
+  "b": "potiron",
+  "effet": "bonne"
+ },
+ {
+  "a": "mais",
+  "b": "concombre",
+  "effet": "bonne"
+ },
+ {
+  "a": "mais",
+  "b": "courgette",
+  "effet": "bonne"
+ },
+ {
+  "a": "carotte",
+  "b": "poireau",
+  "effet": "bonne"
+ },
+ {
+  "a": "carotte",
+  "b": "oignon",
+  "effet": "bonne"
+ },
+ {
+  "a": "carotte",
+  "b": "radis",
+  "effet": "bonne"
+ },
+ {
+  "a": "laitue",
+  "b": "radis",
+  "effet": "bonne"
+ },
+ {
+  "a": "laitue",
+  "b": "carotte",
+  "effet": "bonne"
+ },
+ {
+  "a": "petitpois",
+  "b": "ail",
+  "effet": "mauvaise"
+ },
+ {
+  "a": "petitpois",
+  "b": "oignon",
+  "effet": "mauvaise"
+ },
+ {
+  "a": "petitpois",
+  "b": "carotte",
+  "effet": "bonne"
+ },
+ {
+  "a": "chou",
+  "b": "fraisier",
+  "effet": "mauvaise"
+ },
+ {
+  "a": "betterave",
+  "b": "oignon",
+  "effet": "bonne"
+ },
+ {
+  "a": "fraisier",
+  "b": "epinard",
+  "effet": "bonne"
+ },
+ {
+  "a": "concombre",
+  "b": "pommedeterre",
+  "effet": "mauvaise"
+ },
+ {
+  "a": "pommedeterre",
+  "b": "haricot",
+  "effet": "bonne"
+ },
+ {
+  "a": "chou",
+  "b": "betterave",
+  "effet": "bonne"
+ },
+ {
+  "a": "poireau",
+  "b": "fraisier",
+  "effet": "bonne"
+ },
+ {
+  "a": "melon",
+  "b": "mais",
+  "effet": "bonne"
+ }
+]

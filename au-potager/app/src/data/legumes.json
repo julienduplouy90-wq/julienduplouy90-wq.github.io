@@ -1,0 +1,692 @@
+[
+ {
+  "id": "tomate",
+  "nom": "Tomate",
+  "mode": "unite",
+  "espacementCm": 50,
+  "sensibleGel": true,
+  "semisAbri": [
+   -10,
+   -6
+  ],
+  "semisTerre": null,
+  "semisAutomne": null,
+  "plantation": [
+   1,
+   5
+  ],
+  "joursAvantRecolte": [
+   60,
+   90
+  ],
+  "rendementKgParPlant": 3,
+  "consoKgParPersonneSemaine": 0.5,
+  "prixKg": 3.5
+ },
+ {
+  "id": "laitue",
+  "nom": "Laitue",
+  "mode": "unite",
+  "espacementCm": 30,
+  "sensibleGel": false,
+  "semisAbri": [
+   -8,
+   -4
+  ],
+  "semisTerre": [
+   -2,
+   14
+  ],
+  "semisAutomne": null,
+  "plantation": [
+   -3,
+   16
+  ],
+  "joursAvantRecolte": [
+   45,
+   70
+  ],
+  "rendementKgParPlant": 0.4,
+  "consoKgParPersonneSemaine": 0.3,
+  "prixKg": 2.5
+ },
+ {
+  "id": "courgette",
+  "nom": "Courgette",
+  "mode": "unite",
+  "espacementCm": 100,
+  "sensibleGel": true,
+  "semisAbri": [
+   -4,
+   -2
+  ],
+  "semisTerre": [
+   2,
+   6
+  ],
+  "semisAutomne": null,
+  "plantation": [
+   2,
+   6
+  ],
+  "joursAvantRecolte": [
+   50,
+   90
+  ],
+  "rendementKgParPlant": 6,
+  "consoKgParPersonneSemaine": 0.6,
+  "prixKg": 2.5
+ },
+ {
+  "id": "radis",
+  "nom": "Radis",
+  "mode": "rang",
+  "espacementCm": 5,
+  "sensibleGel": false,
+  "semisAbri": null,
+  "semisTerre": [
+   -4,
+   16
+  ],
+  "semisAutomne": null,
+  "plantation": null,
+  "joursAvantRecolte": [
+   25,
+   35
+  ],
+  "rendementKgParPlant": 0.02,
+  "consoKgParPersonneSemaine": 0.1,
+  "prixKg": 6
+ },
+ {
+  "id": "carotte",
+  "nom": "Carotte",
+  "mode": "rang",
+  "espacementCm": 5,
+  "sensibleGel": false,
+  "semisAbri": null,
+  "semisTerre": [
+   -2,
+   10
+  ],
+  "semisAutomne": null,
+  "plantation": null,
+  "joursAvantRecolte": [
+   80,
+   120
+  ],
+  "rendementKgParPlant": 0.08,
+  "consoKgParPersonneSemaine": 0.4,
+  "prixKg": 1.8
+ },
+ {
+  "id": "haricot",
+  "nom": "Haricot vert",
+  "mode": "rang",
+  "espacementCm": 10,
+  "sensibleGel": true,
+  "semisAbri": null,
+  "semisTerre": [
+   3,
+   10
+  ],
+  "semisAutomne": null,
+  "plantation": null,
+  "joursAvantRecolte": [
+   60,
+   80
+  ],
+  "rendementKgParPlant": 0.15,
+  "consoKgParPersonneSemaine": 0.2,
+  "prixKg": 7
+ },
+ {
+  "id": "petitpois",
+  "nom": "Petit pois",
+  "mode": "rang",
+  "espacementCm": 5,
+  "sensibleGel": false,
+  "semisAbri": null,
+  "semisTerre": [
+   -6,
+   0
+  ],
+  "semisAutomne": null,
+  "plantation": null,
+  "joursAvantRecolte": [
+   80,
+   100
+  ],
+  "rendementKgParPlant": 0.05,
+  "consoKgParPersonneSemaine": 0.1,
+  "prixKg": 8
+ },
+ {
+  "id": "poivron",
+  "nom": "Poivron",
+  "mode": "unite",
+  "espacementCm": 45,
+  "sensibleGel": true,
+  "semisAbri": [
+   -10,
+   -8
+  ],
+  "semisTerre": null,
+  "semisAutomne": null,
+  "plantation": [
+   2,
+   5
+  ],
+  "joursAvantRecolte": [
+   70,
+   100
+  ],
+  "rendementKgParPlant": 1,
+  "consoKgParPersonneSemaine": 0.15,
+  "prixKg": 5
+ },
+ {
+  "id": "aubergine",
+  "nom": "Aubergine",
+  "mode": "unite",
+  "espacementCm": 60,
+  "sensibleGel": true,
+  "semisAbri": [
+   -10,
+   -8
+  ],
+  "semisTerre": null,
+  "semisAutomne": null,
+  "plantation": [
+   3,
+   6
+  ],
+  "joursAvantRecolte": [
+   70,
+   100
+  ],
+  "rendementKgParPlant": 2,
+  "consoKgParPersonneSemaine": 0.2,
+  "prixKg": 4
+ },
+ {
+  "id": "concombre",
+  "nom": "Concombre",
+  "mode": "unite",
+  "espacementCm": 60,
+  "sensibleGel": true,
+  "semisAbri": [
+   -4,
+   -2
+  ],
+  "semisTerre": [
+   2,
+   6
+  ],
+  "semisAutomne": null,
+  "plantation": [
+   2,
+   6
+  ],
+  "joursAvantRecolte": [
+   50,
+   70
+  ],
+  "rendementKgParPlant": 3,
+  "consoKgParPersonneSemaine": 0.3,
+  "prixKg": 3
+ },
+ {
+  "id": "potiron",
+  "nom": "Potiron",
+  "mode": "unite",
+  "espacementCm": 150,
+  "sensibleGel": true,
+  "semisAbri": [
+   -4,
+   -2
+  ],
+  "semisTerre": [
+   2,
+   5
+  ],
+  "semisAutomne": null,
+  "plantation": [
+   2,
+   5
+  ],
+  "joursAvantRecolte": [
+   100,
+   140
+  ],
+  "rendementKgParPlant": 8,
+  "consoKgParPersonneSemaine": 0.4,
+  "prixKg": 2
+ },
+ {
+  "id": "poireau",
+  "nom": "Poireau",
+  "mode": "rang",
+  "espacementCm": 15,
+  "sensibleGel": false,
+  "semisAbri": [
+   -10,
+   -6
+  ],
+  "semisTerre": null,
+  "semisAutomne": null,
+  "plantation": [
+   4,
+   12
+  ],
+  "joursAvantRecolte": [
+   120,
+   200
+  ],
+  "rendementKgParPlant": 0.25,
+  "consoKgParPersonneSemaine": 0.3,
+  "prixKg": 3
+ },
+ {
+  "id": "oignon",
+  "nom": "Oignon",
+  "mode": "rang",
+  "espacementCm": 10,
+  "sensibleGel": false,
+  "semisAbri": null,
+  "semisTerre": [
+   -6,
+   -2
+  ],
+  "semisAutomne": null,
+  "plantation": [
+   -4,
+   0
+  ],
+  "joursAvantRecolte": [
+   100,
+   150
+  ],
+  "rendementKgParPlant": 0.12,
+  "consoKgParPersonneSemaine": 0.3,
+  "prixKg": 2
+ },
+ {
+  "id": "ail",
+  "nom": "Ail",
+  "mode": "rang",
+  "espacementCm": 10,
+  "sensibleGel": false,
+  "semisAbri": null,
+  "semisTerre": null,
+  "semisAutomne": [
+   -6,
+   -2
+  ],
+  "plantation": null,
+  "joursAvantRecolte": [
+   210,
+   250
+  ],
+  "rendementKgParPlant": 0.05,
+  "consoKgParPersonneSemaine": 0.03,
+  "prixKg": 9
+ },
+ {
+  "id": "echalote",
+  "nom": "Échalote",
+  "mode": "rang",
+  "espacementCm": 15,
+  "sensibleGel": false,
+  "semisAbri": null,
+  "semisTerre": null,
+  "semisAutomne": null,
+  "plantation": [
+   -8,
+   -4
+  ],
+  "joursAvantRecolte": [
+   120,
+   150
+  ],
+  "rendementKgParPlant": 0.15,
+  "consoKgParPersonneSemaine": 0.05,
+  "prixKg": 7
+ },
+ {
+  "id": "pommedeterre",
+  "nom": "Pomme de terre",
+  "mode": "unite",
+  "espacementCm": 40,
+  "sensibleGel": true,
+  "semisAbri": null,
+  "semisTerre": null,
+  "semisAutomne": null,
+  "plantation": [
+   -2,
+   4
+  ],
+  "joursAvantRecolte": [
+   90,
+   120
+  ],
+  "rendementKgParPlant": 1,
+  "consoKgParPersonneSemaine": 1,
+  "prixKg": 1.5
+ },
+ {
+  "id": "betterave",
+  "nom": "Betterave",
+  "mode": "rang",
+  "espacementCm": 10,
+  "sensibleGel": false,
+  "semisAbri": null,
+  "semisTerre": [
+   0,
+   10
+  ],
+  "semisAutomne": null,
+  "plantation": null,
+  "joursAvantRecolte": [
+   70,
+   100
+  ],
+  "rendementKgParPlant": 0.2,
+  "consoKgParPersonneSemaine": 0.15,
+  "prixKg": 2.5
+ },
+ {
+  "id": "epinard",
+  "nom": "Épinard",
+  "mode": "rang",
+  "espacementCm": 10,
+  "sensibleGel": false,
+  "semisAbri": null,
+  "semisTerre": [
+   -6,
+   -2
+  ],
+  "semisAutomne": [
+   -8,
+   -4
+  ],
+  "plantation": null,
+  "joursAvantRecolte": [
+   40,
+   60
+  ],
+  "rendementKgParPlant": 0.1,
+  "consoKgParPersonneSemaine": 0.15,
+  "prixKg": 6
+ },
+ {
+  "id": "blette",
+  "nom": "Blette",
+  "mode": "unite",
+  "espacementCm": 40,
+  "sensibleGel": false,
+  "semisAbri": null,
+  "semisTerre": [
+   0,
+   8
+  ],
+  "semisAutomne": null,
+  "plantation": null,
+  "joursAvantRecolte": [
+   60,
+   90
+  ],
+  "rendementKgParPlant": 1.5,
+  "consoKgParPersonneSemaine": 0.2,
+  "prixKg": 4
+ },
+ {
+  "id": "chou",
+  "nom": "Chou",
+  "mode": "unite",
+  "espacementCm": 60,
+  "sensibleGel": false,
+  "semisAbri": [
+   -8,
+   -4
+  ],
+  "semisTerre": null,
+  "semisAutomne": null,
+  "plantation": [
+   0,
+   10
+  ],
+  "joursAvantRecolte": [
+   90,
+   150
+  ],
+  "rendementKgParPlant": 1.5,
+  "consoKgParPersonneSemaine": 0.3,
+  "prixKg": 2
+ },
+ {
+  "id": "brocoli",
+  "nom": "Brocoli",
+  "mode": "unite",
+  "espacementCm": 50,
+  "sensibleGel": false,
+  "semisAbri": [
+   -8,
+   -4
+  ],
+  "semisTerre": null,
+  "semisAutomne": null,
+  "plantation": [
+   0,
+   8
+  ],
+  "joursAvantRecolte": [
+   70,
+   100
+  ],
+  "rendementKgParPlant": 0.5,
+  "consoKgParPersonneSemaine": 0.2,
+  "prixKg": 4
+ },
+ {
+  "id": "choufleur",
+  "nom": "Chou-fleur",
+  "mode": "unite",
+  "espacementCm": 60,
+  "sensibleGel": false,
+  "semisAbri": [
+   -8,
+   -4
+  ],
+  "semisTerre": null,
+  "semisAutomne": null,
+  "plantation": [
+   0,
+   8
+  ],
+  "joursAvantRecolte": [
+   80,
+   120
+  ],
+  "rendementKgParPlant": 1,
+  "consoKgParPersonneSemaine": 0.2,
+  "prixKg": 3.5
+ },
+ {
+  "id": "fraisier",
+  "nom": "Fraisier",
+  "mode": "unite",
+  "espacementCm": 35,
+  "sensibleGel": false,
+  "semisAbri": null,
+  "semisTerre": null,
+  "semisAutomne": null,
+  "plantation": [
+   -4,
+   4
+  ],
+  "joursAvantRecolte": [
+   60,
+   90
+  ],
+  "rendementKgParPlant": 0.4,
+  "consoKgParPersonneSemaine": 0.2,
+  "prixKg": 9
+ },
+ {
+  "id": "basilic",
+  "nom": "Basilic",
+  "mode": "unite",
+  "espacementCm": 25,
+  "sensibleGel": true,
+  "semisAbri": [
+   -6,
+   -2
+  ],
+  "semisTerre": null,
+  "semisAutomne": null,
+  "plantation": [
+   2,
+   6
+  ],
+  "joursAvantRecolte": [
+   40,
+   60
+  ],
+  "rendementKgParPlant": 0.2,
+  "consoKgParPersonneSemaine": 0.03,
+  "prixKg": 20
+ },
+ {
+  "id": "persil",
+  "nom": "Persil",
+  "mode": "rang",
+  "espacementCm": 15,
+  "sensibleGel": false,
+  "semisAbri": null,
+  "semisTerre": [
+   -4,
+   10
+  ],
+  "semisAutomne": null,
+  "plantation": null,
+  "joursAvantRecolte": [
+   70,
+   90
+  ],
+  "rendementKgParPlant": 0.1,
+  "consoKgParPersonneSemaine": 0.03,
+  "prixKg": 12
+ },
+ {
+  "id": "fenouil",
+  "nom": "Fenouil",
+  "mode": "unite",
+  "espacementCm": 25,
+  "sensibleGel": false,
+  "semisAbri": null,
+  "semisTerre": [
+   4,
+   14
+  ],
+  "semisAutomne": null,
+  "plantation": null,
+  "joursAvantRecolte": [
+   70,
+   100
+  ],
+  "rendementKgParPlant": 0.3,
+  "consoKgParPersonneSemaine": 0.1,
+  "prixKg": 3.5
+ },
+ {
+  "id": "navet",
+  "nom": "Navet",
+  "mode": "rang",
+  "espacementCm": 10,
+  "sensibleGel": false,
+  "semisAbri": null,
+  "semisTerre": [
+   -4,
+   0
+  ],
+  "semisAutomne": [
+   -12,
+   -6
+  ],
+  "plantation": null,
+  "joursAvantRecolte": [
+   45,
+   60
+  ],
+  "rendementKgParPlant": 0.15,
+  "consoKgParPersonneSemaine": 0.1,
+  "prixKg": 2.5
+ },
+ {
+  "id": "mache",
+  "nom": "Mâche",
+  "mode": "rang",
+  "espacementCm": 10,
+  "sensibleGel": false,
+  "semisAbri": null,
+  "semisTerre": null,
+  "semisAutomne": [
+   -10,
+   -4
+  ],
+  "plantation": null,
+  "joursAvantRecolte": [
+   60,
+   90
+  ],
+  "rendementKgParPlant": 0.02,
+  "consoKgParPersonneSemaine": 0.05,
+  "prixKg": 15
+ },
+ {
+  "id": "mais",
+  "nom": "Maïs",
+  "mode": "rang",
+  "espacementCm": 30,
+  "sensibleGel": true,
+  "semisAbri": null,
+  "semisTerre": [
+   2,
+   6
+  ],
+  "semisAutomne": null,
+  "plantation": null,
+  "joursAvantRecolte": [
+   80,
+   100
+  ],
+  "rendementKgParPlant": 0.3,
+  "consoKgParPersonneSemaine": 0.1,
+  "prixKg": 4
+ },
+ {
+  "id": "melon",
+  "nom": "Melon",
+  "mode": "unite",
+  "espacementCm": 80,
+  "sensibleGel": true,
+  "semisAbri": [
+   -4,
+   -2
+  ],
+  "semisTerre": null,
+  "semisAutomne": null,
+  "plantation": [
+   3,
+   6
+  ],
+  "joursAvantRecolte": [
+   80,
+   100
+  ],
+  "rendementKgParPlant": 2,
+  "consoKgParPersonneSemaine": 0.3,
+  "prixKg": 3
+ }
+]
