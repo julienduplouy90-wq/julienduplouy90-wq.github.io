@@ -46,6 +46,8 @@ body {
   background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.92);
 }
 .atouts li::before { content: ""; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--or); }
+.atouts li.compteur { background: var(--or); border-color: var(--or); color: var(--nuit); font-weight: 700; padding-left: 11px; }
+.atouts li.compteur::before { display: none; }
 
 /* ---------- Grille principale ---------- */
 .app {

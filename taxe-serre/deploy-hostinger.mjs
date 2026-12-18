@@ -3,7 +3,8 @@
 //   NODE_USE_ENV_PROXY=1 node taxe-serre/deploy-hostinger.mjs   (session cloud : jeton injecté)
 //   HOSTINGER_API_TOKEN=... node taxe-serre/deploy-hostinger.mjs (ailleurs)
 // Domaine : champ "domain" de hostinger.json ("auto" = sous-domaine gratuit *.hostingersite.com, écrit dans le fichier).
-// Site 100 % statique : le déploiement par archive remplace tout public_html, sans donnée serveur à conserver.
+// Le déploiement par archive remplace tout public_html : le compteur (api/compteur.php) range donc ses données
+// hors de public_html (dossier donnees-taxe-serre/ du domaine), qui survit aux déploiements.
 import { readFile, writeFile, stat, access } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
@@ -11,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const FILES = ["index.html", "app.js", "style.css"];
+const FILES = ["index.html", "app.js", "style.css", "api/compteur.php"];
 for (const f of FILES) await access(join(here, f));
 const API = "https://developers.hostinger.com/api/hosting/v1";
 const TOKEN = process.env.HOSTINGER_API_TOKEN ?? "proxy-injected";
@@ -60,6 +61,7 @@ const zip = join(tmpdir(), `taxe-serre-${Date.now()}.zip`);
 const stamp = Date.now().toString(36);
 const stage = join(tmpdir(), `taxe-serre-stage-${stamp}`);
 execFileSync("mkdir", ["-p", stage]);
+execFileSync("mkdir", ["-p", join(stage, "api")]);
 for (const f of FILES) {
   let c = await readFile(join(here, f), "utf8");
   if (f === "index.html") c = c.replace(/(href="style\.css|src="app\.js)(\?v=[^"]*)?"/g, `$1?v=${stamp}"`);

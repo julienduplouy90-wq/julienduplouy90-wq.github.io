@@ -588,9 +588,37 @@
     $('barre-total').textContent = r.statut === 'du' ? fmtEur(r.total) : '0\u00a0€';
   }
 
+  // ------------------------------------------------- Compteur d'utilisateurs
+  // Une personne est comptée une seule fois, à son premier calcul avec une commune.
+  var COMPTEUR = 'api/compteur.php';
+  var CLE_COMPTE = 'taxe-serre-compte';
+  function afficherCompteur(n) {
+    if (!(n > 0)) return;
+    var el = $('compteur');
+    el.textContent = esp(nf0.format(n)) + (n > 1 ? ' personnes l\'ont déjà utilisé' : ' personne l\'a déjà utilisé');
+    el.hidden = false;
+  }
+  function lireCompteur() {
+    fetch(COMPTEUR, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j) afficherCompteur(j.personnes); }).catch(function () { /* hors Hostinger : pas de compteur */ });
+  }
+  var compte = false;
+  function compterUtilisateur() {
+    if (compte) return;
+    compte = true;
+    try { if (localStorage.getItem(CLE_COMPTE)) return; } catch (e) { /* stockage indisponible */ }
+    fetch(COMPTEUR, { method: 'POST', cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j) return;
+        try { localStorage.setItem(CLE_COMPTE, '1'); } catch (e) { /* ignore */ }
+        afficherCompteur(j.personnes);
+      }).catch(function () { /* ignore */ });
+  }
+
   function calculerEtAfficher() {
     var p = lireParams();
     var r = calculer(p);
+    if (etat.commune) compterUtilisateur();
     dessinerProfil(p, r);
     majResumes(p);
     majBarre(r);
@@ -724,6 +752,7 @@
       .catch(function () { /* ignore */ });
   }
 
+  lireCompteur();
   if (/abri/.test(location.hash)) { document.querySelector('input[name=type][value=abri]').checked = true; majType(false); } else majType(true);
   calculerEtAfficher();
 })(this);
