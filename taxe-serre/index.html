@@ -6,14 +6,23 @@
   <title>Taxe d'aménagement d'une serre — simulateur toutes communes</title>
   <meta name="robots" content="noindex">
   <meta name="description" content="Calculez la taxe d'aménagement de votre serre : surface taxable selon la forme et la hauteur, taux officiels de votre commune, de votre département et de la région, exonérations et abattements.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#0f3326">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 28V14L16 4l13 10v14z' fill='%23d8efe0' stroke='%231f6b45' stroke-width='2'/%3E%3Cpath d='M9 28V17h14v11' fill='none' stroke='%231f6b45' stroke-width='2'/%3E%3C/svg%3E">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <h1>Taxe d'aménagement de votre serre</h1>
-    <p>Taux officiels de chaque commune de France, surface taxable calculée selon la hauteur réelle.</p>
+    <p>Le montant exact pour votre commune, calculé sur la surface réellement taxable.</p>
+    <ul class="atouts">
+      <li>Taux officiels DGFiP</li>
+      <li>Toutes les communes</li>
+      <li>À jour de la loi de finances 2026</li>
+    </ul>
   </div>
 </header>
 
@@ -78,7 +87,7 @@
         <div class="f" id="h2-box"><label for="h2" id="h2-label">Hauteur faîtage (m)</label><input id="h2" type="number" min="0" step="0.01" value="2.40"></div>
       </div>
       <figure class="coupe">
-        <svg id="profil" viewBox="0 0 320 170" role="img" aria-label="Coupe de la serre"></svg>
+        <svg id="profil" viewBox="0 0 360 150" role="img" aria-label="Coupe de la serre"></svg>
         <figcaption id="profil-legende"></figcaption>
       </figure>
     </div>

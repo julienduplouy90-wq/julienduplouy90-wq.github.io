@@ -141,8 +141,9 @@
   // --------------------------------------------------------------- Formatage
   var nf0 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
   var nf2 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 });
-  function fmtEur(x) { return nf0.format(x) + '\u00a0€'; }
-  function fmtM2(x) { return nf2.format(x) + '\u00a0m²'; }
+  function esp(t) { return t.replace(/[\u202f\u2009]/g, '\u00a0'); }
+  function fmtEur(x) { return esp(nf0.format(x)) + '\u00a0€'; }
+  function fmtM2(x) { return esp(nf2.format(x)) + '\u00a0m²'; }
   function fmtPct(x) { return nf2.format(x) + '\u00a0%'; }
   function fmtM(x) { return nf2.format(x) + '\u00a0m'; }
 
@@ -464,9 +465,9 @@
   function dessinerProfil(p, r) {
     var svg = $('profil');
     var W = Math.max(p.largeur, 0.5), H = Math.max(hauteurMax(p.forme, p.h1, p.h2), 2.2);
-    var pad = 30, vw = 320, vh = 170;
-    var sx = (vw - 2 * pad) / W, sy = (vh - 40) / (H * 1.08), sc = Math.min(sx, sy);
-    var ox = (vw - W * sc) / 2, oy = vh - 22;
+    var pad = 46, vw = 360, vh = 150;
+    var sx = (vw - 2 * pad) / W, sy = (vh - 34) / (H * 1.08), sc = Math.min(sx, sy);
+    var ox = (vw - W * sc) / 2, oy = vh - 20;
     var X = function (x) { return (ox + x * sc).toFixed(1); };
     var Yp = function (y) { return (oy - y * sc).toFixed(1); };
     var pts = [], i, n = 60;
@@ -485,18 +486,18 @@
     var d = pts.map(function (q2, k) { return (k ? 'L' : 'M') + X(q2[0]) + ' ' + Yp(q2[1]); }).join(' ');
     var wt = r.largeurTaxable, x0 = (p.forme === 'appentis') ? W - wt : (W - wt) / 2;
     var bande = wt > 0 && p.close
-      ? '<rect x="' + X(x0) + '" y="' + Yp(H * 1.08) + '" width="' + (wt * sc).toFixed(1) + '" height="' + (H * 1.08 * sc).toFixed(1) + '" fill="#cfe9d9" clip-path="url(#clip)"/>'
+      ? '<rect x="' + X(x0) + '" y="' + Yp(H * 1.08) + '" width="' + (wt * sc).toFixed(1) + '" height="' + (H * 1.08 * sc).toFixed(1) + '" class="c-tax" clip-path="url(#clip)"/>'
       : '';
     svg.innerHTML =
       '<defs><clipPath id="clip"><path d="' + d + ' Z"/></clipPath></defs>' +
-      '<path d="' + d + ' Z" fill="#f3f7f4"/>' + bande +
-      '<path d="' + d + '" fill="none" stroke="#1f6b45" stroke-width="2.5" stroke-linejoin="round"/>' +
-      '<line x1="' + (ox - 12) + '" x2="' + (+X(W) + 12) + '" y1="' + Yp(1.8) + '" y2="' + Yp(1.8) + '" stroke="#a3312a" stroke-dasharray="5 4" stroke-width="1.5"/>' +
-      '<text x="' + (ox - 14) + '" y="' + (+Yp(1.8) - 5) + '" font-size="11" fill="#a3312a">1,80 m</text>' +
-      '<line x1="' + (ox - 12) + '" x2="' + (+X(W) + 12) + '" y1="' + oy + '" y2="' + oy + '" stroke="#5d6b63"/>' +
-      (wt > 0 && p.close ? '<text x="' + ((+X(x0) + +X(x0 + wt)) / 2) + '" y="' + (oy + 15) + '" font-size="11" text-anchor="middle" fill="#1f6b45">' + esc(fmtM(wt)) + ' taxables sur ' + esc(fmtM(p.largeur)) + '</text>' : '');
+      '<path d="' + d + ' Z" class="c-int"/>' + bande +
+      '<path d="' + d + '" class="c-trait"/>' +
+      '<line x1="' + (ox - 12) + '" x2="' + (+X(W) + 12) + '" y1="' + Yp(1.8) + '" y2="' + Yp(1.8) + '" class="c-seuil"/>' +
+      '<text x="' + (ox - 16) + '" y="' + (+Yp(1.8) + 4) + '" text-anchor="end" class="c-lbl-seuil">1,80 m</text>' +
+      '<line x1="' + (ox - 12) + '" x2="' + (+X(W) + 12) + '" y1="' + oy + '" y2="' + oy + '" class="c-sol"/>' +
+      (wt > 0 && p.close ? '<text x="' + ((+X(x0) + +X(x0 + wt)) / 2) + '" y="' + (oy + 15) + '" text-anchor="middle" class="c-lbl">' + esc(fmtM(wt)) + ' taxables sur ' + esc(fmtM(p.largeur)) + '</text>' : '');
     $('profil-legende').innerHTML = p.close
-      ? 'En vert, la partie taxable (hauteur &gt; 1,80 m) : <strong>' + esc(fmtM2(r.surfaceTaxable)) + '</strong> sur ' + esc(fmtM2(r.emprise)) + ' au sol.'
+      ? '<span class="pastille"></span>Taxable : <strong>' + esc(fmtM2(r.surfaceTaxable)) + '</strong> sur ' + esc(fmtM2(r.emprise)) + ' au sol'
       : 'Serre ouverte : aucune surface close et couverte.';
   }
 
@@ -541,7 +542,7 @@
     memoriserVolets();
     var el = $('result');
     if (!etat.commune) {
-      el.innerHTML = '<h2>Résultat</h2><p class="total" style="font-size:1.6rem">' + esc(fmtM2(r.surfaceTaxable)) + '</p><p class="sub">de surface taxable · ' + esc(FORMALITES[r.formalite].toLowerCase()) + '</p><p class="placeholder">Indiquez votre commune pour obtenir le montant avec les taux officiels.</p>';
+      el.innerHTML = '<h2>Résultat</h2><p class="total apercu">' + esc(fmtM2(r.surfaceTaxable)) + '</p><p class="sub">de surface taxable · ' + esc(FORMALITES[r.formalite].toLowerCase()) + '</p><p class="placeholder">Indiquez votre commune pour obtenir le montant avec les taux officiels.</p>';
       return;
     }
     var h = '<h2>Taxe estimée</h2>';
