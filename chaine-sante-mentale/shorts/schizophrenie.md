@@ -65,7 +65,7 @@ Code : `src/short/Schizophrenie.tsx` · composition `Short-Schizophrenie` · ren
 ```
 La schizophrénie, ce n'est pas une double personnalité. Voici ce que c'est vraiment, en 40 secondes.
 
-👉 Tu vis avec une schizophrénie, une dépression ou une bipolarité ? Callyope cherche des personnes de 18 à 65 ans pour tester son application de suivi en psychiatrie (20 min en visio, du 4 au 9 janvier). Infos et réservation dans le commentaire épinglé.
+👉 Tu vis avec une schizophrénie, une dépression ou un trouble bipolaire ? Callyope cherche des personnes de 18 à 65 ans pour tester son application de suivi en psychiatrie (20 min en visio, du 4 au 9 janvier, carte-cadeau de 50 €). Infos et réservation dans le commentaire épinglé.
 
 Sources :
 - Inserm, dossier Schizophrénie
@@ -81,9 +81,9 @@ Collaboration rémunérée avec Callyope.
 #schizophrénie #santémentale #psychologie #shorts
 ```
 
-## Commentaire épinglé (groupe schizophrénie → carte-cadeau mentionnée)
+## Commentaire épinglé
 ```
-📣 Callyope développe une application pour améliorer le suivi en psychiatrie. Tu vis avec une schizophrénie (ou une dépression), tu as entre 18 et 65 ans et tu parles français ? Du 4 au 9 janvier, tu peux participer à un test de 20 minutes en visio : tu lis un court document, tu découvres l'application et tu expliques ce qui te paraît clair ou difficile à utiliser. Une carte-cadeau de 50 € est offerte pour ta participation. C'est volontaire et tu peux arrêter à tout moment.
+📣 Callyope développe une application pour améliorer le suivi en psychiatrie. Tu vis avec une schizophrénie, une dépression ou un trouble bipolaire, tu as entre 18 et 65 ans et tu parles français ? Du 4 au 9 janvier, tu peux participer à un test de 20 minutes en visio : tu lis un court document, tu découvres l'application et tu expliques ce qui te paraît clair ou difficile à utiliser. Une carte-cadeau de 50 € est offerte pour ta participation. C'est volontaire et tu peux arrêter à tout moment.
 Réserve ton créneau avec ton adresse e-mail : https://calendar.app.google/SMAUHAhoxotivHD4A
 (Collaboration rémunérée avec Callyope)
 ```

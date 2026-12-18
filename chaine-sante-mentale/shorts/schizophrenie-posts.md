@@ -1,6 +1,6 @@
 # Short schizophrénie — titres et descriptions par plateforme
 
-Règle Callyope : la carte-cadeau de 50 € n'est citée que pour les groupes schizophrénie et dépression (c'est le cas ici). Rien pour la bipolarité.
+Callyope : carte-cadeau de 50 € pour chaque participant, dans les trois groupes (schizophrénie, dépression, bipolarité).
 Lien de réservation : https://calendar.app.google/SMAUHAhoxotivHD4A
 
 ---
@@ -19,7 +19,7 @@ La schizophrénie, ce n'est pas une double personnalité. Voix, idées fausses�
 
 Toi aussi, tu pensais que c'était deux personnalités ? Dis-le en commentaire 👇
 
-📣 Tu vis avec une schizophrénie ou une dépression, tu as entre 18 et 65 ans et tu parles français ? Callyope développe une application pour améliorer le suivi en psychiatrie et cherche des testeurs : 20 minutes en visio, du 4 au 9 janvier. Carte-cadeau de 50 € offerte. Participation volontaire, tu peux arrêter à tout moment. Lien de réservation dans le commentaire épinglé et sur ma chaîne.
+📣 Tu vis avec une schizophrénie, une dépression ou un trouble bipolaire, tu as entre 18 et 65 ans et tu parles français ? Callyope développe une application pour améliorer le suivi en psychiatrie et cherche des testeurs : 20 minutes en visio, du 4 au 9 janvier. Carte-cadeau de 50 € offerte. Participation volontaire, tu peux arrêter à tout moment. Lien de réservation dans le commentaire épinglé et sur ma chaîne.
 
 Sources : Inserm (dossier Schizophrénie) · Haute Autorité de Santé · Psycom
 Cette vidéo informe, elle ne pose pas de diagnostic. Si tu te poses des questions, parles-en à un médecin.
@@ -55,7 +55,7 @@ Ce que c'est vraiment :
 
 Tu le savais ? Dis-le en commentaire 👇 Et envoie-le à quelqu'un qui pense encore que c'est « deux personnalités ».
 
-📣 Tu vis avec une schizophrénie ou une dépression, tu as 18 à 65 ans et tu parles français ? Callyope cherche des testeurs pour son application de suivi en psychiatrie : 20 min en visio, du 4 au 9 janvier, carte-cadeau de 50 €. Volontaire, tu peux arrêter à tout moment. Réservation : lien en bio.
+📣 Tu vis avec une schizophrénie, une dépression ou un trouble bipolaire, tu as 18 à 65 ans et tu parles français ? Callyope cherche des testeurs pour son application de suivi en psychiatrie : 20 min en visio, du 4 au 9 janvier, carte-cadeau de 50 €. Volontaire, tu peux arrêter à tout moment. Réservation : lien en bio.
 
 Sources : Inserm, HAS, Psycom. Info, pas un diagnostic.
 Besoin d'aide maintenant : 3114 (gratuit, 24h/24) · urgence : 15 ou 112.
@@ -81,7 +81,7 @@ C'est un cerveau qui a du mal à trier ce qui est réel. Il y a parfois des voix
 
 Partagez pour faire reculer les idées reçues 🙏
 
-📣 Appel à participants : vous vivez avec une schizophrénie ou une dépression, vous avez entre 18 et 65 ans et vous parlez français ? Callyope développe une application pour améliorer le suivi en psychiatrie et cherche des testeurs. Test de 20 minutes en visio, du 4 au 9 janvier. Vous lirez un court document, découvrirez l'application et direz ce qui vous paraît clair ou difficile à utiliser. Une carte-cadeau de 50 € est offerte. Participation volontaire, vous pouvez arrêter à tout moment.
+📣 Appel à participants : vous vivez avec une schizophrénie, une dépression ou un trouble bipolaire, vous avez entre 18 et 65 ans et vous parlez français ? Callyope développe une application pour améliorer le suivi en psychiatrie et cherche des testeurs. Test de 20 minutes en visio, du 4 au 9 janvier. Vous lirez un court document, découvrirez l'application et direz ce qui vous paraît clair ou difficile à utiliser. Une carte-cadeau de 50 € est offerte. Participation volontaire, vous pouvez arrêter à tout moment.
 👉 Réservez votre créneau avec votre adresse e-mail : https://calendar.app.google/SMAUHAhoxotivHD4A
 
 Sources : Inserm, Haute Autorité de Santé, Psycom. Cette vidéo informe, elle ne pose pas de diagnostic.

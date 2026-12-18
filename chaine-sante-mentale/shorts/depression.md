@@ -47,7 +47,7 @@ La dépression, ce n'est pas juste être triste. C'est une maladie qui éteint t
 
 Toi aussi, tu pensais que c'était juste de la tristesse ? Dis-le en commentaire 👇
 
-📣 Tu vis avec une dépression, tu as entre 18 et 65 ans et tu parles français ? Callyope développe une application pour améliorer le suivi en psychiatrie et cherche des testeurs : 20 minutes en visio, du 4 au 9 janvier. Carte-cadeau de 50 € offerte. Participation volontaire, tu peux arrêter à tout moment. Lien de réservation dans le commentaire épinglé et sur ma chaîne.
+📣 Tu vis avec une dépression, une schizophrénie ou un trouble bipolaire, tu as entre 18 et 65 ans et tu parles français ? Callyope développe une application pour améliorer le suivi en psychiatrie et cherche des testeurs : 20 minutes en visio, du 4 au 9 janvier. Carte-cadeau de 50 € offerte. Participation volontaire, tu peux arrêter à tout moment. Lien de réservation dans le commentaire épinglé et sur ma chaîne.
 
 Sources : Inserm (dossier Dépression) · Haute Autorité de Santé · Santé publique France · Psycom
 Cette vidéo informe, elle ne pose pas de diagnostic. Si tu te reconnais, parles-en à un médecin ou à quelqu'un de confiance.
@@ -61,7 +61,7 @@ Collaboration rémunérée avec Callyope.
 
 **Commentaire épinglé**
 ```
-📣 Tu vis avec une dépression (ou une schizophrénie), tu as entre 18 et 65 ans et tu parles français ?
+📣 Tu vis avec une dépression, une schizophrénie ou un trouble bipolaire, tu as entre 18 et 65 ans et tu parles français ?
 Callyope développe une application pour améliorer le suivi en psychiatrie. Du 4 au 9 janvier, tu peux participer à un test de 20 minutes en visio : tu lis un court document, tu découvres l'application et tu dis ce qui te paraît clair ou difficile à utiliser. Une carte-cadeau de 50 € est offerte. C'est volontaire et tu peux arrêter à tout moment.
 
 Réserve ton créneau avec ton adresse e-mail :
@@ -93,7 +93,7 @@ Près d'1 personne sur 5 au cours de sa vie. Ce n'est pas un manque de volonté.
 
 Envoie-le à quelqu'un qui a besoin de l'entendre 💬
 
-📣 Tu vis avec une dépression, tu as 18 à 65 ans et tu parles français ? Callyope cherche des testeurs pour son application de suivi en psychiatrie : 20 min en visio, du 4 au 9 janvier, carte-cadeau de 50 €. Volontaire, tu peux arrêter à tout moment. Réservation : lien en bio.
+📣 Tu vis avec une dépression, une schizophrénie ou un trouble bipolaire, tu as 18 à 65 ans et tu parles français ? Callyope cherche des testeurs pour son application de suivi en psychiatrie : 20 min en visio, du 4 au 9 janvier, carte-cadeau de 50 €. Volontaire, tu peux arrêter à tout moment. Réservation : lien en bio.
 
 Sources : Inserm, HAS, Santé publique France, Psycom. Info, pas un diagnostic.
 Besoin d'aide maintenant : 3114 (gratuit, 24h/24) · urgence : 15 ou 112.
@@ -105,7 +105,7 @@ Besoin d'aide maintenant : 3114 (gratuit, 24h/24) · urgence : 15 ou 112.
 ```
 Toi aussi tu pensais que c'était « juste de la tristesse » ? 👇
 
-📣 Dépression ou schizophrénie, 18-65 ans ? Callyope cherche des testeurs : 20 min en visio du 4 au 9 janvier, carte-cadeau de 50 €. Le lien pour réserver est dans ma bio.
+📣 Dépression, schizophrénie ou trouble bipolaire, 18-65 ans ? Callyope cherche des testeurs : 20 min en visio du 4 au 9 janvier, carte-cadeau de 50 €. Le lien pour réserver est dans ma bio.
 ```
 
 ---
@@ -120,7 +120,7 @@ C'est une maladie qui éteint tout, petit à petit : l'envie, même pour ce qu'o
 
 Partagez : quelqu'un autour de vous a peut-être besoin de l'entendre 🙏
 
-📣 Appel à participants : vous vivez avec une dépression, vous avez entre 18 et 65 ans et vous parlez français ? Callyope développe une application pour améliorer le suivi en psychiatrie et cherche des testeurs. Test de 20 minutes en visio, du 4 au 9 janvier. Vous lirez un court document, découvrirez l'application et direz ce qui vous paraît clair ou difficile à utiliser. Une carte-cadeau de 50 € est offerte. Participation volontaire, vous pouvez arrêter à tout moment.
+📣 Appel à participants : vous vivez avec une dépression, une schizophrénie ou un trouble bipolaire, vous avez entre 18 et 65 ans et vous parlez français ? Callyope développe une application pour améliorer le suivi en psychiatrie et cherche des testeurs. Test de 20 minutes en visio, du 4 au 9 janvier. Vous lirez un court document, découvrirez l'application et direz ce qui vous paraît clair ou difficile à utiliser. Une carte-cadeau de 50 € est offerte. Participation volontaire, vous pouvez arrêter à tout moment.
 👉 Réservez votre créneau avec votre adresse e-mail : https://calendar.app.google/SMAUHAhoxotivHD4A
 
 Sources : Inserm, Haute Autorité de Santé, Santé publique France, Psycom. Cette vidéo informe, elle ne pose pas de diagnostic.
@@ -135,7 +135,7 @@ Collaboration rémunérée avec Callyope.
 ```
 Et vous, vous pensiez aussi que c'était juste de la tristesse ? Dites-le en commentaire 👇
 
-👉 Pour participer au test Callyope (dépression ou schizophrénie, 18-65 ans, 20 min en visio, carte-cadeau de 50 €) : https://calendar.app.google/SMAUHAhoxotivHD4A
+👉 Pour participer au test Callyope (dépression, schizophrénie ou trouble bipolaire, 18-65 ans, 20 min en visio, carte-cadeau de 50 €) : https://calendar.app.google/SMAUHAhoxotivHD4A
 ```
 
 ---
