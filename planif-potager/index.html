@@ -2,100 +2,64 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Planif'Potager — plan, calendrier et récoltes de mon potager</title>
-  <meta name="claude:search" content="Planificateur de potager en français : on dessine ses planches case par case avec des légumes, et l'app calcule le calendrier des semis, plantations et récoltes ainsi que les kilos et la valeur attendus sur la saison. Alertes sur les mauvaises associations, la rotation des cultures et les enchaînements. Interface visuelle aux couleurs du jardin, façon plan de potager en carrés.">
-  <meta name="description" content="Dessinez votre potager, obtenez le calendrier des semis et une estimation de vos récoltes pour la saison.">
-  <meta name="theme-color" content="#2f5d3a">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planif'Potager</title>
+  <meta name="claude:search" content="Planificateur de potager en français : on place ses légumes case par case sur des planches en bois, et l'app donne le calendrier des semis, plantations et récoltes et les kilos attendus sur la saison. Signale les légumes qui se gênent côte à côte. Interface épurée aux couleurs du jardin, façon plan de potager en carrés.">
+  <meta name="theme-color" content="#1f4d2b">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
-    <div class="brand">
-      <span class="logo">🌱</span>
-      <div>
-        <h1>Planif'Potager</h1>
-        <p class="saison">Saison <span id="annee"></span> · <span id="climatLabel"></span></p>
-      </div>
-    </div>
-    <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="plan" role="tab">🗺️ Plan</button>
-      <button class="tab" data-tab="calendrier" role="tab">📅 Calendrier</button>
-      <button class="tab" data-tab="recoltes" role="tab">🧺 Récoltes</button>
+    <div class="marque"><img src="icon.svg" alt="" width="34" height="34"><span>Mon potager <b id="annee"></b></span></div>
+    <nav class="onglets">
+      <button class="onglet actif" data-v="plan">Plan</button>
+      <button class="onglet" data-v="calendrier">Calendrier</button>
+      <button class="onglet" data-v="recoltes">Récoltes</button>
     </nav>
-    <button class="icon-btn" id="btnReglages" title="Réglages, export, nouvelle saison">⚙️</button>
+    <button class="rond" id="btnReglages" aria-label="Réglages">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
   </header>
 
-  <section class="kpis" id="kpis"></section>
+  <section class="bandeau" id="bandeau"></section>
 
   <main>
-    <!-- PLAN -->
-    <section class="view active" id="view-plan">
-      <aside class="palette" id="palette">
-        <div class="tools">
-          <button class="tool" data-tool="pick" title="Cliquer une case pour voir sa culture">👆 Voir</button>
-          <button class="tool" data-tool="erase" title="Effacer des cases">🧽 Gomme</button>
-        </div>
-        <input type="search" id="recherche" placeholder="Chercher une culture…" autocomplete="off">
-        <div id="listeCultures" class="liste-cultures"></div>
+    <section class="vue active" id="v-plan">
+      <aside class="palette">
+        <div class="pastilles" id="pastilles"></div>
+        <div class="fiche" id="fiche"></div>
       </aside>
-
-      <div class="jardin-zone">
-        <div class="jardin-barre">
-          <div class="couches" role="group" aria-label="Couche affichée">
-            <button class="couche active" data-couche="p">🌞 Culture principale</button>
-            <button class="couche" data-couche="s">🍂 Après récolte</button>
-          </div>
-          <button class="btn" id="btnAjoutPlanche">＋ Planche</button>
-        </div>
-        <p class="aide" id="aide"></p>
+      <div class="terrain">
+        <p class="alerte" id="alerte" hidden></p>
         <div class="jardin" id="jardin"></div>
       </div>
-
-      <aside class="cote">
-        <div class="carte" id="fiche"></div>
-        <div class="carte">
-          <h3>⚠️ À surveiller</h3>
-          <ul class="alertes" id="alertes"></ul>
-        </div>
-        <div class="carte">
-          <h3>✅ Ce mois-ci</h3>
-          <ul class="taches" id="tachesMois"></ul>
-        </div>
-      </aside>
     </section>
 
-    <!-- CALENDRIER -->
-    <section class="view" id="view-calendrier">
-      <div class="deux-col">
-        <div class="carte"><h3 id="titreMois"></h3><ul class="taches" id="tachesMois2"></ul></div>
-        <div class="carte"><h3 id="titreMoisSuiv"></h3><ul class="taches" id="tachesSuiv"></ul></div>
+    <section class="vue" id="v-calendrier">
+      <div class="carte">
+        <h2 id="titreMois"></h2>
+        <div class="chips" id="mois"></div>
       </div>
       <div class="carte">
-        <div class="legende">
-          <span><i class="l-sa"></i>Semis sous abri</span>
-          <span><i class="l-sd"></i>Semis en place</span>
-          <span><i class="l-pl"></i>Plantation</span>
-          <span><i class="l-re"></i>Récolte</span>
-          <span><i class="l-today"></i>Aujourd'hui</span>
-        </div>
-        <div class="gantt" id="gantt"></div>
+        <div class="legende"><span class="sem">Semis</span><span class="pla">Plantation</span><span class="rec">Récolte</span></div>
+        <div class="frise" id="frise"></div>
       </div>
     </section>
 
-    <!-- RÉCOLTES -->
-    <section class="view" id="view-recoltes">
+    <section class="vue" id="v-recoltes">
       <div class="carte">
-        <h3>Récolte estimée mois par mois</h3>
-        <p class="sous" id="resumeRecolte"></p>
+        <h2>Vos paniers, mois par mois</h2>
+        <p class="sous" id="resume"></p>
         <div class="graph" id="graph"></div>
       </div>
       <div class="carte">
-        <h3>Détail par culture</h3>
-        <div class="table-wrap"><table class="table" id="tableRecolte"></table></div>
-        <p class="note">Estimations moyennes d'un potager amateur, ajustées par votre niveau et votre climat. La valeur correspond au prix des mêmes légumes bio au marché.</p>
+        <ul class="liste" id="liste"></ul>
+        <p class="note">Estimations moyennes d'un potager amateur ; valeur au prix des légumes bio au marché.</p>
       </div>
     </section>
   </main>
@@ -103,41 +67,31 @@
   <dialog id="reglages">
     <form method="dialog" class="dlg">
       <h2>Réglages</h2>
-      <label>Année de la saison <input type="number" id="inAnnee" min="2000" max="2100"></label>
-      <label>Climat
+      <label>Mon climat
         <select id="inClimat">
-          <option value="-0.5">Doux (Midi, littoral) — 2 semaines d'avance</option>
-          <option value="0">Tempéré (majorité de la France)</option>
-          <option value="0.5">Frais (Nord-Est, altitude moyenne) — 2 semaines de retard</option>
-          <option value="1">Montagne — 1 mois de retard</option>
+          <option value="-0.5">Doux (Midi, littoral)</option>
+          <option value="0">Tempéré</option>
+          <option value="0.5">Frais (Nord-Est)</option>
+          <option value="1">Montagne</option>
         </select>
       </label>
-      <label>Mon niveau (ajuste les rendements)
-        <select id="inNiveau">
-          <option value="0.7">Débutant (−30 %)</option>
-          <option value="1">Habitué</option>
-          <option value="1.2">Confirmé (+20 %)</option>
-        </select>
-      </label>
-      <div class="dlg-actions">
-        <button type="button" class="btn" id="btnExport">⬇️ Sauvegarder (fichier)</button>
-        <button type="button" class="btn" id="btnCopie">📋 Copier la sauvegarde</button>
-        <label class="btn">⬆️ Charger un fichier<input type="file" id="inImport" accept="application/json" hidden></label>
-        <button type="button" class="btn" id="btnPrint">🖨️ Imprimer</button>
-        <button type="button" class="btn" id="btnSaison">🔄 Passer à la saison suivante</button>
-        <button type="button" class="btn danger" id="btnReset">🗑️ Tout effacer</button>
+      <div class="actions">
+        <button type="button" class="btn" id="btnExport">Sauvegarder</button>
+        <button type="button" class="btn" id="btnCopie">Copier</button>
+        <label class="btn">Charger<input type="file" id="inImport" accept="application/json" hidden></label>
+        <button type="button" class="btn rouge" id="btnReset">Tout effacer</button>
       </div>
-      <p class="note">Vos données restent dans ce navigateur. « Saison suivante » mémorise la famille cultivée sur chaque planche (pour la rotation) puis vide le plan.</p>
-      <button class="btn primaire" value="ok">Fermer</button>
+      <p class="note">Votre potager est enregistré dans ce navigateur. Sauvegardez-le pour le retrouver sur un autre appareil.</p>
+      <button class="btn plein" value="ok">Fermer</button>
     </form>
   </dialog>
 
   <dialog id="confirm">
     <form method="dialog" class="dlg">
       <p id="confirmTxt"></p>
-      <div class="dlg-actions fin">
+      <div class="actions fin">
         <button class="btn" value="non">Annuler</button>
-        <button class="btn primaire" value="oui">Confirmer</button>
+        <button class="btn plein" value="oui">Confirmer</button>
       </div>
     </form>
   </dialog>
