@@ -1,6 +1,6 @@
 // Plume and the visual symbols of the film. Everything is drawn in local units around (0, 0).
 import React from "react";
-import { random } from "remotion";
+import { random, useCurrentFrame } from "remotion";
 import { ACCENT, HAND, INK, Ink, LIGHT, PAPER, circle } from "./kit2";
 
 export type Eyes = "closed" | "open" | "wide";
@@ -8,13 +8,20 @@ export type Brows = "none" | "worried" | "relaxed";
 export type Mouth = "none" | "smile" | "wavy" | "o" | "yawn" | "flat";
 
 /** Plume's head, radius 100. `look` moves the pupils; `p` draws it in. */
-export const Head = ({ eyes = "open", brows = "none", mouth = "none", look = [0, 0], blush = 0, sweat = 0, p = 1 }: {
-  eyes?: Eyes; brows?: Brows; mouth?: Mouth; look?: [number, number]; blush?: number; sweat?: number; p?: number;
+export const Head = ({ eyes: eyesIn = "open", brows = "none", mouth: mouthIn = "flat", look = [0, 0], blush = 0, sweat = 0, p = 1, alive = true }: {
+  eyes?: Eyes; brows?: Brows; mouth?: Mouth; look?: [number, number]; blush?: number; sweat?: number; p?: number; alive?: boolean;
 }) => {
   const [lx, ly] = look;
   const f = p >= 1;
+  const frame = useCurrentFrame();
+  // Toujours une bouche (règle de la chaîne) ; « none » devient une bouche neutre.
+  const mouth: Mouth = mouthIn === "none" ? "flat" : mouthIn;
+  // Vivant : clignement ~toutes les 2,6 s (3 images) et respiration légère.
+  const blink = alive && eyesIn !== "closed" && (frame + 31) % 78 < 3;
+  const eyes: Eyes = blink ? "closed" : eyesIn;
+  const breath = alive ? 1 + 0.018 * Math.sin(frame / 9) : 1;
   return (
-    <g>
+    <g transform={`scale(${2 - breath} ${breath})`}>
       <Ink d={circle(0, 0, 100)} p={p} fill={PAPER} width={8} />
       {f && (
         <>

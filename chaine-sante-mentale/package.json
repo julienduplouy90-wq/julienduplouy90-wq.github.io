@@ -8,6 +8,7 @@
   "dependencies": {
     "@remotion/cli": "^4.0.548",
     "@remotion/google-fonts": "^4.0.548",
+    "@remotion/layout-utils": "^4.0.548",
     "@remotion/media": "^4.0.548",
     "@remotion/media-utils": "^4.0.548",
     "@types/react": "^18.3.32",

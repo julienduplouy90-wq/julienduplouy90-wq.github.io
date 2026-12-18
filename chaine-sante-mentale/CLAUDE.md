@@ -7,6 +7,7 @@ Films animés **sans voix**, rapides et visuellement explicites (environ 1 à 3 
 - **Encre** : `#222`, trait de 7 px (5 px pour les détails, 10 px pour les éléments forts), bouts et angles arrondis. Remplissages seulement en couleur papier (pour masquer) ou pour les barres de la batterie.
 - **Couleur d'accent** : rouge-orangé `#E4572E`, réservé à l'émotion (stress, cœur, mot clé). Au plus 1 ou 2 éléments rouges à l'écran en même temps. Un jaune `#F2C14E` est permis pour la lumière qui apaise (une lampe), au plus une fois par film.
 - **Personnage, Plume** : grosse tête ronde (rayon 100 dans `cast.tsx`), corps, bras et jambes en traits simples. Visage expressif : yeux, sourcils, bouche, rougeurs rouges, goutte de sueur (voir `Head` dans `src/film2/cast.tsx`).
+- **Plume a TOUJOURS une bouche** (demande explicite). `Head` met une bouche neutre par défaut ; il cligne des yeux et respire tout seul (`alive`).
 - **Police** : Caveat 700 (manuscrite), en noir ou en rouge. 64 à 80 px pour le texte principal, 40 px pour les petites lignes.
 
 ## Règle n°1 : compréhensible sans le son
@@ -32,7 +33,8 @@ Films animés **sans voix**, rapides et visuellement explicites (environ 1 à 3 
 
 ## Son
 - Musique : un morceau rythmé de la YouTube Audio Library qui suit l'histoire (calme, montée, coupure au twist, reprise douce), sous les bruitages. Les pics restent sous −0,5 dB.
-- Bruitages dans `public/sfx/` : `tick.wav` (horloge), `pop.wav` (yeux, apparition), `whoosh.wav` (passage), `heartbeat.wav` (stress), `chime.wav` (apaisement), `drone.wav` (nappe tendue), `page.wav` (page qui tourne), `boom.wav` (impact), `click.wav` (interrupteur), `ding.wav` (case cochée), `scribble.wav` (écriture), `drain.wav` (batterie qui baisse), `puff.wav`, `yawn.wav`, `laugh.wav`. Un bruitage tombe sur l'image exacte de son action.
+- Bruitages dans `public/sfx/` : `tick.wav` (horloge), `pop.wav` (yeux, apparition), `whoosh.wav` (passage), `heartbeat.wav` (stress), `chime.wav` (apaisement), `drone.wav` (nappe tendue), `page.wav` (page qui tourne), `boom.wav` (impact), `click.wav` (interrupteur), `ding.wav` (case cochée), `scribble.wav` (écriture), `drain.wav` (batterie qui baisse), `puff.wav`, `yawn.wav`, `laugh.wav`, et (générés par `sfx_gen.py`) `whip`, `swish`, `riser`, `subboom`, `stamp`, `whisper`, `glitch`, `deflate`, `brick`, `ding1/2/3`, `creak`, `sparkle`, `type`, `pop2`, `pulse`. Un bruitage tombe sur l'image exacte de son action.
+- Shorts avec voix : utiliser la couche motion `src/short/fx.tsx` (tremblé du trait, ombre papier, entrées de plan, titres lettre à lettre, sous-titres karaoké, éclats).
 
 ## Cadre
 - 1920×1080, 30 fps. Marge de sécurité de 80 px : aucun texte ne touche les bords.

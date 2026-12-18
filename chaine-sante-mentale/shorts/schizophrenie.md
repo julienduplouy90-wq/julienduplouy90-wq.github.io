@@ -3,6 +3,15 @@
 Format : vertical 1080×1920, 40 s, **voix off féminine** + sous-titres dynamiques (le mot prononcé passe en rouge).
 Code : `src/short/Schizophrenie.tsx` · composition `Short-Schizophrenie` · rendu `out/short-schizophrenie.mp4`.
 
+## Couche motion (v2, `src/short/fx.tsx`)
+- **Trait qui « tremble »** (filtre SVG re-tiré toutes les 3 images) + **ombre papier découpé** sur tout le dessin.
+- **Entrées de plan** variées : coup de fouet latéral avec flou, zoom, chute avec rebond, « punch ». Aussi sur les coupes internes.
+- **Titres lettre par lettre** (chaque lettre tombe avec rebond).
+- **Sous-titres karaoké** : chaque mot apparaît quand il est dit, le mot en cours est rouge et souligné à la main ; mots clés en rouge et plus gros.
+- **Éclats d'encre et étincelles** sur les moments forts ; lignes de vitesse pendant la plongée de l'iceberg.
+- **Plume vivant** : il cligne des yeux, respire, a **toujours une bouche**.
+- **Bruitages** faits maison (`sfx_gen.py`) : whip, swish, riser, subboom, stamp, whisper, glitch, deflate, brick, ding1-2-3 (gamme montante), creak, sparkle, type, pop2, pulse.
+
 ## Voix off
 - Texte : `vo/schizophrenie.txt` (une phrase par ligne).
 - Générée gratuitement avec `vo_build.py` (voix neuronale Microsoft Edge `fr-FR-VivienneMultilingualNeural`, +12 %), phrase par phrase, recollée avec des pauses de 0,22 s.
