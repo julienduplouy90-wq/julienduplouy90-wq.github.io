@@ -49,7 +49,7 @@ body {
 .atouts li::before { content: ""; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--or); }
 /* Compteur d'utilisateurs : pastille fixe en bas à gauche */
 .compteur {
-  position: fixed; z-index: 25; left: 18px; bottom: 18px; margin: 0;
+  position: fixed; z-index: 25; right: 18px; bottom: 18px; margin: 0;
   display: flex; align-items: center; gap: 8px;
   padding: 8px 14px 8px 12px; border-radius: 99px;
   background: var(--nuit); color: #fff; font-size: .8rem; font-weight: 600;
@@ -255,7 +255,7 @@ input:disabled { color: #a3aea8; }
     transition: transform .25s, opacity .25s;
   }
   .barre.cache { transform: translateY(140%); opacity: 0; }
-  .compteur { left: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); font-size: .74rem; padding: 6px 12px 6px 10px; transition: bottom .25s; }
+  .compteur { right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); font-size: .74rem; padding: 6px 12px 6px 10px; transition: bottom .25s; }
   body.has-barre .cpt-long { display: none; }
   body.has-barre .cpt-court { display: inline; }
   body.has-barre .compteur { bottom: calc(90px + env(safe-area-inset-bottom)); }

@@ -593,8 +593,13 @@
   var COMPTEUR = 'api/compteur.php';
   var CLE_COMPTE = 'taxe-serre-compte';
   function afficherCompteur(n) {
-    if (!(n > 0)) return;
+    n = Math.max(0, Math.floor(Number(n) || 0));
     var el = $('compteur');
+    if (n === 0) {
+      el.innerHTML = '<span><span class="cpt-long">Soyez le premier à l\'utiliser</span><span class="cpt-court">Soyez le premier</span></span>';
+      el.hidden = false;
+      return;
+    }
     el.innerHTML = '<span><strong>' + esc(esp(nf0.format(n))) + '</strong> <span class="cpt-long">' +
       (n > 1 ? 'personnes l\'ont déjà utilisé' : 'personne l\'a déjà utilisé') + '</span><span class="cpt-court">' +
       (n > 1 ? 'utilisateurs' : 'utilisateur') + '</span></span>';
