@@ -1,4 +1,8 @@
 import { ShortBipolaireVoix, BIPO_VOIX_SECONDS } from "./short/BipolaireVoix";
+import { ShortSignes, SIGNES_SECONDS } from "./short/Signes";
+import { ShortDelire, DELIRE_SECONDS } from "./short/Delire";
+import { ShortCannabis, CANNABIS_SECONDS } from "./short/Cannabis";
+import { ShortProche, PROCHE_SECONDS } from "./short/Proche";
 import { ShortVoix, VOIX_SECONDS } from "./short/Voix";
 import { ShortCallyope, CALLYOPE_SECONDS } from "./short/Callyope";
 import { Composition } from "remotion";
@@ -18,6 +22,10 @@ export const RemotionRoot = () => {
   return (
     <>
       <Composition id="Short-Bipolaire-Voix" component={ShortBipolaireVoix} durationInFrames={Math.round(BIPO_VOIX_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-Signes" component={ShortSignes} durationInFrames={Math.round(SIGNES_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-Delire" component={ShortDelire} durationInFrames={Math.round(DELIRE_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-Cannabis" component={ShortCannabis} durationInFrames={Math.round(CANNABIS_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-Proche" component={ShortProche} durationInFrames={Math.round(PROCHE_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Voix" component={ShortVoix} durationInFrames={Math.round(VOIX_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Callyope" component={ShortCallyope} durationInFrames={Math.round(CALLYOPE_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Depression" component={ShortDepression} durationInFrames={Math.round(DEPRESSION_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />

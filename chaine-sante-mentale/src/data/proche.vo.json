@@ -1,0 +1,644 @@
+{
+ "duration": 37.407,
+ "sentences": [
+  {
+   "text": "Quand quelqu'un que tu aimes vit avec une schizophrénie, on se sent vite démuni.",
+   "start": 0.0,
+   "end": 3.765,
+   "words": [
+    {
+     "word": "Quand",
+     "start": 0.04,
+     "end": 0.196
+    },
+    {
+     "word": "quelqu'un",
+     "start": 0.207,
+     "end": 0.62
+    },
+    {
+     "word": "que",
+     "start": 0.631,
+     "end": 0.765
+    },
+    {
+     "word": "tu",
+     "start": 0.776,
+     "end": 0.944
+    },
+    {
+     "word": "aimes",
+     "start": 0.955,
+     "end": 1.111
+    },
+    {
+     "word": "vit",
+     "start": 1.122,
+     "end": 1.323
+    },
+    {
+     "word": "avec",
+     "start": 1.334,
+     "end": 1.546
+    },
+    {
+     "word": "une",
+     "start": 1.558,
+     "end": 1.647
+    },
+    {
+     "word": "schizophrénie",
+     "start": 1.658,
+     "end": 2.283
+    },
+    {
+     "word": "on",
+     "start": 2.584,
+     "end": 2.64
+    },
+    {
+     "word": "se",
+     "start": 2.651,
+     "end": 2.774
+    },
+    {
+     "word": "sent",
+     "start": 2.785,
+     "end": 2.919
+    },
+    {
+     "word": "vite",
+     "start": 2.93,
+     "end": 3.131
+    },
+    {
+     "word": "démuni",
+     "start": 3.142,
+     "end": 3.645
+    }
+   ]
+  },
+  {
+   "text": "Premier réflexe : parler calmement, avec des phrases simples.",
+   "start": 3.985,
+   "end": 7.169,
+   "words": [
+    {
+     "word": "Premier",
+     "start": 4.025,
+     "end": 4.348
+    },
+    {
+     "word": "réflexe",
+     "start": 4.359,
+     "end": 4.917
+    },
+    {
+     "word": "parler",
+     "start": 5.096,
+     "end": 5.33
+    },
+    {
+     "word": "calmement",
+     "start": 5.342,
+     "end": 5.799
+    },
+    {
+     "word": "avec",
+     "start": 5.967,
+     "end": 6.156
+    },
+    {
+     "word": "des",
+     "start": 6.167,
+     "end": 6.268
+    },
+    {
+     "word": "phrases",
+     "start": 6.279,
+     "end": 6.625
+    },
+    {
+     "word": "simples",
+     "start": 6.636,
+     "end": 7.049
+    }
+   ]
+  },
+  {
+   "text": "Ne pas débattre de ses voix ou de ses idées, mais accueillir ce qu'il ressent.",
+   "start": 7.389,
+   "end": 10.83,
+   "words": [
+    {
+     "word": "Ne",
+     "start": 7.429,
+     "end": 7.551
+    },
+    {
+     "word": "pas",
+     "start": 7.563,
+     "end": 7.685
+    },
+    {
+     "word": "débattre",
+     "start": 7.696,
+     "end": 8.076
+    },
+    {
+     "word": "de",
+     "start": 8.087,
+     "end": 8.199
+    },
+    {
+     "word": "ses",
+     "start": 8.21,
+     "end": 8.344
+    },
+    {
+     "word": "voix",
+     "start": 8.355,
+     "end": 8.545
+    },
+    {
+     "word": "ou",
+     "start": 8.556,
+     "end": 8.634
+    },
+    {
+     "word": "de",
+     "start": 8.645,
+     "end": 8.746
+    },
+    {
+     "word": "ses",
+     "start": 8.757,
+     "end": 8.88
+    },
+    {
+     "word": "idées",
+     "start": 8.891,
+     "end": 9.192
+    },
+    {
+     "word": "mais",
+     "start": 9.516,
+     "end": 9.594
+    },
+    {
+     "word": "accueillir",
+     "start": 9.605,
+     "end": 10.063
+    },
+    {
+     "word": "ce",
+     "start": 10.074,
+     "end": 10.163
+    },
+    {
+     "word": "qu'il",
+     "start": 10.174,
+     "end": 10.33
+    },
+    {
+     "word": "ressent",
+     "start": 10.342,
+     "end": 10.71
+    }
+   ]
+  },
+  {
+   "text": "Garder le lien, même s'il s'isole : un message, un café, une balade.",
+   "start": 11.05,
+   "end": 15.306,
+   "words": [
+    {
+     "word": "Garder",
+     "start": 11.09,
+     "end": 11.424
+    },
+    {
+     "word": "le",
+     "start": 11.436,
+     "end": 11.536
+    },
+    {
+     "word": "lien",
+     "start": 11.547,
+     "end": 11.804
+    },
+    {
+     "word": "même",
+     "start": 12.049,
+     "end": 12.217
+    },
+    {
+     "word": "s'il",
+     "start": 12.228,
+     "end": 12.407
+    },
+    {
+     "word": "s'isole",
+     "start": 12.418,
+     "end": 12.853
+    },
+    {
+     "word": "un",
+     "start": 13.11,
+     "end": 13.166
+    },
+    {
+     "word": "message",
+     "start": 13.177,
+     "end": 13.657
+    },
+    {
+     "word": "un",
+     "start": 13.902,
+     "end": 13.969
+    },
+    {
+     "word": "café",
+     "start": 13.98,
+     "end": 14.371
+    },
+    {
+     "word": "une",
+     "start": 14.639,
+     "end": 14.728
+    },
+    {
+     "word": "balade",
+     "start": 14.739,
+     "end": 15.186
+    }
+   ]
+  },
+  {
+   "text": "Encourager le suivi, sans menacer ni forcer.",
+   "start": 15.526,
+   "end": 18.041,
+   "words": [
+    {
+     "word": "Encourager",
+     "start": 15.566,
+     "end": 16.079
+    },
+    {
+     "word": "le",
+     "start": 16.09,
+     "end": 16.202
+    },
+    {
+     "word": "suivi",
+     "start": 16.213,
+     "end": 16.604
+    },
+    {
+     "word": "sans",
+     "start": 16.804,
+     "end": 16.972
+    },
+    {
+     "word": "menacer",
+     "start": 16.983,
+     "end": 17.318
+    },
+    {
+     "word": "ni",
+     "start": 17.329,
+     "end": 17.441
+    },
+    {
+     "word": "forcer",
+     "start": 17.452,
+     "end": 17.921
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : tout porter seul, jusqu'à l'épuisement.",
+   "start": 18.261,
+   "end": 21.334,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 18.301,
+     "end": 18.49
+    },
+    {
+     "word": "le",
+     "start": 18.502,
+     "end": 18.613
+    },
+    {
+     "word": "piège",
+     "start": 18.624,
+     "end": 19.026
+    },
+    {
+     "word": "tout",
+     "start": 19.283,
+     "end": 19.394
+    },
+    {
+     "word": "porter",
+     "start": 19.406,
+     "end": 19.718
+    },
+    {
+     "word": "seul",
+     "start": 19.729,
+     "end": 20.086
+    },
+    {
+     "word": "jusqu'à",
+     "start": 20.388,
+     "end": 20.644
+    },
+    {
+     "word": "l'épuisement",
+     "start": 20.656,
+     "end": 21.214
+    }
+   ]
+  },
+  {
+   "text": "Les proches aussi ont besoin d'aide.",
+   "start": 21.554,
+   "end": 23.343,
+   "words": [
+    {
+     "word": "Les",
+     "start": 21.594,
+     "end": 21.772
+    },
+    {
+     "word": "proches",
+     "start": 21.783,
+     "end": 22.074
+    },
+    {
+     "word": "aussi",
+     "start": 22.085,
+     "end": 22.408
+    },
+    {
+     "word": "ont",
+     "start": 22.42,
+     "end": 22.509
+    },
+    {
+     "word": "besoin",
+     "start": 22.52,
+     "end": 22.821
+    },
+    {
+     "word": "d'aide",
+     "start": 22.832,
+     "end": 23.223
+    }
+   ]
+  },
+  {
+   "text": "L'Unafam accompagne gratuitement les familles et l'entourage.",
+   "start": 23.563,
+   "end": 26.412,
+   "words": [
+    {
+     "word": "L'Unafam",
+     "start": 23.603,
+     "end": 24.172
+    },
+    {
+     "word": "accompagne",
+     "start": 24.183,
+     "end": 24.607
+    },
+    {
+     "word": "gratuitement",
+     "start": 24.618,
+     "end": 25.154
+    },
+    {
+     "word": "les",
+     "start": 25.165,
+     "end": 25.266
+    },
+    {
+     "word": "familles",
+     "start": 25.277,
+     "end": 25.623
+    },
+    {
+     "word": "et",
+     "start": 25.634,
+     "end": 25.667
+    },
+    {
+     "word": "l'entourage",
+     "start": 25.679,
+     "end": 26.292
+    }
+   ]
+  },
+  {
+   "text": "Il existe aussi des formations pour les familles, comme Profamille.",
+   "start": 26.632,
+   "end": 29.861,
+   "words": [
+    {
+     "word": "Il",
+     "start": 26.672,
+     "end": 26.861
+    },
+    {
+     "word": "existe",
+     "start": 26.873,
+     "end": 27.241
+    },
+    {
+     "word": "aussi",
+     "start": 27.252,
+     "end": 27.442
+    },
+    {
+     "word": "des",
+     "start": 27.453,
+     "end": 27.542
+    },
+    {
+     "word": "formations",
+     "start": 27.553,
+     "end": 28.022
+    },
+    {
+     "word": "pour",
+     "start": 28.033,
+     "end": 28.156
+    },
+    {
+     "word": "les",
+     "start": 28.167,
+     "end": 28.256
+    },
+    {
+     "word": "familles",
+     "start": 28.268,
+     "end": 28.725
+    },
+    {
+     "word": "comme",
+     "start": 29.004,
+     "end": 29.149
+    },
+    {
+     "word": "Profamille",
+     "start": 29.16,
+     "end": 29.741
+    }
+   ]
+  },
+  {
+   "text": "Et en cas de danger immédiat : le 15 ou le 112.",
+   "start": 30.081,
+   "end": 32.953,
+   "words": [
+    {
+     "word": "Et",
+     "start": 30.121,
+     "end": 30.243
+    },
+    {
+     "word": "en",
+     "start": 30.255,
+     "end": 30.333
+    },
+    {
+     "word": "cas",
+     "start": 30.344,
+     "end": 30.5
+    },
+    {
+     "word": "de",
+     "start": 30.511,
+     "end": 30.623
+    },
+    {
+     "word": "danger",
+     "start": 30.634,
+     "end": 30.98
+    },
+    {
+     "word": "immédiat",
+     "start": 30.991,
+     "end": 31.438
+    },
+    {
+     "word": "le",
+     "start": 31.728,
+     "end": 31.828
+    },
+    {
+     "word": "15",
+     "start": 31.839,
+     "end": 32.141
+    },
+    {
+     "word": "ou",
+     "start": 32.152,
+     "end": 32.208
+    },
+    {
+     "word": "le",
+     "start": 32.219,
+     "end": 32.33
+    },
+    {
+     "word": "112",
+     "start": 32.342,
+     "end": 32.833
+    }
+   ]
+  },
+  {
+   "text": "Prendre soin de toi, c'est aussi l'aider.",
+   "start": 33.173,
+   "end": 35.208,
+   "words": [
+    {
+     "word": "Prendre",
+     "start": 33.213,
+     "end": 33.57
+    },
+    {
+     "word": "soin",
+     "start": 33.581,
+     "end": 33.748
+    },
+    {
+     "word": "de",
+     "start": 33.759,
+     "end": 33.871
+    },
+    {
+     "word": "toi",
+     "start": 33.882,
+     "end": 34.128
+    },
+    {
+     "word": "c'est",
+     "start": 34.306,
+     "end": 34.44
+    },
+    {
+     "word": "aussi",
+     "start": 34.451,
+     "end": 34.697
+    },
+    {
+     "word": "l'aider",
+     "start": 34.708,
+     "end": 35.088
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu as un proche concerné ?",
+   "start": 35.428,
+   "end": 37.407,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 35.468,
+     "end": 35.903
+    },
+    {
+     "word": "tu",
+     "start": 36.148,
+     "end": 36.282
+    },
+    {
+     "word": "as",
+     "start": 36.294,
+     "end": 36.383
+    },
+    {
+     "word": "un",
+     "start": 36.394,
+     "end": 36.472
+    },
+    {
+     "word": "proche",
+     "start": 36.483,
+     "end": 36.729
+    },
+    {
+     "word": "concerné",
+     "start": 36.74,
+     "end": 37.287
+    }
+   ]
+  }
+ ]
+}
