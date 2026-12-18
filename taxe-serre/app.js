@@ -277,7 +277,7 @@
 
   function chargerTaux() {
     var c = etat.commune;
-    $('commune-status').textContent = 'Recherche des taux votés…';
+    $('commune-status').innerHTML = '<p class="hint">Recherche des taux votés…</p>';
     var dep = 'departement="' + c.dep + '"';
     var idf = DEPTS_IDF.indexOf(c.dep) >= 0;
     Promise.all([
@@ -292,7 +292,7 @@
       etat.secteurs = res[3];
       appliquerTaux();
     }).catch(function () {
-      $('commune-status').innerHTML = '<span class="notice warn" style="display:block">Les taux officiels n\'ont pas pu être récupérés (service data.economie.gouv.fr indisponible). Saisissez-les à la main dans la partie 4 ou réessayez plus tard.</span>';
+      $('commune-status').innerHTML = '<span class="notice warn" style="display:block">Les taux officiels n\'ont pas pu être récupérés (service data.economie.gouv.fr indisponible). Saisissez-les à la main dans le volet « Taux appliqués » ou réessayez plus tard.</span>';
       etat.lignesBase = []; etat.lignesDep = []; etat.lignesReg = []; etat.secteurs = [];
       appliquerTaux(true);
     });
@@ -343,7 +343,7 @@
       sources.push('Commune : ' + fmtPct(base.taux) + ' — ' + esc(base.libelle_commune) + ', délibération en vigueur depuis le ' + new Date(base.date_effet).toLocaleDateString('fr-FR') + (base.def_prov === 'PROVISOIRE' ? ' (provisoire)' : ''));
     } else if (!echec) {
       tCom = 1;
-      msgs.push('<div class="notice warn">Aucune délibération communale n\'est enregistrée pour ' + esc(c.nom) + ' en ' + Y + '. Taux retenu par défaut : <strong>1 %</strong> (taux de plein droit des communes dotées d\'un PLU). Si votre commune n\'a pas institué la taxe d\'aménagement, mettez 0 % dans la partie 4 — la mairie peut vous le confirmer.</div>');
+      msgs.push('<div class="notice warn">Aucune délibération communale n\'est enregistrée pour ' + esc(c.nom) + ' en ' + Y + '. Taux retenu par défaut : <strong>1 %</strong> (taux de plein droit des communes dotées d\'un PLU). Si votre commune n\'a pas institué la taxe d\'aménagement, mettez 0 % dans le volet « Taux appliqués » — la mairie peut vous le confirmer.</div>');
     }
     if (sect) {
       tCom = sect.taux;
@@ -353,7 +353,7 @@
     var ld = choisirLigneDep(Y, base);
     var tDep, xDep = 0;
     if (ld) { tDep = ld.taux; xDep = ld.abris_de_jardin || 0; sources.push('Département : ' + fmtPct(ld.taux) + ' (en vigueur depuis ' + an(ld.date_effet) + ')'); }
-    else if (!echec) { tDep = 0; msgs.push('<div class="notice warn">Taux départemental introuvable pour ' + Y + ' : vérifiez-le auprès de la DDT(M) et saisissez-le en partie 4.</div>'); }
+    else if (!echec) { tDep = 0; msgs.push('<div class="notice warn">Taux départemental introuvable pour ' + Y + ' : vérifiez-le auprès de la DDT(M) et saisissez-le dans le volet « Taux appliqués ».</div>'); }
 
     var tReg = 0, xReg = 0;
     if (idf) {
@@ -430,10 +430,10 @@
 
   // ------------------------------------------------------------- Formulaire
   var LIBELLES = {
-    chapelle: ['Hauteur des parois latérales (m)', 'Hauteur au faîtage (m)'],
-    tunnel: ['Hauteur des côtés droits (m, 0 si les arceaux partent du sol)', 'Hauteur au centre (m)'],
-    appentis: ['Hauteur côté bas (m)', 'Hauteur côté haut, contre le mur (m)'],
-    plat: ['Hauteur intérieure (m)', '']
+    chapelle: ['Hauteur parois (m)', 'Hauteur faîtage (m)'],
+    tunnel: ['Hauteur côtés (m)', 'Hauteur centre (m)'],
+    appentis: ['Hauteur côté bas (m)', 'Hauteur côté haut (m)'],
+    plat: ['Hauteur (m)', '']
   };
   function forme() { return document.querySelector('input[name=forme]:checked').value; }
 
@@ -507,68 +507,98 @@
     PC: 'Permis de construire'
   };
 
+  // Volets du résultat : on garde ceux que l'utilisateur a ouverts d'un calcul à l'autre.
+  var voletsOuverts = {};
+  function volet(cle, titre, contenu) {
+    return '<details data-k="' + cle + '"' + (voletsOuverts[cle] ? ' open' : '') + '><summary>' + titre + '</summary>' + contenu + '</details>';
+  }
+  function memoriserVolets() {
+    Array.prototype.forEach.call($('result').querySelectorAll('details[data-k]'), function (d) { voletsOuverts[d.dataset.k] = d.open; });
+  }
+
+  function majResumes(p) {
+    var t = 'Commune ' + fmtPct(p.tCom) + ' · Dép. ' + fmtPct(p.tDep) + (p.idf ? ' · Région ' + fmtPct(p.tReg) : '');
+    $('taux-resume').textContent = etat.commune ? t : '—';
+    var s = [];
+    if (p.annexe) s.push('abattement 50 %');
+    if (p.autres > 0) s.push('+ ' + fmtM2(p.autres));
+    $('sit-resume').textContent = s.length ? s.join(' · ') : 'aucun abattement';
+  }
+
+  function majBarre(r) {
+    var b = $('barre');
+    b.hidden = !etat.commune;
+    document.body.classList.toggle('has-barre', !!etat.commune);
+    $('barre-total').textContent = r.statut === 'du' ? fmtEur(r.total) : '0\u00a0€';
+  }
+
   function calculerEtAfficher() {
     var p = lireParams();
     var r = calculer(p);
     dessinerProfil(p, r);
+    majResumes(p);
+    majBarre(r);
+    memoriserVolets();
     var el = $('result');
     if (!etat.commune) {
-      el.innerHTML = '<h2>Résultat</h2><p class="sub">Surface taxable : <strong>' + esc(fmtM2(r.surfaceTaxable)) + '</strong> — ' + esc(FORMALITES[r.formalite]) + '</p><p class="placeholder">Choisissez votre commune pour obtenir le montant avec les taux officiels.</p>';
+      el.innerHTML = '<h2>Résultat</h2><p class="total" style="font-size:1.6rem">' + esc(fmtM2(r.surfaceTaxable)) + '</p><p class="sub">de surface taxable · ' + esc(FORMALITES[r.formalite].toLowerCase()) + '</p><p class="placeholder">Indiquez votre commune pour obtenir le montant avec les taux officiels.</p>';
       return;
     }
     var h = '<h2>Taxe estimée</h2>';
     h += '<div class="badges"><span class="badge">' + esc(etat.commune.nom) + '</span><span class="badge">' + p.annee + '</span><span class="badge' + (r.formalite === 'PC' ? ' warn' : '') + '">' + esc(FORMALITES[r.formalite]) + '</span></div>';
 
     if (r.statut !== 'du') {
-      h += '<p class="total zero">0\u00a0€</p>';
+      h += '<p class="total">0\u00a0€</p>';
       h += '<p class="sub">' + (r.statut === 'exonere' ? 'Exonérée' : 'Aucune taxe due') + '</p>';
-      h += '<div class="notice ok">' + esc(r.motif) + '</div>';
-      h += detailSurface(p, r);
-      h += '<button class="btn" type="button" onclick="window.print()">Imprimer le résultat</button>';
+      h += '<p class="notice ok">' + esc(r.motif) + '</p>';
+      h += volet('surface', 'Surface prise en compte', detailSurface(p, r));
       el.innerHTML = h;
       return;
     }
 
     h += '<p class="total">' + fmtEur(r.total) + '</p>';
-    h += '<p class="sub">dont taxe d\'aménagement ' + fmtEur(r.ta) + (r.tap ? ' et taxe d\'archéologie préventive ' + fmtEur(r.tap) : '') + '</p>';
+    h += '<p class="sub">' + fmtM2(r.surfaceTaxable) + ' taxables sur ' + fmtM2(r.emprise) + ' au sol' + (r.echeances === 2 ? ' · payable en deux fois' : '') + '</p>';
 
-    h += '<table><thead><tr><th>Élément</th><th class="m">Montant</th></tr></thead><tbody>';
+    h += '<table><tbody>';
     h += '<tr><td>Base d\'imposition<small>' + baseDetail(r) + '</small></td><td class="m">' + fmtEur(Math.round(r.base)) + '</td></tr>';
     r.parts.forEach(function (pt) {
-      h += '<tr><td>' + esc(pt.nom) + ' <small>taux ' + fmtPct(pt.taux) + (pt.exo ? ' — exonération serres de jardin ' + fmtPct(pt.exo) : '') + '</small></td><td class="m">' + fmtEur(pt.montant) + '</td></tr>';
+      h += '<tr><td>' + esc(pt.nom) + '<small>' + fmtPct(pt.taux) + (pt.exo ? ' · serres de jardin exonérées à ' + fmtPct(pt.exo) : '') + '</small></td><td class="m">' + fmtEur(pt.montant) + '</td></tr>';
     });
-    if (p.fondations) h += '<tr><td>Taxe d\'archéologie préventive<small>' + fmtPct(TAUX_TAP) + ' de la base, travaux touchant le sous-sol ; non concernée par les exonérations votées localement</small></td><td class="m">' + fmtEur(r.tap) + '</td></tr>';
+    if (p.fondations) h += '<tr><td>Archéologie préventive<small>' + fmtPct(TAUX_TAP) + ' de la base (fondations)</small></td><td class="m">' + fmtEur(r.tap) + '</td></tr>';
     h += '<tr class="tot"><td>Total</td><td class="m">' + fmtEur(r.total) + '</td></tr>';
     h += '</tbody></table>';
 
-    h += detailSurface(p, r);
-
-    h += '<h3>Exonérations et abattements</h3><ul>';
+    var ex = '<ul>';
     if (p.usage === 'jardin') {
       if (r.exoEligible) {
         var anyExo = r.parts.some(function (pt) { return pt.exo > 0; });
-        h += '<li>' + (anyExo ? 'Exonération des serres de jardin appliquée là où elle a été votée.' : 'Votre serre (≤ 20 m², usage non professionnel) pourrait être exonérée, mais ni la commune, ni le département' + (p.idf ? ', ni la région' : '') + ' n\'ont voté cette exonération.') + '</li>';
+        ex += '<li>' + (anyExo ? 'Exonération des serres de jardin appliquée là où elle a été votée.' : 'Une serre de jardin de 20 m² au plus peut être exonérée, mais ni la commune, ni le département' + (p.idf ? ', ni la région' : '') + ' ne l\'ont voté.') + '</li>';
       } else {
-        h += '<li>Exonération facultative des serres de jardin non applicable : ' + (p.annee >= 2026 ? 'la surface dépasse 20 m².' : 'avant 2026, elle était réservée aux serres soumises à déclaration préalable.') + '</li>';
+        ex += '<li>Exonération des serres de jardin impossible : ' + (p.annee >= 2026 ? 'la surface taxable dépasse 20 m².' : 'avant 2026, elle était réservée aux serres soumises à déclaration préalable.') + '</li>';
       }
       if (p.annexe) {
-        h += '<li>' + (r.surfaceAbattue > 0 ? 'Abattement de 50 % appliqué sur ' + fmtM2(r.surfaceAbattue) + ' (valeur ramenée à ' + fmtEur(r.valeurAbattue) + '/m²).' : 'Pas d\'abattement : les 100 premiers m² de votre résidence principale sont déjà utilisés par la surface existante.') + '</li>';
+        ex += '<li>' + (r.surfaceAbattue > 0 ? 'Abattement de 50 % sur ' + fmtM2(r.surfaceAbattue) + ' (valeur ramenée à ' + fmtEur(r.valeurAbattue) + '/m²).' : 'Pas d\'abattement : les 100 premiers m² de la résidence principale sont déjà atteints.') + '</li>';
       } else {
-        h += '<li>Pas d\'abattement de 50 % (la serre n\'est pas déclarée comme annexe de la résidence principale).</li>';
+        ex += '<li>Pas d\'abattement de 50 % : la serre n\'est pas déclarée comme annexe de la résidence principale (voir « Situation personnelle »).</li>';
       }
     } else {
-      h += '<li>Serre professionnelle : ni exonération des serres de jardin, ni abattement « résidence principale ».</li>';
+      ex += '<li>Serre professionnelle : ni exonération des serres de jardin, ni abattement « résidence principale ».</li>';
     }
-    h += '</ul>';
+    if (p.fondations) ex += '<li>La taxe d\'archéologie préventive n\'est pas concernée par les exonérations votées localement.</li>';
+    ex += '</ul>';
 
-    h += '<h3>Quand et comment payer</h3><ul>';
-    h += '<li>Déclarez la serre dans les 90 jours qui suivent l\'achèvement des travaux, depuis votre espace particulier sur impots.gouv.fr (« Biens immobiliers »).</li>';
-    h += '<li>' + (r.echeances === 1 ? 'Montant de taxe d\'aménagement inférieur ou égal à 1 500 € : paiement en une seule fois.' : 'Montant de taxe d\'aménagement supérieur à 1 500 € : paiement en deux échéances de ' + fmtEur(Math.round(r.ta / 2)) + ' environ.') + '</li>';
-    h += '</ul>';
+    var pay = '<ul>';
+    pay += '<li>Déclarez la serre dans les 90 jours suivant la fin des travaux, depuis votre espace sur impots.gouv.fr (« Biens immobiliers »).</li>';
+    pay += '<li>' + (r.echeances === 1 ? 'Jusqu\'à 1 500 € de taxe d\'aménagement : paiement en une fois.' : 'Plus de 1 500 € de taxe d\'aménagement : deux échéances d\'environ ' + fmtEur(Math.round(r.ta / 2)) + '.') + '</li>';
+    pay += '</ul>';
+
+    h += volet('exo', 'Exonérations et abattements', ex);
+    h += volet('surface', 'Surface prise en compte', detailSurface(p, r));
+    h += volet('paiement', 'Déclarer et payer', pay);
     if (p.valeur !== etat.auto.valeur || p.tCom !== etat.auto.tCom || p.tDep !== etat.auto.tDep) {
-      h += '<div class="notice info">Certains taux ou la valeur au m² ont été modifiés à la main.</div>';
+      h += '<p class="notice info" style="margin-top:8px">Certains taux ou la valeur au m² ont été modifiés à la main.</p>';
     }
-    h += '<button class="btn" type="button" onclick="window.print()">Imprimer le résultat</button>';
+    h += '<button class="btn" type="button" onclick="window.print()">Imprimer</button>';
     el.innerHTML = h;
   }
 
@@ -581,14 +611,23 @@
   }
 
   function detailSurface(p, r) {
-    var h = '<h3>Surface prise en compte</h3><ul>';
+    var h = '<ul>';
     h += '<li>Surface au sol (intérieure) : ' + fmtM2(r.emprise) + '</li>';
-    h += '<li>Hauteur maximale : ' + fmtM(r.hmax) + ' → ' + FORMALITES[r.formalite].toLowerCase() + (r.formalite === 'DP' ? ' (serre de plus de 1,80 m et de 4 m au plus, 2 000 m² au sol au plus)' : r.formalite === 'PC' ? ' (plus de 4 m de haut ou plus de 2 000 m² au sol)' : '') + '</li>';
+    h += '<li>Hauteur maximale : ' + fmtM(r.hmax) + ' → ' + FORMALITES[r.formalite].toLowerCase() + (r.formalite === 'DP' ? ' (entre 1,80 m et 4 m, 2 000 m² au sol au plus)' : r.formalite === 'PC' ? ' (plus de 4 m ou plus de 2 000 m² au sol)' : '') + '</li>';
     if (p.close) h += '<li>Surface taxable (hauteur &gt; 1,80 m) : <strong>' + fmtM2(r.surfaceTaxable) + '</strong>' + (r.surfaceExclue > 0 ? ' ; ' + fmtM2(r.surfaceExclue) + ' exclus car sous 1,80 m' : '') + '</li>';
     if (p.autres > 0) h += '<li>Surface totale du projet autorisé : ' + fmtM2(r.surfaceProjet) + '</li>';
+    if (r.formalite !== 'aucune') h += '<li>En site patrimonial remarquable, aux abords d\'un monument historique ou en site classé, des règles plus strictes peuvent s\'appliquer.</li>';
     h += '</ul>';
-    if (r.formalite !== 'aucune') h += '<p class="hint">En site patrimonial remarquable, aux abords d\'un monument historique ou en site classé, des règles plus strictes peuvent s\'appliquer (consultez le PLU en mairie).</p>';
     return h;
+  }
+
+  // Barre du total sur téléphone : masquée quand le résultat est à l'écran.
+  $('barre-btn').addEventListener('click', function () { $('result').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  if ('IntersectionObserver' in window) {
+    var obsResultat = new IntersectionObserver(function (entries) {
+      $('barre').classList.toggle('cache', entries[0].isIntersecting);
+    }, { threshold: 0.25 });
+    obsResultat.observe($('result'));
   }
 
   // ------------------------------------------------------------- Événements
