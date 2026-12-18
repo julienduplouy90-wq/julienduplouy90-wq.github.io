@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taxe d'aménagement d'une serre — simulateur toutes communes</title>
+  <meta name="description" content="Calculez la taxe d'aménagement de votre serre : surface taxable selon la forme et la hauteur, taux officiels de votre commune, de votre département et de la région, exonérations et abattements.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 28V14L16 4l13 10v14z' fill='%23d8efe0' stroke='%231f6b45' stroke-width='2'/%3E%3Cpath d='M9 28V17h14v11' fill='none' stroke='%231f6b45' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Taxe d'aménagement de votre serre</h1>
+    <p class="lead">Surface taxable calculée selon la forme et la hauteur réelles de la serre, taux officiels votés par votre commune, votre département et la région (données DGFiP), exonérations et abattements applicables. Toute la France, outre-mer compris.</p>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <form id="form" class="col-form" autocomplete="off" onsubmit="return false">
+
+    <!-- 1. Commune -->
+    <section class="card">
+      <h2><span class="num">1</span> Où se trouve la serre ?</h2>
+      <label for="commune">Commune ou code postal</label>
+      <div class="ac">
+        <input id="commune" type="text" placeholder="ex. Tarbes, 65000, Lyon 7e…" aria-autocomplete="list" aria-controls="ac-list">
+        <ul id="ac-list" class="ac-list" role="listbox" hidden></ul>
+      </div>
+      <p id="commune-status" class="hint"></p>
+
+      <label for="annee">Année de l'autorisation d'urbanisme (déclaration préalable ou permis)</label>
+      <select id="annee">
+        <option value="2027">2027 (taux votés, valeur forfaitaire pas encore publiée)</option>
+        <option value="2026" selected>2026</option>
+        <option value="2025">2025</option>
+        <option value="2024">2024</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+      </select>
+      <p class="hint">Les taux, exonérations et la valeur au m² retenus sont ceux de l'année où l'autorisation est délivrée (date de la décision ou de non-opposition).</p>
+
+      <div id="parcelle-box" hidden>
+        <div class="notice warn" id="secteurs-info"></div>
+        <div class="row2">
+          <div>
+            <label for="section">Section cadastrale</label>
+            <input id="section" type="text" maxlength="3" placeholder="ex. AB">
+          </div>
+          <div>
+            <label for="parcelle">N° de parcelle</label>
+            <input id="parcelle" type="text" inputmode="numeric" maxlength="5" placeholder="ex. 128">
+          </div>
+        </div>
+        <p class="hint">Ces références figurent sur votre acte de propriété, votre avis de taxe foncière ou sur <a href="https://cadastre.data.gouv.fr/" target="_blank" rel="noopener">cadastre.data.gouv.fr</a>.</p>
+        <p id="parcelle-status" class="hint"></p>
+      </div>
+    </section>
+
+    <!-- 2. La serre -->
+    <section class="card">
+      <h2><span class="num">2</span> Votre serre</h2>
+
+      <label for="usage">Usage</label>
+      <select id="usage">
+        <option value="jardin" selected>Serre de jardin d'un particulier (usage non professionnel)</option>
+        <option value="agricole">Serre de production d'une exploitation ou coopérative agricole</option>
+        <option value="pro">Serre professionnelle hors exploitation agricole (jardinerie, commerce, association…)</option>
+      </select>
+
+      <label>Forme</label>
+      <div class="shapes" id="forme">
+        <label class="shape"><input type="radio" name="forme" value="chapelle" checked><span>
+          <svg viewBox="0 0 60 40"><path d="M6 36V18L30 5l24 13v18" /></svg>Toit à deux pentes</span></label>
+        <label class="shape"><input type="radio" name="forme" value="tunnel"><span>
+          <svg viewBox="0 0 60 40"><path d="M6 36V26C6 4 54 4 54 26v10" /></svg>Tunnel / arceaux</span></label>
+        <label class="shape"><input type="radio" name="forme" value="appentis"><span>
+          <svg viewBox="0 0 60 40"><path d="M6 36V8h0l48 12v16" /><path d="M6 6v32" /></svg>Adossée (une pente)</span></label>
+        <label class="shape"><input type="radio" name="forme" value="plat"><span>
+          <svg viewBox="0 0 60 40"><path d="M6 36V10h48v26" /></svg>Toit plat / cube</span></label>
+      </div>
+
+      <p class="hint">Mesures <strong>intérieures</strong>, en mètres (la surface taxable se mesure au nu intérieur des parois).</p>
+      <div class="row2">
+        <div>
+          <label for="longueur">Longueur intérieure (m)</label>
+          <input id="longueur" type="number" min="0" step="0.01" value="5">
+        </div>
+        <div>
+          <label for="largeur">Largeur intérieure (m)</label>
+          <input id="largeur" type="number" min="0" step="0.01" value="3">
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="h1" id="h1-label">Hauteur des parois latérales (m)</label>
+          <input id="h1" type="number" min="0" step="0.01" value="1.60">
+        </div>
+        <div id="h2-box">
+          <label for="h2" id="h2-label">Hauteur au faîtage (m)</label>
+          <input id="h2" type="number" min="0" step="0.01" value="2.40">
+        </div>
+      </div>
+
+      <svg id="profil" viewBox="0 0 320 170" role="img" aria-label="Coupe de la serre"></svg>
+      <p class="hint" id="profil-legende"></p>
+
+      <fieldset>
+        <legend>Construction</legend>
+        <label class="check"><input type="checkbox" id="close" checked> La serre est fermée sur tous ses côtés (parois, pignons, porte)</label>
+        <label class="check"><input type="checkbox" id="fondations" checked> Elle repose sur des fondations, plots ou une dalle creusés dans le sol</label>
+      </fieldset>
+    </section>
+
+    <!-- 3. Situation -->
+    <section class="card">
+      <h2><span class="num">3</span> Votre situation</h2>
+      <label class="check"><input type="checkbox" id="annexe"> La serre est une annexe de ma <strong>résidence principale</strong> (abattement de 50 %)</label>
+      <div id="annexe-box" hidden>
+        <label for="existant">Surface taxable déjà existante de la maison et de ses annexes (m²)</label>
+        <input id="existant" type="number" min="0" step="1" value="90">
+        <p class="hint">L'abattement de 50 % ne porte que sur les 100 premiers m² du logement et de ses annexes : seule la part qui reste sous ces 100 m² en profite.</p>
+      </div>
+      <label for="autres">Autres surfaces créées dans la même autorisation (m², facultatif)</label>
+      <input id="autres" type="number" min="0" step="0.1" value="0">
+      <p class="hint">Le seuil d'exonération de 5 m² et le plafond de 20 m² s'apprécient sur l'ensemble du projet autorisé.</p>
+    </section>
+
+    <!-- 4. Taux -->
+    <section class="card">
+      <h2><span class="num">4</span> Taux appliqués <small>(remplis automatiquement, modifiables)</small></h2>
+      <div class="taux">
+        <div>
+          <label for="t-com">Part communale (%)</label>
+          <input id="t-com" type="number" min="0" max="20" step="0.01">
+          <label for="x-com" class="small">Exonération abris et serres de jardin (%)</label>
+          <input id="x-com" type="number" min="0" max="100" step="0.01">
+        </div>
+        <div>
+          <label for="t-dep">Part départementale (%)</label>
+          <input id="t-dep" type="number" min="0" max="2.5" step="0.01">
+          <label for="x-dep" class="small">Exonération abris et serres de jardin (%)</label>
+          <input id="x-dep" type="number" min="0" max="100" step="0.01">
+        </div>
+        <div>
+          <label for="t-reg">Part régionale, Île-de-France (%)</label>
+          <input id="t-reg" type="number" min="0" max="1" step="0.01">
+          <label for="x-reg" class="small">Exonération abris et serres de jardin (%)</label>
+          <input id="x-reg" type="number" min="0" max="100" step="0.01">
+        </div>
+      </div>
+      <label for="valeur">Valeur forfaitaire au m² (€)</label>
+      <input id="valeur" type="number" min="0" step="1">
+      <p id="taux-sources" class="hint"></p>
+    </section>
+  </form>
+
+  <!-- Résultat -->
+  <aside class="col-result">
+    <section class="card result" id="result" aria-live="polite">
+      <p class="placeholder">Choisissez votre commune pour lancer le calcul.</p>
+    </section>
+  </aside>
+</main>
+
+<section class="wrap card explain">
+  <h2>Ce qui est pris en compte (et ce qui ne l'est pas)</h2>
+  <div class="cols">
+    <div>
+      <h3>La surface taxable</h3>
+      <ul>
+        <li>Seules les surfaces <strong>closes et couvertes</strong> comptent, mesurées au nu intérieur des parois.</li>
+        <li>Les parties où la hauteur sous toiture est <strong>inférieure ou égale à 1,80 m</strong> sont exclues : sous un toit en pente ou en arceaux, seule la bande centrale plus haute que 1,80 m est taxée.</li>
+        <li>Une serre dont aucune partie ne dépasse 1,80 m n'a pas de surface taxable — et elle est en plus dispensée de toute formalité d'urbanisme.</li>
+        <li>Une structure ouverte (tunnel sans pignons, ombrière) n'est pas une surface close : pas de surface de plancher.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Les exonérations</h3>
+      <ul>
+        <li><strong>5 m² ou moins</strong> de surface taxable pour tout le projet : exonération de plein droit.</li>
+        <li><strong>Serres de production</strong> d'une exploitation ou coopérative agricole : exonération de plein droit.</li>
+        <li><strong>Serres de jardin non professionnelles de 20 m² au plus</strong> : exonération totale ou partielle si la commune, le département ou la région l'a votée (règle issue de la loi de finances 2026 ; avant 2026, la condition était d'être soumise à déclaration préalable). La délibération vaut à l'identique pour les abris de jardin.</li>
+        <li><strong>Abattement de 50 %</strong> sur la valeur au m² pour les 100 premiers m² de la résidence principale et de ses annexes.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Le calcul</h3>
+      <p class="formula">Surface taxable × valeur forfaitaire au m² × taux de chaque collectivité</p>
+      <ul>
+        <li>Valeur forfaitaire 2026 : <strong>892 €/m²</strong> (1 011 € en Île-de-France).</li>
+        <li>Part communale : 1 à 5 %, jusqu'à 20 % dans certains secteurs ; départementale : 2,5 % maximum ; régionale (Île-de-France seulement) : 1 % maximum.</li>
+        <li>S'y ajoute la <strong>taxe d'archéologie préventive</strong> de 0,40 % sur la même base quand les travaux touchent le sous-sol (fondations).</li>
+      </ul>
+    </div>
+  </div>
+  <p class="hint">Sources : Code général des impôts, art. 1635 quater A à 1635 quater T ; BOFiP BOI-IF-TU-10-20-30-160 (seuil de 5 m²), BOI-IF-TU-10-20-30-90 (serres agricoles), BOI-IF-TU-10-20-40 (exonérations facultatives, à jour de la loi n° 2026-103 du 19 février 2026), BOI-IF-TU-10-30-10 (surface taxable), BOI-IF-TU-10-30-20 (abattements). Taux : jeu de données DGFiP « Taxe d'aménagement — éléments de taxation votés par les collectivités », interrogé en direct sur data.economie.gouv.fr. Communes : geo.api.gouv.fr.</p>
+  <p class="hint"><strong>Simulation indicative</strong> : le montant définitif est fixé par l'administration fiscale à partir de votre déclaration. En cas de doute (secteur particulier, projet mixte), le service urbanisme de votre mairie ou la DDT(M) peut confirmer les éléments.</p>
+</section>
+
+<footer class="wrap foot">Données publiques DGFiP et IGN/Etalab. Aucune donnée saisie n'est enregistrée ni envoyée, hormis la recherche de commune et de taux auprès des API publiques.</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
