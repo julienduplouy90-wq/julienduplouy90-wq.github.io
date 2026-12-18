@@ -1,4 +1,5 @@
 import { ShortBipolaireVoix, BIPO_VOIX_SECONDS } from "./short/BipolaireVoix";
+import { ShortVoix, VOIX_SECONDS } from "./short/Voix";
 import { ShortCallyope, CALLYOPE_SECONDS } from "./short/Callyope";
 import { Composition } from "remotion";
 import { NuitDouce } from "./tests/NuitDouce";
@@ -17,6 +18,7 @@ export const RemotionRoot = () => {
   return (
     <>
       <Composition id="Short-Bipolaire-Voix" component={ShortBipolaireVoix} durationInFrames={Math.round(BIPO_VOIX_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-Voix" component={ShortVoix} durationInFrames={Math.round(VOIX_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Callyope" component={ShortCallyope} durationInFrames={Math.round(CALLYOPE_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Depression" component={ShortDepression} durationInFrames={Math.round(DEPRESSION_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Schizophrenie" component={ShortSchizophrenie} durationInFrames={Math.round(SCHIZO_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
