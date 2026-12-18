@@ -595,7 +595,9 @@
   function afficherCompteur(n) {
     if (!(n > 0)) return;
     var el = $('compteur');
-    el.textContent = esp(nf0.format(n)) + (n > 1 ? ' personnes l\'ont déjà utilisé' : ' personne l\'a déjà utilisé');
+    el.innerHTML = '<span><strong>' + esc(esp(nf0.format(n))) + '</strong> <span class="cpt-long">' +
+      (n > 1 ? 'personnes l\'ont déjà utilisé' : 'personne l\'a déjà utilisé') + '</span><span class="cpt-court">' +
+      (n > 1 ? 'utilisateurs' : 'utilisateur') + '</span></span>';
     el.hidden = false;
   }
   function lireCompteur() {
@@ -716,6 +718,7 @@
   if ('IntersectionObserver' in window) {
     var obsResultat = new IntersectionObserver(function (entries) {
       $('barre').classList.toggle('cache', entries[0].isIntersecting);
+      document.body.classList.toggle('barre-cachee', entries[0].isIntersecting);
     }, { threshold: 0.25 });
     obsResultat.observe($('result'));
   }
