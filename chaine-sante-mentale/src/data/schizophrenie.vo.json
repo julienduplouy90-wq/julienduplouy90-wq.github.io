@@ -1,0 +1,689 @@
+{
+ "duration": 38.087,
+ "sentences": [
+  {
+   "text": "La schizophrénie, ce n'est pas avoir deux personnalités.",
+   "start": 0.0,
+   "end": 2.827,
+   "words": [
+    {
+     "word": "La",
+     "start": 0.04,
+     "end": 0.207
+    },
+    {
+     "word": "schizophrénie",
+     "start": 0.218,
+     "end": 0.877
+    },
+    {
+     "word": "ce",
+     "start": 1.189,
+     "end": 1.301
+    },
+    {
+     "word": "n'est",
+     "start": 1.312,
+     "end": 1.412
+    },
+    {
+     "word": "pas",
+     "start": 1.424,
+     "end": 1.524
+    },
+    {
+     "word": "avoir",
+     "start": 1.535,
+     "end": 1.825
+    },
+    {
+     "word": "deux",
+     "start": 1.836,
+     "end": 1.937
+    },
+    {
+     "word": "personnalités",
+     "start": 1.948,
+     "end": 2.707
+    }
+   ]
+  },
+  {
+   "text": "C'est un cerveau qui a du mal à trier ce qui est réel.",
+   "start": 3.047,
+   "end": 5.662,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 3.087,
+     "end": 3.221
+    },
+    {
+     "word": "un",
+     "start": 3.232,
+     "end": 3.388
+    },
+    {
+     "word": "cerveau",
+     "start": 3.399,
+     "end": 3.7
+    },
+    {
+     "word": "qui",
+     "start": 3.712,
+     "end": 3.834
+    },
+    {
+     "word": "a",
+     "start": 3.846,
+     "end": 3.89
+    },
+    {
+     "word": "du",
+     "start": 3.901,
+     "end": 4.013
+    },
+    {
+     "word": "mal",
+     "start": 4.024,
+     "end": 4.203
+    },
+    {
+     "word": "à",
+     "start": 4.214,
+     "end": 4.258
+    },
+    {
+     "word": "trier",
+     "start": 4.27,
+     "end": 4.593
+    },
+    {
+     "word": "ce",
+     "start": 4.605,
+     "end": 4.75
+    },
+    {
+     "word": "qui",
+     "start": 4.761,
+     "end": 4.939
+    },
+    {
+     "word": "est",
+     "start": 4.95,
+     "end": 5.006
+    },
+    {
+     "word": "réel",
+     "start": 5.017,
+     "end": 5.542
+    }
+   ]
+  },
+  {
+   "text": "Ça peut être entendre des voix que personne d'autre n'entend.",
+   "start": 5.882,
+   "end": 8.341,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 5.922,
+     "end": 6.056
+    },
+    {
+     "word": "peut",
+     "start": 6.067,
+     "end": 6.167
+    },
+    {
+     "word": "être",
+     "start": 6.178,
+     "end": 6.413
+    },
+    {
+     "word": "entendre",
+     "start": 6.424,
+     "end": 6.792
+    },
+    {
+     "word": "des",
+     "start": 6.803,
+     "end": 6.893
+    },
+    {
+     "word": "voix",
+     "start": 6.904,
+     "end": 7.105
+    },
+    {
+     "word": "que",
+     "start": 7.116,
+     "end": 7.227
+    },
+    {
+     "word": "personne",
+     "start": 7.239,
+     "end": 7.585
+    },
+    {
+     "word": "d'autre",
+     "start": 7.596,
+     "end": 7.841
+    },
+    {
+     "word": "n'entend",
+     "start": 7.852,
+     "end": 8.221
+    }
+   ]
+  },
+  {
+   "text": "Ou être sûr de choses fausses, comme être surveillé.",
+   "start": 8.561,
+   "end": 11.165,
+   "words": [
+    {
+     "word": "Ou",
+     "start": 8.601,
+     "end": 8.713
+    },
+    {
+     "word": "être",
+     "start": 8.724,
+     "end": 8.97
+    },
+    {
+     "word": "sûr",
+     "start": 8.981,
+     "end": 9.159
+    },
+    {
+     "word": "de",
+     "start": 9.17,
+     "end": 9.282
+    },
+    {
+     "word": "choses",
+     "start": 9.293,
+     "end": 9.516
+    },
+    {
+     "word": "fausses",
+     "start": 9.528,
+     "end": 9.907
+    },
+    {
+     "word": "comme",
+     "start": 10.164,
+     "end": 10.309
+    },
+    {
+     "word": "être",
+     "start": 10.32,
+     "end": 10.499
+    },
+    {
+     "word": "surveillé",
+     "start": 10.51,
+     "end": 11.045
+    }
+   ]
+  },
+  {
+   "text": "Mais il y a une partie dont on ne parle presque jamais.",
+   "start": 11.385,
+   "end": 13.799,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 11.425,
+     "end": 11.57
+    },
+    {
+     "word": "il",
+     "start": 11.581,
+     "end": 11.759
+    },
+    {
+     "word": "y",
+     "start": 11.771,
+     "end": 11.838
+    },
+    {
+     "word": "a",
+     "start": 11.849,
+     "end": 11.882
+    },
+    {
+     "word": "une",
+     "start": 11.893,
+     "end": 11.994
+    },
+    {
+     "word": "partie",
+     "start": 12.005,
+     "end": 12.362
+    },
+    {
+     "word": "dont",
+     "start": 12.373,
+     "end": 12.496
+    },
+    {
+     "word": "on",
+     "start": 12.507,
+     "end": 12.63
+    },
+    {
+     "word": "ne",
+     "start": 12.641,
+     "end": 12.742
+    },
+    {
+     "word": "parle",
+     "start": 12.753,
+     "end": 13.009
+    },
+    {
+     "word": "presque",
+     "start": 13.021,
+     "end": 13.322
+    },
+    {
+     "word": "jamais",
+     "start": 13.333,
+     "end": 13.679
+    }
+   ]
+  },
+  {
+   "text": "Plus aucune énergie, plus aucune envie, et on se coupe des autres.",
+   "start": 14.019,
+   "end": 17.616,
+   "words": [
+    {
+     "word": "Plus",
+     "start": 14.059,
+     "end": 14.315
+    },
+    {
+     "word": "aucune",
+     "start": 14.326,
+     "end": 14.572
+    },
+    {
+     "word": "énergie",
+     "start": 14.583,
+     "end": 15.041
+    },
+    {
+     "word": "plus",
+     "start": 15.353,
+     "end": 15.554
+    },
+    {
+     "word": "aucune",
+     "start": 15.565,
+     "end": 15.811
+    },
+    {
+     "word": "envie",
+     "start": 15.822,
+     "end": 16.123
+    },
+    {
+     "word": "et",
+     "start": 16.458,
+     "end": 16.547
+    },
+    {
+     "word": "on",
+     "start": 16.559,
+     "end": 16.626
+    },
+    {
+     "word": "se",
+     "start": 16.637,
+     "end": 16.76
+    },
+    {
+     "word": "coupe",
+     "start": 16.771,
+     "end": 16.96
+    },
+    {
+     "word": "des",
+     "start": 16.972,
+     "end": 17.083
+    },
+    {
+     "word": "autres",
+     "start": 17.094,
+     "end": 17.496
+    }
+   ]
+  },
+  {
+   "text": "Du mal à se concentrer, à retenir.",
+   "start": 17.836,
+   "end": 19.983,
+   "words": [
+    {
+     "word": "Du",
+     "start": 17.876,
+     "end": 18.01
+    },
+    {
+     "word": "mal",
+     "start": 18.021,
+     "end": 18.2
+    },
+    {
+     "word": "à",
+     "start": 18.211,
+     "end": 18.256
+    },
+    {
+     "word": "se",
+     "start": 18.267,
+     "end": 18.367
+    },
+    {
+     "word": "concentrer",
+     "start": 18.379,
+     "end": 18.937
+    },
+    {
+     "word": "à",
+     "start": 19.149,
+     "end": 19.193
+    },
+    {
+     "word": "retenir",
+     "start": 19.204,
+     "end": 19.863
+    }
+   ]
+  },
+  {
+   "text": "Ça touche près d'une personne sur cent, souvent entre quinze et vingt-cinq ans.",
+   "start": 20.203,
+   "end": 23.755,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 20.243,
+     "end": 20.432
+    },
+    {
+     "word": "touche",
+     "start": 20.444,
+     "end": 20.689
+    },
+    {
+     "word": "près",
+     "start": 20.7,
+     "end": 20.868
+    },
+    {
+     "word": "d'une",
+     "start": 20.879,
+     "end": 21.046
+    },
+    {
+     "word": "personne",
+     "start": 21.057,
+     "end": 21.415
+    },
+    {
+     "word": "sur",
+     "start": 21.426,
+     "end": 21.615
+    },
+    {
+     "word": "cent",
+     "start": 21.627,
+     "end": 21.827
+    },
+    {
+     "word": "souvent",
+     "start": 22.051,
+     "end": 22.374
+    },
+    {
+     "word": "entre",
+     "start": 22.385,
+     "end": 22.642
+    },
+    {
+     "word": "quinze",
+     "start": 22.653,
+     "end": 22.988
+    },
+    {
+     "word": "et",
+     "start": 22.999,
+     "end": 23.044
+    },
+    {
+     "word": "vingt-cinq",
+     "start": 23.055,
+     "end": 23.457
+    },
+    {
+     "word": "ans",
+     "start": 23.468,
+     "end": 23.635
+    }
+   ]
+  },
+  {
+   "text": "Et non, ça ne rend pas dangereux : ces personnes sont bien plus souvent victimes qu'agresseurs.",
+   "start": 23.975,
+   "end": 28.309,
+   "words": [
+    {
+     "word": "Et",
+     "start": 24.015,
+     "end": 24.137
+    },
+    {
+     "word": "non",
+     "start": 24.149,
+     "end": 24.349
+    },
+    {
+     "word": "ça",
+     "start": 24.64,
+     "end": 24.774
+    },
+    {
+     "word": "ne",
+     "start": 24.785,
+     "end": 24.874
+    },
+    {
+     "word": "rend",
+     "start": 24.885,
+     "end": 24.986
+    },
+    {
+     "word": "pas",
+     "start": 24.997,
+     "end": 25.108
+    },
+    {
+     "word": "dangereux",
+     "start": 25.12,
+     "end": 25.555
+    },
+    {
+     "word": "ces",
+     "start": 25.901,
+     "end": 26.035
+    },
+    {
+     "word": "personnes",
+     "start": 26.046,
+     "end": 26.47
+    },
+    {
+     "word": "sont",
+     "start": 26.481,
+     "end": 26.626
+    },
+    {
+     "word": "bien",
+     "start": 26.637,
+     "end": 26.794
+    },
+    {
+     "word": "plus",
+     "start": 26.805,
+     "end": 26.928
+    },
+    {
+     "word": "souvent",
+     "start": 26.939,
+     "end": 27.184
+    },
+    {
+     "word": "victimes",
+     "start": 27.195,
+     "end": 27.508
+    },
+    {
+     "word": "qu'agresseurs",
+     "start": 27.519,
+     "end": 28.189
+    }
+   ]
+  },
+  {
+   "text": "Ça se soigne : traitement, thérapie, accompagnement.",
+   "start": 28.529,
+   "end": 31.669,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 28.569,
+     "end": 28.736
+    },
+    {
+     "word": "se",
+     "start": 28.747,
+     "end": 28.881
+    },
+    {
+     "word": "soigne",
+     "start": 28.892,
+     "end": 29.316
+    },
+    {
+     "word": "traitement",
+     "start": 29.473,
+     "end": 29.93
+    },
+    {
+     "word": "thérapie",
+     "start": 30.131,
+     "end": 30.678
+    },
+    {
+     "word": "accompagnement",
+     "start": 30.912,
+     "end": 31.549
+    }
+   ]
+  },
+  {
+   "text": "Beaucoup étudient, travaillent, vivent leur vie.",
+   "start": 31.889,
+   "end": 34.594,
+   "words": [
+    {
+     "word": "Beaucoup",
+     "start": 31.929,
+     "end": 32.253
+    },
+    {
+     "word": "étudient",
+     "start": 32.264,
+     "end": 32.722
+    },
+    {
+     "word": "travaillent",
+     "start": 32.99,
+     "end": 33.492
+    },
+    {
+     "word": "vivent",
+     "start": 33.782,
+     "end": 33.972
+    },
+    {
+     "word": "leur",
+     "start": 33.983,
+     "end": 34.139
+    },
+    {
+     "word": "vie",
+     "start": 34.15,
+     "end": 34.474
+    }
+   ]
+  },
+  {
+   "text": "Alors… toi aussi, tu pensais que c'était deux personnalités ?",
+   "start": 34.814,
+   "end": 38.087,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 34.854,
+     "end": 35.267
+    },
+    {
+     "word": "toi",
+     "start": 35.456,
+     "end": 35.646
+    },
+    {
+     "word": "aussi",
+     "start": 35.657,
+     "end": 36.003
+    },
+    {
+     "word": "tu",
+     "start": 36.305,
+     "end": 36.427
+    },
+    {
+     "word": "pensais",
+     "start": 36.438,
+     "end": 36.751
+    },
+    {
+     "word": "que",
+     "start": 36.762,
+     "end": 36.885
+    },
+    {
+     "word": "c'était",
+     "start": 36.896,
+     "end": 37.119
+    },
+    {
+     "word": "deux",
+     "start": 37.13,
+     "end": 37.231
+    },
+    {
+     "word": "personnalités",
+     "start": 37.242,
+     "end": 37.967
+    }
+   ]
+  }
+ ]
+}
