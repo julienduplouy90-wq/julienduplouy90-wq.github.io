@@ -19,7 +19,7 @@ let choix = "tomate"; // culture sélectionnée, ou "" pour la gomme
 let peint = false;
 
 function exemple() {
-  const s = { climat: 0, planches: [] };
+  const s = { climat: "par", planches: [] };
   const P = (nom, cols, rows, motif) => {
     const p = { id: uid(), nom, cols, rows, cases: {} };
     motif.forEach((ligne, r) => ligne.forEach((id, c) => { if (id) p.cases[r + "," + c] = id; }));
@@ -44,6 +44,21 @@ function charger() {
   return null;
 }
 function sauver() { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch { /* rien */ } }
+
+/* ---------- Climats de France (décalage du calendrier, en mois, par rapport au Bassin parisien) ---------- */
+const ZONES = [
+  { id: "med", nom: "Méditerranéen", ou: "Provence, Languedoc, Roussillon, Côte d'Azur, Corse", gel: "début mars", d: -1 },
+  { id: "atl", nom: "Littoral atlantique", ou: "Pays basque, Landes, Charente-Maritime, Vendée, sud Bretagne", gel: "fin mars", d: -0.5 },
+  { id: "so", nom: "Sud-Ouest", ou: "Gironde, Toulouse, Gers, Lot-et-Garonne, Périgord", gel: "début avril", d: -0.5 },
+  { id: "rhone", nom: "Vallée du Rhône", ou: "Drôme, Ardèche, Lyon, vallée de la Saône", gel: "mi-avril", d: -0.25 },
+  { id: "oce", nom: "Océanique", ou: "Bretagne, Normandie, Pays de la Loire, Nord, Picardie", gel: "mi-avril", d: 0 },
+  { id: "par", nom: "Bassin parisien et Centre", ou: "Île-de-France, Centre-Val de Loire, Poitou, Limousin", gel: "fin avril", d: 0 },
+  { id: "cont", nom: "Semi-continental", ou: "Alsace, Lorraine, Champagne, Bourgogne, Franche-Comté", gel: "début-mi mai", d: 0.25 },
+  { id: "mont", nom: "Moyenne montagne (500-1000 m)", ou: "Massif central, Jura, Vosges, piémonts alpins et pyrénéens", gel: "fin mai", d: 0.5 },
+  { id: "haut", nom: "Haute montagne (> 1000 m)", ou: "Alpes, Pyrénées, hauts plateaux", gel: "mi-juin", d: 1 },
+];
+// Les anciennes versions gardaient un simple décalage chiffré.
+const zone = () => ZONES.find((z) => z.id === S.climat) || ZONES.find((z) => z.id === ({ "-0.5": "so", "0": "par", "0.5": "cont", "1": "mont" }[String(S.climat)])) || ZONES[5];
 
 /* ---------- Calendrier décalé selon le climat ---------- */
 function segments(mois, d) {
@@ -76,7 +91,7 @@ function periode(mois, d) {
   const m = (x) => MOIS_LONG[((Math.floor(x) % 12) + 12) % 12];
   return s.map(([a, b]) => (b - a <= 1.01 ? m(a) : `${m(a)} → ${m(Math.ceil(b) - 1)}`)).join(", ");
 }
-const dec = (c) => (c.id === "fraisier" ? 0 : Number(S.climat) || 0);
+const dec = (c) => (c.id === "fraisier" ? 0 : zone().d);
 const semis = (c) => [...(c.sa || []), ...(c.sd || [])];
 
 /* ---------- Calculs ---------- */
@@ -122,6 +137,7 @@ function conflits() {
 function rendre() {
   sauver();
   const B = bilan(), K = conflits();
+  $("#zoneNom").textContent = zone().nom.replace(/ \(.*\)/, "");
   $("#annee").textContent = new Date().getMonth() >= 8 ? new Date().getFullYear() + 1 : new Date().getFullYear();
   $("#bandeau").innerHTML = `
     <div><b>${fmt(B.kg)}<small> kg</small></b><span>de légumes attendus</span></div>
@@ -277,8 +293,10 @@ function demander(txt) {
 let tt;
 function info(txt) { const t = $("#toast"); t.textContent = txt; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => { t.hidden = true; }, 3500); }
 
-$("#btnReglages").onclick = () => { $("#inClimat").value = String(S.climat); $("#reglages").showModal(); };
-$("#inClimat").onchange = (e) => { S.climat = Number(e.target.value); rendre(); };
+$("#inClimat").innerHTML = ZONES.map((z) => `<option value="${z.id}">${esc(z.nom)}</option>`).join("");
+const aideZone = () => { const z = zone(); $("#zoneAide").innerHTML = `${esc(z.ou)}.<br>Dernières gelées vers <b>${z.gel}</b>${z.d ? ` : calendrier ${z.d < 0 ? "avancé" : "retardé"} d'environ ${Math.abs(z.d) >= 1 ? Math.abs(z.d) + " mois" : Math.round(Math.abs(z.d) * 4) + " semaines"}` : ""}.`; };
+$("#btnReglages").onclick = () => { $("#inClimat").value = zone().id; aideZone(); $("#reglages").showModal(); };
+$("#inClimat").onchange = (e) => { S.climat = e.target.value; aideZone(); rendre(); };
 $("#btnExport").onclick = () => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" }));
@@ -297,7 +315,7 @@ $("#inImport").onchange = async (e) => {
     const s = JSON.parse(await f.text());
     if (!Array.isArray(s.planches)) throw new Error();
     for (const p of s.planches) for (const k in p.cases) if (typeof p.cases[k] === "object") { if (p.cases[k].p) p.cases[k] = p.cases[k].p; else delete p.cases[k]; }
-    S = { climat: s.climat || 0, planches: s.planches };
+    S = { climat: s.climat ?? "par", planches: s.planches };
     rendre(); $("#reglages").close(); info("Potager chargé ✔");
   } catch { info("Ce fichier n'est pas une sauvegarde de potager."); }
   e.target.value = "";

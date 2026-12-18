@@ -15,7 +15,7 @@
 </head>
 <body>
   <header class="top">
-    <div class="marque"><img src="icon.svg" alt="" width="34" height="34"><span>Mon potager <b id="annee"></b></span></div>
+    <div class="marque"><img src="icon.svg" alt="" width="34" height="34"><span>Mon potager <b id="annee"></b><small id="zoneNom"></small></span></div>
     <nav class="onglets">
       <button class="onglet actif" data-v="plan">Plan</button>
       <button class="onglet" data-v="calendrier">Calendrier</button>
@@ -68,12 +68,8 @@
     <form method="dialog" class="dlg">
       <h2>Réglages</h2>
       <label>Mon climat
-        <select id="inClimat">
-          <option value="-0.5">Doux (Midi, littoral)</option>
-          <option value="0">Tempéré</option>
-          <option value="0.5">Frais (Nord-Est)</option>
-          <option value="1">Montagne</option>
-        </select>
+        <select id="inClimat"></select>
+        <small class="aide-zone" id="zoneAide"></small>
       </label>
       <div class="actions">
         <button type="button" class="btn" id="btnExport">Sauvegarder</button>
