@@ -1,5 +1,5 @@
 /* Hors-ligne : réseau d'abord, cache en secours (l'app reste utilisable au jardin sans connexion). */
-const CACHE = "planif-potager-v2";
+const CACHE = "planif-potager-v3";
 const FICHIERS = ["./", "index.html", "style.css", "app.js", "data.js", "icon.svg", "manifest.webmanifest"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {

@@ -9,6 +9,9 @@ const $ = (s) => document.querySelector(s);
 const fmt = (n, d = 0) => n.toLocaleString("fr-FR", { maximumFractionDigits: d, minimumFractionDigits: d });
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const uid = () => Math.random().toString(36).slice(2, 9);
+// Photos détourées (img/<id>.webp) ; les autres cultures gardent leur emoji.
+const PHOTOS = new Set(["ail", "aubergine", "betterave", "blette", "chou-fleur", "concombre", "courge", "courgette", "echalote", "haricot", "laitue", "pdt", "pois", "poivron", "tomate"]);
+const ico = (c) => (PHOTOS.has(c.id) ? `<img src="img/${c.id}.webp" alt="" draggable="false">` : c.e);
 
 /* ---------- État : planches de cases, chaque case = id de culture ---------- */
 let S = charger() || exemple();
@@ -132,17 +135,17 @@ function rendre() {
 
 function rendrePastilles() {
   $("#pastilles").innerHTML = `<button class="pas gomme ${choix === "" ? "sel" : ""}" data-id=""><i>⌫</i><span>Gomme</span></button>` +
-    CULTURES.map((c) => `<button class="pas ${choix === c.id ? "sel" : ""}" data-id="${c.id}" style="--c:${c.c}" title="${esc(c.nom)}"><i>${c.e}</i><span>${esc(c.nom.split(" (")[0])}</span></button>`).join("");
+    CULTURES.map((c) => `<button class="pas ${choix === c.id ? "sel" : ""}" data-id="${c.id}" style="--c:${c.c}" title="${esc(c.nom)}"><i>${ico(c)}</i><span>${esc(c.nom.split(" (")[0])}</span></button>`).join("");
 }
 
 function rendreFiche() {
   const c = CULTURE[choix];
   if (!c) { $("#fiche").innerHTML = `<p class="note">Glissez sur les cases pour les vider.</p>`; return; }
-  const noms = (ids) => ids.filter((i) => CULTURE[i]).map((i) => CULTURE[i].e).join(" ") || "—";
+  const noms = (ids) => ids.filter((i) => CULTURE[i]).map((i) => `<span title="${esc(CULTURE[i].nom)}">${ico(CULTURE[i])}</span>`).join("") || "—";
   const parCase = c.dens * CASE_M2;
   const ligne = (t, m) => (m && m.length ? `<div><dt>${t}</dt><dd>${periode(m, dec(c))}</dd></div>` : "");
   $("#fiche").innerHTML = `
-    <h3><i style="--c:${c.c}">${c.e}</i>${esc(c.nom)}</h3>
+    <h3><i style="--c:${c.c}">${ico(c)}</i>${esc(c.nom)}</h3>
     <dl>
       ${ligne("Semis", semis(c))}${ligne("Plantation", c.pl)}${ligne("Récolte", c.re)}
       <div><dt>Par case</dt><dd>${parCase >= 1 ? fmt(parCase, parCase < 3 ? 1 : 0) + " plant" + (parCase >= 2 ? "s" : "") : "1 plant pour " + fmt(1 / parCase, 0) + " cases"}</dd></div>
@@ -160,7 +163,8 @@ function rendreJardin(K) {
       let cls = "case";
       if (cu && K.cases.has(p.id + r + "," + c)) cls += " mal";
       if (cu && CULTURE[choix] && id !== choix) cls += amis(choix, id) ? " ami" : ennemis(choix, id) ? " ennemi" : "";
-      cells += `<div class="${cls}" data-p="${p.id}" data-k="${r},${c}" ${cu ? `style="--c:${cu.c}" title="${esc(cu.nom)}"` : ""}>${cu ? cu.e : ""}</div>`;
+      if (cu && PHOTOS.has(id)) cls += " photo";
+      cells += `<div class="${cls}" data-p="${p.id}" data-k="${r},${c}" ${cu ? `${PHOTOS.has(id) ? "" : `style="--c:${cu.c}"`} title="${esc(cu.nom)}"` : ""}>${cu ? ico(cu) : ""}</div>`;
     }
     return `<article class="planche" data-id="${p.id}">
       <header>
@@ -188,7 +192,7 @@ function rendreCalendrier(B) {
   const bar = (k, mois, c) => segments(mois, dec(c)).map(([a, b]) => `<i class="${k}" style="left:${(a / 12) * 100}%;width:${((b - a) / 12) * 100}%"></i>`).join("");
   const lignes = [...B.lignes].sort((a, b) => a.c.nom.localeCompare(b.c.nom));
   $("#frise").innerHTML = `<div class="ligne tete"><span></span><div class="axe">${MOIS.map((x) => `<em>${x}</em>`).join("")}</div></div>` +
-    (lignes.length ? lignes.map(({ c }) => `<div class="ligne"><span><i style="--c:${c.c}">${c.e}</i>${esc(c.nom)}</span><div class="axe">${bar("sem", semis(c), c)}${bar("pla", c.pl, c)}${bar("rec", c.re, c)}<b style="left:${pos}%"></b></div></div>`).join("")
+    (lignes.length ? lignes.map(({ c }) => `<div class="ligne"><span><i style="--c:${c.c}">${ico(c)}</i>${esc(c.nom)}</span><div class="axe">${bar("sem", semis(c), c)}${bar("pla", c.pl, c)}${bar("rec", c.re, c)}<b style="left:${pos}%"></b></div></div>`).join("")
       : '<p class="note">Placez des légumes sur le plan pour voir leur calendrier.</p>');
 }
 
@@ -198,7 +202,7 @@ function rendreRecoltes(B) {
   const forts = tot.filter((x) => x >= max * 0.15).length;
   $("#resume").innerHTML = B.kg ? `Environ <b>${fmt(B.kg / Math.max(1, forts * 4.3), 1)} kg par semaine</b> pendant ${forts} mois, avec un pic en ${MOIS_LONG[pic]}.` : "Placez des légumes sur le plan pour estimer vos récoltes.";
   $("#graph").innerHTML = tot.map((t, i) => `<div class="col"><span class="v">${t >= 0.5 ? fmt(t) : ""}</span><div class="pile">${B.mois[i].sort((a, b) => b.kg - a.kg).map((x) => `<i style="height:${(x.kg / max) * 100}%;--c:${x.l.c.c}" data-info="${x.l.c.e} ${esc(x.l.c.nom)} : ${fmt(x.kg, 1)} kg"></i>`).join("")}</div><span class="m ${i === new Date().getMonth() ? "cur" : ""}">${MOIS[i]}</span></div>`).join("");
-  $("#liste").innerHTML = B.lignes.map((l) => `<li><i style="--c:${l.c.c}">${l.c.e}</i><div><b>${esc(l.c.nom)}</b><small>${fmt(l.plants)} plant${l.plants > 1 ? "s" : ""} · ${periode(l.c.re, dec(l.c))}</small></div><strong>${fmt(l.kg, 1)} kg</strong></li>`).join("");
+  $("#liste").innerHTML = B.lignes.map((l) => `<li><i style="--c:${l.c.c}">${ico(l.c)}</i><div><b>${esc(l.c.nom)}</b><small>${fmt(l.plants)} plant${l.plants > 1 ? "s" : ""} · ${periode(l.c.re, dec(l.c))}</small></div><strong>${fmt(l.kg, 1)} kg</strong></li>`).join("");
 }
 
 /* ---------- Dessin sur les cases ---------- */
@@ -208,9 +212,10 @@ function poser(el) {
   if ((p.cases[k] || "") === choix) return;
   if (choix) p.cases[k] = choix; else delete p.cases[k];
   const cu = CULTURE[choix];
-  el.className = "case";
-  el.textContent = cu ? cu.e : "";
-  if (cu) el.style.setProperty("--c", cu.c); else el.removeAttribute("style");
+  el.className = cu && PHOTOS.has(cu.id) ? "case photo" : "case";
+  el.innerHTML = cu ? ico(cu) : "";
+  el.removeAttribute("style");
+  if (cu && !PHOTOS.has(cu.id)) el.style.setProperty("--c", cu.c);
 }
 const J = $("#jardin");
 J.addEventListener("pointerdown", (e) => { const el = e.target.closest(".case"); if (!el) return; e.preventDefault(); peint = true; poser(el); });
