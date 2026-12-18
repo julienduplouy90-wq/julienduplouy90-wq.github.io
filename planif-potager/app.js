@@ -45,54 +45,83 @@ function charger() {
 }
 function sauver() { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch { /* rien */ } }
 
-/* ---------- Climats de France (décalage du calendrier, en mois, par rapport au Bassin parisien) ---------- */
+/* ---------- Climats de France ----------
+   dP : décalage du printemps (dernières gelées), dA : décalage de l'automne (premières gelées), en mois
+   par rapport au Bassin parisien. ete : été trop chaud pour salades/épinards ; hiver : doux, normal ou rude ;
+   f : facteur de rendement des légumes d'été ; abri : légumes d'été à cultiver sous serre ou tunnel. */
 const ZONES = [
-  { id: "med", nom: "Méditerranéen", ou: "Provence, Languedoc, Roussillon, Côte d'Azur, Corse", gel: "début mars", d: -1 },
-  { id: "atl", nom: "Littoral atlantique", ou: "Pays basque, Landes, Charente-Maritime, Vendée, sud Bretagne", gel: "fin mars", d: -0.5 },
-  { id: "so", nom: "Sud-Ouest", ou: "Gironde, Toulouse, Gers, Lot-et-Garonne, Périgord", gel: "début avril", d: -0.5 },
-  { id: "rhone", nom: "Vallée du Rhône", ou: "Drôme, Ardèche, Lyon, vallée de la Saône", gel: "mi-avril", d: -0.25 },
-  { id: "oce", nom: "Océanique", ou: "Bretagne, Normandie, Pays de la Loire, Nord, Picardie", gel: "mi-avril", d: 0 },
-  { id: "par", nom: "Bassin parisien et Centre", ou: "Île-de-France, Centre-Val de Loire, Poitou, Limousin", gel: "fin avril", d: 0 },
-  { id: "cont", nom: "Semi-continental", ou: "Alsace, Lorraine, Champagne, Bourgogne, Franche-Comté", gel: "début-mi mai", d: 0.25 },
-  { id: "mont", nom: "Moyenne montagne (500-1000 m)", ou: "Massif central, Jura, Vosges, piémonts alpins et pyrénéens", gel: "fin mai", d: 0.5 },
-  { id: "haut", nom: "Haute montagne (> 1000 m)", ou: "Alpes, Pyrénées, hauts plateaux", gel: "mi-juin", d: 1 },
+  { id: "med", nom: "Méditerranéen", ou: "Provence, Languedoc, Roussillon, Côte d'Azur, Corse", gel: "début mars", gelA: "décembre", dP: -1, dA: 1, ete: true, hiver: "doux", f: 1.15, abri: [] },
+  { id: "atl", nom: "Littoral atlantique", ou: "Pays basque, Landes, Charente-Maritime, Vendée, sud Bretagne", gel: "fin mars", gelA: "fin novembre", dP: -0.5, dA: 0.75, ete: false, hiver: "doux", f: 1, abri: [] },
+  { id: "so", nom: "Sud-Ouest", ou: "Gironde, Toulouse, Gers, Lot-et-Garonne, Périgord", gel: "début avril", gelA: "mi-novembre", dP: -0.5, dA: 0.5, ete: true, hiver: "normal", f: 1.1, abri: [] },
+  { id: "rhone", nom: "Vallée du Rhône", ou: "Drôme, Ardèche, Lyon, vallée de la Saône", gel: "mi-avril", gelA: "début novembre", dP: -0.25, dA: 0.25, ete: true, hiver: "normal", f: 1.1, abri: [] },
+  { id: "oce", nom: "Océanique", ou: "Bretagne, Normandie, Pays de la Loire, Nord, Picardie", gel: "mi-avril", gelA: "fin novembre", dP: 0, dA: 0.5, ete: false, hiver: "normal", f: 0.85, abri: ["melon"] },
+  { id: "par", nom: "Bassin parisien et Centre", ou: "Île-de-France, Centre-Val de Loire, Poitou, Limousin", gel: "fin avril", gelA: "fin octobre", dP: 0, dA: 0, ete: false, hiver: "normal", f: 1, abri: [] },
+  { id: "cont", nom: "Semi-continental", ou: "Alsace, Lorraine, Champagne, Bourgogne, Franche-Comté", gel: "début-mi mai", gelA: "mi-octobre", dP: 0.25, dA: -0.25, ete: false, hiver: "rude", f: 1, abri: [] },
+  { id: "mont", nom: "Moyenne montagne (500-1000 m)", ou: "Massif central, Jura, Vosges, piémonts alpins et pyrénéens", gel: "fin mai", gelA: "début octobre", dP: 0.5, dA: -0.5, ete: false, hiver: "rude", f: 0.8, abri: ["aubergine", "poivron", "melon"] },
+  { id: "haut", nom: "Haute montagne (> 1000 m)", ou: "Alpes, Pyrénées, hauts plateaux", gel: "mi-juin", gelA: "mi-septembre", dP: 1, dA: -1, ete: false, hiver: "rude", f: 0.6, abri: ["aubergine", "poivron", "melon", "tomate", "concombre", "courge"] },
 ];
 // Les anciennes versions gardaient un simple décalage chiffré.
 const zone = () => ZONES.find((z) => z.id === S.climat) || ZONES.find((z) => z.id === ({ "-0.5": "so", "0": "par", "0.5": "cont", "1": "mont" }[String(S.climat)])) || ZONES[5];
+// Légumes d'été, tués par le gel : leur récolte s'arrête aux premières gelées.
+const ETE = new Set(["tomate", "aubergine", "poivron", "courgette", "concombre", "courge", "melon", "haricot", "mais", "basilic", "capucine"]);
+// Légumes qui montent en graine ou brûlent en plein été dans le Sud.
+const FRAIS = new Set(["laitue", "epinard", "radis", "roquette", "pois"]);
+const rendement = (c) => c.rdt * (ETE.has(c.id) ? zone().f : 1);
+const abri = (c) => zone().abri.includes(c.id);
 
-/* ---------- Calendrier décalé selon le climat ---------- */
-function segments(mois, d) {
-  if (!mois || !mois.length) return [];
-  const runs = [];
-  for (const x of [...new Set(mois)].sort((a, b) => a - b)) {
-    const l = runs[runs.length - 1];
-    if (l && l[1] === x - 1) l[1] = x; else runs.push([x - 1, x]);
+/* ---------- Calendrier adapté au climat ---------- */
+// Segments [début, fin[ sur l'axe 0-12 (0 = 1er janvier), pour une liste de mois et une action.
+function calSeg(c, mois, action) {
+  const z = zone();
+  let m = [...new Set(mois || [])];
+  if (c.id !== "fraisier") {
+    if (z.ete && FRAIS.has(c.id)) { m = m.filter((x) => x !== 7 && x !== 8); if (action === "sem" && c.id !== "pois") m.push(9); }
+    if (z.hiver === "doux") {
+      if (c.id === "feve" && action === "sem") m.push(10);
+      if (c.id === "laitue" && action === "re") m.push(11);
+    }
+    if (z.hiver === "rude" && ["feve", "pois", "ail"].includes(c.id) && action !== "re") m = m.filter((x) => x !== 10 && x !== 11);
+    if (z.id === "haut" && action === "re" && ["poireau", "mache", "panais"].includes(c.id)) m = m.filter((x) => x > 3);
   }
+  m = [...new Set(m)].sort((x, y) => x - y);
+  if (!m.length) return [];
+  const runs = [];
+  for (const x of m) { const l = runs[runs.length - 1]; if (l && l[1] === x - 1) l[1] = x; else runs.push([x, x]); }
+  if (runs.length > 1 && runs[0][0] === 1 && runs[runs.length - 1][1] === 12) runs[runs.length - 1][1] = 12 + runs.shift()[1];
   const out = [];
-  for (let [a, b] of runs) {
-    a += d; b += d;
-    if (b <= 0) out.push([a + 12, b + 12]);
-    else if (a < 0) out.push([a + 12, 12], [0, b]);
-    else if (a >= 12) out.push([a - 12, b - 12]);
-    else if (b > 12) out.push([a, 12], [0, b - 12]);
-    else out.push([a, b]);
+  for (const [s, e] of runs) {
+    let d1 = 0, d2 = 0;
+    if (c.id !== "fraisier") {
+      if (action !== "re") { d1 = s <= 7 ? z.dP : z.dA; d2 = e <= 6 ? z.dP : z.dA; }
+      else {
+        d1 = ETE.has(c.id) ? z.dP : FRAIS.has(c.id) && s >= 8 ? z.dA : s <= 9 ? z.dP : z.dA;
+        const em = ((e - 1) % 12) + 1;
+        d2 = ETE.has(c.id) ? (em >= 9 ? z.dA : z.dP) : em >= 5 && em <= 9 ? z.dP : em >= 10 ? z.dA : { doux: 0.5, normal: 0, rude: -0.5 }[z.hiver];
+      }
+    }
+    let a = s - 1 + d1, b = Math.max(e + d2, a + 0.5);
+    while (a < 0) { a += 12; b += 12; }
+    while (a >= 12) { a -= 12; b -= 12; }
+    if (b > 12) out.push([a, 12], [0, Math.min(b - 12, a)]); else out.push([a, b]);
   }
   return out;
 }
-function poids(mois, d) {
+const semis = (c) => [...(c.sa || []), ...(c.sd || [])];
+const cal = (c) => ({ sem: calSeg(c, semis(c), "sem"), pla: calSeg(c, c.pl, "pla"), rec: calSeg(c, c.re, "re") });
+function poids(segs) {
   const w = new Array(12).fill(0);
-  for (const [a, b] of segments(mois, d)) for (let i = 0; i < 12; i++) w[i] += Math.max(0, Math.min(b, i + 1) - Math.max(a, i));
+  for (const [a, b] of segs) for (let i = 0; i < 12; i++) w[i] += Math.max(0, Math.min(b, i + 1) - Math.max(a, i));
   return w;
 }
-function periode(mois, d) {
-  const s = segments(mois, d).sort((a, b) => a[0] - b[0]);
+function periode(segs) {
+  const s = segs.map((x) => [...x]).sort((a, b) => a[0] - b[0]);
   if (!s.length) return "—";
-  if (s.length > 1 && s[0][0] <= 0 && s[s.length - 1][1] >= 12) { const p = s.shift(); s[s.length - 1][1] = p[1] + 12; }
-  const m = (x) => MOIS_LONG[((Math.floor(x) % 12) + 12) % 12];
-  return s.map(([a, b]) => (b - a <= 1.01 ? m(a) : `${m(a)} → ${m(Math.ceil(b) - 1)}`)).join(", ");
+  for (let i = 1; i < s.length; i++) if (s[i][0] <= s[i - 1][1] + 0.5) { s[i - 1][1] = Math.max(s[i - 1][1], s[i][1]); s.splice(i--, 1); }
+  if (s.length > 1 && s[0][0] <= 0.5 && s[s.length - 1][1] >= 11.5) { const p = s.shift(); s[s.length - 1][1] = p[1] + 12; }
+  const m = (x) => MOIS_LONG[((Math.floor(x + 0.001) % 12) + 12) % 12];
+  return s.map(([a, b]) => (b - a <= 1.01 ? m(a) : `${m(a)} → ${m(Math.ceil(b - 0.001) - 1)}`)).join(", ");
 }
-const dec = (c) => (c.id === "fraisier" ? 0 : zone().d);
-const semis = (c) => [...(c.sa || []), ...(c.sd || [])];
+
 
 /* ---------- Calculs ---------- */
 function casesValides(p) {
@@ -106,12 +135,12 @@ function bilan() {
     for (const [, id] of casesValides(p)) { occ++; (par[id] ||= { c: CULTURE[id], n: 0 }).n++; }
   }
   const lignes = Object.values(par).map((x) => {
-    const surf = x.n * CASE_M2, kg = surf * x.c.rdt;
+    const surf = x.n * CASE_M2, kg = surf * rendement(x.c);
     return { c: x.c, surf, plants: Math.max(1, Math.round(surf * x.c.dens)), kg, eur: kg * x.c.prix };
   }).sort((a, b) => b.kg - a.kg);
   const mois = Array.from({ length: 12 }, () => []);
   for (const l of lignes) {
-    const w = poids(l.c.re, dec(l.c)), t = w.reduce((a, b) => a + b, 0);
+    const w = poids(cal(l.c).rec), t = w.reduce((a, b) => a + b, 0);
     if (t) w.forEach((x, i) => x && mois[i].push({ l, kg: (l.kg * x) / t }));
   }
   return { lignes, mois, surf: occ * CASE_M2, total: total * CASE_M2, kg: lignes.reduce((a, l) => a + l.kg, 0), eur: lignes.reduce((a, l) => a + l.eur, 0) };
@@ -159,11 +188,12 @@ function rendreFiche() {
   if (!c) { $("#fiche").innerHTML = `<p class="note">Glissez sur les cases pour les vider.</p>`; return; }
   const noms = (ids) => ids.filter((i) => CULTURE[i]).map((i) => `<span title="${esc(CULTURE[i].nom)}">${ico(CULTURE[i])}</span>`).join("") || "—";
   const parCase = c.dens * CASE_M2;
-  const ligne = (t, m) => (m && m.length ? `<div><dt>${t}</dt><dd>${periode(m, dec(c))}</dd></div>` : "");
+  const C = cal(c);
+  const ligne = (t, segs) => (segs.length ? `<div><dt>${t}</dt><dd>${periode(segs)}</dd></div>` : "");
   $("#fiche").innerHTML = `
     <h3><i style="--c:${c.c}">${ico(c)}</i>${esc(c.nom)}</h3>
     <dl>
-      ${ligne("Semis", semis(c))}${ligne("Plantation", c.pl)}${ligne("Récolte", c.re)}
+      ${ligne("Semis", C.sem)}${ligne("Plantation", C.pla)}${ligne("Récolte", C.rec)}${abri(c) ? `<div class="abri"><dt>Conseil</dt><dd>sous serre ou tunnel dans votre climat</dd></div>` : ""}
       <div><dt>Par case</dt><dd>${parCase >= 1 ? fmt(parCase, parCase < 3 ? 1 : 0) + " plant" + (parCase >= 2 ? "s" : "") : "1 plant pour " + fmt(1 / parCase, 0) + " cases"}</dd></div>
       <div><dt>Amis</dt><dd class="emo">${noms(c.amis)}</dd></div>
       <div><dt>Ennemis</dt><dd class="emo">${noms(c.ennemis)}</dd></div>
@@ -175,7 +205,7 @@ function rendreJardin(K) {
     let cells = "", kg = 0;
     for (let r = 0; r < p.rows; r++) for (let c = 0; c < p.cols; c++) {
       const id = p.cases[r + "," + c], cu = CULTURE[id];
-      if (cu) kg += CASE_M2 * cu.rdt;
+      if (cu) kg += CASE_M2 * rendement(cu);
       let cls = "case";
       if (cu && K.cases.has(p.id + r + "," + c)) cls += " mal";
       if (cu && CULTURE[choix] && id !== choix) cls += amis(choix, id) ? " ami" : ennemis(choix, id) ? " ennemi" : "";
@@ -199,16 +229,17 @@ function rendreCalendrier(B) {
   $("#titreMois").textContent = "Ce mois-ci, en " + MOIS_LONG[m];
   const t = [];
   for (const { c } of B.lignes) {
-    if (poids(semis(c), dec(c))[m] > 0.01) t.push(["sem", "Semer", c]);
-    if (poids(c.pl, dec(c))[m] > 0.01) t.push(["pla", "Planter", c]);
-    if (poids(c.re, dec(c))[m] > 0.01) t.push(["rec", "Récolter", c]);
+    const C = cal(c);
+    if (poids(C.sem)[m] > 0.01) t.push(["sem", "Semer", c]);
+    if (poids(C.pla)[m] > 0.01) t.push(["pla", "Planter", c]);
+    if (poids(C.rec)[m] > 0.01) t.push(["rec", "Récolter", c]);
   }
   $("#mois").innerHTML = t.length ? t.map(([k, v, c]) => `<span class="chip ${k}">${v} ${c.e} ${esc(c.nom)}</span>`).join("") : '<p class="note">Rien à faire pour vos cultures : place au paillage et au repos du sol.</p>';
   const now = new Date(), pos = ((now.getMonth() + (now.getDate() - 1) / 31) / 12) * 100;
-  const bar = (k, mois, c) => segments(mois, dec(c)).map(([a, b]) => `<i class="${k}" style="left:${(a / 12) * 100}%;width:${((b - a) / 12) * 100}%"></i>`).join("");
+  const bar = (k, segs) => segs.map(([a, b]) => `<i class="${k}" style="left:${(a / 12) * 100}%;width:${((b - a) / 12) * 100}%"></i>`).join("");
   const lignes = [...B.lignes].sort((a, b) => a.c.nom.localeCompare(b.c.nom));
   $("#frise").innerHTML = `<div class="ligne tete"><span></span><div class="axe">${MOIS.map((x) => `<em>${x}</em>`).join("")}</div></div>` +
-    (lignes.length ? lignes.map(({ c }) => `<div class="ligne"><span><i style="--c:${c.c}">${ico(c)}</i>${esc(c.nom)}</span><div class="axe">${bar("sem", semis(c), c)}${bar("pla", c.pl, c)}${bar("rec", c.re, c)}<b style="left:${pos}%"></b></div></div>`).join("")
+    (lignes.length ? lignes.map(({ c }) => `<div class="ligne"><span><i style="--c:${c.c}">${ico(c)}</i>${esc(c.nom)}</span><div class="axe">${bar("sem", cal(c).sem)}${bar("pla", cal(c).pla)}${bar("rec", cal(c).rec)}<b style="left:${pos}%"></b></div></div>`).join("")
       : '<p class="note">Placez des légumes sur le plan pour voir leur calendrier.</p>');
 }
 
@@ -218,7 +249,7 @@ function rendreRecoltes(B) {
   const forts = tot.filter((x) => x >= max * 0.15).length;
   $("#resume").innerHTML = B.kg ? `Environ <b>${fmt(B.kg / Math.max(1, forts * 4.3), 1)} kg par semaine</b> pendant ${forts} mois, avec un pic en ${MOIS_LONG[pic]}.` : "Placez des légumes sur le plan pour estimer vos récoltes.";
   $("#graph").innerHTML = tot.map((t, i) => `<div class="col"><span class="v">${t >= 0.5 ? fmt(t) : ""}</span><div class="pile">${B.mois[i].sort((a, b) => b.kg - a.kg).map((x) => `<i style="height:${(x.kg / max) * 100}%;--c:${x.l.c.c}" data-info="${x.l.c.e} ${esc(x.l.c.nom)} : ${fmt(x.kg, 1)} kg"></i>`).join("")}</div><span class="m ${i === new Date().getMonth() ? "cur" : ""}">${MOIS[i]}</span></div>`).join("");
-  $("#liste").innerHTML = B.lignes.map((l) => `<li><i style="--c:${l.c.c}">${ico(l.c)}</i><div><b>${esc(l.c.nom)}</b><small>${fmt(l.plants)} plant${l.plants > 1 ? "s" : ""} · ${periode(l.c.re, dec(l.c))}</small></div><strong>${fmt(l.kg, 1)} kg</strong></li>`).join("");
+  $("#liste").innerHTML = B.lignes.map((l) => `<li><i style="--c:${l.c.c}">${ico(l.c)}</i><div><b>${esc(l.c.nom)}</b><small>${fmt(l.plants)} plant${l.plants > 1 ? "s" : ""} · ${periode(cal(l.c).rec)}${abri(l.c) ? " · sous abri" : ""}</small></div><strong>${fmt(l.kg, 1)} kg</strong></li>`).join("");
 }
 
 /* ---------- Dessin sur les cases ---------- */
@@ -294,7 +325,19 @@ let tt;
 function info(txt) { const t = $("#toast"); t.textContent = txt; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => { t.hidden = true; }, 3500); }
 
 $("#inClimat").innerHTML = ZONES.map((z) => `<option value="${z.id}">${esc(z.nom)}</option>`).join("");
-const aideZone = () => { const z = zone(); $("#zoneAide").innerHTML = `${esc(z.ou)}.<br>Dernières gelées vers <b>${z.gel}</b>${z.d ? ` : calendrier ${z.d < 0 ? "avancé" : "retardé"} d'environ ${Math.abs(z.d) >= 1 ? Math.abs(z.d) + " mois" : Math.round(Math.abs(z.d) * 4) + " semaines"}` : ""}.`; };
+const aideZone = () => {
+  const z = zone(), sem = (d) => (Math.abs(d) >= 1 ? Math.abs(d) + " mois" : Math.round(Math.abs(d) * 4) + " semaines");
+  const lignes = [
+    `Dernières gelées vers <b>${z.gel}</b>${z.dP ? ` (semis et plantations ${sem(z.dP)} ${z.dP < 0 ? "plus tôt" : "plus tard"})` : ""}.`,
+    `Premières gelées vers <b>${z.gelA}</b>${z.dA ? ` (saison ${z.dA > 0 ? "prolongée" : "raccourcie"} de ${sem(z.dA)})` : ""}.`,
+  ];
+  if (z.ete) lignes.push("Été chaud : pas de salades, épinards, radis ni pois en juillet-août ; ils reviennent à l'automne.");
+  if (z.hiver === "doux") lignes.push("Hiver doux : fèves semées dès octobre, salades jusqu'en novembre, récoltes d'hiver prolongées.");
+  if (z.hiver === "rude") lignes.push("Hiver rude : fèves, pois et ail seulement au printemps.");
+  if (z.f !== 1) lignes.push(`Légumes d'été : rendement ${z.f > 1 ? "+" : ""}${Math.round((z.f - 1) * 100)} %.`);
+  if (z.abri.length) lignes.push(`Sous abri conseillé : ${z.abri.map((id) => CULTURE[id].nom.toLowerCase()).join(", ")}.`);
+  $("#zoneAide").innerHTML = `${esc(z.ou)}.<ul>${lignes.map((l) => `<li>${l}</li>`).join("")}</ul>`;
+};
 $("#btnReglages").onclick = () => { $("#inClimat").value = zone().id; aideZone(); $("#reglages").showModal(); };
 $("#inClimat").onchange = (e) => { S.climat = e.target.value; aideZone(); rendre(); };
 $("#btnExport").onclick = () => {
