@@ -10,7 +10,8 @@ const fmt = (n, d = 0) => n.toLocaleString("fr-FR", { maximumFractionDigits: d, 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const uid = () => Math.random().toString(36).slice(2, 9);
 // Photos détourées (img/<id>.webp) ; les autres cultures gardent leur emoji.
-const PHOTOS = new Set(["ail", "aubergine", "betterave", "blette", "chou-fleur", "concombre", "courge", "courgette", "echalote", "haricot", "laitue", "pdt", "pois", "poivron", "tomate"]);
+const PHOTOS = new Set(["ail", "aubergine", "betterave", "blette", "chou-fleur", "concombre", "courge", "courgette", "echalote", "haricot", "laitue", "pdt", "pois", "poivron", "tomate",
+  ...CREDITS.map((c) => c.id)]);
 const ico = (c) => (PHOTOS.has(c.id) ? `<img src="img/${c.id}.webp" alt="" draggable="false">` : c.e);
 
 /* ---------- État : planches de cases, chaque case = id de culture ---------- */
@@ -338,6 +339,7 @@ const aideZone = () => {
   if (z.abri.length) lignes.push(`Sous abri conseillé : ${z.abri.map((id) => CULTURE[id].nom.toLowerCase()).join(", ")}.`);
   $("#zoneAide").innerHTML = `${esc(z.ou)}.<ul>${lignes.map((l) => `<li>${l}</li>`).join("")}</ul>`;
 };
+$("#credits").innerHTML = CREDITS.map((c) => `<li><img src="img/${c.id}.webp" alt=""><span><b>${esc(CULTURE[c.id].nom)}</b> : <a href="${esc(c.lien)}" target="_blank" rel="noopener">${esc(c.auteur)}</a>, ${esc(c.licence)}</span></li>`).join("");
 $("#btnReglages").onclick = () => { $("#inClimat").value = zone().id; aideZone(); $("#reglages").showModal(); };
 $("#inClimat").onchange = (e) => { S.climat = e.target.value; aideZone(); rendre(); };
 $("#btnExport").onclick = () => {
