@@ -1,5 +1,22 @@
 "use strict";
 
+/* ---------- Boîtes de dialogue intégrées (alert/confirm sont bloqués dans certains cadres) ---------- */
+function demander(txt) {
+  return new Promise((res) => {
+    const d = document.getElementById("confirm");
+    document.getElementById("confirmTxt").textContent = txt;
+    d.returnValue = "";
+    d.onclose = () => res(d.returnValue === "oui");
+    d.showModal();
+  });
+}
+let toastT;
+function info(txt) {
+  const t = document.getElementById("toast");
+  t.textContent = txt; t.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3500);
+}
+
 /* ---------- Constantes ---------- */
 const CASE_M = 0.5; // une case = 50 cm × 50 cm
 const CASE_M2 = CASE_M * CASE_M;
@@ -421,11 +438,11 @@ jardin.addEventListener("change", (e) => {
   }
   rendre();
 });
-jardin.addEventListener("click", (e) => {
+jardin.addEventListener("click", async (e) => {
   const b = e.target.closest('[data-act="suppr"]');
   if (!b) return;
   const p = S.planches.find((x) => x.id === b.closest(".planche").dataset.id);
-  if (Object.keys(p.cases).length && !confirm(`Supprimer « ${p.nom} » et ses cultures ?`)) return;
+  if (Object.keys(p.cases).length && !(await demander(`Supprimer « ${p.nom} » et ses cultures ?`))) return;
   S.planches = S.planches.filter((x) => x !== p);
   rendre();
 });
@@ -490,6 +507,10 @@ $("#btnExport").onclick = () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
+$("#btnCopie").onclick = async () => {
+  try { await navigator.clipboard.writeText(JSON.stringify(S)); info("Sauvegarde copiée : collez-la dans un fichier .json pour la garder."); }
+  catch { info("Copie refusée par le navigateur : utilisez « Sauvegarder (fichier) »."); }
+};
 $("#inImport").onchange = async (e) => {
   const f = e.target.files[0];
   if (!f) return;
@@ -497,12 +518,13 @@ $("#inImport").onchange = async (e) => {
     const s = JSON.parse(await f.text());
     if (!Array.isArray(s.planches)) throw new Error();
     S = s; rendre(); dlg.close();
-  } catch { alert("Ce fichier n'est pas une sauvegarde Planif'Potager."); }
+    info("Sauvegarde chargée ✔");
+  } catch { info("Ce fichier n'est pas une sauvegarde Planif'Potager."); }
   e.target.value = "";
 };
 $("#btnPrint").onclick = () => { dlg.close(); setTimeout(() => window.print(), 100); };
-$("#btnSaison").onclick = () => {
-  if (!confirm(`Passer à la saison ${S.annee + 1} ?\nPensez à sauvegarder d'abord si vous voulez garder ce plan. La famille principale de chaque planche sera mémorisée pour la rotation, puis le plan sera vidé.`)) return;
+$("#btnSaison").onclick = async () => {
+  if (!(await demander(`Passer à la saison ${S.annee + 1} ? Pensez à sauvegarder d'abord si vous voulez garder ce plan. La famille principale de chaque planche sera mémorisée pour la rotation, puis le plan sera vidé.`))) return;
   for (const p of S.planches) {
     const compte = {};
     for (const v of Object.values(p.cases)) if (v.p && CULTURE[v.p]) compte[CULTURE[v.p].fam] = (compte[CULTURE[v.p].fam] || 0) + 1;
@@ -512,8 +534,8 @@ $("#btnSaison").onclick = () => {
   S.annee++;
   rendre(); dlg.close();
 };
-$("#btnReset").onclick = () => {
-  if (!confirm("Effacer tout le potager et repartir de zéro ?")) return;
+$("#btnReset").onclick = async () => {
+  if (!(await demander("Effacer tout le potager et repartir de zéro ?"))) return;
   S = { v: 1, annee: S.annee, climat: S.climat, niveau: S.niveau, planches: [{ id: uid(), nom: "Planche 1", cols: 8, rows: 2, anFam: "", cases: {} }] };
   rendre(); dlg.close();
 };

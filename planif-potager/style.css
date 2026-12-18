@@ -194,6 +194,11 @@ dialog::backdrop { background: rgba(30,40,25,.45); }
 .dlg label:not(.btn) { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
 .dlg input[type=number], .dlg select { border: 1px solid var(--bord); border-radius: 8px; padding: 8px; font-weight: 400; }
 .dlg-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.dlg-actions.fin { justify-content: flex-end; }
+#confirm { max-width: 400px; }
+#confirm p { margin: 0; font-size: 15px; line-height: 1.5; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; background: var(--texte); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.25); max-width: calc(100% - 32px); }
+@media (max-width: 760px) { .toast { bottom: 150px; } }
 
 /* Responsive */
 @media (max-width: 1150px) {

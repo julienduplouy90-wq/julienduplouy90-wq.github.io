@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Planif'Potager — plan, calendrier et récoltes de mon potager</title>
+  <meta name="claude:search" content="Planificateur de potager en français : on dessine ses planches case par case avec des légumes, et l'app calcule le calendrier des semis, plantations et récoltes ainsi que les kilos et la valeur attendus sur la saison. Alertes sur les mauvaises associations, la rotation des cultures et les enchaînements. Interface visuelle aux couleurs du jardin, façon plan de potager en carrés.">
   <meta name="description" content="Dessinez votre potager, obtenez le calendrier des semis et une estimation de vos récoltes pour la saison.">
   <meta name="theme-color" content="#2f5d3a">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -120,6 +121,7 @@
       </label>
       <div class="dlg-actions">
         <button type="button" class="btn" id="btnExport">⬇️ Sauvegarder (fichier)</button>
+        <button type="button" class="btn" id="btnCopie">📋 Copier la sauvegarde</button>
         <label class="btn">⬆️ Charger un fichier<input type="file" id="inImport" accept="application/json" hidden></label>
         <button type="button" class="btn" id="btnPrint">🖨️ Imprimer</button>
         <button type="button" class="btn" id="btnSaison">🔄 Passer à la saison suivante</button>
@@ -130,7 +132,18 @@
     </form>
   </dialog>
 
+  <dialog id="confirm">
+    <form method="dialog" class="dlg">
+      <p id="confirmTxt"></p>
+      <div class="dlg-actions fin">
+        <button class="btn" value="non">Annuler</button>
+        <button class="btn primaire" value="oui">Confirmer</button>
+      </div>
+    </form>
+  </dialog>
+
   <div class="bulle" id="bulle" hidden></div>
+  <div class="toast" id="toast" hidden></div>
 
   <script src="data.js"></script>
   <script src="app.js"></script>
