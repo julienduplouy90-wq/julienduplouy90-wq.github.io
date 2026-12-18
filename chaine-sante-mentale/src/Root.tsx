@@ -6,6 +6,7 @@ import { Film3h12, FILM_SECONDS } from "./film/Film3h12";
 import { Film3h12v2, V2_SECONDS } from "./film2/Film3h12v2";
 import { ShortBipolaire, BIPOLAIRE_SECONDS } from "./short/Bipolaire";
 import { ShortSchizophrenie, SCHIZO_SECONDS } from "./short/Schizophrenie";
+import { ShortDepression, DEPRESSION_SECONDS } from "./short/Depression";
 
 const FPS = 30;
 const DURATION = 17 * FPS;
@@ -13,6 +14,7 @@ const DURATION = 17 * FPS;
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition id="Short-Depression" component={ShortDepression} durationInFrames={Math.round(DEPRESSION_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Schizophrenie" component={ShortSchizophrenie} durationInFrames={Math.round(SCHIZO_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Bipolaire" component={ShortBipolaire} durationInFrames={BIPOLAIRE_SECONDS * FPS} fps={FPS} width={1080} height={1920} />
       <Composition id="Film-3h12-v2" component={Film3h12v2} durationInFrames={Math.round(V2_SECONDS * FPS)} fps={FPS} width={1920} height={1080} />

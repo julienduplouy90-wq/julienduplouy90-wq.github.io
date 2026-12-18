@@ -1,0 +1,719 @@
+{
+ "duration": 36.09,
+ "sentences": [
+  {
+   "text": "La dépression, ce n'est pas juste être triste.",
+   "start": 0.0,
+   "end": 2.236,
+   "words": [
+    {
+     "word": "La",
+     "start": 0.04,
+     "end": 0.174
+    },
+    {
+     "word": "dépression",
+     "start": 0.185,
+     "end": 0.665
+    },
+    {
+     "word": "ce",
+     "start": 0.854,
+     "end": 0.944
+    },
+    {
+     "word": "n'est",
+     "start": 0.955,
+     "end": 1.055
+    },
+    {
+     "word": "pas",
+     "start": 1.066,
+     "end": 1.178
+    },
+    {
+     "word": "juste",
+     "start": 1.189,
+     "end": 1.457
+    },
+    {
+     "word": "être",
+     "start": 1.468,
+     "end": 1.647
+    },
+    {
+     "word": "triste",
+     "start": 1.658,
+     "end": 2.116
+    }
+   ]
+  },
+  {
+   "text": "C'est une maladie qui éteint tout, petit à petit.",
+   "start": 2.456,
+   "end": 5.06,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 2.496,
+     "end": 2.652
+    },
+    {
+     "word": "une",
+     "start": 2.663,
+     "end": 2.875
+    },
+    {
+     "word": "maladie",
+     "start": 2.886,
+     "end": 3.31
+    },
+    {
+     "word": "qui",
+     "start": 3.322,
+     "end": 3.455
+    },
+    {
+     "word": "éteint",
+     "start": 3.467,
+     "end": 3.69
+    },
+    {
+     "word": "tout",
+     "start": 3.701,
+     "end": 3.947
+    },
+    {
+     "word": "petit",
+     "start": 4.125,
+     "end": 4.337
+    },
+    {
+     "word": "à",
+     "start": 4.348,
+     "end": 4.449
+    },
+    {
+     "word": "petit",
+     "start": 4.46,
+     "end": 4.94
+    }
+   ]
+  },
+  {
+   "text": "Plus d'envie, même pour ce que tu aimais.",
+   "start": 5.28,
+   "end": 7.359,
+   "words": [
+    {
+     "word": "Plus",
+     "start": 5.32,
+     "end": 5.543
+    },
+    {
+     "word": "d'envie",
+     "start": 5.554,
+     "end": 5.911
+    },
+    {
+     "word": "même",
+     "start": 6.257,
+     "end": 6.447
+    },
+    {
+     "word": "pour",
+     "start": 6.458,
+     "end": 6.592
+    },
+    {
+     "word": "ce",
+     "start": 6.603,
+     "end": 6.692
+    },
+    {
+     "word": "que",
+     "start": 6.704,
+     "end": 6.815
+    },
+    {
+     "word": "tu",
+     "start": 6.826,
+     "end": 6.96
+    },
+    {
+     "word": "aimais",
+     "start": 6.971,
+     "end": 7.239
+    }
+   ]
+  },
+  {
+   "text": "Une fatigue que le sommeil ne répare pas.",
+   "start": 7.579,
+   "end": 9.591,
+   "words": [
+    {
+     "word": "Une",
+     "start": 7.619,
+     "end": 7.775
+    },
+    {
+     "word": "fatigue",
+     "start": 7.786,
+     "end": 8.199
+    },
+    {
+     "word": "que",
+     "start": 8.21,
+     "end": 8.299
+    },
+    {
+     "word": "le",
+     "start": 8.311,
+     "end": 8.389
+    },
+    {
+     "word": "sommeil",
+     "start": 8.4,
+     "end": 8.802
+    },
+    {
+     "word": "ne",
+     "start": 8.813,
+     "end": 8.924
+    },
+    {
+     "word": "répare",
+     "start": 8.936,
+     "end": 9.259
+    },
+    {
+     "word": "pas",
+     "start": 9.27,
+     "end": 9.471
+    }
+   ]
+  },
+  {
+   "text": "Du mal à penser, à te concentrer, à décider.",
+   "start": 9.811,
+   "end": 12.638,
+   "words": [
+    {
+     "word": "Du",
+     "start": 9.851,
+     "end": 10.018
+    },
+    {
+     "word": "mal",
+     "start": 10.029,
+     "end": 10.197
+    },
+    {
+     "word": "à",
+     "start": 10.208,
+     "end": 10.264
+    },
+    {
+     "word": "penser",
+     "start": 10.275,
+     "end": 10.732
+    },
+    {
+     "word": "à",
+     "start": 10.877,
+     "end": 10.922
+    },
+    {
+     "word": "te",
+     "start": 10.933,
+     "end": 11.056
+    },
+    {
+     "word": "concentrer",
+     "start": 11.067,
+     "end": 11.737
+    },
+    {
+     "word": "à",
+     "start": 11.927,
+     "end": 11.982
+    },
+    {
+     "word": "décider",
+     "start": 11.993,
+     "end": 12.518
+    }
+   ]
+  },
+  {
+   "text": "Et cette petite voix qui répète que tout est de ta faute.",
+   "start": 12.858,
+   "end": 15.351,
+   "words": [
+    {
+     "word": "Et",
+     "start": 12.898,
+     "end": 12.965
+    },
+    {
+     "word": "cette",
+     "start": 12.976,
+     "end": 13.155
+    },
+    {
+     "word": "petite",
+     "start": 13.166,
+     "end": 13.445
+    },
+    {
+     "word": "voix",
+     "start": 13.456,
+     "end": 13.635
+    },
+    {
+     "word": "qui",
+     "start": 13.646,
+     "end": 13.769
+    },
+    {
+     "word": "répète",
+     "start": 13.78,
+     "end": 14.193
+    },
+    {
+     "word": "que",
+     "start": 14.204,
+     "end": 14.327
+    },
+    {
+     "word": "tout",
+     "start": 14.338,
+     "end": 14.45
+    },
+    {
+     "word": "est",
+     "start": 14.461,
+     "end": 14.572
+    },
+    {
+     "word": "de",
+     "start": 14.584,
+     "end": 14.673
+    },
+    {
+     "word": "ta",
+     "start": 14.684,
+     "end": 14.807
+    },
+    {
+     "word": "faute",
+     "start": 14.818,
+     "end": 15.231
+    }
+   ]
+  },
+  {
+   "text": "Mais il y a un piège : de l'extérieur, ça ne se voit pas toujours.",
+   "start": 15.571,
+   "end": 18.867,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 15.611,
+     "end": 15.767
+    },
+    {
+     "word": "il",
+     "start": 15.778,
+     "end": 15.934
+    },
+    {
+     "word": "y",
+     "start": 15.945,
+     "end": 16.001
+    },
+    {
+     "word": "a",
+     "start": 16.012,
+     "end": 16.046
+    },
+    {
+     "word": "un",
+     "start": 16.057,
+     "end": 16.135
+    },
+    {
+     "word": "piège",
+     "start": 16.146,
+     "end": 16.548
+    },
+    {
+     "word": "de",
+     "start": 16.738,
+     "end": 16.816
+    },
+    {
+     "word": "l'extérieur",
+     "start": 16.827,
+     "end": 17.474
+    },
+    {
+     "word": "ça",
+     "start": 17.709,
+     "end": 17.832
+    },
+    {
+     "word": "ne",
+     "start": 17.843,
+     "end": 17.932
+    },
+    {
+     "word": "se",
+     "start": 17.943,
+     "end": 18.044
+    },
+    {
+     "word": "voit",
+     "start": 18.055,
+     "end": 18.178
+    },
+    {
+     "word": "pas",
+     "start": 18.189,
+     "end": 18.289
+    },
+    {
+     "word": "toujours",
+     "start": 18.3,
+     "end": 18.747
+    }
+   ]
+  },
+  {
+   "text": "Sourire toute la journée, et s'effondrer le soir.",
+   "start": 19.087,
+   "end": 21.512,
+   "words": [
+    {
+     "word": "Sourire",
+     "start": 19.127,
+     "end": 19.517
+    },
+    {
+     "word": "toute",
+     "start": 19.528,
+     "end": 19.673
+    },
+    {
+     "word": "la",
+     "start": 19.685,
+     "end": 19.774
+    },
+    {
+     "word": "journée",
+     "start": 19.785,
+     "end": 20.131
+    },
+    {
+     "word": "et",
+     "start": 20.399,
+     "end": 20.432
+    },
+    {
+     "word": "s'effondrer",
+     "start": 20.444,
+     "end": 20.845
+    },
+    {
+     "word": "le",
+     "start": 20.857,
+     "end": 20.946
+    },
+    {
+     "word": "soir",
+     "start": 20.957,
+     "end": 21.392
+    }
+   ]
+  },
+  {
+   "text": "Ça touche près d'une personne sur cinq au cours de sa vie.",
+   "start": 21.732,
+   "end": 24.37,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 21.772,
+     "end": 21.962
+    },
+    {
+     "word": "touche",
+     "start": 21.973,
+     "end": 22.23
+    },
+    {
+     "word": "près",
+     "start": 22.241,
+     "end": 22.397
+    },
+    {
+     "word": "d'une",
+     "start": 22.408,
+     "end": 22.564
+    },
+    {
+     "word": "personne",
+     "start": 22.576,
+     "end": 23.022
+    },
+    {
+     "word": "sur",
+     "start": 23.033,
+     "end": 23.201
+    },
+    {
+     "word": "cinq",
+     "start": 23.212,
+     "end": 23.457
+    },
+    {
+     "word": "au",
+     "start": 23.468,
+     "end": 23.513
+    },
+    {
+     "word": "cours",
+     "start": 23.524,
+     "end": 23.703
+    },
+    {
+     "word": "de",
+     "start": 23.714,
+     "end": 23.814
+    },
+    {
+     "word": "sa",
+     "start": 23.826,
+     "end": 23.948
+    },
+    {
+     "word": "vie",
+     "start": 23.96,
+     "end": 24.25
+    }
+   ]
+  },
+  {
+   "text": "Et non, ce n'est pas un manque de volonté : on ne s'en sort pas en se secouant.",
+   "start": 24.59,
+   "end": 28.366,
+   "words": [
+    {
+     "word": "Et",
+     "start": 24.63,
+     "end": 24.764
+    },
+    {
+     "word": "non",
+     "start": 24.775,
+     "end": 24.976
+    },
+    {
+     "word": "ce",
+     "start": 25.255,
+     "end": 25.366
+    },
+    {
+     "word": "n'est",
+     "start": 25.377,
+     "end": 25.489
+    },
+    {
+     "word": "pas",
+     "start": 25.5,
+     "end": 25.623
+    },
+    {
+     "word": "un",
+     "start": 25.634,
+     "end": 25.768
+    },
+    {
+     "word": "manque",
+     "start": 25.779,
+     "end": 26.036
+    },
+    {
+     "word": "de",
+     "start": 26.047,
+     "end": 26.147
+    },
+    {
+     "word": "volonté",
+     "start": 26.159,
+     "end": 26.65
+    },
+    {
+     "word": "on",
+     "start": 26.962,
+     "end": 27.007
+    },
+    {
+     "word": "ne",
+     "start": 27.018,
+     "end": 27.118
+    },
+    {
+     "word": "s'en",
+     "start": 27.13,
+     "end": 27.275
+    },
+    {
+     "word": "sort",
+     "start": 27.286,
+     "end": 27.487
+    },
+    {
+     "word": "pas",
+     "start": 27.498,
+     "end": 27.61
+    },
+    {
+     "word": "en",
+     "start": 27.621,
+     "end": 27.71
+    },
+    {
+     "word": "se",
+     "start": 27.721,
+     "end": 27.833
+    },
+    {
+     "word": "secouant",
+     "start": 27.844,
+     "end": 28.246
+    }
+   ]
+  },
+  {
+   "text": "Ça se soigne : en parler, une psychothérapie, parfois un traitement.",
+   "start": 28.586,
+   "end": 32.306,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 28.626,
+     "end": 28.793
+    },
+    {
+     "word": "se",
+     "start": 28.804,
+     "end": 28.927
+    },
+    {
+     "word": "soigne",
+     "start": 28.938,
+     "end": 29.306
+    },
+    {
+     "word": "en",
+     "start": 29.552,
+     "end": 29.619
+    },
+    {
+     "word": "parler",
+     "start": 29.63,
+     "end": 29.965
+    },
+    {
+     "word": "une",
+     "start": 30.244,
+     "end": 30.322
+    },
+    {
+     "word": "psychothérapie",
+     "start": 30.333,
+     "end": 31.081
+    },
+    {
+     "word": "parfois",
+     "start": 31.327,
+     "end": 31.628
+    },
+    {
+     "word": "un",
+     "start": 31.639,
+     "end": 31.706
+    },
+    {
+     "word": "traitement",
+     "start": 31.717,
+     "end": 32.186
+    }
+   ]
+  },
+  {
+   "text": "Alors… toi aussi, tu pensais que c'était juste de la tristesse ?",
+   "start": 32.526,
+   "end": 36.09,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 32.566,
+     "end": 32.99
+    },
+    {
+     "word": "toi",
+     "start": 33.18,
+     "end": 33.358
+    },
+    {
+     "word": "aussi",
+     "start": 33.369,
+     "end": 33.715
+    },
+    {
+     "word": "tu",
+     "start": 34.017,
+     "end": 34.139
+    },
+    {
+     "word": "pensais",
+     "start": 34.15,
+     "end": 34.474
+    },
+    {
+     "word": "que",
+     "start": 34.485,
+     "end": 34.608
+    },
+    {
+     "word": "c'était",
+     "start": 34.619,
+     "end": 34.876
+    },
+    {
+     "word": "juste",
+     "start": 34.887,
+     "end": 35.2
+    },
+    {
+     "word": "de",
+     "start": 35.211,
+     "end": 35.3
+    },
+    {
+     "word": "la",
+     "start": 35.311,
+     "end": 35.4
+    },
+    {
+     "word": "tristesse",
+     "start": 35.412,
+     "end": 35.97
+    }
+   ]
+  }
+ ]
+}
