@@ -55,7 +55,27 @@ const up = await api("POST", "/files/upload-urls", { username: w.username, domai
 const fbase = up.url.replace(/\/api\/tus(\/public_html)?\/?$/, "");
 const fh = { "X-Auth": up.auth_key, "X-Auth-Rest": up.rest_auth_key };
 const zip = join(tmpdir(), `taxe-serre-${Date.now()}.zip`);
-execFileSync("zip", ["-qj", zip, ...FILES.map((f) => join(here, f))]);
+// Anti-cache : Hostinger sert CSS/JS avec max-age=7 jours. On versionne leurs URL à chaque déploiement
+// et on demande au navigateur de revalider index.html à chaque visite.
+const stamp = Date.now().toString(36);
+const stage = join(tmpdir(), `taxe-serre-stage-${stamp}`);
+execFileSync("mkdir", ["-p", stage]);
+for (const f of FILES) {
+  let c = await readFile(join(here, f), "utf8");
+  if (f === "index.html") c = c.replace(/(href="style\.css|src="app\.js)(\?v=[^"]*)?"/g, `$1?v=${stamp}"`);
+  await writeFile(join(stage, f), c);
+}
+await writeFile(join(stage, ".htaccess"), `<IfModule mod_headers.c>
+  <FilesMatch "\\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+DirectoryIndex index.html
+`);
+execFileSync("bash", ["-c", `cd "${stage}" && zip -qr "${zip}" .`]);
 const size = (await stat(zip)).size;
 const target = `${up.url.replace(/\/$/, "")}/site.zip?override=true`;
 const h = { ...fh, "Tus-Resumable": "1.0.0" };
