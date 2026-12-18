@@ -21,6 +21,9 @@
   var SEUIL_EXO_PLEIN_DROIT = 5; // m²
   var SEUIL_SERRE_JARDIN = 20; // m² (exonération facultative depuis 2026)
   var SEUIL_PAIEMENT_UNIQUE = 1500; // € : au-delà, deux échéances
+  // Dans le jeu de données DGFiP, le « taux » 99 n'est pas un taux : il marque les parcelles exclues de la part
+  // communale (ZAC, PUP), où les équipements sont financés par l'aménageur.
+  var CODE_SECTEUR_EXCLU = 99;
 
   function valeurForfaitaire(annee, idf) {
     var a = VALEURS[annee] ? annee : DERNIERE_VALEUR;
@@ -363,8 +366,14 @@
       msgs.push('<div class="notice warn">Aucune délibération communale n\'est enregistrée pour ' + esc(c.nom) + ' en ' + Y + '. Taux retenu par défaut : <strong>1 %</strong> (taux de plein droit des communes dotées d\'un PLU). Si votre commune n\'a pas institué la taxe d\'aménagement, mettez 0 % dans le volet « Taux appliqués » — la mairie peut vous le confirmer.</div>');
     }
     if (sect) {
-      tCom = sect.taux;
-      sources.push('Secteur de la parcelle ' + esc((sect.section || '') + (sect.parcelle ? ' ' + sect.parcelle : '')) + ' : ' + fmtPct(sect.taux));
+      var ref = esc((sect.section || '') + (sect.parcelle ? ' ' + sect.parcelle : ''));
+      if (sect.taux === CODE_SECTEUR_EXCLU) {
+        tCom = 0;
+        sources.push('Parcelle ' + ref + ' : secteur exclu de la part communale (code 99 de la DGFiP)');
+      } else {
+        tCom = sect.taux;
+        sources.push('Secteur de la parcelle ' + ref + ' : ' + fmtPct(sect.taux));
+      }
     }
 
     var ld = choisirLigneDep(Y, base);
@@ -391,13 +400,16 @@
     setVal('valeur', vf.valeur);
 
     // Secteurs à taux différencié
-    var tauxSecteurs = etat.secteurs.map(function (s) { return s.taux; }).filter(function (t) { return t != null; });
+    var tousSecteurs = etat.secteurs.map(function (s) { return s.taux; }).filter(function (t) { return t != null; });
+    var exclus = tousSecteurs.indexOf(CODE_SECTEUR_EXCLU) >= 0;
+    var tauxSecteurs = tousSecteurs.filter(function (t) { return t !== CODE_SECTEUR_EXCLU; });
     var differents = tauxSecteurs.filter(function (t) { return !base || t !== base.taux; });
-    if (tauxSecteurs.length && differents.length) {
+    if (differents.length || exclus) {
       $('parcelle-box').hidden = false;
-      $('secteurs-info').innerHTML = esc(c.nom) + ' applique des taux différents selon les secteurs (' +
-        tauxSecteurs.sort(function (a, b) { return a - b; }).map(fmtPct).join(', ') +
-        '). Indiquez la référence cadastrale de votre terrain pour obtenir le taux exact.';
+      var phr = [];
+      if (differents.length) phr.push('applique des taux différents selon les secteurs (' + tauxSecteurs.sort(function (a, b) { return a - b; }).map(fmtPct).join(', ') + ')');
+      if (exclus) phr.push((differents.length ? 'et ' : '') + 'exclut certaines parcelles de la part communale (zones d\'aménagement concerté ou projets urbains partenariaux, où l\'aménageur finance les équipements)');
+      $('secteurs-info').innerHTML = esc(c.nom) + ' ' + phr.join(' ') + '. Indiquez la référence cadastrale de votre terrain pour obtenir le taux exact.';
     } else {
       $('parcelle-box').hidden = true;
     }
@@ -433,7 +445,7 @@
       etat.lignesSecteur = rows;
       var l = enVigueurSecteur(annee());
       $('parcelle-status').textContent = l
-        ? 'Parcelle située dans un secteur à ' + fmtPct(l.taux) + '.'
+        ? (l.taux === CODE_SECTEUR_EXCLU ? 'Parcelle exclue de la part communale (ZAC ou PUP) : ' + (DEPTS_IDF.indexOf(c.dep) >= 0 ? 'seules les parts départementale et régionale sont dues' : 'seule la part départementale est due') + '. Faites-le confirmer en mairie.' : 'Parcelle située dans un secteur à ' + fmtPct(l.taux) + '.')
         : 'Cette parcelle ne fait pas partie d\'un secteur à taux particulier : le taux général de la commune s\'applique.' + (n ? '' : ' (Indiquez aussi le numéro de parcelle.)');
       appliquerTaux();
     }).catch(function () {
