@@ -2,10 +2,10 @@
 const CREDITS = [
  {
   "id": "carotte",
-  "titre": "Carrots of many colors.jpg",
-  "auteur": "Stephen Ausmus",
+  "titre": "Karotte.png",
+  "auteur": "Andrikkos",
   "licence": "Public domain",
-  "lien": "https://commons.wikimedia.org/wiki/File:Carrots_of_many_colors.jpg"
+  "lien": "https://commons.wikimedia.org/wiki/File:Karotte.png"
  },
  {
   "id": "mais",
