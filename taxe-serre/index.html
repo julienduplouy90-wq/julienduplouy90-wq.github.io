@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Taxe d'aménagement d'une serre — simulateur toutes communes</title>
+  <title>Taxe d'aménagement d'une serre ou d'un abri de jardin — simulateur toutes communes</title>
   <meta name="robots" content="noindex">
-  <meta name="description" content="Calculez la taxe d'aménagement de votre serre : surface taxable selon la forme et la hauteur, taux officiels de votre commune, de votre département et de la région, exonérations et abattements.">
+  <meta name="description" content="Calculez la taxe d'aménagement de votre serre ou de votre abri de jardin : surface taxable selon la forme et la hauteur, taux officiels de votre commune, de votre département et de la région, exonérations et abattements.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -16,7 +16,7 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <h1>Taxe d'aménagement de votre serre</h1>
+    <h1>Taxe d'aménagement de votre serre ou abri de jardin</h1>
     <p>Le montant exact pour votre commune, calculé sur la surface réellement taxable.</p>
     <ul class="atouts">
       <li>Taux officiels DGFiP</li>
@@ -28,6 +28,11 @@
 
 <main class="wrap app">
   <form id="form" class="card saisie" autocomplete="off" onsubmit="return false">
+
+    <div class="types" role="radiogroup" aria-label="Type de construction">
+      <label class="type"><input type="radio" name="type" value="serre" checked><span><svg viewBox="0 0 40 28"><path d="M3 26V12L20 3l17 9v14z"/><path d="M14 26V8M26 26V8M3 17h34"/></svg>Serre</span></label>
+      <label class="type"><input type="radio" name="type" value="abri"><span><svg viewBox="0 0 40 28"><path d="M4 26V11L20 3l16 8v15z"/><path d="M16 26v-9h8v9"/></svg>Abri de jardin</span></label>
+    </div>
 
     <div class="row row-lieu">
       <div class="f">
@@ -61,7 +66,7 @@
     </div>
 
     <div class="f">
-      <label for="usage">Usage de la serre</label>
+      <label for="usage">Usage</label>
       <select id="usage">
         <option value="jardin" selected>Serre de jardin d'un particulier</option>
         <option value="agricole">Serre de production agricole (exploitation, coopérative)</option>
@@ -71,9 +76,9 @@
 
     <div class="f">
       <span class="lbl">Forme</span>
-      <div class="shapes" role="radiogroup" aria-label="Forme de la serre">
+      <div class="shapes" role="radiogroup" aria-label="Forme du toit">
         <label class="shape"><input type="radio" name="forme" value="chapelle" checked><span><svg viewBox="0 0 60 40"><path d="M6 36V18L30 5l24 13v18"/></svg>Deux pentes</span></label>
-        <label class="shape"><input type="radio" name="forme" value="tunnel"><span><svg viewBox="0 0 60 40"><path d="M6 36V26C6 4 54 4 54 26v10"/></svg>Tunnel</span></label>
+        <label class="shape" id="tunnel-opt"><input type="radio" name="forme" value="tunnel"><span><svg viewBox="0 0 60 40"><path d="M6 36V26C6 4 54 4 54 26v10"/></svg>Tunnel</span></label>
         <label class="shape"><input type="radio" name="forme" value="appentis"><span><svg viewBox="0 0 60 40"><path d="M6 36V8l48 12v16"/></svg>Adossée</span></label>
         <label class="shape"><input type="radio" name="forme" value="plat"><span><svg viewBox="0 0 60 40"><path d="M6 36V10h48v26"/></svg>Toit plat</span></label>
       </div>
@@ -87,14 +92,14 @@
         <div class="f" id="h2-box"><label for="h2" id="h2-label">Hauteur faîtage (m)</label><input id="h2" type="number" min="0" step="0.01" value="2.40"></div>
       </div>
       <figure class="coupe">
-        <svg id="profil" viewBox="0 0 360 150" role="img" aria-label="Coupe de la serre"></svg>
+        <svg id="profil" viewBox="0 0 360 150" role="img" aria-label="Coupe de la construction"></svg>
         <figcaption id="profil-legende"></figcaption>
       </figure>
     </div>
     <p class="hint">Mesures intérieures, comme le veut le calcul fiscal.</p>
 
     <div class="checks">
-      <label class="check"><input type="checkbox" id="close" checked> Fermée sur tous les côtés</label>
+      <label class="check"><input type="checkbox" id="close" checked> <span id="close-lbl">Fermée sur tous les côtés</span></label>
       <label class="check"><input type="checkbox" id="fondations" checked> Fondations, plots ou dalle</label>
     </div>
 
@@ -147,16 +152,16 @@
         <ul>
           <li>Seules les surfaces <strong>closes et couvertes</strong> comptent, mesurées à l'intérieur des parois.</li>
           <li>Les parties de <strong>1,80 m de haut ou moins</strong> sont exclues : sous un toit en pente ou en arceaux, seule la bande centrale plus haute est taxée.</li>
-          <li>Une serre qui ne dépasse nulle part 1,80 m n'a besoin d'aucune autorisation et ne paie rien.</li>
-          <li>Une structure ouverte (tunnel sans pignons, ombrière) n'a pas de surface taxable.</li>
+          <li>Une serre qui ne dépasse nulle part 1,80 m n'a besoin d'aucune autorisation et ne paie rien ; un abri de 5 m² ou moins au sol non plus.</li>
+          <li>Une structure ouverte (tunnel sans pignons, préau, auvent) n'a pas de surface taxable.</li>
         </ul>
       </div>
       <div>
         <h3>Les exonérations</h3>
         <ul>
           <li><strong>5 m² ou moins</strong> de surface taxable pour tout le projet : exonération automatique.</li>
-          <li><strong>Serres de production</strong> d'une exploitation ou coopérative agricole : exonération automatique.</li>
-          <li><strong>Serres de jardin de 20 m² au plus</strong> : exonération totale ou partielle si la commune, le département ou la région l'a votée (loi de finances 2026 ; avant 2026, la condition était d'être soumise à déclaration préalable).</li>
+          <li><strong>Serres de production et locaux agricoles</strong> (matériel, récoltes) d'une exploitation ou coopérative : exonération automatique.</li>
+          <li><strong>Abris et serres de jardin de 20 m² au plus</strong> : exonération totale ou partielle si la commune, le département ou la région l'a votée (loi de finances 2026 ; avant 2026, la condition était d'être soumise à déclaration préalable).</li>
           <li><strong>Abattement de 50 %</strong> sur les 100 premiers m² de la résidence principale et de ses annexes.</li>
         </ul>
       </div>

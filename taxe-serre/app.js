@@ -1,4 +1,4 @@
-/* Simulateur de taxe d'aménagement pour une serre.
+/* Simulateur de taxe d'aménagement pour une serre ou un abri de jardin.
  * Règles : CGI art. 1635 quater A et s., BOFiP BOI-IF-TU (à jour de la loi de finances 2026).
  * Taux : jeu de données DGFiP « delta_deliberation_tam » sur data.economie.gouv.fr (API Opendatasoft, CORS ouvert).
  */
@@ -60,10 +60,22 @@
     r.surfaceExclue = arrondi2(r.emprise - r.surfaceTaxable);
     r.hmax = hmax;
 
-    // Formalité d'urbanisme (serres : R.421-2 et R.421-9 du code de l'urbanisme)
-    if (hmax <= HAUTEUR_MIN) r.formalite = 'aucune';
-    else if (hmax <= 4 && r.emprise <= 2000) r.formalite = 'DP';
-    else r.formalite = 'PC';
+    var abri = p.type === 'abri';
+    r.abri = abri;
+
+    // Formalité d'urbanisme (code de l'urbanisme)
+    if (abri) {
+      // Construction nouvelle : R.421-2 a) (5 m² ou moins), R.421-9 a) (jusqu'à 20 m²), sinon permis.
+      var surf = Math.max(r.emprise, r.surfaceTaxable);
+      if (surf <= 5 && hmax <= 12) r.formalite = 'aucune';
+      else if (surf <= 20 && hmax <= 12) r.formalite = 'DP';
+      else r.formalite = 'PC';
+    } else {
+      // Serres : R.421-2 (1,80 m ou moins) et R.421-9 (jusqu'à 4 m et 2 000 m² au sol).
+      if (hmax <= HAUTEUR_MIN) r.formalite = 'aucune';
+      else if (hmax <= 4 && r.emprise <= 2000) r.formalite = 'DP';
+      else r.formalite = 'PC';
+    }
 
     var projet = r.surfaceTaxable + (p.autres || 0);
     r.surfaceProjet = arrondi2(projet);
@@ -71,17 +83,19 @@
     // Cas où rien n'est dû
     if (r.formalite === 'aucune') {
       r.statut = 'hors-champ';
-      r.motif = "La serre ne dépasse pas 1,80 m de haut : elle est dispensée de toute formalité d'urbanisme, donc hors du champ de la taxe d'aménagement.";
+      r.motif = abri
+        ? "Un abri de 5 m² ou moins au sol est dispensé de toute formalité d'urbanisme (hors secteur protégé) : pas de taxe d'aménagement."
+        : "La serre ne dépasse pas 1,80 m de haut : elle est dispensée de toute formalité d'urbanisme, donc hors du champ de la taxe d'aménagement.";
       return r;
     }
     if (!p.close) {
       r.statut = 'zero';
-      r.motif = "Une serre qui n'est pas fermée sur tous ses côtés ne crée pas de surface close et couverte : pas de surface taxable. Une déclaration préalable reste nécessaire.";
+      r.motif = (abri ? 'Un abri ouvert (préau, auvent)' : "Une serre qui n'est pas fermée sur tous ses côtés") + " ne crée pas de surface close et couverte : pas de surface taxable. L'autorisation d'urbanisme reste nécessaire.";
       return r;
     }
     if (r.surfaceTaxable <= 0) {
       r.statut = 'zero';
-      r.motif = "Aucune partie intérieure ne dépasse 1,80 m de hauteur : la surface taxable est nulle. Une déclaration préalable reste nécessaire car le faîtage dépasse 1,80 m.";
+      r.motif = "Aucune partie intérieure ne dépasse 1,80 m de hauteur : la surface taxable est nulle. L'autorisation d'urbanisme reste nécessaire.";
       return r;
     }
     if (projet <= SEUIL_EXO_PLEIN_DROIT) {
@@ -91,7 +105,9 @@
     }
     if (p.usage === 'agricole') {
       r.statut = 'exonere';
-      r.motif = "Les serres de production d'une exploitation ou coopérative agricole sont exonérées de plein droit (CGI, art. 1635 quater D, I-3°). L'exonération suppose une activité agricole réelle et des serres liées à l'exploitation.";
+      r.motif = abri
+        ? "Dans une exploitation ou coopérative agricole, les locaux destinés à abriter les récoltes ou à ranger et entretenir le matériel agricole sont exonérés de plein droit (CGI, art. 1635 quater D, I-3°)."
+        : "Les serres de production d'une exploitation ou coopérative agricole sont exonérées de plein droit (CGI, art. 1635 quater D, I-3°). L'exonération suppose une activité agricole réelle et des serres liées à l'exploitation.";
       return r;
     }
 
@@ -269,7 +285,7 @@
     $('section').value = '';
     $('parcelle').value = '';
     $('parcelle-status').textContent = '';
-    try { history.replaceState(null, '', '#insee=' + c.code); } catch (e) { /* ignore */ }
+    try { history.replaceState(null, '', '#insee=' + c.code + (typeConstruction() === 'abri' ? '&abri' : '')); } catch (e) { /* ignore */ }
     chargerTaux();
   }
 
@@ -437,6 +453,32 @@
     plat: ['Hauteur (m)', '']
   };
   function forme() { return document.querySelector('input[name=forme]:checked').value; }
+  function typeConstruction() { return document.querySelector('input[name=type]:checked').value; }
+
+  // Bascule serre / abri de jardin : libellés, formes proposées et dimensions types.
+  var USAGES = {
+    serre: ['Serre de jardin d\'un particulier', 'Serre de production agricole (exploitation, coopérative)', 'Serre professionnelle non agricole'],
+    abri: ['Abri de jardin d\'un particulier', 'Local agricole (matériel, récoltes) d\'une exploitation', 'Abri à usage professionnel']
+  };
+  var DIMS = {
+    serre: { chapelle: [5, 3, 1.6, 2.4] },
+    abri: { chapelle: [3, 2.5, 2, 2.4] }
+  };
+  function majType(init) {
+    var t = typeConstruction();
+    var opts = $('usage').options;
+    for (var i = 0; i < 3; i++) opts[i].textContent = USAGES[t][i];
+    $('tunnel-opt').hidden = t === 'abri';
+    if (t === 'abri' && forme() === 'tunnel') document.querySelector('input[name=forme][value=chapelle]').checked = true;
+    if (!init) {
+      var d = DIMS[t].chapelle;
+      document.querySelector('input[name=forme][value=chapelle]').checked = true;
+      $('longueur').value = d[0]; $('largeur').value = d[1]; $('h1').value = d[2].toFixed(2); $('h2').value = d[3].toFixed(2);
+    }
+    $('close-lbl').textContent = t === 'abri' ? 'Fermé (murs et porte)' : 'Fermée sur tous les côtés';
+    document.title = t === 'abri' ? 'Taxe d\'aménagement d\'un abri de jardin — simulateur toutes communes' : 'Taxe d\'aménagement d\'une serre — simulateur toutes communes';
+    majForme();
+  }
 
   function majForme() {
     var f = forme();
@@ -449,6 +491,7 @@
   function lireParams() {
     var c = etat.commune;
     return {
+      type: typeConstruction(),
       forme: forme(),
       longueur: num('longueur'), largeur: num('largeur'), h1: num('h1'), h2: num('h2'),
       close: $('close').checked, fondations: $('fondations').checked,
@@ -498,7 +541,7 @@
       (wt > 0 && p.close ? '<text x="' + ((+X(x0) + +X(x0 + wt)) / 2) + '" y="' + (oy + 15) + '" text-anchor="middle" class="c-lbl">' + esc(fmtM(wt)) + ' taxables sur ' + esc(fmtM(p.largeur)) + '</text>' : '');
     $('profil-legende').innerHTML = p.close
       ? '<span class="pastille"></span>Taxable : <strong>' + esc(fmtM2(r.surfaceTaxable)) + '</strong> sur ' + esc(fmtM2(r.emprise)) + ' au sol'
-      : 'Serre ouverte : aucune surface close et couverte.';
+      : 'Construction ouverte : aucune surface close et couverte.';
   }
 
   // --------------------------------------------------------------- Résultat
@@ -563,33 +606,34 @@
     h += '<table><tbody>';
     h += '<tr><td>Base d\'imposition<small>' + baseDetail(r) + '</small></td><td class="m">' + fmtEur(Math.round(r.base)) + '</td></tr>';
     r.parts.forEach(function (pt) {
-      h += '<tr><td>' + esc(pt.nom) + '<small>' + fmtPct(pt.taux) + (pt.exo ? ' · serres de jardin exonérées à ' + fmtPct(pt.exo) : '') + '</small></td><td class="m">' + fmtEur(pt.montant) + '</td></tr>';
+      h += '<tr><td>' + esc(pt.nom) + '<small>' + fmtPct(pt.taux) + (pt.exo ? ' · ' + (p.type === 'abri' ? 'abris' : 'serres') + ' de jardin exonérés à ' + fmtPct(pt.exo) : '') + '</small></td><td class="m">' + fmtEur(pt.montant) + '</td></tr>';
     });
     if (p.fondations) h += '<tr><td>Archéologie préventive<small>' + fmtPct(TAUX_TAP) + ' de la base (fondations)</small></td><td class="m">' + fmtEur(r.tap) + '</td></tr>';
     h += '<tr class="tot"><td>Total</td><td class="m">' + fmtEur(r.total) + '</td></tr>';
     h += '</tbody></table>';
 
+    var noms = p.type === 'abri' ? 'abris' : 'serres';
     var ex = '<ul>';
     if (p.usage === 'jardin') {
       if (r.exoEligible) {
         var anyExo = r.parts.some(function (pt) { return pt.exo > 0; });
-        ex += '<li>' + (anyExo ? 'Exonération des serres de jardin appliquée là où elle a été votée.' : 'Une serre de jardin de 20 m² au plus peut être exonérée, mais ni la commune, ni le département' + (p.idf ? ', ni la région' : '') + ' ne l\'ont voté.') + '</li>';
+        ex += '<li>' + (anyExo ? 'Exonération des ' + noms + ' de jardin appliquée là où elle a été votée.' : (p.type === 'abri' ? 'Un abri' : 'Une serre') + ' de jardin de 20 m² au plus peut être exonéré' + (p.type === 'abri' ? '' : 'e') + ', mais ni la commune, ni le département' + (p.idf ? ', ni la région' : '') + ' ne l\'ont voté.') + '</li>';
       } else {
-        ex += '<li>Exonération des serres de jardin impossible : ' + (p.annee >= 2026 ? 'la surface taxable dépasse 20 m².' : 'avant 2026, elle était réservée aux serres soumises à déclaration préalable.') + '</li>';
+        ex += '<li>Exonération des ' + noms + ' de jardin impossible : ' + (p.annee >= 2026 ? 'la surface taxable dépasse 20 m².' : 'avant 2026, elle était réservée aux constructions soumises à déclaration préalable.') + '</li>';
       }
       if (p.annexe) {
         ex += '<li>' + (r.surfaceAbattue > 0 ? 'Abattement de 50 % sur ' + fmtM2(r.surfaceAbattue) + ' (valeur ramenée à ' + fmtEur(r.valeurAbattue) + '/m²).' : 'Pas d\'abattement : les 100 premiers m² de la résidence principale sont déjà atteints.') + '</li>';
       } else {
-        ex += '<li>Pas d\'abattement de 50 % : la serre n\'est pas déclarée comme annexe de la résidence principale (voir « Situation personnelle »).</li>';
+        ex += '<li>Pas d\'abattement de 50 % : ' + (p.type === 'abri' ? 'l\'abri' : 'la serre') + ' n\'est pas déclaré' + (p.type === 'abri' ? '' : 'e') + ' comme annexe de la résidence principale (voir « Situation personnelle »).</li>';
       }
     } else {
-      ex += '<li>Serre professionnelle : ni exonération des serres de jardin, ni abattement « résidence principale ».</li>';
+      ex += '<li>Usage professionnel : ni exonération des abris et serres de jardin, ni abattement « résidence principale ».</li>';
     }
     if (p.fondations) ex += '<li>La taxe d\'archéologie préventive n\'est pas concernée par les exonérations votées localement.</li>';
     ex += '</ul>';
 
     var pay = '<ul>';
-    pay += '<li>Déclarez la serre dans les 90 jours suivant la fin des travaux, depuis votre espace sur impots.gouv.fr (« Biens immobiliers »).</li>';
+    pay += '<li>Déclarez ' + (p.type === 'abri' ? 'l\'abri' : 'la serre') + ' dans les 90 jours suivant la fin des travaux, depuis votre espace sur impots.gouv.fr (« Biens immobiliers »).</li>';
     pay += '<li>' + (r.echeances === 1 ? 'Jusqu\'à 1 500 € de taxe d\'aménagement : paiement en une fois.' : 'Plus de 1 500 € de taxe d\'aménagement : deux échéances d\'environ ' + fmtEur(Math.round(r.ta / 2)) + '.') + '</li>';
     pay += '</ul>';
 
@@ -614,7 +658,12 @@
   function detailSurface(p, r) {
     var h = '<ul>';
     h += '<li>Surface au sol (intérieure) : ' + fmtM2(r.emprise) + '</li>';
-    h += '<li>Hauteur maximale : ' + fmtM(r.hmax) + ' → ' + FORMALITES[r.formalite].toLowerCase() + (r.formalite === 'DP' ? ' (entre 1,80 m et 4 m, 2 000 m² au sol au plus)' : r.formalite === 'PC' ? ' (plus de 4 m ou plus de 2 000 m² au sol)' : '') + '</li>';
+    if (r.abri) {
+      h += '<li>' + FORMALITES[r.formalite] + (r.formalite === 'aucune' ? ' : 5 m² ou moins au sol' : r.formalite === 'DP' ? ' : entre 5 et 20 m² au sol' : ' : plus de 20 m² au sol') + '</li>';
+      if (r.formalite === 'PC') h += '<li>En zone urbaine d\'un PLU, un abri accolé à la maison reste en déclaration préalable jusqu\'à 40 m².</li>';
+    } else {
+      h += '<li>Hauteur maximale : ' + fmtM(r.hmax) + ' → ' + FORMALITES[r.formalite].toLowerCase() + (r.formalite === 'DP' ? ' (entre 1,80 m et 4 m, 2 000 m² au sol au plus)' : r.formalite === 'PC' ? ' (plus de 4 m ou plus de 2 000 m² au sol)' : '') + '</li>';
+    }
     if (p.close) h += '<li>Surface taxable (hauteur &gt; 1,80 m) : <strong>' + fmtM2(r.surfaceTaxable) + '</strong>' + (r.surfaceExclue > 0 ? ' ; ' + fmtM2(r.surfaceExclue) + ' exclus car sous 1,80 m' : '') + '</li>';
     if (p.autres > 0) h += '<li>Surface totale du projet autorisé : ' + fmtM2(r.surfaceProjet) + '</li>';
     if (r.formalite !== 'aucune') h += '<li>En site patrimonial remarquable, aux abords d\'un monument historique ou en site classé, des règles plus strictes peuvent s\'appliquer.</li>';
@@ -632,6 +681,13 @@
   }
 
   // ------------------------------------------------------------- Événements
+  document.querySelectorAll('input[name=type]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      majType(false);
+      if (etat.commune) { try { history.replaceState(null, '', '#insee=' + etat.commune.code + (typeConstruction() === 'abri' ? '&abri' : '')); } catch (e) { /* ignore */ } }
+      calculerEtAfficher();
+    });
+  });
   document.querySelectorAll('input[name=forme]').forEach(function (r) {
     r.addEventListener('change', function () { majForme(); calculerEtAfficher(); });
   });
@@ -656,6 +712,6 @@
       .catch(function () { /* ignore */ });
   }
 
-  majForme();
+  if (/abri/.test(location.hash)) { document.querySelector('input[name=type][value=abri]').checked = true; majType(false); } else majType(true);
   calculerEtAfficher();
 })(this);

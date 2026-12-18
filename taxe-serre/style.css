@@ -88,8 +88,19 @@ input:disabled { color: #a3aea8; }
 .ac-list li small { color: var(--gris); font-weight: 400; }
 .ac-list li[aria-selected=true], .ac-list li:hover { background: var(--menthe-2); }
 
+/* ---------- Type : serre / abri ---------- */
+.types { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--champ); border-radius: 14px; }
+.type { margin: 0; cursor: pointer; font-size: .92rem; font-weight: 700; color: var(--gris); }
+.type input { position: absolute; opacity: 0; pointer-events: none; }
+.type span { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; border-radius: 11px; transition: background .15s, color .15s, box-shadow .15s; }
+.type svg { width: 30px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; }
+.type input:checked + span { background: var(--nuit); color: #fff; box-shadow: 0 4px 14px rgba(15, 51, 38, .25); }
+.type input:checked + span svg { stroke: var(--or); }
+.type input:focus-visible + span { outline: 2px solid var(--or); outline-offset: 2px; }
+
 /* ---------- Formes ---------- */
-.shapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.shapes { display: flex; gap: 8px; }
+.shapes .shape { flex: 1 1 0; }
 .shape { margin: 0; font-weight: 600; font-size: .8rem; color: var(--encre); cursor: pointer; }
 .shape input { position: absolute; opacity: 0; pointer-events: none; }
 .shape span {
