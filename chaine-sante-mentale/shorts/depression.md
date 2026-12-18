@@ -59,13 +59,20 @@ Collaboration rémunérée avec Callyope.
 #dépression #santémentale #psychologie #burnout #shorts
 ```
 
-**Commentaire épinglé**
+**Commentaire épinglé** (renvoie vers le formulaire HopeStage)
 ```
-📣 Tu vis avec une dépression, une schizophrénie ou un trouble bipolaire, tu as entre 18 et 65 ans et tu parles français ?
-Callyope développe une application pour améliorer le suivi en psychiatrie. Du 4 au 9 janvier, tu peux participer à un test de 20 minutes en visio : tu lis un court document, tu découvres l'application et tu dis ce qui te paraît clair ou difficile à utiliser. Une carte-cadeau de 50 € est offerte. C'est volontaire et tu peux arrêter à tout moment.
+📣 APPEL À TESTEURS — Callyope
 
-Réserve ton créneau avec ton adresse e-mail :
-calendar.app.google/SMAUHAhoxotivHD4A
+Tu vis avec une dépression, une schizophrénie ou un trouble bipolaire ? Tu as entre 18 et 65 ans et tu parles français ?
+
+Callyope développe une application pour améliorer le suivi en psychiatrie et cherche des personnes pour la tester :
+🗓️ du 4 au 9 janvier
+💻 20 minutes en visio
+📄 tu lis un court document, tu découvres l'application et tu dis ce qui te paraît clair ou difficile à utiliser
+🎁 carte-cadeau de 50 € pour chaque participant
+✋ participation volontaire, tu peux arrêter à tout moment
+
+👉 Inscris-toi ici : form.hopestage.com/et64p3
 (le lien est aussi sur ma chaîne)
 
 Collaboration rémunérée avec Callyope.
