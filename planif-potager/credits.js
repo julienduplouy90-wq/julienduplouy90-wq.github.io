@@ -2,10 +2,10 @@
 const CREDITS = [
  {
   "id": "carotte",
-  "titre": "Karotte.png",
-  "auteur": "Andrikkos",
+  "titre": "Vegetable-Carrot-Bundle-wStalks.jpg",
+  "auteur": "Evan-Amos",
   "licence": "Public domain",
-  "lien": "https://commons.wikimedia.org/wiki/File:Karotte.png"
+  "lien": "https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg"
  },
  {
   "id": "mais",
