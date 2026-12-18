@@ -1,0 +1,716 @@
+{
+ "duration": 39.102,
+ "sentences": [
+  {
+   "text": "Le trouble bipolaire, ce n'est pas changer d'humeur dix fois par jour.",
+   "start": 0.0,
+   "end": 3.296,
+   "words": [
+    {
+     "word": "Le",
+     "start": 0.04,
+     "end": 0.218
+    },
+    {
+     "word": "trouble",
+     "start": 0.229,
+     "end": 0.508
+    },
+    {
+     "word": "bipolaire",
+     "start": 0.52,
+     "end": 1.022
+    },
+    {
+     "word": "ce",
+     "start": 1.29,
+     "end": 1.379
+    },
+    {
+     "word": "n'est",
+     "start": 1.39,
+     "end": 1.491
+    },
+    {
+     "word": "pas",
+     "start": 1.502,
+     "end": 1.624
+    },
+    {
+     "word": "changer",
+     "start": 1.636,
+     "end": 1.937
+    },
+    {
+     "word": "d'humeur",
+     "start": 1.948,
+     "end": 2.272
+    },
+    {
+     "word": "dix",
+     "start": 2.283,
+     "end": 2.406
+    },
+    {
+     "word": "fois",
+     "start": 2.417,
+     "end": 2.562
+    },
+    {
+     "word": "par",
+     "start": 2.573,
+     "end": 2.752
+    },
+    {
+     "word": "jour",
+     "start": 2.763,
+     "end": 3.176
+    }
+   ]
+  },
+  {
+   "text": "Ce sont des phases, qui durent des semaines.",
+   "start": 3.516,
+   "end": 5.528,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 3.556,
+     "end": 3.745
+    },
+    {
+     "word": "sont",
+     "start": 3.757,
+     "end": 3.879
+    },
+    {
+     "word": "des",
+     "start": 3.89,
+     "end": 4.013
+    },
+    {
+     "word": "phases",
+     "start": 4.024,
+     "end": 4.404
+    },
+    {
+     "word": "qui",
+     "start": 4.549,
+     "end": 4.672
+    },
+    {
+     "word": "durent",
+     "start": 4.683,
+     "end": 4.861
+    },
+    {
+     "word": "des",
+     "start": 4.873,
+     "end": 4.962
+    },
+    {
+     "word": "semaines",
+     "start": 4.973,
+     "end": 5.408
+    }
+   ]
+  },
+  {
+   "text": "En haut : une énergie sans fin, des idées à toute vitesse.",
+   "start": 5.748,
+   "end": 8.832,
+   "words": [
+    {
+     "word": "En",
+     "start": 5.788,
+     "end": 5.955
+    },
+    {
+     "word": "haut",
+     "start": 5.966,
+     "end": 6.111
+    },
+    {
+     "word": "une",
+     "start": 6.368,
+     "end": 6.468
+    },
+    {
+     "word": "énergie",
+     "start": 6.48,
+     "end": 6.837
+    },
+    {
+     "word": "sans",
+     "start": 6.848,
+     "end": 6.993
+    },
+    {
+     "word": "fin",
+     "start": 7.004,
+     "end": 7.25
+    },
+    {
+     "word": "des",
+     "start": 7.54,
+     "end": 7.663
+    },
+    {
+     "word": "idées",
+     "start": 7.674,
+     "end": 7.93
+    },
+    {
+     "word": "à",
+     "start": 7.942,
+     "end": 8.009
+    },
+    {
+     "word": "toute",
+     "start": 8.02,
+     "end": 8.198
+    },
+    {
+     "word": "vitesse",
+     "start": 8.21,
+     "end": 8.712
+    }
+   ]
+  },
+  {
+   "text": "On dort trois heures… et on se sent en pleine forme.",
+   "start": 9.052,
+   "end": 11.634,
+   "words": [
+    {
+     "word": "On",
+     "start": 9.092,
+     "end": 9.214
+    },
+    {
+     "word": "dort",
+     "start": 9.226,
+     "end": 9.449
+    },
+    {
+     "word": "trois",
+     "start": 9.46,
+     "end": 9.661
+    },
+    {
+     "word": "heures",
+     "start": 9.672,
+     "end": 9.929
+    },
+    {
+     "word": "et",
+     "start": 10.263,
+     "end": 10.364
+    },
+    {
+     "word": "on",
+     "start": 10.375,
+     "end": 10.453
+    },
+    {
+     "word": "se",
+     "start": 10.464,
+     "end": 10.609
+    },
+    {
+     "word": "sent",
+     "start": 10.621,
+     "end": 10.788
+    },
+    {
+     "word": "en",
+     "start": 10.799,
+     "end": 10.866
+    },
+    {
+     "word": "pleine",
+     "start": 10.877,
+     "end": 11.089
+    },
+    {
+     "word": "forme",
+     "start": 11.101,
+     "end": 11.514
+    }
+   ]
+  },
+  {
+   "text": "Parfois des dépenses folles, des projets démesurés.",
+   "start": 11.854,
+   "end": 14.391,
+   "words": [
+    {
+     "word": "Parfois",
+     "start": 11.894,
+     "end": 12.206
+    },
+    {
+     "word": "des",
+     "start": 12.217,
+     "end": 12.318
+    },
+    {
+     "word": "dépenses",
+     "start": 12.329,
+     "end": 12.664
+    },
+    {
+     "word": "folles",
+     "start": 12.675,
+     "end": 12.987
+    },
+    {
+     "word": "des",
+     "start": 13.3,
+     "end": 13.412
+    },
+    {
+     "word": "projets",
+     "start": 13.423,
+     "end": 13.702
+    },
+    {
+     "word": "démesurés",
+     "start": 13.713,
+     "end": 14.271
+    }
+   ]
+  },
+  {
+   "text": "Puis la chute : la dépression bipolaire.",
+   "start": 14.611,
+   "end": 16.802,
+   "words": [
+    {
+     "word": "Puis",
+     "start": 14.651,
+     "end": 14.818
+    },
+    {
+     "word": "la",
+     "start": 14.829,
+     "end": 14.941
+    },
+    {
+     "word": "chute",
+     "start": 14.952,
+     "end": 15.309
+    },
+    {
+     "word": "la",
+     "start": 15.488,
+     "end": 15.599
+    },
+    {
+     "word": "dépression",
+     "start": 15.61,
+     "end": 16.09
+    },
+    {
+     "word": "bipolaire",
+     "start": 16.102,
+     "end": 16.682
+    }
+   ]
+  },
+  {
+   "text": "Plus aucune énergie, plus aucune envie, pendant des semaines.",
+   "start": 17.022,
+   "end": 20.374,
+   "words": [
+    {
+     "word": "Plus",
+     "start": 17.062,
+     "end": 17.318
+    },
+    {
+     "word": "aucune",
+     "start": 17.329,
+     "end": 17.586
+    },
+    {
+     "word": "énergie",
+     "start": 17.597,
+     "end": 18.055
+    },
+    {
+     "word": "plus",
+     "start": 18.367,
+     "end": 18.579
+    },
+    {
+     "word": "aucune",
+     "start": 18.591,
+     "end": 18.836
+    },
+    {
+     "word": "envie",
+     "start": 18.847,
+     "end": 19.138
+    },
+    {
+     "word": "pendant",
+     "start": 19.428,
+     "end": 19.696
+    },
+    {
+     "word": "des",
+     "start": 19.707,
+     "end": 19.807
+    },
+    {
+     "word": "semaines",
+     "start": 19.818,
+     "end": 20.254
+    }
+   ]
+  },
+  {
+   "text": "Et le piège : on la prend souvent pour une dépression classique.",
+   "start": 20.594,
+   "end": 23.611,
+   "words": [
+    {
+     "word": "Et",
+     "start": 20.634,
+     "end": 20.745
+    },
+    {
+     "word": "le",
+     "start": 20.756,
+     "end": 20.857
+    },
+    {
+     "word": "piège",
+     "start": 20.868,
+     "end": 21.225
+    },
+    {
+     "word": "on",
+     "start": 21.515,
+     "end": 21.56
+    },
+    {
+     "word": "la",
+     "start": 21.571,
+     "end": 21.694
+    },
+    {
+     "word": "prend",
+     "start": 21.705,
+     "end": 21.895
+    },
+    {
+     "word": "souvent",
+     "start": 21.906,
+     "end": 22.218
+    },
+    {
+     "word": "pour",
+     "start": 22.23,
+     "end": 22.386
+    },
+    {
+     "word": "une",
+     "start": 22.397,
+     "end": 22.486
+    },
+    {
+     "word": "dépression",
+     "start": 22.497,
+     "end": 22.91
+    },
+    {
+     "word": "classique",
+     "start": 22.922,
+     "end": 23.491
+    }
+   ]
+  },
+  {
+   "text": "Pourtant, les phases hautes d'avant comptent, et le traitement n'est pas le même.",
+   "start": 23.831,
+   "end": 27.227,
+   "words": [
+    {
+     "word": "Pourtant",
+     "start": 23.871,
+     "end": 24.272
+    },
+    {
+     "word": "les",
+     "start": 24.473,
+     "end": 24.574
+    },
+    {
+     "word": "phases",
+     "start": 24.585,
+     "end": 24.864
+    },
+    {
+     "word": "hautes",
+     "start": 24.875,
+     "end": 25.031
+    },
+    {
+     "word": "d'avant",
+     "start": 25.042,
+     "end": 25.31
+    },
+    {
+     "word": "comptent",
+     "start": 25.322,
+     "end": 25.645
+    },
+    {
+     "word": "et",
+     "start": 25.902,
+     "end": 25.924
+    },
+    {
+     "word": "le",
+     "start": 25.935,
+     "end": 26.036
+    },
+    {
+     "word": "traitement",
+     "start": 26.047,
+     "end": 26.426
+    },
+    {
+     "word": "n'est",
+     "start": 26.438,
+     "end": 26.538
+    },
+    {
+     "word": "pas",
+     "start": 26.549,
+     "end": 26.661
+    },
+    {
+     "word": "le",
+     "start": 26.672,
+     "end": 26.761
+    },
+    {
+     "word": "même",
+     "start": 26.772,
+     "end": 27.107
+    }
+   ]
+  },
+  {
+   "text": "Ça touche une à deux personnes sur cent.",
+   "start": 27.447,
+   "end": 29.18,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 27.487,
+     "end": 27.665
+    },
+    {
+     "word": "touche",
+     "start": 27.676,
+     "end": 27.922
+    },
+    {
+     "word": "une",
+     "start": 27.933,
+     "end": 28.034
+    },
+    {
+     "word": "à",
+     "start": 28.045,
+     "end": 28.112
+    },
+    {
+     "word": "deux",
+     "start": 28.123,
+     "end": 28.246
+    },
+    {
+     "word": "personnes",
+     "start": 28.257,
+     "end": 28.636
+    },
+    {
+     "word": "sur",
+     "start": 28.647,
+     "end": 28.815
+    },
+    {
+     "word": "cent",
+     "start": 28.826,
+     "end": 29.06
+    }
+   ]
+  },
+  {
+   "text": "Ça se soigne : un traitement adapté, un rythme régulier, un suivi.",
+   "start": 29.4,
+   "end": 33.365,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 29.44,
+     "end": 29.607
+    },
+    {
+     "word": "se",
+     "start": 29.618,
+     "end": 29.741
+    },
+    {
+     "word": "soigne",
+     "start": 29.752,
+     "end": 30.154
+    },
+    {
+     "word": "un",
+     "start": 30.399,
+     "end": 30.433
+    },
+    {
+     "word": "traitement",
+     "start": 30.444,
+     "end": 30.801
+    },
+    {
+     "word": "adapté",
+     "start": 30.812,
+     "end": 31.27
+    },
+    {
+     "word": "un",
+     "start": 31.582,
+     "end": 31.649
+    },
+    {
+     "word": "rythme",
+     "start": 31.661,
+     "end": 31.94
+    },
+    {
+     "word": "régulier",
+     "start": 31.951,
+     "end": 32.42
+    },
+    {
+     "word": "un",
+     "start": 32.687,
+     "end": 32.732
+    },
+    {
+     "word": "suivi",
+     "start": 32.743,
+     "end": 33.245
+    }
+   ]
+  },
+  {
+   "text": "Et on peut retrouver de la stabilité.",
+   "start": 33.585,
+   "end": 35.419,
+   "words": [
+    {
+     "word": "Et",
+     "start": 33.625,
+     "end": 33.703
+    },
+    {
+     "word": "on",
+     "start": 33.715,
+     "end": 33.793
+    },
+    {
+     "word": "peut",
+     "start": 33.804,
+     "end": 33.938
+    },
+    {
+     "word": "retrouver",
+     "start": 33.949,
+     "end": 34.362
+    },
+    {
+     "word": "de",
+     "start": 34.373,
+     "end": 34.462
+    },
+    {
+     "word": "la",
+     "start": 34.474,
+     "end": 34.574
+    },
+    {
+     "word": "stabilité",
+     "start": 34.585,
+     "end": 35.299
+    }
+   ]
+  },
+  {
+   "text": "Alors… toi aussi, tu pensais que c'était juste être lunatique ?",
+   "start": 35.639,
+   "end": 39.102,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 35.679,
+     "end": 36.125
+    },
+    {
+     "word": "toi",
+     "start": 36.326,
+     "end": 36.505
+    },
+    {
+     "word": "aussi",
+     "start": 36.516,
+     "end": 36.862
+    },
+    {
+     "word": "tu",
+     "start": 37.174,
+     "end": 37.297
+    },
+    {
+     "word": "pensais",
+     "start": 37.308,
+     "end": 37.621
+    },
+    {
+     "word": "que",
+     "start": 37.632,
+     "end": 37.755
+    },
+    {
+     "word": "c'était",
+     "start": 37.766,
+     "end": 38.022
+    },
+    {
+     "word": "juste",
+     "start": 38.034,
+     "end": 38.301
+    },
+    {
+     "word": "être",
+     "start": 38.313,
+     "end": 38.48
+    },
+    {
+     "word": "lunatique",
+     "start": 38.491,
+     "end": 38.982
+    }
+   ]
+  }
+ ]
+}
