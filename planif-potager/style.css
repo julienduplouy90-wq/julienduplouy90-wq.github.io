@@ -105,7 +105,17 @@ main { max-width: 1320px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 6
 .case.ami { box-shadow: 0 0 0 3px #59c26b; }
 .case.ennemi { box-shadow: 0 0 0 3px var(--tomate); }
 .case.mal::after { content: ""; position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--tomate); box-shadow: 0 0 0 2px #fff; }
-.planche footer { font-size: 13px; color: var(--gris); padding: 6px 6px 0; }
+.planche footer { font-size: 13px; color: var(--gris); padding: 6px 6px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* Serre */
+.interrupteur { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--encre); font-size: 13px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgba(255,255,255,.6); min-height: 32px; }
+.interrupteur input { appearance: none; -webkit-appearance: none; margin: 0; width: 32px; height: 18px; border-radius: 999px; background: #c9cfc4; position: relative; transition: background .15s; cursor: pointer; flex: none; }
+.interrupteur input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.interrupteur input:checked { background: #4a9fc4; }
+.interrupteur input:checked::after { transform: translateX(14px); }
+.planche.serre .bac { position: relative; box-shadow: 0 0 0 3px #bfe3f2, 0 6px 14px rgba(60,40,20,.22); }
+.planche.serre .bac::after { content: ""; position: absolute; inset: 0; border-radius: 12px; pointer-events: none; background: linear-gradient(135deg, rgba(220,240,250,.28), rgba(255,255,255,0) 45%, rgba(220,240,250,.18)); }
+.tag-serre { font-style: normal; font-size: .78em; font-weight: 500; color: #2c6f8e; background: #dcf0f8; border-radius: 6px; padding: 0 6px; margin-left: 4px; white-space: nowrap; }
 .ajout { align-self: stretch; min-height: 110px; min-width: 170px; border: 2px dashed rgba(31,77,43,.3); background: rgba(255,255,255,.35); border-radius: 14px; color: var(--vert); font-weight: 500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; margin-top: 34px; }
 .ajout span { font-size: 26px; line-height: 1; }
 .ajout:hover { background: rgba(255,255,255,.7); }

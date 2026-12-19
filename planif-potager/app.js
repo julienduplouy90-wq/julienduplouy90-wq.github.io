@@ -67,13 +67,22 @@ const zone = () => ZONES.find((z) => z.id === S.climat) || ZONES.find((z) => z.i
 const ETE = new Set(["tomate", "aubergine", "poivron", "courgette", "concombre", "courge", "melon", "haricot", "mais", "basilic", "capucine"]);
 // Légumes qui montent en graine ou brûlent en plein été dans le Sud.
 const FRAIS = new Set(["laitue", "epinard", "radis", "roquette", "pois"]);
-const rendement = (c) => c.rdt * (ETE.has(c.id) ? zone().f : 1);
-const abri = (c) => zone().abri.includes(c.id);
+// Sous serre ou tunnel non chauffé : printemps ~1 mois plus tôt, automne ~1 mois plus tard,
+// été chaud sous la bâche (salades et radis évités en juillet-août), hiver adouci d'un cran,
+// +20 % de rendement pour les légumes d'été, plus besoin du conseil « sous abri ».
+function zoneS(serre) {
+  const z = zone();
+  if (!serre) return z;
+  return { ...z, dP: z.dP - 1, dA: z.dA + 1, ete: true, hiver: z.hiver === "rude" ? "normal" : "doux", f: z.f * 1.2, abri: [] };
+}
+const rendement = (c, serre) => c.rdt * (ETE.has(c.id) ? zoneS(serre).f : 1);
+const abri = (c, serre) => zoneS(serre).abri.includes(c.id);
+const nomL = (l) => esc(l.c.nom) + (l.serre ? ' <em class="tag-serre">serre</em>' : "");
 
 /* ---------- Calendrier adapté au climat ---------- */
 // Segments [début, fin[ sur l'axe 0-12 (0 = 1er janvier), pour une liste de mois et une action.
-function calSeg(c, mois, action) {
-  const z = zone();
+function calSeg(c, mois, action, serre) {
+  const z = zoneS(serre);
   let m = [...new Set(mois || [])];
   if (c.id !== "fraisier") {
     if (z.ete && FRAIS.has(c.id)) { m = m.filter((x) => x !== 7 && x !== 8); if (action === "sem" && c.id !== "pois") m.push(9); }
@@ -108,7 +117,7 @@ function calSeg(c, mois, action) {
   return out;
 }
 const semis = (c) => [...(c.sa || []), ...(c.sd || [])];
-const cal = (c) => ({ sem: calSeg(c, semis(c), "sem"), pla: calSeg(c, c.pl, "pla"), rec: calSeg(c, c.re, "re") });
+const cal = (c, serre) => ({ sem: calSeg(c, semis(c), "sem", serre), pla: calSeg(c, c.pl, "pla", serre), rec: calSeg(c, c.re, "re", serre) });
 function poids(segs) {
   const w = new Array(12).fill(0);
   for (const [a, b] of segs) for (let i = 0; i < 12; i++) w[i] += Math.max(0, Math.min(b, i + 1) - Math.max(a, i));
@@ -133,15 +142,15 @@ function bilan() {
   let total = 0, occ = 0;
   for (const p of S.planches) {
     total += p.rows * p.cols;
-    for (const [, id] of casesValides(p)) { occ++; (par[id] ||= { c: CULTURE[id], n: 0 }).n++; }
+    for (const [, id] of casesValides(p)) { occ++; (par[id + (p.serre ? "|s" : "")] ||= { c: CULTURE[id], serre: !!p.serre, n: 0 }).n++; }
   }
   const lignes = Object.values(par).map((x) => {
-    const surf = x.n * CASE_M2, kg = surf * rendement(x.c);
-    return { c: x.c, surf, plants: Math.max(1, Math.round(surf * x.c.dens)), kg, eur: kg * x.c.prix };
+    const surf = x.n * CASE_M2, kg = surf * rendement(x.c, x.serre);
+    return { c: x.c, serre: x.serre, surf, plants: Math.max(1, Math.round(surf * x.c.dens)), kg, eur: kg * x.c.prix };
   }).sort((a, b) => b.kg - a.kg);
   const mois = Array.from({ length: 12 }, () => []);
   for (const l of lignes) {
-    const w = poids(cal(l.c).rec), t = w.reduce((a, b) => a + b, 0);
+    const w = poids(cal(l.c, l.serre).rec), t = w.reduce((a, b) => a + b, 0);
     if (t) w.forEach((x, i) => x && mois[i].push({ l, kg: (l.kg * x) / t }));
   }
   return { lignes, mois, surf: occ * CASE_M2, total: total * CASE_M2, kg: lignes.reduce((a, l) => a + l.kg, 0), eur: lignes.reduce((a, l) => a + l.eur, 0) };
@@ -194,7 +203,7 @@ function rendreFiche() {
   $("#fiche").innerHTML = `
     <h3><i style="--c:${c.c}">${ico(c)}</i>${esc(c.nom)}</h3>
     <dl>
-      ${ligne("Semis", C.sem)}${ligne("Plantation", C.pla)}${ligne("Récolte", C.rec)}${abri(c) ? `<div class="abri"><dt>Conseil</dt><dd>sous serre ou tunnel dans votre climat</dd></div>` : ""}
+      ${ligne("Semis", C.sem)}${ligne("Plantation", C.pla)}${ligne("Récolte", C.rec)}${abri(c) ? `<div class="abri"><dt>Conseil</dt><dd>sous serre ou tunnel dans votre climat</dd></div>` : ""}<div><dt>En serre</dt><dd>${(() => { const Cs = cal(c, true); return [Cs.sem.length ? "semis " + periode(Cs.sem) : "", Cs.pla.length ? "plantation " + periode(Cs.pla) : "", "récolte " + periode(Cs.rec)].filter(Boolean).join(" · "); })()}</dd></div>
       <div><dt>Par case</dt><dd>${parCase >= 1 ? fmt(parCase, parCase < 3 ? 1 : 0) + " plant" + (parCase >= 2 ? "s" : "") : "1 plant pour " + fmt(1 / parCase, 0) + " cases"}</dd></div>
       <div><dt>Amis</dt><dd class="emo">${noms(c.amis)}</dd></div>
       <div><dt>Ennemis</dt><dd class="emo">${noms(c.ennemis)}</dd></div>
@@ -206,21 +215,21 @@ function rendreJardin(K) {
     let cells = "", kg = 0;
     for (let r = 0; r < p.rows; r++) for (let c = 0; c < p.cols; c++) {
       const id = p.cases[r + "," + c], cu = CULTURE[id];
-      if (cu) kg += CASE_M2 * rendement(cu);
+      if (cu) kg += CASE_M2 * rendement(cu, p.serre);
       let cls = "case";
       if (cu && K.cases.has(p.id + r + "," + c)) cls += " mal";
       if (cu && CULTURE[choix] && id !== choix) cls += amis(choix, id) ? " ami" : ennemis(choix, id) ? " ennemi" : "";
       if (cu && PHOTOS.has(id)) cls += " photo";
       cells += `<div class="${cls}" data-p="${p.id}" data-k="${r},${c}" ${cu ? `${PHOTOS.has(id) ? "" : `style="--c:${cu.c}"`} title="${esc(cu.nom)}"` : ""}>${cu ? ico(cu) : ""}</div>`;
     }
-    return `<article class="planche" data-id="${p.id}">
+    return `<article class="planche${p.serre ? " serre" : ""}" data-id="${p.id}">
       <header>
         <input class="nom" value="${esc(p.nom)}" data-a="nom" aria-label="Nom">
         <span class="taille"><input type="number" min="0.5" max="30" step="0.5" value="${p.cols / 2}" data-a="l" aria-label="Longueur en mètres">×<input type="number" min="0.5" max="10" step="0.5" value="${p.rows / 2}" data-a="w" aria-label="Largeur en mètres">m</span>
         <button class="suppr" data-a="suppr" aria-label="Supprimer la planche">✕</button>
       </header>
       <div class="bac"><div class="grille" style="grid-template-columns:repeat(${p.cols},var(--case))">${cells}</div></div>
-      <footer>≈ ${fmt(kg, 1)} kg</footer>
+      <footer><span>≈ ${fmt(kg, 1)} kg</span><label class="interrupteur"><input type="checkbox" data-a="serre" ${p.serre ? "checked" : ""}><span>Sous serre</span></label></footer>
     </article>`;
   }).join("") + `<button class="ajout" id="ajout"><span>＋</span>Ajouter une planche</button>`;
 }
@@ -229,18 +238,18 @@ function rendreCalendrier(B) {
   const m = new Date().getMonth();
   $("#titreMois").textContent = "Ce mois-ci, en " + MOIS_LONG[m];
   const t = [];
-  for (const { c } of B.lignes) {
-    const C = cal(c);
-    if (poids(C.sem)[m] > 0.01) t.push(["sem", "Semer", c]);
-    if (poids(C.pla)[m] > 0.01) t.push(["pla", "Planter", c]);
-    if (poids(C.rec)[m] > 0.01) t.push(["rec", "Récolter", c]);
+  for (const l of B.lignes) {
+    const C = cal(l.c, l.serre);
+    if (poids(C.sem)[m] > 0.01) t.push(["sem", "Semer", l]);
+    if (poids(C.pla)[m] > 0.01) t.push(["pla", "Planter", l]);
+    if (poids(C.rec)[m] > 0.01) t.push(["rec", "Récolter", l]);
   }
-  $("#mois").innerHTML = t.length ? t.map(([k, v, c]) => `<span class="chip ${k}">${v} <span class="mini">${ico(c)}</span>${esc(c.nom)}</span>`).join("") : '<p class="note">Rien à faire pour vos cultures : place au paillage et au repos du sol.</p>';
+  $("#mois").innerHTML = t.length ? t.map(([k, v, l]) => `<span class="chip ${k}">${v} <span class="mini">${ico(l.c)}</span>${nomL(l)}</span>`).join("") : '<p class="note">Rien à faire pour vos cultures : place au paillage et au repos du sol.</p>';
   const now = new Date(), pos = ((now.getMonth() + (now.getDate() - 1) / 31) / 12) * 100;
   const bar = (k, segs) => segs.map(([a, b]) => `<i class="${k}" style="left:${(a / 12) * 100}%;width:${((b - a) / 12) * 100}%"></i>`).join("");
-  const lignes = [...B.lignes].sort((a, b) => a.c.nom.localeCompare(b.c.nom));
+  const lignes = [...B.lignes].sort((a, b) => a.c.nom.localeCompare(b.c.nom) || a.serre - b.serre);
   $("#frise").innerHTML = `<div class="ligne tete"><span></span><div class="axe">${MOIS.map((x) => `<em><span class="l">${x}</span><span class="c">${x[0]}</span></em>`).join("")}</div></div>` +
-    (lignes.length ? lignes.map(({ c }) => `<div class="ligne"><span><i style="--c:${c.c}">${ico(c)}</i>${esc(c.nom)}</span><div class="axe">${bar("sem", cal(c).sem)}${bar("pla", cal(c).pla)}${bar("rec", cal(c).rec)}<b style="left:${pos}%"></b></div></div>`).join("")
+    (lignes.length ? lignes.map((l) => { const C = cal(l.c, l.serre); return `<div class="ligne"><span><i style="--c:${l.c.c}">${ico(l.c)}</i><span>${nomL(l)}</span></span><div class="axe">${bar("sem", C.sem)}${bar("pla", C.pla)}${bar("rec", C.rec)}<b style="left:${pos}%"></b></div></div>`; }).join("")
       : '<p class="note">Placez des légumes sur le plan pour voir leur calendrier.</p>');
 }
 
@@ -249,8 +258,8 @@ function rendreRecoltes(B) {
   const max = Math.max(1, ...tot), pic = tot.indexOf(Math.max(...tot));
   const forts = tot.filter((x) => x >= max * 0.15).length;
   $("#resume").innerHTML = B.kg ? `Environ <b>${fmt(B.kg / Math.max(1, forts * 4.3), 1)} kg par semaine</b> pendant ${forts} mois, avec un pic en ${MOIS_LONG[pic]}.` : "Placez des légumes sur le plan pour estimer vos récoltes.";
-  $("#graph").innerHTML = tot.map((t, i) => `<div class="col"><span class="v">${t >= 0.5 ? fmt(t) : ""}</span><div class="pile">${B.mois[i].sort((a, b) => b.kg - a.kg).map((x) => `<i style="height:${(x.kg / max) * 100}%;--c:${x.l.c.c}" data-info="${x.l.c.e} ${esc(x.l.c.nom)} : ${fmt(x.kg, 1)} kg"></i>`).join("")}</div><span class="m ${i === new Date().getMonth() ? "cur" : ""}">${MOIS[i]}</span></div>`).join("");
-  $("#liste").innerHTML = B.lignes.map((l) => `<li><i style="--c:${l.c.c}">${ico(l.c)}</i><div><b>${esc(l.c.nom)}</b><small>${fmt(l.plants)} plant${l.plants > 1 ? "s" : ""} · ${periode(cal(l.c).rec)}${abri(l.c) ? " · sous abri" : ""}</small></div><strong>${fmt(l.kg, 1)} kg</strong></li>`).join("");
+  $("#graph").innerHTML = tot.map((t, i) => `<div class="col"><span class="v">${t >= 0.5 ? fmt(t) : ""}</span><div class="pile">${B.mois[i].sort((a, b) => b.kg - a.kg).map((x) => `<i style="height:${(x.kg / max) * 100}%;--c:${x.l.c.c}" data-info="${x.l.c.e} ${esc(x.l.c.nom)}${x.l.serre ? " (serre)" : ""} : ${fmt(x.kg, 1)} kg"></i>`).join("")}</div><span class="m ${i === new Date().getMonth() ? "cur" : ""}">${MOIS[i]}</span></div>`).join("");
+  $("#liste").innerHTML = B.lignes.map((l) => `<li><i style="--c:${l.c.c}">${ico(l.c)}</i><div><b>${nomL(l)}</b><small>${fmt(l.plants)} plant${l.plants > 1 ? "s" : ""} · ${periode(cal(l.c, l.serre).rec)}${abri(l.c, l.serre) ? " · sous abri conseillé" : ""}</small></div><strong>${fmt(l.kg, 1)} kg</strong></li>`).join("");
 }
 
 /* ---------- Dessin sur les cases ---------- */
@@ -276,6 +285,7 @@ J.addEventListener("change", (e) => {
   const p = S.planches.find((x) => x.id === e.target.closest(".planche")?.dataset.id);
   if (!p) return;
   const a = e.target.dataset.a;
+  if (a === "serre") p.serre = e.target.checked;
   if (a === "nom") p.nom = e.target.value.trim() || "Planche";
   if (a === "l") p.cols = Math.max(1, Math.min(60, Math.round(e.target.value * 2) || 1));
   if (a === "w") p.rows = Math.max(1, Math.min(20, Math.round(e.target.value * 2) || 1));
