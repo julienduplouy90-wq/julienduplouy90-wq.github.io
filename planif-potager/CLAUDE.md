@@ -17,7 +17,7 @@ Lire `PRD.md` avant toute modification : c'est la référence du périmètre. Av
 
 ## Technique
 
-- Après chaque changement de fichier servi, incrémenter `CACHE` dans `sw.js` (sinon l'app installée garde l'ancienne version).
+- Après chaque changement de fichier servi, incrémenter `CACHE` dans `sw.js` **et** le `?v=` des fichiers CSS/JS dans `index.html` (sinon le téléphone garde l'ancien code : page neuve, boutons sans effet).
 - Les données sauvegardées doivent rester lisibles : toute évolution du format passe par une migration dans `charger()`.
 - Photos : WebP carré 192 px dans `img/<id>.webp`, sujet détouré et entièrement dans le cadre (marge d'environ 15 %, l'image est affichée à 112 %), crédit ajouté dans `credits.js`.
 - Pas d'`alert`, `confirm` ni téléchargement direct (bloqués dans l'aperçu artifact) : utiliser `demander()`, `info()` et le bouton « Copier ».

@@ -58,7 +58,7 @@ const zip = join(tmpdir(), `planif-${Date.now()}.zip`);
 const extra = join(tmpdir(), `planif-extra-${Date.now()}`);
 execFileSync("mkdir", ["-p", extra]);
 await writeFile(join(extra, "robots.txt"), "User-agent: *\nDisallow: /\n");
-await writeFile(join(extra, ".htaccess"), "Header set X-Robots-Tag \"noindex, nofollow\"\n<FilesMatch \"^(sw\\.js|index\\.html)$\">\n  Header set Cache-Control \"no-cache\"\n</FilesMatch>\n");
+await writeFile(join(extra, ".htaccess"), "Header set X-Robots-Tag \"noindex, nofollow\"\n<FilesMatch \"\\.(js|css|html|webmanifest)$\">\n  Header set Cache-Control \"no-cache\"\n</FilesMatch>\n");
 execFileSync("zip", ["-qr", zip, ...SERVIS], { cwd: here });
 execFileSync("zip", ["-qr", zip, "robots.txt", ".htaccess"], { cwd: extra });
 const size = (await stat(zip)).size;
