@@ -188,9 +188,13 @@ function rendre() {
   rendreCalendrier(B); rendreRecoltes(B);
 }
 
+const sansAccent = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const trouves = () => { const q = sansAccent($("#cherche").value.trim()); return q ? CULTURES.filter((c) => sansAccent(c.nom).includes(q)) : CULTURES; };
 function rendrePastilles() {
+  const liste = trouves();
   $("#pastilles").innerHTML = `<button class="pas gomme ${choix === "" ? "sel" : ""}" data-id=""><i>⌫</i><span>Gomme</span></button>` +
-    CULTURES.map((c) => `<button class="pas ${choix === c.id ? "sel" : ""}" data-id="${c.id}" style="--c:${c.c}" title="${esc(c.nom)}"><i>${ico(c)}</i><span>${esc(c.nom.split(" (")[0])}</span></button>`).join("");
+    (liste.length ? "" : `<p class="vide">Aucun légume ne correspond.</p>`) +
+    liste.map((c) => `<button class="pas ${choix === c.id ? "sel" : ""}" data-id="${c.id}" style="--c:${c.c}" title="${esc(c.nom)}"><i>${ico(c)}</i><span>${esc(c.nom.split(" (")[0])}</span></button>`).join("");
 }
 
 function rendreFiche() {
@@ -333,6 +337,13 @@ function majFondu() {
   e.classList.toggle("plus", reste > 4);
 }
 $("#pastilles").addEventListener("scroll", majFondu, { passive: true });
+$("#cherche").addEventListener("input", () => { rendrePastilles(); $("#pastilles").scrollTo(0, 0); majFondu(); });
+$("#cherche").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  const c = trouves()[0];
+  if (c) { choix = c.id; $("#cherche").value = ""; rendrePastilles(); rendreFiche(); rendreJardin(conflits()); majFondu(); }
+  e.target.blur();
+});
 addEventListener("resize", majFondu);
 $("#pastilles").addEventListener("click", (e) => {
   const b = e.target.closest(".pas");
