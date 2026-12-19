@@ -9,10 +9,12 @@ Test appliqué à chaque fonctionnalité : *« si je la retire, l'app résout-el
 | # | Fonctionnalité | État |
 |---|---|---|
 | 1 | **Plan visuel** : planches en cases de 50 × 50 cm, on peint les cultures (36 légumes en photo) | fait |
-| 2 | **Calendrier selon le climat** : semis, plantation, récolte, recalés sur 9 climats français (gel de printemps et d'automne, été chaud, hiver rude, abri conseillé) | fait |
+| 2 | **Calendrier selon le climat** : semis, plantation, récolte, recalés sur 9 climats français (gel de printemps et d'automne, été chaud, hiver rude, abri conseillé) ; option « Sous serre » par planche (serre ou tunnel non chauffé : printemps ~1 mois plus tôt, automne ~1 mois plus tard, +20 % pour les légumes d'été, salades évitées en juillet-août) | fait |
 | 3 | **Récoltes estimées** : kg, valeur en € et m² cultivés, total et mois par mois | fait |
 | 4 | **Alertes de voisinage** : cultures ennemies côte à côte signalées, amis et ennemis dans la fiche | fait |
 | 5 | **Données à soi** : enregistrement automatique dans le navigateur, sauvegarde et chargement d'un fichier, fonctionne hors-ligne (PWA) | fait |
+
+Confort d'utilisation (sans nouvelle fonctionnalité) : mode d'emploi au démarrage, bouton Annuler, recherche de légume, potager d'exemple avec « Partir d'un potager vide », fiche complète sur téléphone.
 
 ## Hors cadre — volontairement repoussé
 
