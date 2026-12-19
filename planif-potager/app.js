@@ -20,7 +20,7 @@ let choix = "tomate"; // culture sélectionnée, ou "" pour la gomme
 let peint = false;
 
 function exemple() {
-  const s = { climat: "par", planches: [] };
+  const s = { climat: "par", exemple: true, planches: [] };
   const P = (nom, cols, rows, motif) => {
     const p = { id: uid(), nom, cols, rows, cases: {} };
     motif.forEach((ligne, r) => ligne.forEach((id, c) => { if (id) p.cases[r + "," + c] = id; }));
@@ -182,6 +182,7 @@ function rendre() {
     <div><b>${fmt(B.kg)}<small> kg</small></b><span>de légumes attendus</span></div>
     <div><b>${fmt(B.eur)}<small> €</small></b><span>d'économies au marché</span></div>
     <div><b>${fmt(B.surf, 1)}<small> m²</small></b><span>cultivés sur ${fmt(B.total, 1)}&nbsp;m²</span></div>`;
+  $("#exemple").hidden = !S.exemple;
   rendrePastilles(); rendreFiche(); rendreJardin(K);
   $("#alerte").hidden = !K.paires.length;
   $("#alerte").innerHTML = K.paires.map(([a, b]) => `<span class="mini">${ico(CULTURE[a])}</span>${esc(CULTURE[a].nom)} et <span class="mini">${ico(CULTURE[b])}</span>${esc(CULTURE[b].nom)} se gênent`).join(" · ") + (K.paires.length ? " — éloignez-les." : "");
@@ -424,6 +425,14 @@ $("#btnReset").onclick = async () => {
   S = { climat: S.climat, planches: [{ id: uid(), nom: "Planche 1", cols: 8, rows: 2, cases: {} }] };
   rendre(); $("#reglages").close();
 };
+
+/* ---------- Potager d'exemple : le vider ou le garder ---------- */
+$("#btnVider").onclick = () => {
+  memo();
+  S = { climat: S.climat, planches: [{ id: uid(), nom: "Planche 1", cols: 8, rows: 2, cases: {} }] };
+  rendre(); info("Potager vidé. « Annuler » en haut pour retrouver l'exemple.");
+};
+$("#btnGarder").onclick = () => { delete S.exemple; rendre(); };
 
 /* ---------- Mode d'emploi (affiché jusqu'à « Compris ») ---------- */
 const CLE_AIDE = "planif-potager-aide-vue";
