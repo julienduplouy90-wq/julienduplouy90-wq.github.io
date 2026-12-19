@@ -293,6 +293,15 @@ J.addEventListener("click", async (e) => {
   S.planches = S.planches.filter((x) => x !== p);
   rendre();
 });
+// Fondu au bord de la liste tant qu'il reste des légumes à faire défiler.
+const mobile = matchMedia("(max-width: 820px)");
+function majFondu() {
+  const e = $("#pastilles");
+  const reste = mobile.matches ? e.scrollWidth - e.clientWidth - e.scrollLeft : e.scrollHeight - e.clientHeight - e.scrollTop;
+  e.classList.toggle("plus", reste > 4);
+}
+$("#pastilles").addEventListener("scroll", majFondu, { passive: true });
+addEventListener("resize", majFondu);
 $("#pastilles").addEventListener("click", (e) => {
   const b = e.target.closest(".pas");
   if (!b) return;
@@ -385,5 +394,6 @@ $("#btnRevoirAide").onclick = () => {
 };
 
 rendre();
+majFondu();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
