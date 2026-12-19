@@ -9,6 +9,10 @@
 | 5. Construire | V1 complète (5 fonctionnalités) | 2026-12-19 |
 | 6. Mettre en ligne | en ligne sur https://vintage-teal-wasp-29.hostingersite.com/ (sous-domaine gratuit, noindex) | 2026-12-19 |
 
+## Après la mise en ligne
+
+- 2026-12-19 : vérification complète (ordinateur, iPhone, petit Android), aucun bug bloquant. 5 corrections d'ergonomie en ligne (PR n°6) : mode d'emploi au démarrage, calendrier des 12 mois sur téléphone, boutons tactiles plus grands, fondu sur la liste des légumes, photos dans le calendrier et l'alerte.
+
 ## Reste à faire
 
 - Faire tester l'app par 2 ou 3 personnes et noter leurs retours dans `docs/BACKLOG.md`.
