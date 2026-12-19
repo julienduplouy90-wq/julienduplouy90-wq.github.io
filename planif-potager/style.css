@@ -197,6 +197,13 @@ dialog::backdrop { background: rgba(20,40,25,.4); }
   .graph { height: 200px; }
   .toast { bottom: 200px; }
 }
+/* Écrans tactiles : pas de survol, cibles d'au moins 36 px */
+@media (pointer: coarse) {
+  .suppr { opacity: 1; width: 40px; height: 40px; font-size: 18px; }
+  .nom { min-height: 36px; }
+  .taille { font-size: 14px; gap: 4px; }
+  .taille input { width: 3.4em; min-height: 36px; font-size: 16px; }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 /* Photos des légumes */
