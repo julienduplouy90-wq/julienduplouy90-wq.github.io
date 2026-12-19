@@ -274,10 +274,29 @@ function poser(el) {
   el.removeAttribute("style");
   if (cu && !PHOTOS.has(cu.id)) el.style.setProperty("--c", cu.c);
 }
+/* ---------- Annuler : instantanés du potager avant chaque modification ---------- */
+const histo = [];
+function memo() { histo.push(JSON.stringify(S)); if (histo.length > 50) histo.shift(); majAnnuler(); }
+function majAnnuler() { $("#btnAnnuler").disabled = !histo.length; }
+function annuler() {
+  if (!histo.length) return;
+  S = JSON.parse(histo.pop());
+  majAnnuler(); rendre(); info("Modification annulée");
+}
+$("#btnAnnuler").onclick = annuler;
+addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && !e.target.closest("input, select, textarea")) { e.preventDefault(); annuler(); }
+});
+
 const J = $("#jardin");
-J.addEventListener("pointerdown", (e) => { const el = e.target.closest(".case"); if (!el) return; e.preventDefault(); peint = true; poser(el); });
+J.addEventListener("pointerdown", (e) => { const el = e.target.closest(".case"); if (!el) return; e.preventDefault(); memo(); peint = true; poser(el); });
 J.addEventListener("pointermove", (e) => { if (peint) poser(document.elementFromPoint(e.clientX, e.clientY)?.closest(".case")); });
-const fin = () => { if (peint) { peint = false; rendre(); } };
+const fin = () => {
+  if (!peint) return;
+  peint = false;
+  if (histo[histo.length - 1] === JSON.stringify(S)) { histo.pop(); majAnnuler(); } // rien n'a changé
+  rendre();
+};
 addEventListener("pointerup", fin);
 addEventListener("pointercancel", fin);
 
@@ -285,6 +304,7 @@ J.addEventListener("change", (e) => {
   const p = S.planches.find((x) => x.id === e.target.closest(".planche")?.dataset.id);
   if (!p) return;
   const a = e.target.dataset.a;
+  memo();
   if (a === "serre") p.serre = e.target.checked;
   if (a === "nom") p.nom = e.target.value.trim() || "Planche";
   if (a === "l") p.cols = Math.max(1, Math.min(60, Math.round(e.target.value * 2) || 1));
@@ -293,6 +313,7 @@ J.addEventListener("change", (e) => {
 });
 J.addEventListener("click", async (e) => {
   if (e.target.closest("#ajout")) {
+    memo();
     S.planches.push({ id: uid(), nom: "Planche " + (S.planches.length + 1), cols: 8, rows: 2, cases: {} });
     return rendre();
   }
@@ -300,6 +321,7 @@ J.addEventListener("click", async (e) => {
   if (!b) return;
   const p = S.planches.find((x) => x.id === b.closest(".planche").dataset.id);
   if (Object.keys(p.cases).length && !(await demander(`Supprimer « ${p.nom} » ?`))) return;
+  memo();
   S.planches = S.planches.filter((x) => x !== p);
   rendre();
 });
@@ -360,7 +382,7 @@ const aideZone = () => {
 };
 $("#credits").innerHTML = CREDITS.map((c) => `<li><img src="img/${c.id}.webp" alt=""><span><b>${esc(CULTURE[c.id].nom)}</b> : <a href="${esc(c.lien)}" target="_blank" rel="noopener">${esc(c.auteur)}</a>, ${esc(c.licence)}</span></li>`).join("");
 $("#btnReglages").onclick = () => { $("#inClimat").value = zone().id; aideZone(); $("#reglages").showModal(); };
-$("#inClimat").onchange = (e) => { S.climat = e.target.value; aideZone(); rendre(); };
+$("#inClimat").onchange = (e) => { memo(); S.climat = e.target.value; aideZone(); rendre(); };
 $("#btnExport").onclick = () => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" }));
@@ -379,6 +401,7 @@ $("#inImport").onchange = async (e) => {
     const s = JSON.parse(await f.text());
     if (!Array.isArray(s.planches)) throw new Error();
     for (const p of s.planches) for (const k in p.cases) if (typeof p.cases[k] === "object") { if (p.cases[k].p) p.cases[k] = p.cases[k].p; else delete p.cases[k]; }
+    memo();
     S = { climat: s.climat ?? "par", planches: s.planches };
     rendre(); $("#reglages").close(); info("Potager chargé ✔");
   } catch { info("Ce fichier n'est pas une sauvegarde de potager."); }
@@ -386,6 +409,7 @@ $("#inImport").onchange = async (e) => {
 };
 $("#btnReset").onclick = async () => {
   if (!(await demander("Effacer tout le potager ?"))) return;
+  memo();
   S = { climat: S.climat, planches: [{ id: uid(), nom: "Planche 1", cols: 8, rows: 2, cases: {} }] };
   rendre(); $("#reglages").close();
 };
