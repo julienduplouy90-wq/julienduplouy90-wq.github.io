@@ -3,6 +3,10 @@ import { ShortSignes, SIGNES_SECONDS } from "./short/Signes";
 import { ShortDelire, DELIRE_SECONDS } from "./short/Delire";
 import { ShortCannabis, CANNABIS_SECONDS } from "./short/Cannabis";
 import { ShortProche, PROCHE_SECONDS } from "./short/Proche";
+import { ShortManie, MANIE_SECONDS } from "./short/Manie";
+import { ShortLunatique, LUNATIQUE_SECONDS } from "./short/Lunatique";
+import { ShortSommeil, SOMMEIL_SECONDS } from "./short/Sommeil";
+import { ShortDiagnostic, DIAGNOSTIC_SECONDS } from "./short/Diagnostic";
 import { ShortCerveau, CERVEAU_SECONDS } from "./short/Cerveau";
 import { ShortHommes, HOMMES_SECONDS } from "./short/Hommes";
 import { ShortPostpartum, POSTPARTUM_SECONDS } from "./short/Postpartum";
@@ -30,6 +34,10 @@ export const RemotionRoot = () => {
       <Composition id="Short-Delire" component={ShortDelire} durationInFrames={Math.round(DELIRE_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Cannabis" component={ShortCannabis} durationInFrames={Math.round(CANNABIS_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Proche" component={ShortProche} durationInFrames={Math.round(PROCHE_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-Manie" component={ShortManie} durationInFrames={Math.round(MANIE_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-Lunatique" component={ShortLunatique} durationInFrames={Math.round(LUNATIQUE_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-Sommeil" component={ShortSommeil} durationInFrames={Math.round(SOMMEIL_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-Diagnostic" component={ShortDiagnostic} durationInFrames={Math.round(DIAGNOSTIC_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Cerveau" component={ShortCerveau} durationInFrames={Math.round(CERVEAU_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Hommes" component={ShortHommes} durationInFrames={Math.round(HOMMES_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Postpartum" component={ShortPostpartum} durationInFrames={Math.round(POSTPARTUM_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />

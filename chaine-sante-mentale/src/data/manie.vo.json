@@ -1,0 +1,697 @@
+{
+ "duration": 34.615,
+ "sentences": [
+  {
+   "text": "Dans le trouble bipolaire, il n'y a pas que la dépression.",
+   "start": 0.0,
+   "end": 2.47,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 0.04,
+     "end": 0.185
+    },
+    {
+     "word": "le",
+     "start": 0.196,
+     "end": 0.308
+    },
+    {
+     "word": "trouble",
+     "start": 0.319,
+     "end": 0.598
+    },
+    {
+     "word": "bipolaire",
+     "start": 0.609,
+     "end": 1.122
+    },
+    {
+     "word": "il",
+     "start": 1.278,
+     "end": 1.323
+    },
+    {
+     "word": "n'y",
+     "start": 1.334,
+     "end": 1.412
+    },
+    {
+     "word": "a",
+     "start": 1.424,
+     "end": 1.468
+    },
+    {
+     "word": "pas",
+     "start": 1.479,
+     "end": 1.591
+    },
+    {
+     "word": "que",
+     "start": 1.602,
+     "end": 1.703
+    },
+    {
+     "word": "la",
+     "start": 1.714,
+     "end": 1.792
+    },
+    {
+     "word": "dépression",
+     "start": 1.803,
+     "end": 2.35
+    }
+   ]
+  },
+  {
+   "text": "Il y a aussi des phases d'excitation : la manie, ou l'hypomanie, plus légère.",
+   "start": 2.69,
+   "end": 6.89,
+   "words": [
+    {
+     "word": "Il",
+     "start": 2.73,
+     "end": 2.875
+    },
+    {
+     "word": "y",
+     "start": 2.886,
+     "end": 2.953
+    },
+    {
+     "word": "a",
+     "start": 2.964,
+     "end": 2.998
+    },
+    {
+     "word": "aussi",
+     "start": 3.009,
+     "end": 3.232
+    },
+    {
+     "word": "des",
+     "start": 3.243,
+     "end": 3.355
+    },
+    {
+     "word": "phases",
+     "start": 3.366,
+     "end": 3.589
+    },
+    {
+     "word": "d'excitation",
+     "start": 3.6,
+     "end": 4.247
+    },
+    {
+     "word": "la",
+     "start": 4.515,
+     "end": 4.616
+    },
+    {
+     "word": "manie",
+     "start": 4.627,
+     "end": 4.984
+    },
+    {
+     "word": "ou",
+     "start": 5.207,
+     "end": 5.263
+    },
+    {
+     "word": "l'hypomanie",
+     "start": 5.274,
+     "end": 5.81
+    },
+    {
+     "word": "plus",
+     "start": 6.089,
+     "end": 6.234
+    },
+    {
+     "word": "légère",
+     "start": 6.245,
+     "end": 6.77
+    }
+   ]
+  },
+  {
+   "text": "On dort trois heures par nuit, et on se sent en pleine forme.",
+   "start": 7.11,
+   "end": 9.926,
+   "words": [
+    {
+     "word": "On",
+     "start": 7.15,
+     "end": 7.25
+    },
+    {
+     "word": "dort",
+     "start": 7.261,
+     "end": 7.462
+    },
+    {
+     "word": "trois",
+     "start": 7.473,
+     "end": 7.652
+    },
+    {
+     "word": "heures",
+     "start": 7.663,
+     "end": 7.83
+    },
+    {
+     "word": "par",
+     "start": 7.842,
+     "end": 8.02
+    },
+    {
+     "word": "nuit",
+     "start": 8.031,
+     "end": 8.266
+    },
+    {
+     "word": "et",
+     "start": 8.589,
+     "end": 8.668
+    },
+    {
+     "word": "on",
+     "start": 8.679,
+     "end": 8.746
+    },
+    {
+     "word": "se",
+     "start": 8.757,
+     "end": 8.891
+    },
+    {
+     "word": "sent",
+     "start": 8.902,
+     "end": 9.08
+    },
+    {
+     "word": "en",
+     "start": 9.092,
+     "end": 9.159
+    },
+    {
+     "word": "pleine",
+     "start": 9.17,
+     "end": 9.382
+    },
+    {
+     "word": "forme",
+     "start": 9.393,
+     "end": 9.806
+    }
+   ]
+  },
+  {
+   "text": "Les idées s'enchaînent, on parle très vite, on ne tient plus en place.",
+   "start": 10.146,
+   "end": 13.52,
+   "words": [
+    {
+     "word": "Les",
+     "start": 10.186,
+     "end": 10.375
+    },
+    {
+     "word": "idées",
+     "start": 10.387,
+     "end": 10.643
+    },
+    {
+     "word": "s'enchaînent",
+     "start": 10.654,
+     "end": 11.179
+    },
+    {
+     "word": "on",
+     "start": 11.38,
+     "end": 11.424
+    },
+    {
+     "word": "parle",
+     "start": 11.436,
+     "end": 11.681
+    },
+    {
+     "word": "très",
+     "start": 11.692,
+     "end": 11.86
+    },
+    {
+     "word": "vite",
+     "start": 11.871,
+     "end": 12.128
+    },
+    {
+     "word": "on",
+     "start": 12.328,
+     "end": 12.362
+    },
+    {
+     "word": "ne",
+     "start": 12.373,
+     "end": 12.474
+    },
+    {
+     "word": "tient",
+     "start": 12.485,
+     "end": 12.652
+    },
+    {
+     "word": "plus",
+     "start": 12.663,
+     "end": 12.786
+    },
+    {
+     "word": "en",
+     "start": 12.797,
+     "end": 12.92
+    },
+    {
+     "word": "place",
+     "start": 12.931,
+     "end": 13.4
+    }
+   ]
+  },
+  {
+   "text": "On lance dix projets à la fois.",
+   "start": 13.74,
+   "end": 15.328,
+   "words": [
+    {
+     "word": "On",
+     "start": 13.78,
+     "end": 13.914
+    },
+    {
+     "word": "lance",
+     "start": 13.925,
+     "end": 14.181
+    },
+    {
+     "word": "dix",
+     "start": 14.193,
+     "end": 14.315
+    },
+    {
+     "word": "projets",
+     "start": 14.326,
+     "end": 14.672
+    },
+    {
+     "word": "à",
+     "start": 14.684,
+     "end": 14.728
+    },
+    {
+     "word": "la",
+     "start": 14.739,
+     "end": 14.851
+    },
+    {
+     "word": "fois",
+     "start": 14.862,
+     "end": 15.208
+    }
+   ]
+  },
+  {
+   "text": "On dépense sans compter, on prend des risques.",
+   "start": 15.548,
+   "end": 17.828,
+   "words": [
+    {
+     "word": "On",
+     "start": 15.588,
+     "end": 15.71
+    },
+    {
+     "word": "dépense",
+     "start": 15.722,
+     "end": 16.201
+    },
+    {
+     "word": "sans",
+     "start": 16.213,
+     "end": 16.391
+    },
+    {
+     "word": "compter",
+     "start": 16.402,
+     "end": 16.793
+    },
+    {
+     "word": "on",
+     "start": 16.983,
+     "end": 17.027
+    },
+    {
+     "word": "prend",
+     "start": 17.039,
+     "end": 17.195
+    },
+    {
+     "word": "des",
+     "start": 17.206,
+     "end": 17.306
+    },
+    {
+     "word": "risques",
+     "start": 17.318,
+     "end": 17.708
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : on se sent tellement bien qu'on ne voit pas le problème.",
+   "start": 18.048,
+   "end": 21.087,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 18.088,
+     "end": 18.266
+    },
+    {
+     "word": "le",
+     "start": 18.277,
+     "end": 18.389
+    },
+    {
+     "word": "piège",
+     "start": 18.4,
+     "end": 18.757
+    },
+    {
+     "word": "on",
+     "start": 19.003,
+     "end": 19.059
+    },
+    {
+     "word": "se",
+     "start": 19.07,
+     "end": 19.193
+    },
+    {
+     "word": "sent",
+     "start": 19.204,
+     "end": 19.349
+    },
+    {
+     "word": "tellement",
+     "start": 19.36,
+     "end": 19.684
+    },
+    {
+     "word": "bien",
+     "start": 19.695,
+     "end": 19.885
+    },
+    {
+     "word": "qu'on",
+     "start": 19.896,
+     "end": 20.007
+    },
+    {
+     "word": "ne",
+     "start": 20.018,
+     "end": 20.097
+    },
+    {
+     "word": "voit",
+     "start": 20.108,
+     "end": 20.242
+    },
+    {
+     "word": "pas",
+     "start": 20.253,
+     "end": 20.364
+    },
+    {
+     "word": "le",
+     "start": 20.376,
+     "end": 20.454
+    },
+    {
+     "word": "problème",
+     "start": 20.465,
+     "end": 20.967
+    }
+   ]
+  },
+  {
+   "text": "Ce sont souvent les proches qui remarquent le changement en premier.",
+   "start": 21.307,
+   "end": 23.934,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 21.347,
+     "end": 21.481
+    },
+    {
+     "word": "sont",
+     "start": 21.492,
+     "end": 21.604
+    },
+    {
+     "word": "souvent",
+     "start": 21.615,
+     "end": 21.872
+    },
+    {
+     "word": "les",
+     "start": 21.883,
+     "end": 21.972
+    },
+    {
+     "word": "proches",
+     "start": 21.984,
+     "end": 22.307
+    },
+    {
+     "word": "qui",
+     "start": 22.318,
+     "end": 22.43
+    },
+    {
+     "word": "remarquent",
+     "start": 22.441,
+     "end": 22.809
+    },
+    {
+     "word": "le",
+     "start": 22.821,
+     "end": 22.921
+    },
+    {
+     "word": "changement",
+     "start": 22.932,
+     "end": 23.3
+    },
+    {
+     "word": "en",
+     "start": 23.312,
+     "end": 23.367
+    },
+    {
+     "word": "premier",
+     "start": 23.379,
+     "end": 23.814
+    }
+   ]
+  },
+  {
+   "text": "Ces phases durent des jours, parfois des semaines.",
+   "start": 24.154,
+   "end": 26.423,
+   "words": [
+    {
+     "word": "Ces",
+     "start": 24.194,
+     "end": 24.394
+    },
+    {
+     "word": "phases",
+     "start": 24.406,
+     "end": 24.64
+    },
+    {
+     "word": "durent",
+     "start": 24.651,
+     "end": 24.819
+    },
+    {
+     "word": "des",
+     "start": 24.83,
+     "end": 24.941
+    },
+    {
+     "word": "jours",
+     "start": 24.953,
+     "end": 25.254
+    },
+    {
+     "word": "parfois",
+     "start": 25.421,
+     "end": 25.723
+    },
+    {
+     "word": "des",
+     "start": 25.734,
+     "end": 25.834
+    },
+    {
+     "word": "semaines",
+     "start": 25.845,
+     "end": 26.303
+    }
+   ]
+  },
+  {
+   "text": "Un psychiatre peut poser le diagnostic, et un traitement aide à stabiliser l'humeur.",
+   "start": 26.643,
+   "end": 30.675,
+   "words": [
+    {
+     "word": "Un",
+     "start": 26.683,
+     "end": 26.783
+    },
+    {
+     "word": "psychiatre",
+     "start": 26.794,
+     "end": 27.308
+    },
+    {
+     "word": "peut",
+     "start": 27.319,
+     "end": 27.442
+    },
+    {
+     "word": "poser",
+     "start": 27.453,
+     "end": 27.676
+    },
+    {
+     "word": "le",
+     "start": 27.687,
+     "end": 27.765
+    },
+    {
+     "word": "diagnostic",
+     "start": 27.776,
+     "end": 28.424
+    },
+    {
+     "word": "et",
+     "start": 28.736,
+     "end": 28.792
+    },
+    {
+     "word": "un",
+     "start": 28.803,
+     "end": 28.87
+    },
+    {
+     "word": "traitement",
+     "start": 28.881,
+     "end": 29.305
+    },
+    {
+     "word": "aide",
+     "start": 29.317,
+     "end": 29.45
+    },
+    {
+     "word": "à",
+     "start": 29.462,
+     "end": 29.517
+    },
+    {
+     "word": "stabiliser",
+     "start": 29.529,
+     "end": 30.042
+    },
+    {
+     "word": "l'humeur",
+     "start": 30.053,
+     "end": 30.555
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu savais que se sentir « trop bien » pouvait être un signe ?",
+   "start": 30.895,
+   "end": 34.615,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 30.935,
+     "end": 31.359
+    },
+    {
+     "word": "tu",
+     "start": 31.604,
+     "end": 31.705
+    },
+    {
+     "word": "savais",
+     "start": 31.716,
+     "end": 31.973
+    },
+    {
+     "word": "que",
+     "start": 31.984,
+     "end": 32.106
+    },
+    {
+     "word": "se",
+     "start": 32.118,
+     "end": 32.229
+    },
+    {
+     "word": "sentir",
+     "start": 32.24,
+     "end": 32.732
+    },
+    {
+     "word": "trop",
+     "start": 32.854,
+     "end": 33.044
+    },
+    {
+     "word": "bien",
+     "start": 33.055,
+     "end": 33.312
+    },
+    {
+     "word": "pouvait",
+     "start": 33.557,
+     "end": 33.781
+    },
+    {
+     "word": "être",
+     "start": 33.792,
+     "end": 34.037
+    },
+    {
+     "word": "un",
+     "start": 34.048,
+     "end": 34.104
+    },
+    {
+     "word": "signe",
+     "start": 34.115,
+     "end": 34.495
+    }
+   ]
+  }
+ ]
+}

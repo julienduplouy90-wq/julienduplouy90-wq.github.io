@@ -100,7 +100,7 @@ export const EndShotP = ({ duration, start, tq, seed = "e" }: { duration: number
             <Spot y={960} r={560} shadowY={1300} />
             <G x={CX} y={960} s={3}><Head eyes="open" brows="relaxed" mouth="o" /></G>
             {q > 0 && <G x={CX + 330} y={560} s={q} r={14 + Math.sin(t * 9) * 6}><Mark text="?" size={320} /></G>}
-            <Burst x={CX + 330} y={560} t={t} at={tq} r={190} color={ACCENT} n={12} stars seed={seed} />
+            <Burst x={CX + 330} y={560} t={t} at={tq} r={190} color={ACCENT} n={10} seed={seed} />
           </Cam>
           <Screen>
             <PTitle text="Et toi ?" t={t} size={150} highlight="toi" />
@@ -126,3 +126,17 @@ export const EndShotP = ({ duration, start, tq, seed = "e" }: { duration: number
     </>
   );
 };
+
+// ---------- Bipolar helpers (wave of mood) ----------
+/** Polyline path of a mood wave from x0 to x1 around y. amp(u) gives the amplitude at u ∈ [0,1];
+ *  sign = 1 goes UP first (excitation), -1 goes DOWN first (depression). Drawn up to `p`. */
+export const wavePath = (x0: number, x1: number, y: number, amp: (u: number) => number, cycles: number, sign = 1, p = 1, n = 120) => {
+  const pts: string[] = [];
+  for (let k = 0; k <= Math.round(n * p); k++) {
+    const u = k / n;
+    pts.push(`${(x0 + (x1 - x0) * u).toFixed(1)} ${(y - sign * amp(u) * Math.sin(u * cycles * Math.PI * 2)).toFixed(1)}`);
+  }
+  return pts.length > 1 ? `M${pts.join(" L")}` : "M0 0";
+};
+/** Small person used in "1 in N" grids (no face, so it reads as a crowd). */
+export const Dot = ({ color = INK }: { color?: string }) => <Ink d={`${circle(0, -16, 14)} M-20 22 q0 -22 20 -22 q20 0 20 22`} width={5} color={color} fill={color === INK ? PAPER : color} />;

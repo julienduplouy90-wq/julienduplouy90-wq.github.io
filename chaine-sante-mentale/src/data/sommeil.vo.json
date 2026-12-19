@@ -1,0 +1,672 @@
+{
+ "duration": 36.657,
+ "sentences": [
+  {
+   "text": "Dans le trouble bipolaire, le sommeil est un signal d'alarme.",
+   "start": 0.0,
+   "end": 3.095,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 0.04,
+     "end": 0.218
+    },
+    {
+     "word": "le",
+     "start": 0.229,
+     "end": 0.352
+    },
+    {
+     "word": "trouble",
+     "start": 0.363,
+     "end": 0.665
+    },
+    {
+     "word": "bipolaire",
+     "start": 0.676,
+     "end": 1.189
+    },
+    {
+     "word": "le",
+     "start": 1.401,
+     "end": 1.502
+    },
+    {
+     "word": "sommeil",
+     "start": 1.513,
+     "end": 1.892
+    },
+    {
+     "word": "est",
+     "start": 1.903,
+     "end": 1.948
+    },
+    {
+     "word": "un",
+     "start": 1.959,
+     "end": 2.093
+    },
+    {
+     "word": "signal",
+     "start": 2.104,
+     "end": 2.461
+    },
+    {
+     "word": "d'alarme",
+     "start": 2.473,
+     "end": 2.975
+    }
+   ]
+  },
+  {
+   "text": "Dormir de moins en moins, sans être fatigué, peut annoncer une phase d'excitation.",
+   "start": 3.315,
+   "end": 7.559,
+   "words": [
+    {
+     "word": "Dormir",
+     "start": 3.355,
+     "end": 3.779
+    },
+    {
+     "word": "de",
+     "start": 3.79,
+     "end": 3.913
+    },
+    {
+     "word": "moins",
+     "start": 3.924,
+     "end": 4.114
+    },
+    {
+     "word": "en",
+     "start": 4.125,
+     "end": 4.248
+    },
+    {
+     "word": "moins",
+     "start": 4.259,
+     "end": 4.471
+    },
+    {
+     "word": "sans",
+     "start": 4.683,
+     "end": 4.839
+    },
+    {
+     "word": "être",
+     "start": 4.85,
+     "end": 5.096
+    },
+    {
+     "word": "fatigué",
+     "start": 5.107,
+     "end": 5.553
+    },
+    {
+     "word": "peut",
+     "start": 5.888,
+     "end": 5.989
+    },
+    {
+     "word": "annoncer",
+     "start": 6.0,
+     "end": 6.402
+    },
+    {
+     "word": "une",
+     "start": 6.413,
+     "end": 6.513
+    },
+    {
+     "word": "phase",
+     "start": 6.524,
+     "end": 6.736
+    },
+    {
+     "word": "d'excitation",
+     "start": 6.747,
+     "end": 7.439
+    }
+   ]
+  },
+  {
+   "text": "Dormir beaucoup plus, ne plus réussir à se lever, peut annoncer une phase dépressive.",
+   "start": 7.779,
+   "end": 12.269,
+   "words": [
+    {
+     "word": "Dormir",
+     "start": 7.819,
+     "end": 8.22
+    },
+    {
+     "word": "beaucoup",
+     "start": 8.232,
+     "end": 8.466
+    },
+    {
+     "word": "plus",
+     "start": 8.477,
+     "end": 8.868
+    },
+    {
+     "word": "ne",
+     "start": 9.169,
+     "end": 9.27
+    },
+    {
+     "word": "plus",
+     "start": 9.281,
+     "end": 9.437
+    },
+    {
+     "word": "réussir",
+     "start": 9.448,
+     "end": 9.872
+    },
+    {
+     "word": "à",
+     "start": 9.883,
+     "end": 9.928
+    },
+    {
+     "word": "se",
+     "start": 9.939,
+     "end": 10.062
+    },
+    {
+     "word": "lever",
+     "start": 10.073,
+     "end": 10.363
+    },
+    {
+     "word": "peut",
+     "start": 10.653,
+     "end": 10.765
+    },
+    {
+     "word": "annoncer",
+     "start": 10.776,
+     "end": 11.167
+    },
+    {
+     "word": "une",
+     "start": 11.178,
+     "end": 11.278
+    },
+    {
+     "word": "phase",
+     "start": 11.29,
+     "end": 11.513
+    },
+    {
+     "word": "dépressive",
+     "start": 11.524,
+     "end": 12.149
+    }
+   ]
+  },
+  {
+   "text": "Une nuit blanche ou un décalage horaire peuvent déstabiliser l'humeur.",
+   "start": 12.489,
+   "end": 15.685,
+   "words": [
+    {
+     "word": "Une",
+     "start": 12.529,
+     "end": 12.685
+    },
+    {
+     "word": "nuit",
+     "start": 12.696,
+     "end": 12.853
+    },
+    {
+     "word": "blanche",
+     "start": 12.864,
+     "end": 13.187
+    },
+    {
+     "word": "ou",
+     "start": 13.199,
+     "end": 13.266
+    },
+    {
+     "word": "un",
+     "start": 13.277,
+     "end": 13.344
+    },
+    {
+     "word": "décalage",
+     "start": 13.355,
+     "end": 13.824
+    },
+    {
+     "word": "horaire",
+     "start": 13.835,
+     "end": 14.203
+    },
+    {
+     "word": "peuvent",
+     "start": 14.214,
+     "end": 14.415
+    },
+    {
+     "word": "déstabiliser",
+     "start": 14.426,
+     "end": 15.051
+    },
+    {
+     "word": "l'humeur",
+     "start": 15.062,
+     "end": 15.565
+    }
+   ]
+  },
+  {
+   "text": "Le cerveau a besoin d'un rythme régulier.",
+   "start": 15.905,
+   "end": 18.029,
+   "words": [
+    {
+     "word": "Le",
+     "start": 15.945,
+     "end": 16.145
+    },
+    {
+     "word": "cerveau",
+     "start": 16.157,
+     "end": 16.525
+    },
+    {
+     "word": "a",
+     "start": 16.536,
+     "end": 16.614
+    },
+    {
+     "word": "besoin",
+     "start": 16.625,
+     "end": 16.949
+    },
+    {
+     "word": "d'un",
+     "start": 16.96,
+     "end": 17.072
+    },
+    {
+     "word": "rythme",
+     "start": 17.083,
+     "end": 17.34
+    },
+    {
+     "word": "régulier",
+     "start": 17.351,
+     "end": 17.909
+    }
+   ]
+  },
+  {
+   "text": "Se coucher et se lever à heures fixes, même le week-end.",
+   "start": 18.249,
+   "end": 21.232,
+   "words": [
+    {
+     "word": "Se",
+     "start": 18.289,
+     "end": 18.445
+    },
+    {
+     "word": "coucher",
+     "start": 18.456,
+     "end": 18.891
+    },
+    {
+     "word": "et",
+     "start": 18.903,
+     "end": 18.981
+    },
+    {
+     "word": "se",
+     "start": 18.992,
+     "end": 19.126
+    },
+    {
+     "word": "lever",
+     "start": 19.137,
+     "end": 19.427
+    },
+    {
+     "word": "à",
+     "start": 19.438,
+     "end": 19.516
+    },
+    {
+     "word": "heures",
+     "start": 19.527,
+     "end": 19.639
+    },
+    {
+     "word": "fixes",
+     "start": 19.65,
+     "end": 20.041
+    },
+    {
+     "word": "même",
+     "start": 20.286,
+     "end": 20.465
+    },
+    {
+     "word": "le",
+     "start": 20.476,
+     "end": 20.543
+    },
+    {
+     "word": "week-end",
+     "start": 20.554,
+     "end": 21.112
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : sacrifier ses nuits quand tout va bien.",
+   "start": 21.452,
+   "end": 24.134,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 21.492,
+     "end": 21.681
+    },
+    {
+     "word": "le",
+     "start": 21.693,
+     "end": 21.804
+    },
+    {
+     "word": "piège",
+     "start": 21.815,
+     "end": 22.195
+    },
+    {
+     "word": "sacrifier",
+     "start": 22.496,
+     "end": 22.987
+    },
+    {
+     "word": "ses",
+     "start": 22.998,
+     "end": 23.121
+    },
+    {
+     "word": "nuits",
+     "start": 23.132,
+     "end": 23.344
+    },
+    {
+     "word": "quand",
+     "start": 23.355,
+     "end": 23.489
+    },
+    {
+     "word": "tout",
+     "start": 23.501,
+     "end": 23.601
+    },
+    {
+     "word": "va",
+     "start": 23.612,
+     "end": 23.724
+    },
+    {
+     "word": "bien",
+     "start": 23.735,
+     "end": 24.014
+    }
+   ]
+  },
+  {
+   "text": "Beaucoup tiennent un agenda de leur humeur et de leur sommeil.",
+   "start": 24.354,
+   "end": 27.159,
+   "words": [
+    {
+     "word": "Beaucoup",
+     "start": 24.394,
+     "end": 24.74
+    },
+    {
+     "word": "tiennent",
+     "start": 24.751,
+     "end": 25.074
+    },
+    {
+     "word": "un",
+     "start": 25.086,
+     "end": 25.175
+    },
+    {
+     "word": "agenda",
+     "start": 25.186,
+     "end": 25.599
+    },
+    {
+     "word": "de",
+     "start": 25.61,
+     "end": 25.699
+    },
+    {
+     "word": "leur",
+     "start": 25.711,
+     "end": 25.878
+    },
+    {
+     "word": "humeur",
+     "start": 25.889,
+     "end": 26.235
+    },
+    {
+     "word": "et",
+     "start": 26.246,
+     "end": 26.28
+    },
+    {
+     "word": "de",
+     "start": 26.291,
+     "end": 26.391
+    },
+    {
+     "word": "leur",
+     "start": 26.403,
+     "end": 26.548
+    },
+    {
+     "word": "sommeil",
+     "start": 26.559,
+     "end": 27.039
+    }
+   ]
+  },
+  {
+   "text": "Ça aide à repérer les changements tôt, avec son médecin.",
+   "start": 27.379,
+   "end": 30.083,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 27.419,
+     "end": 27.653
+    },
+    {
+     "word": "aide",
+     "start": 27.664,
+     "end": 27.776
+    },
+    {
+     "word": "à",
+     "start": 27.787,
+     "end": 27.843
+    },
+    {
+     "word": "repérer",
+     "start": 27.854,
+     "end": 28.256
+    },
+    {
+     "word": "les",
+     "start": 28.267,
+     "end": 28.367
+    },
+    {
+     "word": "changements",
+     "start": 28.378,
+     "end": 28.736
+    },
+    {
+     "word": "tôt",
+     "start": 28.747,
+     "end": 28.959
+    },
+    {
+     "word": "avec",
+     "start": 29.204,
+     "end": 29.383
+    },
+    {
+     "word": "son",
+     "start": 29.394,
+     "end": 29.506
+    },
+    {
+     "word": "médecin",
+     "start": 29.517,
+     "end": 29.963
+    }
+   ]
+  },
+  {
+   "text": "Avec le traitement, ce rythme fait partie de ce qui aide à rester stable.",
+   "start": 30.303,
+   "end": 33.911,
+   "words": [
+    {
+     "word": "Avec",
+     "start": 30.343,
+     "end": 30.622
+    },
+    {
+     "word": "le",
+     "start": 30.633,
+     "end": 30.722
+    },
+    {
+     "word": "traitement",
+     "start": 30.733,
+     "end": 31.169
+    },
+    {
+     "word": "ce",
+     "start": 31.448,
+     "end": 31.593
+    },
+    {
+     "word": "rythme",
+     "start": 31.604,
+     "end": 31.86
+    },
+    {
+     "word": "fait",
+     "start": 31.872,
+     "end": 31.994
+    },
+    {
+     "word": "partie",
+     "start": 32.006,
+     "end": 32.285
+    },
+    {
+     "word": "de",
+     "start": 32.296,
+     "end": 32.407
+    },
+    {
+     "word": "ce",
+     "start": 32.419,
+     "end": 32.552
+    },
+    {
+     "word": "qui",
+     "start": 32.564,
+     "end": 32.753
+    },
+    {
+     "word": "aide",
+     "start": 32.765,
+     "end": 32.898
+    },
+    {
+     "word": "à",
+     "start": 32.91,
+     "end": 32.943
+    },
+    {
+     "word": "rester",
+     "start": 32.954,
+     "end": 33.244
+    },
+    {
+     "word": "stable",
+     "start": 33.256,
+     "end": 33.791
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu savais que le sommeil comptait autant ?",
+   "start": 34.131,
+   "end": 36.657,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 34.171,
+     "end": 34.606
+    },
+    {
+     "word": "tu",
+     "start": 34.874,
+     "end": 34.996
+    },
+    {
+     "word": "savais",
+     "start": 35.008,
+     "end": 35.287
+    },
+    {
+     "word": "que",
+     "start": 35.298,
+     "end": 35.41
+    },
+    {
+     "word": "le",
+     "start": 35.421,
+     "end": 35.521
+    },
+    {
+     "word": "sommeil",
+     "start": 35.532,
+     "end": 35.878
+    },
+    {
+     "word": "comptait",
+     "start": 35.889,
+     "end": 36.168
+    },
+    {
+     "word": "autant",
+     "start": 36.18,
+     "end": 36.537
+    }
+   ]
+  }
+ ]
+}

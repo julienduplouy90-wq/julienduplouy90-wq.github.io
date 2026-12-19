@@ -57,28 +57,23 @@ const Ambient = () => {
   const t = useT();
   return (
     <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
-      {new Array(22).fill(0).map((_, i) => {
-        const x = random(`ax${i}`) * 1080 + Math.sin(t * 0.6 + i) * 18;
-        const sp = 18 + random(`as${i}`) * 30;
+      {/* Calm background: a few slow ink motes, no red sparkles (user feedback: too many quick flashes behind). */}
+      {new Array(9).fill(0).map((_, i) => {
+        const x = random(`ax${i}`) * 1080 + Math.sin(t * 0.3 + i) * 12;
+        const sp = 8 + random(`as${i}`) * 10;
         const y = (((random(`ay${i}`) * 2000 - t * sp) % 2000) + 2000) % 2000 - 40;
-        const r = 2.5 + random(`ar${i}`) * 4.5;
-        const star = i % 6 === 0;
-        return star ? (
-          <path key={i} d={`M${x} ${y - 9} L${x} ${y + 9} M${x - 9} ${y} L${x + 9} ${y}`} stroke={ACCENT} strokeWidth={3} strokeLinecap="round" opacity={0.35} />
-        ) : (
-          <circle key={i} cx={x} cy={y} r={r} fill={INK} opacity={0.12} />
-        );
+        const r = 2.5 + random(`ar${i}`) * 3.5;
+        return <circle key={i} cx={x} cy={y} r={r} fill={INK} opacity={0.07} />;
       })}
     </svg>
   );
 };
 
 const Grain = () => {
-  const f = useCurrentFrame();
   return (
     <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, mixBlendMode: "multiply", opacity: 0.09 }}>
       <filter id="grain">
-        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={f % 6} />
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={3} />
         <feColorMatrix type="saturate" values="0" />
       </filter>
       <rect width={1080} height={1920} filter="url(#grain)" />
