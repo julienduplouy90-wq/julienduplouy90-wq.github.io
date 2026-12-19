@@ -12,6 +12,7 @@
 ## Après la mise en ligne
 
 - 2026-12-19 : vérification complète (ordinateur, iPhone, petit Android), aucun bug bloquant. 5 corrections d'ergonomie en ligne (PR n°6) : mode d'emploi au démarrage, calendrier des 12 mois sur téléphone, boutons tactiles plus grands, fondu sur la liste des légumes, photos dans le calendrier et l'alerte.
+- 2026-12-19 : option « Sous serre » par planche, demandée par l'utilisateur (dates et rendements ajustés). Bouton Annuler, recherche de légume, potager d'exemple avec « Partir d'un potager vide », fiche complète sur téléphone.
 
 ## Reste à faire
 
