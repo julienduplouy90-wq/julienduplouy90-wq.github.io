@@ -1,0 +1,672 @@
+{
+ "duration": 38.214,
+ "sentences": [
+  {
+   "text": "Les antidépresseurs, ce n'est pas « une drogue qui change ta personnalité ».",
+   "start": 0.0,
+   "end": 3.988,
+   "words": [
+    {
+     "word": "Les",
+     "start": 0.04,
+     "end": 0.207
+    },
+    {
+     "word": "antidépresseurs",
+     "start": 0.218,
+     "end": 1.1
+    },
+    {
+     "word": "ce",
+     "start": 1.301,
+     "end": 1.412
+    },
+    {
+     "word": "n'est",
+     "start": 1.424,
+     "end": 1.535
+    },
+    {
+     "word": "pas",
+     "start": 1.546,
+     "end": 1.736
+    },
+    {
+     "word": "une",
+     "start": 2.015,
+     "end": 2.138
+    },
+    {
+     "word": "drogue",
+     "start": 2.149,
+     "end": 2.528
+    },
+    {
+     "word": "qui",
+     "start": 2.54,
+     "end": 2.685
+    },
+    {
+     "word": "change",
+     "start": 2.696,
+     "end": 2.941
+    },
+    {
+     "word": "ta",
+     "start": 2.953,
+     "end": 3.064
+    },
+    {
+     "word": "personnalité",
+     "start": 3.075,
+     "end": 3.868
+    }
+   ]
+  },
+  {
+   "text": "Ils aident le cerveau à retrouver un meilleur équilibre.",
+   "start": 4.208,
+   "end": 6.723,
+   "words": [
+    {
+     "word": "Ils",
+     "start": 4.248,
+     "end": 4.415
+    },
+    {
+     "word": "aident",
+     "start": 4.426,
+     "end": 4.661
+    },
+    {
+     "word": "le",
+     "start": 4.672,
+     "end": 4.783
+    },
+    {
+     "word": "cerveau",
+     "start": 4.794,
+     "end": 5.152
+    },
+    {
+     "word": "à",
+     "start": 5.163,
+     "end": 5.241
+    },
+    {
+     "word": "retrouver",
+     "start": 5.252,
+     "end": 5.665
+    },
+    {
+     "word": "un",
+     "start": 5.676,
+     "end": 5.743
+    },
+    {
+     "word": "meilleur",
+     "start": 5.754,
+     "end": 6.022
+    },
+    {
+     "word": "équilibre",
+     "start": 6.033,
+     "end": 6.603
+    }
+   ]
+  },
+  {
+   "text": "Mais ils n'agissent pas tout de suite : souvent deux à quatre semaines.",
+   "start": 6.943,
+   "end": 9.915,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 6.983,
+     "end": 7.105
+    },
+    {
+     "word": "ils",
+     "start": 7.117,
+     "end": 7.262
+    },
+    {
+     "word": "n'agissent",
+     "start": 7.273,
+     "end": 7.596
+    },
+    {
+     "word": "pas",
+     "start": 7.608,
+     "end": 7.708
+    },
+    {
+     "word": "tout",
+     "start": 7.719,
+     "end": 7.842
+    },
+    {
+     "word": "de",
+     "start": 7.853,
+     "end": 7.931
+    },
+    {
+     "word": "suite",
+     "start": 7.942,
+     "end": 8.288
+    },
+    {
+     "word": "souvent",
+     "start": 8.523,
+     "end": 8.835
+    },
+    {
+     "word": "deux",
+     "start": 8.846,
+     "end": 9.047
+    },
+    {
+     "word": "à",
+     "start": 9.059,
+     "end": 9.125
+    },
+    {
+     "word": "quatre",
+     "start": 9.137,
+     "end": 9.393
+    },
+    {
+     "word": "semaines",
+     "start": 9.405,
+     "end": 9.795
+    }
+   ]
+  },
+  {
+   "text": "Au début, il peut y avoir des effets secondaires, souvent passagers.",
+   "start": 10.135,
+   "end": 13.632,
+   "words": [
+    {
+     "word": "Au",
+     "start": 10.175,
+     "end": 10.264
+    },
+    {
+     "word": "début",
+     "start": 10.275,
+     "end": 10.621
+    },
+    {
+     "word": "il",
+     "start": 10.889,
+     "end": 11.001
+    },
+    {
+     "word": "peut",
+     "start": 11.012,
+     "end": 11.146
+    },
+    {
+     "word": "y",
+     "start": 11.157,
+     "end": 11.246
+    },
+    {
+     "word": "avoir",
+     "start": 11.257,
+     "end": 11.514
+    },
+    {
+     "word": "des",
+     "start": 11.525,
+     "end": 11.626
+    },
+    {
+     "word": "effets",
+     "start": 11.637,
+     "end": 11.916
+    },
+    {
+     "word": "secondaires",
+     "start": 11.927,
+     "end": 12.485
+    },
+    {
+     "word": "souvent",
+     "start": 12.686,
+     "end": 12.965
+    },
+    {
+     "word": "passagers",
+     "start": 12.976,
+     "end": 13.512
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : arrêter dès qu'on va mieux.",
+   "start": 13.852,
+   "end": 15.73,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 13.892,
+     "end": 14.048
+    },
+    {
+     "word": "le",
+     "start": 14.059,
+     "end": 14.171
+    },
+    {
+     "word": "piège",
+     "start": 14.182,
+     "end": 14.539
+    },
+    {
+     "word": "arrêter",
+     "start": 14.684,
+     "end": 15.019
+    },
+    {
+     "word": "dès",
+     "start": 15.03,
+     "end": 15.119
+    },
+    {
+     "word": "qu'on",
+     "start": 15.13,
+     "end": 15.276
+    },
+    {
+     "word": "va",
+     "start": 15.287,
+     "end": 15.398
+    },
+    {
+     "word": "mieux",
+     "start": 15.41,
+     "end": 15.61
+    }
+   ]
+  },
+  {
+   "text": "On continue en général plusieurs mois après l'amélioration, pour éviter une rechute.",
+   "start": 15.95,
+   "end": 19.894,
+   "words": [
+    {
+     "word": "On",
+     "start": 15.99,
+     "end": 16.057
+    },
+    {
+     "word": "continue",
+     "start": 16.068,
+     "end": 16.459
+    },
+    {
+     "word": "en",
+     "start": 16.47,
+     "end": 16.537
+    },
+    {
+     "word": "général",
+     "start": 16.548,
+     "end": 16.972
+    },
+    {
+     "word": "plusieurs",
+     "start": 16.984,
+     "end": 17.285
+    },
+    {
+     "word": "mois",
+     "start": 17.296,
+     "end": 17.553
+    },
+    {
+     "word": "après",
+     "start": 17.564,
+     "end": 17.821
+    },
+    {
+     "word": "l'amélioration",
+     "start": 17.832,
+     "end": 18.49
+    },
+    {
+     "word": "pour",
+     "start": 18.669,
+     "end": 18.825
+    },
+    {
+     "word": "éviter",
+     "start": 18.836,
+     "end": 19.115
+    },
+    {
+     "word": "une",
+     "start": 19.126,
+     "end": 19.216
+    },
+    {
+     "word": "rechute",
+     "start": 19.227,
+     "end": 19.774
+    }
+   ]
+  },
+  {
+   "text": "Et on n'arrête jamais d'un coup, seul : on diminue avec son médecin.",
+   "start": 20.114,
+   "end": 23.655,
+   "words": [
+    {
+     "word": "Et",
+     "start": 20.154,
+     "end": 20.265
+    },
+    {
+     "word": "on",
+     "start": 20.276,
+     "end": 20.332
+    },
+    {
+     "word": "n'arrête",
+     "start": 20.343,
+     "end": 20.678
+    },
+    {
+     "word": "jamais",
+     "start": 20.689,
+     "end": 20.946
+    },
+    {
+     "word": "d'un",
+     "start": 20.957,
+     "end": 21.102
+    },
+    {
+     "word": "coup",
+     "start": 21.113,
+     "end": 21.314
+    },
+    {
+     "word": "seul",
+     "start": 21.66,
+     "end": 22.04
+    },
+    {
+     "word": "on",
+     "start": 22.319,
+     "end": 22.375
+    },
+    {
+     "word": "diminue",
+     "start": 22.386,
+     "end": 22.754
+    },
+    {
+     "word": "avec",
+     "start": 22.765,
+     "end": 22.955
+    },
+    {
+     "word": "son",
+     "start": 22.966,
+     "end": 23.089
+    },
+    {
+     "word": "médecin",
+     "start": 23.1,
+     "end": 23.535
+    }
+   ]
+  },
+  {
+   "text": "Ils ne sont pas toujours nécessaires : ça dépend de l'intensité de la dépression.",
+   "start": 23.875,
+   "end": 27.517,
+   "words": [
+    {
+     "word": "Ils",
+     "start": 23.915,
+     "end": 24.071
+    },
+    {
+     "word": "ne",
+     "start": 24.082,
+     "end": 24.171
+    },
+    {
+     "word": "sont",
+     "start": 24.182,
+     "end": 24.294
+    },
+    {
+     "word": "pas",
+     "start": 24.305,
+     "end": 24.417
+    },
+    {
+     "word": "toujours",
+     "start": 24.428,
+     "end": 24.718
+    },
+    {
+     "word": "nécessaires",
+     "start": 24.729,
+     "end": 25.343
+    },
+    {
+     "word": "ça",
+     "start": 25.566,
+     "end": 25.723
+    },
+    {
+     "word": "dépend",
+     "start": 25.734,
+     "end": 26.024
+    },
+    {
+     "word": "de",
+     "start": 26.035,
+     "end": 26.124
+    },
+    {
+     "word": "l'intensité",
+     "start": 26.136,
+     "end": 26.638
+    },
+    {
+     "word": "de",
+     "start": 26.649,
+     "end": 26.727
+    },
+    {
+     "word": "la",
+     "start": 26.738,
+     "end": 26.816
+    },
+    {
+     "word": "dépression",
+     "start": 26.828,
+     "end": 27.397
+    }
+   ]
+  },
+  {
+   "text": "Et souvent, ils marchent mieux avec une psychothérapie.",
+   "start": 27.737,
+   "end": 30.508,
+   "words": [
+    {
+     "word": "Et",
+     "start": 27.777,
+     "end": 27.888
+    },
+    {
+     "word": "souvent",
+     "start": 27.899,
+     "end": 28.268
+    },
+    {
+     "word": "ils",
+     "start": 28.614,
+     "end": 28.703
+    },
+    {
+     "word": "marchent",
+     "start": 28.714,
+     "end": 29.015
+    },
+    {
+     "word": "mieux",
+     "start": 29.027,
+     "end": 29.239
+    },
+    {
+     "word": "avec",
+     "start": 29.25,
+     "end": 29.44
+    },
+    {
+     "word": "une",
+     "start": 29.451,
+     "end": 29.54
+    },
+    {
+     "word": "psychothérapie",
+     "start": 29.551,
+     "end": 30.388
+    }
+   ]
+  },
+  {
+   "text": "Une question, un doute ? Ton médecin ou ton pharmacien sont là pour ça.",
+   "start": 30.728,
+   "end": 35.078,
+   "words": [
+    {
+     "word": "Une",
+     "start": 30.768,
+     "end": 30.891
+    },
+    {
+     "word": "question",
+     "start": 30.902,
+     "end": 31.315
+    },
+    {
+     "word": "un",
+     "start": 31.594,
+     "end": 31.672
+    },
+    {
+     "word": "doute",
+     "start": 31.683,
+     "end": 32.074
+    },
+    {
+     "word": "Ton",
+     "start": 32.848,
+     "end": 32.993
+    },
+    {
+     "word": "médecin",
+     "start": 33.005,
+     "end": 33.462
+    },
+    {
+     "word": "ou",
+     "start": 33.473,
+     "end": 33.551
+    },
+    {
+     "word": "ton",
+     "start": 33.563,
+     "end": 33.708
+    },
+    {
+     "word": "pharmacien",
+     "start": 33.719,
+     "end": 34.232
+    },
+    {
+     "word": "sont",
+     "start": 34.243,
+     "end": 34.377
+    },
+    {
+     "word": "là",
+     "start": 34.388,
+     "end": 34.478
+    },
+    {
+     "word": "pour",
+     "start": 34.489,
+     "end": 34.679
+    },
+    {
+     "word": "ça",
+     "start": 34.69,
+     "end": 34.958
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu croyais aussi que ça changeait la personnalité ?",
+   "start": 35.298,
+   "end": 38.214,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 35.338,
+     "end": 35.773
+    },
+    {
+     "word": "tu",
+     "start": 36.018,
+     "end": 36.13
+    },
+    {
+     "word": "croyais",
+     "start": 36.141,
+     "end": 36.443
+    },
+    {
+     "word": "aussi",
+     "start": 36.454,
+     "end": 36.688
+    },
+    {
+     "word": "que",
+     "start": 36.699,
+     "end": 36.8
+    },
+    {
+     "word": "ça",
+     "start": 36.811,
+     "end": 36.945
+    },
+    {
+     "word": "changeait",
+     "start": 36.956,
+     "end": 37.235
+    },
+    {
+     "word": "la",
+     "start": 37.246,
+     "end": 37.335
+    },
+    {
+     "word": "personnalité",
+     "start": 37.347,
+     "end": 38.094
+    }
+   ]
+  }
+ ]
+}

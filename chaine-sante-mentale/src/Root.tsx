@@ -3,6 +3,10 @@ import { ShortSignes, SIGNES_SECONDS } from "./short/Signes";
 import { ShortDelire, DELIRE_SECONDS } from "./short/Delire";
 import { ShortCannabis, CANNABIS_SECONDS } from "./short/Cannabis";
 import { ShortProche, PROCHE_SECONDS } from "./short/Proche";
+import { ShortCerveau, CERVEAU_SECONDS } from "./short/Cerveau";
+import { ShortHommes, HOMMES_SECONDS } from "./short/Hommes";
+import { ShortPostpartum, POSTPARTUM_SECONDS } from "./short/Postpartum";
+import { ShortAntidep, ANTIDEP_SECONDS } from "./short/Antidep";
 import { ShortVoix, VOIX_SECONDS } from "./short/Voix";
 import { ShortCallyope, CALLYOPE_SECONDS } from "./short/Callyope";
 import { Composition } from "remotion";
@@ -26,6 +30,10 @@ export const RemotionRoot = () => {
       <Composition id="Short-Delire" component={ShortDelire} durationInFrames={Math.round(DELIRE_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Cannabis" component={ShortCannabis} durationInFrames={Math.round(CANNABIS_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Proche" component={ShortProche} durationInFrames={Math.round(PROCHE_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-Cerveau" component={ShortCerveau} durationInFrames={Math.round(CERVEAU_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-Hommes" component={ShortHommes} durationInFrames={Math.round(HOMMES_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-Postpartum" component={ShortPostpartum} durationInFrames={Math.round(POSTPARTUM_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-Antidep" component={ShortAntidep} durationInFrames={Math.round(ANTIDEP_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Voix" component={ShortVoix} durationInFrames={Math.round(VOIX_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Callyope" component={ShortCallyope} durationInFrames={Math.round(CALLYOPE_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Depression" component={ShortDepression} durationInFrames={Math.round(DEPRESSION_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />

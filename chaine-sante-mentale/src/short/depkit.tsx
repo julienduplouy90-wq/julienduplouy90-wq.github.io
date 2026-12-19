@@ -1,0 +1,128 @@
+// Icônes et plan de fin des Shorts « dépression » v3 (mise en page plein écran, couche premium.tsx).
+import React from "react";
+import { ACCENT, Cam, circle, GREY, HAND, Ink, INK, PAPER, Screen, tween, usePop, useT } from "../film2/kit2";
+import { G, Head } from "../film2/cast";
+import { Sfx } from "../film2/shots";
+import { Burst, KTitle, ShotIn } from "./fx";
+import { Box3114, Mark } from "./voshort";
+import { CX, PTitle, Spot } from "./premium";
+
+export const Tear = ({ color = ACCENT }: { color?: string }) => <Ink d="M0 -40 q34 50 0 70 q-34 -20 0 -70 z" width={6} color={color} fill={color} />;
+export const Bottle = () => <Ink d="M-30 -130 h60 v40 q40 20 40 70 v150 h-140 v-150 q0 -50 40 -70 z M-30 -110 h60" width={8} fill={PAPER} />;
+export const Lock = ({ open = 0 }: { open?: number }) => (
+  <g>
+    <Ink d={`M-70 ${-60 - open * 40} v-50 a70 70 0 0 1 140 0 v${50 + open * 40}`} width={14} />
+    <Ink d="M-110 -60 h220 v170 h-220 z" width={10} fill={PAPER} />
+    <Ink d={`${circle(0, 10, 18)} M0 28 v40`} width={9} />
+  </g>
+);
+export const Scale = ({ tilt = 0 }: { tilt?: number }) => (
+  <g>
+    <Ink d="M0 -160 V140 M-90 140 h180" width={9} />
+    <g transform={`rotate(${tilt} 0 -150)`}>
+      <Ink d="M-220 -150 H220" width={9} />
+      <Ink d="M-220 -150 l-60 120 h120 z M220 -150 l-60 120 h120 z" width={7} fill={PAPER} />
+    </g>
+  </g>
+);
+export const Gauge = ({ v, labels }: { v: number; labels?: [string, string, string] }) => {
+  const a = Math.PI * (1 - v);
+  return (
+    <g>
+      <Ink d="M-220 0 a220 220 0 0 1 440 0" width={11} />
+      <Ink d="M110 -190 a220 220 0 0 1 110 190" width={18} color={ACCENT} />
+      <Ink d={`M0 0 L${Math.cos(a) * 185} ${-Math.sin(a) * 185}`} width={11} />
+      <circle r={18} fill={INK} />
+      {labels &&
+        labels.map((l, i) => (
+          <text key={l} x={[-240, 0, 240][i]} y={i === 1 ? -250 : 60} textAnchor="middle" fontFamily={HAND} fontWeight={700} fontSize={50} fill={i === 2 ? ACCENT : INK}>{l}</text>
+        ))}
+    </g>
+  );
+};
+export const Baby = () => (
+  <g>
+    <Ink d={`${circle(0, 0, 56)} M-20 -4 h1 M20 -4 h1 M-14 20 q14 12 28 0 M-6 -56 q10 -20 20 -6`} width={7} fill={PAPER} />
+    <Ink d="M-70 60 q70 -40 140 0 v70 h-140 z" width={7} fill={PAPER} />
+  </g>
+);
+export const Crib = () => <Ink d="M-200 -40 V140 M200 -40 V140 M-200 100 H200 M-200 0 H200 M-140 0 v100 M-80 0 v100 M-20 0 v100 M40 0 v100 M100 0 v100 M160 0 v100" width={7} />;
+export const Steam = ({ t }: { t: number }) => (
+  <g>
+    {[0, 1, 2].map((i) => {
+      const u = (t * 1.4 + i / 3) % 1;
+      return <Ink key={i} d={`M${-60 + i * 60} ${-30 - u * 120} q20 -20 0 -40 q-20 -20 0 -40`} width={7} color={GREY} opacity={1 - u} />;
+    })}
+  </g>
+);
+export const Bolt = ({ color = ACCENT }: { color?: string }) => <Ink d="M10 -70 L-30 10 h30 l-20 60 l50 -80 h-30 z" width={6} color={color} fill={color} />;
+export const Note = () => <Ink d="M-20 40 a22 16 0 1 1 0.1 0 M2 40 V-50 l50 -16 v20 l-50 16" width={7} />;
+export const Pill = () => <Ink d="M-60 -24 h60 a24 24 0 0 1 0 48 h-60 a24 24 0 0 1 0 -48 z M0 -24 v48" width={7} fill={PAPER} />;
+export const Zip = () => <Ink d="M-40 0 H40 M-30 -8 v16 M-15 -8 v16 M0 -8 v16 M15 -8 v16 M30 -8 v16" width={5} />;
+export const Shield = () => <Ink d="M0 -110 l100 36 q0 120 -100 180 q-100 -60 -100 -180 z M-40 0 l30 30 l60 -70" width={9} fill={PAPER} />;
+
+/** Neuron node + its branches. */
+export const Neuron = ({ r = 26, color = INK }: { r?: number; color?: string }) => (
+  <g>
+    <Ink d={circle(0, 0, r)} width={7} color={color} fill={PAPER} />
+    <Ink d={`M${r} 0 l24 -10 M${-r} 0 l-24 10 M0 ${r} l8 22 M0 ${-r} l-8 -22`} width={5} color={color} />
+  </g>
+);
+
+/** Labelled row (icon left, text right) — vertical lists that use the full stage height. */
+export const Row = ({ t, at, y, label, I, check = true, color = INK }: { t: number; at: number; y: number; label: string; I: React.FC; check?: boolean; color?: string }) => {
+  const p = usePop(at, 9);
+  if (t < at) return null;
+  return (
+    <G y={y} s={1}>
+      <G x={200} s={p}>
+        <I />
+      </G>
+      <text x={330} y={24} fontFamily={HAND} fontWeight={700} fontSize={78} fill={color} stroke={PAPER} strokeWidth={14} paintOrder="stroke" opacity={Math.min(1, p)}>{label}</text>
+      {check && <Ink d="M860 0 l22 26 l46 -60" p={Math.max(0, Math.min(1, (t - at - 0.15) / 0.2))} color={ACCENT} width={12} />}
+    </G>
+  );
+};
+
+/** Final shot: question with big head, then end card (3114). Full-stage layout. */
+export const EndShotP = ({ duration, start, tq, seed = "e" }: { duration: number; start: number; tq: number; seed?: string }) => {
+  const t = useT();
+  const voEnd = duration - start;
+  const q = usePop(tq, 7);
+  const end = t >= voEnd + 0.1;
+  const box = usePop(voEnd + 0.4, 9);
+  const head = usePop(voEnd + 0.15, 10);
+  return (
+    <>
+      {!end && (
+        <>
+          <Cam z={tween(t, [0, voEnd], [1.14, 1])}>
+            <Spot y={960} r={560} shadowY={1300} />
+            <G x={CX} y={960} s={3}><Head eyes="open" brows="relaxed" mouth="o" /></G>
+            {q > 0 && <G x={CX + 330} y={560} s={q} r={14 + Math.sin(t * 9) * 6}><Mark text="?" size={320} /></G>}
+            <Burst x={CX + 330} y={560} t={t} at={tq} r={190} color={ACCENT} n={12} stars seed={seed} />
+          </Cam>
+          <Screen>
+            <PTitle text="Et toi ?" t={t} size={150} highlight="toi" />
+          </Screen>
+        </>
+      )}
+      {end && (
+        <ShotIn kind="punch" at={voEnd + 0.1} sfx={false}>
+          <Cam>
+            <Spot y={760} r={460} />
+            <G x={CX} y={760} s={1.8 * head}><Head eyes="open" brows="relaxed" mouth="smile" /></G>
+            <G x={CX} y={1180} s={box * 1.1}><Box3114 /></G>
+          </Cam>
+          <Screen>
+            <KTitle text={"Parles-en\nà un médecin."} t={t} at={voEnd + 0.1} y={330} size={120} highlight="médecin" rotate={0} />
+            <KTitle text="Info, pas un diagnostic." t={t} at={voEnd + 0.6} y={1420} size={60} rotate={0} color={GREY} />
+          </Screen>
+        </ShotIn>
+      )}
+      <Sfx at={tq} file="pop2.wav" volume={0.5} />
+      <Sfx at={voEnd + 0.1} file="swish.wav" volume={0.35} />
+      <Sfx at={voEnd + 0.35} file="ding3.wav" volume={0.45} />
+    </>
+  );
+};
