@@ -371,6 +371,19 @@ $("#btnReset").onclick = async () => {
   rendre(); $("#reglages").close();
 };
 
+/* ---------- Mode d'emploi (affiché jusqu'à « Compris ») ---------- */
+const CLE_AIDE = "planif-potager-aide-vue";
+const aideVue = () => { try { return localStorage.getItem(CLE_AIDE) === "1"; } catch { return false; } };
+$("#aide").hidden = aideVue();
+$("#btnAide").onclick = () => { $("#aide").hidden = true; try { localStorage.setItem(CLE_AIDE, "1"); } catch { /* rien */ } };
+$("#btnRevoirAide").onclick = () => {
+  try { localStorage.removeItem(CLE_AIDE); } catch { /* rien */ }
+  $("#reglages").close();
+  document.querySelector('.onglet[data-v="plan"]').click();
+  $("#aide").hidden = false;
+  $("#aide").scrollIntoView({ block: "center" });
+};
+
 rendre();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 }

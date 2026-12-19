@@ -66,6 +66,17 @@ main { max-width: 1320px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 6
 .fiche dd { margin: 0; }
 .fiche .emo { letter-spacing: 2px; }
 
+/* Mode d'emploi */
+.aide { display: flex; align-items: center; gap: 16px; margin: 0 0 14px; padding: 14px 18px; border-radius: 14px; background: var(--blanc); box-shadow: 0 1px 2px rgba(30,60,30,.06); font-size: 14.5px; }
+.aide[hidden] { display: none; }
+.aide ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; flex: 1; }
+.aide .btn { flex: none; }
+.aide .pt { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin: 0 5px -2px 2px; background: #6b4a35; }
+.aide .pt.vert { box-shadow: 0 0 0 2.5px #59c26b; }
+.aide .pt.rouge { box-shadow: 0 0 0 2.5px var(--tomate); }
+.sur-mobile { display: none; }
+.lien { border: 0; background: none; padding: 0; color: var(--vert); text-decoration: underline; font-size: 14px; align-self: flex-start; }
+
 /* Jardin */
 .alerte { margin: 0 0 14px; padding: 10px 16px; border-radius: 12px; background: #fdebe6; color: #8a2a17; font-size: 14.5px; }
 .jardin {
@@ -175,6 +186,8 @@ dialog::backdrop { background: rgba(20,40,25,.4); }
   .jardin { padding: 14px; gap: 16px; overflow-x: auto; flex-wrap: nowrap; flex-direction: column; }
   .ajout { margin-top: 0; min-height: 64px; width: 100%; flex-direction: row; gap: 8px; }
   .carte { padding: 16px; }
+  .aide { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; font-size: 14px; }
+  .sur-mobile { display: inline; }
   .ligne { grid-template-columns: 130px 1fr; }
   .ligne > span { font-size: 13px; gap: 6px; }
   .graph { height: 200px; }
