@@ -45,3 +45,24 @@ Tu travailles dans mon navigateur Chrome, où je suis connecté à Facebook. Obj
 - Donne-moi un tableau : vidéo, titre, date/heure, statut (publié / programmé / à faire), commentaire épinglé (oui / non).
 - Ne supprime ni ne modifie aucune publication existante.
 ```
+
+## Calendrier décidé (19/12/2026)
+Déjà publiés sur Facebook : dépression (« Juste triste ? ») et schizophrénie (« Double personnalité ? », 5,9 K vues). Les sujets schizophrénie passent donc tôt.
+
+| Date (18h00 Paris) | Vidéo | Texte |
+|---|---|---|
+| 19/12 maintenant | short-bipolaire-voix.mp4 | bipolaire-voix.md |
+| 20/12 | short-callyope.mp4 | callyope.md |
+| 21/12 | short-signes.mp4 | signes.md |
+| 22/12 | short-cerveau.mp4 | cerveau.md |
+| 23/12 | short-voix.mp4 | voix.md |
+| 24/12 | short-manie.mp4 | manie.md |
+| 25/12 | short-delire.mp4 | delire.md |
+| 26/12 | short-hommes.mp4 | hommes.md |
+| 27/12 | short-cannabis.mp4 | cannabis.md |
+| 28/12 | short-lunatique.mp4 | lunatique.md |
+| 29/12 | short-postpartum.mp4 | postpartum.md |
+| 30/12 | short-proche.mp4 | proche.md |
+| 31/12 | short-sommeil.mp4 | sommeil.md |
+| 01/01 | short-antidep.mp4 | antidep.md |
+| 02/01 | short-diagnostic.mp4 | diagnostic.md |
