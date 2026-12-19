@@ -71,6 +71,15 @@ main { max-width: 1320px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 6
 .fiche dt { color: var(--gris); }
 .fiche dd { margin: 0; }
 .fiche .emo { letter-spacing: 2px; }
+.voir { display: none; flex: none; border: 0; background: var(--herbe); color: var(--vert); font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.fiche.pleine { box-shadow: none; padding: 0; }
+.fiche.pleine dl { font-size: 15px; gap: 8px; }
+.fiche.pleine dl div { grid-template-columns: 90px 1fr; }
+.fiche.pleine .emo { gap: 4px 10px; }
+.fiche .nomme { display: inline-flex; align-items: center; gap: 4px; width: auto; height: auto; font-size: 14px; }
+.fiche .nomme span { width: 26px; height: 26px; display: inline-grid; place-items: center; font-size: 17px; }
+.fiche .nomme img { width: 100%; height: 100%; object-fit: contain; }
+#ficheDlg { max-height: calc(100dvh - 32px); }
 
 /* Mode d'emploi */
 .aide { display: flex; align-items: center; gap: 16px; margin: 0 0 14px; padding: 14px 18px; border-radius: 14px; background: var(--blanc); box-shadow: 0 1px 2px rgba(30,60,30,.06); font-size: 14.5px; }
@@ -206,11 +215,13 @@ dialog::backdrop { background: rgba(20,40,25,.4); }
   .pastilles { display: flex; overflow-x: auto; max-height: none; min-height: 0; box-shadow: none; border-radius: 20px 20px 0 0; padding: 10px 8px 4px; scrollbar-width: none; }
   .pas { flex: none; width: 64px; }
   .pastilles.plus { -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent); }
-  .fiche { box-shadow: none; padding: 2px 14px 10px; font-size: 13px; }
-  .fiche h3 { display: none; }
-  .fiche dl { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; }
-  .fiche dl div { display: flex; gap: 4px; }
-  .fiche dl div:nth-child(n+4) { display: none; }
+  .palette .fiche { box-shadow: none; padding: 2px 14px 10px; font-size: 13px; display: flex; align-items: flex-end; gap: 8px; }
+  .palette .fiche h3 { display: none; }
+  .palette .fiche dl { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; flex: 1; }
+  .palette .fiche dl div { display: flex; gap: 4px; }
+  .palette .fiche dl div:nth-child(n+4) { display: none; }
+  .palette .fiche dl .ligne-serre { display: none; }
+  .voir { display: inline-block; }
   .jardin { padding: 14px; gap: 16px; overflow-x: auto; flex-wrap: nowrap; flex-direction: column; }
   .ajout { margin-top: 0; min-height: 64px; width: 100%; flex-direction: row; gap: 8px; }
   .carte { padding: 16px; }
@@ -256,3 +267,4 @@ dialog::backdrop { background: rgba(20,40,25,.4); }
 .credits li { display: flex; align-items: center; gap: 8px; }
 .credits img { width: 28px; height: 28px; object-fit: contain; flex: none; }
 .credits a { color: var(--vert); }
+.fiche .emo .nomme { width: auto; height: auto; display: inline-flex; font-size: 14px; }
