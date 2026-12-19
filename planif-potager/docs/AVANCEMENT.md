@@ -1,0 +1,20 @@
+# Avancement — Planif'Potager
+
+| Étape | État | Date |
+|---|---|---|
+| 1. Décrire | fait (cahier des charges écrit à partir des échanges) | 2026-12-19 |
+| 2. Cadrer | fait : `PRD.md` (V1, hors cadre, V2, stack) | 2026-12-19 |
+| 3. Outils | GitHub + Hostinger, rien d'autre (pas de base de données) | 2026-12-19 |
+| 4. Git et règles | fait : `CLAUDE.md`, pull request n°4 fusionnée dans `main` | 2026-12-19 |
+| 5. Construire | V1 complète (5 fonctionnalités) | 2026-12-19 |
+| 6. Mettre en ligne | en ligne sur https://vintage-teal-wasp-29.hostingersite.com/ (sous-domaine gratuit, noindex) | 2026-12-19 |
+
+## Reste à faire
+
+- Faire tester l'app par 2 ou 3 personnes et noter leurs retours dans `docs/BACKLOG.md`.
+- Corriger les bugs remontés (une pull request chacun), puis seulement partager plus largement.
+- Plus tard, si l'usage le demande : V2 du PRD, une fonctionnalité à la fois. Nom de domaine : optionnel.
+
+## Redéployer après un changement validé
+
+`NODE_USE_ENV_PROXY=1 node planif-potager/deploy-hostinger.mjs` (le domaine est noté dans `hostinger.json`).

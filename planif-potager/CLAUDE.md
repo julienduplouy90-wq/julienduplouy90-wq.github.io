@@ -1,6 +1,6 @@
 # Règles du projet Planif'Potager
 
-Lire `PRD.md` avant toute modification : c'est la référence du périmètre.
+Lire `PRD.md` avant toute modification : c'est la référence du périmètre. Avancement dans `docs/AVANCEMENT.md`, idées repoussées et retours dans `docs/BACKLOG.md`. Redéploiement : `NODE_USE_ENV_PROXY=1 node planif-potager/deploy-hostinger.mjs`.
 
 ## Périmètre
 
