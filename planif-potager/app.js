@@ -172,10 +172,10 @@ function rendre() {
   $("#bandeau").innerHTML = `
     <div><b>${fmt(B.kg)}<small> kg</small></b><span>de légumes attendus</span></div>
     <div><b>${fmt(B.eur)}<small> €</small></b><span>d'économies au marché</span></div>
-    <div><b>${fmt(B.surf, 1)}<small> m²</small></b><span>cultivés sur ${fmt(B.total, 1)} m²</span></div>`;
+    <div><b>${fmt(B.surf, 1)}<small> m²</small></b><span>cultivés sur ${fmt(B.total, 1)}&nbsp;m²</span></div>`;
   rendrePastilles(); rendreFiche(); rendreJardin(K);
   $("#alerte").hidden = !K.paires.length;
-  $("#alerte").innerHTML = K.paires.map(([a, b]) => `${CULTURE[a].e} ${esc(CULTURE[a].nom)} et ${CULTURE[b].e} ${esc(CULTURE[b].nom)} se gênent`).join(" · ") + (K.paires.length ? " — éloignez-les." : "");
+  $("#alerte").innerHTML = K.paires.map(([a, b]) => `<span class="mini">${ico(CULTURE[a])}</span>${esc(CULTURE[a].nom)} et <span class="mini">${ico(CULTURE[b])}</span>${esc(CULTURE[b].nom)} se gênent`).join(" · ") + (K.paires.length ? " — éloignez-les." : "");
   rendreCalendrier(B); rendreRecoltes(B);
 }
 
@@ -235,7 +235,7 @@ function rendreCalendrier(B) {
     if (poids(C.pla)[m] > 0.01) t.push(["pla", "Planter", c]);
     if (poids(C.rec)[m] > 0.01) t.push(["rec", "Récolter", c]);
   }
-  $("#mois").innerHTML = t.length ? t.map(([k, v, c]) => `<span class="chip ${k}">${v} ${c.e} ${esc(c.nom)}</span>`).join("") : '<p class="note">Rien à faire pour vos cultures : place au paillage et au repos du sol.</p>';
+  $("#mois").innerHTML = t.length ? t.map(([k, v, c]) => `<span class="chip ${k}">${v} <span class="mini">${ico(c)}</span>${esc(c.nom)}</span>`).join("") : '<p class="note">Rien à faire pour vos cultures : place au paillage et au repos du sol.</p>';
   const now = new Date(), pos = ((now.getMonth() + (now.getDate() - 1) / 31) / 12) * 100;
   const bar = (k, segs) => segs.map(([a, b]) => `<i class="${k}" style="left:${(a / 12) * 100}%;width:${((b - a) / 12) * 100}%"></i>`).join("");
   const lignes = [...B.lignes].sort((a, b) => a.c.nom.localeCompare(b.c.nom));
