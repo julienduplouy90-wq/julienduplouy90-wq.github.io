@@ -172,10 +172,10 @@ function rendre() {
   $("#bandeau").innerHTML = `
     <div><b>${fmt(B.kg)}<small> kg</small></b><span>de légumes attendus</span></div>
     <div><b>${fmt(B.eur)}<small> €</small></b><span>d'économies au marché</span></div>
-    <div><b>${fmt(B.surf, 1)}<small> m²</small></b><span>cultivés sur ${fmt(B.total, 1)} m²</span></div>`;
+    <div><b>${fmt(B.surf, 1)}<small> m²</small></b><span>cultivés sur ${fmt(B.total, 1)}&nbsp;m²</span></div>`;
   rendrePastilles(); rendreFiche(); rendreJardin(K);
   $("#alerte").hidden = !K.paires.length;
-  $("#alerte").innerHTML = K.paires.map(([a, b]) => `${CULTURE[a].e} ${esc(CULTURE[a].nom)} et ${CULTURE[b].e} ${esc(CULTURE[b].nom)} se gênent`).join(" · ") + (K.paires.length ? " — éloignez-les." : "");
+  $("#alerte").innerHTML = K.paires.map(([a, b]) => `<span class="mini">${ico(CULTURE[a])}</span>${esc(CULTURE[a].nom)} et <span class="mini">${ico(CULTURE[b])}</span>${esc(CULTURE[b].nom)} se gênent`).join(" · ") + (K.paires.length ? " — éloignez-les." : "");
   rendreCalendrier(B); rendreRecoltes(B);
 }
 
@@ -235,11 +235,11 @@ function rendreCalendrier(B) {
     if (poids(C.pla)[m] > 0.01) t.push(["pla", "Planter", c]);
     if (poids(C.rec)[m] > 0.01) t.push(["rec", "Récolter", c]);
   }
-  $("#mois").innerHTML = t.length ? t.map(([k, v, c]) => `<span class="chip ${k}">${v} ${c.e} ${esc(c.nom)}</span>`).join("") : '<p class="note">Rien à faire pour vos cultures : place au paillage et au repos du sol.</p>';
+  $("#mois").innerHTML = t.length ? t.map(([k, v, c]) => `<span class="chip ${k}">${v} <span class="mini">${ico(c)}</span>${esc(c.nom)}</span>`).join("") : '<p class="note">Rien à faire pour vos cultures : place au paillage et au repos du sol.</p>';
   const now = new Date(), pos = ((now.getMonth() + (now.getDate() - 1) / 31) / 12) * 100;
   const bar = (k, segs) => segs.map(([a, b]) => `<i class="${k}" style="left:${(a / 12) * 100}%;width:${((b - a) / 12) * 100}%"></i>`).join("");
   const lignes = [...B.lignes].sort((a, b) => a.c.nom.localeCompare(b.c.nom));
-  $("#frise").innerHTML = `<div class="ligne tete"><span></span><div class="axe">${MOIS.map((x) => `<em>${x}</em>`).join("")}</div></div>` +
+  $("#frise").innerHTML = `<div class="ligne tete"><span></span><div class="axe">${MOIS.map((x) => `<em><span class="l">${x}</span><span class="c">${x[0]}</span></em>`).join("")}</div></div>` +
     (lignes.length ? lignes.map(({ c }) => `<div class="ligne"><span><i style="--c:${c.c}">${ico(c)}</i>${esc(c.nom)}</span><div class="axe">${bar("sem", cal(c).sem)}${bar("pla", cal(c).pla)}${bar("rec", cal(c).rec)}<b style="left:${pos}%"></b></div></div>`).join("")
       : '<p class="note">Placez des légumes sur le plan pour voir leur calendrier.</p>');
 }
@@ -293,6 +293,15 @@ J.addEventListener("click", async (e) => {
   S.planches = S.planches.filter((x) => x !== p);
   rendre();
 });
+// Fondu au bord de la liste tant qu'il reste des légumes à faire défiler.
+const mobile = matchMedia("(max-width: 820px)");
+function majFondu() {
+  const e = $("#pastilles");
+  const reste = mobile.matches ? e.scrollWidth - e.clientWidth - e.scrollLeft : e.scrollHeight - e.clientHeight - e.scrollTop;
+  e.classList.toggle("plus", reste > 4);
+}
+$("#pastilles").addEventListener("scroll", majFondu, { passive: true });
+addEventListener("resize", majFondu);
 $("#pastilles").addEventListener("click", (e) => {
   const b = e.target.closest(".pas");
   if (!b) return;
@@ -371,6 +380,20 @@ $("#btnReset").onclick = async () => {
   rendre(); $("#reglages").close();
 };
 
+/* ---------- Mode d'emploi (affiché jusqu'à « Compris ») ---------- */
+const CLE_AIDE = "planif-potager-aide-vue";
+const aideVue = () => { try { return localStorage.getItem(CLE_AIDE) === "1"; } catch { return false; } };
+$("#aide").hidden = aideVue();
+$("#btnAide").onclick = () => { $("#aide").hidden = true; try { localStorage.setItem(CLE_AIDE, "1"); } catch { /* rien */ } };
+$("#btnRevoirAide").onclick = () => {
+  try { localStorage.removeItem(CLE_AIDE); } catch { /* rien */ }
+  $("#reglages").close();
+  document.querySelector('.onglet[data-v="plan"]').click();
+  $("#aide").hidden = false;
+  $("#aide").scrollIntoView({ block: "center" });
+};
+
 rendre();
+majFondu();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 }

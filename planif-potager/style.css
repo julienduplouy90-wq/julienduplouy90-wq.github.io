@@ -48,6 +48,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 6
 /* Palette */
 .palette { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 14px; }
 .pastilles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--blanc); border-radius: var(--r); padding: 12px; max-height: calc(100vh - 430px); min-height: 220px; overflow-y: auto; box-shadow: 0 1px 2px rgba(30,60,30,.06); }
+.pastilles.plus { -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
 .pas { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; border-radius: 12px; }
 .pas i { font-style: normal; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 21px; background: color-mix(in srgb, var(--c, #eee) 45%, white); transition: transform .15s; }
 .pas span { font-size: 11.5px; line-height: 1.15; text-align: center; color: var(--gris); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
@@ -65,6 +66,17 @@ main { max-width: 1320px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 6
 .fiche dt { color: var(--gris); }
 .fiche dd { margin: 0; }
 .fiche .emo { letter-spacing: 2px; }
+
+/* Mode d'emploi */
+.aide { display: flex; align-items: center; gap: 16px; margin: 0 0 14px; padding: 14px 18px; border-radius: 14px; background: var(--blanc); box-shadow: 0 1px 2px rgba(30,60,30,.06); font-size: 14.5px; }
+.aide[hidden] { display: none; }
+.aide ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; flex: 1; }
+.aide .btn { flex: none; }
+.aide .pt { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin: 0 5px -2px 2px; background: #6b4a35; }
+.aide .pt.vert { box-shadow: 0 0 0 2.5px #59c26b; }
+.aide .pt.rouge { box-shadow: 0 0 0 2.5px var(--tomate); }
+.sur-mobile { display: none; }
+.lien { border: 0; background: none; padding: 0; color: var(--vert); text-decoration: underline; font-size: 14px; align-self: flex-start; }
 
 /* Jardin */
 .alerte { margin: 0 0 14px; padding: 10px 16px; border-radius: 12px; background: #fdebe6; color: #8a2a17; font-size: 14.5px; }
@@ -100,6 +112,8 @@ main { max-width: 1320px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 6
 
 /* Calendrier */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.mini { display: inline-grid; place-items: center; width: 24px; height: 24px; margin: 0 4px 0 2px; vertical-align: middle; font-size: 17px; line-height: 1; }
+.mini img { width: 100%; height: 100%; object-fit: contain; }
 .chip { padding: 6px 14px; border-radius: 999px; font-size: 14.5px; }
 .chip.sem, .legende .sem::before, .frise .sem { background: #cfe0f5; }
 .chip.pla, .legende .pla::before, .frise .pla { background: #f7d9b0; }
@@ -114,6 +128,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 6
 .axe { position: relative; height: 44px; display: grid; grid-template-columns: repeat(12, 1fr); background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 12 - 1px), var(--ligne) calc(100% / 12 - 1px) calc(100% / 12)); }
 .tete .axe { height: 26px; background: none; }
 .axe em { font-style: normal; font-size: 13px; color: var(--gris); text-align: center; }
+.axe em .c { display: none; }
 .axe i { position: absolute; height: 8px; border-radius: 4px; }
 .axe i.sem { top: 8px; } .axe i.pla { top: 18px; } .axe i.rec { top: 28px; }
 .axe b { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--tomate); border-radius: 2px; }
@@ -167,6 +182,7 @@ dialog::backdrop { background: rgba(20,40,25,.4); }
   .palette { position: fixed; z-index: 15; left: 0; right: 0; bottom: 0; top: auto; gap: 0; background: var(--blanc); border-radius: 20px 20px 0 0; box-shadow: 0 -6px 20px rgba(0,0,0,.12); padding-bottom: env(safe-area-inset-bottom); }
   .pastilles { display: flex; overflow-x: auto; max-height: none; min-height: 0; box-shadow: none; border-radius: 20px 20px 0 0; padding: 10px 8px 4px; scrollbar-width: none; }
   .pas { flex: none; width: 64px; }
+  .pastilles.plus { -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent); }
   .fiche { box-shadow: none; padding: 2px 14px 10px; font-size: 13px; }
   .fiche h3 { display: none; }
   .fiche dl { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; }
@@ -175,10 +191,22 @@ dialog::backdrop { background: rgba(20,40,25,.4); }
   .jardin { padding: 14px; gap: 16px; overflow-x: auto; flex-wrap: nowrap; flex-direction: column; }
   .ajout { margin-top: 0; min-height: 64px; width: 100%; flex-direction: row; gap: 8px; }
   .carte { padding: 16px; }
-  .ligne { grid-template-columns: 130px 1fr; }
-  .ligne > span { font-size: 13px; gap: 6px; }
+  .aide { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; font-size: 14px; }
+  .sur-mobile { display: inline; }
+  .ligne { grid-template-columns: 104px 1fr; min-width: 0; }
+  .ligne > span { font-size: 12.5px; gap: 5px; line-height: 1.2; }
+  .frise span i:has(img) { width: 30px; height: 30px; }
+  .axe em .l { display: none; }
+  .axe em .c { display: inline; }
   .graph { height: 200px; }
   .toast { bottom: 200px; }
+}
+/* Écrans tactiles : pas de survol, cibles d'au moins 36 px */
+@media (pointer: coarse) {
+  .suppr { opacity: 1; width: 40px; height: 40px; font-size: 18px; }
+  .nom { min-height: 36px; }
+  .taille { font-size: 14px; gap: 4px; }
+  .taille input { width: 3.4em; min-height: 36px; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 

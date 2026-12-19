@@ -35,6 +35,14 @@
         <div class="fiche" id="fiche"></div>
       </aside>
       <div class="terrain">
+        <div class="aide" id="aide" hidden>
+          <ol>
+            <li><b>Choisissez un légume</b> dans la liste<span class="sur-mobile"> en bas de l'écran</span>.</li>
+            <li><b>Glissez le doigt ou la souris</b> sur les cases pour le planter. La gomme les vide.</li>
+            <li><b>Regardez les bordures :</b> <span class="pt vert"></span>bons voisins du légume choisi, <span class="pt rouge"></span>mauvais voisins. Un point rouge signale deux légumes qui se gênent.</li>
+          </ol>
+          <button class="btn plein" id="btnAide">Compris</button>
+        </div>
         <p class="alerte" id="alerte" hidden></p>
         <div class="jardin" id="jardin"></div>
       </div>
@@ -77,6 +85,7 @@
         <label class="btn">Charger<input type="file" id="inImport" accept="application/json" hidden></label>
         <button type="button" class="btn rouge" id="btnReset">Tout effacer</button>
       </div>
+      <button type="button" class="lien" id="btnRevoirAide">Revoir le mode d'emploi</button>
       <p class="note">Votre potager est enregistré dans ce navigateur. Sauvegardez-le pour le retrouver sur un autre appareil.</p>
       <details class="credits"><summary>Crédits photos</summary>
         <p class="note">Photos de Wikimedia Commons sous licence libre. Les photos de tomate, courgette, laitue, ail, betterave, blette, échalote, pomme de terre, pois, chou-fleur, courge, concombre, aubergine, poivron et haricot sont les vôtres.</p>
