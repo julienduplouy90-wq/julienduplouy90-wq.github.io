@@ -17,6 +17,7 @@
   <header class="top">
     <div class="marque"><img src="icon.svg" alt="" width="34" height="34"><span>Mon potager <b id="annee"></b><small id="zoneNom"></small></span></div>
     <nav class="onglets">
+      <button class="onglet" data-v="aujardin">Au jardin</button>
       <button class="onglet actif" data-v="plan">Plan</button>
       <button class="onglet" data-v="calendrier">Calendrier</button>
       <button class="onglet" data-v="recoltes">Récoltes</button>
@@ -32,6 +33,15 @@
   <section class="bandeau" id="bandeau"></section>
 
   <main>
+    <section class="vue" id="v-aujardin">
+      <button class="btn plein gros" id="btnRecolte">＋ J'ai récolté</button>
+      <div class="carte">
+        <h2 id="titreSemaine">Cette semaine</h2>
+        <div id="semaine"></div>
+      </div>
+      <div class="carte" id="carnet"></div>
+    </section>
+
     <section class="vue active" id="v-plan">
       <aside class="palette">
         <input type="search" class="cherche" id="cherche" placeholder="Chercher un légume…" aria-label="Chercher un légume" autocomplete="off" enterkeyhint="done">
@@ -110,6 +120,42 @@
     <form method="dialog" class="dlg">
       <div class="fiche pleine" id="ficheTout"></div>
       <button class="btn plein" value="ok">Fermer</button>
+    </form>
+  </dialog>
+
+  <dialog id="quandDlg">
+    <form method="dialog" class="dlg">
+      <div id="quand"></div>
+      <div class="actions fin">
+        <button class="btn" value="ok">Fermer</button>
+        <button class="btn plein" value="recolte" id="quandRecolte">J'ai récolté</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="recolteDlg">
+    <form method="dialog" class="dlg">
+      <div class="etape" id="etapeLegume">
+        <h2>Qu'avez-vous récolté ?</h2>
+        <input type="search" class="cherche" id="chercheRecolte" placeholder="Chercher un légume…" aria-label="Chercher un légume" autocomplete="off">
+        <div class="choix-legumes" id="choixLegumes"></div>
+      </div>
+      <div class="etape" id="etapePoids" hidden>
+        <h2 id="titrePoids"></h2>
+        <p class="total" id="totalPoids">0 g</p>
+        <div class="poids">
+          <button type="button" class="btn" data-g="100">+100 g</button>
+          <button type="button" class="btn" data-g="250">+250 g</button>
+          <button type="button" class="btn" data-g="500">+500 g</button>
+          <button type="button" class="btn" data-g="1000">+1 kg</button>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" id="poidsZero">Remettre à 0</button>
+          <button type="button" class="btn" id="poidsRetour">‹ Autre légume</button>
+        </div>
+        <button type="button" class="btn plein gros" id="poidsNoter" disabled>Noter</button>
+      </div>
+      <button class="btn" value="annule">Annuler</button>
     </form>
   </dialog>
 

@@ -13,6 +13,7 @@
 
 - 2026-12-19 : vérification complète (ordinateur, iPhone, petit Android), aucun bug bloquant. 5 corrections d'ergonomie en ligne (PR n°6) : mode d'emploi au démarrage, calendrier des 12 mois sur téléphone, boutons tactiles plus grands, fondu sur la liste des légumes, photos dans le calendrier et l'alerte.
 - 2026-12-19 : option « Sous serre » par planche, demandée par l'utilisateur (dates et rendements ajustés). Bouton Annuler, recherche de légume, potager d'exemple avec « Partir d'un potager vide », fiche complète sur téléphone.
+- 2026-12-19 : V2 n°1, mode « Au jardin » : premier onglet, ouvert d'office sur téléphone. « Cette semaine » (quoi semer, planter, récolter ; un toucher dit s'il est encore temps) et carnet de récolte en deux touches (poids en gros boutons, kilos, économies, % de l'estimation). Données : `recoltes` optionnel dans la sauvegarde, gardé par « Tout effacer » et l'import.
 
 ## Reste à faire
 

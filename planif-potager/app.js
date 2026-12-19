@@ -186,7 +186,7 @@ function rendre() {
   rendrePastilles(); rendreFiche(); rendreJardin(K);
   $("#alerte").hidden = !K.paires.length;
   $("#alerte").innerHTML = K.paires.map(([a, b]) => `<span class="mini">${ico(CULTURE[a])}</span>${esc(CULTURE[a].nom)} et <span class="mini">${ico(CULTURE[b])}</span>${esc(CULTURE[b].nom)} se gênent`).join(" · ") + (K.paires.length ? " — éloignez-les." : "");
-  rendreCalendrier(B); rendreRecoltes(B);
+  rendreCalendrier(B); rendreRecoltes(B); rendreAuJardin(B);
 }
 
 const sansAccent = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -276,7 +276,13 @@ function rendreRecoltes(B) {
   const forts = tot.filter((x) => x >= max * 0.15).length;
   $("#resume").innerHTML = B.kg ? `Environ <b>${fmt(B.kg / Math.max(1, forts * 4.3), 1)} kg par semaine</b> pendant ${forts} mois, avec un pic en ${MOIS_LONG[pic]}.` : "Placez des légumes sur le plan pour estimer vos récoltes.";
   $("#graph").innerHTML = tot.map((t, i) => `<div class="col"><span class="v">${t >= 0.5 ? fmt(t) : ""}</span><div class="pile">${B.mois[i].sort((a, b) => b.kg - a.kg).map((x) => `<i style="height:${(x.kg / max) * 100}%;--c:${x.l.c.c}" data-info="${x.l.c.e} ${esc(x.l.c.nom)}${x.l.serre ? " (serre)" : ""} : ${fmt(x.kg, 1)} kg"></i>`).join("")}</div><span class="m ${i === new Date().getMonth() ? "cur" : ""}">${MOIS[i]}</span></div>`).join("");
-  $("#liste").innerHTML = B.lignes.map((l) => `<li><i style="--c:${l.c.c}">${ico(l.c)}</i><div><b>${nomL(l)}</b><small>${fmt(l.plants)} plant${l.plants > 1 ? "s" : ""} · ${periode(cal(l.c, l.serre).rec)}${abri(l.c, l.serre) ? " · sous abri conseillé" : ""}</small></div><strong>${fmt(l.kg, 1)} kg</strong></li>`).join("");
+  const an = String(new Date().getFullYear()), reel = {};
+  for (const r of S.recoltes || []) if (r.d.startsWith(an)) reel[r.c] = (reel[r.c] || 0) + r.g / 1000;
+  const vus = new Set();
+  $("#liste").innerHTML = B.lignes.map((l) => {
+    const r = !vus.has(l.c.id) && reel[l.c.id]; vus.add(l.c.id); // récolte réelle affichée une fois par légume
+    return `<li><i style="--c:${l.c.c}">${ico(l.c)}</i><div><b>${nomL(l)}</b><small>${fmt(l.plants)} plant${l.plants > 1 ? "s" : ""} · ${periode(cal(l.c, l.serre).rec)}${abri(l.c, l.serre) ? " · sous abri conseillé" : ""}</small>${r ? `<small class="reel">déjà récolté : ${fmt(r, 1)} kg</small>` : ""}</div><strong>${fmt(l.kg, 1)} kg</strong></li>`;
+  }).join("");
 }
 
 /* ---------- Dessin sur les cases ---------- */
@@ -368,6 +374,8 @@ $("#pastilles").addEventListener("click", (e) => {
 document.querySelectorAll(".onglet").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll(".onglet").forEach((x) => x.classList.toggle("actif", x === b));
   document.querySelectorAll(".vue").forEach((v) => v.classList.toggle("active", v.id === "v-" + b.dataset.v));
+  document.body.dataset.vue = b.dataset.v;
+  majFondu();
 }));
 
 const bulle = $("#bulle");
@@ -377,6 +385,129 @@ $("#graph").addEventListener("pointermove", (e) => {
   if (i) { bulle.textContent = i.dataset.info; bulle.style.left = e.clientX + 12 + "px"; bulle.style.top = e.clientY - 34 + "px"; }
 });
 $("#graph").addEventListener("pointerleave", () => { bulle.hidden = true; });
+
+/* ---------- Mode « Au jardin » : cette semaine + carnet de récolte ---------- */
+const recoltes = () => (S.recoltes ||= []);
+const auj = () => new Date();
+// Position de la date dans l'année, en mois (0 = 1er janvier, 11,5 = mi-décembre).
+const posAn = (d = auj()) => d.getMonth() + (d.getDate() - 1) / new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+const SEMAINE = 7 / 30.4;
+function cetteSemaine(segs) {
+  const p = posAn(), q = p + SEMAINE;
+  return segs.some(([a, b]) => (a < q && b > p) || (q > 12 && a < q - 12));
+}
+const moisDe = (x) => MOIS_LONG[((Math.floor(x) % 12) + 12) % 12];
+const debutTxt = (x) => { const f = x - Math.floor(x); return (f < 0.2 ? "début " : f < 0.6 ? "mi-" : "fin ") + moisDe(x); };
+const finTxt = (x) => { const f = x - Math.floor(x); return f < 0.05 ? "fin " + moisDe(x - 1) : (f < 0.4 ? "début " : f < 0.7 ? "mi-" : "fin ") + moisDe(x); };
+// « Est-ce qu'il est encore temps ? » pour une action (segments de l'année).
+function etat(segs) {
+  if (!segs.length) return null;
+  const p = posAn();
+  const s = segs.map((x) => [...x]).sort((a, b) => a[0] - b[0]);
+  for (let i = 1; i < s.length; i++) if (s[i][0] <= s[i - 1][1] + 0.01) { s[i - 1][1] = Math.max(s[i - 1][1], s[i][1]); s.splice(i--, 1); }
+  if (s.length > 1 && s[0][0] <= 0.01 && s[s.length - 1][1] >= 11.99) { const d = s.shift(); s[s.length - 1][1] = 12 + d[1]; }
+  for (const [a, b] of s) if ((a <= p && p < b) || (a <= p + 12 && p + 12 < b)) return { oui: true, txt: "jusqu'à " + finTxt(b) };
+  const suiv = s.map(([a]) => (a > p ? a : a + 12)).sort((x, y) => x - y)[0];
+  return { oui: false, txt: "à partir de " + debutTxt(suiv) };
+}
+const SEM_ACTIONS = [["sem", "À semer"], ["pla", "À planter"], ["rec", "À récolter"]];
+function rendreAuJardin(B) {
+  const d = auj();
+  $("#titreSemaine").textContent = `Cette semaine · ${d.getDate()} ${MOIS_LONG[d.getMonth()]}`;
+  const chip = (l, k) => `<button type="button" class="chip ${k}" data-quand="${l.c.id}${l.serre ? "|s" : ""}"><span class="mini">${ico(l.c)}</span>${nomL(l)}</button>`;
+  const dansPlan = new Set(B.lignes.map((l) => l.c.id));
+  let html = "";
+  for (const [k, titre] of SEM_ACTIONS) {
+    const miens = B.lignes.filter((l) => cetteSemaine(cal(l.c, l.serre)[k]));
+    const autres = k === "rec" ? [] : CULTURES.filter((c) => !dansPlan.has(c.id) && cetteSemaine(cal(c)[k])).map((c) => ({ c, serre: false }));
+    if (!miens.length && !autres.length) continue;
+    html += `<div class="groupe"><h3>${titre}</h3>` +
+      (miens.length ? `<div class="chips">${miens.map((l) => chip(l, k)).join("")}</div>` : "") +
+      (autres.length ? `<p class="aussi">${miens.length ? "Vous pouvez aussi :" : "Pas dans votre plan, mais de saison :"}</p><div class="chips">${autres.map((l) => chip(l, k)).join("")}</div>` : "") + `</div>`;
+  }
+  $("#semaine").innerHTML = (html || `<p class="note">Rien à semer ni à récolter cette semaine : place au paillage et au repos du sol.</p>`) +
+    `<p class="note">Touchez un légume pour savoir s'il est encore temps.</p>`;
+  rendreCarnet(B);
+}
+$("#semaine").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-quand]");
+  if (!b) return;
+  const [id, s] = b.dataset.quand.split("|");
+  ouvrirQuand(CULTURE[id], !!s);
+});
+let quandId = null;
+function ouvrirQuand(c, serre) {
+  quandId = c.id;
+  const C = cal(c, serre);
+  const lignes = [["sem", "Semer"], ["pla", "Planter"], ["rec", "Récolter"]].map(([k, v]) => {
+    const e = etat(C[k]);
+    return e ? `<li class="${e.oui ? "oui" : "non"}"><b>${v}</b><span>${e.oui ? "Oui, " : "Pas maintenant, "}${e.txt}</span></li>` : "";
+  }).join("");
+  $("#quand").innerHTML = `<h2 class="titre-ico"><i style="--c:${c.c}">${ico(c)}</i>${nomL({ c, serre })}</h2><ul class="etats">${lignes}</ul>` +
+    (abri(c, serre) ? `<p class="note">Dans votre climat : plutôt sous serre ou tunnel.</p>` : "");
+  $("#quandDlg").returnValue = "";
+  $("#quandDlg").showModal();
+}
+$("#quandDlg").addEventListener("close", () => { if ($("#quandDlg").returnValue === "recolte") ouvrirRecolte(quandId); });
+
+/* Carnet de récolte */
+let rId = null, rG = 0;
+function ouvrirRecolte(id) {
+  $("#chercheRecolte").value = "";
+  rendreChoixLegumes();
+  id ? choisirRecolte(id) : etapeRecolte("legume");
+  $("#recolteDlg").showModal();
+}
+function etapeRecolte(e) { $("#etapeLegume").hidden = e !== "legume"; $("#etapePoids").hidden = e !== "poids"; }
+function rendreChoixLegumes() {
+  const q = sansAccent($("#chercheRecolte").value.trim());
+  const miens = new Set(bilan().lignes.map((l) => l.c.id));
+  const liste = CULTURES.filter((c) => !q || sansAccent(c.nom).includes(q)).sort((a, b) => miens.has(b.id) - miens.has(a.id));
+  $("#choixLegumes").innerHTML = liste.map((c) => `<button type="button" class="pas" data-id="${c.id}" style="--c:${c.c}"><i>${ico(c)}</i><span>${esc(c.nom.split(" (")[0])}</span></button>`).join("") || `<p class="vide">Aucun légume ne correspond.</p>`;
+}
+function choisirRecolte(id) {
+  rId = id; rG = 0; majPoids();
+  $("#titrePoids").innerHTML = `<span class="mini">${ico(CULTURE[id])}</span>${esc(CULTURE[id].nom)}`;
+  etapeRecolte("poids");
+}
+const kgTxt = (g) => (g >= 1000 ? fmt(g / 1000, g % 1000 ? (g % 100 ? 2 : 1) : 0) + " kg" : fmt(g) + " g");
+function majPoids() { $("#totalPoids").textContent = kgTxt(rG); $("#poidsNoter").disabled = !rG; }
+$("#chercheRecolte").addEventListener("input", rendreChoixLegumes);
+$("#choixLegumes").addEventListener("click", (e) => { const b = e.target.closest(".pas"); if (b) choisirRecolte(b.dataset.id); });
+document.querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => { rG += +b.dataset.g; majPoids(); }));
+$("#poidsZero").onclick = () => { rG = 0; majPoids(); };
+$("#poidsRetour").onclick = () => etapeRecolte("legume");
+$("#poidsNoter").onclick = () => {
+  if (!rId || !rG) return;
+  memo();
+  const d = auj();
+  recoltes().push({ id: uid(), c: rId, g: rG, d: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` });
+  $("#recolteDlg").close();
+  rendre();
+  info(`${kgTxt(rG)} de ${CULTURE[rId].nom.toLowerCase()} noté ✔`);
+};
+$("#btnRecolte").onclick = () => ouvrirRecolte();
+
+function rendreCarnet(B) {
+  const an = String(auj().getFullYear());
+  const liste = recoltes().filter((r) => r.d.startsWith(an) && CULTURE[r.c]);
+  const kg = liste.reduce((a, r) => a + r.g / 1000, 0), eur = liste.reduce((a, r) => a + (r.g / 1000) * CULTURE[r.c].prix, 0);
+  const pct = B.kg ? Math.round((kg / B.kg) * 100) : 0;
+  const dateTxt = (s) => { const [, m, j] = s.split("-").map(Number); return `${j} ${MOIS_LONG[m - 1]}`; };
+  $("#carnet").innerHTML = `<h2>Mon carnet de récolte <small class="an">depuis le 1er janvier ${an}</small></h2>` + (liste.length
+    ? `<div class="compteurs"><div><b>${fmt(kg, kg < 10 ? 1 : 0)}<small> kg</small></b><span>récoltés</span></div><div><b>${fmt(eur)}<small> €</small></b><span>économisés</span></div><div><b>${pct}<small> %</small></b><span>de l'estimation</span></div></div>
+      <ul class="journal">${[...liste].reverse().slice(0, 8).map((r) => `<li><span class="mini">${ico(CULTURE[r.c])}</span><span class="qui">${esc(CULTURE[r.c].nom)}</span><span class="quand">${dateTxt(r.d)}</span><b>${kgTxt(r.g)}</b><button type="button" class="suppr-r" data-r="${r.id}" aria-label="Supprimer cette récolte">✕</button></li>`).join("")}</ul>`
+    : `<p class="note">Rien de noté cette année. Après chaque cueillette, touchez « J'ai récolté » : deux touches suffisent.</p>`);
+}
+$("#carnet").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-r]");
+  if (!b) return;
+  const r = recoltes().find((x) => x.id === b.dataset.r);
+  if (!r || !(await demander(`Supprimer ${kgTxt(r.g)} de ${CULTURE[r.c].nom.toLowerCase()} ?`))) return;
+  memo();
+  S.recoltes = recoltes().filter((x) => x !== r);
+  rendre();
+});
 
 /* ---------- Dialogues ---------- */
 function demander(txt) {
@@ -427,22 +558,22 @@ $("#inImport").onchange = async (e) => {
     if (!Array.isArray(s.planches)) throw new Error();
     for (const p of s.planches) for (const k in p.cases) if (typeof p.cases[k] === "object") { if (p.cases[k].p) p.cases[k] = p.cases[k].p; else delete p.cases[k]; }
     memo();
-    S = { climat: s.climat ?? "par", planches: s.planches };
+    S = { climat: s.climat ?? "par", planches: s.planches, recoltes: Array.isArray(s.recoltes) ? s.recoltes : [] };
     rendre(); $("#reglages").close(); info("Potager chargé ✔");
   } catch { info("Ce fichier n'est pas une sauvegarde de potager."); }
   e.target.value = "";
 };
 $("#btnReset").onclick = async () => {
-  if (!(await demander("Effacer tout le potager ?"))) return;
+  if (!(await demander("Effacer tout le plan du potager ? (le carnet de récolte est gardé)"))) return;
   memo();
-  S = { climat: S.climat, planches: [{ id: uid(), nom: "Planche 1", cols: 8, rows: 2, cases: {} }] };
+  S = { climat: S.climat, recoltes: S.recoltes || [], planches: [{ id: uid(), nom: "Planche 1", cols: 8, rows: 2, cases: {} }] };
   rendre(); $("#reglages").close();
 };
 
 /* ---------- Potager d'exemple : le vider ou le garder ---------- */
 $("#btnVider").onclick = () => {
   memo();
-  S = { climat: S.climat, planches: [{ id: uid(), nom: "Planche 1", cols: 8, rows: 2, cases: {} }] };
+  S = { climat: S.climat, recoltes: S.recoltes || [], planches: [{ id: uid(), nom: "Planche 1", cols: 8, rows: 2, cases: {} }] };
   rendre(); info("Potager vidé. « Annuler » en haut pour retrouver l'exemple.");
 };
 $("#btnGarder").onclick = () => { delete S.exemple; rendre(); };
@@ -461,6 +592,7 @@ $("#btnRevoirAide").onclick = () => {
 };
 
 rendre();
-majFondu();
+// Sur téléphone, on ouvre directement sur « Au jardin ».
+document.querySelector(`.onglet[data-v="${mobile.matches ? "aujardin" : "plan"}"]`).click();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 }

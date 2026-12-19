@@ -31,7 +31,7 @@ Ne pas l'ajouter, même si c'est rapide à coder :
 
 À reprendre **une par une**, seulement si l'usage le demande :
 
-1. **Mode « Au jardin »** (choisi par l'utilisateur le 2026-12-19) : écran ouvert en un geste au potager, téléphone en main.
+1. **Mode « Au jardin »** (choisi par l'utilisateur le 2026-12-19, **fait**) : écran ouvert en un geste au potager, téléphone en main.
    - « Cette semaine » : quoi semer, planter, récolter maintenant dans son climat, même sans plan dessiné ; un toucher sur un légume dit s'il est encore temps.
    - Carnet de récolte en deux touches (légume, puis quantité) : kilos de la saison et économies cumulées, face aux récoltes estimées.
 2. Rotation sur plusieurs années (alerte si la même famille revient sur la même planche).
