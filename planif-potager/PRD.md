@@ -1,0 +1,46 @@
+# Planif'Potager — cahier des charges (PRD)
+
+> Problème à résoudre : **voir d'un coup d'œil ce que mon potager va donner cette saison** (quoi planter où, quand semer, combien récolter), sans compte, sans réglage, sur téléphone comme sur ordinateur.
+
+Test appliqué à chaque fonctionnalité : *« si je la retire, l'app résout-elle encore le problème ? »* Si oui, elle sort de la V1.
+
+## V1 — 5 fonctionnalités, pas une de plus
+
+| # | Fonctionnalité | État |
+|---|---|---|
+| 1 | **Plan visuel** : planches en cases de 50 × 50 cm, on peint les cultures (36 légumes en photo) | fait |
+| 2 | **Calendrier selon le climat** : semis, plantation, récolte, recalés sur 9 climats français (gel de printemps et d'automne, été chaud, hiver rude, abri conseillé) | fait |
+| 3 | **Récoltes estimées** : kg, valeur en € et m² cultivés, total et mois par mois | fait |
+| 4 | **Alertes de voisinage** : cultures ennemies côte à côte signalées, amis et ennemis dans la fiche | fait |
+| 5 | **Données à soi** : enregistrement automatique dans le navigateur, sauvegarde et chargement d'un fichier, fonctionne hors-ligne (PWA) | fait |
+
+## Hors cadre — volontairement repoussé
+
+Ne pas l'ajouter, même si c'est rapide à coder :
+
+- comptes utilisateurs, synchronisation entre appareils, base de données en ligne ;
+- météo en temps réel, notifications et rappels ;
+- journal des récoltes réelles, photos de son propre jardin ;
+- partage social, commentaires, marketplace de graines ;
+- ajout de variétés précises (on reste au niveau « tomate », « carotte ») ;
+- application native iOS ou Android.
+
+## V2 — une fois la V1 en ligne et utilisée
+
+À reprendre **une par une**, seulement si l'usage le demande :
+
+1. Rotation sur plusieurs années (alerte si la même famille revient sur la même planche).
+2. Récoltes réelles saisies face aux récoltes estimées.
+3. Impression ou export image du plan.
+4. Cultures personnalisées (nom, photo, dates, rendement).
+
+## Stack
+
+| Besoin | Choix | Pourquoi |
+|---|---|---|
+| Code | HTML, CSS, JavaScript sans build ni dépendance | rien à installer, rien à casser |
+| Données | `localStorage` du navigateur (clé `planif-potager-v2`) | pas de compte, 0 € ; Supabase inutile tant qu'il n'y a pas de comptes (hors cadre) |
+| Sauvegarde du code | Git + GitHub (ce dépôt) | points de sauvegarde, retour arrière |
+| Aperçu avant validation | artifact Claude de l'app, mis à jour à chaque étape | équivalent du lien de preview |
+| Mise en ligne | Hostinger (hébergement déjà payé) ; GitHub Pages en secours | 0 € de plus ; Netlify non nécessaire |
+| Photos | WebP 192 px dans `img/`, sources libres créditées dans `credits.js` | légères, légales |

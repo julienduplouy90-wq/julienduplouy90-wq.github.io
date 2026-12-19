@@ -1,0 +1,12 @@
+{
+  "name": "Planif'Potager",
+  "short_name": "Potager",
+  "description": "Plan, calendrier et récoltes estimées de mon potager",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3ea",
+  "theme_color": "#2f5d3a",
+  "lang": "fr",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
