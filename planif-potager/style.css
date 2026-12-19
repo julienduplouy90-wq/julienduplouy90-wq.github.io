@@ -125,6 +125,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 6
 .axe { position: relative; height: 44px; display: grid; grid-template-columns: repeat(12, 1fr); background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 12 - 1px), var(--ligne) calc(100% / 12 - 1px) calc(100% / 12)); }
 .tete .axe { height: 26px; background: none; }
 .axe em { font-style: normal; font-size: 13px; color: var(--gris); text-align: center; }
+.axe em .c { display: none; }
 .axe i { position: absolute; height: 8px; border-radius: 4px; }
 .axe i.sem { top: 8px; } .axe i.pla { top: 18px; } .axe i.rec { top: 28px; }
 .axe b { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--tomate); border-radius: 2px; }
@@ -188,8 +189,11 @@ dialog::backdrop { background: rgba(20,40,25,.4); }
   .carte { padding: 16px; }
   .aide { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; font-size: 14px; }
   .sur-mobile { display: inline; }
-  .ligne { grid-template-columns: 130px 1fr; }
-  .ligne > span { font-size: 13px; gap: 6px; }
+  .ligne { grid-template-columns: 104px 1fr; min-width: 0; }
+  .ligne > span { font-size: 12.5px; gap: 5px; line-height: 1.2; }
+  .frise span i:has(img) { width: 30px; height: 30px; }
+  .axe em .l { display: none; }
+  .axe em .c { display: inline; }
   .graph { height: 200px; }
   .toast { bottom: 200px; }
 }

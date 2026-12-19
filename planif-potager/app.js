@@ -239,7 +239,7 @@ function rendreCalendrier(B) {
   const now = new Date(), pos = ((now.getMonth() + (now.getDate() - 1) / 31) / 12) * 100;
   const bar = (k, segs) => segs.map(([a, b]) => `<i class="${k}" style="left:${(a / 12) * 100}%;width:${((b - a) / 12) * 100}%"></i>`).join("");
   const lignes = [...B.lignes].sort((a, b) => a.c.nom.localeCompare(b.c.nom));
-  $("#frise").innerHTML = `<div class="ligne tete"><span></span><div class="axe">${MOIS.map((x) => `<em>${x}</em>`).join("")}</div></div>` +
+  $("#frise").innerHTML = `<div class="ligne tete"><span></span><div class="axe">${MOIS.map((x) => `<em><span class="l">${x}</span><span class="c">${x[0]}</span></em>`).join("")}</div></div>` +
     (lignes.length ? lignes.map(({ c }) => `<div class="ligne"><span><i style="--c:${c.c}">${ico(c)}</i>${esc(c.nom)}</span><div class="axe">${bar("sem", cal(c).sem)}${bar("pla", cal(c).pla)}${bar("rec", cal(c).rec)}<b style="left:${pos}%"></b></div></div>`).join("")
       : '<p class="note">Placez des légumes sur le plan pour voir leur calendrier.</p>');
 }
