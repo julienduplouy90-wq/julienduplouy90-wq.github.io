@@ -1,17 +1,16 @@
 # Script : vidéo longue « dépression », l'histoire de Plume
 
-**Statut : validé par Julien le 21/12/2026, vidéo produite.**
-Durée : **11:12**, mesurée avec la vraie voix (Vivienne, vitesse +4 %, contre +12 % dans les Shorts, pour laisser respirer l'histoire). Plume est un personnage inventé.
+**Statut : validé par Julien le 21/12/2026, vidéo produite. Annonce Callyope retirée de la vidéo le même jour, à sa demande : elle est seulement en description et en commentaire épinglé.**
+Durée : **10:25**, mesurée avec la vraie voix (Vivienne, vitesse +4 %, contre +12 % dans les Shorts, pour laisser respirer l'histoire). Plume est un personnage inventé.
 
 | Début | Chapitre | Durée |
 |---|---|---|
 | 0:00 | Accroche (sans titre) | 25 s |
-| 0:25 | Acte 1 · « Ça va passer » | 165 s |
-| 3:10 | Annonce · Callyope | 51 s |
-| 4:01 | Acte 2 · « Le fond » | 147 s |
-| 6:29 | Acte 3 · « Le premier pas » | 181 s |
-| 9:30 | Acte 4 · « Après » | 72 s |
-| 10:42 | Fin | 30 s |
+| 0:25 | Acte 1 · « Ça va passer » | 162 s |
+| 3:07 | Acte 2 · « Le fond » | 147 s |
+| 5:35 | Acte 3 · « Le premier pas » | 181 s |
+| 8:36 | Acte 4 · « Après » | 72 s |
+| 9:49 | Fin | 36 s |
 
 **Ce qui tient l'histoire :**
 - **La batterie** : 92 % en mars, 1 % en novembre, 70 % un an après. Elle ne remonte jamais à 100 %.
@@ -34,7 +33,7 @@ Durée : **11:12**, mesurée avec la vraie voix (Vivienne, vitesse +4 %, contre 
 | 0:20 | Lui non plus. *[silence 1,0 s]* | Retour sur le visage, petite bouche plate. L'écran du téléphone s'éteint. |
 | 0:22 | Pour comprendre, il faut revenir huit mois en arrière. | Les feuilles du calendrier remontent : novembre → mars. La batterie se remplit à l'envers. |
 
-## 0:25–3:10 · Acte 1 · « Ça va passer »
+## 0:25–3:07 · Acte 1 · « Ça va passer »
 
 **Son :** Musique 1, douce : piano électrique, majeur, 72 bpm.
 
@@ -72,25 +71,9 @@ Durée : **11:12**, mesurée avec la vraie voix (Vivienne, vitesse +4 %, contre 
 | 2:51 | En juin, sa sœur l'appelle : « Alors, quoi de neuf ? » | Deux Plume, un fil de téléphone entre eux. |
 | 2:55 | Il a envie de tout dire. Il ouvre la bouche. Et il ne trouve pas les mots. | Boule de nœuds dans sa bulle. La bouche s'ouvre, se referme. |
 | 3:00 | Alors il répond : « Rien. Je suis juste fatigué. » | Bulle écrite lettre par lettre. |
-| 3:04 | C'est à cause de cette phrase que tout a basculé. Je te montre pourquoi dans une minute. | BOUCLE. La phrase se fissure au milieu de la page. |
+| 3:04 | C'est à cause de cette phrase que tout a basculé. | BOUCLE. La phrase se fissure au milieu de la page. |
 
-## 3:10–4:01 · Annonce · Callyope
-
-**Son :** Musique 1, à peine plus claire. Bandeau « Collaboration rémunérée avec Callyope » visible pendant TOUTE l'annonce.
-
-| Début | Voix | À l'écran |
-|---|---|---|
-| 3:10 | Plume, à ce moment-là, ne savait pas comment parler de ce qu'il vivait. | Plume devant sa boule de nœuds (même plan qu'avant : pas de coupure). |
-| 3:14 | C'est justement pour ça qu'il faut que je te parle de Callyope, qui soutient cette vidéo. C'est une collaboration rémunérée. | Un bout du fil se démêle et dessine le nom « Callyope ». Le bandeau se pose. |
-| 3:21 | Callyope développe une application pour améliorer le suivi en psychiatrie, et cherche des personnes concernées pour la tester. | Téléphone + appli (composants du Short Callyope) → tampon « testeurs recherchés ». |
-| 3:27 | Tu as entre dix-huit et soixante-cinq ans, tu parles français, et tu vis avec une dépression, une schizophrénie ou un trouble bipolaire ? | « 18 → 65 ans », bulle « bonjour ! », puis 3 icônes : nuage, nœud, vague. |
-| 3:35 | Le test dure vingt minutes, en visio, du 4 au 9 janvier. Tu découvres l'application, et tu dis ce qui est clair, et ce qui ne l'est pas. | Horloge « 20 min » → calendrier « 4 → 9 janvier » → ✓ / ✗. |
-| 3:43 | Tu reçois une carte-cadeau de cinquante euros. C'est volontaire, et tu peux arrêter à tout moment. | Carte « 50 € » → case « volontaire » cochée → bouton stop. |
-| 3:50 | L'application ne remplace pas ton médecin, ni ton psy. | Appli, médecin et psy côte à côte ; médecin et psy soulignés. |
-| 3:53 | Le lien est dans la description, et en commentaire épinglé. Tu laisses ton e-mail, et l'équipe te recontacte. | Carte plein écran : form.hopestage.com/et64p3. |
-| 4:00 | Revenons à Plume. | La page tourne, bandeau retiré. |
-
-## 4:01–6:29 · Acte 2 · « Le fond »
+## 3:07–5:35 · Acte 2 · « Le fond »
 
 **Son :** Musique 2, lourde : nappe grave et piano rare, mineur, 60 bpm. Coupée au repas de famille.
 
@@ -98,33 +81,33 @@ Durée : **11:12**, mesurée avec la vraie voix (Vivienne, vitesse +4 %, contre 
 
 | Début | Voix | À l'écran |
 |---|---|---|
-| 4:04 | « Je suis juste fatigué. » Le problème de cette phrase, c'est qu'elle ferme la porte. | La phrase fissurée devient une porte, qui se ferme. |
-| 4:09 | Sa sœur n'insiste pas. Et Plume finit par y croire. | La sœur raccroche, rassurée. Plume range la phrase dans sa poche. Batterie : 25 %. |
-| 4:13 | En juillet, le brouillard arrive. | Calendrier → juillet. Un gribouillis gris entoure sa tête. |
-| 4:15 | Il relit trois fois le même mail. Au supermarché, il reste dix minutes devant les pâtes, sans réussir à choisir. | Mail relu, compteur 1-2-3 → rayon de pâtes immense, Plume minuscule. |
-| 4:22 | Il se dit qu'il devient bête. C'est faux : la dépression touche aussi la concentration, la mémoire et les décisions. | « bête » barré → 3 icônes s'embrument : cible, tiroir, panneau. |
-| 4:30 | En août, ses amis partent à la mer. Plume répond : « Pas cette fois. » | Voiture d'amis qui s'éloigne, bulle « pas cette fois ». |
-| 4:34 | Puis « pas cette fois » devient tous les week-ends. Et un piège se referme. | BOUCLE. La bulle se recopie sur chaque samedi du calendrier. |
-| 4:39 | Moins il voit de monde, moins il vit de bons moments. Moins il vit de bons moments, moins il a d'énergie. Et moins il a d'énergie, moins il voit de monde. | Le cercle se trace en 3 flèches, une par phrase, Plume au centre. |
-| 4:48 | De l'intérieur, on croit se reposer. En réalité, la batterie ne se recharge plus. | Plume sous la couette ; le câble pend, débranché. 12 %. |
-| 4:54 | En septembre, à un repas de famille, il essaie d'en parler : « J'ai pas trop le moral. » | Grande table vue de face, petite bulle de Plume. |
-| 4:59 | On lui répond : « Secoue-toi ! » « Y a pire, tu sais. » « T'as tout pour être heureux. » | Trois grosses bulles tombent sur la sienne et l'écrasent. |
-| 5:05 | Personne n'est méchant autour de cette table. Mais Plume, lui, entend une seule chose : « C'est ta faute. » *[silence 1,4 s]* | Les 3 bulles se fondent en « c'est ta faute ». Gros plan. SILENCE, musique coupée. |
-| 5:13 | Alors, il faut que je te montre ce qui se passe vraiment dans sa tête. | BOUCLE. Zoom lent dans la tête → un cerveau se dessine. |
-| 5:17 | Quand le stress dure des mois, le système d'alarme du corps se dérègle. Il peut rester allumé, même sans danger. | Alarme rouge allumée, pièce vide autour, horloge qui tourne. |
-| 5:24 | Dans l'hippocampe, une zone importante pour la mémoire, les neurones s'adaptent moins bien. | Zone du cerveau entourée ; branches de neurones qui s'effacent. |
-| 5:29 | Et les circuits qui donnent envie de faire les choses répondent moins. On appuie sur l'interrupteur, et la lampe s'allume à peine. | Interrupteur → ampoule très faible, guitare dans l'ombre. |
-| 5:36 | Il n'y a jamais une seule cause : les gènes, le stress, l'histoire de chacun, tout se mélange. Et la recherche continue. | Trois fils de couleurs d'encre s'entremêlent. |
-| 5:44 | Mais ce n'est pas un manque de volonté. Dire à Plume de se secouer, c'est demander à un téléphone à deux pour cent de faire un effort. | Un téléphone à 2 % ; une main le secoue ; toujours 2 %. |
-| 5:52 | En octobre, une petite voix s'installe. « Tu es nul. Tu déranges tout le monde. » | Ombre de Plume derrière lui, qui chuchote. |
-| 5:58 | Cette voix ment. Mais quand on est dedans, elle a exactement la même voix que nous. | L'ombre et Plume parlent avec la même bouche. |
-| 6:03 | Parfois, des idées noires s'y ajoutent : dans ce cas, on appelle le 3114, c'est gratuit, jour et nuit. | Page calme et vide, carte « 3114 · gratuit · 24h/24 », 5 s. Aucune autre image. |
-| 6:11 | Et nous voilà en novembre. Quinze heures. Les volets fermés. | Même plan que l'accroche, trait pour trait. Batterie : 1 %. |
-| 6:16 | Le téléphone vibre. « Ça va ? » | Le téléphone s'allume. |
-| 6:19 | Cette fois, Plume ne répond pas. Il retourne le téléphone, et il ferme les yeux. *[silence 1,0 s]* | Suite de l'accroche : téléphone retourné, noir presque complet. |
-| 6:25 | Ce qu'il ne sait pas, c'est que ce silence va tout changer. | BOUCLE. Un fin rai de lumière sous la porte. |
+| 3:10 | « Je suis juste fatigué. » Le problème de cette phrase, c'est qu'elle ferme la porte. | La phrase fissurée devient une porte, qui se ferme. |
+| 3:15 | Sa sœur n'insiste pas. Et Plume finit par y croire. | La sœur raccroche, rassurée. Plume range la phrase dans sa poche. Batterie : 25 %. |
+| 3:19 | En juillet, le brouillard arrive. | Calendrier → juillet. Un gribouillis gris entoure sa tête. |
+| 3:21 | Il relit trois fois le même mail. Au supermarché, il reste dix minutes devant les pâtes, sans réussir à choisir. | Mail relu, compteur 1-2-3 → rayon de pâtes immense, Plume minuscule. |
+| 3:28 | Il se dit qu'il devient bête. C'est faux : la dépression touche aussi la concentration, la mémoire et les décisions. | « bête » barré → 3 icônes s'embrument : cible, tiroir, panneau. |
+| 3:36 | En août, ses amis partent à la mer. Plume répond : « Pas cette fois. » | Voiture d'amis qui s'éloigne, bulle « pas cette fois ». |
+| 3:40 | Puis « pas cette fois » devient tous les week-ends. Et un piège se referme. | BOUCLE. La bulle se recopie sur chaque samedi du calendrier. |
+| 3:45 | Moins il voit de monde, moins il vit de bons moments. Moins il vit de bons moments, moins il a d'énergie. Et moins il a d'énergie, moins il voit de monde. | Le cercle se trace en 3 flèches, une par phrase, Plume au centre. |
+| 3:54 | De l'intérieur, on croit se reposer. En réalité, la batterie ne se recharge plus. | Plume sous la couette ; le câble pend, débranché. 12 %. |
+| 4:00 | En septembre, à un repas de famille, il essaie d'en parler : « J'ai pas trop le moral. » | Grande table vue de face, petite bulle de Plume. |
+| 4:05 | On lui répond : « Secoue-toi ! » « Y a pire, tu sais. » « T'as tout pour être heureux. » | Trois grosses bulles tombent sur la sienne et l'écrasent. |
+| 4:11 | Personne n'est méchant autour de cette table. Mais Plume, lui, entend une seule chose : « C'est ta faute. » *[silence 1,4 s]* | Les 3 bulles se fondent en « c'est ta faute ». Gros plan. SILENCE, musique coupée. |
+| 4:19 | Alors, il faut que je te montre ce qui se passe vraiment dans sa tête. | BOUCLE. Zoom lent dans la tête → un cerveau se dessine. |
+| 4:23 | Quand le stress dure des mois, le système d'alarme du corps se dérègle. Il peut rester allumé, même sans danger. | Alarme rouge allumée, pièce vide autour, horloge qui tourne. |
+| 4:30 | Dans l'hippocampe, une zone importante pour la mémoire, les neurones s'adaptent moins bien. | Zone du cerveau entourée ; branches de neurones qui s'effacent. |
+| 4:35 | Et les circuits qui donnent envie de faire les choses répondent moins. On appuie sur l'interrupteur, et la lampe s'allume à peine. | Interrupteur → ampoule très faible, guitare dans l'ombre. |
+| 4:42 | Il n'y a jamais une seule cause : les gènes, le stress, l'histoire de chacun, tout se mélange. Et la recherche continue. | Trois fils de couleurs d'encre s'entremêlent. |
+| 4:50 | Mais ce n'est pas un manque de volonté. Dire à Plume de se secouer, c'est demander à un téléphone à deux pour cent de faire un effort. | Un téléphone à 2 % ; une main le secoue ; toujours 2 %. |
+| 4:58 | En octobre, une petite voix s'installe. « Tu es nul. Tu déranges tout le monde. » | Ombre de Plume derrière lui, qui chuchote. |
+| 5:04 | Cette voix ment. Mais quand on est dedans, elle a exactement la même voix que nous. | L'ombre et Plume parlent avec la même bouche. |
+| 5:09 | Parfois, des idées noires s'y ajoutent : dans ce cas, on appelle le 3114, c'est gratuit, jour et nuit. | Page calme et vide, carte « 3114 · gratuit · 24h/24 », 5 s. Aucune autre image. |
+| 5:17 | Et nous voilà en novembre. Quinze heures. Les volets fermés. | Même plan que l'accroche, trait pour trait. Batterie : 1 %. |
+| 5:22 | Le téléphone vibre. « Ça va ? » | Le téléphone s'allume. |
+| 5:25 | Cette fois, Plume ne répond pas. Il retourne le téléphone, et il ferme les yeux. *[silence 1,0 s]* | Suite de l'accroche : téléphone retourné, noir presque complet. |
+| 5:31 | Ce qu'il ne sait pas, c'est que ce silence va tout changer. | BOUCLE. Un fin rai de lumière sous la porte. |
 
-## 6:29–9:30 · Acte 3 · « Le premier pas »
+## 5:35–8:36 · Acte 3 · « Le premier pas »
 
 **Son :** Musique 3 : reprise du thème 1, guitare feutrée, 76 bpm, qui s'ouvre peu à peu. Coupée sur « et vraiment, ça va ? ».
 
@@ -132,41 +115,41 @@ Durée : **11:12**, mesurée avec la vraie voix (Vivienne, vitesse +4 %, contre 
 
 | Début | Voix | À l'écran |
 |---|---|---|
-| 6:31 | Parce que d'habitude, Sam reçoit toujours la même réponse, en moins d'une minute : « Super, et toi ? » | Côté Sam : la conversation, dix fois « super, et toi ? ». |
-| 6:37 | Ce jour-là, rien. Le lendemain, rien. | « Vu à 15:00 ». Jour, nuit, jour par la fenêtre de Sam. |
-| 6:41 | Alors Sam vient sonner à la porte. | Sonnette. La porte s'ouvre, lumière chaude (le seul jaune du film). |
-| 6:43 | « Ça va ? » « Oui, oui. Juste fatigué. » | Le masque souriant, remis de travers. |
-| 6:48 | Sam aurait pu repartir. Mais il s'assoit, et il pose la question une deuxième fois. | Un pas vers la sortie… puis Sam s'assoit à côté de lui. |
-| 6:53 | « Et vraiment… ça va ? » *[silence 2,2 s]* | Gros plan sur Plume. SILENCE long. Le masque glisse. |
-| 6:57 | « Non. » *[silence 1,6 s]* | Le mot seul, écrit petit, au centre de la page. |
-| 6:59 | Un seul mot. Et c'est la première fois, en huit mois, que Plume le dit. | La boule de nœuds lâche un premier fil. Batterie : 1 → 2 %. |
-| 7:04 | Sam ne fait pas la morale. Il dit juste : « Je suis là. On appelle un médecin ensemble ? » | Deux silhouettes côte à côte, un téléphone entre elles. |
-| 7:11 | Si tu penses à quelqu'un, là, maintenant, retiens ça : demande deux fois. | Plein écran : « demande deux fois », souligné. |
-| 7:16 | Quelques jours plus tard, Plume est dans la salle d'attente. Il a failli annuler quatre fois. | Salle d'attente, « annuler ? » barré quatre fois. |
-| 7:22 | Il se croit seul. Pourtant, la dépression touche près d'une personne sur cinq au cours de sa vie. | Cinq chaises se remplissent, une personne sur cinq se colore. |
-| 7:28 | Le médecin l'écoute. Il l'interroge sur son sommeil, son énergie, ses envies, et vérifie que la fatigue n'a pas une autre cause. | Le docteur note : lune, batterie, guitare, prise de sang. |
-| 7:36 | Et il met un nom dessus : un épisode dépressif. | Les mots s'écrivent sur l'ordonnance, sans rouge. |
-| 7:39 | Plume pleure. Pas de peur, de soulagement. Ça a un nom. Et ça se soigne. *[silence 1,1 s]* | Une larme, puis les épaules descendent. Gros plan, respiration. |
-| 7:47 | Comment ? Ça dépend de chacun, et ça se décide avec ton médecin. | Trois chemins se dessinent sur la page. |
-| 7:52 | La psychothérapie fait partie des traitements recommandés. Elle aide à repérer les pensées qui enferment, et à sortir du cercle. | Deux fauteuils → le cercle de l'acte 2 revient et s'ouvre. |
-| 7:59 | Quand la dépression est plus forte, le médecin peut proposer un antidépresseur. | Boîte et cachets, horloge calme. |
-| 8:03 | Il agit souvent au bout de deux à quatre semaines, on le garde plusieurs mois après l'amélioration, et on ne l'arrête jamais seul, d'un coup. | Frise : « 2 à 4 semaines » → « plusieurs mois » → arrêt net barré. |
-| 8:11 | Pour Plume, ce sera d'abord un psychologue. Et il existe une aide que beaucoup de gens ne connaissent pas : Mon soutien psy. | BOUCLE courte. Une carte retournée, puis « Mon soutien psy ». |
-| 8:18 | Jusqu'à douze séances par an, à cinquante euros, remboursées à soixante pour cent, et le reste par la plupart des mutuelles. | 12 cases → « 50 € » → jauge 60 % + 40 %. |
-| 8:24 | Tu peux même prendre rendez-vous directement, sans passer par un médecin. | Flèche directe de Plume vers le psychologue. |
-| 8:28 | C'est prévu pour les formes légères à modérées. Si c'est plus sévère, on t'oriente vers un psychiatre. | Curseur léger → modéré → sévère, flèche « psychiatre ». |
-| 8:35 | Et de sa première séance, Plume ressort avec une mission ridicule : marcher cinq minutes. | Petit papier : « marcher 5 min ». Regard perplexe. |
-| 8:40 | Il n'en a aucune envie. Et c'est ça, le secret : dans la dépression, l'envie vient souvent après l'action, pas avant. | « envie → action » s'inverse en « action → envie ». |
-| 8:47 | Alors il marche jusqu'à la boulangerie. Puis jusqu'au parc. Il se lève à heure fixe. Il rappelle sa sœur. | Quatre plans courts, le trajet s'allonge sur une carte. |
-| 8:56 | Cinq pour cent. Douze pour cent. Vingt pour cent. | La batterie se recharge barre par barre. |
-| 9:00 | Et en janvier, tout s'effondre. *[silence 1,0 s]* | BOUCLE. Chute à 6 %. Musique coupée. |
-| 9:03 | Trois jours au lit. La petite voix revient : « Tu vois ? Ça ne marche pas. » | L'ombre se rassoit au bord du lit. |
-| 9:09 | C'est le dernier piège : croire qu'une mauvaise semaine efface tout. | Une gomme s'approche de la courbe… |
-| 9:13 | Aller mieux, ce n'est pas une ligne droite. Ça monte, ça redescend, et ça remonte. | …et la courbe continue : le creux est petit dans une pente qui monte. |
-| 9:19 | Une rechute peut arriver, même longtemps après. Ce n'est pas un échec, et ça se soigne aussi. | « échec » barré, main tendue du psychologue. |
-| 9:25 | Et cette fois, Plume n'attend pas huit mois. Il en parle au bout de trois jours. | « 8 mois » barré → « 3 jours ». Batterie : 15 %, et ça remonte. |
+| 5:37 | Parce que d'habitude, Sam reçoit toujours la même réponse, en moins d'une minute : « Super, et toi ? » | Côté Sam : la conversation, dix fois « super, et toi ? ». |
+| 5:43 | Ce jour-là, rien. Le lendemain, rien. | « Vu à 15:00 ». Jour, nuit, jour par la fenêtre de Sam. |
+| 5:47 | Alors Sam vient sonner à la porte. | Sonnette. La porte s'ouvre, lumière chaude (le seul jaune du film). |
+| 5:49 | « Ça va ? » « Oui, oui. Juste fatigué. » | Le masque souriant, remis de travers. |
+| 5:54 | Sam aurait pu repartir. Mais il s'assoit, et il pose la question une deuxième fois. | Un pas vers la sortie… puis Sam s'assoit à côté de lui. |
+| 5:59 | « Et vraiment… ça va ? » *[silence 2,2 s]* | Gros plan sur Plume. SILENCE long. Le masque glisse. |
+| 6:03 | « Non. » *[silence 1,6 s]* | Le mot seul, écrit petit, au centre de la page. |
+| 6:05 | Un seul mot. Et c'est la première fois, en huit mois, que Plume le dit. | La boule de nœuds lâche un premier fil. Batterie : 1 → 2 %. |
+| 6:10 | Sam ne fait pas la morale. Il dit juste : « Je suis là. On appelle un médecin ensemble ? » | Deux silhouettes côte à côte, un téléphone entre elles. |
+| 6:17 | Si tu penses à quelqu'un, là, maintenant, retiens ça : demande deux fois. | Plein écran : « demande deux fois », souligné. |
+| 6:22 | Quelques jours plus tard, Plume est dans la salle d'attente. Il a failli annuler quatre fois. | Salle d'attente, « annuler ? » barré quatre fois. |
+| 6:28 | Il se croit seul. Pourtant, la dépression touche près d'une personne sur cinq au cours de sa vie. | Cinq chaises se remplissent, une personne sur cinq se colore. |
+| 6:34 | Le médecin l'écoute. Il l'interroge sur son sommeil, son énergie, ses envies, et vérifie que la fatigue n'a pas une autre cause. | Le docteur note : lune, batterie, guitare, prise de sang. |
+| 6:42 | Et il met un nom dessus : un épisode dépressif. | Les mots s'écrivent sur l'ordonnance, sans rouge. |
+| 6:45 | Plume pleure. Pas de peur, de soulagement. Ça a un nom. Et ça se soigne. *[silence 1,1 s]* | Une larme, puis les épaules descendent. Gros plan, respiration. |
+| 6:53 | Comment ? Ça dépend de chacun, et ça se décide avec ton médecin. | Trois chemins se dessinent sur la page. |
+| 6:58 | La psychothérapie fait partie des traitements recommandés. Elle aide à repérer les pensées qui enferment, et à sortir du cercle. | Deux fauteuils → le cercle de l'acte 2 revient et s'ouvre. |
+| 7:05 | Quand la dépression est plus forte, le médecin peut proposer un antidépresseur. | Boîte et cachets, horloge calme. |
+| 7:09 | Il agit souvent au bout de deux à quatre semaines, on le garde plusieurs mois après l'amélioration, et on ne l'arrête jamais seul, d'un coup. | Frise : « 2 à 4 semaines » → « plusieurs mois » → arrêt net barré. |
+| 7:17 | Pour Plume, ce sera d'abord un psychologue. Et il existe une aide que beaucoup de gens ne connaissent pas : Mon soutien psy. | BOUCLE courte. Une carte retournée, puis « Mon soutien psy ». |
+| 7:24 | Jusqu'à douze séances par an, à cinquante euros, remboursées à soixante pour cent, et le reste par la plupart des mutuelles. | 12 cases → « 50 € » → jauge 60 % + 40 %. |
+| 7:30 | Tu peux même prendre rendez-vous directement, sans passer par un médecin. | Flèche directe de Plume vers le psychologue. |
+| 7:34 | C'est prévu pour les formes légères à modérées. Si c'est plus sévère, on t'oriente vers un psychiatre. | Curseur léger → modéré → sévère, flèche « psychiatre ». |
+| 7:41 | Et de sa première séance, Plume ressort avec une mission ridicule : marcher cinq minutes. | Petit papier : « marcher 5 min ». Regard perplexe. |
+| 7:46 | Il n'en a aucune envie. Et c'est ça, le secret : dans la dépression, l'envie vient souvent après l'action, pas avant. | « envie → action » s'inverse en « action → envie ». |
+| 7:53 | Alors il marche jusqu'à la boulangerie. Puis jusqu'au parc. Il se lève à heure fixe. Il rappelle sa sœur. | Quatre plans courts, le trajet s'allonge sur une carte. |
+| 8:02 | Cinq pour cent. Douze pour cent. Vingt pour cent. | La batterie se recharge barre par barre. |
+| 8:06 | Et en janvier, tout s'effondre. *[silence 1,0 s]* | BOUCLE. Chute à 6 %. Musique coupée. |
+| 8:09 | Trois jours au lit. La petite voix revient : « Tu vois ? Ça ne marche pas. » | L'ombre se rassoit au bord du lit. |
+| 8:15 | C'est le dernier piège : croire qu'une mauvaise semaine efface tout. | Une gomme s'approche de la courbe… |
+| 8:19 | Aller mieux, ce n'est pas une ligne droite. Ça monte, ça redescend, et ça remonte. | …et la courbe continue : le creux est petit dans une pente qui monte. |
+| 8:25 | Une rechute peut arriver, même longtemps après. Ce n'est pas un échec, et ça se soigne aussi. | « échec » barré, main tendue du psychologue. |
+| 8:31 | Et cette fois, Plume n'attend pas huit mois. Il en parle au bout de trois jours. | « 8 mois » barré → « 3 jours ». Batterie : 15 %, et ça remonte. |
 
-## 9:30–10:42 · Acte 4 · « Après »
+## 8:36–9:48 · Acte 4 · « Après »
 
 **Son :** Musique 4, lumineuse : thème 1 complet, majeur, 84 bpm, avec les trois notes de guitare de l'acte 1.
 
@@ -174,31 +157,31 @@ Durée : **11:12**, mesurée avec la vraie voix (Vivienne, vitesse +4 %, contre 
 
 | Début | Voix | À l'écran |
 |---|---|---|
-| 9:32 | Mars. Un an après. | Calendrier → mars. Même plan que l'ouverture de l'acte 1. |
-| 9:35 | Plume n'est pas guéri par magie. Sa batterie n'est pas à cent pour cent. Elle est à soixante-dix. Certains jours, à quarante. | Batterie : 70 %, puis 40 %, puis 70 %. |
-| 9:44 | La différence, c'est que maintenant, il la regarde. | Plume se tourne enfin vers sa batterie (il ne l'avait jamais vue). |
-| 9:48 | Il connaît ses signes : le réveil à quatre heures, les messages sans réponse, la guitare qui prend la poussière. | Trois voyants : réveil, téléphone, guitare. |
-| 9:54 | Et quand un voyant s'allume, il n'attend plus. Il en parle. | Un voyant rouge → une bulle → le voyant s'éteint. |
-| 9:58 | À sa sœur, il a tout raconté. Elle a répondu : « Je croyais que t'étais juste fatigué. » *[silence 1,1 s]* | Même fil de téléphone qu'en juin, démêlé. Gros plan sur la sœur, puis sur lui. |
-| 10:05 | Et puis un dimanche, il est quinze heures. Plume est assis dans sa chambre. | Cadrage exact de l'accroche. |
-| 10:09 | La même chambre. La même heure. Mais les volets sont ouverts. | La lumière jaune entre par la fenêtre. |
-| 10:15 | Le téléphone vibre. « Ça va ? » | Même très gros plan. Le curseur clignote. |
-| 10:18 | Plume réfléchit. Et il écrit : « Moyen, aujourd'hui. Tu passes ? » *[silence 1,0 s]* | La réponse s'écrit lettre par lettre. |
-| 10:25 | C'est la réponse la plus courageuse qu'il ait jamais envoyée. | « envoyé ». Ses épaules descendent. |
-| 10:28 | En attendant Sam, il prend la guitare. Il souffle la poussière. Et il joue trois notes. *[silence 1,6 s]* | Mêmes trois notes qu'en avril : on les ENTEND, elles restent en l'air. |
-| 10:36 | Elles sont complètement fausses. Et il sourit. Pour de vrai. *[silence 1,8 s]* | Gros plan sur le vrai sourire, sans masque. Respiration. |
+| 8:38 | Mars. Un an après. | Calendrier → mars. Même plan que l'ouverture de l'acte 1. |
+| 8:41 | Plume n'est pas guéri par magie. Sa batterie n'est pas à cent pour cent. Elle est à soixante-dix. Certains jours, à quarante. | Batterie : 70 %, puis 40 %, puis 70 %. |
+| 8:50 | La différence, c'est que maintenant, il la regarde. | Plume se tourne enfin vers sa batterie (il ne l'avait jamais vue). |
+| 8:54 | Il connaît ses signes : le réveil à quatre heures, les messages sans réponse, la guitare qui prend la poussière. | Trois voyants : réveil, téléphone, guitare. |
+| 9:00 | Et quand un voyant s'allume, il n'attend plus. Il en parle. | Un voyant rouge → une bulle → le voyant s'éteint. |
+| 9:04 | À sa sœur, il a tout raconté. Elle a répondu : « Je croyais que t'étais juste fatigué. » *[silence 1,1 s]* | Même fil de téléphone qu'en juin, démêlé. Gros plan sur la sœur, puis sur lui. |
+| 9:11 | Et puis un dimanche, il est quinze heures. Plume est assis dans sa chambre. | Cadrage exact de l'accroche. |
+| 9:15 | La même chambre. La même heure. Mais les volets sont ouverts. | La lumière jaune entre par la fenêtre. |
+| 9:21 | Le téléphone vibre. « Ça va ? » | Même très gros plan. Le curseur clignote. |
+| 9:24 | Plume réfléchit. Et il écrit : « Moyen, aujourd'hui. Tu passes ? » *[silence 1,0 s]* | La réponse s'écrit lettre par lettre. |
+| 9:31 | C'est la réponse la plus courageuse qu'il ait jamais envoyée. | « envoyé ». Ses épaules descendent. |
+| 9:34 | En attendant Sam, il prend la guitare. Il souffle la poussière. Et il joue trois notes. *[silence 1,6 s]* | Mêmes trois notes qu'en avril : on les ENTEND, elles restent en l'air. |
+| 9:42 | Elles sont complètement fausses. Et il sourit. Pour de vrai. *[silence 1,8 s]* | Gros plan sur le vrai sourire, sans masque. Respiration. |
 
-## 10:42–11:12 · Fin
+## 9:49–10:25 · Fin
 
 **Son :** Fin de la musique 4, sur la note tenue.
 
 | Début | Voix | À l'écran |
 |---|---|---|
-| 10:42 | Si tu t'es reconnu dans Plume, ce n'est pas un hasard, et ce n'est pas une faiblesse. | Plume regarde le spectateur. |
-| 10:47 | Cette vidéo informe, elle ne pose pas de diagnostic. Parles-en à un médecin, ou à quelqu'un de confiance. | Carte « Parles-en à un médecin » + « Info, pas un diagnostic. » |
-| 10:54 | Et si c'est trop lourd aujourd'hui : le 3114, gratuit, jour et nuit. | « 3114 » en grand. |
-| 10:59 | Dis-moi en commentaire : quelle phrase t'a vraiment aidé, un jour où ça n'allait pas ? | Bulle vide qui attend une réponse. |
-| 11:04 | Et si quelqu'un t'est venu en tête pendant cette vidéo, écris-lui. Et demande deux fois. *[silence 3,0 s]* | « ça va ? » … « et vraiment, ça va ? ». Place libre pour l'écran de fin YouTube. |
+| 9:48 | Si tu t'es reconnu dans Plume, ce n'est pas un hasard, et ce n'est pas une faiblesse. | Plume regarde le spectateur. |
+| 9:53 | Cette vidéo informe, elle ne pose pas de diagnostic. Parles-en à un médecin, ou à quelqu'un de confiance. | Carte « Parles-en à un médecin » + « Info, pas un diagnostic. » |
+| 10:00 | Et si c'est trop lourd aujourd'hui : le 3114, gratuit, jour et nuit. | « 3114 » en grand. |
+| 10:05 | Dis-moi en commentaire : quelle phrase t'a vraiment aidé, un jour où ça n'allait pas ? | Bulle vide qui attend une réponse. |
+| 10:10 | Et si quelqu'un t'est venu en tête pendant cette vidéo, écris-lui. Et demande deux fois. *[silence 3,0 s]* | « ça va ? » … « et vraiment, ça va ? ». Place libre pour l'écran de fin YouTube. |
 
 ## Faits à l'appui
 

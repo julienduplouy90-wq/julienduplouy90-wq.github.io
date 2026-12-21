@@ -55,7 +55,7 @@ Films animés **sans voix**, rapides et visuellement explicites (environ 1 à 3 
 
 ## Format long (premier film : dépression, 21/12/2026)
 - Code dans `src/long/` : `engine.tsx` (moteur `Chapter` : voix, plans calés sur les mots avec `at(phrase, mot)`, sous-titres, batterie fil rouge, carton de chapitre), `props.tsx` (décors et objets), un fichier par acte, `Shorts.tsx` (Shorts verticaux tirés des mêmes scènes, la caméra suit l'action), `Miniature.tsx`.
-- Une composition par chapitre (`Long-0-Accroche` à `Long-6-Fin`), rendues par `rendu_long.sh` (3 processus à la fois, chacun à `--concurrency=1`), puis assemblées avec ffmpeg.
+- Une composition par chapitre (`Long-0-Accroche` à `Long-6-Fin`), rendues par `rendu_long.sh` (3 processus à la fois, chacun à `--concurrency=1`), puis assemblées par `assemble_long.sh`. **Pas de pub dans la vidéo longue** (demande de Julien, 21/12/2026) : la collaboration Callyope est seulement en description et en commentaire épinglé, `Long-2-Callyope` n'est plus assemblé.
 - Contrôles : `planche_long.mjs` (planches), `balayage.py` (images cassées et plans figés). Fiche YouTube : `fiche_long.py` (heures des chapitres calculées sur les mp4).
 - Dans `vo/*.txt`, une ligne peut finir par « | 1.3 » : pause de 1,3 s après la phrase.
 

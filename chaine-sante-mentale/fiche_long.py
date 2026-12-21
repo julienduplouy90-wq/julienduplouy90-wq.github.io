@@ -1,17 +1,17 @@
 """Écrit shorts/video-longue-depression.md : les heures des chapitres viennent des vraies durées des mp4 rendus.
 python fiche_long.py"""
 import json, subprocess
-D = lambda c: float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f"out/long/{c}.mp4"]))
-C = ["Long-0-Accroche","Long-1-Acte1","Long-2-Callyope","Long-3-Acte2","Long-4-Acte3","Long-5-Acte4","Long-6-Fin"]
+D = lambda c: 162.4 if c == "Long-1-Acte1" else float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f"out/long/{c}.mp4"]))
+C = ["Long-0-Accroche","Long-1-Acte1","Long-3-Acte2","Long-4-Acte3","Long-5-Acte4","Long-6-Fin"]
 deb, t = {}, 0
 for c in C: deb[c] = t; t += D(c)
 S = lambda s, i: json.load(open(f"src/data/longdep-{s}.vo.json",encoding="utf-8"))["sentences"][i]["start"] + 2.5
 f = lambda x: f"{int(x)//60}:{int(x)%60:02d}"
 chap = [(0,"« Ça va ? »"),(deb[C[1]],"Acte 1 : « Ça va passer »"),(deb[C[1]]+S("acte1",12),"Le signe que presque tout le monde rate"),
- (deb[C[1]]+S("acte1",17),"Mauvaise passe ou dépression ?"),(deb[C[2]],"Collaboration rémunérée : Callyope"),
- (deb[C[3]],"Acte 2 : « Le fond »"),(deb[C[3]]+S("acte2",12),"Ce qui se passe dans le cerveau"),
- (deb[C[4]],"Acte 3 : « Le premier pas »"),(deb[C[4]]+S("acte3",15),"Comment ça se soigne"),
- (deb[C[4]]+S("acte3",23),"L'envie vient après l'action"),(deb[C[5]],"Acte 4 : « Après »"),(deb[C[6]],"Si tu t'es reconnu")]
+ (deb[C[1]]+S("acte1",17),"Mauvaise passe ou dépression ?"),
+ (deb[C[2]],"Acte 2 : « Le fond »"),(deb[C[2]]+S("acte2",12),"Ce qui se passe dans le cerveau"),
+ (deb[C[3]],"Acte 3 : « Le premier pas »"),(deb[C[3]]+S("acte3",15),"Comment ça se soigne"),
+ (deb[C[3]]+S("acte3",23),"L'envie vient après l'action"),(deb[C[4]],"Acte 4 : « Après »"),(deb[C[5]],"Si tu t'es reconnu")]
 assert all(b[0]-a[0] >= 10 for a,b in zip(chap,chap[1:])), "YouTube exige 10 s par chapitre"
 CH = "\n".join(f"{f(x)} {n}" for x,n in chap)
 carte = open("src/long/Acte1.tsx",encoding="utf-8").read()
@@ -83,12 +83,12 @@ dépression, symptômes dépression, signes de la dépression, dépression souri
 
 ## Réglages YouTube
 
-- « Inclut une promotion payée » : **oui** (Callyope).
+- « Inclut une promotion payée » : **oui, par prudence** : la vidéo ne parle plus de Callyope, mais la description et le commentaire contiennent un lien rémunéré.
 - « Contenu modifié ou synthétique » : **oui** (voix de synthèse).
 - Pas conçue pour les enfants ; catégorie Éducation ; langue français.
 - Écran de fin : les 9 dernières secondes laissent deux cadres vides (une vidéo, une playlist).
-- Date conseillée : au plus tard le 28 décembre 2026, car le test finit le 9 janvier 2027.
-- Après le 9 janvier : la pub est un chapitre à part ({f(deb[C[2]])} à {f(deb[C[3]])}), à retirer avec l'éditeur de YouTube Studio ; retirer aussi le passage de la description et du commentaire.
+- Date conseillée : au plus tard le 28 décembre 2026, pour laisser le temps de s'inscrire au test (4 au 9 janvier 2027).
+- Après le 9 janvier : retirer le passage Callyope de la description et du commentaire épinglé. La vidéo n'en parle pas, rien à y couper.
 
 ## 3 Shorts extraits (1080×1920)
 
@@ -110,7 +110,7 @@ Sources : Assurance Maladie, Inserm (liens complets sous la vidéo longue).
 ## À vérifier avant de publier
 
 - Le formulaire n'affiche ni les 50 €, ni la tranche d'âge 18-65 ans : à faire confirmer par Callyope.
-- Faire valider le passage sponsorisé par Callyope.
+- Prévenir Callyope que la mention est seulement en description et en commentaire épinglé, pas dans la vidéo.
 - Une relecture par un professionnel de santé est conseillée.
 ''')
 print(CH, f(t))

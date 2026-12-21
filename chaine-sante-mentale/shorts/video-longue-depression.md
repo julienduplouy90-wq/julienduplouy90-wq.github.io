@@ -1,6 +1,6 @@
 # Vidéo longue « Plume : un an de dépression »
 
-Durée 11:19, 1920×1080, 30 i/s. Script : `shorts/script-video-longue-depression.md`. Code : `src/long/`.
+Durée 10:24, 1920×1080, 30 i/s. Script : `shorts/script-video-longue-depression.md`. Code : `src/long/`.
 Fichiers rendus (hors dépôt) : `livraison/video-longue-depression.mp4`, `livraison/miniature-long.png`, `livraison/short-long-*.mp4`.
 
 ## Titre (3 propositions « curiosité »)
@@ -21,14 +21,13 @@ Un an avec Plume, 29 ans : les premiers signes, ce qui se passe dans le cerveau,
 0:25 Acte 1 : « Ça va passer »
 1:24 Le signe que presque tout le monde rate
 1:50 Mauvaise passe ou dépression ?
-3:10 Collaboration rémunérée : Callyope
-4:02 Acte 2 : « Le fond »
-5:14 Ce qui se passe dans le cerveau
-6:29 Acte 3 : « Le premier pas »
-7:47 Comment ça se soigne
-8:35 L'envie vient après l'action
-9:31 Acte 4 : « Après »
-10:43 Si tu t'es reconnu
+3:07 Acte 2 : « Le fond »
+4:19 Ce qui se passe dans le cerveau
+5:35 Acte 3 : « Le premier pas »
+6:53 Comment ça se soigne
+7:41 L'envie vient après l'action
+8:36 Acte 4 : « Après »
+9:49 Si tu t'es reconnu
 
 🤝 COLLABORATION RÉMUNÉRÉE AVEC CALLYOPE
 Callyope développe une application pour améliorer le suivi en psychiatrie et cherche des personnes concernées pour la tester :
@@ -77,12 +76,12 @@ dépression, symptômes dépression, signes de la dépression, dépression souri
 
 ## Réglages YouTube
 
-- « Inclut une promotion payée » : **oui** (Callyope).
+- « Inclut une promotion payée » : **oui, par prudence** : la vidéo ne parle plus de Callyope, mais la description et le commentaire contiennent un lien rémunéré.
 - « Contenu modifié ou synthétique » : **oui** (voix de synthèse).
 - Pas conçue pour les enfants ; catégorie Éducation ; langue français.
 - Écran de fin : les 9 dernières secondes laissent deux cadres vides (une vidéo, une playlist).
-- Date conseillée : au plus tard le 28 décembre 2026, car le test finit le 9 janvier 2027.
-- Après le 9 janvier : la pub est un chapitre à part (3:10 à 4:02), à retirer avec l'éditeur de YouTube Studio ; retirer aussi le passage de la description et du commentaire.
+- Date conseillée : au plus tard le 28 décembre 2026, pour laisser le temps de s'inscrire au test (4 au 9 janvier 2027).
+- Après le 9 janvier : retirer le passage Callyope de la description et du commentaire épinglé. La vidéo n'en parle pas, rien à y couper.
 
 ## 3 Shorts extraits (1080×1920)
 
@@ -104,5 +103,5 @@ Sources : Assurance Maladie, Inserm (liens complets sous la vidéo longue).
 ## À vérifier avant de publier
 
 - Le formulaire n'affiche ni les 50 €, ni la tranche d'âge 18-65 ans : à faire confirmer par Callyope.
-- Faire valider le passage sponsorisé par Callyope.
+- Prévenir Callyope que la mention est seulement en description et en commentaire épinglé, pas dans la vidéo.
 - Une relecture par un professionnel de santé est conseillée.
