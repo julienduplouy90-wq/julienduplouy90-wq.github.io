@@ -1,0 +1,436 @@
+{
+ "duration": 24.428,
+ "sentences": [
+  {
+   "text": "Tu peux être en dépression sans te sentir triste.",
+   "start": 0.0,
+   "end": 2.403,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 0.04,
+     "end": 0.185
+    },
+    {
+     "word": "peux",
+     "start": 0.196,
+     "end": 0.341
+    },
+    {
+     "word": "être",
+     "start": 0.352,
+     "end": 0.575
+    },
+    {
+     "word": "en",
+     "start": 0.586,
+     "end": 0.631
+    },
+    {
+     "word": "dépression",
+     "start": 0.642,
+     "end": 1.167
+    },
+    {
+     "word": "sans",
+     "start": 1.178,
+     "end": 1.357
+    },
+    {
+     "word": "te",
+     "start": 1.368,
+     "end": 1.468
+    },
+    {
+     "word": "sentir",
+     "start": 1.479,
+     "end": 1.803
+    },
+    {
+     "word": "triste",
+     "start": 1.814,
+     "end": 2.283
+    }
+   ]
+  },
+  {
+   "text": "Le signe qu'on oublie : plus rien ne te fait plaisir.",
+   "start": 2.523,
+   "end": 5.25,
+   "words": [
+    {
+     "word": "Le",
+     "start": 2.563,
+     "end": 2.719
+    },
+    {
+     "word": "signe",
+     "start": 2.73,
+     "end": 2.998
+    },
+    {
+     "word": "qu'on",
+     "start": 3.009,
+     "end": 3.132
+    },
+    {
+     "word": "oublie",
+     "start": 3.143,
+     "end": 3.556
+    },
+    {
+     "word": "plus",
+     "start": 3.846,
+     "end": 3.991
+    },
+    {
+     "word": "rien",
+     "start": 4.002,
+     "end": 4.226
+    },
+    {
+     "word": "ne",
+     "start": 4.237,
+     "end": 4.315
+    },
+    {
+     "word": "te",
+     "start": 4.326,
+     "end": 4.426
+    },
+    {
+     "word": "fait",
+     "start": 4.438,
+     "end": 4.549
+    },
+    {
+     "word": "plaisir",
+     "start": 4.56,
+     "end": 5.13
+    }
+   ]
+  },
+  {
+   "text": "Ta série, tes amis, ton plat préféré : tout devient fade.",
+   "start": 5.37,
+   "end": 8.911,
+   "words": [
+    {
+     "word": "Ta",
+     "start": 5.41,
+     "end": 5.544
+    },
+    {
+     "word": "série",
+     "start": 5.555,
+     "end": 5.934
+    },
+    {
+     "word": "tes",
+     "start": 6.18,
+     "end": 6.303
+    },
+    {
+     "word": "amis",
+     "start": 6.314,
+     "end": 6.682
+    },
+    {
+     "word": "ton",
+     "start": 6.872,
+     "end": 7.006
+    },
+    {
+     "word": "plat",
+     "start": 7.017,
+     "end": 7.173
+    },
+    {
+     "word": "préféré",
+     "start": 7.184,
+     "end": 7.709
+    },
+    {
+     "word": "tout",
+     "start": 7.977,
+     "end": 8.066
+    },
+    {
+     "word": "devient",
+     "start": 8.077,
+     "end": 8.334
+    },
+    {
+     "word": "fade",
+     "start": 8.345,
+     "end": 8.791
+    }
+   ]
+  },
+  {
+   "text": "Les médecins cherchent deux signes clés : la tristesse, ou cette perte d'intérêt.",
+   "start": 9.031,
+   "end": 12.941,
+   "words": [
+    {
+     "word": "Les",
+     "start": 9.071,
+     "end": 9.249
+    },
+    {
+     "word": "médecins",
+     "start": 9.26,
+     "end": 9.617
+    },
+    {
+     "word": "cherchent",
+     "start": 9.629,
+     "end": 9.908
+    },
+    {
+     "word": "deux",
+     "start": 9.919,
+     "end": 10.042
+    },
+    {
+     "word": "signes",
+     "start": 10.053,
+     "end": 10.354
+    },
+    {
+     "word": "clés",
+     "start": 10.365,
+     "end": 10.611
+    },
+    {
+     "word": "la",
+     "start": 10.801,
+     "end": 10.901
+    },
+    {
+     "word": "tristesse",
+     "start": 10.912,
+     "end": 11.47
+    },
+    {
+     "word": "ou",
+     "start": 11.783,
+     "end": 11.827
+    },
+    {
+     "word": "cette",
+     "start": 11.838,
+     "end": 12.062
+    },
+    {
+     "word": "perte",
+     "start": 12.073,
+     "end": 12.341
+    },
+    {
+     "word": "d'intérêt",
+     "start": 12.352,
+     "end": 12.821
+    }
+   ]
+  },
+  {
+   "text": "Un seul peut compter, avec d'autres : sommeil, fatigue, concentration.",
+   "start": 13.061,
+   "end": 17.35,
+   "words": [
+    {
+     "word": "Un",
+     "start": 13.101,
+     "end": 13.246
+    },
+    {
+     "word": "seul",
+     "start": 13.257,
+     "end": 13.514
+    },
+    {
+     "word": "peut",
+     "start": 13.525,
+     "end": 13.681
+    },
+    {
+     "word": "compter",
+     "start": 13.692,
+     "end": 14.094
+    },
+    {
+     "word": "avec",
+     "start": 14.317,
+     "end": 14.529
+    },
+    {
+     "word": "d'autres",
+     "start": 14.54,
+     "end": 14.875
+    },
+    {
+     "word": "sommeil",
+     "start": 15.087,
+     "end": 15.589
+    },
+    {
+     "word": "fatigue",
+     "start": 15.757,
+     "end": 16.281
+    },
+    {
+     "word": "concentration",
+     "start": 16.493,
+     "end": 17.23
+    }
+   ]
+  },
+  {
+   "text": "Et ça dure presque tous les jours, depuis au moins deux semaines.",
+   "start": 17.47,
+   "end": 20.197,
+   "words": [
+    {
+     "word": "Et",
+     "start": 17.51,
+     "end": 17.577
+    },
+    {
+     "word": "ça",
+     "start": 17.588,
+     "end": 17.722
+    },
+    {
+     "word": "dure",
+     "start": 17.734,
+     "end": 17.89
+    },
+    {
+     "word": "presque",
+     "start": 17.901,
+     "end": 18.236
+    },
+    {
+     "word": "tous",
+     "start": 18.247,
+     "end": 18.359
+    },
+    {
+     "word": "les",
+     "start": 18.37,
+     "end": 18.481
+    },
+    {
+     "word": "jours",
+     "start": 18.492,
+     "end": 18.794
+    },
+    {
+     "word": "depuis",
+     "start": 19.017,
+     "end": 19.263
+    },
+    {
+     "word": "au",
+     "start": 19.274,
+     "end": 19.352
+    },
+    {
+     "word": "moins",
+     "start": 19.363,
+     "end": 19.508
+    },
+    {
+     "word": "deux",
+     "start": 19.519,
+     "end": 19.62
+    },
+    {
+     "word": "semaines",
+     "start": 19.631,
+     "end": 20.077
+    }
+   ]
+  },
+  {
+   "text": "Enregistre ce mémo, et parles-en à ton médecin.",
+   "start": 20.317,
+   "end": 22.776,
+   "words": [
+    {
+     "word": "Enregistre",
+     "start": 20.357,
+     "end": 20.903
+    },
+    {
+     "word": "ce",
+     "start": 20.915,
+     "end": 21.037
+    },
+    {
+     "word": "mémo",
+     "start": 21.049,
+     "end": 21.339
+    },
+    {
+     "word": "et",
+     "start": 21.651,
+     "end": 21.696
+    },
+    {
+     "word": "parles-en",
+     "start": 21.707,
+     "end": 22.02
+    },
+    {
+     "word": "à",
+     "start": 22.031,
+     "end": 22.075
+    },
+    {
+     "word": "ton",
+     "start": 22.087,
+     "end": 22.209
+    },
+    {
+     "word": "médecin",
+     "start": 22.22,
+     "end": 22.656
+    }
+   ]
+  },
+  {
+   "text": "On passe facilement à côté :",
+   "start": 22.896,
+   "end": 24.428,
+   "words": [
+    {
+     "word": "On",
+     "start": 22.936,
+     "end": 23.07
+    },
+    {
+     "word": "passe",
+     "start": 23.081,
+     "end": 23.304
+    },
+    {
+     "word": "facilement",
+     "start": 23.315,
+     "end": 23.773
+    },
+    {
+     "word": "à",
+     "start": 23.784,
+     "end": 23.851
+    },
+    {
+     "word": "côté",
+     "start": 23.862,
+     "end": 24.308
+    }
+   ]
+  }
+ ]
+}

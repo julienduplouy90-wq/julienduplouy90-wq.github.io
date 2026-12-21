@@ -2,7 +2,7 @@
 # Usage (depuis chaine-sante-mentale/) : python3 outils/descriptions.py outils/data/serie4.py
 # Le fichier de données définit une liste V de dict (voir outils/data/serie4.py pour le format).
 import sys
-exec(open(sys.argv[1]).read())
+exec(open(sys.argv[1], encoding="utf-8").read())
 CALL_YT = "📣 Tu vis avec une dépression, une schizophrénie ou un trouble bipolaire, tu as entre 18 et 65 ans et tu parles français ? Callyope développe une application pour améliorer le suivi en psychiatrie et cherche des testeurs : 20 minutes en visio, du 4 au 9 janvier. Carte-cadeau de 50 € offerte. Participation volontaire, tu peux arrêter à tout moment. Lien d'inscription dans le commentaire épinglé et sur ma chaîne."
 PIN_YT = """📣 APPEL À TESTEURS — Callyope
 
@@ -20,8 +20,88 @@ Callyope développe une application pour améliorer le suivi en psychiatrie et c
 
 Collaboration rémunérée avec Callyope."""
 HELP = "Si tu traverses un moment difficile : 3114, numéro national de prévention du suicide, gratuit, 24h/24. En cas d'urgence : 15 ou 112."
+
+
+def viral(v):
+    """Shorts « viral » : hooks A/B, partage ou enregistrement, 3114 ; Callyope sauf si callyope=False."""
+    raw = [l.strip() for l in open(f"vo/{v['slug']}.txt", encoding="utf-8") if l.strip()]
+    corps = "\n".join(f"{i+2}. {l}" for i, l in enumerate(raw[2:]))
+    src = "\n".join(f"- {x}" for x in v["src"])
+    bul = "\n".join(f"→ {b}" for b in v["bullets"])
+    pub = v.get("callyope", True)
+    c_yt = CALL_YT + "\n\n" if pub else ""
+    c_fin = "Collaboration rémunérée avec Callyope.\n\n" if pub else ""
+    pin = f"📌 {HELP}\n\n{v['q']}" + ("\n\n" + PIN_YT if pub else "")
+    n = "YouTube : cocher « Inclut une promotion payée »." if pub else "Pas d'annonce Callyope sur ce sujet (suicide) : ne coche pas « Inclut une promotion payée »."
+    md = f"""# Short « {v['label']} » — format viral, {v['format']}
+
+Rendu : `Short-{v['comp']}A` et `Short-{v['comp']}B` → `out/short-{v['slug']}-a.mp4` et `-b.mp4`. Modèle : `src/short/viral.tsx`.
+
+## Script (une phrase = un plan)
+Hook A. {raw[0][2:].strip()}
+Hook B. {raw[1][2:].strip()}
+{corps}
+↺ retour au hook
+
+## Sources
+{src}
+
+## YouTube Shorts
+
+**Titre** : `{v['title']}`
+Alternatives : {v['alts']}
+
+**Description**
+```
+{v['desc']}
+
+{v['cta']}
+
+{c_yt}Sources : {v['srcs']}
+Cette vidéo informe, elle ne pose pas de diagnostic. Si tu te reconnais, parles-en à un médecin ou à quelqu'un de confiance.
+
+{HELP}
+
+{c_fin}{v['tags']} #shorts
+```
+
+**Commentaire épinglé**
+```
+{pin}
+```
+
+## Instagram Reels et Facebook
+
+**Texte de couverture** : `{v['cover']}`
+```
+{v['title']}
+
+{bul}
+
+{v['close']}
+
+{v['cta']}
+
+{c_fin}Sources : {v['srcs']}. Info, pas un diagnostic.
+{HELP}
+
+{v['tags']}
+```
+
+## Avant publication
+- {n}
+- « Contenu modifié ou synthétique » : Oui (voix de synthèse).
+- Test A/B : ne publie pas A et B le même jour. Compare « regardé / balayé » et le pourcentage moyen visionné.
+"""
+    open(f"shorts/{v['slug']}.md", "w", encoding="utf-8", newline="\n").write(md)
+    print("ok", v["slug"])
+
+
 for v in V:
-    lines = [l.strip() for l in open(f"vo/{v['slug']}.txt") if l.strip()]
+    if v.get("viral"):
+        viral(v)
+        continue
+    lines = [l.strip() for l in open(f"vo/{v['slug']}.txt", encoding="utf-8") if l.strip()]
     script = "\n".join(f"{i+1}. {l}" for i, l in enumerate(lines))
     src = "\n".join(f"- {s}" for s in v["src"])
     bul = "\n".join(f"→ {b}" for b in v["bullets"])
@@ -132,5 +212,5 @@ Collaboration rémunérée avec Callyope.
 - YouTube : cocher « Inclut une promotion payée » et « Contenu modifié ou synthétique : Oui ».
 - Le lien du formulaire doit être dans les liens de la chaîne (liens non cliquables dans les Shorts).
 """
-    open(f"shorts/{v['slug']}.md", "w").write(md)
+    open(f"shorts/{v['slug']}.md", "w", encoding="utf-8", newline="\n").write(md)
     print("ok", v["slug"])

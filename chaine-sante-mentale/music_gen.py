@@ -2,10 +2,15 @@
 
 Usage: python music_gen.py            -> writes public/musique-<slug>.mp3 for every track below
        python music_gen.py ados psy   -> only those
+       python music_gen.py question-a question-b   -> Shorts « viral » : piste « question », calée sur la durée exacte
+                                                      du Short (src/data/question-a.vo.json) et bouclable sans coupure
 Each track: own key, tempo, chord loop and instruments; calm, sits under the voice (volume 0.1 in PremiumShort).
 """
+import json
+import os
 import subprocess
 import sys
+import tempfile
 import wave
 
 import numpy as np
@@ -169,15 +174,28 @@ TRACKS = {
     "brouillard": dict(bpm=70, chords=["Am", "Em", "F", "C"], lead="synth", arp=[0, -1, 2, 1, -1, 2, 3, -1], drums="none", pad=1.0),
     "bouger": dict(bpm=104, chords=["D", "A", "Bm", "G"], lead="marimba", arp=[0, 1, 2, 3, 2, 1, 2, 1], drums="shaker", pad=0.4),
     "seniors": dict(bpm=76, chords=["Fmaj7", "Am7", "Bbmaj7", "Csus"], lead="keys", arp=[0, 2, 1, -1, 3, 2, -1, -1], drums="lofi", pad=0.6),
+    # Shorts « viral » (hooks A/B) : lancer avec le suffixe -a ou -b
+    "question": dict(bpm=70, chords=["Dbmaj7", "Ab", "Bbm", "Gb"], lead="keys", arp=[0, -1, 2, 1, 3, -1, 2, -1], drums="soft", pad=0.9),
+    "sanstristesse": dict(bpm=82, chords=["Em7", "Cmaj7", "G", "D"], lead="bell", arp=[0, 2, -1, 1, 3, -1, 2, 1], drums="rim", pad=0.7),
+    "jamaisdire": dict(bpm=92, chords=["Bbmaj7", "Gm7", "Eb", "F"], lead="pluck", arp=[0, 1, 2, 3, -1, 2, 1, -1], drums="lofi", pad=0.5),
+    "detrop": dict(bpm=66, chords=["F#m", "D", "A", "E"], lead="keys", arp=[0, -1, 1, 2, -1, 3, 2, -1], drums="none", pad=1.0),
+    "douleurs": dict(bpm=80, chords=["Cm7", "Abmaj7", "Eb", "Bb"], lead="marimba", arp=[0, 2, 1, -1, 2, 3, 1, -1], drums="pulse", pad=0.6),
+    "arret": dict(bpm=90, chords=["A", "F#m7", "D", "E"], lead="synth", arp=[0, 1, -1, 2, 3, -1, 2, 1], drums="shaker", pad=0.5),
 }
+VTAIL = 0.3  # même valeur que dans src/short/viral.tsx
 
 
-def render(slug, cfg):
-    buf = np.zeros(int(DUR * SR))
+def render(slug, cfg, loop=None):
+    """loop = durée exacte (s) : tempo ajusté à un nombre entier de mesures, et la fin (résonances) se replie sur le début."""
+    if loop:
+        bars = max(1, round(loop / (240 / cfg["bpm"])))
+        cfg = dict(cfg, bpm=240 * bars / loop)
+    total = loop + 4 if loop else DUR
+    buf = np.zeros(int(total * SR))
     drums = np.zeros_like(buf)
     beat = 60 / cfg["bpm"]
     bar = 4 * beat
-    nb = int(DUR / bar) + 1
+    nb = bars if loop else int(DUR / bar) + 1
     lead = INST[cfg["lead"]]
     for b in range(nb):
         t0 = b * bar
@@ -191,13 +209,13 @@ def render(slug, cfg):
         add(buf, bass(hz(root), int(beat * 1.5 * SR)) * 0.22, t0 + 2.5 * beat)
         # arpeggio, sparser in the first 2 bars (intro)
         for i, k in enumerate(cfg["arp"]):
-            if k < 0 or (b < 2 and i % 2):
+            if k < 0 or (not loop and b < 2 and i % 2):
                 continue
             m = notes[k % len(notes)] + (12 if k >= len(notes) else 0)
             add(buf, lead(hz(m), int(beat * 1.6 * SR)) * 0.2, t0 + i * beat / 2)
         # drums
         d = cfg["drums"]
-        if d == "none" or b < 1:
+        if d == "none" or (b < 1 and not loop):
             continue
         for q in range(4):
             tq = t0 + q * beat
@@ -220,11 +238,17 @@ def render(slug, cfg):
                 add(drums, shaker() * 0.7, tq)
     mix = reverb(buf, 2.4, 0.3) + 0.5 * drums / (np.abs(drums).max() + 1e-9) * (0 if cfg["drums"] == "none" else 1)
     # fades
-    t = np.arange(len(mix)) / SR
-    mix *= np.minimum(1, t / 1.5) * np.clip((DUR - t) / 3.0, 0, 1)
+    if loop:
+        n = round(loop * SR)
+        tail = mix[n:]
+        mix = mix[:n].copy()
+        mix[:len(tail)] += tail
+    else:
+        t = np.arange(len(mix)) / SR
+        mix *= np.minimum(1, t / 1.5) * np.clip((DUR - t) / 3.0, 0, 1)
     mix = mix / np.abs(mix).max() * 0.85
     pcm = (mix * 32767).astype(np.int16)
-    wav = f"/tmp/musique-{slug}.wav"
+    wav = os.path.join(tempfile.gettempdir(), f"musique-{slug}.wav")
     with wave.open(wav, "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
@@ -237,4 +261,11 @@ def render(slug, cfg):
 
 if __name__ == "__main__":
     for s in (sys.argv[1:] or TRACKS):
-        render(s, TRACKS[s])
+        base = s[:-2] if s[-2:] in ("-a", "-b") else s
+        if base != s:
+            vo = json.load(open(f"src/data/{s}.vo.json", encoding="utf-8"))
+            render(s, TRACKS[base], loop=round((vo["duration"] + VTAIL) * 30) / 30)
+        elif f"{s}-a.vo.json" in os.listdir("src/data"):
+            continue  # piste d'un Short A/B : demander s-a et s-b
+        else:
+            render(s, TRACKS[s])

@@ -38,6 +38,15 @@ Films animés **sans voix**, rapides et visuellement explicites (environ 1 à 3 
 - **Shorts « premium » v3 (depuis les Shorts dépression)** : `src/short/premium.tsx` (`PremiumShort`). Mise en page plein écran : titre y = 290, scène centrée y = 900 et étalée de 420 à 1380, sous-titres karaoké à y = 1530 (avec surligneur sous le mot dit). Ne pas descendre sous ~1600 (interface YouTube/Instagram). Transitions en révélation d'encre (cercle, coin, bas, haut, diagonale) qui se chevauchent, flottement léger de la scène, poussière d'encre, grain papier, vignette, projecteur chaud sous les objets (`Spot`). Icônes et plan de fin : `src/short/depkit.tsx` (`Row` pour les listes verticales, `EndShotP`, `wavePath` pour la vague de l'humeur).
 - **Arrière-plan calme (demande explicite, 19/12/2026)** : trop d'apparitions rapides alternées derrière gênent. Pas de croix ni d'étincelles qui passent derrière, grain fixe (pas de scintillement), quelques points d'encre lents seulement. Les éclats (`Burst`) sont à éviter dans les plans ; les objets entrent par fondu ou « pop » unique, et bougent lentement.
 
+## Shorts « viral » (demande du 21/12/2026) : remplace le format « premium » pour tous les NOUVEAUX Shorts
+- **Modèle à copier** : `src/short/Question.tsx` avec `src/short/viral.tsx` (`ViralShort`). Prompt : `PROMPT-SHORTS-VIRAL.md`. Les anciens Shorts (`premium.tsx`) ne changent pas.
+- **22 à 30 s**, 6 à 9 phrases, 65 à 90 mots. Hook de 12 mots max : contradiction, erreur fréquente ou symptôme méconnu, jamais une intro descriptive. Toujours 2 hooks (A et B) avec le même corps.
+- **Un seul texte à l'écran** : les sous-titres (3 à 5 mots, groupe affiché d'un coup, mot dit en orange). Pas de titre, d'étiquette ni de texte dans les dessins (sauf « ? » et « … »). Seule exception : le bandeau 3114.
+- **Pas d'écran de fin.** La dernière phrase s'enchaîne avec le hook et la dernière image est la première (`ViralShort` s'en charge). Le plan 1 doit donc être complet dès l'image 0.
+- **3114** en bandeau : à partir du 3e plan, ou du début à la fin avec le 15 / 112 pour un sujet suicide (`bandeau="toujours"`), et sans annonce rémunérée dans la description.
+- CTA de partage ou d'enregistrement, jamais culpabilisant. Varier les formats : 3 phrases à ne jamais dire, Vrai / Faux, Ce que les proches ne voient pas.
+- Ne pas placer du texte avec `measureText` : il peut mesurer avant le chargement de Caveat, et l'espacement change d'une image à l'autre.
+
 ## Rendu et musique (demandes du 21/12/2026)
 - **Toujours rendre avec `--concurrency=1`.** En parallèle (2 ou 4), Chromium produit des images où le titre est recopié en grille sur tout l'écran (vu par l'utilisateur). À 1, plus aucune image cassée. Vérifier avec un balayage des images après chaque rendu.
 - **Une musique différente par Short** : morceaux originaux générés par `music_gen.py` (une entrée par Short dans `TRACKS` : tonalité, tempo, accords, instrument, batterie), écrits dans `public/musique-<slug>.mp3`, volume 0,1 sous la voix.

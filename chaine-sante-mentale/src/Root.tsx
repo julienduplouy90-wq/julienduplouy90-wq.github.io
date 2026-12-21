@@ -4,6 +4,7 @@ import { SOURIANTE_SECONDS, ShortSouriante } from "./short/Souriante";
 import { AIDER_SECONDS, ShortAider } from "./short/Aider";
 import { BURNOUT_SECONDS, ShortBurnout } from "./short/Burnout";
 import { PSY_SECONDS, ShortPsy } from "./short/Psy";
+import { QUESTIONA_SECONDS, QUESTIONB_SECONDS, ShortQuestionA, ShortQuestionB } from "./short/Question";
 import { NEGATIFS_SECONDS, ShortNegatifs } from "./short/Negatifs";
 import { DANGER_SECONDS, ShortDanger } from "./short/Danger";
 import { TRAITEMENT_SECONDS, ShortTraitement } from "./short/Traitement";
@@ -62,6 +63,8 @@ export const RemotionRoot = () => {
       <Composition id="Short-Brouillard" component={ShortBrouillard} durationInFrames={Math.round(BROUILLARD_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Bouger" component={ShortBouger} durationInFrames={Math.round(BOUGER_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Seniors" component={ShortSeniors} durationInFrames={Math.round(SENIORS_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-QuestionA" component={ShortQuestionA} durationInFrames={Math.round(QUESTIONA_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-QuestionB" component={ShortQuestionB} durationInFrames={Math.round(QUESTIONB_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Cerveau" component={ShortCerveau} durationInFrames={Math.round(CERVEAU_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Hommes" component={ShortHommes} durationInFrames={Math.round(HOMMES_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Postpartum" component={ShortPostpartum} durationInFrames={Math.round(POSTPARTUM_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />

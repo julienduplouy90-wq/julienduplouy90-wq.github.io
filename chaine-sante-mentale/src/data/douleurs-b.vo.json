@@ -1,0 +1,426 @@
+{
+ "duration": 22.118,
+ "sentences": [
+  {
+   "text": "Et si ces douleurs n'étaient pas que physiques ?",
+   "start": 0.0,
+   "end": 1.901,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.04,
+     "end": 0.14
+    },
+    {
+     "word": "si",
+     "start": 0.152,
+     "end": 0.341
+    },
+    {
+     "word": "ces",
+     "start": 0.352,
+     "end": 0.475
+    },
+    {
+     "word": "douleurs",
+     "start": 0.486,
+     "end": 0.866
+    },
+    {
+     "word": "n'étaient",
+     "start": 0.877,
+     "end": 1.111
+    },
+    {
+     "word": "pas",
+     "start": 1.123,
+     "end": 1.234
+    },
+    {
+     "word": "que",
+     "start": 1.245,
+     "end": 1.368
+    },
+    {
+     "word": "physiques",
+     "start": 1.379,
+     "end": 1.781
+    }
+   ]
+  },
+  {
+   "text": "L'Assurance Maladie le dit : la dépression peut causer des douleurs multiples.",
+   "start": 2.021,
+   "end": 5.774,
+   "words": [
+    {
+     "word": "L'Assurance",
+     "start": 2.061,
+     "end": 2.619
+    },
+    {
+     "word": "Maladie",
+     "start": 2.63,
+     "end": 2.987
+    },
+    {
+     "word": "le",
+     "start": 2.998,
+     "end": 3.121
+    },
+    {
+     "word": "dit",
+     "start": 3.132,
+     "end": 3.355
+    },
+    {
+     "word": "la",
+     "start": 3.634,
+     "end": 3.746
+    },
+    {
+     "word": "dépression",
+     "start": 3.757,
+     "end": 4.237
+    },
+    {
+     "word": "peut",
+     "start": 4.248,
+     "end": 4.393
+    },
+    {
+     "word": "causer",
+     "start": 4.404,
+     "end": 4.683
+    },
+    {
+     "word": "des",
+     "start": 4.695,
+     "end": 4.806
+    },
+    {
+     "word": "douleurs",
+     "start": 4.817,
+     "end": 5.13
+    },
+    {
+     "word": "multiples",
+     "start": 5.141,
+     "end": 5.654
+    }
+   ]
+  },
+  {
+   "text": "Parfois, les signes physiques cachent tout le reste : c'est la dépression masquée.",
+   "start": 5.894,
+   "end": 9.659,
+   "words": [
+    {
+     "word": "Parfois",
+     "start": 5.934,
+     "end": 6.369
+    },
+    {
+     "word": "les",
+     "start": 6.592,
+     "end": 6.704
+    },
+    {
+     "word": "signes",
+     "start": 6.715,
+     "end": 6.983
+    },
+    {
+     "word": "physiques",
+     "start": 6.994,
+     "end": 7.373
+    },
+    {
+     "word": "cachent",
+     "start": 7.385,
+     "end": 7.63
+    },
+    {
+     "word": "tout",
+     "start": 7.641,
+     "end": 7.753
+    },
+    {
+     "word": "le",
+     "start": 7.764,
+     "end": 7.853
+    },
+    {
+     "word": "reste",
+     "start": 7.864,
+     "end": 8.199
+    },
+    {
+     "word": "c'est",
+     "start": 8.4,
+     "end": 8.523
+    },
+    {
+     "word": "la",
+     "start": 8.534,
+     "end": 8.623
+    },
+    {
+     "word": "dépression",
+     "start": 8.635,
+     "end": 9.059
+    },
+    {
+     "word": "masquée",
+     "start": 9.07,
+     "end": 9.539
+    }
+   ]
+  },
+  {
+   "text": "Ces douleurs ne sont pas imaginaires.",
+   "start": 9.779,
+   "end": 11.49,
+   "words": [
+    {
+     "word": "Ces",
+     "start": 9.819,
+     "end": 9.986
+    },
+    {
+     "word": "douleurs",
+     "start": 9.997,
+     "end": 10.377
+    },
+    {
+     "word": "ne",
+     "start": 10.388,
+     "end": 10.477
+    },
+    {
+     "word": "sont",
+     "start": 10.488,
+     "end": 10.6
+    },
+    {
+     "word": "pas",
+     "start": 10.611,
+     "end": 10.711
+    },
+    {
+     "word": "imaginaires",
+     "start": 10.723,
+     "end": 11.37
+    }
+   ]
+  },
+  {
+   "text": "Mais ne conclus rien tout seul : une douleur a souvent une autre cause.",
+   "start": 11.61,
+   "end": 14.828,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 11.65,
+     "end": 11.772
+    },
+    {
+     "word": "ne",
+     "start": 11.784,
+     "end": 11.895
+    },
+    {
+     "word": "conclus",
+     "start": 11.906,
+     "end": 12.219
+    },
+    {
+     "word": "rien",
+     "start": 12.23,
+     "end": 12.431
+    },
+    {
+     "word": "tout",
+     "start": 12.442,
+     "end": 12.576
+    },
+    {
+     "word": "seul",
+     "start": 12.587,
+     "end": 12.911
+    },
+    {
+     "word": "une",
+     "start": 13.212,
+     "end": 13.313
+    },
+    {
+     "word": "douleur",
+     "start": 13.324,
+     "end": 13.625
+    },
+    {
+     "word": "a",
+     "start": 13.636,
+     "end": 13.692
+    },
+    {
+     "word": "souvent",
+     "start": 13.703,
+     "end": 13.993
+    },
+    {
+     "word": "une",
+     "start": 14.005,
+     "end": 14.094
+    },
+    {
+     "word": "autre",
+     "start": 14.105,
+     "end": 14.306
+    },
+    {
+     "word": "cause",
+     "start": 14.317,
+     "end": 14.708
+    }
+   ]
+  },
+  {
+   "text": "À ton médecin, parle des deux : la douleur, et le moral.",
+   "start": 14.948,
+   "end": 18.333,
+   "words": [
+    {
+     "word": "À",
+     "start": 14.988,
+     "end": 15.11
+    },
+    {
+     "word": "ton",
+     "start": 15.122,
+     "end": 15.255
+    },
+    {
+     "word": "médecin",
+     "start": 15.267,
+     "end": 15.735
+    },
+    {
+     "word": "parle",
+     "start": 15.981,
+     "end": 16.238
+    },
+    {
+     "word": "des",
+     "start": 16.249,
+     "end": 16.394
+    },
+    {
+     "word": "deux",
+     "start": 16.405,
+     "end": 16.606
+    },
+    {
+     "word": "la",
+     "start": 16.829,
+     "end": 16.918
+    },
+    {
+     "word": "douleur",
+     "start": 16.93,
+     "end": 17.398
+    },
+    {
+     "word": "et",
+     "start": 17.566,
+     "end": 17.588
+    },
+    {
+     "word": "le",
+     "start": 17.599,
+     "end": 17.689
+    },
+    {
+     "word": "moral",
+     "start": 17.7,
+     "end": 18.213
+    }
+   ]
+  },
+  {
+   "text": "Enregistre ce mémo pour ton prochain rendez-vous.",
+   "start": 18.453,
+   "end": 20.7,
+   "words": [
+    {
+     "word": "Enregistre",
+     "start": 18.493,
+     "end": 19.039
+    },
+    {
+     "word": "ce",
+     "start": 19.051,
+     "end": 19.173
+    },
+    {
+     "word": "mémo",
+     "start": 19.185,
+     "end": 19.486
+    },
+    {
+     "word": "pour",
+     "start": 19.497,
+     "end": 19.665
+    },
+    {
+     "word": "ton",
+     "start": 19.676,
+     "end": 19.787
+    },
+    {
+     "word": "prochain",
+     "start": 19.798,
+     "end": 20.089
+    },
+    {
+     "word": "rendez-vous",
+     "start": 20.1,
+     "end": 20.58
+    }
+   ]
+  },
+  {
+   "text": "Et n'oublie pas ce détail :",
+   "start": 20.82,
+   "end": 22.118,
+   "words": [
+    {
+     "word": "Et",
+     "start": 20.86,
+     "end": 20.971
+    },
+    {
+     "word": "n'oublie",
+     "start": 20.982,
+     "end": 21.273
+    },
+    {
+     "word": "pas",
+     "start": 21.284,
+     "end": 21.395
+    },
+    {
+     "word": "ce",
+     "start": 21.406,
+     "end": 21.518
+    },
+    {
+     "word": "détail",
+     "start": 21.529,
+     "end": 21.998
+    }
+   ]
+  }
+ ]
+}

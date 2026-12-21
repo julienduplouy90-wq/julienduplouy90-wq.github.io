@@ -1,0 +1,411 @@
+{
+ "duration": 22.256,
+ "sentences": [
+  {
+   "text": "Tu vas mieux ? N'arrête surtout pas ton traitement seul.",
+   "start": 0.0,
+   "end": 3.215,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 0.04,
+     "end": 0.185
+    },
+    {
+     "word": "vas",
+     "start": 0.196,
+     "end": 0.341
+    },
+    {
+     "word": "mieux",
+     "start": 0.352,
+     "end": 0.586
+    },
+    {
+     "word": "N'arrête",
+     "start": 1.354,
+     "end": 1.678
+    },
+    {
+     "word": "surtout",
+     "start": 1.689,
+     "end": 1.99
+    },
+    {
+     "word": "pas",
+     "start": 2.001,
+     "end": 2.135
+    },
+    {
+     "word": "ton",
+     "start": 2.146,
+     "end": 2.258
+    },
+    {
+     "word": "traitement",
+     "start": 2.269,
+     "end": 2.626
+    },
+    {
+     "word": "seul",
+     "start": 2.637,
+     "end": 3.095
+    }
+   ]
+  },
+  {
+   "text": "Aller mieux, ce n'est pas encore être à l'abri.",
+   "start": 3.335,
+   "end": 5.481,
+   "words": [
+    {
+     "word": "Aller",
+     "start": 3.375,
+     "end": 3.62
+    },
+    {
+     "word": "mieux",
+     "start": 3.631,
+     "end": 3.855
+    },
+    {
+     "word": "ce",
+     "start": 4.156,
+     "end": 4.267
+    },
+    {
+     "word": "n'est",
+     "start": 4.279,
+     "end": 4.379
+    },
+    {
+     "word": "pas",
+     "start": 4.39,
+     "end": 4.491
+    },
+    {
+     "word": "encore",
+     "start": 4.502,
+     "end": 4.803
+    },
+    {
+     "word": "être",
+     "start": 4.814,
+     "end": 4.959
+    },
+    {
+     "word": "à",
+     "start": 4.971,
+     "end": 4.982
+    },
+    {
+     "word": "l'abri",
+     "start": 4.993,
+     "end": 5.361
+    }
+   ]
+  },
+  {
+   "text": "Arrêter trop tôt peut faire revenir la dépression.",
+   "start": 5.601,
+   "end": 7.781,
+   "words": [
+    {
+     "word": "Arrêter",
+     "start": 5.641,
+     "end": 6.021
+    },
+    {
+     "word": "trop",
+     "start": 6.032,
+     "end": 6.199
+    },
+    {
+     "word": "tôt",
+     "start": 6.21,
+     "end": 6.322
+    },
+    {
+     "word": "peut",
+     "start": 6.333,
+     "end": 6.445
+    },
+    {
+     "word": "faire",
+     "start": 6.456,
+     "end": 6.657
+    },
+    {
+     "word": "revenir",
+     "start": 6.668,
+     "end": 6.992
+    },
+    {
+     "word": "la",
+     "start": 7.003,
+     "end": 7.081
+    },
+    {
+     "word": "dépression",
+     "start": 7.092,
+     "end": 7.661
+    }
+   ]
+  },
+  {
+   "text": "En général, on continue six à douze mois après la fin des symptômes.",
+   "start": 7.901,
+   "end": 11.487,
+   "words": [
+    {
+     "word": "En",
+     "start": 7.941,
+     "end": 8.097
+    },
+    {
+     "word": "général",
+     "start": 8.108,
+     "end": 8.644
+    },
+    {
+     "word": "on",
+     "start": 8.856,
+     "end": 8.912
+    },
+    {
+     "word": "continue",
+     "start": 8.923,
+     "end": 9.347
+    },
+    {
+     "word": "six",
+     "start": 9.358,
+     "end": 9.615
+    },
+    {
+     "word": "à",
+     "start": 9.626,
+     "end": 9.682
+    },
+    {
+     "word": "douze",
+     "start": 9.693,
+     "end": 9.894
+    },
+    {
+     "word": "mois",
+     "start": 9.905,
+     "end": 10.162
+    },
+    {
+     "word": "après",
+     "start": 10.173,
+     "end": 10.407
+    },
+    {
+     "word": "la",
+     "start": 10.418,
+     "end": 10.508
+    },
+    {
+     "word": "fin",
+     "start": 10.519,
+     "end": 10.653
+    },
+    {
+     "word": "des",
+     "start": 10.664,
+     "end": 10.764
+    },
+    {
+     "word": "symptômes",
+     "start": 10.775,
+     "end": 11.367
+    }
+   ]
+  },
+  {
+   "text": "Ensuite, la dose baisse petit à petit, sur plusieurs semaines.",
+   "start": 11.607,
+   "end": 14.858,
+   "words": [
+    {
+     "word": "Ensuite",
+     "start": 11.647,
+     "end": 12.127
+    },
+    {
+     "word": "la",
+     "start": 12.272,
+     "end": 12.394
+    },
+    {
+     "word": "dose",
+     "start": 12.406,
+     "end": 12.629
+    },
+    {
+     "word": "baisse",
+     "start": 12.64,
+     "end": 12.852
+    },
+    {
+     "word": "petit",
+     "start": 12.863,
+     "end": 13.086
+    },
+    {
+     "word": "à",
+     "start": 13.098,
+     "end": 13.209
+    },
+    {
+     "word": "petit",
+     "start": 13.22,
+     "end": 13.566
+    },
+    {
+     "word": "sur",
+     "start": 13.801,
+     "end": 13.957
+    },
+    {
+     "word": "plusieurs",
+     "start": 13.968,
+     "end": 14.303
+    },
+    {
+     "word": "semaines",
+     "start": 14.314,
+     "end": 14.738
+    }
+   ]
+  },
+  {
+   "text": "Et toujours avec ton médecin.",
+   "start": 14.978,
+   "end": 16.399,
+   "words": [
+    {
+     "word": "Et",
+     "start": 15.018,
+     "end": 15.107
+    },
+    {
+     "word": "toujours",
+     "start": 15.118,
+     "end": 15.453
+    },
+    {
+     "word": "avec",
+     "start": 15.464,
+     "end": 15.676
+    },
+    {
+     "word": "ton",
+     "start": 15.687,
+     "end": 15.832
+    },
+    {
+     "word": "médecin",
+     "start": 15.844,
+     "end": 16.279
+    }
+   ]
+  },
+  {
+   "text": "Un effet gênant ? Dis-le-lui, sans attendre.",
+   "start": 16.519,
+   "end": 19.767,
+   "words": [
+    {
+     "word": "Un",
+     "start": 16.559,
+     "end": 16.681
+    },
+    {
+     "word": "effet",
+     "start": 16.693,
+     "end": 16.96
+    },
+    {
+     "word": "gênant",
+     "start": 16.972,
+     "end": 17.351
+    },
+    {
+     "word": "Dis-le-lui",
+     "start": 18.118,
+     "end": 18.732
+    },
+    {
+     "word": "sans",
+     "start": 18.922,
+     "end": 19.078
+    },
+    {
+     "word": "attendre",
+     "start": 19.089,
+     "end": 19.647
+    }
+   ]
+  },
+  {
+   "text": "Enregistre ce mémo pour le jour où ça ira mieux :",
+   "start": 19.887,
+   "end": 22.256,
+   "words": [
+    {
+     "word": "Enregistre",
+     "start": 19.927,
+     "end": 20.507
+    },
+    {
+     "word": "ce",
+     "start": 20.518,
+     "end": 20.63
+    },
+    {
+     "word": "mémo",
+     "start": 20.641,
+     "end": 20.931
+    },
+    {
+     "word": "pour",
+     "start": 20.942,
+     "end": 21.087
+    },
+    {
+     "word": "le",
+     "start": 21.098,
+     "end": 21.21
+    },
+    {
+     "word": "jour",
+     "start": 21.221,
+     "end": 21.444
+    },
+    {
+     "word": "où",
+     "start": 21.456,
+     "end": 21.511
+    },
+    {
+     "word": "ça",
+     "start": 21.523,
+     "end": 21.668
+    },
+    {
+     "word": "ira",
+     "start": 21.679,
+     "end": 21.869
+    },
+    {
+     "word": "mieux",
+     "start": 21.88,
+     "end": 22.136
+    }
+   ]
+  }
+ ]
+}

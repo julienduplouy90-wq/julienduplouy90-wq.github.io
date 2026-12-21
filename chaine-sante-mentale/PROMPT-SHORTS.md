@@ -1,3 +1,5 @@
+> **Ancien format.** Pour les nouveaux Shorts, utilise `PROMPT-SHORTS-VIRAL.md` (depuis le 21/12/2026).
+
 # Prompt complet : refaire un Short « Le cerveau expliqué » dans une autre conversation
 
 À coller tel quel dans une nouvelle conversation Claude Code ouverte sur le dépôt `julienduplouy90-wq/julienduplouy90-wq.github.io`. Remplace seulement la ligne SUJET.
