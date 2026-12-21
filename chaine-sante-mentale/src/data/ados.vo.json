@@ -1,0 +1,642 @@
+{
+ "duration": 35.819,
+ "sentences": [
+  {
+   "text": "Chez les ados, la dépression ne ressemble pas toujours à de la tristesse.",
+   "start": 0.0,
+   "end": 3.43,
+   "words": [
+    {
+     "word": "Chez",
+     "start": 0.04,
+     "end": 0.196
+    },
+    {
+     "word": "les",
+     "start": 0.207,
+     "end": 0.307
+    },
+    {
+     "word": "ados",
+     "start": 0.319,
+     "end": 0.665
+    },
+    {
+     "word": "la",
+     "start": 0.955,
+     "end": 1.044
+    },
+    {
+     "word": "dépression",
+     "start": 1.055,
+     "end": 1.546
+    },
+    {
+     "word": "ne",
+     "start": 1.558,
+     "end": 1.658
+    },
+    {
+     "word": "ressemble",
+     "start": 1.669,
+     "end": 2.071
+    },
+    {
+     "word": "pas",
+     "start": 2.082,
+     "end": 2.194
+    },
+    {
+     "word": "toujours",
+     "start": 2.205,
+     "end": 2.506
+    },
+    {
+     "word": "à",
+     "start": 2.517,
+     "end": 2.551
+    },
+    {
+     "word": "de",
+     "start": 2.562,
+     "end": 2.651
+    },
+    {
+     "word": "la",
+     "start": 2.662,
+     "end": 2.741
+    },
+    {
+     "word": "tristesse",
+     "start": 2.752,
+     "end": 3.31
+    }
+   ]
+  },
+  {
+   "text": "Elle peut se cacher derrière de l'irritabilité, des portes qui claquent.",
+   "start": 3.65,
+   "end": 7.013,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 3.69,
+     "end": 3.846
+    },
+    {
+     "word": "peut",
+     "start": 3.857,
+     "end": 4.036
+    },
+    {
+     "word": "se",
+     "start": 4.047,
+     "end": 4.17
+    },
+    {
+     "word": "cacher",
+     "start": 4.181,
+     "end": 4.46
+    },
+    {
+     "word": "derrière",
+     "start": 4.471,
+     "end": 4.828
+    },
+    {
+     "word": "de",
+     "start": 4.839,
+     "end": 4.928
+    },
+    {
+     "word": "l'irritabilité",
+     "start": 4.94,
+     "end": 5.687
+    },
+    {
+     "word": "des",
+     "start": 5.955,
+     "end": 6.056
+    },
+    {
+     "word": "portes",
+     "start": 6.067,
+     "end": 6.357
+    },
+    {
+     "word": "qui",
+     "start": 6.368,
+     "end": 6.491
+    },
+    {
+     "word": "claquent",
+     "start": 6.502,
+     "end": 6.893
+    }
+   ]
+  },
+  {
+   "text": "On s'enferme dans sa chambre, on lâche ses amis.",
+   "start": 7.233,
+   "end": 9.714,
+   "words": [
+    {
+     "word": "On",
+     "start": 7.273,
+     "end": 7.407
+    },
+    {
+     "word": "s'enferme",
+     "start": 7.418,
+     "end": 7.853
+    },
+    {
+     "word": "dans",
+     "start": 7.864,
+     "end": 7.965
+    },
+    {
+     "word": "sa",
+     "start": 7.976,
+     "end": 8.121
+    },
+    {
+     "word": "chambre",
+     "start": 8.132,
+     "end": 8.523
+    },
+    {
+     "word": "on",
+     "start": 8.735,
+     "end": 8.779
+    },
+    {
+     "word": "lâche",
+     "start": 8.791,
+     "end": 9.025
+    },
+    {
+     "word": "ses",
+     "start": 9.036,
+     "end": 9.159
+    },
+    {
+     "word": "amis",
+     "start": 9.17,
+     "end": 9.594
+    }
+   ]
+  },
+  {
+   "text": "Les notes baissent, on n'a plus envie de rien.",
+   "start": 9.934,
+   "end": 11.991,
+   "words": [
+    {
+     "word": "Les",
+     "start": 9.974,
+     "end": 10.108
+    },
+    {
+     "word": "notes",
+     "start": 10.119,
+     "end": 10.353
+    },
+    {
+     "word": "baissent",
+     "start": 10.364,
+     "end": 10.699
+    },
+    {
+     "word": "on",
+     "start": 10.878,
+     "end": 10.911
+    },
+    {
+     "word": "n'a",
+     "start": 10.922,
+     "end": 11.034
+    },
+    {
+     "word": "plus",
+     "start": 11.045,
+     "end": 11.19
+    },
+    {
+     "word": "envie",
+     "start": 11.201,
+     "end": 11.458
+    },
+    {
+     "word": "de",
+     "start": 11.469,
+     "end": 11.57
+    },
+    {
+     "word": "rien",
+     "start": 11.581,
+     "end": 11.871
+    }
+   ]
+  },
+  {
+   "text": "Le sommeil se dérègle : trop, ou presque plus.",
+   "start": 12.211,
+   "end": 15.049,
+   "words": [
+    {
+     "word": "Le",
+     "start": 12.251,
+     "end": 12.418
+    },
+    {
+     "word": "sommeil",
+     "start": 12.429,
+     "end": 12.786
+    },
+    {
+     "word": "se",
+     "start": 12.797,
+     "end": 12.92
+    },
+    {
+     "word": "dérègle",
+     "start": 12.931,
+     "end": 13.389
+    },
+    {
+     "word": "trop",
+     "start": 13.646,
+     "end": 13.914
+    },
+    {
+     "word": "ou",
+     "start": 14.126,
+     "end": 14.17
+    },
+    {
+     "word": "presque",
+     "start": 14.181,
+     "end": 14.505
+    },
+    {
+     "word": "plus",
+     "start": 14.516,
+     "end": 14.929
+    }
+   ]
+  },
+  {
+   "text": "Quand ça dure plus de deux semaines, il faut en parler.",
+   "start": 15.269,
+   "end": 17.917,
+   "words": [
+    {
+     "word": "Quand",
+     "start": 15.309,
+     "end": 15.454
+    },
+    {
+     "word": "ça",
+     "start": 15.465,
+     "end": 15.61
+    },
+    {
+     "word": "dure",
+     "start": 15.621,
+     "end": 15.822
+    },
+    {
+     "word": "plus",
+     "start": 15.833,
+     "end": 16.001
+    },
+    {
+     "word": "de",
+     "start": 16.012,
+     "end": 16.134
+    },
+    {
+     "word": "deux",
+     "start": 16.146,
+     "end": 16.268
+    },
+    {
+     "word": "semaines",
+     "start": 16.28,
+     "end": 16.67
+    },
+    {
+     "word": "il",
+     "start": 16.949,
+     "end": 17.072
+    },
+    {
+     "word": "faut",
+     "start": 17.083,
+     "end": 17.273
+    },
+    {
+     "word": "en",
+     "start": 17.284,
+     "end": 17.373
+    },
+    {
+     "word": "parler",
+     "start": 17.385,
+     "end": 17.797
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : se dire « c'est l'âge, ça va passer ».",
+   "start": 18.137,
+   "end": 21.265,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 18.177,
+     "end": 18.366
+    },
+    {
+     "word": "le",
+     "start": 18.378,
+     "end": 18.489
+    },
+    {
+     "word": "piège",
+     "start": 18.5,
+     "end": 18.88
+    },
+    {
+     "word": "se",
+     "start": 19.114,
+     "end": 19.282
+    },
+    {
+     "word": "dire",
+     "start": 19.293,
+     "end": 19.583
+    },
+    {
+     "word": "c'est",
+     "start": 19.739,
+     "end": 19.918
+    },
+    {
+     "word": "l'âge",
+     "start": 19.929,
+     "end": 20.264
+    },
+    {
+     "word": "ça",
+     "start": 20.465,
+     "end": 20.587
+    },
+    {
+     "word": "va",
+     "start": 20.599,
+     "end": 20.699
+    },
+    {
+     "word": "passer",
+     "start": 20.71,
+     "end": 21.145
+    }
+   ]
+  },
+  {
+   "text": "Ce qui aide : demander, écouter, sans juger ni faire la morale.",
+   "start": 21.485,
+   "end": 25.35,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 21.525,
+     "end": 21.714
+    },
+    {
+     "word": "qui",
+     "start": 21.726,
+     "end": 21.915
+    },
+    {
+     "word": "aide",
+     "start": 21.926,
+     "end": 22.183
+    },
+    {
+     "word": "demander",
+     "start": 22.384,
+     "end": 22.875
+    },
+    {
+     "word": "écouter",
+     "start": 23.087,
+     "end": 23.5
+    },
+    {
+     "word": "sans",
+     "start": 23.79,
+     "end": 23.958
+    },
+    {
+     "word": "juger",
+     "start": 23.969,
+     "end": 24.292
+    },
+    {
+     "word": "ni",
+     "start": 24.304,
+     "end": 24.438
+    },
+    {
+     "word": "faire",
+     "start": 24.449,
+     "end": 24.605
+    },
+    {
+     "word": "la",
+     "start": 24.616,
+     "end": 24.694
+    },
+    {
+     "word": "morale",
+     "start": 24.705,
+     "end": 25.23
+    }
+   ]
+  },
+  {
+   "text": "Un médecin, l'infirmière scolaire ou une Maison des adolescents peuvent aider.",
+   "start": 25.57,
+   "end": 29.212,
+   "words": [
+    {
+     "word": "Un",
+     "start": 25.61,
+     "end": 25.744
+    },
+    {
+     "word": "médecin",
+     "start": 25.755,
+     "end": 26.19
+    },
+    {
+     "word": "l'infirmière",
+     "start": 26.503,
+     "end": 27.016
+    },
+    {
+     "word": "scolaire",
+     "start": 27.027,
+     "end": 27.44
+    },
+    {
+     "word": "ou",
+     "start": 27.451,
+     "end": 27.507
+    },
+    {
+     "word": "une",
+     "start": 27.518,
+     "end": 27.619
+    },
+    {
+     "word": "Maison",
+     "start": 27.63,
+     "end": 27.898
+    },
+    {
+     "word": "des",
+     "start": 27.909,
+     "end": 27.998
+    },
+    {
+     "word": "adolescents",
+     "start": 28.009,
+     "end": 28.511
+    },
+    {
+     "word": "peuvent",
+     "start": 28.523,
+     "end": 28.69
+    },
+    {
+     "word": "aider",
+     "start": 28.701,
+     "end": 29.092
+    }
+   ]
+  },
+  {
+   "text": "Fil Santé Jeunes répond aussi, gratuitement et anonymement.",
+   "start": 29.432,
+   "end": 32.705,
+   "words": [
+    {
+     "word": "Fil",
+     "start": 29.472,
+     "end": 29.728
+    },
+    {
+     "word": "Santé",
+     "start": 29.739,
+     "end": 30.108
+    },
+    {
+     "word": "Jeunes",
+     "start": 30.119,
+     "end": 30.309
+    },
+    {
+     "word": "répond",
+     "start": 30.32,
+     "end": 30.588
+    },
+    {
+     "word": "aussi",
+     "start": 30.599,
+     "end": 30.923
+    },
+    {
+     "word": "gratuitement",
+     "start": 31.235,
+     "end": 31.871
+    },
+    {
+     "word": "et",
+     "start": 31.882,
+     "end": 31.983
+    },
+    {
+     "word": "anonymement",
+     "start": 31.994,
+     "end": 32.585
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu savais que ça pouvait ressembler à de la colère ?",
+   "start": 32.925,
+   "end": 35.819,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 32.965,
+     "end": 33.389
+    },
+    {
+     "word": "tu",
+     "start": 33.657,
+     "end": 33.779
+    },
+    {
+     "word": "savais",
+     "start": 33.791,
+     "end": 34.058
+    },
+    {
+     "word": "que",
+     "start": 34.07,
+     "end": 34.17
+    },
+    {
+     "word": "ça",
+     "start": 34.181,
+     "end": 34.293
+    },
+    {
+     "word": "pouvait",
+     "start": 34.304,
+     "end": 34.549
+    },
+    {
+     "word": "ressembler",
+     "start": 34.561,
+     "end": 35.007
+    },
+    {
+     "word": "à",
+     "start": 35.018,
+     "end": 35.063
+    },
+    {
+     "word": "de",
+     "start": 35.074,
+     "end": 35.152
+    },
+    {
+     "word": "la",
+     "start": 35.163,
+     "end": 35.253
+    },
+    {
+     "word": "colère",
+     "start": 35.264,
+     "end": 35.699
+    }
+   ]
+  }
+ ]
+}

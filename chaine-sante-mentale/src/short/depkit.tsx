@@ -140,3 +140,18 @@ export const wavePath = (x0: number, x1: number, y: number, amp: (u: number) => 
 };
 /** Small person used in "1 in N" grids (no face, so it reads as a crowd). */
 export const Dot = ({ color = INK }: { color?: string }) => <Ink d={`${circle(0, -16, 14)} M-20 22 q0 -22 20 -22 q20 0 20 22`} width={5} color={color} fill={color === INK ? PAPER : color} />;
+
+// ---------- More depression icons (series 3) ----------
+export const House = () => <Ink d="M-150 120 V-60 L0 -150 L150 -60 V120 z M-50 120 v-80 h100 v80 M-110 -20 h50 v40 h-50 z M60 -20 h50 v40 h-50 z" width={8} fill={PAPER} />;
+/** Smiling mask held in front of a face (local coords of a radius-100 head). */
+export const Mask = () => <Ink d="M-112 -72 q112 -50 224 0 q22 112 -112 164 q-134 -52 -112 -164 z M-62 -22 q16 -14 32 0 M30 -22 q16 -14 32 0 M-52 30 q52 48 104 0" width={7} fill={PAPER} />;
+export const Snowflake = ({ s = 1 }: { s?: number }) => <Ink d={`M0 ${-30 * s} V${30 * s} M${-26 * s} ${-15 * s} L${26 * s} ${15 * s} M${26 * s} ${-15 * s} L${-26 * s} ${15 * s}`} width={5} />;
+export const Candy = () => <Ink d={`${circle(0, 0, 40)} M-40 0 l-40 -30 v60 z M40 0 l40 -30 v60 z M-20 -30 l40 60`} width={7} fill={PAPER} />;
+export const LightBox = ({ on = 1 }: { on?: number }) => (
+  <g>
+    {on > 0 && <Ink d="M-200 -80 l-60 -30 M-200 0 h-70 M-200 80 l-60 30 M200 -80 l60 -30 M200 0 h70 M200 80 l60 30" width={8} color="#F2C14E" opacity={on} />}
+    <rect x={-170} y={-130} width={340} height={230} rx={20} fill={on > 0 ? "#FBEFC8" : PAPER} stroke="#222" strokeWidth={9} />
+    <Ink d="M-60 100 l-30 60 h180 l-30 -60" width={8} />
+  </g>
+);
+export const Ear = () => <Ink d="M-30 -60 q60 -40 80 20 q10 40 -30 60 q-20 10 -16 40 q4 30 -30 30 M-10 -20 q30 -10 30 20" width={8} />;

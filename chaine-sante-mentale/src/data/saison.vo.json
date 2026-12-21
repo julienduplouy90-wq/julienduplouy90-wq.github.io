@@ -1,0 +1,577 @@
+{
+ "duration": 31.747,
+ "sentences": [
+  {
+   "text": "Chaque hiver, certains voient leur moral s'effondrer.",
+   "start": 0.0,
+   "end": 2.593,
+   "words": [
+    {
+     "word": "Chaque",
+     "start": 0.04,
+     "end": 0.285
+    },
+    {
+     "word": "hiver",
+     "start": 0.296,
+     "end": 0.653
+    },
+    {
+     "word": "certains",
+     "start": 0.877,
+     "end": 1.278
+    },
+    {
+     "word": "voient",
+     "start": 1.29,
+     "end": 1.424
+    },
+    {
+     "word": "leur",
+     "start": 1.435,
+     "end": 1.58
+    },
+    {
+     "word": "moral",
+     "start": 1.591,
+     "end": 1.915
+    },
+    {
+     "word": "s'effondrer",
+     "start": 1.926,
+     "end": 2.473
+    }
+   ]
+  },
+  {
+   "text": "Ça peut être une dépression saisonnière.",
+   "start": 2.813,
+   "end": 4.725,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 2.853,
+     "end": 2.998
+    },
+    {
+     "word": "peut",
+     "start": 3.009,
+     "end": 3.132
+    },
+    {
+     "word": "être",
+     "start": 3.143,
+     "end": 3.388
+    },
+    {
+     "word": "une",
+     "start": 3.399,
+     "end": 3.489
+    },
+    {
+     "word": "dépression",
+     "start": 3.5,
+     "end": 3.935
+    },
+    {
+     "word": "saisonnière",
+     "start": 3.946,
+     "end": 4.605
+    }
+   ]
+  },
+  {
+   "text": "Avec moins de lumière, l'horloge interne du cerveau se dérègle.",
+   "start": 4.945,
+   "end": 8.241,
+   "words": [
+    {
+     "word": "Avec",
+     "start": 4.985,
+     "end": 5.241
+    },
+    {
+     "word": "moins",
+     "start": 5.252,
+     "end": 5.42
+    },
+    {
+     "word": "de",
+     "start": 5.431,
+     "end": 5.532
+    },
+    {
+     "word": "lumière",
+     "start": 5.543,
+     "end": 5.989
+    },
+    {
+     "word": "l'horloge",
+     "start": 6.302,
+     "end": 6.636
+    },
+    {
+     "word": "interne",
+     "start": 6.648,
+     "end": 7.016
+    },
+    {
+     "word": "du",
+     "start": 7.027,
+     "end": 7.127
+    },
+    {
+     "word": "cerveau",
+     "start": 7.139,
+     "end": 7.429
+    },
+    {
+     "word": "se",
+     "start": 7.44,
+     "end": 7.54
+    },
+    {
+     "word": "dérègle",
+     "start": 7.552,
+     "end": 8.121
+    }
+   ]
+  },
+  {
+   "text": "On est épuisé, on dort beaucoup plus.",
+   "start": 8.461,
+   "end": 10.551,
+   "words": [
+    {
+     "word": "On",
+     "start": 8.501,
+     "end": 8.59
+    },
+    {
+     "word": "est",
+     "start": 8.601,
+     "end": 8.69
+    },
+    {
+     "word": "épuisé",
+     "start": 8.702,
+     "end": 9.193
+    },
+    {
+     "word": "on",
+     "start": 9.483,
+     "end": 9.55
+    },
+    {
+     "word": "dort",
+     "start": 9.561,
+     "end": 9.773
+    },
+    {
+     "word": "beaucoup",
+     "start": 9.784,
+     "end": 9.996
+    },
+    {
+     "word": "plus",
+     "start": 10.007,
+     "end": 10.431
+    }
+   ]
+  },
+  {
+   "text": "On a envie de sucre, on prend du poids.",
+   "start": 10.771,
+   "end": 12.728,
+   "words": [
+    {
+     "word": "On",
+     "start": 10.811,
+     "end": 10.911
+    },
+    {
+     "word": "a",
+     "start": 10.922,
+     "end": 11.034
+    },
+    {
+     "word": "envie",
+     "start": 11.045,
+     "end": 11.268
+    },
+    {
+     "word": "de",
+     "start": 11.279,
+     "end": 11.391
+    },
+    {
+     "word": "sucre",
+     "start": 11.402,
+     "end": 11.748
+    },
+    {
+     "word": "on",
+     "start": 11.96,
+     "end": 12.016
+    },
+    {
+     "word": "prend",
+     "start": 12.027,
+     "end": 12.195
+    },
+    {
+     "word": "du",
+     "start": 12.206,
+     "end": 12.328
+    },
+    {
+     "word": "poids",
+     "start": 12.34,
+     "end": 12.608
+    }
+   ]
+  },
+  {
+   "text": "Et souvent, ça revient chaque automne, puis ça s'en va au printemps.",
+   "start": 12.948,
+   "end": 16.244,
+   "words": [
+    {
+     "word": "Et",
+     "start": 12.988,
+     "end": 13.122
+    },
+    {
+     "word": "souvent",
+     "start": 13.133,
+     "end": 13.523
+    },
+    {
+     "word": "ça",
+     "start": 13.702,
+     "end": 13.847
+    },
+    {
+     "word": "revient",
+     "start": 13.858,
+     "end": 14.159
+    },
+    {
+     "word": "chaque",
+     "start": 14.171,
+     "end": 14.372
+    },
+    {
+     "word": "automne",
+     "start": 14.383,
+     "end": 14.796
+    },
+    {
+     "word": "puis",
+     "start": 15.052,
+     "end": 15.209
+    },
+    {
+     "word": "ça",
+     "start": 15.22,
+     "end": 15.365
+    },
+    {
+     "word": "s'en",
+     "start": 15.376,
+     "end": 15.532
+    },
+    {
+     "word": "va",
+     "start": 15.543,
+     "end": 15.633
+    },
+    {
+     "word": "au",
+     "start": 15.644,
+     "end": 15.689
+    },
+    {
+     "word": "printemps",
+     "start": 15.7,
+     "end": 16.124
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : se dire « c'est juste le blues de l'hiver ».",
+   "start": 16.464,
+   "end": 19.793,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 16.504,
+     "end": 16.671
+    },
+    {
+     "word": "le",
+     "start": 16.682,
+     "end": 16.794
+    },
+    {
+     "word": "piège",
+     "start": 16.805,
+     "end": 17.207
+    },
+    {
+     "word": "se",
+     "start": 17.452,
+     "end": 17.62
+    },
+    {
+     "word": "dire",
+     "start": 17.631,
+     "end": 17.921
+    },
+    {
+     "word": "c'est",
+     "start": 18.178,
+     "end": 18.334
+    },
+    {
+     "word": "juste",
+     "start": 18.345,
+     "end": 18.68
+    },
+    {
+     "word": "le",
+     "start": 18.691,
+     "end": 18.803
+    },
+    {
+     "word": "blues",
+     "start": 18.814,
+     "end": 19.048
+    },
+    {
+     "word": "de",
+     "start": 19.059,
+     "end": 19.16
+    },
+    {
+     "word": "l'hiver",
+     "start": 19.171,
+     "end": 19.673
+    }
+   ]
+  },
+  {
+   "text": "Quand ça gêne la vie de tous les jours, ça se soigne.",
+   "start": 20.013,
+   "end": 22.472,
+   "words": [
+    {
+     "word": "Quand",
+     "start": 20.053,
+     "end": 20.187
+    },
+    {
+     "word": "ça",
+     "start": 20.198,
+     "end": 20.343
+    },
+    {
+     "word": "gêne",
+     "start": 20.354,
+     "end": 20.555
+    },
+    {
+     "word": "la",
+     "start": 20.566,
+     "end": 20.655
+    },
+    {
+     "word": "vie",
+     "start": 20.667,
+     "end": 20.789
+    },
+    {
+     "word": "de",
+     "start": 20.8,
+     "end": 20.912
+    },
+    {
+     "word": "tous",
+     "start": 20.923,
+     "end": 21.024
+    },
+    {
+     "word": "les",
+     "start": 21.035,
+     "end": 21.146
+    },
+    {
+     "word": "jours",
+     "start": 21.158,
+     "end": 21.448
+    },
+    {
+     "word": "ça",
+     "start": 21.626,
+     "end": 21.76
+    },
+    {
+     "word": "se",
+     "start": 21.771,
+     "end": 21.894
+    },
+    {
+     "word": "soigne",
+     "start": 21.905,
+     "end": 22.352
+    }
+   ]
+  },
+  {
+   "text": "Sortir à la lumière du jour, le matin, ça aide.",
+   "start": 22.692,
+   "end": 25.675,
+   "words": [
+    {
+     "word": "Sortir",
+     "start": 22.732,
+     "end": 23.223
+    },
+    {
+     "word": "à",
+     "start": 23.234,
+     "end": 23.267
+    },
+    {
+     "word": "la",
+     "start": 23.278,
+     "end": 23.379
+    },
+    {
+     "word": "lumière",
+     "start": 23.39,
+     "end": 23.736
+    },
+    {
+     "word": "du",
+     "start": 23.747,
+     "end": 23.859
+    },
+    {
+     "word": "jour",
+     "start": 23.87,
+     "end": 24.194
+    },
+    {
+     "word": "le",
+     "start": 24.361,
+     "end": 24.45
+    },
+    {
+     "word": "matin",
+     "start": 24.462,
+     "end": 24.841
+    },
+    {
+     "word": "ça",
+     "start": 25.087,
+     "end": 25.232
+    },
+    {
+     "word": "aide",
+     "start": 25.243,
+     "end": 25.555
+    }
+   ]
+  },
+  {
+   "text": "La luminothérapie peut aussi aider, sur conseil d'un médecin.",
+   "start": 25.895,
+   "end": 29.079,
+   "words": [
+    {
+     "word": "La",
+     "start": 25.935,
+     "end": 26.069
+    },
+    {
+     "word": "luminothérapie",
+     "start": 26.08,
+     "end": 26.872
+    },
+    {
+     "word": "peut",
+     "start": 26.883,
+     "end": 27.028
+    },
+    {
+     "word": "aussi",
+     "start": 27.04,
+     "end": 27.33
+    },
+    {
+     "word": "aider",
+     "start": 27.341,
+     "end": 27.62
+    },
+    {
+     "word": "sur",
+     "start": 27.888,
+     "end": 28.044
+    },
+    {
+     "word": "conseil",
+     "start": 28.055,
+     "end": 28.39
+    },
+    {
+     "word": "d'un",
+     "start": 28.401,
+     "end": 28.502
+    },
+    {
+     "word": "médecin",
+     "start": 28.513,
+     "end": 28.959
+    }
+   ]
+  },
+  {
+   "text": "Alors… toi aussi, l'hiver te pèse ?",
+   "start": 29.299,
+   "end": 31.747,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 29.339,
+     "end": 29.785
+    },
+    {
+     "word": "toi",
+     "start": 29.997,
+     "end": 30.165
+    },
+    {
+     "word": "aussi",
+     "start": 30.176,
+     "end": 30.555
+    },
+    {
+     "word": "l'hiver",
+     "start": 30.745,
+     "end": 31.035
+    },
+    {
+     "word": "te",
+     "start": 31.046,
+     "end": 31.169
+    },
+    {
+     "word": "pèse",
+     "start": 31.18,
+     "end": 31.627
+    }
+   ]
+  }
+ ]
+}

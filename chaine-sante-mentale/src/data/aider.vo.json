@@ -1,0 +1,612 @@
+{
+ "duration": 33.745,
+ "sentences": [
+  {
+   "text": "Quand un proche est en dépression, on ne sait pas toujours quoi dire.",
+   "start": 0.0,
+   "end": 2.805,
+   "words": [
+    {
+     "word": "Quand",
+     "start": 0.04,
+     "end": 0.174
+    },
+    {
+     "word": "un",
+     "start": 0.185,
+     "end": 0.319
+    },
+    {
+     "word": "proche",
+     "start": 0.33,
+     "end": 0.62
+    },
+    {
+     "word": "est",
+     "start": 0.631,
+     "end": 0.665
+    },
+    {
+     "word": "en",
+     "start": 0.676,
+     "end": 0.776
+    },
+    {
+     "word": "dépression",
+     "start": 0.787,
+     "end": 1.301
+    },
+    {
+     "word": "on",
+     "start": 1.535,
+     "end": 1.557
+    },
+    {
+     "word": "ne",
+     "start": 1.569,
+     "end": 1.647
+    },
+    {
+     "word": "sait",
+     "start": 1.658,
+     "end": 1.758
+    },
+    {
+     "word": "pas",
+     "start": 1.77,
+     "end": 1.87
+    },
+    {
+     "word": "toujours",
+     "start": 1.881,
+     "end": 2.138
+    },
+    {
+     "word": "quoi",
+     "start": 2.149,
+     "end": 2.294
+    },
+    {
+     "word": "dire",
+     "start": 2.305,
+     "end": 2.685
+    }
+   ]
+  },
+  {
+   "text": "« Secoue-toi » : ça ne marche pas, la dépression n'est pas un manque de volonté.",
+   "start": 3.025,
+   "end": 6.946,
+   "words": [
+    {
+     "word": "Secoue-toi",
+     "start": 3.065,
+     "end": 3.678
+    },
+    {
+     "word": "ça",
+     "start": 3.891,
+     "end": 4.013
+    },
+    {
+     "word": "ne",
+     "start": 4.024,
+     "end": 4.103
+    },
+    {
+     "word": "marche",
+     "start": 4.114,
+     "end": 4.382
+    },
+    {
+     "word": "pas",
+     "start": 4.393,
+     "end": 4.571
+    },
+    {
+     "word": "la",
+     "start": 4.895,
+     "end": 4.995
+    },
+    {
+     "word": "dépression",
+     "start": 5.007,
+     "end": 5.553
+    },
+    {
+     "word": "n'est",
+     "start": 5.565,
+     "end": 5.676
+    },
+    {
+     "word": "pas",
+     "start": 5.687,
+     "end": 5.81
+    },
+    {
+     "word": "un",
+     "start": 5.821,
+     "end": 5.933
+    },
+    {
+     "word": "manque",
+     "start": 5.944,
+     "end": 6.167
+    },
+    {
+     "word": "de",
+     "start": 6.178,
+     "end": 6.279
+    },
+    {
+     "word": "volonté",
+     "start": 6.29,
+     "end": 6.826
+    }
+   ]
+  },
+  {
+   "text": "« Il y a pire » : ça fait culpabiliser encore plus.",
+   "start": 7.166,
+   "end": 9.881,
+   "words": [
+    {
+     "word": "Il",
+     "start": 7.206,
+     "end": 7.34
+    },
+    {
+     "word": "y",
+     "start": 7.351,
+     "end": 7.418
+    },
+    {
+     "word": "a",
+     "start": 7.429,
+     "end": 7.496
+    },
+    {
+     "word": "pire",
+     "start": 7.507,
+     "end": 7.864
+    },
+    {
+     "word": "ça",
+     "start": 8.154,
+     "end": 8.288
+    },
+    {
+     "word": "fait",
+     "start": 8.299,
+     "end": 8.433
+    },
+    {
+     "word": "culpabiliser",
+     "start": 8.444,
+     "end": 9.125
+    },
+    {
+     "word": "encore",
+     "start": 9.136,
+     "end": 9.382
+    },
+    {
+     "word": "plus",
+     "start": 9.393,
+     "end": 9.761
+    }
+   ]
+  },
+  {
+   "text": "Ce qui aide : écouter, sans juger, sans chercher à tout réparer.",
+   "start": 10.101,
+   "end": 13.587,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 10.141,
+     "end": 10.33
+    },
+    {
+     "word": "qui",
+     "start": 10.342,
+     "end": 10.52
+    },
+    {
+     "word": "aide",
+     "start": 10.531,
+     "end": 10.777
+    },
+    {
+     "word": "écouter",
+     "start": 10.944,
+     "end": 11.391
+    },
+    {
+     "word": "sans",
+     "start": 11.536,
+     "end": 11.714
+    },
+    {
+     "word": "juger",
+     "start": 11.725,
+     "end": 12.094
+    },
+    {
+     "word": "sans",
+     "start": 12.328,
+     "end": 12.462
+    },
+    {
+     "word": "chercher",
+     "start": 12.473,
+     "end": 12.786
+    },
+    {
+     "word": "à",
+     "start": 12.797,
+     "end": 12.842
+    },
+    {
+     "word": "tout",
+     "start": 12.853,
+     "end": 12.964
+    },
+    {
+     "word": "réparer",
+     "start": 12.975,
+     "end": 13.467
+    }
+   ]
+  },
+  {
+   "text": "Dire simplement : « je suis là ».",
+   "start": 13.807,
+   "end": 15.395,
+   "words": [
+    {
+     "word": "Dire",
+     "start": 13.847,
+     "end": 14.126
+    },
+    {
+     "word": "simplement",
+     "start": 14.137,
+     "end": 14.617
+    },
+    {
+     "word": "je",
+     "start": 14.806,
+     "end": 14.918
+    },
+    {
+     "word": "suis",
+     "start": 14.929,
+     "end": 15.074
+    },
+    {
+     "word": "là",
+     "start": 15.085,
+     "end": 15.275
+    }
+   ]
+  },
+  {
+   "text": "Proposer une aide concrète : un repas, une balade, un rendez-vous.",
+   "start": 15.615,
+   "end": 19.179,
+   "words": [
+    {
+     "word": "Proposer",
+     "start": 15.655,
+     "end": 16.112
+    },
+    {
+     "word": "une",
+     "start": 16.123,
+     "end": 16.246
+    },
+    {
+     "word": "aide",
+     "start": 16.257,
+     "end": 16.414
+    },
+    {
+     "word": "concrète",
+     "start": 16.425,
+     "end": 16.96
+    },
+    {
+     "word": "un",
+     "start": 17.139,
+     "end": 17.228
+    },
+    {
+     "word": "repas",
+     "start": 17.239,
+     "end": 17.574
+    },
+    {
+     "word": "une",
+     "start": 17.876,
+     "end": 17.954
+    },
+    {
+     "word": "balade",
+     "start": 17.965,
+     "end": 18.322
+    },
+    {
+     "word": "un",
+     "start": 18.501,
+     "end": 18.556
+    },
+    {
+     "word": "rendez-vous",
+     "start": 18.568,
+     "end": 19.059
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : vouloir tout porter seul.",
+   "start": 19.399,
+   "end": 21.746,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 19.439,
+     "end": 19.617
+    },
+    {
+     "word": "le",
+     "start": 19.628,
+     "end": 19.74
+    },
+    {
+     "word": "piège",
+     "start": 19.751,
+     "end": 20.142
+    },
+    {
+     "word": "vouloir",
+     "start": 20.376,
+     "end": 20.7
+    },
+    {
+     "word": "tout",
+     "start": 20.711,
+     "end": 20.834
+    },
+    {
+     "word": "porter",
+     "start": 20.845,
+     "end": 21.124
+    },
+    {
+     "word": "seul",
+     "start": 21.135,
+     "end": 21.626
+    }
+   ]
+  },
+  {
+   "text": "Encourage-le à consulter, et propose de l'accompagner.",
+   "start": 21.966,
+   "end": 24.882,
+   "words": [
+    {
+     "word": "Encourage-le",
+     "start": 22.006,
+     "end": 22.631
+    },
+    {
+     "word": "à",
+     "start": 22.642,
+     "end": 22.709
+    },
+    {
+     "word": "consulter",
+     "start": 22.72,
+     "end": 23.278
+    },
+    {
+     "word": "et",
+     "start": 23.579,
+     "end": 23.624
+    },
+    {
+     "word": "propose",
+     "start": 23.635,
+     "end": 24.026
+    },
+    {
+     "word": "de",
+     "start": 24.037,
+     "end": 24.115
+    },
+    {
+     "word": "l'accompagner",
+     "start": 24.126,
+     "end": 24.762
+    }
+   ]
+  },
+  {
+   "text": "Et prends soin de toi aussi.",
+   "start": 25.102,
+   "end": 26.501,
+   "words": [
+    {
+     "word": "Et",
+     "start": 25.142,
+     "end": 25.22
+    },
+    {
+     "word": "prends",
+     "start": 25.232,
+     "end": 25.444
+    },
+    {
+     "word": "soin",
+     "start": 25.455,
+     "end": 25.678
+    },
+    {
+     "word": "de",
+     "start": 25.689,
+     "end": 25.801
+    },
+    {
+     "word": "toi",
+     "start": 25.812,
+     "end": 25.991
+    },
+    {
+     "word": "aussi",
+     "start": 26.002,
+     "end": 26.381
+    }
+   ]
+  },
+  {
+   "text": "Si tu es inquiet pour sa vie, le 3114 aide aussi les proches, jour et nuit.",
+   "start": 26.721,
+   "end": 31.111,
+   "words": [
+    {
+     "word": "Si",
+     "start": 26.761,
+     "end": 26.917
+    },
+    {
+     "word": "tu",
+     "start": 26.928,
+     "end": 27.073
+    },
+    {
+     "word": "es",
+     "start": 27.085,
+     "end": 27.152
+    },
+    {
+     "word": "inquiet",
+     "start": 27.163,
+     "end": 27.475
+    },
+    {
+     "word": "pour",
+     "start": 27.486,
+     "end": 27.643
+    },
+    {
+     "word": "sa",
+     "start": 27.654,
+     "end": 27.777
+    },
+    {
+     "word": "vie",
+     "start": 27.788,
+     "end": 27.966
+    },
+    {
+     "word": "le",
+     "start": 28.279,
+     "end": 28.346
+    },
+    {
+     "word": "3114 aide",
+     "start": 28.357,
+     "end": 29.417
+    },
+    {
+     "word": "aussi",
+     "start": 29.428,
+     "end": 29.618
+    },
+    {
+     "word": "les",
+     "start": 29.629,
+     "end": 29.719
+    },
+    {
+     "word": "proches",
+     "start": 29.73,
+     "end": 30.087
+    },
+    {
+     "word": "jour",
+     "start": 30.355,
+     "end": 30.578
+    },
+    {
+     "word": "et",
+     "start": 30.589,
+     "end": 30.623
+    },
+    {
+     "word": "nuit",
+     "start": 30.634,
+     "end": 30.991
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu as déjà su quoi dire à un proche ?",
+   "start": 31.331,
+   "end": 33.745,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 31.371,
+     "end": 31.795
+    },
+    {
+     "word": "tu",
+     "start": 32.029,
+     "end": 32.152
+    },
+    {
+     "word": "as",
+     "start": 32.163,
+     "end": 32.219
+    },
+    {
+     "word": "déjà",
+     "start": 32.23,
+     "end": 32.476
+    },
+    {
+     "word": "su",
+     "start": 32.487,
+     "end": 32.609
+    },
+    {
+     "word": "quoi",
+     "start": 32.621,
+     "end": 32.777
+    },
+    {
+     "word": "dire",
+     "start": 32.788,
+     "end": 33.0
+    },
+    {
+     "word": "à",
+     "start": 33.011,
+     "end": 33.067
+    },
+    {
+     "word": "un",
+     "start": 33.078,
+     "end": 33.156
+    },
+    {
+     "word": "proche",
+     "start": 33.167,
+     "end": 33.625
+    }
+   ]
+  }
+ ]
+}
