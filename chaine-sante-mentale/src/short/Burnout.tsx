@@ -227,7 +227,7 @@ export const ShortBurnout = () => (
   <PremiumShort
     VO={VO}
     voice="vo-burnout.mp3"
-    music="musique-short-bipolaire.mp3"
+    music="musique-burnout.mp3"
     tail={TAIL}
     keywords={["burn-out", "depression", "travail", "vide", "cynique", "efficace", "domaines", "plaisir", "vacances", "piege", "repos", "semaines", "medecin", "arreter", "medecine"]}
     shots={[

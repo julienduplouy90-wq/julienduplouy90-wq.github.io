@@ -244,7 +244,7 @@ export const ShortSaison = () => (
   <PremiumShort
     VO={VO}
     voice="vo-saison.mp3"
-    music="musique-short-bipolaire.mp3"
+    music="musique-saison.mp3"
     tail={TAIL}
     keywords={["hiver", "effondrer", "saisonniere", "lumiere", "horloge", "epuise", "sucre", "poids", "automne", "printemps", "piege", "blues", "soigne", "matin", "luminotherapie", "medecin"]}
     shots={[

@@ -246,7 +246,7 @@ export const ShortPsy = () => (
   <PremiumShort
     VO={VO}
     voice="vo-psy.mp3"
-    music="musique-short-bipolaire.mp3"
+    music="musique-psy.mp3"
     tail={TAIL}
     keywords={["psy", "fou", "psychotherapie", "recommandes", "psychologue", "comprendre", "changer", "psychiatre", "medecin", "prescrire", "preuves", "seances", "piege", "abandonner", "lien", "douze", "orienter"]}
     shots={[

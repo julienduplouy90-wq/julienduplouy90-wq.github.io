@@ -248,7 +248,7 @@ export const ShortAdos = () => (
   <PremiumShort
     VO={VO}
     voice="vo-ados.mp3"
-    music="musique-short-bipolaire.mp3"
+    music="musique-ados.mp3"
     tail={TAIL}
     keywords={["ados", "tristesse", "irritabilite", "claquent", "chambre", "amis", "notes", "rien", "sommeil", "semaines", "piege", "age", "ecouter", "juger", "medecin", "infirmiere", "maison", "anonymement"]}
     shots={[

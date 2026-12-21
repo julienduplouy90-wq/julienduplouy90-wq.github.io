@@ -237,7 +237,7 @@ export const ShortAider = () => (
   <PremiumShort
     VO={VO}
     voice="vo-aider.mp3"
-    music="musique-short-bipolaire.mp3"
+    music="musique-aider.mp3"
     tail={TAIL}
     keywords={["proche", "secoue-toi", "volonte", "pire", "culpabiliser", "ecouter", "juger", "repas", "balade", "rendez-vous", "piege", "seul", "consulter", "accompagner", "toi", "3114"]}
     shots={[

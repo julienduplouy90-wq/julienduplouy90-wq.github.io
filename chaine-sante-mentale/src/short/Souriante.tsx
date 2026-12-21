@@ -227,7 +227,7 @@ export const ShortSouriante = () => (
   <PremiumShort
     VO={VO}
     voice="vo-souriante.mp3"
-    music="musique-short-bipolaire.mp3"
+    music="musique-souriante.mp3"
     tail={TAIL}
     keywords={["sourire", "normal", "reflexe", "interieur", "semblant", "effondre", "souriante", "piege", "bien", "masque", "energie", "vraiment", "medecin"]}
     shots={[
