@@ -53,6 +53,12 @@ Films animés **sans voix**, rapides et visuellement explicites (environ 1 à 3 
 - **Toujours rendre avec `--concurrency=1`.** En parallèle (2 ou 4), Chromium produit des images où le titre est recopié en grille sur tout l'écran (vu par l'utilisateur). À 1, plus aucune image cassée. Vérifier avec un balayage des images après chaque rendu.
 - **Une musique différente par Short** : morceaux originaux générés par `music_gen.py` (une entrée par Short dans `TRACKS` : tonalité, tempo, accords, instrument, batterie), écrits dans `public/musique-<slug>.mp3`, volume 0,1 sous la voix.
 
+## Format long (premier film : dépression, 21/12/2026)
+- Code dans `src/long/` : `engine.tsx` (moteur `Chapter` : voix, plans calés sur les mots avec `at(phrase, mot)`, sous-titres, batterie fil rouge, carton de chapitre), `props.tsx` (décors et objets), un fichier par acte, `Shorts.tsx` (Shorts verticaux tirés des mêmes scènes, la caméra suit l'action), `Miniature.tsx`.
+- Une composition par chapitre (`Long-0-Accroche` à `Long-6-Fin`), rendues par `rendu_long.sh` (3 processus à la fois, chacun à `--concurrency=1`), puis assemblées avec ffmpeg.
+- Contrôles : `planche_long.mjs` (planches), `balayage.py` (images cassées et plans figés). Fiche YouTube : `fiche_long.py` (heures des chapitres calculées sur les mp4).
+- Dans `vo/*.txt`, une ligne peut finir par « | 1.3 » : pause de 1,3 s après la phrase.
+
 ## Cadre
 - 1920×1080, 30 fps. Marge de sécurité de 80 px : aucun texte ne touche les bords.
 - Après chaque scène, vérifier des images clés : pas de texte coupé, pas d'éléments superposés, pas plus de 4 s sans mouvement.

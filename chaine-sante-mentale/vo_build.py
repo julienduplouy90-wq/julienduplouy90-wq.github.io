@@ -2,6 +2,7 @@
 python vo_build.py vo/schizophrenie.txt public/vo-schizophrenie.mp3 [--voice V --rate R --gap 0.22]
 Short « viral » (hooks A/B) : le .txt commence par deux lignes « A: … » et « B: … ».
 python vo_build.py vo/question.txt public/vo-question-a.mp3 --hook A   -> src/data/question-a.vo.json (pause 0,12 s, durée cible 22–30 s)
+Une ligne peut finir par « | 1.3 » : pause de 1,3 s après cette phrase (au lieu de --gap).
 Écrit src/data/<nom>.vo.json : phrases (start/end) + mots horodatés, pour caler les plans.
 """
 import argparse, json, os, subprocess, sys, tempfile
@@ -22,6 +23,11 @@ if hooks:
     lines = [hooks[a.hook]] + [l for l in lines if l[:2] not in ("A:", "B:")]
 elif a.hook:
     sys.exit("Ce script n'a pas de lignes « A: » et « B: ».")
+gaps = []
+for k, l in enumerate(lines):
+    head, sep, tail = l.rpartition(" | ")
+    if sep: lines[k] = head.strip()
+    gaps.append(float(tail) if sep else a.gap)
 tmp = tempfile.mkdtemp()
 sr = 24000
 parts, data, t = [], [], 0.0
@@ -41,8 +47,8 @@ for i, line in enumerate(lines):
     parts.append(wav); t += d
     if i < len(lines)-1:
         g = f"{tmp}/g{i}.wav"
-        subprocess.run(["ffmpeg","-y","-v","error","-f","lavfi","-i",f"anullsrc=r={sr}:cl=mono","-t",str(a.gap),g], check=True)
-        parts.append(g); t += a.gap
+        subprocess.run(["ffmpeg","-y","-v","error","-f","lavfi","-i",f"anullsrc=r={sr}:cl=mono","-t",str(gaps[i]),g], check=True)
+        parts.append(g); t += gaps[i]
 lst = f"{tmp}/list.txt"
 open(lst,"w").write("".join(f"file '{p}'\n" for p in parts))
 subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",lst,"-af","loudnorm=I=-16:TP=-1.5","-ar","44100","-b:a","192k",a.out], check=True)

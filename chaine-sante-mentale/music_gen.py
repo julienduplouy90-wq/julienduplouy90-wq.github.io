@@ -181,6 +181,13 @@ TRACKS = {
     "detrop": dict(bpm=62, chords=["F#m", "E", "D", "E"], lead="keys", arp=[0, -1, 1, 2, -1, 3, 2, -1], drums="none", pad=1.0),
     "douleurs": dict(bpm=80, chords=["Cm7", "Gm7", "Abmaj7", "Fm7"], lead="marimba", arp=[0, 2, 1, -1, 2, 3, 1, -1], drums="pulse", pad=0.6),
     "arret": dict(bpm=90, chords=["A", "D", "F#m7", "E"], lead="synth", arp=[0, 1, -1, 2, 3, -1, 2, 1], drums="shaker", pad=0.5),
+    # Vidéo longue « dépression » : une musique par acte, plus longue que l'acte ; « arp2 » alterne toutes les 8 mesures
+    "longdep-accroche": dict(dur=40, bpm=50, chords=["Am", "Am", "Fmaj7", "Fmaj7"], lead="bell", arp=[-1, -1, -1, -1, 0, -1, -1, -1], drums="none", pad=1.3),
+    "longdep-acte1": dict(dur=200, bpm=72, chords=["C", "Am7", "Fmaj7", "G", "C", "Em7", "Fmaj7", "Gsus"], lead="keys", arp=[0, -1, 2, 1, -1, 2, 3, -1], arp2=[0, 2, -1, 1, 3, -1, 2, -1], drums="soft", pad=0.6),
+    "longdep-callyope": dict(dur=75, bpm=80, chords=["Fmaj7", "C", "G", "Am7"], lead="pluck", arp=[0, 1, 2, -1, 3, 2, 1, -1], drums="rim", pad=0.5),
+    "longdep-acte2": dict(dur=190, bpm=60, chords=["Am", "Fmaj7", "Dm", "Em", "Am", "Dm7", "Fmaj7", "Esus"], lead="bell", arp=[0, -1, -1, 2, -1, -1, 1, -1], arp2=[-1, 0, -1, -1, 1, -1, -1, 2], drums="none", pad=1.2),
+    "longdep-acte3": dict(dur=220, bpm=76, chords=["Am7", "Fmaj7", "C", "G", "Dm7", "Fmaj7", "C", "Gsus"], lead="pluck", arp=[0, 2, 1, 2, 3, 2, 1, -1], arp2=[0, -1, 1, 2, -1, 3, 2, 1], drums="soft", pad=0.7),
+    "longdep-acte4": dict(dur=125, bpm=84, chords=["C", "G", "Am7", "Fmaj7", "C", "Em7", "Fmaj7", "G"], lead="pluck", arp=[0, 1, 2, 3, 2, 1, 2, -1], arp2=[0, 2, 3, 2, 1, 2, 3, 2], drums="shaker", pad=0.7),
 }
 VTAIL = 0.3  # même valeur que dans src/short/viral.tsx
 
@@ -190,6 +197,7 @@ def render(slug, cfg, loop=None):
     if loop:
         bars = max(1, round(loop / (240 / cfg["bpm"])))
         cfg = dict(cfg, bpm=240 * bars / loop)
+    DUR = cfg.get("dur", 44.0)
     total = loop + 4 if loop else DUR
     buf = np.zeros(int(total * SR))
     drums = np.zeros_like(buf)
@@ -208,7 +216,7 @@ def render(slug, cfg, loop=None):
         add(buf, bass(hz(root), int(beat * 2 * SR)) * 0.28, t0)
         add(buf, bass(hz(root), int(beat * 1.5 * SR)) * 0.22, t0 + 2.5 * beat)
         # arpeggio, sparser in the first 2 bars (intro)
-        for i, k in enumerate(cfg["arp"]):
+        for i, k in enumerate(cfg["arp2"] if "arp2" in cfg and (b // 8) % 2 else cfg["arp"]):
             if k < 0 or (not loop and b < 2 and i % 2):
                 continue
             m = notes[k % len(notes)] + (12 if k >= len(notes) else 0)
