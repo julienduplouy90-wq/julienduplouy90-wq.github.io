@@ -1,0 +1,567 @@
+{
+ "duration": 31.759,
+ "sentences": [
+  {
+   "text": "Dans la schizophrénie, on parle des voix… mais rarement de ce qui manque.",
+   "start": 0.0,
+   "end": 3.564,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 0.04,
+     "end": 0.229
+    },
+    {
+     "word": "la",
+     "start": 0.241,
+     "end": 0.341
+    },
+    {
+     "word": "schizophrénie",
+     "start": 0.352,
+     "end": 1.022
+    },
+    {
+     "word": "on",
+     "start": 1.245,
+     "end": 1.312
+    },
+    {
+     "word": "parle",
+     "start": 1.323,
+     "end": 1.569
+    },
+    {
+     "word": "des",
+     "start": 1.58,
+     "end": 1.691
+    },
+    {
+     "word": "voix",
+     "start": 1.703,
+     "end": 1.948
+    },
+    {
+     "word": "mais",
+     "start": 2.238,
+     "end": 2.35
+    },
+    {
+     "word": "rarement",
+     "start": 2.361,
+     "end": 2.707
+    },
+    {
+     "word": "de",
+     "start": 2.718,
+     "end": 2.819
+    },
+    {
+     "word": "ce",
+     "start": 2.83,
+     "end": 2.93
+    },
+    {
+     "word": "qui",
+     "start": 2.941,
+     "end": 3.075
+    },
+    {
+     "word": "manque",
+     "start": 3.087,
+     "end": 3.444
+    }
+   ]
+  },
+  {
+   "text": "Ce sont les symptômes « négatifs » : quelque chose s'éteint.",
+   "start": 3.784,
+   "end": 6.812,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 3.824,
+     "end": 3.98
+    },
+    {
+     "word": "sont",
+     "start": 3.991,
+     "end": 4.125
+    },
+    {
+     "word": "les",
+     "start": 4.136,
+     "end": 4.237
+    },
+    {
+     "word": "symptômes",
+     "start": 4.248,
+     "end": 4.795
+    },
+    {
+     "word": "négatifs",
+     "start": 4.985,
+     "end": 5.621
+    },
+    {
+     "word": "quelque",
+     "start": 5.755,
+     "end": 6.0
+    },
+    {
+     "word": "chose",
+     "start": 6.012,
+     "end": 6.268
+    },
+    {
+     "word": "s'éteint",
+     "start": 6.279,
+     "end": 6.692
+    }
+   ]
+  },
+  {
+   "text": "Moins d'énergie, moins d'envie de faire les choses.",
+   "start": 7.032,
+   "end": 9.457,
+   "words": [
+    {
+     "word": "Moins",
+     "start": 7.072,
+     "end": 7.306
+    },
+    {
+     "word": "d'énergie",
+     "start": 7.317,
+     "end": 7.808
+    },
+    {
+     "word": "moins",
+     "start": 8.132,
+     "end": 8.277
+    },
+    {
+     "word": "d'envie",
+     "start": 8.288,
+     "end": 8.523
+    },
+    {
+     "word": "de",
+     "start": 8.534,
+     "end": 8.634
+    },
+    {
+     "word": "faire",
+     "start": 8.645,
+     "end": 8.813
+    },
+    {
+     "word": "les",
+     "start": 8.824,
+     "end": 8.913
+    },
+    {
+     "word": "choses",
+     "start": 8.924,
+     "end": 9.337
+    }
+   ]
+  },
+  {
+   "text": "Moins d'émotions sur le visage, moins de mots.",
+   "start": 9.677,
+   "end": 11.913,
+   "words": [
+    {
+     "word": "Moins",
+     "start": 9.717,
+     "end": 9.962
+    },
+    {
+     "word": "d'émotions",
+     "start": 9.973,
+     "end": 10.353
+    },
+    {
+     "word": "sur",
+     "start": 10.364,
+     "end": 10.487
+    },
+    {
+     "word": "le",
+     "start": 10.498,
+     "end": 10.576
+    },
+    {
+     "word": "visage",
+     "start": 10.587,
+     "end": 11.056
+    },
+    {
+     "word": "moins",
+     "start": 11.257,
+     "end": 11.402
+    },
+    {
+     "word": "de",
+     "start": 11.413,
+     "end": 11.514
+    },
+    {
+     "word": "mots",
+     "start": 11.525,
+     "end": 11.793
+    }
+   ]
+  },
+  {
+   "text": "On voit moins les autres, on se replie.",
+   "start": 12.133,
+   "end": 14.19,
+   "words": [
+    {
+     "word": "On",
+     "start": 12.173,
+     "end": 12.262
+    },
+    {
+     "word": "voit",
+     "start": 12.273,
+     "end": 12.44
+    },
+    {
+     "word": "moins",
+     "start": 12.452,
+     "end": 12.619
+    },
+    {
+     "word": "les",
+     "start": 12.63,
+     "end": 12.731
+    },
+    {
+     "word": "autres",
+     "start": 12.742,
+     "end": 13.077
+    },
+    {
+     "word": "on",
+     "start": 13.367,
+     "end": 13.411
+    },
+    {
+     "word": "se",
+     "start": 13.423,
+     "end": 13.557
+    },
+    {
+     "word": "replie",
+     "start": 13.568,
+     "end": 14.07
+    }
+   ]
+  },
+  {
+   "text": "Ces symptômes sont souvent les plus difficiles au quotidien.",
+   "start": 14.41,
+   "end": 17.003,
+   "words": [
+    {
+     "word": "Ces",
+     "start": 14.45,
+     "end": 14.628
+    },
+    {
+     "word": "symptômes",
+     "start": 14.639,
+     "end": 15.063
+    },
+    {
+     "word": "sont",
+     "start": 15.075,
+     "end": 15.197
+    },
+    {
+     "word": "souvent",
+     "start": 15.209,
+     "end": 15.51
+    },
+    {
+     "word": "les",
+     "start": 15.521,
+     "end": 15.622
+    },
+    {
+     "word": "plus",
+     "start": 15.633,
+     "end": 15.8
+    },
+    {
+     "word": "difficiles",
+     "start": 15.811,
+     "end": 16.269
+    },
+    {
+     "word": "au",
+     "start": 16.28,
+     "end": 16.325
+    },
+    {
+     "word": "quotidien",
+     "start": 16.336,
+     "end": 16.883
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : prendre ça pour de la paresse.",
+   "start": 17.223,
+   "end": 19.715,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 17.263,
+     "end": 17.441
+    },
+    {
+     "word": "le",
+     "start": 17.452,
+     "end": 17.564
+    },
+    {
+     "word": "piège",
+     "start": 17.575,
+     "end": 17.999
+    },
+    {
+     "word": "prendre",
+     "start": 18.222,
+     "end": 18.535
+    },
+    {
+     "word": "ça",
+     "start": 18.546,
+     "end": 18.658
+    },
+    {
+     "word": "pour",
+     "start": 18.669,
+     "end": 18.825
+    },
+    {
+     "word": "de",
+     "start": 18.836,
+     "end": 18.926
+    },
+    {
+     "word": "la",
+     "start": 18.937,
+     "end": 19.026
+    },
+    {
+     "word": "paresse",
+     "start": 19.037,
+     "end": 19.595
+    }
+   ]
+  },
+  {
+   "text": "Ce n'est pas un manque de volonté : ça fait partie de la maladie.",
+   "start": 19.935,
+   "end": 23.12,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 19.975,
+     "end": 20.098
+    },
+    {
+     "word": "n'est",
+     "start": 20.109,
+     "end": 20.232
+    },
+    {
+     "word": "pas",
+     "start": 20.243,
+     "end": 20.377
+    },
+    {
+     "word": "un",
+     "start": 20.388,
+     "end": 20.522
+    },
+    {
+     "word": "manque",
+     "start": 20.533,
+     "end": 20.779
+    },
+    {
+     "word": "de",
+     "start": 20.79,
+     "end": 20.901
+    },
+    {
+     "word": "volonté",
+     "start": 20.913,
+     "end": 21.404
+    },
+    {
+     "word": "ça",
+     "start": 21.694,
+     "end": 21.817
+    },
+    {
+     "word": "fait",
+     "start": 21.828,
+     "end": 21.962
+    },
+    {
+     "word": "partie",
+     "start": 21.973,
+     "end": 22.263
+    },
+    {
+     "word": "de",
+     "start": 22.274,
+     "end": 22.363
+    },
+    {
+     "word": "la",
+     "start": 22.375,
+     "end": 22.464
+    },
+    {
+     "word": "maladie",
+     "start": 22.475,
+     "end": 23.0
+    }
+   ]
+  },
+  {
+   "text": "La remédiation cognitive, l'activité et un accompagnement peuvent aider.",
+   "start": 23.34,
+   "end": 27.138,
+   "words": [
+    {
+     "word": "La",
+     "start": 23.38,
+     "end": 23.536
+    },
+    {
+     "word": "remédiation",
+     "start": 23.547,
+     "end": 24.06
+    },
+    {
+     "word": "cognitive",
+     "start": 24.072,
+     "end": 24.697
+    },
+    {
+     "word": "l'activité",
+     "start": 24.976,
+     "end": 25.679
+    },
+    {
+     "word": "et",
+     "start": 25.69,
+     "end": 25.79
+    },
+    {
+     "word": "un",
+     "start": 25.802,
+     "end": 25.857
+    },
+    {
+     "word": "accompagnement",
+     "start": 25.868,
+     "end": 26.427
+    },
+    {
+     "word": "peuvent",
+     "start": 26.438,
+     "end": 26.605
+    },
+    {
+     "word": "aider",
+     "start": 26.616,
+     "end": 27.018
+    }
+   ]
+  },
+  {
+   "text": "Et la patience de l'entourage compte énormément.",
+   "start": 27.358,
+   "end": 29.493,
+   "words": [
+    {
+     "word": "Et",
+     "start": 27.398,
+     "end": 27.487
+    },
+    {
+     "word": "la",
+     "start": 27.498,
+     "end": 27.599
+    },
+    {
+     "word": "patience",
+     "start": 27.61,
+     "end": 28.0
+    },
+    {
+     "word": "de",
+     "start": 28.012,
+     "end": 28.101
+    },
+    {
+     "word": "l'entourage",
+     "start": 28.112,
+     "end": 28.625
+    },
+    {
+     "word": "compte",
+     "start": 28.636,
+     "end": 28.86
+    },
+    {
+     "word": "énormément",
+     "start": 28.871,
+     "end": 29.373
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu connaissais ces symptômes-là ?",
+   "start": 29.713,
+   "end": 31.759,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 29.753,
+     "end": 30.177
+    },
+    {
+     "word": "tu",
+     "start": 30.389,
+     "end": 30.5
+    },
+    {
+     "word": "connaissais",
+     "start": 30.512,
+     "end": 30.891
+    },
+    {
+     "word": "ces",
+     "start": 30.902,
+     "end": 31.036
+    },
+    {
+     "word": "symptômes-là",
+     "start": 31.047,
+     "end": 31.639
+    }
+   ]
+  }
+ ]
+}

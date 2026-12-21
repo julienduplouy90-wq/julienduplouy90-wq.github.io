@@ -56,4 +56,7 @@ Un tableau : vidéo → titre → date/heure → statut (programmé / publié / 
 | mar. 29/12 | proche | antidep |
 | mer. 30/12 | aider | diagnostic |
 | jeu. 31/12 | burnout | psy |
-| ven. 01/01 – sam. 03/01 | libres pour les décalages | |
+| ven. 01/01 | negatifs | brouillard |
+| sam. 02/01 | traitement | bouger |
+| dim. 03/01 | danger | seniors |
+| lun. 04/01 – jeu. 07/01 | libres pour les décalages | |

@@ -163,6 +163,12 @@ TRACKS = {
     "aider": dict(bpm=78, chords=["G", "D", "Em", "C"], lead="pluck", arp=[0, 1, 2, 3, 2, 1, -1, -1], drums="soft", pad=0.6),
     "burnout": dict(bpm=96, chords=["Em", "C", "G", "D"], lead="synth", arp=[0, 1, 2, 1, 0, 1, 2, 3], drums="pulse", pad=0.5),
     "psy": dict(bpm=74, chords=["Fmaj7", "C", "Dm7", "Bbmaj7"], lead="keys", arp=[0, 2, 3, 2, 1, -1, 2, -1], drums="rim", pad=0.7),
+    "negatifs": dict(bpm=64, chords=["Bm", "G", "D", "A"], lead="bell", arp=[0, -1, 1, -1, 2, -1, 1, -1], drums="none", pad=1.0),
+    "danger": dict(bpm=84, chords=["Cmaj7", "Em7", "Am7", "Fmaj7"], lead="pluck", arp=[0, 2, 1, 2, 3, 2, 1, -1], drums="rim", pad=0.6),
+    "traitement": dict(bpm=72, chords=["Eb", "Bb", "Cm", "Ab"], lead="keys", arp=[0, 1, 2, -1, 1, 2, 3, -1], drums="soft", pad=0.8),
+    "brouillard": dict(bpm=70, chords=["Am", "Em", "F", "C"], lead="synth", arp=[0, -1, 2, 1, -1, 2, 3, -1], drums="none", pad=1.0),
+    "bouger": dict(bpm=104, chords=["D", "A", "Bm", "G"], lead="marimba", arp=[0, 1, 2, 3, 2, 1, 2, 1], drums="shaker", pad=0.4),
+    "seniors": dict(bpm=76, chords=["Fmaj7", "Am7", "Bbmaj7", "Csus"], lead="keys", arp=[0, 2, 1, -1, 3, 2, -1, -1], drums="lofi", pad=0.6),
 }
 
 

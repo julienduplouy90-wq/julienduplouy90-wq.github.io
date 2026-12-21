@@ -1,0 +1,672 @@
+{
+ "duration": 36.985,
+ "sentences": [
+  {
+   "text": "Dans le trouble bipolaire, le traitement de fond, c'est la clé.",
+   "start": 0.0,
+   "end": 3.095,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 0.04,
+     "end": 0.196
+    },
+    {
+     "word": "le",
+     "start": 0.207,
+     "end": 0.319
+    },
+    {
+     "word": "trouble",
+     "start": 0.33,
+     "end": 0.62
+    },
+    {
+     "word": "bipolaire",
+     "start": 0.631,
+     "end": 1.156
+    },
+    {
+     "word": "le",
+     "start": 1.412,
+     "end": 1.502
+    },
+    {
+     "word": "traitement",
+     "start": 1.513,
+     "end": 1.87
+    },
+    {
+     "word": "de",
+     "start": 1.881,
+     "end": 1.993
+    },
+    {
+     "word": "fond",
+     "start": 2.004,
+     "end": 2.216
+    },
+    {
+     "word": "c'est",
+     "start": 2.383,
+     "end": 2.517
+    },
+    {
+     "word": "la",
+     "start": 2.528,
+     "end": 2.64
+    },
+    {
+     "word": "clé",
+     "start": 2.651,
+     "end": 2.975
+    }
+   ]
+  },
+  {
+   "text": "On l'appelle souvent régulateur, ou stabilisateur de l'humeur.",
+   "start": 3.315,
+   "end": 6.488,
+   "words": [
+    {
+     "word": "On",
+     "start": 3.355,
+     "end": 3.433
+    },
+    {
+     "word": "l'appelle",
+     "start": 3.444,
+     "end": 3.779
+    },
+    {
+     "word": "souvent",
+     "start": 3.79,
+     "end": 4.069
+    },
+    {
+     "word": "régulateur",
+     "start": 4.08,
+     "end": 4.772
+    },
+    {
+     "word": "ou",
+     "start": 5.063,
+     "end": 5.107
+    },
+    {
+     "word": "stabilisateur",
+     "start": 5.118,
+     "end": 5.799
+    },
+    {
+     "word": "de",
+     "start": 5.81,
+     "end": 5.911
+    },
+    {
+     "word": "l'humeur",
+     "start": 5.922,
+     "end": 6.368
+    }
+   ]
+  },
+  {
+   "text": "Son rôle : éviter les rechutes, vers le haut comme vers le bas.",
+   "start": 6.708,
+   "end": 9.781,
+   "words": [
+    {
+     "word": "Son",
+     "start": 6.748,
+     "end": 6.982
+    },
+    {
+     "word": "rôle",
+     "start": 6.993,
+     "end": 7.317
+    },
+    {
+     "word": "éviter",
+     "start": 7.484,
+     "end": 7.808
+    },
+    {
+     "word": "les",
+     "start": 7.819,
+     "end": 7.908
+    },
+    {
+     "word": "rechutes",
+     "start": 7.919,
+     "end": 8.355
+    },
+    {
+     "word": "vers",
+     "start": 8.578,
+     "end": 8.745
+    },
+    {
+     "word": "le",
+     "start": 8.757,
+     "end": 8.868
+    },
+    {
+     "word": "haut",
+     "start": 8.879,
+     "end": 8.98
+    },
+    {
+     "word": "comme",
+     "start": 8.991,
+     "end": 9.181
+    },
+    {
+     "word": "vers",
+     "start": 9.192,
+     "end": 9.337
+    },
+    {
+     "word": "le",
+     "start": 9.348,
+     "end": 9.449
+    },
+    {
+     "word": "bas",
+     "start": 9.46,
+     "end": 9.661
+    }
+   ]
+  },
+  {
+   "text": "Il se prend aussi quand on va bien : c'est justement là qu'il protège.",
+   "start": 10.001,
+   "end": 13.107,
+   "words": [
+    {
+     "word": "Il",
+     "start": 10.041,
+     "end": 10.208
+    },
+    {
+     "word": "se",
+     "start": 10.219,
+     "end": 10.342
+    },
+    {
+     "word": "prend",
+     "start": 10.353,
+     "end": 10.543
+    },
+    {
+     "word": "aussi",
+     "start": 10.554,
+     "end": 10.788
+    },
+    {
+     "word": "quand",
+     "start": 10.8,
+     "end": 10.933
+    },
+    {
+     "word": "on",
+     "start": 10.945,
+     "end": 11.067
+    },
+    {
+     "word": "va",
+     "start": 11.079,
+     "end": 11.19
+    },
+    {
+     "word": "bien",
+     "start": 11.201,
+     "end": 11.425
+    },
+    {
+     "word": "c'est",
+     "start": 11.625,
+     "end": 11.771
+    },
+    {
+     "word": "justement",
+     "start": 11.782,
+     "end": 12.183
+    },
+    {
+     "word": "là",
+     "start": 12.195,
+     "end": 12.262
+    },
+    {
+     "word": "qu'il",
+     "start": 12.273,
+     "end": 12.429
+    },
+    {
+     "word": "protège",
+     "start": 12.44,
+     "end": 12.987
+    }
+   ]
+  },
+  {
+   "text": "Certains demandent des prises de sang régulières, pour ajuster la dose.",
+   "start": 13.327,
+   "end": 16.879,
+   "words": [
+    {
+     "word": "Certains",
+     "start": 13.367,
+     "end": 13.791
+    },
+    {
+     "word": "demandent",
+     "start": 13.802,
+     "end": 14.204
+    },
+    {
+     "word": "des",
+     "start": 14.215,
+     "end": 14.326
+    },
+    {
+     "word": "prises",
+     "start": 14.338,
+     "end": 14.617
+    },
+    {
+     "word": "de",
+     "start": 14.628,
+     "end": 14.739
+    },
+    {
+     "word": "sang",
+     "start": 14.751,
+     "end": 14.884
+    },
+    {
+     "word": "régulières",
+     "start": 14.896,
+     "end": 15.465
+    },
+    {
+     "word": "pour",
+     "start": 15.699,
+     "end": 15.855
+    },
+    {
+     "word": "ajuster",
+     "start": 15.867,
+     "end": 16.224
+    },
+    {
+     "word": "la",
+     "start": 16.235,
+     "end": 16.347
+    },
+    {
+     "word": "dose",
+     "start": 16.358,
+     "end": 16.759
+    }
+   ]
+  },
+  {
+   "text": "Trouver le bon traitement peut prendre du temps.",
+   "start": 17.099,
+   "end": 19.156,
+   "words": [
+    {
+     "word": "Trouver",
+     "start": 17.139,
+     "end": 17.473
+    },
+    {
+     "word": "le",
+     "start": 17.485,
+     "end": 17.607
+    },
+    {
+     "word": "bon",
+     "start": 17.619,
+     "end": 17.752
+    },
+    {
+     "word": "traitement",
+     "start": 17.764,
+     "end": 18.165
+    },
+    {
+     "word": "peut",
+     "start": 18.177,
+     "end": 18.31
+    },
+    {
+     "word": "prendre",
+     "start": 18.322,
+     "end": 18.634
+    },
+    {
+     "word": "du",
+     "start": 18.645,
+     "end": 18.757
+    },
+    {
+     "word": "temps",
+     "start": 18.768,
+     "end": 19.036
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : l'arrêter seul, parce qu'on se sent stable.",
+   "start": 19.376,
+   "end": 22.582,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 19.416,
+     "end": 19.605
+    },
+    {
+     "word": "le",
+     "start": 19.617,
+     "end": 19.728
+    },
+    {
+     "word": "piège",
+     "start": 19.739,
+     "end": 20.141
+    },
+    {
+     "word": "l'arrêter",
+     "start": 20.32,
+     "end": 20.71
+    },
+    {
+     "word": "seul",
+     "start": 20.721,
+     "end": 21.101
+    },
+    {
+     "word": "parce",
+     "start": 21.324,
+     "end": 21.492
+    },
+    {
+     "word": "qu'on",
+     "start": 21.503,
+     "end": 21.625
+    },
+    {
+     "word": "se",
+     "start": 21.637,
+     "end": 21.759
+    },
+    {
+     "word": "sent",
+     "start": 21.771,
+     "end": 21.916
+    },
+    {
+     "word": "stable",
+     "start": 21.927,
+     "end": 22.462
+    }
+   ]
+  },
+  {
+   "text": "Le risque de rechute augmente, parfois brutalement.",
+   "start": 22.802,
+   "end": 25.339,
+   "words": [
+    {
+     "word": "Le",
+     "start": 22.842,
+     "end": 23.009
+    },
+    {
+     "word": "risque",
+     "start": 23.02,
+     "end": 23.299
+    },
+    {
+     "word": "de",
+     "start": 23.31,
+     "end": 23.422
+    },
+    {
+     "word": "rechute",
+     "start": 23.433,
+     "end": 23.779
+    },
+    {
+     "word": "augmente",
+     "start": 23.79,
+     "end": 24.214
+    },
+    {
+     "word": "parfois",
+     "start": 24.382,
+     "end": 24.672
+    },
+    {
+     "word": "brutalement",
+     "start": 24.683,
+     "end": 25.219
+    }
+   ]
+  },
+  {
+   "text": "Des effets gênants ? On en parle avec son psychiatre : il existe d'autres options.",
+   "start": 25.559,
+   "end": 30.176,
+   "words": [
+    {
+     "word": "Des",
+     "start": 25.599,
+     "end": 25.778
+    },
+    {
+     "word": "effets",
+     "start": 25.789,
+     "end": 26.09
+    },
+    {
+     "word": "gênants",
+     "start": 26.102,
+     "end": 26.492
+    },
+    {
+     "word": "On",
+     "start": 27.254,
+     "end": 27.377
+    },
+    {
+     "word": "en",
+     "start": 27.388,
+     "end": 27.5
+    },
+    {
+     "word": "parle",
+     "start": 27.511,
+     "end": 27.723
+    },
+    {
+     "word": "avec",
+     "start": 27.734,
+     "end": 27.902
+    },
+    {
+     "word": "son",
+     "start": 27.913,
+     "end": 28.035
+    },
+    {
+     "word": "psychiatre",
+     "start": 28.047,
+     "end": 28.571
+    },
+    {
+     "word": "il",
+     "start": 28.806,
+     "end": 28.895
+    },
+    {
+     "word": "existe",
+     "start": 28.906,
+     "end": 29.319
+    },
+    {
+     "word": "d'autres",
+     "start": 29.33,
+     "end": 29.576
+    },
+    {
+     "word": "options",
+     "start": 29.587,
+     "end": 30.056
+    }
+   ]
+  },
+  {
+   "text": "Avec un rythme régulier et un bon suivi, il aide à rester stable.",
+   "start": 30.396,
+   "end": 33.871,
+   "words": [
+    {
+     "word": "Avec",
+     "start": 30.436,
+     "end": 30.648
+    },
+    {
+     "word": "un",
+     "start": 30.66,
+     "end": 30.749
+    },
+    {
+     "word": "rythme",
+     "start": 30.76,
+     "end": 31.061
+    },
+    {
+     "word": "régulier",
+     "start": 31.073,
+     "end": 31.586
+    },
+    {
+     "word": "et",
+     "start": 31.597,
+     "end": 31.686
+    },
+    {
+     "word": "un",
+     "start": 31.698,
+     "end": 31.764
+    },
+    {
+     "word": "bon",
+     "start": 31.776,
+     "end": 31.898
+    },
+    {
+     "word": "suivi",
+     "start": 31.91,
+     "end": 32.267
+    },
+    {
+     "word": "il",
+     "start": 32.579,
+     "end": 32.691
+    },
+    {
+     "word": "aide",
+     "start": 32.702,
+     "end": 32.858
+    },
+    {
+     "word": "à",
+     "start": 32.869,
+     "end": 32.903
+    },
+    {
+     "word": "rester",
+     "start": 32.914,
+     "end": 33.204
+    },
+    {
+     "word": "stable",
+     "start": 33.215,
+     "end": 33.751
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu savais qu'il fallait le prendre même quand tout va bien ?",
+   "start": 34.091,
+   "end": 36.985,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 34.131,
+     "end": 34.544
+    },
+    {
+     "word": "tu",
+     "start": 34.823,
+     "end": 34.934
+    },
+    {
+     "word": "savais",
+     "start": 34.945,
+     "end": 35.213
+    },
+    {
+     "word": "qu'il",
+     "start": 35.224,
+     "end": 35.392
+    },
+    {
+     "word": "fallait",
+     "start": 35.403,
+     "end": 35.615
+    },
+    {
+     "word": "le",
+     "start": 35.626,
+     "end": 35.715
+    },
+    {
+     "word": "prendre",
+     "start": 35.727,
+     "end": 36.006
+    },
+    {
+     "word": "même",
+     "start": 36.017,
+     "end": 36.218
+    },
+    {
+     "word": "quand",
+     "start": 36.229,
+     "end": 36.352
+    },
+    {
+     "word": "tout",
+     "start": 36.363,
+     "end": 36.463
+    },
+    {
+     "word": "va",
+     "start": 36.474,
+     "end": 36.586
+    },
+    {
+     "word": "bien",
+     "start": 36.597,
+     "end": 36.865
+    }
+   ]
+  }
+ ]
+}

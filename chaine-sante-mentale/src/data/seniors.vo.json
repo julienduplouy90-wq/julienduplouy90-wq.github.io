@@ -1,0 +1,577 @@
+{
+ "duration": 32.485,
+ "sentences": [
+  {
+   "text": "Chez les personnes âgées, la dépression passe souvent inaperçue.",
+   "start": 0.0,
+   "end": 3.14,
+   "words": [
+    {
+     "word": "Chez",
+     "start": 0.04,
+     "end": 0.185
+    },
+    {
+     "word": "les",
+     "start": 0.196,
+     "end": 0.285
+    },
+    {
+     "word": "personnes",
+     "start": 0.296,
+     "end": 0.642
+    },
+    {
+     "word": "âgées",
+     "start": 0.654,
+     "end": 0.977
+    },
+    {
+     "word": "la",
+     "start": 1.223,
+     "end": 1.301
+    },
+    {
+     "word": "dépression",
+     "start": 1.312,
+     "end": 1.814
+    },
+    {
+     "word": "passe",
+     "start": 1.825,
+     "end": 2.116
+    },
+    {
+     "word": "souvent",
+     "start": 2.127,
+     "end": 2.428
+    },
+    {
+     "word": "inaperçue",
+     "start": 2.439,
+     "end": 3.02
+    }
+   ]
+  },
+  {
+   "text": "On la confond avec « la vieillesse ».",
+   "start": 3.36,
+   "end": 5.339,
+   "words": [
+    {
+     "word": "On",
+     "start": 3.4,
+     "end": 3.5
+    },
+    {
+     "word": "la",
+     "start": 3.511,
+     "end": 3.634
+    },
+    {
+     "word": "confond",
+     "start": 3.645,
+     "end": 4.047
+    },
+    {
+     "word": "avec",
+     "start": 4.058,
+     "end": 4.393
+    },
+    {
+     "word": "la",
+     "start": 4.527,
+     "end": 4.627
+    },
+    {
+     "word": "vieillesse",
+     "start": 4.638,
+     "end": 5.219
+    }
+   ]
+  },
+  {
+   "text": "Fatigue, douleurs, mauvais sommeil : on met tout sur le dos de l'âge.",
+   "start": 5.559,
+   "end": 9.279,
+   "words": [
+    {
+     "word": "Fatigue",
+     "start": 5.599,
+     "end": 6.134
+    },
+    {
+     "word": "douleurs",
+     "start": 6.346,
+     "end": 6.815
+    },
+    {
+     "word": "mauvais",
+     "start": 6.994,
+     "end": 7.239
+    },
+    {
+     "word": "sommeil",
+     "start": 7.25,
+     "end": 7.686
+    },
+    {
+     "word": "on",
+     "start": 7.942,
+     "end": 7.976
+    },
+    {
+     "word": "met",
+     "start": 7.987,
+     "end": 8.11
+    },
+    {
+     "word": "tout",
+     "start": 8.121,
+     "end": 8.255
+    },
+    {
+     "word": "sur",
+     "start": 8.266,
+     "end": 8.433
+    },
+    {
+     "word": "le",
+     "start": 8.445,
+     "end": 8.545
+    },
+    {
+     "word": "dos",
+     "start": 8.556,
+     "end": 8.679
+    },
+    {
+     "word": "de",
+     "start": 8.69,
+     "end": 8.779
+    },
+    {
+     "word": "l'âge",
+     "start": 8.791,
+     "end": 9.159
+    }
+   ]
+  },
+  {
+   "text": "Elle peut même ressembler à des troubles de la mémoire.",
+   "start": 9.499,
+   "end": 11.846,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 9.539,
+     "end": 9.661
+    },
+    {
+     "word": "peut",
+     "start": 9.673,
+     "end": 9.784
+    },
+    {
+     "word": "même",
+     "start": 9.795,
+     "end": 9.952
+    },
+    {
+     "word": "ressembler",
+     "start": 9.963,
+     "end": 10.454
+    },
+    {
+     "word": "à",
+     "start": 10.465,
+     "end": 10.521
+    },
+    {
+     "word": "des",
+     "start": 10.532,
+     "end": 10.655
+    },
+    {
+     "word": "troubles",
+     "start": 10.666,
+     "end": 10.967
+    },
+    {
+     "word": "de",
+     "start": 10.978,
+     "end": 11.057
+    },
+    {
+     "word": "la",
+     "start": 11.068,
+     "end": 11.157
+    },
+    {
+     "word": "mémoire",
+     "start": 11.168,
+     "end": 11.726
+    }
+   ]
+  },
+  {
+   "text": "La solitude, un deuil, la perte d'autonomie peuvent la déclencher.",
+   "start": 12.066,
+   "end": 15.641,
+   "words": [
+    {
+     "word": "La",
+     "start": 12.106,
+     "end": 12.273
+    },
+    {
+     "word": "solitude",
+     "start": 12.284,
+     "end": 12.842
+    },
+    {
+     "word": "un",
+     "start": 13.132,
+     "end": 13.211
+    },
+    {
+     "word": "deuil",
+     "start": 13.222,
+     "end": 13.579
+    },
+    {
+     "word": "la",
+     "start": 13.791,
+     "end": 13.903
+    },
+    {
+     "word": "perte",
+     "start": 13.914,
+     "end": 14.215
+    },
+    {
+     "word": "d'autonomie",
+     "start": 14.226,
+     "end": 14.762
+    },
+    {
+     "word": "peuvent",
+     "start": 14.773,
+     "end": 14.907
+    },
+    {
+     "word": "la",
+     "start": 14.918,
+     "end": 15.007
+    },
+    {
+     "word": "déclencher",
+     "start": 15.019,
+     "end": 15.521
+    }
+   ]
+  },
+  {
+   "text": "Être triste n'est pas une conséquence normale de l'âge.",
+   "start": 15.861,
+   "end": 18.365,
+   "words": [
+    {
+     "word": "Être",
+     "start": 15.901,
+     "end": 16.147
+    },
+    {
+     "word": "triste",
+     "start": 16.158,
+     "end": 16.537
+    },
+    {
+     "word": "n'est",
+     "start": 16.548,
+     "end": 16.66
+    },
+    {
+     "word": "pas",
+     "start": 16.671,
+     "end": 16.783
+    },
+    {
+     "word": "une",
+     "start": 16.794,
+     "end": 16.928
+    },
+    {
+     "word": "conséquence",
+     "start": 16.939,
+     "end": 17.408
+    },
+    {
+     "word": "normale",
+     "start": 17.419,
+     "end": 17.765
+    },
+    {
+     "word": "de",
+     "start": 17.776,
+     "end": 17.876
+    },
+    {
+     "word": "l'âge",
+     "start": 17.888,
+     "end": 18.245
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : se dire « à son âge, c'est normal ».",
+   "start": 18.585,
+   "end": 21.713,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 18.625,
+     "end": 18.814
+    },
+    {
+     "word": "le",
+     "start": 18.826,
+     "end": 18.937
+    },
+    {
+     "word": "piège",
+     "start": 18.948,
+     "end": 19.35
+    },
+    {
+     "word": "se",
+     "start": 19.584,
+     "end": 19.752
+    },
+    {
+     "word": "dire",
+     "start": 19.763,
+     "end": 20.042
+    },
+    {
+     "word": "à",
+     "start": 20.198,
+     "end": 20.254
+    },
+    {
+     "word": "son",
+     "start": 20.265,
+     "end": 20.41
+    },
+    {
+     "word": "âge",
+     "start": 20.421,
+     "end": 20.723
+    },
+    {
+     "word": "c'est",
+     "start": 20.913,
+     "end": 21.058
+    },
+    {
+     "word": "normal",
+     "start": 21.069,
+     "end": 21.593
+    }
+   ]
+  },
+  {
+   "text": "La dépression se soigne à tout âge.",
+   "start": 21.933,
+   "end": 23.722,
+   "words": [
+    {
+     "word": "La",
+     "start": 21.973,
+     "end": 22.073
+    },
+    {
+     "word": "dépression",
+     "start": 22.085,
+     "end": 22.598
+    },
+    {
+     "word": "se",
+     "start": 22.609,
+     "end": 22.732
+    },
+    {
+     "word": "soigne",
+     "start": 22.743,
+     "end": 23.0
+    },
+    {
+     "word": "à",
+     "start": 23.011,
+     "end": 23.056
+    },
+    {
+     "word": "tout",
+     "start": 23.067,
+     "end": 23.201
+    },
+    {
+     "word": "âge",
+     "start": 23.212,
+     "end": 23.602
+    }
+   ]
+  },
+  {
+   "text": "Garder du lien aide : un appel, une visite, une activité ensemble.",
+   "start": 23.942,
+   "end": 27.93,
+   "words": [
+    {
+     "word": "Garder",
+     "start": 23.982,
+     "end": 24.295
+    },
+    {
+     "word": "du",
+     "start": 24.306,
+     "end": 24.418
+    },
+    {
+     "word": "lien",
+     "start": 24.429,
+     "end": 24.63
+    },
+    {
+     "word": "aide",
+     "start": 24.641,
+     "end": 24.92
+    },
+    {
+     "word": "un",
+     "start": 25.143,
+     "end": 25.199
+    },
+    {
+     "word": "appel",
+     "start": 25.21,
+     "end": 25.668
+    },
+    {
+     "word": "une",
+     "start": 25.935,
+     "end": 26.014
+    },
+    {
+     "word": "visite",
+     "start": 26.025,
+     "end": 26.438
+    },
+    {
+     "word": "une",
+     "start": 26.65,
+     "end": 26.728
+    },
+    {
+     "word": "activité",
+     "start": 26.739,
+     "end": 27.23
+    },
+    {
+     "word": "ensemble",
+     "start": 27.241,
+     "end": 27.81
+    }
+   ]
+  },
+  {
+   "text": "Et en parler à son médecin traitant.",
+   "start": 28.15,
+   "end": 29.728,
+   "words": [
+    {
+     "word": "Et",
+     "start": 28.19,
+     "end": 28.268
+    },
+    {
+     "word": "en",
+     "start": 28.28,
+     "end": 28.347
+    },
+    {
+     "word": "parler",
+     "start": 28.358,
+     "end": 28.659
+    },
+    {
+     "word": "à",
+     "start": 28.67,
+     "end": 28.737
+    },
+    {
+     "word": "son",
+     "start": 28.748,
+     "end": 28.893
+    },
+    {
+     "word": "médecin",
+     "start": 28.905,
+     "end": 29.184
+    },
+    {
+     "word": "traitant",
+     "start": 29.195,
+     "end": 29.608
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu as appelé tes grands-parents cette semaine ?",
+   "start": 29.948,
+   "end": 32.485,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 29.988,
+     "end": 30.434
+    },
+    {
+     "word": "tu",
+     "start": 30.668,
+     "end": 30.802
+    },
+    {
+     "word": "as",
+     "start": 30.814,
+     "end": 30.892
+    },
+    {
+     "word": "appelé",
+     "start": 30.903,
+     "end": 31.215
+    },
+    {
+     "word": "tes",
+     "start": 31.226,
+     "end": 31.349
+    },
+    {
+     "word": "grands-parents",
+     "start": 31.36,
+     "end": 31.762
+    },
+    {
+     "word": "cette",
+     "start": 31.773,
+     "end": 31.941
+    },
+    {
+     "word": "semaine",
+     "start": 31.952,
+     "end": 32.365
+    }
+   ]
+  }
+ ]
+}

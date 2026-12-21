@@ -1,6 +1,6 @@
 # Reels Facebook — page « Julien Duplouy » : objectif inscriptions Callyope
 
-2 Reels par jour (12h30 et 18h30, heure de Paris), du 21/12 au 01/01 ; les 02 et 03/01 restent libres pour décaler. Le lien du formulaire est dans les 2 premières lignes (visible avant « Voir plus ») et dans le commentaire épinglé.
+2 Reels par jour (12h30 et 18h30, heure de Paris), du 21/12 au 03/01 (les 6 derniers, ajoutés le 21/12, occupent le 01, le 02 et le 03/01 ; les 04 au 07/01 restent libres pour décaler). Le lien du formulaire est dans les 2 premières lignes (visible avant « Voir plus ») et dans le commentaire épinglé.
 Fichiers : dossier `Téléchargements/reels-le-cerveau-explique` (versions corrigées du 21/12).
 Déjà sur la page avant ce calendrier : short-depression (« Juste triste ? ») et short-schizophrenie (« Double personnalité ? »).
 
@@ -551,6 +551,162 @@ Aller voir un psy, ce n'est pas « être fou ». Pour la dépression, la psychot
 Participation volontaire, tu peux arrêter à tout moment. Tu connais quelqu'un de concerné ? Partage-lui cette vidéo 🙏
 
 Sources : Haute Autorité de Santé · Assurance Maladie · Inserm · Psycom. Cette vidéo informe, elle ne pose pas de diagnostic.
+Si tu traverses un moment difficile : 3114, numéro national de prévention du suicide, gratuit, 24h/24. En cas d'urgence : 15 ou 112.
+
+Collaboration rémunérée avec Callyope.
+```
+À activer : « Contenu de marque » / partenariat rémunéré avec Callyope.
+
+**Commentaire épinglé**
+```
+👉 Tu vis avec une dépression, une schizophrénie ou un trouble bipolaire (18–65 ans) ? Teste l'application Callyope : 20 min en visio du 4 au 9 janvier, carte-cadeau de 50 €. Inscription : https://form.hopestage.com/et64p3
+```
+
+---
+
+## ven. 01/01 à 12:30 — short-negatifs.mp4
+**Titre** : `Schizophrénie : les symptômes dont on ne parle jamais`
+
+**Texte**
+```
+📣 Tu as entre 18 et 65 ans, tu parles français et tu vis avec une dépression, une schizophrénie ou un trouble bipolaire ? Callyope cherche des volontaires pour tester son application de suivi en psychiatrie : 20 min en visio, du 4 au 9 janvier, carte-cadeau de 50 €.
+👉 Je participe : https://form.hopestage.com/et64p3
+
+Dans la schizophrénie, on parle souvent des voix… mais rarement de ce qui manque. Ce sont les symptômes dits « négatifs » : moins d'énergie, moins d'envie de faire les choses, moins d'émotions sur le visage, moins de mots, et on voit moins les autres. Ces symptômes sont souvent les plus difficiles au quotidien. Le piège : prendre ça pour de la paresse. Ce n'est pas un manque de volonté, ça fait partie de la maladie. La remédiation cognitive, l'activité et un accompagnement peuvent aider, et la patience de l'entourage compte énormément.
+
+Participation volontaire, tu peux arrêter à tout moment. Tu connais quelqu'un de concerné ? Partage-lui cette vidéo 🙏
+
+Sources : Haute Autorité de Santé · Inserm · Psycom · Réhabilitation psychosociale. Cette vidéo informe, elle ne pose pas de diagnostic.
+Si tu traverses un moment difficile : 3114, numéro national de prévention du suicide, gratuit, 24h/24. En cas d'urgence : 15 ou 112.
+
+Collaboration rémunérée avec Callyope.
+```
+À activer : « Contenu de marque » / partenariat rémunéré avec Callyope.
+
+**Commentaire épinglé**
+```
+👉 Tu vis avec une dépression, une schizophrénie ou un trouble bipolaire (18–65 ans) ? Teste l'application Callyope : 20 min en visio du 4 au 9 janvier, carte-cadeau de 50 €. Inscription : https://form.hopestage.com/et64p3
+```
+
+---
+
+## ven. 01/01 à 18:30 — short-brouillard.mp4
+**Titre** : `Dépression : quand la tête est dans le brouillard`
+
+**Texte**
+```
+📣 Tu as entre 18 et 65 ans, tu parles français et tu vis avec une dépression, une schizophrénie ou un trouble bipolaire ? Callyope cherche des volontaires pour tester son application de suivi en psychiatrie : 20 min en visio, du 4 au 9 janvier, carte-cadeau de 50 €.
+👉 Je participe : https://form.hopestage.com/et64p3
+
+La dépression, ce n'est pas que de la tristesse : elle touche aussi la tête. On relit trois fois la même page sans rien retenir, on oublie un rendez-vous, une course, un message. Décider devient épuisant, même pour un détail, et tout semble ralenti : penser, parler, bouger. Au travail ou en cours, on se sent nul. Le piège : croire qu'on devient bête. Ce n'est pas ton intelligence, c'est la dépression qui ralentit le cerveau, et en général la concentration revient quand la dépression se soigne. En attendant : des listes, une tâche à la fois, et en parler à ton médecin.
+
+Participation volontaire, tu peux arrêter à tout moment. Tu connais quelqu'un de concerné ? Partage-lui cette vidéo 🙏
+
+Sources : Inserm · Haute Autorité de Santé · Psycom. Cette vidéo informe, elle ne pose pas de diagnostic.
+Si tu traverses un moment difficile : 3114, numéro national de prévention du suicide, gratuit, 24h/24. En cas d'urgence : 15 ou 112.
+
+Collaboration rémunérée avec Callyope.
+```
+À activer : « Contenu de marque » / partenariat rémunéré avec Callyope.
+
+**Commentaire épinglé**
+```
+👉 Tu vis avec une dépression, une schizophrénie ou un trouble bipolaire (18–65 ans) ? Teste l'application Callyope : 20 min en visio du 4 au 9 janvier, carte-cadeau de 50 €. Inscription : https://form.hopestage.com/et64p3
+```
+
+---
+
+## sam. 02/01 à 12:30 — short-traitement.mp4
+**Titre** : `Trouble bipolaire : pourquoi on continue le traitement quand ça va`
+
+**Texte**
+```
+📣 Tu as entre 18 et 65 ans, tu parles français et tu vis avec une dépression, une schizophrénie ou un trouble bipolaire ? Callyope cherche des volontaires pour tester son application de suivi en psychiatrie : 20 min en visio, du 4 au 9 janvier, carte-cadeau de 50 €.
+👉 Je participe : https://form.hopestage.com/et64p3
+
+Dans le trouble bipolaire, le traitement de fond, c'est la clé. On l'appelle souvent régulateur ou stabilisateur de l'humeur. Son rôle : éviter les rechutes, vers le haut comme vers le bas. Il se prend aussi quand on va bien : c'est justement là qu'il protège. Certains demandent des prises de sang régulières pour ajuster la dose, et trouver le bon traitement peut prendre du temps. Le piège : l'arrêter seul parce qu'on se sent stable, car le risque de rechute augmente, parfois brutalement. Des effets gênants ? On en parle avec son psychiatre : il existe d'autres options. Avec un rythme de vie régulier et un bon suivi, il aide à rester stable.
+
+Participation volontaire, tu peux arrêter à tout moment. Tu connais quelqu'un de concerné ? Partage-lui cette vidéo 🙏
+
+Sources : Haute Autorité de Santé · Inserm · FondaMental · Psycom. Cette vidéo informe, elle ne pose pas de diagnostic.
+Si tu traverses un moment difficile : 3114, numéro national de prévention du suicide, gratuit, 24h/24. En cas d'urgence : 15 ou 112.
+
+Collaboration rémunérée avec Callyope.
+```
+À activer : « Contenu de marque » / partenariat rémunéré avec Callyope.
+
+**Commentaire épinglé**
+```
+👉 Tu vis avec une dépression, une schizophrénie ou un trouble bipolaire (18–65 ans) ? Teste l'application Callyope : 20 min en visio du 4 au 9 janvier, carte-cadeau de 50 €. Inscription : https://form.hopestage.com/et64p3
+```
+
+---
+
+## sam. 02/01 à 18:30 — short-bouger.mp4
+**Titre** : `Dépression : pourquoi bouger aide vraiment`
+
+**Texte**
+```
+📣 Tu as entre 18 et 65 ans, tu parles français et tu vis avec une dépression, une schizophrénie ou un trouble bipolaire ? Callyope cherche des volontaires pour tester son application de suivi en psychiatrie : 20 min en visio, du 4 au 9 janvier, carte-cadeau de 50 €.
+👉 Je participe : https://form.hopestage.com/et64p3
+
+Bouger aide contre la dépression : c'est même recommandé. Pas besoin d'être sportif, une marche rapide suffit : trente minutes, plusieurs fois par semaine, c'est un bon objectif. L'activité physique agit sur le sommeil, le stress et l'humeur, et chaque petit pas redonne un peu de contrôle. Quand on est épuisé, on commence tout petit : cinq minutes. Le piège : attendre d'avoir envie pour commencer, alors que dans la dépression l'envie vient souvent après l'action. À plusieurs, c'est plus facile : un ami, un club, une balade. Ça ne remplace pas un traitement : ça l'accompagne.
+
+Participation volontaire, tu peux arrêter à tout moment. Tu connais quelqu'un de concerné ? Partage-lui cette vidéo 🙏
+
+Sources : Haute Autorité de Santé · OMS · Inserm · Psycom. Cette vidéo informe, elle ne pose pas de diagnostic.
+Si tu traverses un moment difficile : 3114, numéro national de prévention du suicide, gratuit, 24h/24. En cas d'urgence : 15 ou 112.
+
+Collaboration rémunérée avec Callyope.
+```
+À activer : « Contenu de marque » / partenariat rémunéré avec Callyope.
+
+**Commentaire épinglé**
+```
+👉 Tu vis avec une dépression, une schizophrénie ou un trouble bipolaire (18–65 ans) ? Teste l'application Callyope : 20 min en visio du 4 au 9 janvier, carte-cadeau de 50 €. Inscription : https://form.hopestage.com/et64p3
+```
+
+---
+
+## dim. 03/01 à 12:30 — short-danger.mp4
+**Titre** : `Schizophrène = dangereux ? Faux.`
+
+**Texte**
+```
+📣 Tu as entre 18 et 65 ans, tu parles français et tu vis avec une dépression, une schizophrénie ou un trouble bipolaire ? Callyope cherche des volontaires pour tester son application de suivi en psychiatrie : 20 min en visio, du 4 au 9 janvier, carte-cadeau de 50 €.
+👉 Je participe : https://form.hopestage.com/et64p3
+
+« Schizophrène, donc dangereux » : c'est l'une des idées reçues les plus répandues. En réalité, la grande majorité des personnes concernées ne sont pas violentes, et elles sont même plus souvent victimes de violences que les autres. Les films et les faits divers donnent une image faussée. Résultat : la peur, l'isolement, et beaucoup de personnes qui n'osent plus consulter. Le piège : avoir peur au lieu de tendre la main. Avec un traitement et un suivi, beaucoup vivent chez elles, travaillent et ont des projets. Changer les mots, c'est déjà changer le regard : on dit « une personne qui vit avec une schizophrénie », pas « un schizo ».
+
+Participation volontaire, tu peux arrêter à tout moment. Tu connais quelqu'un de concerné ? Partage-lui cette vidéo 🙏
+
+Sources : Psycom · Inserm · Haute Autorité de Santé · Unafam. Cette vidéo informe, elle ne pose pas de diagnostic.
+Si tu traverses un moment difficile : 3114, numéro national de prévention du suicide, gratuit, 24h/24. En cas d'urgence : 15 ou 112.
+
+Collaboration rémunérée avec Callyope.
+```
+À activer : « Contenu de marque » / partenariat rémunéré avec Callyope.
+
+**Commentaire épinglé**
+```
+👉 Tu vis avec une dépression, une schizophrénie ou un trouble bipolaire (18–65 ans) ? Teste l'application Callyope : 20 min en visio du 4 au 9 janvier, carte-cadeau de 50 €. Inscription : https://form.hopestage.com/et64p3
+```
+
+---
+
+## dim. 03/01 à 18:30 — short-seniors.mp4
+**Titre** : `Dépression chez les personnes âgées : « à son âge, c'est normal » ? Non.`
+
+**Texte**
+```
+📣 Tu as entre 18 et 65 ans, tu parles français et tu vis avec une dépression, une schizophrénie ou un trouble bipolaire ? Callyope cherche des volontaires pour tester son application de suivi en psychiatrie : 20 min en visio, du 4 au 9 janvier, carte-cadeau de 50 €.
+👉 Je participe : https://form.hopestage.com/et64p3
+
+Chez les personnes âgées, la dépression passe souvent inaperçue : on la confond avec « la vieillesse ». Fatigue, douleurs, mauvais sommeil : on met tout sur le dos de l'âge, et elle peut même ressembler à des troubles de la mémoire. La solitude, un deuil ou la perte d'autonomie peuvent la déclencher. Être triste n'est pas une conséquence normale de l'âge. Le piège : se dire « à son âge, c'est normal ». La dépression se soigne à tout âge. Garder du lien aide : un appel, une visite, une activité ensemble. Et en parler à son médecin traitant.
+
+Participation volontaire, tu peux arrêter à tout moment. Tu connais quelqu'un de concerné ? Partage-lui cette vidéo 🙏
+
+Sources : Haute Autorité de Santé · Santé publique France · Inserm · Psycom. Cette vidéo informe, elle ne pose pas de diagnostic.
 Si tu traverses un moment difficile : 3114, numéro national de prévention du suicide, gratuit, 24h/24. En cas d'urgence : 15 ou 112.
 
 Collaboration rémunérée avec Callyope.
