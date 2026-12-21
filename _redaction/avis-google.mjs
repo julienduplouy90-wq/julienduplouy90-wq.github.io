@@ -16,7 +16,7 @@ import { releverAvis } from './avis-google-core.mjs';
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, '..');
 const DONNEES = join(ICI, 'avis.json');
-const FICHE = { requete: 'Tambouloup', placeId: 'ChIJo3xxXcIxqBIRjjZltOl1LZM' };
+const FICHE = { requete: 'Tambouloup', placeId: 'ChIJo3xxXcIxqBIRjjZltOl1LZM', variantes: ['Tambouloup Gerde'] };
 const LIEN_AVIS =
   'https://www.google.com/search?q=Tambouloup&amp;ludocid=10605262344141747854#lrd=0x12a831c25d717ca3:0x932d75e9b465368e,1';
 const LIEN_DEPOSER = 'https://g.page/r/CY42ZbTpdS2TEBI/review';
@@ -122,6 +122,10 @@ const rapport = { nouveaux: [], aVerifier: [], noteAvant: d.note, nombreAvant: d
 
 if (!process.argv.includes('--rendu')) {
   const g = await releverAvis(FICHE);
+  if (g.nombre < d.nombre) {
+    // Une baisse signale presque toujours une mauvaise fiche relevée : on ne publie rien.
+    throw new Error(`Nombre d’avis en baisse (${d.nombre} → ${g.nombre}) : fiche suspecte, rien n’est modifié.`);
+  }
   d.note = g.note;
   d.nombre = g.nombre;
   const connus = new Set(d.avis.map((a) => a.id).concat(d.avis.map((a) => cle(a.texte))));

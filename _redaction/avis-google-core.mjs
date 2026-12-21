@@ -35,15 +35,26 @@ export function dateDepuisRelatif(relatif, maintenant = new Date()) {
 
 const nombreFr = (s) => Number(String(s).replace(/\s| | /g, '').replace(',', '.'));
 
-export async function releverAvis(options, essais = 3) {
-  for (let i = 1; ; i++) {
-    try {
-      return await releverUneFois(options);
-    } catch (e) {
-      if (i >= essais) throw e;
-      await new Promise((r) => setTimeout(r, 15000));
+export async function releverAvis({ requete, placeId, variantes = [] }, essais = 3) {
+  // Google résout parfois l'identifiant de lieu vers la fiche de l'ADRESSE (« Aucun avis ») :
+  // on essaie donc plusieurs formes de lien avant d'abandonner.
+  const liens = [
+    { requete, placeId },
+    { requete },
+    ...variantes.map((v) => ({ requete: v })),
+  ];
+  let derniere;
+  for (let i = 0; i < essais; i++) {
+    for (const lien of liens) {
+      try {
+        return await releverUneFois(lien);
+      } catch (e) {
+        derniere = e;
+      }
     }
+    await new Promise((r) => setTimeout(r, 15000));
   }
+  throw derniere;
 }
 
 async function releverUneFois({ requete, placeId }) {

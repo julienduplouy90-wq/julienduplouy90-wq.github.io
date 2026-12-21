@@ -1,8 +1,16 @@
 {
   "fiche": "Tambouloup (Gerde) — place_id ChIJo3xxXcIxqBIRjjZltOl1LZM",
   "note": 5,
-  "nombre": 3,
+  "nombre": 4,
   "avis": [
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21Wa1JFMVBkblYwZFdKQ01WOXJiWFZETkdGUWFGRRAB",
+      "auteur": "Alex Andre",
+      "nom": "Alex A.",
+      "note": 5,
+      "texte": "Voyagez dans votre monde intérieur avec Alexandre, au son des tambours, en douceur et sécurité.\nRencontrez vos animaux de pouvoir, découvrez des outils que vous pourrez  utiliser vous même, qui vous aideront à vous développer au quotidien.\nVoyageur de l'intérieur, je vous invite à prendre un billet!\nMerci beaucoup Alexandre, c'était une expérience vraiment enrichissante pour moi.",
+      "date": "décembre 2026"
+    },
     {
       "id": "Ci9DQUlRQUNvZENodHljRjlvT2w4MFUyRkdVVkZSYWtOUVgxOTNkM0JDUkhad01IYxAB",
       "auteur": "A",
@@ -26,5 +34,5 @@
       "date": "décembre 2026"
     }
   ],
-  "releve": "2026-12-14"
+  "releve": "2026-12-21"
 }
