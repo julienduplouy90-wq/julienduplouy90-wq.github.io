@@ -7,6 +7,11 @@ import { SOURIANTE_SECONDS, ShortSouriante } from "./short/Souriante";
 import { AIDER_SECONDS, ShortAider } from "./short/Aider";
 import { BURNOUT_SECONDS, ShortBurnout } from "./short/Burnout";
 import { PSY_SECONDS, ShortPsy } from "./short/Psy";
+import { SANSTRISTESSEA_SECONDS, SANSTRISTESSEB_SECONDS, ShortSansTristesseA, ShortSansTristesseB } from "./short/SansTristesse";
+import { JAMAISDIREA_SECONDS, JAMAISDIREB_SECONDS, ShortJamaisDireA, ShortJamaisDireB } from "./short/JamaisDire";
+import { DETROPA_SECONDS, DETROPB_SECONDS, ShortDeTropA, ShortDeTropB } from "./short/DeTrop";
+import { DOULEURSA_SECONDS, DOULEURSB_SECONDS, ShortDouleursA, ShortDouleursB } from "./short/Douleurs";
+import { ARRETA_SECONDS, ARRETB_SECONDS, ShortArretA, ShortArretB } from "./short/Arret";
 import { QUESTIONA_SECONDS, QUESTIONB_SECONDS, ShortQuestionA, ShortQuestionB } from "./short/Question";
 import { NEGATIFS_SECONDS, ShortNegatifs } from "./short/Negatifs";
 import { DANGER_SECONDS, ShortDanger } from "./short/Danger";
@@ -71,6 +76,16 @@ export const RemotionRoot = () => {
       <Composition id="Short-Seniors" component={ShortSeniors} durationInFrames={Math.round(SENIORS_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-QuestionA" component={ShortQuestionA} durationInFrames={Math.round(QUESTIONA_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-QuestionB" component={ShortQuestionB} durationInFrames={Math.round(QUESTIONB_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-SanstristesseA" component={ShortSansTristesseA} durationInFrames={Math.round(SANSTRISTESSEA_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-SanstristesseB" component={ShortSansTristesseB} durationInFrames={Math.round(SANSTRISTESSEB_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-JamaisdireA" component={ShortJamaisDireA} durationInFrames={Math.round(JAMAISDIREA_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-JamaisdireB" component={ShortJamaisDireB} durationInFrames={Math.round(JAMAISDIREB_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-DetropA" component={ShortDeTropA} durationInFrames={Math.round(DETROPA_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-DetropB" component={ShortDeTropB} durationInFrames={Math.round(DETROPB_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-DouleursA" component={ShortDouleursA} durationInFrames={Math.round(DOULEURSA_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-DouleursB" component={ShortDouleursB} durationInFrames={Math.round(DOULEURSB_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-ArretA" component={ShortArretA} durationInFrames={Math.round(ARRETA_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="Short-ArretB" component={ShortArretB} durationInFrames={Math.round(ARRETB_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Cerveau" component={ShortCerveau} durationInFrames={Math.round(CERVEAU_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Hommes" component={ShortHommes} durationInFrames={Math.round(HOMMES_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Short-Postpartum" component={ShortPostpartum} durationInFrames={Math.round(POSTPARTUM_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />

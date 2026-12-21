@@ -1,6 +1,6 @@
 # Short « Dépression sans tristesse » — format viral, Vrai / Faux
 
-Rendu : `Short-SansTristesseA` et `Short-SansTristesseB` → `out/short-sanstristesse-a.mp4` et `-b.mp4`. Modèle : `src/short/viral.tsx`.
+Rendu : `Short-SanstristesseA` et `Short-SanstristesseB` → `out/short-sanstristesse-a.mp4` et `-b.mp4`. Modèle : `src/short/viral.tsx`.
 
 ## Script (une phrase = un plan)
 Hook A. Tu peux être en dépression sans te sentir triste.

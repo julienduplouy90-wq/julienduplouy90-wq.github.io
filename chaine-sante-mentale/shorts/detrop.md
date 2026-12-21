@@ -1,6 +1,6 @@
 # Short « Se croire de trop » — format viral, Ce que les proches ne voient pas
 
-Rendu : `Short-DeTropA` et `Short-DeTropB` → `out/short-detrop-a.mp4` et `-b.mp4`. Modèle : `src/short/viral.tsx`.
+Rendu : `Short-DetropA` et `Short-DetropB` → `out/short-detrop-a.mp4` et `-b.mp4`. Modèle : `src/short/viral.tsx`.
 
 ## Script (une phrase = un plan)
 Hook A. La dépression ment : elle te fait croire que tu déranges.

@@ -1,6 +1,6 @@
 # Short « 3 phrases à ne jamais dire » — format viral, 3 phrases à ne jamais dire
 
-Rendu : `Short-JamaisDireA` et `Short-JamaisDireB` → `out/short-jamaisdire-a.mp4` et `-b.mp4`. Modèle : `src/short/viral.tsx`.
+Rendu : `Short-JamaisdireA` et `Short-JamaisdireB` → `out/short-jamaisdire-a.mp4` et `-b.mp4`. Modèle : `src/short/viral.tsx`.
 
 ## Script (une phrase = un plan)
 Hook A. Ne dis jamais « ça va passer » à quelqu'un en dépression.
