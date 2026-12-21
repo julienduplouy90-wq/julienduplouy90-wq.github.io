@@ -175,12 +175,12 @@ TRACKS = {
     "bouger": dict(bpm=104, chords=["D", "A", "Bm", "G"], lead="marimba", arp=[0, 1, 2, 3, 2, 1, 2, 1], drums="shaker", pad=0.4),
     "seniors": dict(bpm=76, chords=["Fmaj7", "Am7", "Bbmaj7", "Csus"], lead="keys", arp=[0, 2, 1, -1, 3, 2, -1, -1], drums="lofi", pad=0.6),
     # Shorts « viral » (hooks A/B) : lancer avec le suffixe -a ou -b
-    "question": dict(bpm=70, chords=["Dbmaj7", "Ab", "Bbm", "Gb"], lead="keys", arp=[0, -1, 2, 1, 3, -1, 2, -1], drums="soft", pad=0.9),
-    "sanstristesse": dict(bpm=82, chords=["Em7", "Cmaj7", "G", "D"], lead="bell", arp=[0, 2, -1, 1, 3, -1, 2, 1], drums="rim", pad=0.7),
-    "jamaisdire": dict(bpm=92, chords=["Bbmaj7", "Gm7", "Eb", "F"], lead="pluck", arp=[0, 1, 2, 3, -1, 2, 1, -1], drums="lofi", pad=0.5),
-    "detrop": dict(bpm=66, chords=["F#m", "D", "A", "E"], lead="keys", arp=[0, -1, 1, 2, -1, 3, 2, -1], drums="none", pad=1.0),
-    "douleurs": dict(bpm=80, chords=["Cm7", "Abmaj7", "Eb", "Bb"], lead="marimba", arp=[0, 2, 1, -1, 2, 3, 1, -1], drums="pulse", pad=0.6),
-    "arret": dict(bpm=90, chords=["A", "F#m7", "D", "E"], lead="synth", arp=[0, 1, -1, 2, 3, -1, 2, 1], drums="shaker", pad=0.5),
+    "question": dict(bpm=66, chords=["Gbmaj7", "Db", "Ebm7", "Bbm7"], lead="pluck", arp=[0, -1, 2, 1, 3, -1, 2, -1], drums="none", pad=0.9),
+    "sanstristesse": dict(bpm=82, chords=["Em7", "Am7", "Cmaj7", "Bm7"], lead="bell", arp=[0, 2, -1, 1, 3, -1, 2, 1], drums="rim", pad=0.7),
+    "jamaisdire": dict(bpm=92, chords=["Cm7", "F", "Bbmaj7", "Gm7"], lead="pluck", arp=[0, 1, 2, 3, -1, 2, 1, -1], drums="lofi", pad=0.5),
+    "detrop": dict(bpm=62, chords=["F#m", "E", "D", "E"], lead="keys", arp=[0, -1, 1, 2, -1, 3, 2, -1], drums="none", pad=1.0),
+    "douleurs": dict(bpm=80, chords=["Cm7", "Gm7", "Abmaj7", "Fm7"], lead="marimba", arp=[0, 2, 1, -1, 2, 3, 1, -1], drums="pulse", pad=0.6),
+    "arret": dict(bpm=90, chords=["A", "D", "F#m7", "E"], lead="synth", arp=[0, 1, -1, 2, 3, -1, 2, 1], drums="shaker", pad=0.5),
 }
 VTAIL = 0.3  # même valeur que dans src/short/viral.tsx
 

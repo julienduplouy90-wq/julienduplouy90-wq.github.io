@@ -42,7 +42,9 @@ Films animés **sans voix**, rapides et visuellement explicites (environ 1 à 3 
 - **Modèle à copier** : `src/short/Question.tsx` avec `src/short/viral.tsx` (`ViralShort`). Prompt : `PROMPT-SHORTS-VIRAL.md`. Les anciens Shorts (`premium.tsx`) ne changent pas.
 - **22 à 30 s**, 6 à 9 phrases, 65 à 90 mots. Hook de 12 mots max : contradiction, erreur fréquente ou symptôme méconnu, jamais une intro descriptive. Toujours 2 hooks (A et B) avec le même corps.
 - **Un seul texte à l'écran** : les sous-titres (3 à 5 mots, groupe affiché d'un coup, mot dit en orange). Pas de titre, d'étiquette ni de texte dans les dessins (sauf « ? » et « … »). Seule exception : le bandeau 3114.
+- **Mise en page aérée** (retour de Julien, 21/12/2026 : « tout est un peu trop serré, le bas n'est pas exploité ») : bandeau 3114 de y = 136 à 286, dessins étalés de y = 400 à 1420, sous-titres à y = 1600 (l'interface YouTube couvre la suite). Laisser au moins 100 px entre deux dessins superposés et 90 px sur les côtés : espacer plutôt qu'agrandir.
 - **Pas d'écran de fin.** La dernière phrase s'enchaîne avec le hook et la dernière image est la première (`ViralShort` s'en charge). Le plan 1 doit donc être complet dès l'image 0.
+- **Une musique vraiment différente par Short** (rappel de Julien, 21/12/2026) : suite d'accords, mélodie, instrument et tempo inédits, vérifiés par `python outils/test_musiques.py`. A et B d'un même Short gardent le même morceau, pour que le test ne compare que le hook.
 - **3114** en bandeau : à partir du 3e plan, ou du début à la fin avec le 15 / 112 pour un sujet suicide (`bandeau="toujours"`), et sans annonce rémunérée dans la description.
 - CTA de partage ou d'enregistrement, jamais culpabilisant. Varier les formats : 3 phrases à ne jamais dire, Vrai / Faux, Ce que les proches ne voient pas.
 - Ne pas placer du texte avec `measureText` : il peut mesurer avant le chargement de Caveat, et l'espacement change d'une image à l'autre.

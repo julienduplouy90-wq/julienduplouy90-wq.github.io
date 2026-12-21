@@ -13,6 +13,8 @@ import { timing, VOData } from "./voshort";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const CX = 540;
+// Mise en page aérée (retour de Julien, 21/12/2026) : bandeau en haut, dessins de y = 400 à 1420, sous-titres bas mais au-dessus de l'interface YouTube.
+export const CAP_Y = 1600;
 export const VTAIL = 0.3; // s après la voix : juste le temps de reboucler
 const LOOP = 8; // images de raccord vers la première image
 const OVER = 8;
@@ -39,14 +41,14 @@ const RevealIn = ({ kind, dur = OVER, children }: { kind: Reveal; dur?: number; 
 };
 
 /** Sous-titres : le groupe entier s'affiche d'un coup et le mot prononcé passe en orange. Aucun mot n'arrive « trop tard ». */
-export const VCaptions = ({ chunks, t, y = 1500, size = 118 }: { chunks: CChunk[]; t: number; y?: number; size?: number }) => {
+export const VCaptions = ({ chunks, t, y = CAP_Y, size = 118 }: { chunks: CChunk[]; t: number; y?: number; size?: number }) => {
   let i = -1;
   chunks.forEach((c, k) => { if (t >= c.start - 0.06 || k === 0) i = k; });
   if (i < 0) return null;
   const c = chunks[i];
   // Largeur estimée et non mesurée : measureText peut tomber avant le chargement de Caveat, et l'espacement change alors d'une image à l'autre.
   const chars = c.words.reduce((a, w) => a + (w.show ?? w.word).length + 1, -1);
-  const fs = Math.min(size, 930 / (chars * 0.39));
+  const fs = Math.min(size, 890 / (chars * 0.39));
   const pop = i === 0 ? 1 : interpolate(t - c.start, [-0.06, 0.06], [0.92, 1], clamp);
   let cur = 0;
   c.words.forEach((w, k) => { if (t >= w.start - 0.03) cur = k; });
@@ -64,13 +66,13 @@ export const VCaptions = ({ chunks, t, y = 1500, size = 118 }: { chunks: CChunk[
 /** Bandeau 3114 : discret, mais lisible sur un téléphone. `urgence` ajoute le 15 / 112 (sujet suicide). */
 export const Bandeau3114 = ({ o = 1, urgence = false }: { o?: number; urgence?: boolean }) => (
   <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: o }}>
-    <g transform="translate(540 235)">
-      <rect x={-470} y={-58} width={940} height={urgence ? 164 : 100} rx={26} fill={PAPER} stroke={INK} strokeWidth={5} />
-      <text y={14} textAnchor="middle" fontFamily={HAND} fontWeight={700} fontSize={62} fill={INK}>
-        Besoin d'aide ? <tspan fontSize={74}>3114</tspan> · gratuit, 24h/24
+    <g transform="translate(540 190)">
+      <rect x={-430} y={-54} width={860} height={urgence ? 150 : 94} rx={26} fill={PAPER} stroke={INK} strokeWidth={5} />
+      <text y={14} textAnchor="middle" fontFamily={HAND} fontWeight={700} fontSize={56} fill={INK}>
+        Besoin d'aide ? <tspan fontSize={66}>3114</tspan> · gratuit, 24h/24
       </text>
       {urgence && (
-        <text y={80} textAnchor="middle" fontFamily={HAND} fontWeight={700} fontSize={54} fill={INK}>Danger immédiat : 15 ou 112</text>
+        <text y={74} textAnchor="middle" fontFamily={HAND} fontWeight={700} fontSize={48} fill={INK}>Danger immédiat : 15 ou 112</text>
       )}
     </g>
   </svg>

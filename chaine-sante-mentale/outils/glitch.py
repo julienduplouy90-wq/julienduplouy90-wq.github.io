@@ -7,7 +7,7 @@ for n in sys.argv[1:]:
     a=np.frombuffer(p.stdout,np.uint8).reshape(-1,384,216).astype(float)
     bad=[]
     for i,f in enumerate(a):
-        for y0,y1,sens in ((44,80,1),(280,310,-1)):
+        for y0,y1,sens in ((44,80,1),(299,329,-1)):
             z=f[y0:y1,20:200]
             if z.std()<15: continue
             if min(np.abs(z-f[y0+sens*s:y1+sens*s,20:200]).mean() for s in range(60,90))<4: bad.append(i); break

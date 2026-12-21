@@ -31,12 +31,12 @@ const build = (VO: VOData, variant: "A" | "B", tKey: number): { C: React.FC; r: 
     return (
       <>
         <Cam z={tween(t, [0, 3], [1, 1.06])}>
-          <Spot y={1010} r={520} shadowY={1240} />
-          <G x={290} y={1050} s={1.6}><Head eyes="open" brows="worried" mouth="o" look={[7, 0]} sweat={1} /></G>
-          <G x={790} y={1050} s={1.6}><Head eyes="open" brows="worried" mouth="flat" look={[-7, 0]} /></G>
-          <G x={330} y={640} s={1.5 + 0.18 * asked * (1 - asked) * 4}><Say text={variant === "A" || asked > 0.5 ? "?" : "…"} /></G>
-          {variant === "A" && <G x={790} y={690} s={1.5}><Bulb /></G>}
-          {variant === "A" && <G x={790} y={690}><Cross p={ease(t, tKey, 0.3)} size={150} /></G>}
+          <Spot y={1130} r={520} shadowY={1365} />
+          <G x={270} y={1180} s={1.45}><Head eyes="open" brows="worried" mouth="o" look={[7, 0]} sweat={1} /></G>
+          <G x={810} y={1180} s={1.45}><Head eyes="open" brows="worried" mouth="flat" look={[-7, 0]} /></G>
+          <G x={300} y={700} s={1.3 + 0.18 * asked * (1 - asked) * 4}><Say text={variant === "A" || asked > 0.5 ? "?" : "…"} /></G>
+          {variant === "A" && <G x={810} y={710} s={1.4}><Bulb /></G>}
+          {variant === "A" && <G x={810} y={710}><Cross p={ease(t, tKey, 0.3)} size={150} /></G>}
         </Cam>
         <Sfx at={tKey} file="pop2.wav" volume={0.35} />
       </>
@@ -48,9 +48,9 @@ const build = (VO: VOData, variant: "A" | "B", tKey: number): { C: React.FC; r: 
     return (
       <>
         <Cam z={tween(t, [0, 3], [1, 1.05])}>
-          <Spot y={900} r={480} shadowY={1270} />
-          <G x={CX} y={900} s={3.1 * usePop(0.1, 13)}><Shield /></G>
-          <G x={CX} y={530 - 40 * ease(t, a, 0.5)} o={ease(t, a)} s={0.9}><Ink d={HEART} color={ACCENT} fill={ACCENT} width={8} /></G>
+          <Spot y={990} r={480} shadowY={1370} />
+          <G x={CX} y={1000} s={2.7 * usePop(0.1, 13)}><Shield /></G>
+          <G x={CX} y={560 - 40 * ease(t, a, 0.5)} o={ease(t, a)} s={0.9}><Ink d={HEART} color={ACCENT} fill={ACCENT} width={8} /></G>
         </Cam>
         <Sfx at={a} file="ding1.wav" volume={0.3} />
       </>
@@ -64,9 +64,9 @@ const build = (VO: VOData, variant: "A" | "B", tKey: number): { C: React.FC; r: 
     return (
       <>
         <Cam z={tween(t, [0, 2.6], [1.06, 1])}>
-          <Spot y={1050} r={440} shadowY={1290} />
-          <G x={CX} y={620} s={1.25} o={1 - ease(t, a + 0.2, 0.4)}><Tangle p={1 - 0.99 * ease(t, a - 0.5, 1.1)} /></G>
-          <G x={CX} y={1050} s={2.1}><Head eyes="open" brows={calm ? "relaxed" : "worried"} mouth={calm ? "smile" : "wavy"} /></G>
+          <Spot y={1130} r={440} shadowY={1370} />
+          <G x={CX} y={620} s={1.1} o={1 - ease(t, a + 0.2, 0.4)}><Tangle p={1 - 0.99 * ease(t, a - 0.5, 1.1)} /></G>
+          <G x={CX} y={1140} s={1.9}><Head eyes="open" brows={calm ? "relaxed" : "worried"} mouth={calm ? "smile" : "wavy"} /></G>
         </Cam>
         <Sfx at={a} file="chime.wav" volume={0.3} />
       </>
@@ -79,13 +79,13 @@ const build = (VO: VOData, variant: "A" | "B", tKey: number): { C: React.FC; r: 
     return (
       <>
         <Cam z={tween(t, [0, 5], [1, 1.07])}>
-          <G x={CX + 20} y={860} s={1.1}><Lamp on={ease(t, 0.15, 0.6)} /></G>
-          <G x={250} y={930} s={1.45}><Head eyes="open" brows="relaxed" mouth={t > q ? "o" : "smile"} look={[7, 0]} /></G>
-          <G x={830} y={930} s={1.45}><Head eyes="open" brows="worried" mouth="flat" look={[-7, 0]} /></G>
-          <Ink d="M170 1300 H910" width={9} />
-          <G x={360} y={1235} s={0.95}><Cup /></G>
-          <G x={720} y={1235} s={0.95}><Cup /></G>
-          <G x={225} y={640} s={1.05 * usePop(q, 12)}><Say text="?" /></G>
+          <G x={CX} y={860} s={1.05}><Lamp on={ease(t, 0.15, 0.6)} /></G>
+          <G x={235} y={1010} s={1.3}><Head eyes="open" brows="relaxed" mouth={t > q ? "o" : "smile"} look={[7, 0]} /></G>
+          <G x={845} y={1010} s={1.3}><Head eyes="open" brows="worried" mouth="flat" look={[-7, 0]} /></G>
+          <Ink d="M190 1382 H890" width={9} />
+          <G x={370} y={1320} s={0.9}><Cup /></G>
+          <G x={710} y={1320} s={0.9}><Cup /></G>
+          <G x={225} y={700} s={0.85 * usePop(q, 12)}><Say text="?" /></G>
         </Cam>
         <Sfx at={0.15} file="click.wav" volume={0.35} />
         <Sfx at={q} file="pop.wav" volume={0.35} />
@@ -99,14 +99,14 @@ const build = (VO: VOData, variant: "A" | "B", tKey: number): { C: React.FC; r: 
     return (
       <>
         <Cam z={tween(t, [0, 3.2], [1, 1.05])}>
-          <Spot y={1030} r={520} shadowY={1250} />
-          <G x={300} y={1060} s={1.7}><Head eyes="open" brows="relaxed" mouth="smile" look={[8, 0]} /></G>
-          <G x={790} y={1060} s={1.5}><Head eyes="open" brows="worried" mouth="wavy" look={[-7, 0]} /></G>
-          <G x={715} y={680} s={1.4 * usePop(0.2, 12)}>
+          <Spot y={1130} r={520} shadowY={1365} />
+          <G x={270} y={1180} s={1.5}><Head eyes="open" brows="relaxed" mouth="smile" look={[8, 0]} /></G>
+          <G x={810} y={1180} s={1.4}><Head eyes="open" brows="worried" mouth="wavy" look={[-7, 0]} /></G>
+          <G x={760} y={690} s={1.2 * usePop(0.2, 12)}>
             <Bubble text="" w={330} tail={1} />
             <Ink d="M-120 -20 q20 -26 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 M-120 24 q20 -26 40 0 t40 0 t40 0" p={ease(t, 0.35, 1.4)} width={6} />
           </G>
-          <G x={300} y={730} s={1.3 * usePop(h, 12)}><Ink d={HEART} color={ACCENT} fill={ACCENT} width={8} /></G>
+          <G x={270} y={740} s={1.15 * usePop(h, 12)}><Ink d={HEART} color={ACCENT} fill={ACCENT} width={8} /></G>
         </Cam>
         <Sfx at={h} file="pop.wav" volume={0.3} />
       </>
@@ -121,15 +121,15 @@ const build = (VO: VOData, variant: "A" | "B", tKey: number): { C: React.FC; r: 
       <>
         <Cam z={tween(t, [0, 4], [1, 1.05])}>
           <Spot y={860} r={460} />
-          <G x={CX} y={800} s={1.55 * usePop(0.1, 13)} r={Math.sin(t * 16) * (t < 1.4 ? 2.5 : 0)}>
+          <G x={CX} y={800} s={1.25 * usePop(0.1, 13)} r={Math.sin(t * 16) * (t < 1.4 ? 2.5 : 0)}>
             <Phone><g transform="translate(0 0) scale(1.1)"><Ink d={HEART} color={ACCENT} fill={ACCENT} width={8} /></g></Phone>
           </G>
-          <G x={CX + 180} y={800} s={1.2}><Waves t={t} p={ease(t, 0.3)} /></G>
-          <G x={CX - 180} y={800} s={1.2}><Waves t={t} side={-1} p={ease(t, 0.3)} /></G>
-          <G x={190} y={530} s={1.1 * usePop(j, 12)}><Sunny /></G>
-          <G x={880} y={530} s={1.1 * usePop(n, 12)}><Moon /></G>
-          <G x={290} y={1230} s={1.05}><Head eyes="open" brows="relaxed" mouth="flat" look={[6, -5]} /></G>
-          <G x={790} y={1230} s={1.05}><Head eyes="open" brows="relaxed" mouth="flat" look={[-6, -5]} /></G>
+          <G x={CX + 165} y={800} s={1.0}><Waves t={t} p={ease(t, 0.3)} /></G>
+          <G x={CX - 165} y={800} s={1.0}><Waves t={t} side={-1} p={ease(t, 0.3)} /></G>
+          <G x={190} y={510} s={0.95 * usePop(j, 12)}><Sunny /></G>
+          <G x={885} y={510} s={0.95 * usePop(n, 12)}><Moon /></G>
+          <G x={270} y={1290} s={1.1}><Head eyes="open" brows="relaxed" mouth="flat" look={[6, -5]} /></G>
+          <G x={810} y={1290} s={1.1}><Head eyes="open" brows="relaxed" mouth="flat" look={[-6, -5]} /></G>
         </Cam>
         <Sfx at={0.2} file="pulse.wav" volume={0.25} />
         <Sfx at={j} file="ding1.wav" volume={0.25} />
@@ -145,10 +145,10 @@ const build = (VO: VOData, variant: "A" | "B", tKey: number): { C: React.FC; r: 
     return (
       <>
         <Cam z={tween(t, [0, 3.2], [1, 1.04])}>
-          <Spot y={1010} r={520} shadowY={1240} />
-          <G x={250} y={1050} s={1.5}><Head eyes="open" brows="relaxed" mouth="smile" look={[7, 0]} /></G>
-          <G x={830} y={1050} s={1.5}><Head eyes="open" brows={got ? "relaxed" : "worried"} mouth={got ? "smile" : "flat"} look={[-7, 0]} /></G>
-          <G x={270 + 540 * k} y={760 - Math.sin(k * Math.PI) * 170} r={-8 + 16 * k} s={1.35}><Envelope /></G>
+          <Spot y={1130} r={520} shadowY={1365} />
+          <G x={260} y={1180} s={1.4}><Head eyes="open" brows="relaxed" mouth="smile" look={[7, 0]} /></G>
+          <G x={820} y={1180} s={1.4}><Head eyes="open" brows={got ? "relaxed" : "worried"} mouth={got ? "smile" : "flat"} look={[-7, 0]} /></G>
+          <G x={270 + 540 * k} y={800 - Math.sin(k * Math.PI) * 210} r={-8 + 16 * k} s={1.2}><Envelope /></G>
         </Cam>
         <Sfx at={0.25} file="whoosh.wav" volume={0.25} />
         <Sfx at={1.4} file="ding3.wav" volume={0.3} />
@@ -160,12 +160,12 @@ const build = (VO: VOData, variant: "A" | "B", tKey: number): { C: React.FC; r: 
     const t = useT();
     return (
       <Cam z={tween(t, [0, 2.4], [1.12, 1])}>
-        <Spot y={950} r={460} shadowY={1335} />
-        <G x={CX} y={800} s={1.1}>
+        <Spot y={1000} r={460} shadowY={1400} />
+        <G x={CX - 60} y={830} s={1.15}>
           <Body />
           <Head eyes="open" brows="worried" mouth="wavy" look={[Math.sin(t * 3) * 7, 0]} sweat={1} />
         </G>
-        <G x={CX + 270} y={600} s={1.2 * usePop(0.25, 12)}><Say text="…" /></G>
+        <G x={CX + 230} y={600} s={1.2 * usePop(0.25, 12)}><Say text="…" /></G>
       </Cam>
     );
   };
