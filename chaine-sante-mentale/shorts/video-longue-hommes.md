@@ -63,3 +63,8 @@ dépression, dépression masculine, dépression homme, signes de dépression, co
 | `short-hommes-silence.mp4` | « Si je parle, tu vas te fâcher » #santementale | Ce n'est pas un cri qui l'a réveillé. 3114, gratuit, 24h/24. |
 
 Dans chaque Short : lier la vidéo longue avec « Vidéo associée ».
+
+## Programmation (faite le 22/12/2026, chaîne « Le cerveau expliqué »)
+
+- Vidéo longue : https://youtu.be/Rv4U7Z7qFDs, publique le 28 décembre 2026 à 18:00 (titre 1, miniature, tags, langue FR, Éducation, IA déclarée pour la voix). Écran de fin pas encore posé : à ajouter une fois la vidéo traitée.
+- Shorts, à 18:00 : 6 janvier 2027 « Il a crié pour un verre de lait » (https://youtube.com/shorts/2Yatq08Xxhk), 7 janvier « Le signe de dépression que les hommes cachent » (https://youtube.com/shorts/UBLJtP5x_14), 8 janvier « « Si je parle, tu vas te fâcher » ».
