@@ -1,0 +1,13 @@
+A: Elle a répondu « on est trop heureux ». C'était faux.
+B: Trois heures du matin. Elle vient de mentir à sa meilleure amie.
+Clara a accouché il y a trois semaines. Son bébé pleure depuis quarante minutes.
+Un message arrive : « Tu dois être sur un petit nuage ! »
+[clara] Je n'en peux plus. | 0.3
+Elle efface. Elle écrit : « On est trop heureux. » Envoyé. | 0.4
+Pourquoi mentir ? Parce que tout le monde lui répète qu'elle devrait être heureuse. Et qu'elle ne l'est pas.
+Ça a un nom : la dépression post-partum. Près d'une maman sur six.
+Un an plus tard, c'est son amie Sarah qui accouche.
+Clara commence à taper : « Tu dois être tellement heureuse… » Puis elle efface. | 0.2
+Elle écrit : « Et toi, comment tu vas ? Vraiment. » | 0.6
+[sarah] Personne ne me l'avait demandé. | 0.6
+Parfois, aider, c'est juste ne pas envoyer le message habituel.

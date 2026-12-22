@@ -23,6 +23,17 @@ if hooks:
     lines = [hooks[a.hook]] + [l for l in lines if l[:2] not in ("A:", "B:")]
 elif a.hook:
     sys.exit("Ce script n'a pas de lignes « A: » et « B: ».")
+# Réplique d'un personnage : la ligne commence par « [clara] », « [malik] »… (voix, vitesse, hauteur propres).
+CAST = {"clara": ("fr-FR-DeniseNeural", "-4%", "-2Hz"), "malik": ("fr-FR-HenriNeural", "+0%", "+0Hz"),
+        "anne": ("fr-CH-ArianeNeural", "-2%", "+0Hz"), "mere": ("fr-BE-CharlineNeural", "+2%", "+0Hz"),
+        "collegue": ("fr-FR-RemyMultilingualNeural", "+4%", "+0Hz"), "voisine": ("fr-FR-YvetteNeural", "+6%", "+4Hz"),
+        "sarah": ("fr-FR-YvetteNeural", "+0%", "+0Hz"), "oncle": ("fr-FR-YvesNeural", "+4%", "+0Hz")}
+import re
+who = []
+for k, l in enumerate(lines):
+    m = re.match(r"^\[(\w+)\]\s*", l)
+    who.append(m.group(1) if m else None)
+    if m: lines[k] = l[m.end():]
 gaps = []
 for k, l in enumerate(lines):
     head, sep, tail = l.rpartition(" | ")
@@ -35,14 +46,15 @@ def dur(p):
     return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p]))
 for i, line in enumerate(lines):
     mp3 = f"{tmp}/{i}.mp3"
-    subprocess.run([sys.executable, "tts.py", "--voice", a.voice, "--rate", a.rate, "--text", line, "--out", mp3], check=True, capture_output=True)
+    v, r, pi = CAST[who[i]] if who[i] else (a.voice, a.rate, "+0Hz")
+    subprocess.run([sys.executable, "tts.py", "--voice", v, f"--rate={r}", f"--pitch={pi}", "--text", line, "--out", mp3], check=True, capture_output=True)
     words = json.load(open(mp3 + ".words.json", encoding="utf-8"))
     # rogner le silence de tête/queue selon les mots
     s0 = max(0, words[0]["start"] - 0.04); s1 = min(dur(mp3), words[-1]["end"] + 0.12)
     wav = f"{tmp}/{i}.wav"
     subprocess.run(["ffmpeg","-y","-v","error","-i",mp3,"-ss",str(s0),"-to",str(s1),"-ar",str(sr),"-ac","1",wav], check=True)
     d = dur(wav)
-    data.append({"text": line, "start": round(t,3), "end": round(t+d,3),
+    data.append({"who": who[i], "text": line, "start": round(t,3), "end": round(t+d,3),
                  "words": [{"word": w["word"], "start": round(t + w["start"] - s0,3), "end": round(t + w["end"] - s0,3)} for w in words]})
     parts.append(wav); t += d
     if i < len(lines)-1:

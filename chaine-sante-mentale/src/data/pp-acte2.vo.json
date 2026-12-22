@@ -1,0 +1,2298 @@
+{
+ "duration": 147.512,
+ "sentences": [
+  {
+   "who": null,
+   "text": "Voilà la différence que tout le monde devrait connaître.",
+   "start": 0.0,
+   "end": 2.552,
+   "words": [
+    {
+     "word": "Voilà",
+     "start": 0.04,
+     "end": 0.304
+    },
+    {
+     "word": "la",
+     "start": 0.317,
+     "end": 0.413
+    },
+    {
+     "word": "différence",
+     "start": 0.425,
+     "end": 0.953
+    },
+    {
+     "word": "que",
+     "start": 0.965,
+     "end": 1.086
+    },
+    {
+     "word": "tout",
+     "start": 1.098,
+     "end": 1.218
+    },
+    {
+     "word": "le",
+     "start": 1.23,
+     "end": 1.302
+    },
+    {
+     "word": "monde",
+     "start": 1.314,
+     "end": 1.578
+    },
+    {
+     "word": "devrait",
+     "start": 1.59,
+     "end": 1.831
+    },
+    {
+     "word": "connaître",
+     "start": 1.843,
+     "end": 2.432
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Le baby blues arrive dans les premiers jours. Et il passe, en général, en moins de deux semaines.",
+   "start": 2.772,
+   "end": 8.675,
+   "words": [
+    {
+     "word": "Le",
+     "start": 2.812,
+     "end": 3.04
+    },
+    {
+     "word": "baby",
+     "start": 3.052,
+     "end": 3.377
+    },
+    {
+     "word": "blues",
+     "start": 3.389,
+     "end": 3.641
+    },
+    {
+     "word": "arrive",
+     "start": 3.653,
+     "end": 3.966
+    },
+    {
+     "word": "dans",
+     "start": 3.978,
+     "end": 4.086
+    },
+    {
+     "word": "les",
+     "start": 4.098,
+     "end": 4.182
+    },
+    {
+     "word": "premiers",
+     "start": 4.194,
+     "end": 4.495
+    },
+    {
+     "word": "jours",
+     "start": 4.507,
+     "end": 4.951
+    },
+    {
+     "word": "Et",
+     "start": 5.791,
+     "end": 5.923
+    },
+    {
+     "word": "il",
+     "start": 5.935,
+     "end": 6.067
+    },
+    {
+     "word": "passe",
+     "start": 6.079,
+     "end": 6.476
+    },
+    {
+     "word": "en",
+     "start": 6.656,
+     "end": 6.704
+    },
+    {
+     "word": "général",
+     "start": 6.716,
+     "end": 7.305
+    },
+    {
+     "word": "en",
+     "start": 7.558,
+     "end": 7.618
+    },
+    {
+     "word": "moins",
+     "start": 7.63,
+     "end": 7.81
+    },
+    {
+     "word": "de",
+     "start": 7.822,
+     "end": 7.93
+    },
+    {
+     "word": "deux",
+     "start": 7.942,
+     "end": 8.051
+    },
+    {
+     "word": "semaines",
+     "start": 8.063,
+     "end": 8.555
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "La dépression post-partum, elle, s'installe. Elle dure plus de deux semaines, elle s'aggrave, ou elle arrive plus tard.",
+   "start": 8.895,
+   "end": 16.253,
+   "words": [
+    {
+     "word": "La",
+     "start": 8.935,
+     "end": 9.067
+    },
+    {
+     "word": "dépression",
+     "start": 9.079,
+     "end": 9.668
+    },
+    {
+     "word": "post-partum",
+     "start": 9.68,
+     "end": 10.558
+    },
+    {
+     "word": "elle",
+     "start": 10.774,
+     "end": 10.966
+    },
+    {
+     "word": "s'installe",
+     "start": 11.231,
+     "end": 11.892
+    },
+    {
+     "word": "Elle",
+     "start": 12.719,
+     "end": 12.875
+    },
+    {
+     "word": "dure",
+     "start": 12.888,
+     "end": 13.08
+    },
+    {
+     "word": "plus",
+     "start": 13.092,
+     "end": 13.272
+    },
+    {
+     "word": "de",
+     "start": 13.284,
+     "end": 13.416
+    },
+    {
+     "word": "deux",
+     "start": 13.428,
+     "end": 13.549
+    },
+    {
+     "word": "semaines",
+     "start": 13.561,
+     "end": 14.005
+    },
+    {
+     "word": "elle",
+     "start": 14.222,
+     "end": 14.306
+    },
+    {
+     "word": "s'aggrave",
+     "start": 14.318,
+     "end": 14.847
+    },
+    {
+     "word": "ou",
+     "start": 15.111,
+     "end": 15.171
+    },
+    {
+     "word": "elle",
+     "start": 15.183,
+     "end": 15.303
+    },
+    {
+     "word": "arrive",
+     "start": 15.315,
+     "end": 15.568
+    },
+    {
+     "word": "plus",
+     "start": 15.58,
+     "end": 15.76
+    },
+    {
+     "word": "tard",
+     "start": 15.772,
+     "end": 16.133
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Parfois des semaines ou des mois après la naissance. Parfois même pendant la grossesse.",
+   "start": 16.473,
+   "end": 21.391,
+   "words": [
+    {
+     "word": "Parfois",
+     "start": 16.513,
+     "end": 16.85
+    },
+    {
+     "word": "des",
+     "start": 16.862,
+     "end": 16.97
+    },
+    {
+     "word": "semaines",
+     "start": 16.982,
+     "end": 17.354
+    },
+    {
+     "word": "ou",
+     "start": 17.366,
+     "end": 17.427
+    },
+    {
+     "word": "des",
+     "start": 17.439,
+     "end": 17.559
+    },
+    {
+     "word": "mois",
+     "start": 17.571,
+     "end": 17.883
+    },
+    {
+     "word": "après",
+     "start": 17.895,
+     "end": 18.148
+    },
+    {
+     "word": "la",
+     "start": 18.16,
+     "end": 18.232
+    },
+    {
+     "word": "naissance",
+     "start": 18.244,
+     "end": 18.845
+    },
+    {
+     "word": "Parfois",
+     "start": 19.672,
+     "end": 20.021
+    },
+    {
+     "word": "même",
+     "start": 20.033,
+     "end": 20.261
+    },
+    {
+     "word": "pendant",
+     "start": 20.273,
+     "end": 20.526
+    },
+    {
+     "word": "la",
+     "start": 20.538,
+     "end": 20.622
+    },
+    {
+     "word": "grossesse",
+     "start": 20.634,
+     "end": 21.271
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Deux semaines. C'est le chiffre à retenir.",
+   "start": 21.691,
+   "end": 24.781,
+   "words": [
+    {
+     "word": "Deux",
+     "start": 21.731,
+     "end": 21.863
+    },
+    {
+     "word": "semaines",
+     "start": 21.875,
+     "end": 22.392
+    },
+    {
+     "word": "C'est",
+     "start": 23.231,
+     "end": 23.399
+    },
+    {
+     "word": "le",
+     "start": 23.411,
+     "end": 23.531
+    },
+    {
+     "word": "chiffre",
+     "start": 23.543,
+     "end": 23.856
+    },
+    {
+     "word": "à",
+     "start": 23.868,
+     "end": 23.904
+    },
+    {
+     "word": "retenir",
+     "start": 23.916,
+     "end": 24.661
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Et Clara, à ce moment-là, en est à cinq.",
+   "start": 25.181,
+   "end": 27.841,
+   "words": [
+    {
+     "word": "Et",
+     "start": 25.221,
+     "end": 25.341
+    },
+    {
+     "word": "Clara",
+     "start": 25.353,
+     "end": 25.81
+    },
+    {
+     "word": "à",
+     "start": 25.954,
+     "end": 26.014
+    },
+    {
+     "word": "ce",
+     "start": 26.026,
+     "end": 26.159
+    },
+    {
+     "word": "moment-là",
+     "start": 26.171,
+     "end": 26.615
+    },
+    {
+     "word": "en",
+     "start": 26.952,
+     "end": 27.0
+    },
+    {
+     "word": "est",
+     "start": 27.012,
+     "end": 27.12
+    },
+    {
+     "word": "à",
+     "start": 27.132,
+     "end": 27.276
+    },
+    {
+     "word": "cinq",
+     "start": 27.288,
+     "end": 27.721
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Ce jour-là, il se passe quelque chose que tous les parents attendent.",
+   "start": 28.441,
+   "end": 31.798,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 28.481,
+     "end": 28.685
+    },
+    {
+     "word": "jour-là",
+     "start": 28.697,
+     "end": 29.07
+    },
+    {
+     "word": "il",
+     "start": 29.407,
+     "end": 29.503
+    },
+    {
+     "word": "se",
+     "start": 29.515,
+     "end": 29.659
+    },
+    {
+     "word": "passe",
+     "start": 29.671,
+     "end": 29.887
+    },
+    {
+     "word": "quelque",
+     "start": 29.899,
+     "end": 30.188
+    },
+    {
+     "word": "chose",
+     "start": 30.2,
+     "end": 30.464
+    },
+    {
+     "word": "que",
+     "start": 30.476,
+     "end": 30.596
+    },
+    {
+     "word": "tous",
+     "start": 30.608,
+     "end": 30.729
+    },
+    {
+     "word": "les",
+     "start": 30.741,
+     "end": 30.849
+    },
+    {
+     "word": "parents",
+     "start": 30.861,
+     "end": 31.137
+    },
+    {
+     "word": "attendent",
+     "start": 31.149,
+     "end": 31.678
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Noé lui fait son premier vrai sourire.",
+   "start": 32.018,
+   "end": 34.137,
+   "words": [
+    {
+     "word": "Noé",
+     "start": 32.058,
+     "end": 32.419
+    },
+    {
+     "word": "lui",
+     "start": 32.431,
+     "end": 32.575
+    },
+    {
+     "word": "fait",
+     "start": 32.587,
+     "end": 32.719
+    },
+    {
+     "word": "son",
+     "start": 32.731,
+     "end": 32.863
+    },
+    {
+     "word": "premier",
+     "start": 32.875,
+     "end": 33.212
+    },
+    {
+     "word": "vrai",
+     "start": 33.224,
+     "end": 33.392
+    },
+    {
+     "word": "sourire",
+     "start": 33.404,
+     "end": 34.017
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Et Clara… ne ressent rien.",
+   "start": 34.637,
+   "end": 36.287,
+   "words": [
+    {
+     "word": "Et",
+     "start": 34.677,
+     "end": 34.785
+    },
+    {
+     "word": "Clara",
+     "start": 34.797,
+     "end": 35.218
+    },
+    {
+     "word": "ne",
+     "start": 35.374,
+     "end": 35.506
+    },
+    {
+     "word": "ressent",
+     "start": 35.518,
+     "end": 35.807
+    },
+    {
+     "word": "rien",
+     "start": 35.819,
+     "end": 36.167
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Ni joie. Ni émotion. Juste un grand vide. Et derrière, une vague de culpabilité.",
+   "start": 37.487,
+   "end": 44.917,
+   "words": [
+    {
+     "word": "Ni",
+     "start": 37.527,
+     "end": 37.743
+    },
+    {
+     "word": "joie",
+     "start": 37.755,
+     "end": 38.14
+    },
+    {
+     "word": "Ni",
+     "start": 38.979,
+     "end": 39.172
+    },
+    {
+     "word": "émotion",
+     "start": 39.184,
+     "end": 39.713
+    },
+    {
+     "word": "Juste",
+     "start": 40.542,
+     "end": 40.867
+    },
+    {
+     "word": "un",
+     "start": 40.879,
+     "end": 40.939
+    },
+    {
+     "word": "grand",
+     "start": 40.951,
+     "end": 41.155
+    },
+    {
+     "word": "vide",
+     "start": 41.167,
+     "end": 41.564
+    },
+    {
+     "word": "Et",
+     "start": 42.405,
+     "end": 42.525
+    },
+    {
+     "word": "derrière",
+     "start": 42.537,
+     "end": 43.09
+    },
+    {
+     "word": "une",
+     "start": 43.415,
+     "end": 43.499
+    },
+    {
+     "word": "vague",
+     "start": 43.511,
+     "end": 43.775
+    },
+    {
+     "word": "de",
+     "start": 43.787,
+     "end": 43.895
+    },
+    {
+     "word": "culpabilité",
+     "start": 43.907,
+     "end": 44.797
+    }
+   ]
+  },
+  {
+   "who": "clara",
+   "text": "Qu'est-ce qui ne va pas chez moi ?",
+   "start": 45.217,
+   "end": 46.731,
+   "words": [
+    {
+     "word": "Qu'est-ce",
+     "start": 45.257,
+     "end": 45.531
+    },
+    {
+     "word": "qui",
+     "start": 45.544,
+     "end": 45.674
+    },
+    {
+     "word": "ne",
+     "start": 45.687,
+     "end": 45.791
+    },
+    {
+     "word": "va",
+     "start": 45.804,
+     "end": 45.947
+    },
+    {
+     "word": "pas",
+     "start": 45.96,
+     "end": 46.09
+    },
+    {
+     "word": "chez",
+     "start": 46.103,
+     "end": 46.26
+    },
+    {
+     "word": "moi",
+     "start": 46.273,
+     "end": 46.611
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "C'est l'un des signes les plus fréquents, et le plus caché : ne plus ressentir de plaisir, même pour ce qu'on aime.",
+   "start": 47.331,
+   "end": 53.116,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 47.371,
+     "end": 47.563
+    },
+    {
+     "word": "l'un",
+     "start": 47.575,
+     "end": 47.744
+    },
+    {
+     "word": "des",
+     "start": 47.756,
+     "end": 47.9
+    },
+    {
+     "word": "signes",
+     "start": 47.912,
+     "end": 48.212
+    },
+    {
+     "word": "les",
+     "start": 48.224,
+     "end": 48.321
+    },
+    {
+     "word": "plus",
+     "start": 48.333,
+     "end": 48.477
+    },
+    {
+     "word": "fréquents",
+     "start": 48.489,
+     "end": 48.934
+    },
+    {
+     "word": "et",
+     "start": 49.222,
+     "end": 49.258
+    },
+    {
+     "word": "le",
+     "start": 49.27,
+     "end": 49.378
+    },
+    {
+     "word": "plus",
+     "start": 49.39,
+     "end": 49.571
+    },
+    {
+     "word": "caché",
+     "start": 49.583,
+     "end": 49.991
+    },
+    {
+     "word": "ne",
+     "start": 50.244,
+     "end": 50.364
+    },
+    {
+     "word": "plus",
+     "start": 50.376,
+     "end": 50.544
+    },
+    {
+     "word": "ressentir",
+     "start": 50.556,
+     "end": 51.049
+    },
+    {
+     "word": "de",
+     "start": 51.061,
+     "end": 51.169
+    },
+    {
+     "word": "plaisir",
+     "start": 51.181,
+     "end": 51.71
+    },
+    {
+     "word": "même",
+     "start": 51.986,
+     "end": 52.179
+    },
+    {
+     "word": "pour",
+     "start": 52.191,
+     "end": 52.347
+    },
+    {
+     "word": "ce",
+     "start": 52.359,
+     "end": 52.467
+    },
+    {
+     "word": "qu'on",
+     "start": 52.479,
+     "end": 52.635
+    },
+    {
+     "word": "aime",
+     "start": 52.648,
+     "end": 52.996
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Il y en a d'autres. On les a déjà vus chez Clara, sans les nommer.",
+   "start": 53.416,
+   "end": 57.481,
+   "words": [
+    {
+     "word": "Il",
+     "start": 53.456,
+     "end": 53.6
+    },
+    {
+     "word": "y",
+     "start": 53.612,
+     "end": 53.696
+    },
+    {
+     "word": "en",
+     "start": 53.708,
+     "end": 53.769
+    },
+    {
+     "word": "a",
+     "start": 53.781,
+     "end": 53.901
+    },
+    {
+     "word": "d'autres",
+     "start": 53.913,
+     "end": 54.37
+    },
+    {
+     "word": "On",
+     "start": 55.198,
+     "end": 55.27
+    },
+    {
+     "word": "les",
+     "start": 55.282,
+     "end": 55.39
+    },
+    {
+     "word": "a",
+     "start": 55.402,
+     "end": 55.51
+    },
+    {
+     "word": "déjà",
+     "start": 55.522,
+     "end": 55.787
+    },
+    {
+     "word": "vus",
+     "start": 55.799,
+     "end": 55.931
+    },
+    {
+     "word": "chez",
+     "start": 55.943,
+     "end": 56.087
+    },
+    {
+     "word": "Clara",
+     "start": 56.099,
+     "end": 56.508
+    },
+    {
+     "word": "sans",
+     "start": 56.712,
+     "end": 56.845
+    },
+    {
+     "word": "les",
+     "start": 56.857,
+     "end": 56.941
+    },
+    {
+     "word": "nommer",
+     "start": 56.953,
+     "end": 57.361
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Être épuisée, mais ne pas dormir, même quand le bébé dort.",
+   "start": 57.701,
+   "end": 60.878,
+   "words": [
+    {
+     "word": "Être",
+     "start": 57.741,
+     "end": 57.981
+    },
+    {
+     "word": "épuisée",
+     "start": 57.993,
+     "end": 58.426
+    },
+    {
+     "word": "mais",
+     "start": 58.691,
+     "end": 58.787
+    },
+    {
+     "word": "ne",
+     "start": 58.799,
+     "end": 58.907
+    },
+    {
+     "word": "pas",
+     "start": 58.919,
+     "end": 59.039
+    },
+    {
+     "word": "dormir",
+     "start": 59.051,
+     "end": 59.556
+    },
+    {
+     "word": "même",
+     "start": 59.76,
+     "end": 59.929
+    },
+    {
+     "word": "quand",
+     "start": 59.941,
+     "end": 60.073
+    },
+    {
+     "word": "le",
+     "start": 60.085,
+     "end": 60.169
+    },
+    {
+     "word": "bébé",
+     "start": 60.181,
+     "end": 60.409
+    },
+    {
+     "word": "dort",
+     "start": 60.421,
+     "end": 60.758
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Une anxiété qui ne lâche pas. Vérifier, revérifier.",
+   "start": 61.098,
+   "end": 63.986,
+   "words": [
+    {
+     "word": "Une",
+     "start": 61.138,
+     "end": 61.318
+    },
+    {
+     "word": "anxiété",
+     "start": 61.33,
+     "end": 61.823
+    },
+    {
+     "word": "qui",
+     "start": 61.835,
+     "end": 61.955
+    },
+    {
+     "word": "ne",
+     "start": 61.967,
+     "end": 62.052
+    },
+    {
+     "word": "lâche",
+     "start": 62.064,
+     "end": 62.256
+    },
+    {
+     "word": "pas.",
+     "start": 62.268,
+     "end": 62.4
+    },
+    {
+     "word": "Vérifier",
+     "start": 62.412,
+     "end": 62.953
+    },
+    {
+     "word": "revérifier",
+     "start": 63.157,
+     "end": 63.866
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Une culpabilité énorme : « je suis une mauvaise mère ».",
+   "start": 64.206,
+   "end": 67.215,
+   "words": [
+    {
+     "word": "Une",
+     "start": 64.246,
+     "end": 64.402
+    },
+    {
+     "word": "culpabilité",
+     "start": 64.414,
+     "end": 65.123
+    },
+    {
+     "word": "énorme",
+     "start": 65.136,
+     "end": 65.556
+    },
+    {
+     "word": "je",
+     "start": 65.893,
+     "end": 66.013
+    },
+    {
+     "word": "suis",
+     "start": 66.025,
+     "end": 66.157
+    },
+    {
+     "word": "une",
+     "start": 66.169,
+     "end": 66.289
+    },
+    {
+     "word": "mauvaise",
+     "start": 66.301,
+     "end": 66.614
+    },
+    {
+     "word": "mère",
+     "start": 66.626,
+     "end": 67.095
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Pleurer souvent, ou ne plus pleurer du tout. S'isoler. Ne plus avoir envie de rien.",
+   "start": 67.435,
+   "end": 73.304,
+   "words": [
+    {
+     "word": "Pleurer",
+     "start": 67.475,
+     "end": 67.848
+    },
+    {
+     "word": "souvent",
+     "start": 67.86,
+     "end": 68.244
+    },
+    {
+     "word": "ou",
+     "start": 68.593,
+     "end": 68.629
+    },
+    {
+     "word": "ne",
+     "start": 68.641,
+     "end": 68.761
+    },
+    {
+     "word": "plus",
+     "start": 68.773,
+     "end": 68.941
+    },
+    {
+     "word": "pleurer",
+     "start": 68.953,
+     "end": 69.23
+    },
+    {
+     "word": "du",
+     "start": 69.242,
+     "end": 69.374
+    },
+    {
+     "word": "tout",
+     "start": 69.386,
+     "end": 69.614
+    },
+    {
+     "word": "S'isoler",
+     "start": 70.443,
+     "end": 71.044
+    },
+    {
+     "word": "Ne",
+     "start": 71.862,
+     "end": 72.006
+    },
+    {
+     "word": "plus",
+     "start": 72.018,
+     "end": 72.15
+    },
+    {
+     "word": "avoir",
+     "start": 72.162,
+     "end": 72.499
+    },
+    {
+     "word": "envie",
+     "start": 72.511,
+     "end": 72.715
+    },
+    {
+     "word": "de",
+     "start": 72.727,
+     "end": 72.835
+    },
+    {
+     "word": "rien",
+     "start": 72.847,
+     "end": 73.184
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Ce ne sont pas des preuves qu'on aime mal son enfant. Ce sont des symptômes.",
+   "start": 73.604,
+   "end": 77.931,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 73.644,
+     "end": 73.752
+    },
+    {
+     "word": "ne",
+     "start": 73.764,
+     "end": 73.824
+    },
+    {
+     "word": "sont",
+     "start": 73.836,
+     "end": 73.968
+    },
+    {
+     "word": "pas",
+     "start": 73.98,
+     "end": 74.112
+    },
+    {
+     "word": "des",
+     "start": 74.124,
+     "end": 74.256
+    },
+    {
+     "word": "preuves",
+     "start": 74.269,
+     "end": 74.605
+    },
+    {
+     "word": "qu'on",
+     "start": 74.617,
+     "end": 74.737
+    },
+    {
+     "word": "aime",
+     "start": 74.749,
+     "end": 74.966
+    },
+    {
+     "word": "mal",
+     "start": 74.978,
+     "end": 75.218
+    },
+    {
+     "word": "son",
+     "start": 75.23,
+     "end": 75.362
+    },
+    {
+     "word": "enfant",
+     "start": 75.374,
+     "end": 75.771
+    },
+    {
+     "word": "Ce",
+     "start": 76.597,
+     "end": 76.813
+    },
+    {
+     "word": "sont",
+     "start": 76.825,
+     "end": 76.982
+    },
+    {
+     "word": "des",
+     "start": 76.994,
+     "end": 77.126
+    },
+    {
+     "word": "symptômes",
+     "start": 77.138,
+     "end": 77.811
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Mais pourquoi maintenant ? Pourquoi, alors que tout devait être beau ?",
+   "start": 78.431,
+   "end": 82.604,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 78.471,
+     "end": 78.639
+    },
+    {
+     "word": "pourquoi",
+     "start": 78.651,
+     "end": 79.012
+    },
+    {
+     "word": "maintenant",
+     "start": 79.024,
+     "end": 79.517
+    },
+    {
+     "word": "Pourquoi",
+     "start": 80.344,
+     "end": 80.837
+    },
+    {
+     "word": "alors",
+     "start": 81.125,
+     "end": 81.402
+    },
+    {
+     "word": "que",
+     "start": 81.414,
+     "end": 81.546
+    },
+    {
+     "word": "tout",
+     "start": 81.558,
+     "end": 81.678
+    },
+    {
+     "word": "devait",
+     "start": 81.69,
+     "end": 81.907
+    },
+    {
+     "word": "être",
+     "start": 81.919,
+     "end": 82.183
+    },
+    {
+     "word": "beau",
+     "start": 82.195,
+     "end": 82.484
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Parce qu'après un accouchement, le corps et le cerveau encaissent trois chocs en même temps.",
+   "start": 82.824,
+   "end": 86.794,
+   "words": [
+    {
+     "word": "Parce",
+     "start": 82.864,
+     "end": 83.092
+    },
+    {
+     "word": "qu'après",
+     "start": 83.104,
+     "end": 83.429
+    },
+    {
+     "word": "un",
+     "start": 83.441,
+     "end": 83.501
+    },
+    {
+     "word": "accouchement",
+     "start": 83.513,
+     "end": 84.042
+    },
+    {
+     "word": "le",
+     "start": 84.379,
+     "end": 84.487
+    },
+    {
+     "word": "corps",
+     "start": 84.499,
+     "end": 84.799
+    },
+    {
+     "word": "et",
+     "start": 84.811,
+     "end": 84.835
+    },
+    {
+     "word": "le",
+     "start": 84.847,
+     "end": 84.955
+    },
+    {
+     "word": "cerveau",
+     "start": 84.967,
+     "end": 85.304
+    },
+    {
+     "word": "encaissent",
+     "start": 85.316,
+     "end": 85.689
+    },
+    {
+     "word": "trois",
+     "start": 85.701,
+     "end": 85.905
+    },
+    {
+     "word": "chocs",
+     "start": 85.917,
+     "end": 86.145
+    },
+    {
+     "word": "en",
+     "start": 86.157,
+     "end": 86.205
+    },
+    {
+     "word": "même",
+     "start": 86.217,
+     "end": 86.398
+    },
+    {
+     "word": "temps",
+     "start": 86.41,
+     "end": 86.674
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Un : les hormones de la grossesse chutent en quelques jours.",
+   "start": 87.014,
+   "end": 89.914,
+   "words": [
+    {
+     "word": "Un",
+     "start": 87.054,
+     "end": 87.258
+    },
+    {
+     "word": "les",
+     "start": 87.535,
+     "end": 87.643
+    },
+    {
+     "word": "hormones",
+     "start": 87.655,
+     "end": 88.04
+    },
+    {
+     "word": "de",
+     "start": 88.052,
+     "end": 88.124
+    },
+    {
+     "word": "la",
+     "start": 88.136,
+     "end": 88.22
+    },
+    {
+     "word": "grossesse",
+     "start": 88.232,
+     "end": 88.725
+    },
+    {
+     "word": "chutent",
+     "start": 88.737,
+     "end": 89.001
+    },
+    {
+     "word": "en",
+     "start": 89.013,
+     "end": 89.073
+    },
+    {
+     "word": "quelques",
+     "start": 89.085,
+     "end": 89.374
+    },
+    {
+     "word": "jours",
+     "start": 89.386,
+     "end": 89.794
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Deux : le manque de sommeil, nuit après nuit. Et le sommeil, c'est l'atelier qui répare l'humeur.",
+   "start": 90.134,
+   "end": 96.457,
+   "words": [
+    {
+     "word": "Deux",
+     "start": 90.174,
+     "end": 90.475
+    },
+    {
+     "word": "le",
+     "start": 90.763,
+     "end": 90.871
+    },
+    {
+     "word": "manque",
+     "start": 90.883,
+     "end": 91.16
+    },
+    {
+     "word": "de",
+     "start": 91.172,
+     "end": 91.292
+    },
+    {
+     "word": "sommeil",
+     "start": 91.304,
+     "end": 91.809
+    },
+    {
+     "word": "nuit",
+     "start": 92.121,
+     "end": 92.265
+    },
+    {
+     "word": "après",
+     "start": 92.277,
+     "end": 92.542
+    },
+    {
+     "word": "nuit",
+     "start": 92.554,
+     "end": 92.95
+    },
+    {
+     "word": "Et",
+     "start": 93.789,
+     "end": 93.885
+    },
+    {
+     "word": "le",
+     "start": 93.897,
+     "end": 94.017
+    },
+    {
+     "word": "sommeil",
+     "start": 94.029,
+     "end": 94.498
+    },
+    {
+     "word": "c'est",
+     "start": 94.69,
+     "end": 94.859
+    },
+    {
+     "word": "l'atelier",
+     "start": 94.871,
+     "end": 95.303
+    },
+    {
+     "word": "qui",
+     "start": 95.315,
+     "end": 95.448
+    },
+    {
+     "word": "répare",
+     "start": 95.46,
+     "end": 95.784
+    },
+    {
+     "word": "l'humeur",
+     "start": 95.796,
+     "end": 96.337
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Trois : la pression. Être une mère parfaite, tout de suite. Et heureuse.",
+   "start": 96.677,
+   "end": 102.473,
+   "words": [
+    {
+     "word": "Trois",
+     "start": 96.717,
+     "end": 97.066
+    },
+    {
+     "word": "la",
+     "start": 97.294,
+     "end": 97.402
+    },
+    {
+     "word": "pression",
+     "start": 97.414,
+     "end": 97.931
+    },
+    {
+     "word": "Être",
+     "start": 98.77,
+     "end": 99.011
+    },
+    {
+     "word": "une",
+     "start": 99.023,
+     "end": 99.131
+    },
+    {
+     "word": "mère",
+     "start": 99.143,
+     "end": 99.335
+    },
+    {
+     "word": "parfaite",
+     "start": 99.347,
+     "end": 99.912
+    },
+    {
+     "word": "tout",
+     "start": 100.117,
+     "end": 100.249
+    },
+    {
+     "word": "de",
+     "start": 100.261,
+     "end": 100.369
+    },
+    {
+     "word": "suite",
+     "start": 100.381,
+     "end": 100.862
+    },
+    {
+     "word": "Et",
+     "start": 101.704,
+     "end": 101.86
+    },
+    {
+     "word": "heureuse",
+     "start": 101.872,
+     "end": 102.353
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Ce n'est la faute de personne. Et ça peut arriver à n'importe qui, même avec un bébé désiré, un couple solide, une vie qui va bien.",
+   "start": 102.873,
+   "end": 110.736,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 102.913,
+     "end": 103.093
+    },
+    {
+     "word": "n'est",
+     "start": 103.105,
+     "end": 103.238
+    },
+    {
+     "word": "la",
+     "start": 103.25,
+     "end": 103.37
+    },
+    {
+     "word": "faute",
+     "start": 103.382,
+     "end": 103.634
+    },
+    {
+     "word": "de",
+     "start": 103.646,
+     "end": 103.754
+    },
+    {
+     "word": "personne",
+     "start": 103.766,
+     "end": 104.379
+    },
+    {
+     "word": "Et",
+     "start": 105.22,
+     "end": 105.28
+    },
+    {
+     "word": "ça",
+     "start": 105.292,
+     "end": 105.424
+    },
+    {
+     "word": "peut",
+     "start": 105.436,
+     "end": 105.568
+    },
+    {
+     "word": "arriver",
+     "start": 105.58,
+     "end": 105.977
+    },
+    {
+     "word": "à",
+     "start": 105.989,
+     "end": 106.049
+    },
+    {
+     "word": "n'importe",
+     "start": 106.061,
+     "end": 106.494
+    },
+    {
+     "word": "qui",
+     "start": 106.506,
+     "end": 106.722
+    },
+    {
+     "word": "même",
+     "start": 107.071,
+     "end": 107.239
+    },
+    {
+     "word": "avec",
+     "start": 107.251,
+     "end": 107.491
+    },
+    {
+     "word": "un",
+     "start": 107.503,
+     "end": 107.588
+    },
+    {
+     "word": "bébé",
+     "start": 107.6,
+     "end": 107.84
+    },
+    {
+     "word": "désiré",
+     "start": 107.852,
+     "end": 108.321
+    },
+    {
+     "word": "un",
+     "start": 108.681,
+     "end": 108.765
+    },
+    {
+     "word": "couple",
+     "start": 108.778,
+     "end": 109.054
+    },
+    {
+     "word": "solide",
+     "start": 109.066,
+     "end": 109.463
+    },
+    {
+     "word": "une",
+     "start": 109.763,
+     "end": 109.871
+    },
+    {
+     "word": "vie",
+     "start": 109.883,
+     "end": 110.039
+    },
+    {
+     "word": "qui",
+     "start": 110.052,
+     "end": 110.172
+    },
+    {
+     "word": "va",
+     "start": 110.184,
+     "end": 110.304
+    },
+    {
+     "word": "bien",
+     "start": 110.316,
+     "end": 110.616
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "En France, près d'une mère sur six a des symptômes de dépression deux mois après la naissance. Et à un an, plus d'une sur dix en a encore.",
+   "start": 111.136,
+   "end": 119.468,
+   "words": [
+    {
+     "word": "En",
+     "start": 111.176,
+     "end": 111.308
+    },
+    {
+     "word": "France",
+     "start": 111.32,
+     "end": 111.801
+    },
+    {
+     "word": "près",
+     "start": 112.114,
+     "end": 112.258
+    },
+    {
+     "word": "d'une",
+     "start": 112.27,
+     "end": 112.462
+    },
+    {
+     "word": "mère",
+     "start": 112.474,
+     "end": 112.739
+    },
+    {
+     "word": "sur",
+     "start": 112.751,
+     "end": 112.955
+    },
+    {
+     "word": "six",
+     "start": 112.967,
+     "end": 113.231
+    },
+    {
+     "word": "a",
+     "start": 113.243,
+     "end": 113.303
+    },
+    {
+     "word": "des",
+     "start": 113.315,
+     "end": 113.436
+    },
+    {
+     "word": "symptômes",
+     "start": 113.448,
+     "end": 113.904
+    },
+    {
+     "word": "de",
+     "start": 113.916,
+     "end": 114.013
+    },
+    {
+     "word": "dépression",
+     "start": 114.025,
+     "end": 114.541
+    },
+    {
+     "word": "deux",
+     "start": 114.553,
+     "end": 114.686
+    },
+    {
+     "word": "mois",
+     "start": 114.698,
+     "end": 114.974
+    },
+    {
+     "word": "après",
+     "start": 114.986,
+     "end": 115.227
+    },
+    {
+     "word": "la",
+     "start": 115.239,
+     "end": 115.311
+    },
+    {
+     "word": "naissance",
+     "start": 115.323,
+     "end": 115.948
+    },
+    {
+     "word": "Et",
+     "start": 116.788,
+     "end": 116.956
+    },
+    {
+     "word": "à",
+     "start": 116.968,
+     "end": 117.089
+    },
+    {
+     "word": "un",
+     "start": 117.101,
+     "end": 117.209
+    },
+    {
+     "word": "an",
+     "start": 117.221,
+     "end": 117.461
+    },
+    {
+     "word": "plus",
+     "start": 117.786,
+     "end": 117.942
+    },
+    {
+     "word": "d'une",
+     "start": 117.954,
+     "end": 118.122
+    },
+    {
+     "word": "sur",
+     "start": 118.134,
+     "end": 118.351
+    },
+    {
+     "word": "dix",
+     "start": 118.363,
+     "end": 118.603
+    },
+    {
+     "word": "en",
+     "start": 118.615,
+     "end": 118.675
+    },
+    {
+     "word": "a",
+     "start": 118.687,
+     "end": 118.807
+    },
+    {
+     "word": "encore",
+     "start": 118.819,
+     "end": 119.348
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Les pères ne sont pas épargnés : près d'un sur dix.",
+   "start": 119.688,
+   "end": 122.276,
+   "words": [
+    {
+     "word": "Les",
+     "start": 119.728,
+     "end": 119.836
+    },
+    {
+     "word": "pères",
+     "start": 119.848,
+     "end": 120.089
+    },
+    {
+     "word": "ne",
+     "start": 120.101,
+     "end": 120.197
+    },
+    {
+     "word": "sont",
+     "start": 120.209,
+     "end": 120.341
+    },
+    {
+     "word": "pas",
+     "start": 120.353,
+     "end": 120.473
+    },
+    {
+     "word": "épargnés",
+     "start": 120.485,
+     "end": 120.978
+    },
+    {
+     "word": "près",
+     "start": 121.254,
+     "end": 121.411
+    },
+    {
+     "word": "d'un",
+     "start": 121.423,
+     "end": 121.555
+    },
+    {
+     "word": "sur",
+     "start": 121.567,
+     "end": 121.771
+    },
+    {
+     "word": "dix",
+     "start": 121.783,
+     "end": 122.156
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Dans les cas les plus lourds, des idées noires peuvent venir. Si c'est ton cas, ou celui d'un proche, le trente-et-un quatorze répond, jour et nuit. C'est gratuit, et ce n'est pas réservé aux urgences.",
+   "start": 122.776,
+   "end": 134.629,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 122.816,
+     "end": 123.008
+    },
+    {
+     "word": "les",
+     "start": 123.02,
+     "end": 123.141
+    },
+    {
+     "word": "cas",
+     "start": 123.153,
+     "end": 123.297
+    },
+    {
+     "word": "les",
+     "start": 123.309,
+     "end": 123.405
+    },
+    {
+     "word": "plus",
+     "start": 123.417,
+     "end": 123.597
+    },
+    {
+     "word": "lourds",
+     "start": 123.609,
+     "end": 123.91
+    },
+    {
+     "word": "des",
+     "start": 124.078,
+     "end": 124.21
+    },
+    {
+     "word": "idées",
+     "start": 124.222,
+     "end": 124.499
+    },
+    {
+     "word": "noires",
+     "start": 124.511,
+     "end": 124.847
+    },
+    {
+     "word": "peuvent",
+     "start": 124.859,
+     "end": 125.052
+    },
+    {
+     "word": "venir",
+     "start": 125.064,
+     "end": 125.629
+    },
+    {
+     "word": "Si",
+     "start": 126.468,
+     "end": 126.684
+    },
+    {
+     "word": "c'est",
+     "start": 126.696,
+     "end": 126.817
+    },
+    {
+     "word": "ton",
+     "start": 126.829,
+     "end": 127.009
+    },
+    {
+     "word": "cas",
+     "start": 127.021,
+     "end": 127.261
+    },
+    {
+     "word": "ou",
+     "start": 127.634,
+     "end": 127.694
+    },
+    {
+     "word": "celui",
+     "start": 127.706,
+     "end": 127.994
+    },
+    {
+     "word": "d'un",
+     "start": 128.006,
+     "end": 128.151
+    },
+    {
+     "word": "proche",
+     "start": 128.163,
+     "end": 128.583
+    },
+    {
+     "word": "le",
+     "start": 128.812,
+     "end": 128.92
+    },
+    {
+     "word": "trente-et-un",
+     "start": 128.932,
+     "end": 129.329
+    },
+    {
+     "word": "quatorze",
+     "start": 129.341,
+     "end": 129.773
+    },
+    {
+     "word": "répond",
+     "start": 129.785,
+     "end": 130.158
+    },
+    {
+     "word": "jour",
+     "start": 130.398,
+     "end": 130.639
+    },
+    {
+     "word": "et",
+     "start": 130.651,
+     "end": 130.687
+    },
+    {
+     "word": "nuit",
+     "start": 130.699,
+     "end": 131.095
+    },
+    {
+     "word": "C'est",
+     "start": 131.937,
+     "end": 132.141
+    },
+    {
+     "word": "gratuit",
+     "start": 132.153,
+     "end": 132.67
+    },
+    {
+     "word": "et",
+     "start": 132.982,
+     "end": 133.03
+    },
+    {
+     "word": "ce",
+     "start": 133.043,
+     "end": 133.151
+    },
+    {
+     "word": "n'est",
+     "start": 133.163,
+     "end": 133.271
+    },
+    {
+     "word": "pas",
+     "start": 133.283,
+     "end": 133.403
+    },
+    {
+     "word": "réservé",
+     "start": 133.415,
+     "end": 133.836
+    },
+    {
+     "word": "aux",
+     "start": 133.848,
+     "end": 133.896
+    },
+    {
+     "word": "urgences",
+     "start": 133.908,
+     "end": 134.509
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Clara n'en est pas là. Mais elle ne dit plus rien à personne. Pas même à Malik.",
+   "start": 135.229,
+   "end": 140.772,
+   "words": [
+    {
+     "word": "Clara",
+     "start": 135.269,
+     "end": 135.654
+    },
+    {
+     "word": "n'en",
+     "start": 135.666,
+     "end": 135.81
+    },
+    {
+     "word": "est",
+     "start": 135.822,
+     "end": 135.954
+    },
+    {
+     "word": "pas",
+     "start": 135.966,
+     "end": 136.098
+    },
+    {
+     "word": "là",
+     "start": 136.11,
+     "end": 136.315
+    },
+    {
+     "word": "Mais",
+     "start": 137.142,
+     "end": 137.262
+    },
+    {
+     "word": "elle",
+     "start": 137.274,
+     "end": 137.431
+    },
+    {
+     "word": "ne",
+     "start": 137.443,
+     "end": 137.575
+    },
+    {
+     "word": "dit",
+     "start": 137.587,
+     "end": 137.719
+    },
+    {
+     "word": "plus",
+     "start": 137.731,
+     "end": 137.899
+    },
+    {
+     "word": "rien",
+     "start": 137.911,
+     "end": 138.128
+    },
+    {
+     "word": "à",
+     "start": 138.14,
+     "end": 138.236
+    },
+    {
+     "word": "personne",
+     "start": 138.248,
+     "end": 138.885
+    },
+    {
+     "word": "Pas",
+     "start": 139.726,
+     "end": 139.858
+    },
+    {
+     "word": "même",
+     "start": 139.87,
+     "end": 140.075
+    },
+    {
+     "word": "à",
+     "start": 140.087,
+     "end": 140.135
+    },
+    {
+     "word": "Malik",
+     "start": 140.147,
+     "end": 140.652
+    }
+   ]
+  },
+  {
+   "who": "malik",
+   "text": "Ça a été, aujourd'hui ?",
+   "start": 140.992,
+   "end": 142.614,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 141.032,
+     "end": 141.295
+    },
+    {
+     "word": "a",
+     "start": 141.307,
+     "end": 141.357
+    },
+    {
+     "word": "été",
+     "start": 141.37,
+     "end": 141.707
+    },
+    {
+     "word": "aujourd'hui",
+     "start": 141.994,
+     "end": 142.494
+    }
+   ]
+  },
+  {
+   "who": "clara",
+   "text": "Oui. Ça va.",
+   "start": 142.834,
+   "end": 144.845,
+   "words": [
+    {
+     "word": "Oui",
+     "start": 142.874,
+     "end": 143.317
+    },
+    {
+     "word": "Ça",
+     "start": 144.217,
+     "end": 144.439
+    },
+    {
+     "word": "va",
+     "start": 144.452,
+     "end": 144.725
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Et c'est là que la phrase de trop va arriver.",
+   "start": 145.345,
+   "end": 147.512,
+   "words": [
+    {
+     "word": "Et",
+     "start": 145.385,
+     "end": 145.469
+    },
+    {
+     "word": "c'est",
+     "start": 145.481,
+     "end": 145.625
+    },
+    {
+     "word": "là",
+     "start": 145.637,
+     "end": 145.782
+    },
+    {
+     "word": "que",
+     "start": 145.794,
+     "end": 145.902
+    },
+    {
+     "word": "la",
+     "start": 145.914,
+     "end": 146.022
+    },
+    {
+     "word": "phrase",
+     "start": 146.034,
+     "end": 146.383
+    },
+    {
+     "word": "de",
+     "start": 146.395,
+     "end": 146.515
+    },
+    {
+     "word": "trop",
+     "start": 146.527,
+     "end": 146.707
+    },
+    {
+     "word": "va",
+     "start": 146.719,
+     "end": 146.851
+    },
+    {
+     "word": "arriver",
+     "start": 146.863,
+     "end": 147.392
+    }
+   ]
+  }
+ ]
+}

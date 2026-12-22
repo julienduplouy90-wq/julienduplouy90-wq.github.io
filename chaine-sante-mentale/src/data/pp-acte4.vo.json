@@ -1,0 +1,680 @@
+{
+ "duration": 50.092,
+ "sentences": [
+  {
+   "who": null,
+   "text": "Un an plus tard.",
+   "start": 0.0,
+   "end": 0.989,
+   "words": [
+    {
+     "word": "Un",
+     "start": 0.04,
+     "end": 0.136
+    },
+    {
+     "word": "an",
+     "start": 0.148,
+     "end": 0.256
+    },
+    {
+     "word": "plus",
+     "start": 0.268,
+     "end": 0.449
+    },
+    {
+     "word": "tard",
+     "start": 0.461,
+     "end": 0.869
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Noé a un gâteau, une bougie, et beaucoup trop de crème sur le nez.",
+   "start": 1.209,
+   "end": 5.131,
+   "words": [
+    {
+     "word": "Noé",
+     "start": 1.249,
+     "end": 1.682
+    },
+    {
+     "word": "a",
+     "start": 1.694,
+     "end": 1.802
+    },
+    {
+     "word": "un",
+     "start": 1.814,
+     "end": 1.922
+    },
+    {
+     "word": "gâteau",
+     "start": 1.934,
+     "end": 2.355
+    },
+    {
+     "word": "une",
+     "start": 2.655,
+     "end": 2.763
+    },
+    {
+     "word": "bougie",
+     "start": 2.776,
+     "end": 3.184
+    },
+    {
+     "word": "et",
+     "start": 3.533,
+     "end": 3.581
+    },
+    {
+     "word": "beaucoup",
+     "start": 3.593,
+     "end": 3.857
+    },
+    {
+     "word": "trop",
+     "start": 3.869,
+     "end": 4.05
+    },
+    {
+     "word": "de",
+     "start": 4.062,
+     "end": 4.17
+    },
+    {
+     "word": "crème",
+     "start": 4.182,
+     "end": 4.458
+    },
+    {
+     "word": "sur",
+     "start": 4.47,
+     "end": 4.626
+    },
+    {
+     "word": "le",
+     "start": 4.638,
+     "end": 4.735
+    },
+    {
+     "word": "nez",
+     "start": 4.747,
+     "end": 5.011
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Au-dessus de Clara, le nuage est toujours là. Mais c'est un nuage normal. Blanc. Avec du soleil derrière.",
+   "start": 5.431,
+   "end": 13.138,
+   "words": [
+    {
+     "word": "Au-dessus",
+     "start": 5.471,
+     "end": 5.832
+    },
+    {
+     "word": "de",
+     "start": 5.844,
+     "end": 5.964
+    },
+    {
+     "word": "Clara",
+     "start": 5.976,
+     "end": 6.397
+    },
+    {
+     "word": "le",
+     "start": 6.577,
+     "end": 6.673
+    },
+    {
+     "word": "nuage",
+     "start": 6.685,
+     "end": 7.01
+    },
+    {
+     "word": "est",
+     "start": 7.022,
+     "end": 7.058
+    },
+    {
+     "word": "toujours",
+     "start": 7.07,
+     "end": 7.382
+    },
+    {
+     "word": "là",
+     "start": 7.394,
+     "end": 7.61
+    },
+    {
+     "word": "Mais",
+     "start": 8.439,
+     "end": 8.535
+    },
+    {
+     "word": "c'est",
+     "start": 8.547,
+     "end": 8.679
+    },
+    {
+     "word": "un",
+     "start": 8.691,
+     "end": 8.835
+    },
+    {
+     "word": "nuage",
+     "start": 8.847,
+     "end": 9.136
+    },
+    {
+     "word": "normal",
+     "start": 9.148,
+     "end": 9.713
+    },
+    {
+     "word": "Blanc",
+     "start": 10.554,
+     "end": 10.927
+    },
+    {
+     "word": "Avec",
+     "start": 11.756,
+     "end": 11.997
+    },
+    {
+     "word": "du",
+     "start": 12.009,
+     "end": 12.117
+    },
+    {
+     "word": "soleil",
+     "start": 12.129,
+     "end": 12.441
+    },
+    {
+     "word": "derrière",
+     "start": 12.453,
+     "end": 13.018
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Un message. C'est Sarah. Elle vient d'accoucher.",
+   "start": 13.538,
+   "end": 17.613,
+   "words": [
+    {
+     "word": "Un",
+     "start": 13.578,
+     "end": 13.686
+    },
+    {
+     "word": "message",
+     "start": 13.698,
+     "end": 14.275
+    },
+    {
+     "word": "C'est",
+     "start": 15.102,
+     "end": 15.33
+    },
+    {
+     "word": "Sarah",
+     "start": 15.342,
+     "end": 15.775
+    },
+    {
+     "word": "Elle",
+     "start": 16.604,
+     "end": 16.76
+    },
+    {
+     "word": "vient",
+     "start": 16.772,
+     "end": 16.929
+    },
+    {
+     "word": "d'accoucher",
+     "start": 16.941,
+     "end": 17.493
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Clara commence à taper : « Tu dois être tellement heureuse… »",
+   "start": 17.913,
+   "end": 21.066,
+   "words": [
+    {
+     "word": "Clara",
+     "start": 17.953,
+     "end": 18.326
+    },
+    {
+     "word": "commence",
+     "start": 18.338,
+     "end": 18.71
+    },
+    {
+     "word": "à",
+     "start": 18.722,
+     "end": 18.794
+    },
+    {
+     "word": "taper",
+     "start": 18.806,
+     "end": 19.203
+    },
+    {
+     "word": "Tu",
+     "start": 19.516,
+     "end": 19.636
+    },
+    {
+     "word": "dois",
+     "start": 19.648,
+     "end": 19.816
+    },
+    {
+     "word": "être",
+     "start": 19.828,
+     "end": 20.056
+    },
+    {
+     "word": "tellement",
+     "start": 20.068,
+     "end": 20.417
+    },
+    {
+     "word": "heureuse",
+     "start": 20.429,
+     "end": 20.946
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Elle s'arrête. Elle efface.",
+   "start": 21.366,
+   "end": 23.82,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 21.406,
+     "end": 21.538
+    },
+    {
+     "word": "s'arrête",
+     "start": 21.55,
+     "end": 22.139
+    },
+    {
+     "word": "Elle",
+     "start": 22.979,
+     "end": 23.123
+    },
+    {
+     "word": "efface",
+     "start": 23.135,
+     "end": 23.7
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Et elle écrit : « Félicitations. Et toi, comment tu vas ? Pas le bébé. Toi. Tu as le droit de ne pas être sur un petit nuage. »",
+   "start": 24.22,
+   "end": 34.258,
+   "words": [
+    {
+     "word": "Et",
+     "start": 24.26,
+     "end": 24.392
+    },
+    {
+     "word": "elle",
+     "start": 24.404,
+     "end": 24.536
+    },
+    {
+     "word": "écrit",
+     "start": 24.549,
+     "end": 24.933
+    },
+    {
+     "word": "Félicitations",
+     "start": 25.186,
+     "end": 26.027
+    },
+    {
+     "word": "Et",
+     "start": 26.866,
+     "end": 27.023
+    },
+    {
+     "word": "toi",
+     "start": 27.035,
+     "end": 27.347
+    },
+    {
+     "word": "comment",
+     "start": 27.575,
+     "end": 27.828
+    },
+    {
+     "word": "tu",
+     "start": 27.84,
+     "end": 27.996
+    },
+    {
+     "word": "vas",
+     "start": 28.008,
+     "end": 28.273
+    },
+    {
+     "word": "Pas",
+     "start": 29.102,
+     "end": 29.246
+    },
+    {
+     "word": "le",
+     "start": 29.258,
+     "end": 29.366
+    },
+    {
+     "word": "bébé",
+     "start": 29.378,
+     "end": 29.787
+    },
+    {
+     "word": "Toi",
+     "start": 30.628,
+     "end": 30.989
+    },
+    {
+     "word": "Tu",
+     "start": 31.818,
+     "end": 31.999
+    },
+    {
+     "word": "as",
+     "start": 32.011,
+     "end": 32.071
+    },
+    {
+     "word": "le",
+     "start": 32.083,
+     "end": 32.179
+    },
+    {
+     "word": "droit",
+     "start": 32.191,
+     "end": 32.431
+    },
+    {
+     "word": "de",
+     "start": 32.443,
+     "end": 32.539
+    },
+    {
+     "word": "ne",
+     "start": 32.551,
+     "end": 32.66
+    },
+    {
+     "word": "pas",
+     "start": 32.672,
+     "end": 32.804
+    },
+    {
+     "word": "être",
+     "start": 32.816,
+     "end": 33.092
+    },
+    {
+     "word": "sur",
+     "start": 33.104,
+     "end": 33.285
+    },
+    {
+     "word": "un",
+     "start": 33.297,
+     "end": 33.357
+    },
+    {
+     "word": "petit",
+     "start": 33.369,
+     "end": 33.633
+    },
+    {
+     "word": "nuage",
+     "start": 33.645,
+     "end": 34.138
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Trois petits points. Puis la réponse.",
+   "start": 34.858,
+   "end": 37.612,
+   "words": [
+    {
+     "word": "Trois",
+     "start": 34.898,
+     "end": 35.114
+    },
+    {
+     "word": "petits",
+     "start": 35.126,
+     "end": 35.415
+    },
+    {
+     "word": "points",
+     "start": 35.427,
+     "end": 35.787
+    },
+    {
+     "word": "Puis",
+     "start": 36.627,
+     "end": 36.783
+    },
+    {
+     "word": "la",
+     "start": 36.795,
+     "end": 36.891
+    },
+    {
+     "word": "réponse",
+     "start": 36.903,
+     "end": 37.492
+    }
+   ]
+  },
+  {
+   "who": "sarah",
+   "text": "Merci. Personne ne me l'avait demandé.",
+   "start": 38.612,
+   "end": 41.822,
+   "words": [
+    {
+     "word": "Merci",
+     "start": 38.652,
+     "end": 39.24
+    },
+    {
+     "word": "Personne",
+     "start": 40.102,
+     "end": 40.577
+    },
+    {
+     "word": "ne",
+     "start": 40.59,
+     "end": 40.702
+    },
+    {
+     "word": "me",
+     "start": 40.715,
+     "end": 40.815
+    },
+    {
+     "word": "l'avait",
+     "start": 40.827,
+     "end": 41.09
+    },
+    {
+     "word": "demandé",
+     "start": 41.102,
+     "end": 41.702
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Et Clara apprend ce que Sarah ne lui avait jamais dit : elle aussi, après son premier enfant, était passée par là. Sans rien dire à personne.",
+   "start": 42.422,
+   "end": 50.092,
+   "words": [
+    {
+     "word": "Et",
+     "start": 42.462,
+     "end": 42.57
+    },
+    {
+     "word": "Clara",
+     "start": 42.582,
+     "end": 42.967
+    },
+    {
+     "word": "apprend",
+     "start": 42.979,
+     "end": 43.291
+    },
+    {
+     "word": "ce",
+     "start": 43.303,
+     "end": 43.4
+    },
+    {
+     "word": "que",
+     "start": 43.412,
+     "end": 43.532
+    },
+    {
+     "word": "Sarah",
+     "start": 43.544,
+     "end": 43.82
+    },
+    {
+     "word": "ne",
+     "start": 43.832,
+     "end": 43.94
+    },
+    {
+     "word": "lui",
+     "start": 43.952,
+     "end": 44.061
+    },
+    {
+     "word": "avait",
+     "start": 44.073,
+     "end": 44.217
+    },
+    {
+     "word": "jamais",
+     "start": 44.229,
+     "end": 44.481
+    },
+    {
+     "word": "dit",
+     "start": 44.493,
+     "end": 44.662
+    },
+    {
+     "word": "elle",
+     "start": 44.854,
+     "end": 44.974
+    },
+    {
+     "word": "aussi",
+     "start": 44.986,
+     "end": 45.311
+    },
+    {
+     "word": "après",
+     "start": 45.527,
+     "end": 45.755
+    },
+    {
+     "word": "son",
+     "start": 45.767,
+     "end": 45.9
+    },
+    {
+     "word": "premier",
+     "start": 45.912,
+     "end": 46.2
+    },
+    {
+     "word": "enfant",
+     "start": 46.212,
+     "end": 46.561
+    },
+    {
+     "word": "était",
+     "start": 46.837,
+     "end": 46.993
+    },
+    {
+     "word": "passée",
+     "start": 47.005,
+     "end": 47.258
+    },
+    {
+     "word": "par",
+     "start": 47.27,
+     "end": 47.45
+    },
+    {
+     "word": "là",
+     "start": 47.462,
+     "end": 47.702
+    },
+    {
+     "word": "Sans",
+     "start": 48.542,
+     "end": 48.794
+    },
+    {
+     "word": "rien",
+     "start": 48.806,
+     "end": 49.035
+    },
+    {
+     "word": "dire",
+     "start": 49.047,
+     "end": 49.239
+    },
+    {
+     "word": "à",
+     "start": 49.251,
+     "end": 49.299
+    },
+    {
+     "word": "personne",
+     "start": 49.311,
+     "end": 49.972
+    }
+   ]
+  }
+ ]
+}

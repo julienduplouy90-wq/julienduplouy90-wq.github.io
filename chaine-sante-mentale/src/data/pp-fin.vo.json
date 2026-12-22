@@ -1,0 +1,505 @@
+{
+ "duration": 31.027,
+ "sentences": [
+  {
+   "who": null,
+   "text": "Si tu viens d'avoir un bébé, et que tu te reconnais dans Clara : tu n'es pas une mauvaise mère. Ni un mauvais père.",
+   "start": 0.0,
+   "end": 6.337,
+   "words": [
+    {
+     "word": "Si",
+     "start": 0.04,
+     "end": 0.172
+    },
+    {
+     "word": "tu",
+     "start": 0.184,
+     "end": 0.304
+    },
+    {
+     "word": "viens",
+     "start": 0.316,
+     "end": 0.473
+    },
+    {
+     "word": "d'avoir",
+     "start": 0.485,
+     "end": 0.785
+    },
+    {
+     "word": "un",
+     "start": 0.797,
+     "end": 0.869
+    },
+    {
+     "word": "bébé",
+     "start": 0.881,
+     "end": 1.206
+    },
+    {
+     "word": "et",
+     "start": 1.518,
+     "end": 1.567
+    },
+    {
+     "word": "que",
+     "start": 1.579,
+     "end": 1.711
+    },
+    {
+     "word": "tu",
+     "start": 1.723,
+     "end": 1.843
+    },
+    {
+     "word": "te",
+     "start": 1.855,
+     "end": 1.951
+    },
+    {
+     "word": "reconnais",
+     "start": 1.963,
+     "end": 2.288
+    },
+    {
+     "word": "dans",
+     "start": 2.3,
+     "end": 2.42
+    },
+    {
+     "word": "Clara",
+     "start": 2.432,
+     "end": 2.829
+    },
+    {
+     "word": "tu",
+     "start": 3.153,
+     "end": 3.261
+    },
+    {
+     "word": "n'es",
+     "start": 3.273,
+     "end": 3.393
+    },
+    {
+     "word": "pas",
+     "start": 3.405,
+     "end": 3.514
+    },
+    {
+     "word": "une",
+     "start": 3.526,
+     "end": 3.658
+    },
+    {
+     "word": "mauvaise",
+     "start": 3.67,
+     "end": 3.994
+    },
+    {
+     "word": "mère",
+     "start": 4.006,
+     "end": 4.391
+    },
+    {
+     "word": "Ni",
+     "start": 5.231,
+     "end": 5.388
+    },
+    {
+     "word": "un",
+     "start": 5.4,
+     "end": 5.46
+    },
+    {
+     "word": "mauvais",
+     "start": 5.472,
+     "end": 5.748
+    },
+    {
+     "word": "père",
+     "start": 5.76,
+     "end": 6.217
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Tu as le droit d'en parler. À ta sage-femme, à ton médecin, à la PMI.",
+   "start": 6.557,
+   "end": 11.523,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 6.597,
+     "end": 6.765
+    },
+    {
+     "word": "as",
+     "start": 6.777,
+     "end": 6.837
+    },
+    {
+     "word": "le",
+     "start": 6.849,
+     "end": 6.958
+    },
+    {
+     "word": "droit",
+     "start": 6.97,
+     "end": 7.186
+    },
+    {
+     "word": "d'en",
+     "start": 7.198,
+     "end": 7.33
+    },
+    {
+     "word": "parler",
+     "start": 7.342,
+     "end": 7.811
+    },
+    {
+     "word": "À",
+     "start": 8.638,
+     "end": 8.771
+    },
+    {
+     "word": "ta",
+     "start": 8.783,
+     "end": 8.927
+    },
+    {
+     "word": "sage-femme",
+     "start": 8.939,
+     "end": 9.564
+    },
+    {
+     "word": "à",
+     "start": 9.72,
+     "end": 9.78
+    },
+    {
+     "word": "ton",
+     "start": 9.792,
+     "end": 9.937
+    },
+    {
+     "word": "médecin",
+     "start": 9.949,
+     "end": 10.429
+    },
+    {
+     "word": "à",
+     "start": 10.634,
+     "end": 10.67
+    },
+    {
+     "word": "la",
+     "start": 10.682,
+     "end": 10.802
+    },
+    {
+     "word": "PMI",
+     "start": 10.814,
+     "end": 11.403
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Si c'est trop lourd, le trente-et-un quatorze répond, gratuitement, vingt-quatre heures sur vingt-quatre.",
+   "start": 11.823,
+   "end": 16.935,
+   "words": [
+    {
+     "word": "Si",
+     "start": 11.863,
+     "end": 12.055
+    },
+    {
+     "word": "c'est",
+     "start": 12.067,
+     "end": 12.188
+    },
+    {
+     "word": "trop",
+     "start": 12.2,
+     "end": 12.392
+    },
+    {
+     "word": "lourd",
+     "start": 12.404,
+     "end": 12.728
+    },
+    {
+     "word": "le",
+     "start": 12.933,
+     "end": 13.029
+    },
+    {
+     "word": "trente-et-un",
+     "start": 13.041,
+     "end": 13.426
+    },
+    {
+     "word": "quatorze",
+     "start": 13.438,
+     "end": 13.858
+    },
+    {
+     "word": "répond",
+     "start": 13.87,
+     "end": 14.243
+    },
+    {
+     "word": "gratuitement",
+     "start": 14.591,
+     "end": 15.228
+    },
+    {
+     "word": "vingt-quatre",
+     "start": 15.517,
+     "end": 15.95
+    },
+    {
+     "word": "heures",
+     "start": 15.962,
+     "end": 16.07
+    },
+    {
+     "word": "sur",
+     "start": 16.082,
+     "end": 16.25
+    },
+    {
+     "word": "vingt-quatre",
+     "start": 16.262,
+     "end": 16.815
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Et si tu connais quelqu'un qui vient d'avoir un enfant, ne lui demande pas seulement si le bébé fait ses nuits. Demande-lui comment elle va. Vraiment.",
+   "start": 17.235,
+   "end": 25.506,
+   "words": [
+    {
+     "word": "Et",
+     "start": 17.275,
+     "end": 17.347
+    },
+    {
+     "word": "si",
+     "start": 17.359,
+     "end": 17.515
+    },
+    {
+     "word": "tu",
+     "start": 17.527,
+     "end": 17.66
+    },
+    {
+     "word": "connais",
+     "start": 17.672,
+     "end": 17.912
+    },
+    {
+     "word": "quelqu'un",
+     "start": 17.924,
+     "end": 18.333
+    },
+    {
+     "word": "qui",
+     "start": 18.345,
+     "end": 18.477
+    },
+    {
+     "word": "vient",
+     "start": 18.489,
+     "end": 18.621
+    },
+    {
+     "word": "d'avoir",
+     "start": 18.633,
+     "end": 18.91
+    },
+    {
+     "word": "un",
+     "start": 18.922,
+     "end": 18.982
+    },
+    {
+     "word": "enfant",
+     "start": 18.994,
+     "end": 19.378
+    },
+    {
+     "word": "ne",
+     "start": 19.739,
+     "end": 19.823
+    },
+    {
+     "word": "lui",
+     "start": 19.835,
+     "end": 19.967
+    },
+    {
+     "word": "demande",
+     "start": 19.979,
+     "end": 20.292
+    },
+    {
+     "word": "pas",
+     "start": 20.304,
+     "end": 20.436
+    },
+    {
+     "word": "seulement",
+     "start": 20.448,
+     "end": 20.809
+    },
+    {
+     "word": "si",
+     "start": 20.821,
+     "end": 20.953
+    },
+    {
+     "word": "le",
+     "start": 20.965,
+     "end": 21.049
+    },
+    {
+     "word": "bébé",
+     "start": 21.061,
+     "end": 21.277
+    },
+    {
+     "word": "fait",
+     "start": 21.289,
+     "end": 21.446
+    },
+    {
+     "word": "ses",
+     "start": 21.458,
+     "end": 21.59
+    },
+    {
+     "word": "nuits",
+     "start": 21.602,
+     "end": 21.987
+    },
+    {
+     "word": "Demande-lui",
+     "start": 22.826,
+     "end": 23.367
+    },
+    {
+     "word": "comment",
+     "start": 23.379,
+     "end": 23.643
+    },
+    {
+     "word": "elle",
+     "start": 23.655,
+     "end": 23.763
+    },
+    {
+     "word": "va",
+     "start": 23.775,
+     "end": 24.028
+    },
+    {
+     "word": "Vraiment",
+     "start": 24.857,
+     "end": 25.386
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Envoie-lui cette vidéo. Ce sera peut-être la première fois que quelqu'un lui pose la question.",
+   "start": 25.906,
+   "end": 31.027,
+   "words": [
+    {
+     "word": "Envoie-lui",
+     "start": 25.946,
+     "end": 26.379
+    },
+    {
+     "word": "cette",
+     "start": 26.391,
+     "end": 26.583
+    },
+    {
+     "word": "vidéo",
+     "start": 26.595,
+     "end": 27.136
+    },
+    {
+     "word": "Ce",
+     "start": 27.974,
+     "end": 28.131
+    },
+    {
+     "word": "sera",
+     "start": 28.143,
+     "end": 28.359
+    },
+    {
+     "word": "peut-être",
+     "start": 28.371,
+     "end": 28.756
+    },
+    {
+     "word": "la",
+     "start": 28.768,
+     "end": 28.876
+    },
+    {
+     "word": "première",
+     "start": 28.888,
+     "end": 29.2
+    },
+    {
+     "word": "fois",
+     "start": 29.212,
+     "end": 29.429
+    },
+    {
+     "word": "que",
+     "start": 29.441,
+     "end": 29.573
+    },
+    {
+     "word": "quelqu'un",
+     "start": 29.585,
+     "end": 29.934
+    },
+    {
+     "word": "lui",
+     "start": 29.946,
+     "end": 30.114
+    },
+    {
+     "word": "pose",
+     "start": 30.126,
+     "end": 30.306
+    },
+    {
+     "word": "la",
+     "start": 30.318,
+     "end": 30.414
+    },
+    {
+     "word": "question",
+     "start": 30.426,
+     "end": 30.907
+    }
+   ]
+  }
+ ]
+}

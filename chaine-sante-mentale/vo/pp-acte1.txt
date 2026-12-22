@@ -1,0 +1,25 @@
+Sept semaines plus tôt. Noé vient de naître.
+Tout le monde défile. Les fleurs, les ballons, les photos. Et la même phrase, à chaque fois. | 0.2
+[mere] Tu dois être tellement heureuse ! | 0.4
+Et elle l'est. Vraiment. | 0.4
+Au troisième jour, elle pleure sans raison. Devant une pub pour des couches.
+La sage-femme la rassure : c'est le baby blues. Plus de la moitié des mamans le vivent.
+Les hormones chutent d'un coup après l'accouchement. Ça dure quelques jours. | 0.3
+Et effectivement, quelques jours plus tard, ça va mieux. Ou presque. | 0.4
+À la maison, la nuit, Noé se réveille toutes les deux heures.
+Clara note tout dans un petit carnet. L'heure. Le côté. La durée. | 0.3
+Au bout de deux semaines, Malik reprend le travail. La journée, elle est seule avec Noé. | 0.3
+Les visites continuent. Et la phrase aussi.
+[voisine] Profite, ça passe tellement vite !
+[collegue] Tu dois être tellement heureuse ! | 0.3
+Elle sourit. Elle poste une photo. Douze cœurs. | 0.4
+Mais dans la marge du carnet, entre deux tétées, il y a d'autres mots.
+[clara] Fatiguée. Je n'y arrive pas. Les autres y arrivent, elles. | 0.5
+La nuit, Noé dort enfin. Elle pourrait dormir aussi. Elle n'y arrive pas.
+Elle vérifie qu'il respire. Une fois. Deux fois. Dix fois. | 0.3
+Dans sa tête, il y a des pensées qu'elle n'ose dire à personne.
+[clara] Et s'il tombait ? Et si je le faisais mal ? Et si je n'étais pas faite pour ça ? | 0.4
+Ces pensées lui font peur. Elle se dit qu'une bonne mère ne pense pas ça. | 1.0
+En réalité, ces peurs-là sont très fréquentes chez les mères épuisées. Elles ne veulent pas dire qu'on est dangereuse. Elles veulent dire qu'on va mal. | 0.4
+Le nuage est devenu gris. Et Clara se dit : c'est juste la fatigue. Ça va passer. Comme le baby blues. | 0.3
+Sauf que le baby blues, lui, a une date de fin. Et ça, presque personne ne le lui a dit. | 0.5

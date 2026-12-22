@@ -1,0 +1,706 @@
+{
+ "duration": 42.308,
+ "sentences": [
+  {
+   "who": null,
+   "text": "Tout le monde parlait du bébé. Personne ne parlait d'elle.",
+   "start": 0.0,
+   "end": 3.38,
+   "words": [
+    {
+     "word": "Tout",
+     "start": 0.04,
+     "end": 0.174
+    },
+    {
+     "word": "le",
+     "start": 0.185,
+     "end": 0.274
+    },
+    {
+     "word": "monde",
+     "start": 0.285,
+     "end": 0.508
+    },
+    {
+     "word": "parlait",
+     "start": 0.52,
+     "end": 0.81
+    },
+    {
+     "word": "du",
+     "start": 0.821,
+     "end": 0.932
+    },
+    {
+     "word": "bébé",
+     "start": 0.944,
+     "end": 1.323
+    },
+    {
+     "word": "Personne",
+     "start": 2.088,
+     "end": 2.479
+    },
+    {
+     "word": "ne",
+     "start": 2.49,
+     "end": 2.579
+    },
+    {
+     "word": "parlait",
+     "start": 2.59,
+     "end": 2.858
+    },
+    {
+     "word": "d'elle",
+     "start": 2.869,
+     "end": 3.26
+    }
+   ]
+  },
+  {
+   "who": "oncle",
+   "text": "Il fait ses nuits ?",
+   "start": 3.5,
+   "end": 4.477,
+   "words": [
+    {
+     "word": "Il",
+     "start": 3.54,
+     "end": 3.72
+    },
+    {
+     "word": "fait",
+     "start": 3.732,
+     "end": 3.889
+    },
+    {
+     "word": "ses",
+     "start": 3.901,
+     "end": 4.033
+    },
+    {
+     "word": "nuits",
+     "start": 4.045,
+     "end": 4.357
+    }
+   ]
+  },
+  {
+   "who": "mere",
+   "text": "Il pèse combien ?",
+   "start": 4.597,
+   "end": 5.554,
+   "words": [
+    {
+     "word": "Il",
+     "start": 4.637,
+     "end": 4.76
+    },
+    {
+     "word": "pèse",
+     "start": 4.833,
+     "end": 5.029
+    },
+    {
+     "word": "combien",
+     "start": 5.078,
+     "end": 5.434
+    }
+   ]
+  },
+  {
+   "who": "voisine",
+   "text": "Il a tes yeux !",
+   "start": 5.674,
+   "end": 6.542,
+   "words": [
+    {
+     "word": "Il",
+     "start": 5.714,
+     "end": 5.903
+    },
+    {
+     "word": "a",
+     "start": 5.915,
+     "end": 5.974
+    },
+    {
+     "word": "tes",
+     "start": 5.985,
+     "end": 6.127
+    },
+    {
+     "word": "yeux",
+     "start": 6.139,
+     "end": 6.422
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Clara a répondu à des centaines de questions. Aucune ne parlait d'elle.",
+   "start": 6.662,
+   "end": 10.803,
+   "words": [
+    {
+     "word": "Clara",
+     "start": 6.702,
+     "end": 7.115
+    },
+    {
+     "word": "a",
+     "start": 7.126,
+     "end": 7.193
+    },
+    {
+     "word": "répondu",
+     "start": 7.204,
+     "end": 7.65
+    },
+    {
+     "word": "à",
+     "start": 7.661,
+     "end": 7.728
+    },
+    {
+     "word": "des",
+     "start": 7.74,
+     "end": 7.84
+    },
+    {
+     "word": "centaines",
+     "start": 7.851,
+     "end": 8.197
+    },
+    {
+     "word": "de",
+     "start": 8.208,
+     "end": 8.286
+    },
+    {
+     "word": "questions",
+     "start": 8.298,
+     "end": 8.789
+    },
+    {
+     "word": "Aucune",
+     "start": 9.567,
+     "end": 9.891
+    },
+    {
+     "word": "ne",
+     "start": 9.902,
+     "end": 10.003
+    },
+    {
+     "word": "parlait",
+     "start": 10.014,
+     "end": 10.282
+    },
+    {
+     "word": "d'elle",
+     "start": 10.293,
+     "end": 10.683
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Pourtant, elle ne dormait plus, même quand son bébé dormait. Elle avait peur tout le temps. Elle ne ressentait plus de joie.",
+   "start": 10.923,
+   "end": 17.898,
+   "words": [
+    {
+     "word": "Pourtant",
+     "start": 10.963,
+     "end": 11.364
+    },
+    {
+     "word": "elle",
+     "start": 11.699,
+     "end": 11.789
+    },
+    {
+     "word": "ne",
+     "start": 11.8,
+     "end": 11.911
+    },
+    {
+     "word": "dormait",
+     "start": 11.922,
+     "end": 12.213
+    },
+    {
+     "word": "plus",
+     "start": 12.224,
+     "end": 12.447
+    },
+    {
+     "word": "même",
+     "start": 12.782,
+     "end": 12.949
+    },
+    {
+     "word": "quand",
+     "start": 12.96,
+     "end": 13.072
+    },
+    {
+     "word": "son",
+     "start": 13.083,
+     "end": 13.217
+    },
+    {
+     "word": "bébé",
+     "start": 13.228,
+     "end": 13.44
+    },
+    {
+     "word": "dormait",
+     "start": 13.451,
+     "end": 13.831
+    },
+    {
+     "word": "Elle",
+     "start": 14.596,
+     "end": 14.73
+    },
+    {
+     "word": "avait",
+     "start": 14.741,
+     "end": 14.919
+    },
+    {
+     "word": "peur",
+     "start": 14.93,
+     "end": 15.12
+    },
+    {
+     "word": "tout",
+     "start": 15.131,
+     "end": 15.243
+    },
+    {
+     "word": "le",
+     "start": 15.254,
+     "end": 15.343
+    },
+    {
+     "word": "temps",
+     "start": 15.355,
+     "end": 15.589
+    },
+    {
+     "word": "Elle",
+     "start": 16.36,
+     "end": 16.483
+    },
+    {
+     "word": "ne",
+     "start": 16.494,
+     "end": 16.628
+    },
+    {
+     "word": "ressentait",
+     "start": 16.639,
+     "end": 17.108
+    },
+    {
+     "word": "plus",
+     "start": 17.119,
+     "end": 17.32
+    },
+    {
+     "word": "de",
+     "start": 17.331,
+     "end": 17.454
+    },
+    {
+     "word": "joie",
+     "start": 17.465,
+     "end": 17.778
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Un jour, une sage-femme pose son stylo. Et elle lui demande…",
+   "start": 18.018,
+   "end": 21.967,
+   "words": [
+    {
+     "word": "Un",
+     "start": 18.058,
+     "end": 18.203
+    },
+    {
+     "word": "jour",
+     "start": 18.214,
+     "end": 18.504
+    },
+    {
+     "word": "une",
+     "start": 18.794,
+     "end": 18.861
+    },
+    {
+     "word": "sage-femme",
+     "start": 18.872,
+     "end": 19.363
+    },
+    {
+     "word": "pose",
+     "start": 19.375,
+     "end": 19.598
+    },
+    {
+     "word": "son",
+     "start": 19.609,
+     "end": 19.754
+    },
+    {
+     "word": "stylo",
+     "start": 19.765,
+     "end": 20.167
+    },
+    {
+     "word": "Et",
+     "start": 20.932,
+     "end": 21.077
+    },
+    {
+     "word": "elle",
+     "start": 21.088,
+     "end": 21.188
+    },
+    {
+     "word": "lui",
+     "start": 21.2,
+     "end": 21.334
+    },
+    {
+     "word": "demande",
+     "start": 21.345,
+     "end": 21.847
+    }
+   ]
+  },
+  {
+   "who": "anne",
+   "text": "Et vous, comment vous allez ?",
+   "start": 22.767,
+   "end": 24.534,
+   "words": [
+    {
+     "word": "Et",
+     "start": 22.807,
+     "end": 23.024
+    },
+    {
+     "word": "vous",
+     "start": 23.024,
+     "end": 23.343
+    },
+    {
+     "word": "comment",
+     "start": 23.521,
+     "end": 23.776
+    },
+    {
+     "word": "vous",
+     "start": 23.776,
+     "end": 23.878
+    },
+    {
+     "word": "allez",
+     "start": 23.878,
+     "end": 24.414
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Clara a pleuré. Pour la première fois, elle a pu tout dire.",
+   "start": 25.134,
+   "end": 28.826,
+   "words": [
+    {
+     "word": "Clara",
+     "start": 25.174,
+     "end": 25.542
+    },
+    {
+     "word": "a",
+     "start": 25.553,
+     "end": 25.609
+    },
+    {
+     "word": "pleuré",
+     "start": 25.62,
+     "end": 26.078
+    },
+    {
+     "word": "Pour",
+     "start": 26.854,
+     "end": 26.965
+    },
+    {
+     "word": "la",
+     "start": 26.976,
+     "end": 27.066
+    },
+    {
+     "word": "première",
+     "start": 27.077,
+     "end": 27.389
+    },
+    {
+     "word": "fois",
+     "start": 27.4,
+     "end": 27.668
+    },
+    {
+     "word": "elle",
+     "start": 27.88,
+     "end": 27.958
+    },
+    {
+     "word": "a",
+     "start": 27.97,
+     "end": 28.014
+    },
+    {
+     "word": "pu",
+     "start": 28.025,
+     "end": 28.148
+    },
+    {
+     "word": "tout",
+     "start": 28.159,
+     "end": 28.26
+    },
+    {
+     "word": "dire",
+     "start": 28.271,
+     "end": 28.706
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "C'était une dépression post-partum. Elle a été soignée.",
+   "start": 28.946,
+   "end": 32.627,
+   "words": [
+    {
+     "word": "C'était",
+     "start": 28.986,
+     "end": 29.253
+    },
+    {
+     "word": "une",
+     "start": 29.265,
+     "end": 29.454
+    },
+    {
+     "word": "dépression",
+     "start": 29.466,
+     "end": 29.968
+    },
+    {
+     "word": "post-partum",
+     "start": 29.979,
+     "end": 30.827
+    },
+    {
+     "word": "Elle",
+     "start": 31.603,
+     "end": 31.759
+    },
+    {
+     "word": "a",
+     "start": 31.77,
+     "end": 31.815
+    },
+    {
+     "word": "été",
+     "start": 31.826,
+     "end": 32.016
+    },
+    {
+     "word": "soignée",
+     "start": 32.027,
+     "end": 32.507
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Depuis 2022, chaque maman a droit à un entretien, entre la quatrième et la huitième semaine. Pour qu'on lui pose cette question-là.",
+   "start": 32.747,
+   "end": 40.131,
+   "words": [
+    {
+     "word": "Depuis",
+     "start": 32.787,
+     "end": 33.133
+    },
+    {
+     "word": "2022",
+     "start": 33.144,
+     "end": 33.836
+    },
+    {
+     "word": "chaque",
+     "start": 34.127,
+     "end": 34.35
+    },
+    {
+     "word": "maman",
+     "start": 34.361,
+     "end": 34.674
+    },
+    {
+     "word": "a",
+     "start": 34.685,
+     "end": 34.763
+    },
+    {
+     "word": "droit",
+     "start": 34.774,
+     "end": 35.053
+    },
+    {
+     "word": "à",
+     "start": 35.064,
+     "end": 35.153
+    },
+    {
+     "word": "un",
+     "start": 35.165,
+     "end": 35.231
+    },
+    {
+     "word": "entretien",
+     "start": 35.243,
+     "end": 35.801
+    },
+    {
+     "word": "entre",
+     "start": 36.091,
+     "end": 36.247
+    },
+    {
+     "word": "la",
+     "start": 36.258,
+     "end": 36.336
+    },
+    {
+     "word": "quatrième",
+     "start": 36.348,
+     "end": 36.861
+    },
+    {
+     "word": "et",
+     "start": 36.872,
+     "end": 36.894
+    },
+    {
+     "word": "la",
+     "start": 36.906,
+     "end": 37.017
+    },
+    {
+     "word": "huitième",
+     "start": 37.028,
+     "end": 37.352
+    },
+    {
+     "word": "semaine",
+     "start": 37.363,
+     "end": 37.765
+    },
+    {
+     "word": "Pour",
+     "start": 38.527,
+     "end": 38.694
+    },
+    {
+     "word": "qu'on",
+     "start": 38.706,
+     "end": 38.851
+    },
+    {
+     "word": "lui",
+     "start": 38.862,
+     "end": 38.985
+    },
+    {
+     "word": "pose",
+     "start": 38.996,
+     "end": 39.264
+    },
+    {
+     "word": "cette",
+     "start": 39.275,
+     "end": 39.465
+    },
+    {
+     "word": "question-là",
+     "start": 39.476,
+     "end": 40.011
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Alors avant de demander s'il fait ses nuits…",
+   "start": 40.251,
+   "end": 42.308,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 40.291,
+     "end": 40.648
+    },
+    {
+     "word": "avant",
+     "start": 40.659,
+     "end": 40.849
+    },
+    {
+     "word": "de",
+     "start": 40.86,
+     "end": 40.96
+    },
+    {
+     "word": "demander",
+     "start": 40.971,
+     "end": 41.329
+    },
+    {
+     "word": "s'il",
+     "start": 41.34,
+     "end": 41.518
+    },
+    {
+     "word": "fait",
+     "start": 41.529,
+     "end": 41.663
+    },
+    {
+     "word": "ses",
+     "start": 41.675,
+     "end": 41.797
+    },
+    {
+     "word": "nuits",
+     "start": 41.809,
+     "end": 42.188
+    }
+   ]
+  }
+ ]
+}

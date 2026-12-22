@@ -181,7 +181,7 @@ const ChapterCard = ({ num, title }: { num: string; title: string }) => {
       <Drawn>
         <Cam z={tween(t, [0, 2.6], [1, 1.05])}>
           <text x={CX} y={390} textAnchor="middle" fontFamily={HAND} fontWeight={700} fontSize={80} fill={ACCENT} opacity={interpolate(t, [0.3, 0.55], [0, 1], clamp)}>{num}</text>
-          <text x={CX} y={590} textAnchor="middle" fontFamily={HAND} fontWeight={700} fontSize={190} fill={INK} opacity={interpolate(t, [0.45, 0.75], [0, 1], clamp)}>{title}</text>
+          <text x={CX} y={590} textAnchor="middle" fontFamily={HAND} fontWeight={700} fontSize={Math.min(190, Math.round(2900 / Math.max(1, title.length)))} fill={INK} opacity={interpolate(t, [0.45, 0.75], [0, 1], clamp)}>{title}</text>
           <Ink d={`M${CX - w / 2} 650 q${w / 2} -26 ${w} 6`} p={p} color={ACCENT} width={11} />
         </Cam>
       </Drawn>

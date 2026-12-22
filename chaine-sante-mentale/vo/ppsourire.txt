@@ -1,0 +1,13 @@
+A: Son bébé lui a souri. Elle n'a rien ressenti.
+B: Le premier sourire de son bébé… et un grand vide.
+Le premier sourire. Le moment que tous les parents attendent.
+Et Clara ne ressent rien. | 1.0
+Pas de joie. Juste un vide. Puis la honte.
+[clara] Qu'est-ce qui ne va pas chez moi ? | 0.4
+Au troisième jour, elle avait pleuré pour rien. On lui avait dit : c'est le baby blues, ça passe.
+Le baby blues, oui, ça passe. En général, en moins de deux semaines.
+Mais Clara, elle, en est à cinq semaines. | 0.4
+Quand ça dure plus de deux semaines, ou que ça s'aggrave, ça peut être une dépression post-partum. Et ça se soigne.
+Clara en a parlé. Elle a été suivie.
+Un mois plus tard, son bébé lui sourit. | 0.4
+Et cette fois, elle sent tout.

@@ -160,6 +160,7 @@ def reverb(x, secs=2.2, mix=0.25):
 
 
 # ---------- tracks ----------
+LULLABY = [64, None, 67, 64, 62, None, 60, None, 64, 67, 69, 67, 64, None, 62, None]
 TRACKS = {
     # slug: bpm, chords (1 bar each), lead instrument, arp pattern (8ths, chord-tone index, -1 = rest), drums
     "ados": dict(bpm=88, chords=["Am7", "Fmaj7", "C", "G"], lead="keys", arp=[0, 2, 1, 3, 2, 1, 0, -1], drums="lofi", pad=0.5),
@@ -194,6 +195,16 @@ TRACKS = {
     "hommes-acte2": dict(dur=130, bpm=60, chords=["Em", "C", "Am", "B", "Em", "Am7", "C", "Bsus"], lead="keys", arp=[0, -1, -1, 1, -1, -1, 2, -1], arp2=[-1, 0, -1, 2, -1, -1, 1, -1], drums="none", pad=1.2),
     "hommes-acte3": dict(dur=155, bpm=70, chords=["F", "C", "Dm7", "Bbmaj7", "F", "C", "Bbmaj7", "Csus"], lead="keys", arp=[0, 2, 1, -1, 3, 2, 1, -1], arp2=[0, -1, 2, 1, -1, 3, 1, 2], drums="soft", pad=0.8),
     "hommes-acte4": dict(dur=105, bpm=92, chords=["D", "A", "Bm", "G", "D", "A", "G", "Asus"], lead="marimba", arp=[0, 1, 2, 3, 2, 1, 2, -1], arp2=[0, 2, 3, 2, 1, 2, 3, 2], drums="shaker", pad=0.6),
+    # vidéo longue « post-partum » (22/12/2026) : la berceuse revient dans chaque piste, fausse au pire moment, juste à la fin
+    "pp-accroche": dict(dur=34, bpm=52, chords=["Am", "F", "C", "E"], lead="pluck", arp=[2, -1, 0, -1, -1, 1, -1, 3], drums="none", pad=1.2, melody=LULLABY, mkey=-3, detune=0.35),
+    "pp-acte1": dict(dur=140, bpm=76, chords=["C", "G", "Am", "F", "C", "Em", "F", "Gsus"], lead="bell", arp=[0, 2, 1, 2, -1, 2, 1, -1], arp2=[0, -1, 2, 1, 3, -1, 2, -1], drums="none", pad=0.7, melody=LULLABY, mkey=0, detune=0.05),
+    "pp-acte2": dict(dur=165, bpm=54, chords=["Dm", "Bb", "Gm", "A", "Dm", "Bb", "F", "Asus"], lead="synth", arp=[0, -1, 1, -1, -1, 2, -1, -1], arp2=[-1, 1, -1, -1, 0, -1, 2, -1], drums="none", pad=1.2, melody=LULLABY, mkey=2, detune=0.55),
+    "pp-acte3": dict(dur=150, bpm=68, chords=["Bb", "F", "Gm7", "Ebmaj7", "Bb", "Dm7", "Ebmaj7", "Fsus"], lead="pluck", arp=[0, -1, 1, 2, -1, 3, 2, 1], arp2=[2, -1, 0, 1, 3, -1, 1, -1], drums="soft", pad=0.8, melody=LULLABY, mkey=5, detune=0.0),
+    "pp-acte4": dict(dur=100, bpm=88, chords=["A", "E", "F#m", "D", "A", "C#m", "D", "Esus"], lead="keys", arp=[0, 2, 1, 3, -1, 2, 1, 0], arp2=[3, 2, 1, 2, 0, -1, 2, 1], drums="shaker", pad=0.6, melody=LULLABY, mkey=7, detune=0.0),
+    # Shorts post-partum (histoires) : une musique différente chacun
+    "ppmessage": dict(bpm=80, chords=["Ebm7", "Bmaj7", "Db", "Absus"], lead="synth", arp=[0, 2, -1, 1, -1, 3, 2, -1], drums="shaker", pad=0.9),
+    "ppsourire": dict(bpm=94, chords=["Bm7", "Gmaj7", "Em7", "F#sus"], lead="marimba", arp=[0, -1, 1, 3, -1, 2, 1, -1], drums="lofi", pad=0.5),
+    "ppquestion": dict(bpm=98, chords=["Fmaj7", "Em7", "Dm7", "Csus"], lead="bell", arp=[0, 1, 2, -1, 2, 1, 3, -1], drums="shaker", pad=0.6),
 }
 VTAIL = 0.3  # même valeur que dans src/short/viral.tsx
 
@@ -227,6 +238,14 @@ def render(slug, cfg, loop=None):
                 continue
             m = notes[k % len(notes)] + (12 if k >= len(notes) else 0)
             add(buf, lead(hz(m), int(beat * 1.6 * SR)) * 0.2, t0 + i * beat / 2)
+        # berceuse (fil rouge de la vidéo post-partum) : 16 noires, une mesure sur deux blocs de 4, « detune » en demi-tons = faux
+        mel = cfg.get("melody")
+        if mel and (b // 4) % 2 == 1:
+            for i, m in enumerate(mel[(b % 4) * 4:(b % 4) * 4 + 4]):
+                if m is None:
+                    continue
+                det = cfg.get("detune", 0) * np.sin(b * 1.7 + i * 2.3)
+                add(buf, bell(hz(m + cfg.get("mkey", 0) + det), int(beat * 1.8 * SR)) * 0.17, t0 + i * beat)
         # drums
         d = cfg["drums"]
         if d == "none" or (b < 1 and not loop):

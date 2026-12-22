@@ -1,0 +1,721 @@
+{
+ "duration": 45.233,
+ "sentences": [
+  {
+   "who": null,
+   "text": "Trois heures du matin. Elle vient de mentir à sa meilleure amie.",
+   "start": 0.0,
+   "end": 3.636,
+   "words": [
+    {
+     "word": "Trois",
+     "start": 0.04,
+     "end": 0.252
+    },
+    {
+     "word": "heures",
+     "start": 0.263,
+     "end": 0.453
+    },
+    {
+     "word": "du",
+     "start": 0.464,
+     "end": 0.564
+    },
+    {
+     "word": "matin",
+     "start": 0.575,
+     "end": 0.966
+    },
+    {
+     "word": "Elle",
+     "start": 1.731,
+     "end": 1.876
+    },
+    {
+     "word": "vient",
+     "start": 1.887,
+     "end": 2.077
+    },
+    {
+     "word": "de",
+     "start": 2.088,
+     "end": 2.2
+    },
+    {
+     "word": "mentir",
+     "start": 2.211,
+     "end": 2.59
+    },
+    {
+     "word": "à",
+     "start": 2.601,
+     "end": 2.646
+    },
+    {
+     "word": "sa",
+     "start": 2.657,
+     "end": 2.791
+    },
+    {
+     "word": "meilleure",
+     "start": 2.802,
+     "end": 3.126
+    },
+    {
+     "word": "amie",
+     "start": 3.137,
+     "end": 3.516
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Clara a accouché il y a trois semaines. Son bébé pleure depuis quarante minutes.",
+   "start": 3.756,
+   "end": 8.352,
+   "words": [
+    {
+     "word": "Clara",
+     "start": 3.796,
+     "end": 4.231
+    },
+    {
+     "word": "a",
+     "start": 4.242,
+     "end": 4.309
+    },
+    {
+     "word": "accouché",
+     "start": 4.32,
+     "end": 4.744
+    },
+    {
+     "word": "il",
+     "start": 4.755,
+     "end": 4.856
+    },
+    {
+     "word": "y",
+     "start": 4.867,
+     "end": 4.934
+    },
+    {
+     "word": "a",
+     "start": 4.945,
+     "end": 4.99
+    },
+    {
+     "word": "trois",
+     "start": 5.001,
+     "end": 5.168
+    },
+    {
+     "word": "semaines",
+     "start": 5.18,
+     "end": 5.604
+    },
+    {
+     "word": "Son",
+     "start": 6.38,
+     "end": 6.58
+    },
+    {
+     "word": "bébé",
+     "start": 6.592,
+     "end": 6.848
+    },
+    {
+     "word": "pleure",
+     "start": 6.86,
+     "end": 7.15
+    },
+    {
+     "word": "depuis",
+     "start": 7.161,
+     "end": 7.406
+    },
+    {
+     "word": "quarante",
+     "start": 7.417,
+     "end": 7.719
+    },
+    {
+     "word": "minutes",
+     "start": 7.73,
+     "end": 8.232
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Un message arrive : « Tu dois être sur un petit nuage ! »",
+   "start": 8.472,
+   "end": 11.31,
+   "words": [
+    {
+     "word": "Un",
+     "start": 8.512,
+     "end": 8.657
+    },
+    {
+     "word": "message",
+     "start": 8.668,
+     "end": 9.014
+    },
+    {
+     "word": "arrive",
+     "start": 9.025,
+     "end": 9.416
+    },
+    {
+     "word": "Tu",
+     "start": 9.706,
+     "end": 9.829
+    },
+    {
+     "word": "dois",
+     "start": 9.84,
+     "end": 9.985
+    },
+    {
+     "word": "être",
+     "start": 9.996,
+     "end": 10.197
+    },
+    {
+     "word": "sur",
+     "start": 10.208,
+     "end": 10.375
+    },
+    {
+     "word": "un",
+     "start": 10.387,
+     "end": 10.442
+    },
+    {
+     "word": "petit",
+     "start": 10.454,
+     "end": 10.688
+    },
+    {
+     "word": "nuage",
+     "start": 10.699,
+     "end": 11.19
+    }
+   ]
+  },
+  {
+   "who": "clara",
+   "text": "Je n'en peux plus.",
+   "start": 11.43,
+   "end": 12.436,
+   "words": [
+    {
+     "word": "Je",
+     "start": 11.47,
+     "end": 11.678
+    },
+    {
+     "word": "n'en",
+     "start": 11.691,
+     "end": 11.835
+    },
+    {
+     "word": "peux",
+     "start": 11.848,
+     "end": 11.991
+    },
+    {
+     "word": "plus",
+     "start": 12.004,
+     "end": 12.316
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Elle efface. Elle écrit : « On est trop heureux. » Envoyé.",
+   "start": 12.736,
+   "end": 17.168,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 12.776,
+     "end": 12.91
+    },
+    {
+     "word": "efface",
+     "start": 12.921,
+     "end": 13.445
+    },
+    {
+     "word": "Elle",
+     "start": 14.21,
+     "end": 14.389
+    },
+    {
+     "word": "écrit",
+     "start": 14.4,
+     "end": 14.746
+    },
+    {
+     "word": "On",
+     "start": 15.058,
+     "end": 15.103
+    },
+    {
+     "word": "est",
+     "start": 15.114,
+     "end": 15.203
+    },
+    {
+     "word": "trop",
+     "start": 15.215,
+     "end": 15.415
+    },
+    {
+     "word": "heureux",
+     "start": 15.427,
+     "end": 15.761
+    },
+    {
+     "word": "Envoyé",
+     "start": 16.545,
+     "end": 17.048
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Pourquoi mentir ? Parce que tout le monde lui répète qu'elle devrait être heureuse. Et qu'elle ne l'est pas.",
+   "start": 17.568,
+   "end": 23.35,
+   "words": [
+    {
+     "word": "Pourquoi",
+     "start": 17.608,
+     "end": 17.942
+    },
+    {
+     "word": "mentir",
+     "start": 17.954,
+     "end": 18.489
+    },
+    {
+     "word": "Parce",
+     "start": 19.254,
+     "end": 19.466
+    },
+    {
+     "word": "que",
+     "start": 19.477,
+     "end": 19.589
+    },
+    {
+     "word": "tout",
+     "start": 19.6,
+     "end": 19.723
+    },
+    {
+     "word": "le",
+     "start": 19.734,
+     "end": 19.823
+    },
+    {
+     "word": "monde",
+     "start": 19.834,
+     "end": 20.147
+    },
+    {
+     "word": "lui",
+     "start": 20.158,
+     "end": 20.259
+    },
+    {
+     "word": "répète",
+     "start": 20.27,
+     "end": 20.683
+    },
+    {
+     "word": "qu'elle",
+     "start": 20.694,
+     "end": 20.839
+    },
+    {
+     "word": "devrait",
+     "start": 20.85,
+     "end": 21.096
+    },
+    {
+     "word": "être",
+     "start": 21.107,
+     "end": 21.341
+    },
+    {
+     "word": "heureuse",
+     "start": 21.352,
+     "end": 21.765
+    },
+    {
+     "word": "Et",
+     "start": 22.538,
+     "end": 22.594
+    },
+    {
+     "word": "qu'elle",
+     "start": 22.605,
+     "end": 22.784
+    },
+    {
+     "word": "ne",
+     "start": 22.795,
+     "end": 22.884
+    },
+    {
+     "word": "l'est",
+     "start": 22.895,
+     "end": 22.996
+    },
+    {
+     "word": "pas",
+     "start": 23.007,
+     "end": 23.23
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Ça a un nom : la dépression post-partum. Près d'une maman sur six.",
+   "start": 23.47,
+   "end": 28.044,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 23.51,
+     "end": 23.744
+    },
+    {
+     "word": "a",
+     "start": 23.755,
+     "end": 23.867
+    },
+    {
+     "word": "un",
+     "start": 23.878,
+     "end": 23.967
+    },
+    {
+     "word": "nom",
+     "start": 23.978,
+     "end": 24.224
+    },
+    {
+     "word": "la",
+     "start": 24.469,
+     "end": 24.581
+    },
+    {
+     "word": "dépression",
+     "start": 24.592,
+     "end": 25.083
+    },
+    {
+     "word": "post-partum",
+     "start": 25.094,
+     "end": 25.943
+    },
+    {
+     "word": "Près",
+     "start": 26.719,
+     "end": 26.908
+    },
+    {
+     "word": "d'une",
+     "start": 26.919,
+     "end": 27.087
+    },
+    {
+     "word": "maman",
+     "start": 27.098,
+     "end": 27.344
+    },
+    {
+     "word": "sur",
+     "start": 27.355,
+     "end": 27.545
+    },
+    {
+     "word": "six",
+     "start": 27.556,
+     "end": 27.924
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Un an plus tard, c'est son amie Sarah qui accouche.",
+   "start": 28.164,
+   "end": 30.645,
+   "words": [
+    {
+     "word": "Un",
+     "start": 28.204,
+     "end": 28.326
+    },
+    {
+     "word": "an",
+     "start": 28.338,
+     "end": 28.438
+    },
+    {
+     "word": "plus",
+     "start": 28.449,
+     "end": 28.617
+    },
+    {
+     "word": "tard",
+     "start": 28.628,
+     "end": 28.918
+    },
+    {
+     "word": "c'est",
+     "start": 29.108,
+     "end": 29.219
+    },
+    {
+     "word": "son",
+     "start": 29.23,
+     "end": 29.353
+    },
+    {
+     "word": "amie",
+     "start": 29.364,
+     "end": 29.632
+    },
+    {
+     "word": "Sarah",
+     "start": 29.643,
+     "end": 29.889
+    },
+    {
+     "word": "qui",
+     "start": 29.9,
+     "end": 30.056
+    },
+    {
+     "word": "accouche",
+     "start": 30.067,
+     "end": 30.525
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Clara commence à taper : « Tu dois être tellement heureuse… » Puis elle efface.",
+   "start": 30.765,
+   "end": 35.305,
+   "words": [
+    {
+     "word": "Clara",
+     "start": 30.805,
+     "end": 31.151
+    },
+    {
+     "word": "commence",
+     "start": 31.162,
+     "end": 31.508
+    },
+    {
+     "word": "à",
+     "start": 31.519,
+     "end": 31.586
+    },
+    {
+     "word": "taper",
+     "start": 31.597,
+     "end": 31.965
+    },
+    {
+     "word": "Tu",
+     "start": 32.256,
+     "end": 32.367
+    },
+    {
+     "word": "dois",
+     "start": 32.378,
+     "end": 32.535
+    },
+    {
+     "word": "être",
+     "start": 32.546,
+     "end": 32.758
+    },
+    {
+     "word": "tellement",
+     "start": 32.769,
+     "end": 33.093
+    },
+    {
+     "word": "heureuse",
+     "start": 33.104,
+     "end": 33.584
+    },
+    {
+     "word": "Puis",
+     "start": 34.348,
+     "end": 34.527
+    },
+    {
+     "word": "elle",
+     "start": 34.538,
+     "end": 34.661
+    },
+    {
+     "word": "efface",
+     "start": 34.672,
+     "end": 35.185
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Elle écrit : « Et toi, comment tu vas ? Vraiment. »",
+   "start": 35.505,
+   "end": 38.988,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 35.545,
+     "end": 35.712
+    },
+    {
+     "word": "écrit",
+     "start": 35.723,
+     "end": 36.08
+    },
+    {
+     "word": "Et",
+     "start": 36.348,
+     "end": 36.415
+    },
+    {
+     "word": "toi",
+     "start": 36.426,
+     "end": 36.75
+    },
+    {
+     "word": "comment",
+     "start": 36.962,
+     "end": 37.185
+    },
+    {
+     "word": "tu",
+     "start": 37.196,
+     "end": 37.33
+    },
+    {
+     "word": "vas",
+     "start": 37.341,
+     "end": 37.598
+    },
+    {
+     "word": "Vraiment",
+     "start": 38.377,
+     "end": 38.868
+    }
+   ]
+  },
+  {
+   "who": "sarah",
+   "text": "Personne ne me l'avait demandé.",
+   "start": 39.588,
+   "end": 41.348,
+   "words": [
+    {
+     "word": "Personne",
+     "start": 39.628,
+     "end": 40.103
+    },
+    {
+     "word": "ne",
+     "start": 40.116,
+     "end": 40.228
+    },
+    {
+     "word": "me",
+     "start": 40.241,
+     "end": 40.34
+    },
+    {
+     "word": "l'avait",
+     "start": 40.353,
+     "end": 40.615
+    },
+    {
+     "word": "demandé",
+     "start": 40.628,
+     "end": 41.228
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Parfois, aider, c'est juste ne pas envoyer le message habituel.",
+   "start": 41.948,
+   "end": 45.233,
+   "words": [
+    {
+     "word": "Parfois",
+     "start": 41.988,
+     "end": 42.412
+    },
+    {
+     "word": "aider",
+     "start": 42.59,
+     "end": 42.869
+    },
+    {
+     "word": "c'est",
+     "start": 43.081,
+     "end": 43.226
+    },
+    {
+     "word": "juste",
+     "start": 43.238,
+     "end": 43.55
+    },
+    {
+     "word": "ne",
+     "start": 43.561,
+     "end": 43.662
+    },
+    {
+     "word": "pas",
+     "start": 43.673,
+     "end": 43.785
+    },
+    {
+     "word": "envoyer",
+     "start": 43.796,
+     "end": 44.13
+    },
+    {
+     "word": "le",
+     "start": 44.142,
+     "end": 44.22
+    },
+    {
+     "word": "message",
+     "start": 44.231,
+     "end": 44.543
+    },
+    {
+     "word": "habituel",
+     "start": 44.555,
+     "end": 45.113
+    }
+   ]
+  }
+ ]
+}

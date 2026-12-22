@@ -1,5 +1,6 @@
 import { LongRoot } from "./long/Root";
 import { HommesRoot } from "./hommes/Root";
+import { PpRoot } from "./pp/Root";
 import { LongShortsRoot } from "./long/Shorts";
 import { MiniStill } from "./long/Miniature";
 import { ADOS_SECONDS, ShortAdos } from "./short/Ados";
@@ -53,6 +54,7 @@ export const RemotionRoot = () => {
     <>
       <LongRoot />
       <HommesRoot />
+      <PpRoot />
       <LongShortsRoot />
       <MiniStill />
       <Composition id="Short-Bipolaire-Voix" component={ShortBipolaireVoix} durationInFrames={Math.round(BIPO_VOIX_SECONDS * FPS)} fps={FPS} width={1080} height={1920} />
