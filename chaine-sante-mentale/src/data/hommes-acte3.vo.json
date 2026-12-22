@@ -1,0 +1,2158 @@
+{
+ "duration": 140.897,
+ "sentences": [
+  {
+   "text": "On revient à ce matin de novembre. Le verre de lait. Le dessin sur le frigo.",
+   "start": 0.0,
+   "end": 5.615,
+   "words": [
+    {
+     "word": "On",
+     "start": 0.04,
+     "end": 0.172
+    },
+    {
+     "word": "revient",
+     "start": 0.184,
+     "end": 0.545
+    },
+    {
+     "word": "à",
+     "start": 0.557,
+     "end": 0.629
+    },
+    {
+     "word": "ce",
+     "start": 0.641,
+     "end": 0.761
+    },
+    {
+     "word": "matin",
+     "start": 0.773,
+     "end": 1.062
+    },
+    {
+     "word": "de",
+     "start": 1.074,
+     "end": 1.17
+    },
+    {
+     "word": "novembre",
+     "start": 1.182,
+     "end": 1.807
+    },
+    {
+     "word": "Le",
+     "start": 2.634,
+     "end": 2.803
+    },
+    {
+     "word": "verre",
+     "start": 2.815,
+     "end": 2.995
+    },
+    {
+     "word": "de",
+     "start": 3.007,
+     "end": 3.127
+    },
+    {
+     "word": "lait",
+     "start": 3.139,
+     "end": 3.355
+    },
+    {
+     "word": "Le",
+     "start": 4.185,
+     "end": 4.353
+    },
+    {
+     "word": "dessin",
+     "start": 4.365,
+     "end": 4.714
+    },
+    {
+     "word": "sur",
+     "start": 4.726,
+     "end": 4.882
+    },
+    {
+     "word": "le",
+     "start": 4.894,
+     "end": 5.002
+    },
+    {
+     "word": "frigo",
+     "start": 5.014,
+     "end": 5.495
+    }
+   ]
+  },
+  {
+   "text": "Tom fait comme d'habitude. Il se dit que ça va passer.",
+   "start": 5.915,
+   "end": 9.523,
+   "words": [
+    {
+     "word": "Tom",
+     "start": 5.955,
+     "end": 6.207
+    },
+    {
+     "word": "fait",
+     "start": 6.219,
+     "end": 6.4
+    },
+    {
+     "word": "comme",
+     "start": 6.412,
+     "end": 6.604
+    },
+    {
+     "word": "d'habitude",
+     "start": 6.616,
+     "end": 7.205
+    },
+    {
+     "word": "Il",
+     "start": 8.032,
+     "end": 8.213
+    },
+    {
+     "word": "se",
+     "start": 8.225,
+     "end": 8.369
+    },
+    {
+     "word": "dit",
+     "start": 8.381,
+     "end": 8.537
+    },
+    {
+     "word": "que",
+     "start": 8.549,
+     "end": 8.669
+    },
+    {
+     "word": "ça",
+     "start": 8.682,
+     "end": 8.802
+    },
+    {
+     "word": "va",
+     "start": 8.814,
+     "end": 8.922
+    },
+    {
+     "word": "passer",
+     "start": 8.934,
+     "end": 9.403
+    }
+   ]
+  },
+  {
+   "text": "Mais le soir, au dîner, il se passe quelque chose de bizarre.",
+   "start": 9.823,
+   "end": 13.24,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 9.863,
+     "end": 10.091
+    },
+    {
+     "word": "le",
+     "start": 10.103,
+     "end": 10.224
+    },
+    {
+     "word": "soir",
+     "start": 10.236,
+     "end": 10.632
+    },
+    {
+     "word": "au",
+     "start": 10.801,
+     "end": 10.849
+    },
+    {
+     "word": "dîner",
+     "start": 10.861,
+     "end": 11.209
+    },
+    {
+     "word": "il",
+     "start": 11.486,
+     "end": 11.582
+    },
+    {
+     "word": "se",
+     "start": 11.594,
+     "end": 11.726
+    },
+    {
+     "word": "passe",
+     "start": 11.738,
+     "end": 11.954
+    },
+    {
+     "word": "quelque",
+     "start": 11.966,
+     "end": 12.243
+    },
+    {
+     "word": "chose",
+     "start": 12.255,
+     "end": 12.471
+    },
+    {
+     "word": "de",
+     "start": 12.483,
+     "end": 12.603
+    },
+    {
+     "word": "bizarre",
+     "start": 12.615,
+     "end": 13.12
+    }
+   ]
+  },
+  {
+   "text": "Lou, qui raconte toujours toute sa journée, dans le désordre, avec les bruits… ne dit rien.",
+   "start": 13.54,
+   "end": 18.604,
+   "words": [
+    {
+     "word": "Lou",
+     "start": 13.58,
+     "end": 13.857
+    },
+    {
+     "word": "qui",
+     "start": 14.085,
+     "end": 14.217
+    },
+    {
+     "word": "raconte",
+     "start": 14.229,
+     "end": 14.662
+    },
+    {
+     "word": "toujours",
+     "start": 14.674,
+     "end": 14.974
+    },
+    {
+     "word": "toute",
+     "start": 14.986,
+     "end": 15.167
+    },
+    {
+     "word": "sa",
+     "start": 15.179,
+     "end": 15.287
+    },
+    {
+     "word": "journée",
+     "start": 15.299,
+     "end": 15.671
+    },
+    {
+     "word": "dans",
+     "start": 15.924,
+     "end": 16.056
+    },
+    {
+     "word": "le",
+     "start": 16.068,
+     "end": 16.164
+    },
+    {
+     "word": "désordre",
+     "start": 16.176,
+     "end": 16.717
+    },
+    {
+     "word": "avec",
+     "start": 16.921,
+     "end": 17.15
+    },
+    {
+     "word": "les",
+     "start": 17.162,
+     "end": 17.27
+    },
+    {
+     "word": "bruits",
+     "start": 17.282,
+     "end": 17.606
+    },
+    {
+     "word": "ne",
+     "start": 17.859,
+     "end": 17.967
+    },
+    {
+     "word": "dit",
+     "start": 17.979,
+     "end": 18.135
+    },
+    {
+     "word": "rien",
+     "start": 18.147,
+     "end": 18.484
+    }
+   ]
+  },
+  {
+   "text": "Le lendemain, pareil. Elle répond « oui », « non ». Elle ne le regarde plus.",
+   "start": 19.004,
+   "end": 24.896,
+   "words": [
+    {
+     "word": "Le",
+     "start": 19.044,
+     "end": 19.272
+    },
+    {
+     "word": "lendemain",
+     "start": 19.284,
+     "end": 19.801
+    },
+    {
+     "word": "pareil",
+     "start": 20.042,
+     "end": 20.57
+    },
+    {
+     "word": "Elle",
+     "start": 21.398,
+     "end": 21.566
+    },
+    {
+     "word": "répond",
+     "start": 21.578,
+     "end": 21.987
+    },
+    {
+     "word": "oui",
+     "start": 22.203,
+     "end": 22.408
+    },
+    {
+     "word": "non",
+     "start": 22.684,
+     "end": 22.936
+    },
+    {
+     "word": "Elle",
+     "start": 23.767,
+     "end": 23.863
+    },
+    {
+     "word": "ne",
+     "start": 23.875,
+     "end": 23.959
+    },
+    {
+     "word": "le",
+     "start": 23.971,
+     "end": 24.055
+    },
+    {
+     "word": "regarde",
+     "start": 24.067,
+     "end": 24.476
+    },
+    {
+     "word": "plus",
+     "start": 24.488,
+     "end": 24.776
+    }
+   ]
+  },
+  {
+   "text": "Le troisième soir, Tom lui demande : « Tu racontes pas ta journée ? »",
+   "start": 25.296,
+   "end": 28.942,
+   "words": [
+    {
+     "word": "Le",
+     "start": 25.336,
+     "end": 25.516
+    },
+    {
+     "word": "troisième",
+     "start": 25.528,
+     "end": 25.901
+    },
+    {
+     "word": "soir",
+     "start": 25.913,
+     "end": 26.322
+    },
+    {
+     "word": "Tom",
+     "start": 26.538,
+     "end": 26.718
+    },
+    {
+     "word": "lui",
+     "start": 26.73,
+     "end": 26.862
+    },
+    {
+     "word": "demande",
+     "start": 26.875,
+     "end": 27.307
+    },
+    {
+     "word": "Tu",
+     "start": 27.608,
+     "end": 27.716
+    },
+    {
+     "word": "racontes",
+     "start": 27.728,
+     "end": 28.113
+    },
+    {
+     "word": "pas",
+     "start": 28.125,
+     "end": 28.245
+    },
+    {
+     "word": "ta",
+     "start": 28.257,
+     "end": 28.377
+    },
+    {
+     "word": "journée",
+     "start": 28.389,
+     "end": 28.822
+    }
+   ]
+  },
+  {
+   "text": "Et Lou, sans lever les yeux, répond : « Si je parle, tu vas te fâcher. »",
+   "start": 29.442,
+   "end": 33.737,
+   "words": [
+    {
+     "word": "Et",
+     "start": 29.482,
+     "end": 29.626
+    },
+    {
+     "word": "Lou",
+     "start": 29.638,
+     "end": 29.855
+    },
+    {
+     "word": "sans",
+     "start": 30.083,
+     "end": 30.263
+    },
+    {
+     "word": "lever",
+     "start": 30.275,
+     "end": 30.504
+    },
+    {
+     "word": "les",
+     "start": 30.516,
+     "end": 30.636
+    },
+    {
+     "word": "yeux",
+     "start": 30.648,
+     "end": 30.924
+    },
+    {
+     "word": "répond",
+     "start": 31.201,
+     "end": 31.597
+    },
+    {
+     "word": "Si",
+     "start": 31.814,
+     "end": 31.97
+    },
+    {
+     "word": "je",
+     "start": 31.982,
+     "end": 32.126
+    },
+    {
+     "word": "parle",
+     "start": 32.138,
+     "end": 32.547
+    },
+    {
+     "word": "tu",
+     "start": 32.823,
+     "end": 32.932
+    },
+    {
+     "word": "vas",
+     "start": 32.944,
+     "end": 33.052
+    },
+    {
+     "word": "te",
+     "start": 33.064,
+     "end": 33.172
+    },
+    {
+     "word": "fâcher",
+     "start": 33.184,
+     "end": 33.617
+    }
+   ]
+  },
+  {
+   "text": "Ce n'est pas un cri qui a réveillé Tom. C'est le silence de sa fille.",
+   "start": 35.337,
+   "end": 39.689,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 35.377,
+     "end": 35.521
+    },
+    {
+     "word": "n'est",
+     "start": 35.533,
+     "end": 35.653
+    },
+    {
+     "word": "pas",
+     "start": 35.666,
+     "end": 35.798
+    },
+    {
+     "word": "un",
+     "start": 35.81,
+     "end": 35.942
+    },
+    {
+     "word": "cri",
+     "start": 35.954,
+     "end": 36.206
+    },
+    {
+     "word": "qui",
+     "start": 36.218,
+     "end": 36.351
+    },
+    {
+     "word": "a",
+     "start": 36.363,
+     "end": 36.411
+    },
+    {
+     "word": "réveillé",
+     "start": 36.423,
+     "end": 36.831
+    },
+    {
+     "word": "Tom",
+     "start": 36.843,
+     "end": 37.3
+    },
+    {
+     "word": "C'est",
+     "start": 38.139,
+     "end": 38.331
+    },
+    {
+     "word": "le",
+     "start": 38.343,
+     "end": 38.451
+    },
+    {
+     "word": "silence",
+     "start": 38.463,
+     "end": 38.872
+    },
+    {
+     "word": "de",
+     "start": 38.884,
+     "end": 38.992
+    },
+    {
+     "word": "sa",
+     "start": 39.004,
+     "end": 39.136
+    },
+    {
+     "word": "fille",
+     "start": 39.148,
+     "end": 39.569
+    }
+   ]
+  },
+  {
+   "text": "Cette nuit-là, il va dans la chambre de Lou. Elle dort. Le livre de l'ours est toujours là.",
+   "start": 40.189,
+   "end": 46.345,
+   "words": [
+    {
+     "word": "Cette",
+     "start": 40.229,
+     "end": 40.493
+    },
+    {
+     "word": "nuit-là",
+     "start": 40.505,
+     "end": 40.914
+    },
+    {
+     "word": "il",
+     "start": 41.227,
+     "end": 41.335
+    },
+    {
+     "word": "va",
+     "start": 41.347,
+     "end": 41.479
+    },
+    {
+     "word": "dans",
+     "start": 41.491,
+     "end": 41.611
+    },
+    {
+     "word": "la",
+     "start": 41.623,
+     "end": 41.731
+    },
+    {
+     "word": "chambre",
+     "start": 41.744,
+     "end": 42.068
+    },
+    {
+     "word": "de",
+     "start": 42.08,
+     "end": 42.2
+    },
+    {
+     "word": "Lou",
+     "start": 42.212,
+     "end": 42.417
+    },
+    {
+     "word": "Elle",
+     "start": 43.244,
+     "end": 43.388
+    },
+    {
+     "word": "dort",
+     "start": 43.4,
+     "end": 43.809
+    },
+    {
+     "word": "Le",
+     "start": 44.638,
+     "end": 44.843
+    },
+    {
+     "word": "livre",
+     "start": 44.855,
+     "end": 45.191
+    },
+    {
+     "word": "de",
+     "start": 45.203,
+     "end": 45.323
+    },
+    {
+     "word": "l'ours",
+     "start": 45.335,
+     "end": 45.612
+    },
+    {
+     "word": "est",
+     "start": 45.624,
+     "end": 45.672
+    },
+    {
+     "word": "toujours",
+     "start": 45.684,
+     "end": 46.008
+    },
+    {
+     "word": "là",
+     "start": 46.02,
+     "end": 46.225
+    }
+   ]
+  },
+  {
+   "text": "Et Tom pleure. Pour la première fois depuis des années.",
+   "start": 46.745,
+   "end": 50.269,
+   "words": [
+    {
+     "word": "Et",
+     "start": 46.785,
+     "end": 46.881
+    },
+    {
+     "word": "Tom",
+     "start": 46.893,
+     "end": 47.122
+    },
+    {
+     "word": "pleure",
+     "start": 47.134,
+     "end": 47.59
+    },
+    {
+     "word": "Pour",
+     "start": 48.43,
+     "end": 48.574
+    },
+    {
+     "word": "la",
+     "start": 48.586,
+     "end": 48.694
+    },
+    {
+     "word": "première",
+     "start": 48.706,
+     "end": 49.055
+    },
+    {
+     "word": "fois",
+     "start": 49.067,
+     "end": 49.283
+    },
+    {
+     "word": "depuis",
+     "start": 49.295,
+     "end": 49.572
+    },
+    {
+     "word": "des",
+     "start": 49.584,
+     "end": 49.704
+    },
+    {
+     "word": "années",
+     "start": 49.716,
+     "end": 50.149
+    }
+   ]
+  },
+  {
+   "text": "Le lendemain, il retourne chez son médecin. Pour son dos, encore.",
+   "start": 51.069,
+   "end": 55.686,
+   "words": [
+    {
+     "word": "Le",
+     "start": 51.109,
+     "end": 51.277
+    },
+    {
+     "word": "lendemain",
+     "start": 51.289,
+     "end": 51.758
+    },
+    {
+     "word": "il",
+     "start": 51.962,
+     "end": 52.071
+    },
+    {
+     "word": "retourne",
+     "start": 52.083,
+     "end": 52.551
+    },
+    {
+     "word": "chez",
+     "start": 52.563,
+     "end": 52.696
+    },
+    {
+     "word": "son",
+     "start": 52.708,
+     "end": 52.828
+    },
+    {
+     "word": "médecin",
+     "start": 52.84,
+     "end": 53.321
+    },
+    {
+     "word": "Pour",
+     "start": 54.16,
+     "end": 54.364
+    },
+    {
+     "word": "son",
+     "start": 54.376,
+     "end": 54.545
+    },
+    {
+     "word": "dos",
+     "start": 54.557,
+     "end": 54.797
+    },
+    {
+     "word": "encore",
+     "start": 55.013,
+     "end": 55.566
+    }
+   ]
+  },
+  {
+   "text": "Mais cette fois, quand le médecin lui demande : « Et le moral, ça va ? »…",
+   "start": 55.986,
+   "end": 59.668,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 56.026,
+     "end": 56.23
+    },
+    {
+     "word": "cette",
+     "start": 56.242,
+     "end": 56.459
+    },
+    {
+     "word": "fois",
+     "start": 56.471,
+     "end": 56.759
+    },
+    {
+     "word": "quand",
+     "start": 56.976,
+     "end": 57.108
+    },
+    {
+     "word": "le",
+     "start": 57.12,
+     "end": 57.216
+    },
+    {
+     "word": "médecin",
+     "start": 57.228,
+     "end": 57.565
+    },
+    {
+     "word": "lui",
+     "start": 57.577,
+     "end": 57.721
+    },
+    {
+     "word": "demande",
+     "start": 57.733,
+     "end": 58.141
+    },
+    {
+     "word": "Et",
+     "start": 58.346,
+     "end": 58.382
+    },
+    {
+     "word": "le",
+     "start": 58.394,
+     "end": 58.49
+    },
+    {
+     "word": "moral",
+     "start": 58.502,
+     "end": 58.959
+    },
+    {
+     "word": "ça",
+     "start": 59.139,
+     "end": 59.295
+    },
+    {
+     "word": "va",
+     "start": 59.307,
+     "end": 59.548
+    }
+   ]
+  },
+  {
+   "text": "Tom ouvre la bouche pour dire « oui ». Comme d'habitude.",
+   "start": 59.968,
+   "end": 63.768,
+   "words": [
+    {
+     "word": "Tom",
+     "start": 60.008,
+     "end": 60.26
+    },
+    {
+     "word": "ouvre",
+     "start": 60.272,
+     "end": 60.501
+    },
+    {
+     "word": "la",
+     "start": 60.513,
+     "end": 60.633
+    },
+    {
+     "word": "bouche",
+     "start": 60.645,
+     "end": 60.885
+    },
+    {
+     "word": "pour",
+     "start": 60.898,
+     "end": 61.078
+    },
+    {
+     "word": "dire",
+     "start": 61.09,
+     "end": 61.378
+    },
+    {
+     "word": "oui",
+     "start": 61.631,
+     "end": 61.979
+    },
+    {
+     "word": "Comme",
+     "start": 62.819,
+     "end": 63.011
+    },
+    {
+     "word": "d'habitude",
+     "start": 63.023,
+     "end": 63.648
+    }
+   ]
+  },
+  {
+   "text": "Et il dit : « Non. »",
+   "start": 64.368,
+   "end": 65.67,
+   "words": [
+    {
+     "word": "Et",
+     "start": 64.408,
+     "end": 64.564
+    },
+    {
+     "word": "il",
+     "start": 64.576,
+     "end": 64.757
+    },
+    {
+     "word": "dit",
+     "start": 64.769,
+     "end": 65.021
+    },
+    {
+     "word": "Non",
+     "start": 65.273,
+     "end": 65.55
+    }
+   ]
+  },
+  {
+   "text": "Ce mot-là, c'est le début de tout.",
+   "start": 66.47,
+   "end": 68.289,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 66.51,
+     "end": 66.726
+    },
+    {
+     "word": "mot-là",
+     "start": 66.738,
+     "end": 67.099
+    },
+    {
+     "word": "c'est",
+     "start": 67.339,
+     "end": 67.472
+    },
+    {
+     "word": "le",
+     "start": 67.484,
+     "end": 67.568
+    },
+    {
+     "word": "début",
+     "start": 67.58,
+     "end": 67.796
+    },
+    {
+     "word": "de",
+     "start": 67.808,
+     "end": 67.916
+    },
+    {
+     "word": "tout",
+     "start": 67.928,
+     "end": 68.169
+    }
+   ]
+  },
+  {
+   "text": "Le médecin lui pose des questions. Le sommeil, l'envie, l'alcool, les colères. Il prend le temps.",
+   "start": 68.689,
+   "end": 76.07,
+   "words": [
+    {
+     "word": "Le",
+     "start": 68.729,
+     "end": 68.885
+    },
+    {
+     "word": "médecin",
+     "start": 68.897,
+     "end": 69.354
+    },
+    {
+     "word": "lui",
+     "start": 69.366,
+     "end": 69.498
+    },
+    {
+     "word": "pose",
+     "start": 69.51,
+     "end": 69.727
+    },
+    {
+     "word": "des",
+     "start": 69.739,
+     "end": 69.847
+    },
+    {
+     "word": "questions",
+     "start": 69.859,
+     "end": 70.388
+    },
+    {
+     "word": "Le",
+     "start": 71.226,
+     "end": 71.382
+    },
+    {
+     "word": "sommeil",
+     "start": 71.394,
+     "end": 71.911
+    },
+    {
+     "word": "l'envie",
+     "start": 72.14,
+     "end": 72.572
+    },
+    {
+     "word": "l'alcool",
+     "start": 72.909,
+     "end": 73.474
+    },
+    {
+     "word": "les",
+     "start": 73.714,
+     "end": 73.81
+    },
+    {
+     "word": "colères",
+     "start": 73.822,
+     "end": 74.387
+    },
+    {
+     "word": "Il",
+     "start": 75.229,
+     "end": 75.385
+    },
+    {
+     "word": "prend",
+     "start": 75.397,
+     "end": 75.577
+    },
+    {
+     "word": "le",
+     "start": 75.589,
+     "end": 75.709
+    },
+    {
+     "word": "temps",
+     "start": 75.721,
+     "end": 75.95
+    }
+   ]
+  },
+  {
+   "text": "Et il lui dit une phrase que Tom n'oubliera pas : « Ce que vous avez porte un nom. Et ça se soigne. »",
+   "start": 76.37,
+   "end": 81.853,
+   "words": [
+    {
+     "word": "Et",
+     "start": 76.41,
+     "end": 76.542
+    },
+    {
+     "word": "il",
+     "start": 76.554,
+     "end": 76.65
+    },
+    {
+     "word": "lui",
+     "start": 76.662,
+     "end": 76.819
+    },
+    {
+     "word": "dit",
+     "start": 76.831,
+     "end": 76.963
+    },
+    {
+     "word": "une",
+     "start": 76.975,
+     "end": 77.071
+    },
+    {
+     "word": "phrase",
+     "start": 77.083,
+     "end": 77.528
+    },
+    {
+     "word": "que",
+     "start": 77.54,
+     "end": 77.684
+    },
+    {
+     "word": "Tom",
+     "start": 77.696,
+     "end": 77.925
+    },
+    {
+     "word": "n'oubliera",
+     "start": 77.937,
+     "end": 78.321
+    },
+    {
+     "word": "pas",
+     "start": 78.333,
+     "end": 78.525
+    },
+    {
+     "word": "Ce",
+     "start": 78.874,
+     "end": 78.994
+    },
+    {
+     "word": "que",
+     "start": 79.006,
+     "end": 79.114
+    },
+    {
+     "word": "vous",
+     "start": 79.126,
+     "end": 79.199
+    },
+    {
+     "word": "avez",
+     "start": 79.211,
+     "end": 79.451
+    },
+    {
+     "word": "porte",
+     "start": 79.463,
+     "end": 79.715
+    },
+    {
+     "word": "un",
+     "start": 79.727,
+     "end": 79.775
+    },
+    {
+     "word": "nom",
+     "start": 79.787,
+     "end": 80.016
+    },
+    {
+     "word": "Et",
+     "start": 80.843,
+     "end": 80.939
+    },
+    {
+     "word": "ça",
+     "start": 80.951,
+     "end": 81.096
+    },
+    {
+     "word": "se",
+     "start": 81.108,
+     "end": 81.228
+    },
+    {
+     "word": "soigne",
+     "start": 81.24,
+     "end": 81.733
+    }
+   ]
+  },
+  {
+   "text": "Pour Tom, ce sera une psychothérapie : parler, une fois par semaine, à quelqu'un dont c'est le métier.",
+   "start": 82.353,
+   "end": 88.018,
+   "words": [
+    {
+     "word": "Pour",
+     "start": 82.393,
+     "end": 82.621
+    },
+    {
+     "word": "Tom",
+     "start": 82.633,
+     "end": 82.97
+    },
+    {
+     "word": "ce",
+     "start": 83.258,
+     "end": 83.403
+    },
+    {
+     "word": "sera",
+     "start": 83.415,
+     "end": 83.643
+    },
+    {
+     "word": "une",
+     "start": 83.655,
+     "end": 83.751
+    },
+    {
+     "word": "psychothérapie",
+     "start": 83.763,
+     "end": 84.532
+    },
+    {
+     "word": "parler",
+     "start": 84.809,
+     "end": 85.145
+    },
+    {
+     "word": "une",
+     "start": 85.494,
+     "end": 85.578
+    },
+    {
+     "word": "fois",
+     "start": 85.59,
+     "end": 85.746
+    },
+    {
+     "word": "par",
+     "start": 85.758,
+     "end": 85.951
+    },
+    {
+     "word": "semaine",
+     "start": 85.963,
+     "end": 86.323
+    },
+    {
+     "word": "à",
+     "start": 86.6,
+     "end": 86.648
+    },
+    {
+     "word": "quelqu'un",
+     "start": 86.66,
+     "end": 86.984
+    },
+    {
+     "word": "dont",
+     "start": 86.996,
+     "end": 87.141
+    },
+    {
+     "word": "c'est",
+     "start": 87.153,
+     "end": 87.297
+    },
+    {
+     "word": "le",
+     "start": 87.309,
+     "end": 87.393
+    },
+    {
+     "word": "métier",
+     "start": 87.405,
+     "end": 87.898
+    }
+   ]
+  },
+  {
+   "text": "Avec Mon soutien psy, des séances chez un psychologue partenaire sont remboursées, même sans passer par le médecin.",
+   "start": 88.318,
+   "end": 94.259,
+   "words": [
+    {
+     "word": "Avec",
+     "start": 88.358,
+     "end": 88.622
+    },
+    {
+     "word": "Mon",
+     "start": 88.634,
+     "end": 88.755
+    },
+    {
+     "word": "soutien",
+     "start": 88.767,
+     "end": 89.103
+    },
+    {
+     "word": "psy",
+     "start": 89.115,
+     "end": 89.428
+    },
+    {
+     "word": "des",
+     "start": 89.788,
+     "end": 89.933
+    },
+    {
+     "word": "séances",
+     "start": 89.945,
+     "end": 90.365
+    },
+    {
+     "word": "chez",
+     "start": 90.377,
+     "end": 90.509
+    },
+    {
+     "word": "un",
+     "start": 90.522,
+     "end": 90.642
+    },
+    {
+     "word": "psychologue",
+     "start": 90.654,
+     "end": 91.207
+    },
+    {
+     "word": "partenaire",
+     "start": 91.219,
+     "end": 91.747
+    },
+    {
+     "word": "sont",
+     "start": 91.759,
+     "end": 91.892
+    },
+    {
+     "word": "remboursées",
+     "start": 91.904,
+     "end": 92.457
+    },
+    {
+     "word": "même",
+     "start": 92.805,
+     "end": 92.973
+    },
+    {
+     "word": "sans",
+     "start": 92.986,
+     "end": 93.13
+    },
+    {
+     "word": "passer",
+     "start": 93.142,
+     "end": 93.418
+    },
+    {
+     "word": "par",
+     "start": 93.43,
+     "end": 93.574
+    },
+    {
+     "word": "le",
+     "start": 93.586,
+     "end": 93.671
+    },
+    {
+     "word": "médecin",
+     "start": 93.683,
+     "end": 94.139
+    }
+   ]
+  },
+  {
+   "text": "Selon les cas, le médecin peut aussi proposer un traitement. C'est une décision qui se prend avec lui.",
+   "start": 94.559,
+   "end": 100.703,
+   "words": [
+    {
+     "word": "Selon",
+     "start": 94.599,
+     "end": 94.948
+    },
+    {
+     "word": "les",
+     "start": 94.96,
+     "end": 95.092
+    },
+    {
+     "word": "cas",
+     "start": 95.104,
+     "end": 95.332
+    },
+    {
+     "word": "le",
+     "start": 95.681,
+     "end": 95.789
+    },
+    {
+     "word": "médecin",
+     "start": 95.801,
+     "end": 96.198
+    },
+    {
+     "word": "peut",
+     "start": 96.21,
+     "end": 96.354
+    },
+    {
+     "word": "aussi",
+     "start": 96.366,
+     "end": 96.678
+    },
+    {
+     "word": "proposer",
+     "start": 96.69,
+     "end": 97.123
+    },
+    {
+     "word": "un",
+     "start": 97.135,
+     "end": 97.183
+    },
+    {
+     "word": "traitement",
+     "start": 97.195,
+     "end": 97.688
+    },
+    {
+     "word": "C'est",
+     "start": 98.516,
+     "end": 98.648
+    },
+    {
+     "word": "une",
+     "start": 98.66,
+     "end": 98.864
+    },
+    {
+     "word": "décision",
+     "start": 98.876,
+     "end": 99.417
+    },
+    {
+     "word": "qui",
+     "start": 99.429,
+     "end": 99.574
+    },
+    {
+     "word": "se",
+     "start": 99.586,
+     "end": 99.73
+    },
+    {
+     "word": "prend",
+     "start": 99.742,
+     "end": 99.934
+    },
+    {
+     "word": "avec",
+     "start": 99.946,
+     "end": 100.211
+    },
+    {
+     "word": "lui",
+     "start": 100.223,
+     "end": 100.583
+    }
+   ]
+  },
+  {
+   "text": "Il réduit l'alcool. Pas d'un coup : avec de l'aide.",
+   "start": 101.003,
+   "end": 104.635,
+   "words": [
+    {
+     "word": "Il",
+     "start": 101.043,
+     "end": 101.175
+    },
+    {
+     "word": "réduit",
+     "start": 101.187,
+     "end": 101.488
+    },
+    {
+     "word": "l'alcool",
+     "start": 101.5,
+     "end": 102.113
+    },
+    {
+     "word": "Pas",
+     "start": 102.952,
+     "end": 103.12
+    },
+    {
+     "word": "d'un",
+     "start": 103.133,
+     "end": 103.301
+    },
+    {
+     "word": "coup",
+     "start": 103.313,
+     "end": 103.529
+    },
+    {
+     "word": "avec",
+     "start": 103.733,
+     "end": 103.974
+    },
+    {
+     "word": "de",
+     "start": 103.986,
+     "end": 104.106
+    },
+    {
+     "word": "l'aide",
+     "start": 104.118,
+     "end": 104.515
+    }
+   ]
+  },
+  {
+   "text": "Et le plus dur : il en parle à Inès. Pour de vrai.",
+   "start": 104.935,
+   "end": 108.627,
+   "words": [
+    {
+     "word": "Et",
+     "start": 104.975,
+     "end": 105.083
+    },
+    {
+     "word": "le",
+     "start": 105.095,
+     "end": 105.203
+    },
+    {
+     "word": "plus",
+     "start": 105.215,
+     "end": 105.396
+    },
+    {
+     "word": "dur",
+     "start": 105.408,
+     "end": 105.696
+    },
+    {
+     "word": "il",
+     "start": 106.033,
+     "end": 106.129
+    },
+    {
+     "word": "en",
+     "start": 106.141,
+     "end": 106.213
+    },
+    {
+     "word": "parle",
+     "start": 106.225,
+     "end": 106.453
+    },
+    {
+     "word": "à",
+     "start": 106.465,
+     "end": 106.526
+    },
+    {
+     "word": "Inès",
+     "start": 106.538,
+     "end": 107.03
+    },
+    {
+     "word": "Pour",
+     "start": 107.858,
+     "end": 108.05
+    },
+    {
+     "word": "de",
+     "start": 108.062,
+     "end": 108.182
+    },
+    {
+     "word": "vrai",
+     "start": 108.194,
+     "end": 108.507
+    }
+   ]
+  },
+  {
+   "text": "Ça ne guérit pas en une semaine. Il y a des jours où l'aiguille remonte.",
+   "start": 109.027,
+   "end": 113.247,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 109.067,
+     "end": 109.211
+    },
+    {
+     "word": "ne",
+     "start": 109.223,
+     "end": 109.319
+    },
+    {
+     "word": "guérit",
+     "start": 109.331,
+     "end": 109.632
+    },
+    {
+     "word": "pas",
+     "start": 109.644,
+     "end": 109.776
+    },
+    {
+     "word": "en",
+     "start": 109.788,
+     "end": 109.884
+    },
+    {
+     "word": "une",
+     "start": 109.896,
+     "end": 110.029
+    },
+    {
+     "word": "semaine",
+     "start": 110.041,
+     "end": 110.521
+    },
+    {
+     "word": "Il",
+     "start": 111.36,
+     "end": 111.528
+    },
+    {
+     "word": "y",
+     "start": 111.54,
+     "end": 111.612
+    },
+    {
+     "word": "a",
+     "start": 111.624,
+     "end": 111.672
+    },
+    {
+     "word": "des",
+     "start": 111.684,
+     "end": 111.829
+    },
+    {
+     "word": "jours",
+     "start": 111.841,
+     "end": 112.117
+    },
+    {
+     "word": "où",
+     "start": 112.129,
+     "end": 112.177
+    },
+    {
+     "word": "l'aiguille",
+     "start": 112.189,
+     "end": 112.55
+    },
+    {
+     "word": "remonte",
+     "start": 112.562,
+     "end": 113.127
+    }
+   ]
+  },
+  {
+   "text": "Mais il y a une chose que Tom fait tout de suite.",
+   "start": 113.647,
+   "end": 115.935,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 113.687,
+     "end": 113.831
+    },
+    {
+     "word": "il",
+     "start": 113.843,
+     "end": 114.036
+    },
+    {
+     "word": "y",
+     "start": 114.048,
+     "end": 114.12
+    },
+    {
+     "word": "a",
+     "start": 114.132,
+     "end": 114.18
+    },
+    {
+     "word": "une",
+     "start": 114.192,
+     "end": 114.3
+    },
+    {
+     "word": "chose",
+     "start": 114.312,
+     "end": 114.589
+    },
+    {
+     "word": "que",
+     "start": 114.601,
+     "end": 114.733
+    },
+    {
+     "word": "Tom",
+     "start": 114.745,
+     "end": 114.973
+    },
+    {
+     "word": "fait",
+     "start": 114.985,
+     "end": 115.117
+    },
+    {
+     "word": "tout",
+     "start": 115.129,
+     "end": 115.25
+    },
+    {
+     "word": "de",
+     "start": 115.262,
+     "end": 115.346
+    },
+    {
+     "word": "suite",
+     "start": 115.358,
+     "end": 115.815
+    }
+   ]
+  },
+  {
+   "text": "Il s'assoit à côté de Lou, et il lui dit : « Papa a été très en colère ces derniers temps. Ce n'est pas de ta faute. Papa est malade, et il se soigne. »",
+   "start": 116.235,
+   "end": 125.48,
+   "words": [
+    {
+     "word": "Il",
+     "start": 116.275,
+     "end": 116.443
+    },
+    {
+     "word": "s'assoit",
+     "start": 116.455,
+     "end": 116.828
+    },
+    {
+     "word": "à",
+     "start": 116.84,
+     "end": 116.888
+    },
+    {
+     "word": "côté",
+     "start": 116.9,
+     "end": 117.164
+    },
+    {
+     "word": "de",
+     "start": 117.177,
+     "end": 117.309
+    },
+    {
+     "word": "Lou",
+     "start": 117.321,
+     "end": 117.489
+    },
+    {
+     "word": "et",
+     "start": 117.826,
+     "end": 117.91
+    },
+    {
+     "word": "il",
+     "start": 117.922,
+     "end": 118.03
+    },
+    {
+     "word": "lui",
+     "start": 118.042,
+     "end": 118.222
+    },
+    {
+     "word": "dit",
+     "start": 118.234,
+     "end": 118.463
+    },
+    {
+     "word": "Papa",
+     "start": 118.775,
+     "end": 119.052
+    },
+    {
+     "word": "a",
+     "start": 119.064,
+     "end": 119.112
+    },
+    {
+     "word": "été",
+     "start": 119.124,
+     "end": 119.316
+    },
+    {
+     "word": "très",
+     "start": 119.328,
+     "end": 119.508
+    },
+    {
+     "word": "en",
+     "start": 119.52,
+     "end": 119.628
+    },
+    {
+     "word": "colère",
+     "start": 119.64,
+     "end": 119.977
+    },
+    {
+     "word": "ces",
+     "start": 119.989,
+     "end": 120.109
+    },
+    {
+     "word": "derniers",
+     "start": 120.121,
+     "end": 120.422
+    },
+    {
+     "word": "temps",
+     "start": 120.434,
+     "end": 120.686
+    },
+    {
+     "word": "Ce",
+     "start": 121.514,
+     "end": 121.658
+    },
+    {
+     "word": "n'est",
+     "start": 121.67,
+     "end": 121.778
+    },
+    {
+     "word": "pas",
+     "start": 121.79,
+     "end": 121.922
+    },
+    {
+     "word": "de",
+     "start": 121.934,
+     "end": 122.054
+    },
+    {
+     "word": "ta",
+     "start": 122.066,
+     "end": 122.199
+    },
+    {
+     "word": "faute",
+     "start": 122.211,
+     "end": 122.655
+    },
+    {
+     "word": "Papa",
+     "start": 123.497,
+     "end": 123.821
+    },
+    {
+     "word": "est",
+     "start": 123.833,
+     "end": 123.881
+    },
+    {
+     "word": "malade",
+     "start": 123.893,
+     "end": 124.278
+    },
+    {
+     "word": "et",
+     "start": 124.59,
+     "end": 124.626
+    },
+    {
+     "word": "il",
+     "start": 124.639,
+     "end": 124.735
+    },
+    {
+     "word": "se",
+     "start": 124.747,
+     "end": 124.879
+    },
+    {
+     "word": "soigne",
+     "start": 124.891,
+     "end": 125.36
+    }
+   ]
+  },
+  {
+   "text": "Lou réfléchit. Puis : « Comme quand j'ai eu la varicelle ? »",
+   "start": 125.98,
+   "end": 129.971,
+   "words": [
+    {
+     "word": "Lou",
+     "start": 126.02,
+     "end": 126.188
+    },
+    {
+     "word": "réfléchit",
+     "start": 126.2,
+     "end": 126.849
+    },
+    {
+     "word": "Puis",
+     "start": 127.688,
+     "end": 128.096
+    },
+    {
+     "word": "Comme",
+     "start": 128.409,
+     "end": 128.649
+    },
+    {
+     "word": "quand",
+     "start": 128.661,
+     "end": 128.818
+    },
+    {
+     "word": "j'ai",
+     "start": 128.83,
+     "end": 128.986
+    },
+    {
+     "word": "eu",
+     "start": 128.998,
+     "end": 129.058
+    },
+    {
+     "word": "la",
+     "start": 129.07,
+     "end": 129.166
+    },
+    {
+     "word": "varicelle",
+     "start": 129.178,
+     "end": 129.851
+    }
+   ]
+  },
+  {
+   "text": "« Un peu, oui. »",
+   "start": 130.271,
+   "end": 131.453,
+   "words": [
+    {
+     "word": "Un",
+     "start": 130.311,
+     "end": 130.443
+    },
+    {
+     "word": "peu",
+     "start": 130.455,
+     "end": 130.744
+    },
+    {
+     "word": "oui",
+     "start": 131.008,
+     "end": 131.333
+    }
+   ]
+  },
+  {
+   "text": "Et pour la première fois depuis quatre mois, Lou lui tend le livre de l'ours.",
+   "start": 131.853,
+   "end": 135.631,
+   "words": [
+    {
+     "word": "Et",
+     "start": 131.893,
+     "end": 131.977
+    },
+    {
+     "word": "pour",
+     "start": 131.989,
+     "end": 132.146
+    },
+    {
+     "word": "la",
+     "start": 132.157,
+     "end": 132.254
+    },
+    {
+     "word": "première",
+     "start": 132.266,
+     "end": 132.602
+    },
+    {
+     "word": "fois",
+     "start": 132.614,
+     "end": 132.843
+    },
+    {
+     "word": "depuis",
+     "start": 132.855,
+     "end": 133.131
+    },
+    {
+     "word": "quatre",
+     "start": 133.143,
+     "end": 133.468
+    },
+    {
+     "word": "mois",
+     "start": 133.48,
+     "end": 133.708
+    },
+    {
+     "word": "Lou",
+     "start": 134.105,
+     "end": 134.213
+    },
+    {
+     "word": "lui",
+     "start": 134.225,
+     "end": 134.429
+    },
+    {
+     "word": "tend",
+     "start": 134.441,
+     "end": 134.585
+    },
+    {
+     "word": "le",
+     "start": 134.597,
+     "end": 134.682
+    },
+    {
+     "word": "livre",
+     "start": 134.694,
+     "end": 134.97
+    },
+    {
+     "word": "de",
+     "start": 134.982,
+     "end": 135.078
+    },
+    {
+     "word": "l'ours",
+     "start": 135.09,
+     "end": 135.511
+    }
+   ]
+  },
+  {
+   "text": "Ce soir-là, il lit l'histoire. Celle du petit ours qui avait peur du noir.",
+   "start": 135.931,
+   "end": 140.897,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 135.971,
+     "end": 136.151
+    },
+    {
+     "word": "soir-là",
+     "start": 136.163,
+     "end": 136.596
+    },
+    {
+     "word": "il",
+     "start": 136.921,
+     "end": 137.041
+    },
+    {
+     "word": "lit",
+     "start": 137.053,
+     "end": 137.185
+    },
+    {
+     "word": "l'histoire",
+     "start": 137.197,
+     "end": 137.846
+    },
+    {
+     "word": "Celle",
+     "start": 138.685,
+     "end": 138.986
+    },
+    {
+     "word": "du",
+     "start": 138.998,
+     "end": 139.094
+    },
+    {
+     "word": "petit",
+     "start": 139.106,
+     "end": 139.347
+    },
+    {
+     "word": "ours",
+     "start": 139.359,
+     "end": 139.683
+    },
+    {
+     "word": "qui",
+     "start": 139.695,
+     "end": 139.815
+    },
+    {
+     "word": "avait",
+     "start": 139.827,
+     "end": 139.984
+    },
+    {
+     "word": "peur",
+     "start": 139.996,
+     "end": 140.164
+    },
+    {
+     "word": "du",
+     "start": 140.176,
+     "end": 140.284
+    },
+    {
+     "word": "noir",
+     "start": 140.296,
+     "end": 140.777
+    }
+   ]
+  }
+ ]
+}

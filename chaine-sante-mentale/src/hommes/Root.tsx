@@ -1,0 +1,11 @@
+import React from "react";
+import { Composition } from "remotion";
+import { HACC_S, HAccroche } from "./Accroche";
+import { HACTE1_S, HActe1 } from "./Acte1";
+import { HACTE2_S, HActe2 } from "./Acte2";
+import { HACTE3_S, HActe3 } from "./Acte3";
+import { HMiniStill } from "./Miniature";
+import { HFonds } from "./ShortFond";
+import { HACTE4_S, HActe4, HFIN_S, HFin } from "./Acte4";
+const C: [string, React.FC, number][] = [["Hommes-0-Accroche", HAccroche, HACC_S], ["Hommes-1-Acte1", HActe1, HACTE1_S], ["Hommes-2-Acte2", HActe2, HACTE2_S], ["Hommes-3-Acte3", HActe3, HACTE3_S], ["Hommes-4-Acte4", HActe4, HACTE4_S], ["Hommes-5-Fin", HFin, HFIN_S]];
+export const HommesRoot = () => <><HMiniStill /><HFonds />{C.map(([id, component, s]) => <Composition key={id} id={id} component={component} durationInFrames={Math.round(s * 30)} fps={30} width={1920} height={1080} />)}</>;

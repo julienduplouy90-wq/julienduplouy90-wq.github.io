@@ -1,0 +1,1754 @@
+{
+ "duration": 115.787,
+ "sentences": [
+  {
+   "text": "Imagine que ton cerveau a une alarme et un frein.",
+   "start": 0.0,
+   "end": 2.492,
+   "words": [
+    {
+     "word": "Imagine",
+     "start": 0.04,
+     "end": 0.545
+    },
+    {
+     "word": "que",
+     "start": 0.557,
+     "end": 0.665
+    },
+    {
+     "word": "ton",
+     "start": 0.677,
+     "end": 0.821
+    },
+    {
+     "word": "cerveau",
+     "start": 0.833,
+     "end": 1.23
+    },
+    {
+     "word": "a",
+     "start": 1.242,
+     "end": 1.326
+    },
+    {
+     "word": "une",
+     "start": 1.338,
+     "end": 1.458
+    },
+    {
+     "word": "alarme",
+     "start": 1.47,
+     "end": 1.831
+    },
+    {
+     "word": "et",
+     "start": 1.843,
+     "end": 1.903
+    },
+    {
+     "word": "un",
+     "start": 1.915,
+     "end": 1.987
+    },
+    {
+     "word": "frein",
+     "start": 1.999,
+     "end": 2.372
+    }
+   ]
+  },
+  {
+   "text": "L'alarme repère les dangers, et déclenche la colère, la peur, le stress.",
+   "start": 2.712,
+   "end": 7.331,
+   "words": [
+    {
+     "word": "L'alarme",
+     "start": 2.752,
+     "end": 3.305
+    },
+    {
+     "word": "repère",
+     "start": 3.317,
+     "end": 3.666
+    },
+    {
+     "word": "les",
+     "start": 3.678,
+     "end": 3.786
+    },
+    {
+     "word": "dangers",
+     "start": 3.798,
+     "end": 4.218
+    },
+    {
+     "word": "et",
+     "start": 4.543,
+     "end": 4.579
+    },
+    {
+     "word": "déclenche",
+     "start": 4.591,
+     "end": 5.036
+    },
+    {
+     "word": "la",
+     "start": 5.048,
+     "end": 5.144
+    },
+    {
+     "word": "colère",
+     "start": 5.156,
+     "end": 5.613
+    },
+    {
+     "word": "la",
+     "start": 5.829,
+     "end": 5.949
+    },
+    {
+     "word": "peur",
+     "start": 5.961,
+     "end": 6.37
+    },
+    {
+     "word": "le",
+     "start": 6.55,
+     "end": 6.634
+    },
+    {
+     "word": "stress",
+     "start": 6.646,
+     "end": 7.211
+    }
+   ]
+  },
+  {
+   "text": "Le frein, à l'avant du cerveau, calme l'alarme quand le danger est passé.",
+   "start": 7.551,
+   "end": 11.725,
+   "words": [
+    {
+     "word": "Le",
+     "start": 7.591,
+     "end": 7.807
+    },
+    {
+     "word": "frein",
+     "start": 7.819,
+     "end": 8.156
+    },
+    {
+     "word": "à",
+     "start": 8.336,
+     "end": 8.384
+    },
+    {
+     "word": "l'avant",
+     "start": 8.396,
+     "end": 8.697
+    },
+    {
+     "word": "du",
+     "start": 8.709,
+     "end": 8.853
+    },
+    {
+     "word": "cerveau",
+     "start": 8.865,
+     "end": 9.322
+    },
+    {
+     "word": "calme",
+     "start": 9.694,
+     "end": 9.983
+    },
+    {
+     "word": "l'alarme",
+     "start": 9.995,
+     "end": 10.44
+    },
+    {
+     "word": "quand",
+     "start": 10.452,
+     "end": 10.584
+    },
+    {
+     "word": "le",
+     "start": 10.596,
+     "end": 10.704
+    },
+    {
+     "word": "danger",
+     "start": 10.716,
+     "end": 11.053
+    },
+    {
+     "word": "est",
+     "start": 11.065,
+     "end": 11.125
+    },
+    {
+     "word": "passé",
+     "start": 11.137,
+     "end": 11.605
+    }
+   ]
+  },
+  {
+   "text": "Quand le stress dure des mois, l'alarme devient trop sensible. Et le frein fatigue.",
+   "start": 12.025,
+   "end": 17.148,
+   "words": [
+    {
+     "word": "Quand",
+     "start": 12.065,
+     "end": 12.233
+    },
+    {
+     "word": "le",
+     "start": 12.245,
+     "end": 12.354
+    },
+    {
+     "word": "stress",
+     "start": 12.366,
+     "end": 12.69
+    },
+    {
+     "word": "dure",
+     "start": 12.702,
+     "end": 12.882
+    },
+    {
+     "word": "des",
+     "start": 12.894,
+     "end": 13.003
+    },
+    {
+     "word": "mois",
+     "start": 13.015,
+     "end": 13.279
+    },
+    {
+     "word": "l'alarme",
+     "start": 13.652,
+     "end": 14.072
+    },
+    {
+     "word": "devient",
+     "start": 14.084,
+     "end": 14.373
+    },
+    {
+     "word": "trop",
+     "start": 14.385,
+     "end": 14.541
+    },
+    {
+     "word": "sensible",
+     "start": 14.553,
+     "end": 15.226
+    },
+    {
+     "word": "Et",
+     "start": 16.066,
+     "end": 16.138
+    },
+    {
+     "word": "le",
+     "start": 16.15,
+     "end": 16.258
+    },
+    {
+     "word": "frein",
+     "start": 16.27,
+     "end": 16.463
+    },
+    {
+     "word": "fatigue",
+     "start": 16.475,
+     "end": 17.028
+    }
+   ]
+  },
+  {
+   "text": "Résultat : une broutille déclenche une explosion. Comme un verre de lait renversé.",
+   "start": 17.448,
+   "end": 22.509,
+   "words": [
+    {
+     "word": "Résultat",
+     "start": 17.488,
+     "end": 18.125
+    },
+    {
+     "word": "une",
+     "start": 18.462,
+     "end": 18.558
+    },
+    {
+     "word": "broutille",
+     "start": 18.57,
+     "end": 19.026
+    },
+    {
+     "word": "déclenche",
+     "start": 19.038,
+     "end": 19.471
+    },
+    {
+     "word": "une",
+     "start": 19.483,
+     "end": 19.579
+    },
+    {
+     "word": "explosion",
+     "start": 19.591,
+     "end": 20.18
+    },
+    {
+     "word": "Comme",
+     "start": 21.007,
+     "end": 21.199
+    },
+    {
+     "word": "un",
+     "start": 21.211,
+     "end": 21.295
+    },
+    {
+     "word": "verre",
+     "start": 21.307,
+     "end": 21.512
+    },
+    {
+     "word": "de",
+     "start": 21.524,
+     "end": 21.62
+    },
+    {
+     "word": "lait",
+     "start": 21.632,
+     "end": 21.728
+    },
+    {
+     "word": "renversé",
+     "start": 21.74,
+     "end": 22.389
+    }
+   ]
+  },
+  {
+   "text": "Ce n'est pas une excuse. C'est une explication. Et c'est surtout un signal d'alarme.",
+   "start": 22.909,
+   "end": 28.525,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 22.949,
+     "end": 23.105
+    },
+    {
+     "word": "n'est",
+     "start": 23.117,
+     "end": 23.225
+    },
+    {
+     "word": "pas",
+     "start": 23.238,
+     "end": 23.382
+    },
+    {
+     "word": "une",
+     "start": 23.394,
+     "end": 23.538
+    },
+    {
+     "word": "excuse",
+     "start": 23.55,
+     "end": 24.127
+    },
+    {
+     "word": "C'est",
+     "start": 24.955,
+     "end": 25.088
+    },
+    {
+     "word": "une",
+     "start": 25.1,
+     "end": 25.28
+    },
+    {
+     "word": "explication",
+     "start": 25.292,
+     "end": 25.989
+    },
+    {
+     "word": "Et",
+     "start": 26.83,
+     "end": 26.89
+    },
+    {
+     "word": "c'est",
+     "start": 26.902,
+     "end": 27.047
+    },
+    {
+     "word": "surtout",
+     "start": 27.059,
+     "end": 27.407
+    },
+    {
+     "word": "un",
+     "start": 27.419,
+     "end": 27.503
+    },
+    {
+     "word": "signal",
+     "start": 27.515,
+     "end": 27.876
+    },
+    {
+     "word": "d'alarme",
+     "start": 27.888,
+     "end": 28.405
+    }
+   ]
+  },
+  {
+   "text": "Et voici le quatrième signe.",
+   "start": 29.125,
+   "end": 30.667,
+   "words": [
+    {
+     "word": "Et",
+     "start": 29.165,
+     "end": 29.213
+    },
+    {
+     "word": "voici",
+     "start": 29.225,
+     "end": 29.55
+    },
+    {
+     "word": "le",
+     "start": 29.562,
+     "end": 29.634
+    },
+    {
+     "word": "quatrième",
+     "start": 29.646,
+     "end": 30.09
+    },
+    {
+     "word": "signe",
+     "start": 30.103,
+     "end": 30.547
+    }
+   ]
+  },
+  {
+   "text": "Le corps.",
+   "start": 31.167,
+   "end": 31.988,
+   "words": [
+    {
+     "word": "Le",
+     "start": 31.207,
+     "end": 31.351
+    },
+    {
+     "word": "corps",
+     "start": 31.363,
+     "end": 31.868
+    }
+   ]
+  },
+  {
+   "text": "Mal au dos. Mal à la tête. Mal au ventre. Une fatigue que rien ne répare.",
+   "start": 32.388,
+   "end": 38.964,
+   "words": [
+    {
+     "word": "Mal",
+     "start": 32.428,
+     "end": 32.668
+    },
+    {
+     "word": "au",
+     "start": 32.68,
+     "end": 32.741
+    },
+    {
+     "word": "dos",
+     "start": 32.753,
+     "end": 33.005
+    },
+    {
+     "word": "Mal",
+     "start": 33.832,
+     "end": 34.097
+    },
+    {
+     "word": "à",
+     "start": 34.109,
+     "end": 34.157
+    },
+    {
+     "word": "la",
+     "start": 34.169,
+     "end": 34.289
+    },
+    {
+     "word": "tête",
+     "start": 34.301,
+     "end": 34.746
+    },
+    {
+     "word": "Mal",
+     "start": 35.588,
+     "end": 35.829
+    },
+    {
+     "word": "au",
+     "start": 35.841,
+     "end": 35.901
+    },
+    {
+     "word": "ventre",
+     "start": 35.913,
+     "end": 36.405
+    },
+    {
+     "word": "Une",
+     "start": 37.234,
+     "end": 37.402
+    },
+    {
+     "word": "fatigue",
+     "start": 37.414,
+     "end": 37.847
+    },
+    {
+     "word": "que",
+     "start": 37.859,
+     "end": 37.991
+    },
+    {
+     "word": "rien",
+     "start": 38.003,
+     "end": 38.195
+    },
+    {
+     "word": "ne",
+     "start": 38.207,
+     "end": 38.304
+    },
+    {
+     "word": "répare",
+     "start": 38.316,
+     "end": 38.844
+    }
+   ]
+  },
+  {
+   "text": "Chez beaucoup d'hommes, la dépression passe par le corps. C'est plus facile d'aller chez le médecin pour son dos que pour son moral.",
+   "start": 39.264,
+   "end": 46.069,
+   "words": [
+    {
+     "word": "Chez",
+     "start": 39.304,
+     "end": 39.496
+    },
+    {
+     "word": "beaucoup",
+     "start": 39.508,
+     "end": 39.761
+    },
+    {
+     "word": "d'hommes",
+     "start": 39.773,
+     "end": 40.121
+    },
+    {
+     "word": "la",
+     "start": 40.362,
+     "end": 40.458
+    },
+    {
+     "word": "dépression",
+     "start": 40.47,
+     "end": 40.987
+    },
+    {
+     "word": "passe",
+     "start": 40.999,
+     "end": 41.227
+    },
+    {
+     "word": "par",
+     "start": 41.239,
+     "end": 41.383
+    },
+    {
+     "word": "le",
+     "start": 41.395,
+     "end": 41.492
+    },
+    {
+     "word": "corps",
+     "start": 41.504,
+     "end": 41.948
+    },
+    {
+     "word": "C'est",
+     "start": 42.776,
+     "end": 42.968
+    },
+    {
+     "word": "plus",
+     "start": 42.98,
+     "end": 43.148
+    },
+    {
+     "word": "facile",
+     "start": 43.16,
+     "end": 43.545
+    },
+    {
+     "word": "d'aller",
+     "start": 43.557,
+     "end": 43.821
+    },
+    {
+     "word": "chez",
+     "start": 43.833,
+     "end": 43.966
+    },
+    {
+     "word": "le",
+     "start": 43.978,
+     "end": 44.074
+    },
+    {
+     "word": "médecin",
+     "start": 44.086,
+     "end": 44.47
+    },
+    {
+     "word": "pour",
+     "start": 44.482,
+     "end": 44.651
+    },
+    {
+     "word": "son",
+     "start": 44.663,
+     "end": 44.807
+    },
+    {
+     "word": "dos",
+     "start": 44.819,
+     "end": 44.963
+    },
+    {
+     "word": "que",
+     "start": 44.975,
+     "end": 45.095
+    },
+    {
+     "word": "pour",
+     "start": 45.107,
+     "end": 45.264
+    },
+    {
+     "word": "son",
+     "start": 45.276,
+     "end": 45.396
+    },
+    {
+     "word": "moral",
+     "start": 45.408,
+     "end": 45.949
+    }
+   ]
+  },
+  {
+   "text": "Alors le médecin soigne le dos. Et personne ne parle du reste.",
+   "start": 46.369,
+   "end": 50.602,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 46.409,
+     "end": 46.806
+    },
+    {
+     "word": "le",
+     "start": 46.818,
+     "end": 46.926
+    },
+    {
+     "word": "médecin",
+     "start": 46.938,
+     "end": 47.262
+    },
+    {
+     "word": "soigne",
+     "start": 47.274,
+     "end": 47.647
+    },
+    {
+     "word": "le",
+     "start": 47.659,
+     "end": 47.767
+    },
+    {
+     "word": "dos",
+     "start": 47.779,
+     "end": 48.032
+    },
+    {
+     "word": "Et",
+     "start": 48.859,
+     "end": 48.979
+    },
+    {
+     "word": "personne",
+     "start": 48.991,
+     "end": 49.448
+    },
+    {
+     "word": "ne",
+     "start": 49.46,
+     "end": 49.58
+    },
+    {
+     "word": "parle",
+     "start": 49.592,
+     "end": 49.845
+    },
+    {
+     "word": "du",
+     "start": 49.857,
+     "end": 49.977
+    },
+    {
+     "word": "reste",
+     "start": 49.989,
+     "end": 50.482
+    }
+   ]
+  },
+  {
+   "text": "Colère, fuite, alcool, douleurs. Mets ça bout à bout : on ne voit pas un homme déprimé. On voit un homme « difficile ».",
+   "start": 51.102,
+   "end": 59.651,
+   "words": [
+    {
+     "word": "Colère",
+     "start": 51.142,
+     "end": 51.671
+    },
+    {
+     "word": "fuite",
+     "start": 51.839,
+     "end": 52.284
+    },
+    {
+     "word": "alcool",
+     "start": 52.464,
+     "end": 52.993
+    },
+    {
+     "word": "douleurs",
+     "start": 53.233,
+     "end": 53.666
+    },
+    {
+     "word": "Mets",
+     "start": 54.494,
+     "end": 54.698
+    },
+    {
+     "word": "ça",
+     "start": 54.71,
+     "end": 54.842
+    },
+    {
+     "word": "bout",
+     "start": 54.854,
+     "end": 54.986
+    },
+    {
+     "word": "à",
+     "start": 54.998,
+     "end": 55.131
+    },
+    {
+     "word": "bout",
+     "start": 55.143,
+     "end": 55.311
+    },
+    {
+     "word": "on",
+     "start": 55.671,
+     "end": 55.719
+    },
+    {
+     "word": "ne",
+     "start": 55.732,
+     "end": 55.828
+    },
+    {
+     "word": "voit",
+     "start": 55.84,
+     "end": 55.984
+    },
+    {
+     "word": "pas",
+     "start": 55.996,
+     "end": 56.14
+    },
+    {
+     "word": "un",
+     "start": 56.152,
+     "end": 56.26
+    },
+    {
+     "word": "homme",
+     "start": 56.272,
+     "end": 56.477
+    },
+    {
+     "word": "déprimé",
+     "start": 56.489,
+     "end": 57.066
+    },
+    {
+     "word": "On",
+     "start": 57.908,
+     "end": 57.98
+    },
+    {
+     "word": "voit",
+     "start": 57.992,
+     "end": 58.22
+    },
+    {
+     "word": "un",
+     "start": 58.232,
+     "end": 58.341
+    },
+    {
+     "word": "homme",
+     "start": 58.353,
+     "end": 58.665
+    },
+    {
+     "word": "difficile",
+     "start": 58.785,
+     "end": 59.531
+    }
+   ]
+  },
+  {
+   "text": "Et c'est exactement pour ça que la dépression des hommes passe sous les radars.",
+   "start": 60.051,
+   "end": 63.757,
+   "words": [
+    {
+     "word": "Et",
+     "start": 60.091,
+     "end": 60.163
+    },
+    {
+     "word": "c'est",
+     "start": 60.175,
+     "end": 60.343
+    },
+    {
+     "word": "exactement",
+     "start": 60.355,
+     "end": 60.968
+    },
+    {
+     "word": "pour",
+     "start": 60.98,
+     "end": 61.149
+    },
+    {
+     "word": "ça",
+     "start": 61.161,
+     "end": 61.293
+    },
+    {
+     "word": "que",
+     "start": 61.305,
+     "end": 61.413
+    },
+    {
+     "word": "la",
+     "start": 61.425,
+     "end": 61.533
+    },
+    {
+     "word": "dépression",
+     "start": 61.545,
+     "end": 62.098
+    },
+    {
+     "word": "des",
+     "start": 62.11,
+     "end": 62.23
+    },
+    {
+     "word": "hommes",
+     "start": 62.243,
+     "end": 62.483
+    },
+    {
+     "word": "passe",
+     "start": 62.495,
+     "end": 62.807
+    },
+    {
+     "word": "sous",
+     "start": 62.819,
+     "end": 62.964
+    },
+    {
+     "word": "les",
+     "start": 62.976,
+     "end": 63.072
+    },
+    {
+     "word": "radars",
+     "start": 63.084,
+     "end": 63.637
+    }
+   ]
+  },
+  {
+   "text": "En France, les femmes déclarent presque deux fois plus souvent une dépression que les hommes.",
+   "start": 64.157,
+   "end": 68.44,
+   "words": [
+    {
+     "word": "En",
+     "start": 64.197,
+     "end": 64.341
+    },
+    {
+     "word": "France",
+     "start": 64.353,
+     "end": 64.822
+    },
+    {
+     "word": "les",
+     "start": 65.099,
+     "end": 65.219
+    },
+    {
+     "word": "femmes",
+     "start": 65.231,
+     "end": 65.495
+    },
+    {
+     "word": "déclarent",
+     "start": 65.507,
+     "end": 65.892
+    },
+    {
+     "word": "presque",
+     "start": 65.904,
+     "end": 66.264
+    },
+    {
+     "word": "deux",
+     "start": 66.276,
+     "end": 66.433
+    },
+    {
+     "word": "fois",
+     "start": 66.445,
+     "end": 66.613
+    },
+    {
+     "word": "plus",
+     "start": 66.625,
+     "end": 66.793
+    },
+    {
+     "word": "souvent",
+     "start": 66.805,
+     "end": 67.082
+    },
+    {
+     "word": "une",
+     "start": 67.094,
+     "end": 67.202
+    },
+    {
+     "word": "dépression",
+     "start": 67.214,
+     "end": 67.683
+    },
+    {
+     "word": "que",
+     "start": 67.695,
+     "end": 67.791
+    },
+    {
+     "word": "les",
+     "start": 67.803,
+     "end": 67.899
+    },
+    {
+     "word": "hommes",
+     "start": 67.911,
+     "end": 68.32
+    }
+   ]
+  },
+  {
+   "text": "Mais quand on compte aussi ces signes « masculins », l'écart entre les hommes et les femmes disparaît presque.",
+   "start": 68.64,
+   "end": 73.74,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 68.68,
+     "end": 68.812
+    },
+    {
+     "word": "quand",
+     "start": 68.824,
+     "end": 68.992
+    },
+    {
+     "word": "on",
+     "start": 69.005,
+     "end": 69.161
+    },
+    {
+     "word": "compte",
+     "start": 69.173,
+     "end": 69.413
+    },
+    {
+     "word": "aussi",
+     "start": 69.425,
+     "end": 69.642
+    },
+    {
+     "word": "ces",
+     "start": 69.654,
+     "end": 69.81
+    },
+    {
+     "word": "signes",
+     "start": 69.822,
+     "end": 70.218
+    },
+    {
+     "word": "masculins",
+     "start": 70.471,
+     "end": 70.976
+    },
+    {
+     "word": "l'écart",
+     "start": 71.324,
+     "end": 71.697
+    },
+    {
+     "word": "entre",
+     "start": 71.709,
+     "end": 71.913
+    },
+    {
+     "word": "les",
+     "start": 71.925,
+     "end": 72.045
+    },
+    {
+     "word": "hommes",
+     "start": 72.057,
+     "end": 72.31
+    },
+    {
+     "word": "et",
+     "start": 72.322,
+     "end": 72.358
+    },
+    {
+     "word": "les",
+     "start": 72.37,
+     "end": 72.478
+    },
+    {
+     "word": "femmes",
+     "start": 72.49,
+     "end": 72.73
+    },
+    {
+     "word": "disparaît",
+     "start": 72.743,
+     "end": 73.139
+    },
+    {
+     "word": "presque",
+     "start": 73.151,
+     "end": 73.62
+    }
+   ]
+  },
+  {
+   "text": "Les hommes ne sont pas moins touchés. Ils sont moins vus.",
+   "start": 74.14,
+   "end": 77.495,
+   "words": [
+    {
+     "word": "Les",
+     "start": 74.18,
+     "end": 74.372
+    },
+    {
+     "word": "hommes",
+     "start": 74.384,
+     "end": 74.661
+    },
+    {
+     "word": "ne",
+     "start": 74.673,
+     "end": 74.757
+    },
+    {
+     "word": "sont",
+     "start": 74.769,
+     "end": 74.889
+    },
+    {
+     "word": "pas",
+     "start": 74.901,
+     "end": 75.021
+    },
+    {
+     "word": "moins",
+     "start": 75.033,
+     "end": 75.202
+    },
+    {
+     "word": "touchés",
+     "start": 75.214,
+     "end": 75.646
+    },
+    {
+     "word": "Ils",
+     "start": 76.474,
+     "end": 76.678
+    },
+    {
+     "word": "sont",
+     "start": 76.69,
+     "end": 76.87
+    },
+    {
+     "word": "moins",
+     "start": 76.882,
+     "end": 77.087
+    },
+    {
+     "word": "vus",
+     "start": 77.099,
+     "end": 77.375
+    }
+   ]
+  },
+  {
+   "text": "Et ils demandent moins d'aide. Plus de la moitié des personnes qui vivent une dépression ne consultent personne. Et les hommes, encore moins que les femmes.",
+   "start": 78.795,
+   "end": 87.486,
+   "words": [
+    {
+     "word": "Et",
+     "start": 78.835,
+     "end": 78.907
+    },
+    {
+     "word": "ils",
+     "start": 78.919,
+     "end": 79.039
+    },
+    {
+     "word": "demandent",
+     "start": 79.051,
+     "end": 79.424
+    },
+    {
+     "word": "moins",
+     "start": 79.436,
+     "end": 79.628
+    },
+    {
+     "word": "d'aide",
+     "start": 79.64,
+     "end": 80.073
+    },
+    {
+     "word": "Plus",
+     "start": 80.911,
+     "end": 81.104
+    },
+    {
+     "word": "de",
+     "start": 81.116,
+     "end": 81.224
+    },
+    {
+     "word": "la",
+     "start": 81.236,
+     "end": 81.32
+    },
+    {
+     "word": "moitié",
+     "start": 81.332,
+     "end": 81.693
+    },
+    {
+     "word": "des",
+     "start": 81.705,
+     "end": 81.813
+    },
+    {
+     "word": "personnes",
+     "start": 81.825,
+     "end": 82.27
+    },
+    {
+     "word": "qui",
+     "start": 82.282,
+     "end": 82.426
+    },
+    {
+     "word": "vivent",
+     "start": 82.438,
+     "end": 82.654
+    },
+    {
+     "word": "une",
+     "start": 82.666,
+     "end": 82.774
+    },
+    {
+     "word": "dépression",
+     "start": 82.787,
+     "end": 83.351
+    },
+    {
+     "word": "ne",
+     "start": 83.363,
+     "end": 83.508
+    },
+    {
+     "word": "consultent",
+     "start": 83.52,
+     "end": 84.0
+    },
+    {
+     "word": "personne",
+     "start": 84.012,
+     "end": 84.625
+    },
+    {
+     "word": "Et",
+     "start": 85.467,
+     "end": 85.587
+    },
+    {
+     "word": "les",
+     "start": 85.599,
+     "end": 85.719
+    },
+    {
+     "word": "hommes",
+     "start": 85.731,
+     "end": 86.056
+    },
+    {
+     "word": "encore",
+     "start": 86.32,
+     "end": 86.573
+    },
+    {
+     "word": "moins",
+     "start": 86.585,
+     "end": 86.741
+    },
+    {
+     "word": "que",
+     "start": 86.753,
+     "end": 86.849
+    },
+    {
+     "word": "les",
+     "start": 86.861,
+     "end": 86.957
+    },
+    {
+     "word": "femmes",
+     "start": 86.969,
+     "end": 87.366
+    }
+   ]
+  },
+  {
+   "text": "C'est grave. Parce qu'une dépression qu'on ne voit pas, on ne la soigne pas.",
+   "start": 87.786,
+   "end": 92.271,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 87.826,
+     "end": 88.006
+    },
+    {
+     "word": "grave",
+     "start": 88.018,
+     "end": 88.535
+    },
+    {
+     "word": "Parce",
+     "start": 89.375,
+     "end": 89.615
+    },
+    {
+     "word": "qu'une",
+     "start": 89.627,
+     "end": 89.807
+    },
+    {
+     "word": "dépression",
+     "start": 89.819,
+     "end": 90.384
+    },
+    {
+     "word": "qu'on",
+     "start": 90.396,
+     "end": 90.516
+    },
+    {
+     "word": "ne",
+     "start": 90.528,
+     "end": 90.625
+    },
+    {
+     "word": "voit",
+     "start": 90.637,
+     "end": 90.793
+    },
+    {
+     "word": "pas",
+     "start": 90.805,
+     "end": 91.045
+    },
+    {
+     "word": "on",
+     "start": 91.31,
+     "end": 91.358
+    },
+    {
+     "word": "ne",
+     "start": 91.37,
+     "end": 91.454
+    },
+    {
+     "word": "la",
+     "start": 91.466,
+     "end": 91.574
+    },
+    {
+     "word": "soigne",
+     "start": 91.586,
+     "end": 91.923
+    },
+    {
+     "word": "pas",
+     "start": 91.935,
+     "end": 92.151
+    }
+   ]
+  },
+  {
+   "text": "En France, trois décès par suicide sur quatre concernent des hommes.",
+   "start": 92.771,
+   "end": 96.501,
+   "words": [
+    {
+     "word": "En",
+     "start": 92.811,
+     "end": 92.943
+    },
+    {
+     "word": "France",
+     "start": 92.955,
+     "end": 93.424
+    },
+    {
+     "word": "trois",
+     "start": 93.652,
+     "end": 93.857
+    },
+    {
+     "word": "décès",
+     "start": 93.869,
+     "end": 94.181
+    },
+    {
+     "word": "par",
+     "start": 94.193,
+     "end": 94.374
+    },
+    {
+     "word": "suicide",
+     "start": 94.386,
+     "end": 94.866
+    },
+    {
+     "word": "sur",
+     "start": 94.878,
+     "end": 95.059
+    },
+    {
+     "word": "quatre",
+     "start": 95.071,
+     "end": 95.359
+    },
+    {
+     "word": "concernent",
+     "start": 95.371,
+     "end": 95.804
+    },
+    {
+     "word": "des",
+     "start": 95.816,
+     "end": 95.936
+    },
+    {
+     "word": "hommes",
+     "start": 95.948,
+     "end": 96.381
+    }
+   ]
+  },
+  {
+   "text": "Si tu as des idées noires en ce moment, le trente-et-un quatorze répond, jour et nuit. C'est gratuit, et ce n'est pas réservé aux urgences.",
+   "start": 97.101,
+   "end": 105.023,
+   "words": [
+    {
+     "word": "Si",
+     "start": 97.141,
+     "end": 97.321
+    },
+    {
+     "word": "tu",
+     "start": 97.333,
+     "end": 97.502
+    },
+    {
+     "word": "as",
+     "start": 97.514,
+     "end": 97.586
+    },
+    {
+     "word": "des",
+     "start": 97.598,
+     "end": 97.73
+    },
+    {
+     "word": "idées",
+     "start": 97.742,
+     "end": 98.006
+    },
+    {
+     "word": "noires",
+     "start": 98.018,
+     "end": 98.307
+    },
+    {
+     "word": "en",
+     "start": 98.319,
+     "end": 98.391
+    },
+    {
+     "word": "ce",
+     "start": 98.403,
+     "end": 98.547
+    },
+    {
+     "word": "moment",
+     "start": 98.559,
+     "end": 98.836
+    },
+    {
+     "word": "le",
+     "start": 99.196,
+     "end": 99.28
+    },
+    {
+     "word": "trente-et-un",
+     "start": 99.293,
+     "end": 99.689
+    },
+    {
+     "word": "quatorze",
+     "start": 99.701,
+     "end": 100.134
+    },
+    {
+     "word": "répond",
+     "start": 100.146,
+     "end": 100.518
+    },
+    {
+     "word": "jour",
+     "start": 100.771,
+     "end": 101.023
+    },
+    {
+     "word": "et",
+     "start": 101.035,
+     "end": 101.083
+    },
+    {
+     "word": "nuit",
+     "start": 101.095,
+     "end": 101.492
+    },
+    {
+     "word": "C'est",
+     "start": 102.33,
+     "end": 102.535
+    },
+    {
+     "word": "gratuit",
+     "start": 102.547,
+     "end": 103.064
+    },
+    {
+     "word": "et",
+     "start": 103.376,
+     "end": 103.424
+    },
+    {
+     "word": "ce",
+     "start": 103.436,
+     "end": 103.544
+    },
+    {
+     "word": "n'est",
+     "start": 103.556,
+     "end": 103.665
+    },
+    {
+     "word": "pas",
+     "start": 103.677,
+     "end": 103.797
+    },
+    {
+     "word": "réservé",
+     "start": 103.809,
+     "end": 104.229
+    },
+    {
+     "word": "aux",
+     "start": 104.241,
+     "end": 104.29
+    },
+    {
+     "word": "urgences",
+     "start": 104.302,
+     "end": 104.903
+    }
+   ]
+  },
+  {
+   "text": "Tom n'en est pas là. Mais sa jauge, elle, est au maximum.",
+   "start": 105.623,
+   "end": 109.82,
+   "words": [
+    {
+     "word": "Tom",
+     "start": 105.663,
+     "end": 105.891
+    },
+    {
+     "word": "n'en",
+     "start": 105.903,
+     "end": 106.048
+    },
+    {
+     "word": "est",
+     "start": 106.06,
+     "end": 106.192
+    },
+    {
+     "word": "pas",
+     "start": 106.204,
+     "end": 106.324
+    },
+    {
+     "word": "là",
+     "start": 106.336,
+     "end": 106.54
+    },
+    {
+     "word": "Mais",
+     "start": 107.368,
+     "end": 107.584
+    },
+    {
+     "word": "sa",
+     "start": 107.596,
+     "end": 107.753
+    },
+    {
+     "word": "jauge",
+     "start": 107.765,
+     "end": 108.113
+    },
+    {
+     "word": "elle",
+     "start": 108.353,
+     "end": 108.57
+    },
+    {
+     "word": "est",
+     "start": 108.858,
+     "end": 108.906
+    },
+    {
+     "word": "au",
+     "start": 108.918,
+     "end": 109.039
+    },
+    {
+     "word": "maximum",
+     "start": 109.051,
+     "end": 109.7
+    }
+   ]
+  },
+  {
+   "text": "Et ce n'est pas un médecin, ni sa compagne, qui va le faire réagir. C'est une enfant de sept ans.",
+   "start": 110.22,
+   "end": 115.787,
+   "words": [
+    {
+     "word": "Et",
+     "start": 110.26,
+     "end": 110.344
+    },
+    {
+     "word": "ce",
+     "start": 110.356,
+     "end": 110.464
+    },
+    {
+     "word": "n'est",
+     "start": 110.476,
+     "end": 110.584
+    },
+    {
+     "word": "pas",
+     "start": 110.596,
+     "end": 110.728
+    },
+    {
+     "word": "un",
+     "start": 110.74,
+     "end": 110.848
+    },
+    {
+     "word": "médecin",
+     "start": 110.861,
+     "end": 111.317
+    },
+    {
+     "word": "ni",
+     "start": 111.57,
+     "end": 111.666
+    },
+    {
+     "word": "sa",
+     "start": 111.678,
+     "end": 111.81
+    },
+    {
+     "word": "compagne",
+     "start": 111.822,
+     "end": 112.363
+    },
+    {
+     "word": "qui",
+     "start": 112.555,
+     "end": 112.675
+    },
+    {
+     "word": "va",
+     "start": 112.687,
+     "end": 112.796
+    },
+    {
+     "word": "le",
+     "start": 112.808,
+     "end": 112.892
+    },
+    {
+     "word": "faire",
+     "start": 112.904,
+     "end": 113.072
+    },
+    {
+     "word": "réagir",
+     "start": 113.084,
+     "end": 113.673
+    },
+    {
+     "word": "C'est",
+     "start": 114.501,
+     "end": 114.645
+    },
+    {
+     "word": "une",
+     "start": 114.657,
+     "end": 114.861
+    },
+    {
+     "word": "enfant",
+     "start": 114.874,
+     "end": 115.126
+    },
+    {
+     "word": "de",
+     "start": 115.138,
+     "end": 115.246
+    },
+    {
+     "word": "sept",
+     "start": 115.258,
+     "end": 115.486
+    },
+    {
+     "word": "ans",
+     "start": 115.499,
+     "end": 115.667
+    }
+   ]
+  }
+ ]
+}

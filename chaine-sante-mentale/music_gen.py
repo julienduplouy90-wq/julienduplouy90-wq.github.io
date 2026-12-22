@@ -188,6 +188,12 @@ TRACKS = {
     "longdep-acte2": dict(dur=190, bpm=60, chords=["Am", "Fmaj7", "Dm", "Em", "Am", "Dm7", "Fmaj7", "Esus"], lead="bell", arp=[0, -1, -1, 2, -1, -1, 1, -1], arp2=[-1, 0, -1, -1, 1, -1, -1, 2], drums="none", pad=1.2),
     "longdep-acte3": dict(dur=220, bpm=76, chords=["Am7", "Fmaj7", "C", "G", "Dm7", "Fmaj7", "C", "Gsus"], lead="pluck", arp=[0, 2, 1, 2, 3, 2, 1, -1], arp2=[0, -1, 1, 2, -1, 3, 2, 1], drums="soft", pad=0.7),
     "longdep-acte4": dict(dur=125, bpm=84, chords=["C", "G", "Am7", "Fmaj7", "C", "Em7", "Fmaj7", "G"], lead="pluck", arp=[0, 1, 2, 3, 2, 1, 2, -1], arp2=[0, 2, 3, 2, 1, 2, 3, 2], drums="shaker", pad=0.7),
+    # vidéo longue « la dépression des hommes » (22/12/2026) : une piste par acte, différente de « longdep »
+    "hommes-accroche": dict(dur=48, bpm=58, chords=["Dm", "Dm", "Bb", "A"], lead="bell", arp=[0, -1, -1, -1, 1, -1, -1, -1], drums="soft", pad=1.3),
+    "hommes-acte1": dict(dur=150, bpm=84, chords=["G", "D", "Em", "C", "G", "Bm", "C", "Dsus"], lead="pluck", arp=[0, 1, 2, 1, 3, 1, 2, 1], arp2=[0, 2, 1, 3, 2, 1, 0, -1], drums="soft", pad=0.6),
+    "hommes-acte2": dict(dur=130, bpm=60, chords=["Em", "C", "Am", "B", "Em", "Am7", "C", "Bsus"], lead="keys", arp=[0, -1, -1, 1, -1, -1, 2, -1], arp2=[-1, 0, -1, 2, -1, -1, 1, -1], drums="none", pad=1.2),
+    "hommes-acte3": dict(dur=155, bpm=70, chords=["F", "C", "Dm7", "Bbmaj7", "F", "C", "Bbmaj7", "Csus"], lead="keys", arp=[0, 2, 1, -1, 3, 2, 1, -1], arp2=[0, -1, 2, 1, -1, 3, 1, 2], drums="soft", pad=0.8),
+    "hommes-acte4": dict(dur=105, bpm=92, chords=["D", "A", "Bm", "G", "D", "A", "G", "Asus"], lead="marimba", arp=[0, 1, 2, 3, 2, 1, 2, -1], arp2=[0, 2, 3, 2, 1, 2, 3, 2], drums="shaker", pad=0.6),
 }
 VTAIL = 0.3  # même valeur que dans src/short/viral.tsx
 

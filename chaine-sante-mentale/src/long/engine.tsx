@@ -139,7 +139,22 @@ export const BatteryIcon = ({ v, s = 1, label = true }: { v: number; s?: number;
     </g>
   );
 };
-const Hud = ({ keys }: { keys: BatKey[] }) => {
+/** Jauge de pression (manomètre) : 0–100, zone rouge à partir de 75. */
+export const GaugeIcon = ({ v, s = 1 }: { v: number; s?: number }) => {
+  const a = (-120 + 240 * Math.min(1, Math.max(0, v / 100))) * Math.PI / 180;
+  const red = v >= 75;
+  const arc = (a0: number, a1: number, r: number) => { const p = (d: number) => `${Math.sin(d * Math.PI / 180) * r} ${-Math.cos(d * Math.PI / 180) * r}`; return `M${p(a0)} A${r} ${r} 0 0 1 ${p(a1)}`; };
+  return (
+    <g transform={`scale(${s})`}>
+      <Ink d="M-108 0 a108 108 0 1 0 216 0 a108 108 0 1 0 -216 0 M-24 104 v30 h48 v-30" width={8} fill={PAPER} />
+      <Ink d={arc(60, 120, 84)} width={16} color={ACCENT} />
+      {[-120, -60, 0, 60, 120].map((d) => <Ink key={d} d={`M${Math.sin(d * Math.PI / 180) * 70} ${-Math.cos(d * Math.PI / 180) * 70} L${Math.sin(d * Math.PI / 180) * 92} ${-Math.cos(d * Math.PI / 180) * 92}`} width={5} />)}
+      <Ink d={`M0 0 L${Math.sin(a) * 80} ${-Math.cos(a) * 80}`} width={10} color={red ? ACCENT : INK} />
+      <circle r={13} fill={red ? ACCENT : INK} />
+    </g>
+  );
+};
+const Hud = ({ keys, gauge = false }: { keys: BatKey[]; gauge?: boolean }) => {
   const t = useT();
   let i = -1;
   keys.forEach((k, n) => { if (t >= k[0]) i = n; });
@@ -148,9 +163,10 @@ const Hud = ({ keys }: { keys: BatKey[] }) => {
   const lt = t - keys[i][0];
   const v = interpolate(lt, [0, 0.8], [prev, keys[i][1]], { ...clamp, easing: Easing.out(Easing.cubic) });
   const wob = prev !== keys[i][1] ? 1 + 0.12 * Math.exp(-lt * 4) : 1;
+  const jit = gauge && keys[i][1] >= 75 ? Math.sin(lt * 47) * 2.5 : 0;
   return (
     <svg width={W} height={H} style={{ position: "absolute", inset: 0 }} opacity={i === 0 || keys[i - 1][1] < 0 ? interpolate(lt, [0, 0.3], [0, 1], clamp) : 1}>
-      <g transform={`translate(1762 880) scale(${0.78 * wob})`}><BatteryIcon v={v} /></g>
+      {gauge ? <g transform={`translate(1770 905) scale(${0.72 * wob})`}><GaugeIcon v={v + jit} /></g> : <g transform={`translate(1762 880) scale(${0.78 * wob})`}><BatteryIcon v={v} /></g>}
     </svg>
   );
 };
@@ -175,12 +191,12 @@ const ChapterCard = ({ num, title }: { num: string; title: string }) => {
 export const CARD = 2.5;
 
 export const Chapter = (p: React.ComponentProps<typeof Chapter0>) => (useFont() ? <Chapter0 {...p} /> : null);
-const Chapter0 = ({ slug, VO, shots, card, music, musicVolume = 0.09, tail = 0.4, battery = [], keywords = [], banner, mutes = [], overlay }: {
+const Chapter0 = ({ prefix = "longdep", lead = 0, gauge = false, slug, VO, shots, card, music, musicVolume = 0.09, tail = 0.4, battery = [], keywords = [], banner, mutes = [], overlay }: {
   slug: string; VO: VOData; shots: Shot[]; card?: [string, string]; music?: string; musicVolume?: number; tail?: number;
-  battery?: [number, string | null, number][]; keywords?: string[]; banner?: string; mutes?: [number, number][]; overlay?: React.ReactNode;
+  battery?: [number, string | null, number][]; keywords?: string[]; banner?: string; mutes?: [number, number][]; overlay?: React.ReactNode; prefix?: string; lead?: number; gauge?: boolean;
 }) => {
   const { fps } = useVideoConfig();
-  const off = card ? CARD : 0;
+  const off = card ? CARD : lead;
   const chunks = React.useMemo(() => chunksOf(VO), [VO]);
   const S = VO.sentences;
   const word = (si: number, w?: string | null, nth = 0) => {
@@ -217,10 +233,21 @@ const Chapter0 = ({ slug, VO, shots, card, music, musicVolume = 0.09, tail = 0.4
           <Sfx at={0} file="page.wav" volume={0.5} />
         </Sequence>
       )}
+      {!card && lead > 0 && plan.length > 0 && (() => {
+        // le premier plan commence avant la voix (lead) : on le montre dès l'image 0
+        const P0 = plan[0].C, t1 = plan.length > 1 ? S[plan[0].e].start - 0.06 : total;
+        return (
+          <Sequence durationInFrames={Math.round(lead * fps)} name="Avant la voix">
+            <Ctx.Provider value={{ at: (q = 0, w, nth) => word(q, w, nth) + lead, dur: t1 + lead }}>
+              <AbsoluteFill><Paper /><Drawn><P0 /></Drawn></AbsoluteFill>
+            </Ctx.Provider>
+          </Sequence>
+        );
+      })()}
       <Sequence from={Math.round(off * fps)}>
-        <Audio src={staticFile(`vo-longdep-${slug}.mp3`)} volume={1} />
+        <Audio src={staticFile(`vo-${prefix}-${slug}.mp3`)} volume={1} />
         {plan.map(({ C, i = "fade", s, e }, k) => {
-          const t0 = s === 0 ? 0 : S[s].start - 0.06;
+          const t0 = s === 0 ? (card ? 0 : -lead) : S[s].start - 0.06;
           const t1 = e < S.length ? S[e].start - 0.06 : total;
           const from = Math.round(t0 * fps);
           const len = Math.round(t1 * fps) - from + (k < plan.length - 1 ? OVER : 0);
@@ -237,7 +264,7 @@ const Chapter0 = ({ slug, VO, shots, card, music, musicVolume = 0.09, tail = 0.4
             </Sequence>
           );
         })}
-        <Drawn boil={false}><Hud keys={batKeys} /></Drawn>
+        <Drawn boil={false}><Hud keys={batKeys} gauge={gauge} /></Drawn>
         <Caps chunks={chunks} keywords={keywords} />
       </Sequence>
       {banner && (
@@ -250,7 +277,7 @@ const Chapter0 = ({ slug, VO, shots, card, music, musicVolume = 0.09, tail = 0.4
     </AbsoluteFill>
   );
 };
-export const chapterSeconds = (VO: VOData, card: boolean, tail = 0.4) => (card ? CARD : 0) + VO.duration + tail;
+export const chapterSeconds = (VO: VOData, card: boolean, tail = 0.4, lead = 0) => (card ? CARD : lead) + VO.duration + tail;
 
 // ---------- Aides de scène ----------
 /** Cadre d'un plan : zoom lent + titre facultatif. */

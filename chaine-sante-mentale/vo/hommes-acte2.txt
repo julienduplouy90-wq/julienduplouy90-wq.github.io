@@ -1,0 +1,22 @@
+Imagine que ton cerveau a une alarme et un frein.
+L'alarme repère les dangers, et déclenche la colère, la peur, le stress.
+Le frein, à l'avant du cerveau, calme l'alarme quand le danger est passé. | 0.3
+Quand le stress dure des mois, l'alarme devient trop sensible. Et le frein fatigue. | 0.3
+Résultat : une broutille déclenche une explosion. Comme un verre de lait renversé. | 0.4
+Ce n'est pas une excuse. C'est une explication. Et c'est surtout un signal d'alarme. | 0.6
+Et voici le quatrième signe. | 0.5
+Le corps. | 0.4
+Mal au dos. Mal à la tête. Mal au ventre. Une fatigue que rien ne répare. | 0.3
+Chez beaucoup d'hommes, la dépression passe par le corps. C'est plus facile d'aller chez le médecin pour son dos que pour son moral. | 0.3
+Alors le médecin soigne le dos. Et personne ne parle du reste. | 0.5
+Colère, fuite, alcool, douleurs. Mets ça bout à bout : on ne voit pas un homme déprimé. On voit un homme « difficile ». | 0.4
+Et c'est exactement pour ça que la dépression des hommes passe sous les radars. | 0.4
+En France, les femmes déclarent presque deux fois plus souvent une dépression que les hommes. | 0.2
+Mais quand on compte aussi ces signes « masculins », l'écart entre les hommes et les femmes disparaît presque. | 0.4
+Les hommes ne sont pas moins touchés. Ils sont moins vus. | 1.3
+Et ils demandent moins d'aide. Plus de la moitié des personnes qui vivent une dépression ne consultent personne. Et les hommes, encore moins que les femmes. | 0.3
+C'est grave. Parce qu'une dépression qu'on ne voit pas, on ne la soigne pas. | 0.5
+En France, trois décès par suicide sur quatre concernent des hommes. | 0.6
+Si tu as des idées noires en ce moment, le trente-et-un quatorze répond, jour et nuit. C'est gratuit, et ce n'est pas réservé aux urgences. | 0.6
+Tom n'en est pas là. Mais sa jauge, elle, est au maximum. | 0.4
+Et ce n'est pas un médecin, ni sa compagne, qui va le faire réagir. C'est une enfant de sept ans. | 0.6

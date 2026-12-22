@@ -1,0 +1,2036 @@
+{
+ "duration": 136.968,
+ "sentences": [
+  {
+   "text": "Huit mois plus tôt, en mars, Tom est le genre de gars sur qui tout le monde compte.",
+   "start": 0.0,
+   "end": 4.15,
+   "words": [
+    {
+     "word": "Huit",
+     "start": 0.04,
+     "end": 0.256
+    },
+    {
+     "word": "mois",
+     "start": 0.268,
+     "end": 0.437
+    },
+    {
+     "word": "plus",
+     "start": 0.449,
+     "end": 0.617
+    },
+    {
+     "word": "tôt",
+     "start": 0.629,
+     "end": 0.845
+    },
+    {
+     "word": "en",
+     "start": 1.122,
+     "end": 1.194
+    },
+    {
+     "word": "mars",
+     "start": 1.206,
+     "end": 1.627
+    },
+    {
+     "word": "Tom",
+     "start": 1.867,
+     "end": 2.083
+    },
+    {
+     "word": "est",
+     "start": 2.095,
+     "end": 2.143
+    },
+    {
+     "word": "le",
+     "start": 2.155,
+     "end": 2.276
+    },
+    {
+     "word": "genre",
+     "start": 2.288,
+     "end": 2.528
+    },
+    {
+     "word": "de",
+     "start": 2.54,
+     "end": 2.636
+    },
+    {
+     "word": "gars",
+     "start": 2.648,
+     "end": 2.792
+    },
+    {
+     "word": "sur",
+     "start": 2.804,
+     "end": 3.033
+    },
+    {
+     "word": "qui",
+     "start": 3.045,
+     "end": 3.177
+    },
+    {
+     "word": "tout",
+     "start": 3.189,
+     "end": 3.309
+    },
+    {
+     "word": "le",
+     "start": 3.321,
+     "end": 3.393
+    },
+    {
+     "word": "monde",
+     "start": 3.405,
+     "end": 3.622
+    },
+    {
+     "word": "compte",
+     "start": 3.634,
+     "end": 4.03
+    }
+   ]
+  },
+  {
+   "text": "Au boulot, c'est lui qui règle les problèmes. À la maison, c'est lui qui lit l'histoire du soir.",
+   "start": 4.37,
+   "end": 9.961,
+   "words": [
+    {
+     "word": "Au",
+     "start": 4.41,
+     "end": 4.518
+    },
+    {
+     "word": "boulot",
+     "start": 4.53,
+     "end": 4.855
+    },
+    {
+     "word": "c'est",
+     "start": 5.083,
+     "end": 5.239
+    },
+    {
+     "word": "lui",
+     "start": 5.251,
+     "end": 5.444
+    },
+    {
+     "word": "qui",
+     "start": 5.456,
+     "end": 5.6
+    },
+    {
+     "word": "règle",
+     "start": 5.612,
+     "end": 5.876
+    },
+    {
+     "word": "les",
+     "start": 5.888,
+     "end": 5.973
+    },
+    {
+     "word": "problèmes",
+     "start": 5.985,
+     "end": 6.574
+    },
+    {
+     "word": "À",
+     "start": 7.413,
+     "end": 7.497
+    },
+    {
+     "word": "la",
+     "start": 7.509,
+     "end": 7.617
+    },
+    {
+     "word": "maison",
+     "start": 7.629,
+     "end": 8.002
+    },
+    {
+     "word": "c'est",
+     "start": 8.254,
+     "end": 8.399
+    },
+    {
+     "word": "lui",
+     "start": 8.411,
+     "end": 8.579
+    },
+    {
+     "word": "qui",
+     "start": 8.591,
+     "end": 8.723
+    },
+    {
+     "word": "lit",
+     "start": 8.735,
+     "end": 8.855
+    },
+    {
+     "word": "l'histoire",
+     "start": 8.867,
+     "end": 9.252
+    },
+    {
+     "word": "du",
+     "start": 9.264,
+     "end": 9.372
+    },
+    {
+     "word": "soir",
+     "start": 9.384,
+     "end": 9.841
+    }
+   ]
+  },
+  {
+   "text": "Lou réclame toujours la même. Celle du petit ours qui a peur du noir.",
+   "start": 10.181,
+   "end": 14.654,
+   "words": [
+    {
+     "word": "Lou",
+     "start": 10.221,
+     "end": 10.425
+    },
+    {
+     "word": "réclame",
+     "start": 10.437,
+     "end": 10.882
+    },
+    {
+     "word": "toujours",
+     "start": 10.894,
+     "end": 11.183
+    },
+    {
+     "word": "la",
+     "start": 11.195,
+     "end": 11.291
+    },
+    {
+     "word": "même",
+     "start": 11.303,
+     "end": 11.663
+    },
+    {
+     "word": "Celle",
+     "start": 12.503,
+     "end": 12.803
+    },
+    {
+     "word": "du",
+     "start": 12.815,
+     "end": 12.935
+    },
+    {
+     "word": "petit",
+     "start": 12.948,
+     "end": 13.212
+    },
+    {
+     "word": "ours",
+     "start": 13.224,
+     "end": 13.536
+    },
+    {
+     "word": "qui",
+     "start": 13.548,
+     "end": 13.693
+    },
+    {
+     "word": "a",
+     "start": 13.705,
+     "end": 13.753
+    },
+    {
+     "word": "peur",
+     "start": 13.765,
+     "end": 13.945
+    },
+    {
+     "word": "du",
+     "start": 13.957,
+     "end": 14.065
+    },
+    {
+     "word": "noir",
+     "start": 14.077,
+     "end": 14.534
+    }
+   ]
+  },
+  {
+   "text": "Et puis, au printemps, le chantier prend du retard. Son père tombe malade. Il dort mal.",
+   "start": 15.054,
+   "end": 21.594,
+   "words": [
+    {
+     "word": "Et",
+     "start": 15.094,
+     "end": 15.214
+    },
+    {
+     "word": "puis",
+     "start": 15.226,
+     "end": 15.551
+    },
+    {
+     "word": "au",
+     "start": 15.719,
+     "end": 15.767
+    },
+    {
+     "word": "printemps",
+     "start": 15.779,
+     "end": 16.224
+    },
+    {
+     "word": "le",
+     "start": 16.512,
+     "end": 16.596
+    },
+    {
+     "word": "chantier",
+     "start": 16.609,
+     "end": 16.969
+    },
+    {
+     "word": "prend",
+     "start": 16.981,
+     "end": 17.137
+    },
+    {
+     "word": "du",
+     "start": 17.149,
+     "end": 17.258
+    },
+    {
+     "word": "retard",
+     "start": 17.27,
+     "end": 17.786
+    },
+    {
+     "word": "Son",
+     "start": 18.614,
+     "end": 18.842
+    },
+    {
+     "word": "père",
+     "start": 18.854,
+     "end": 19.07
+    },
+    {
+     "word": "tombe",
+     "start": 19.083,
+     "end": 19.299
+    },
+    {
+     "word": "malade",
+     "start": 19.311,
+     "end": 19.804
+    },
+    {
+     "word": "Il",
+     "start": 20.645,
+     "end": 20.837
+    },
+    {
+     "word": "dort",
+     "start": 20.849,
+     "end": 21.042
+    },
+    {
+     "word": "mal",
+     "start": 21.054,
+     "end": 21.474
+    }
+   ]
+  },
+  {
+   "text": "Tom ne dit rien. Chez lui, on ne se plaint pas. On serre les dents.",
+   "start": 21.814,
+   "end": 26.649,
+   "words": [
+    {
+     "word": "Tom",
+     "start": 21.854,
+     "end": 22.094
+    },
+    {
+     "word": "ne",
+     "start": 22.106,
+     "end": 22.215
+    },
+    {
+     "word": "dit",
+     "start": 22.227,
+     "end": 22.371
+    },
+    {
+     "word": "rien",
+     "start": 22.383,
+     "end": 22.743
+    },
+    {
+     "word": "Chez",
+     "start": 23.583,
+     "end": 23.775
+    },
+    {
+     "word": "lui",
+     "start": 23.787,
+     "end": 24.052
+    },
+    {
+     "word": "on",
+     "start": 24.316,
+     "end": 24.352
+    },
+    {
+     "word": "ne",
+     "start": 24.364,
+     "end": 24.46
+    },
+    {
+     "word": "se",
+     "start": 24.472,
+     "end": 24.593
+    },
+    {
+     "word": "plaint",
+     "start": 24.605,
+     "end": 24.773
+    },
+    {
+     "word": "pas.",
+     "start": 24.785,
+     "end": 25.013
+    },
+    {
+     "word": "On",
+     "start": 25.844,
+     "end": 25.916
+    },
+    {
+     "word": "serre",
+     "start": 25.928,
+     "end": 26.156
+    },
+    {
+     "word": "les",
+     "start": 26.168,
+     "end": 26.276
+    },
+    {
+     "word": "dents",
+     "start": 26.288,
+     "end": 26.529
+    }
+   ]
+  },
+  {
+   "text": "Mais la pression, elle, doit bien sortir quelque part.",
+   "start": 26.949,
+   "end": 30.162,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 26.989,
+     "end": 27.181
+    },
+    {
+     "word": "la",
+     "start": 27.193,
+     "end": 27.29
+    },
+    {
+     "word": "pression",
+     "start": 27.302,
+     "end": 27.794
+    },
+    {
+     "word": "elle",
+     "start": 28.035,
+     "end": 28.251
+    },
+    {
+     "word": "doit",
+     "start": 28.516,
+     "end": 28.672
+    },
+    {
+     "word": "bien",
+     "start": 28.684,
+     "end": 28.852
+    },
+    {
+     "word": "sortir",
+     "start": 28.864,
+     "end": 29.261
+    },
+    {
+     "word": "quelque",
+     "start": 29.273,
+     "end": 29.549
+    },
+    {
+     "word": "part",
+     "start": 29.561,
+     "end": 30.042
+    }
+   ]
+  },
+  {
+   "text": "Elle sort d'abord par là.",
+   "start": 30.462,
+   "end": 31.764,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 30.502,
+     "end": 30.634
+    },
+    {
+     "word": "sort",
+     "start": 30.646,
+     "end": 30.851
+    },
+    {
+     "word": "d'abord",
+     "start": 30.863,
+     "end": 31.199
+    },
+    {
+     "word": "par",
+     "start": 31.211,
+     "end": 31.416
+    },
+    {
+     "word": "là",
+     "start": 31.428,
+     "end": 31.644
+    }
+   ]
+  },
+  {
+   "text": "Les bouchons. La télécommande qui ne marche pas. Un collègue trop lent.",
+   "start": 32.264,
+   "end": 37.446,
+   "words": [
+    {
+     "word": "Les",
+     "start": 32.304,
+     "end": 32.484
+    },
+    {
+     "word": "bouchons",
+     "start": 32.496,
+     "end": 33.001
+    },
+    {
+     "word": "La",
+     "start": 33.829,
+     "end": 33.985
+    },
+    {
+     "word": "télécommande",
+     "start": 33.997,
+     "end": 34.67
+    },
+    {
+     "word": "qui",
+     "start": 34.682,
+     "end": 34.802
+    },
+    {
+     "word": "ne",
+     "start": 34.814,
+     "end": 34.898
+    },
+    {
+     "word": "marche",
+     "start": 34.91,
+     "end": 35.175
+    },
+    {
+     "word": "pas.",
+     "start": 35.187,
+     "end": 35.415
+    },
+    {
+     "word": "Un",
+     "start": 36.244,
+     "end": 36.401
+    },
+    {
+     "word": "collègue",
+     "start": 36.413,
+     "end": 36.833
+    },
+    {
+     "word": "trop",
+     "start": 36.845,
+     "end": 37.074
+    },
+    {
+     "word": "lent",
+     "start": 37.086,
+     "end": 37.326
+    }
+   ]
+  },
+  {
+   "text": "Tom n'est pas triste. Il est à cran. Tout le temps.",
+   "start": 37.666,
+   "end": 41.875,
+   "words": [
+    {
+     "word": "Tom",
+     "start": 37.706,
+     "end": 37.934
+    },
+    {
+     "word": "n'est",
+     "start": 37.946,
+     "end": 38.055
+    },
+    {
+     "word": "pas",
+     "start": 38.067,
+     "end": 38.199
+    },
+    {
+     "word": "triste",
+     "start": 38.211,
+     "end": 38.728
+    },
+    {
+     "word": "Il",
+     "start": 39.567,
+     "end": 39.759
+    },
+    {
+     "word": "est",
+     "start": 39.771,
+     "end": 39.82
+    },
+    {
+     "word": "à",
+     "start": 39.832,
+     "end": 39.964
+    },
+    {
+     "word": "cran",
+     "start": 39.976,
+     "end": 40.324
+    },
+    {
+     "word": "Tout",
+     "start": 41.154,
+     "end": 41.31
+    },
+    {
+     "word": "le",
+     "start": 41.322,
+     "end": 41.454
+    },
+    {
+     "word": "temps",
+     "start": 41.466,
+     "end": 41.755
+    }
+   ]
+  },
+  {
+   "text": "C'est le premier signe : l'irritabilité. Des colères qui ne lui ressemblent pas.",
+   "start": 42.175,
+   "end": 47.106,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 42.215,
+     "end": 42.407
+    },
+    {
+     "word": "le",
+     "start": 42.419,
+     "end": 42.54
+    },
+    {
+     "word": "premier",
+     "start": 42.552,
+     "end": 42.9
+    },
+    {
+     "word": "signe",
+     "start": 42.912,
+     "end": 43.357
+    },
+    {
+     "word": "l'irritabilité",
+     "start": 43.657,
+     "end": 44.631
+    },
+    {
+     "word": "Des",
+     "start": 45.459,
+     "end": 45.591
+    },
+    {
+     "word": "colères",
+     "start": 45.604,
+     "end": 45.988
+    },
+    {
+     "word": "qui",
+     "start": 46.0,
+     "end": 46.12
+    },
+    {
+     "word": "ne",
+     "start": 46.132,
+     "end": 46.216
+    },
+    {
+     "word": "lui",
+     "start": 46.229,
+     "end": 46.337
+    },
+    {
+     "word": "ressemblent",
+     "start": 46.349,
+     "end": 46.733
+    },
+    {
+     "word": "pas",
+     "start": 46.745,
+     "end": 46.986
+    }
+   ]
+  },
+  {
+   "text": "Une grande enquête américaine, sur près de six mille adultes, l'a montré : les hommes déprimés parlent plus souvent de crises de colère que les femmes.",
+   "start": 47.406,
+   "end": 54.717,
+   "words": [
+    {
+     "word": "Une",
+     "start": 47.446,
+     "end": 47.614
+    },
+    {
+     "word": "grande",
+     "start": 47.626,
+     "end": 47.879
+    },
+    {
+     "word": "enquête",
+     "start": 47.891,
+     "end": 48.179
+    },
+    {
+     "word": "américaine",
+     "start": 48.191,
+     "end": 48.828
+    },
+    {
+     "word": "sur",
+     "start": 49.165,
+     "end": 49.333
+    },
+    {
+     "word": "près",
+     "start": 49.345,
+     "end": 49.513
+    },
+    {
+     "word": "de",
+     "start": 49.525,
+     "end": 49.646
+    },
+    {
+     "word": "six",
+     "start": 49.658,
+     "end": 49.826
+    },
+    {
+     "word": "mille",
+     "start": 49.838,
+     "end": 49.982
+    },
+    {
+     "word": "adultes",
+     "start": 49.994,
+     "end": 50.391
+    },
+    {
+     "word": "l'a",
+     "start": 50.691,
+     "end": 50.787
+    },
+    {
+     "word": "montré",
+     "start": 50.799,
+     "end": 51.22
+    },
+    {
+     "word": "les",
+     "start": 51.557,
+     "end": 51.665
+    },
+    {
+     "word": "hommes",
+     "start": 51.677,
+     "end": 51.917
+    },
+    {
+     "word": "déprimés",
+     "start": 51.929,
+     "end": 52.362
+    },
+    {
+     "word": "parlent",
+     "start": 52.374,
+     "end": 52.614
+    },
+    {
+     "word": "plus",
+     "start": 52.626,
+     "end": 52.783
+    },
+    {
+     "word": "souvent",
+     "start": 52.795,
+     "end": 53.059
+    },
+    {
+     "word": "de",
+     "start": 53.071,
+     "end": 53.167
+    },
+    {
+     "word": "crises",
+     "start": 53.179,
+     "end": 53.432
+    },
+    {
+     "word": "de",
+     "start": 53.444,
+     "end": 53.54
+    },
+    {
+     "word": "colère",
+     "start": 53.552,
+     "end": 53.936
+    },
+    {
+     "word": "que",
+     "start": 53.949,
+     "end": 54.057
+    },
+    {
+     "word": "les",
+     "start": 54.069,
+     "end": 54.165
+    },
+    {
+     "word": "femmes",
+     "start": 54.177,
+     "end": 54.597
+    }
+   ]
+  },
+  {
+   "text": "Et un médecin qui cherche de la tristesse… ne la trouve pas.",
+   "start": 54.937,
+   "end": 57.705,
+   "words": [
+    {
+     "word": "Et",
+     "start": 54.977,
+     "end": 55.061
+    },
+    {
+     "word": "un",
+     "start": 55.073,
+     "end": 55.121
+    },
+    {
+     "word": "médecin",
+     "start": 55.133,
+     "end": 55.53
+    },
+    {
+     "word": "qui",
+     "start": 55.542,
+     "end": 55.662
+    },
+    {
+     "word": "cherche",
+     "start": 55.674,
+     "end": 55.939
+    },
+    {
+     "word": "de",
+     "start": 55.951,
+     "end": 56.035
+    },
+    {
+     "word": "la",
+     "start": 56.047,
+     "end": 56.131
+    },
+    {
+     "word": "tristesse",
+     "start": 56.143,
+     "end": 56.768
+    },
+    {
+     "word": "ne",
+     "start": 56.9,
+     "end": 56.996
+    },
+    {
+     "word": "la",
+     "start": 57.008,
+     "end": 57.104
+    },
+    {
+     "word": "trouve",
+     "start": 57.116,
+     "end": 57.357
+    },
+    {
+     "word": "pas",
+     "start": 57.369,
+     "end": 57.585
+    }
+   ]
+  },
+  {
+   "text": "En juin, le soir, Tom rentre de plus en plus tard.",
+   "start": 58.205,
+   "end": 61.358,
+   "words": [
+    {
+     "word": "En",
+     "start": 58.245,
+     "end": 58.401
+    },
+    {
+     "word": "juin",
+     "start": 58.413,
+     "end": 58.726
+    },
+    {
+     "word": "le",
+     "start": 59.014,
+     "end": 59.122
+    },
+    {
+     "word": "soir",
+     "start": 59.135,
+     "end": 59.567
+    },
+    {
+     "word": "Tom",
+     "start": 59.82,
+     "end": 60.012
+    },
+    {
+     "word": "rentre",
+     "start": 60.024,
+     "end": 60.312
+    },
+    {
+     "word": "de",
+     "start": 60.324,
+     "end": 60.433
+    },
+    {
+     "word": "plus",
+     "start": 60.445,
+     "end": 60.577
+    },
+    {
+     "word": "en",
+     "start": 60.589,
+     "end": 60.697
+    },
+    {
+     "word": "plus",
+     "start": 60.709,
+     "end": 60.877
+    },
+    {
+     "word": "tard",
+     "start": 60.889,
+     "end": 61.238
+    }
+   ]
+  },
+  {
+   "text": "Il dit qu'il y a trop de travail. C'est vrai. Mais surtout, au bureau, il n'a pas à sentir ce qu'il ressent.",
+   "start": 61.578,
+   "end": 68.455,
+   "words": [
+    {
+     "word": "Il",
+     "start": 61.618,
+     "end": 61.834
+    },
+    {
+     "word": "dit",
+     "start": 61.846,
+     "end": 62.003
+    },
+    {
+     "word": "qu'il",
+     "start": 62.015,
+     "end": 62.195
+    },
+    {
+     "word": "y",
+     "start": 62.207,
+     "end": 62.279
+    },
+    {
+     "word": "a",
+     "start": 62.291,
+     "end": 62.339
+    },
+    {
+     "word": "trop",
+     "start": 62.351,
+     "end": 62.532
+    },
+    {
+     "word": "de",
+     "start": 62.544,
+     "end": 62.64
+    },
+    {
+     "word": "travail",
+     "start": 62.652,
+     "end": 63.193
+    },
+    {
+     "word": "C'est",
+     "start": 64.02,
+     "end": 64.2
+    },
+    {
+     "word": "vrai",
+     "start": 64.212,
+     "end": 64.537
+    },
+    {
+     "word": "Mais",
+     "start": 65.366,
+     "end": 65.595
+    },
+    {
+     "word": "surtout",
+     "start": 65.607,
+     "end": 66.015
+    },
+    {
+     "word": "au",
+     "start": 66.196,
+     "end": 66.256
+    },
+    {
+     "word": "bureau",
+     "start": 66.268,
+     "end": 66.616
+    },
+    {
+     "word": "il",
+     "start": 66.869,
+     "end": 66.941
+    },
+    {
+     "word": "n'a",
+     "start": 66.953,
+     "end": 67.073
+    },
+    {
+     "word": "pas",
+     "start": 67.085,
+     "end": 67.193
+    },
+    {
+     "word": "à",
+     "start": 67.205,
+     "end": 67.289
+    },
+    {
+     "word": "sentir",
+     "start": 67.301,
+     "end": 67.65
+    },
+    {
+     "word": "ce",
+     "start": 67.662,
+     "end": 67.746
+    },
+    {
+     "word": "qu'il",
+     "start": 67.758,
+     "end": 67.926
+    },
+    {
+     "word": "ressent",
+     "start": 67.938,
+     "end": 68.335
+    }
+   ]
+  },
+  {
+   "text": "Deuxième signe : la fuite. Le travail à l'excès, le sport à l'excès, les écrans jusqu'à deux heures du matin.",
+   "start": 68.755,
+   "end": 75.583,
+   "words": [
+    {
+     "word": "Deuxième",
+     "start": 68.795,
+     "end": 69.144
+    },
+    {
+     "word": "signe",
+     "start": 69.156,
+     "end": 69.54
+    },
+    {
+     "word": "la",
+     "start": 69.781,
+     "end": 69.865
+    },
+    {
+     "word": "fuite",
+     "start": 69.877,
+     "end": 70.382
+    },
+    {
+     "word": "Le",
+     "start": 71.22,
+     "end": 71.388
+    },
+    {
+     "word": "travail",
+     "start": 71.4,
+     "end": 71.785
+    },
+    {
+     "word": "à",
+     "start": 71.797,
+     "end": 71.833
+    },
+    {
+     "word": "l'excès",
+     "start": 71.845,
+     "end": 72.242
+    },
+    {
+     "word": "le",
+     "start": 72.566,
+     "end": 72.662
+    },
+    {
+     "word": "sport",
+     "start": 72.674,
+     "end": 72.939
+    },
+    {
+     "word": "à",
+     "start": 72.951,
+     "end": 72.987
+    },
+    {
+     "word": "l'excès",
+     "start": 72.999,
+     "end": 73.408
+    },
+    {
+     "word": "les",
+     "start": 73.744,
+     "end": 73.84
+    },
+    {
+     "word": "écrans",
+     "start": 73.852,
+     "end": 74.261
+    },
+    {
+     "word": "jusqu'à",
+     "start": 74.273,
+     "end": 74.621
+    },
+    {
+     "word": "deux",
+     "start": 74.634,
+     "end": 74.778
+    },
+    {
+     "word": "heures",
+     "start": 74.79,
+     "end": 74.958
+    },
+    {
+     "word": "du",
+     "start": 74.97,
+     "end": 75.066
+    },
+    {
+     "word": "matin",
+     "start": 75.078,
+     "end": 75.463
+    }
+   ]
+  },
+  {
+   "text": "Quand il rentre, Lou dort déjà. Le livre de l'ours reste sur la table de nuit.",
+   "start": 75.983,
+   "end": 81.297,
+   "words": [
+    {
+     "word": "Quand",
+     "start": 76.023,
+     "end": 76.155
+    },
+    {
+     "word": "il",
+     "start": 76.167,
+     "end": 76.36
+    },
+    {
+     "word": "rentre",
+     "start": 76.372,
+     "end": 76.792
+    },
+    {
+     "word": "Lou",
+     "start": 77.093,
+     "end": 77.177
+    },
+    {
+     "word": "dort",
+     "start": 77.189,
+     "end": 77.405
+    },
+    {
+     "word": "déjà",
+     "start": 77.417,
+     "end": 77.814
+    },
+    {
+     "word": "Le",
+     "start": 78.653,
+     "end": 78.846
+    },
+    {
+     "word": "livre",
+     "start": 78.858,
+     "end": 79.182
+    },
+    {
+     "word": "de",
+     "start": 79.194,
+     "end": 79.314
+    },
+    {
+     "word": "l'ours",
+     "start": 79.326,
+     "end": 79.651
+    },
+    {
+     "word": "reste",
+     "start": 79.663,
+     "end": 80.024
+    },
+    {
+     "word": "sur",
+     "start": 80.036,
+     "end": 80.216
+    },
+    {
+     "word": "la",
+     "start": 80.228,
+     "end": 80.348
+    },
+    {
+     "word": "table",
+     "start": 80.36,
+     "end": 80.637
+    },
+    {
+     "word": "de",
+     "start": 80.649,
+     "end": 80.769
+    },
+    {
+     "word": "nuit",
+     "start": 80.781,
+     "end": 81.177
+    }
+   ]
+  },
+  {
+   "text": "Un soir, elle l'attend. « Tu me lis l'histoire ? »",
+   "start": 81.517,
+   "end": 84.98,
+   "words": [
+    {
+     "word": "Un",
+     "start": 81.557,
+     "end": 81.701
+    },
+    {
+     "word": "soir",
+     "start": 81.713,
+     "end": 82.158
+    },
+    {
+     "word": "elle",
+     "start": 82.398,
+     "end": 82.495
+    },
+    {
+     "word": "l'attend",
+     "start": 82.507,
+     "end": 82.927
+    },
+    {
+     "word": "Tu",
+     "start": 83.755,
+     "end": 83.947
+    },
+    {
+     "word": "me",
+     "start": 83.959,
+     "end": 84.079
+    },
+    {
+     "word": "lis",
+     "start": 84.091,
+     "end": 84.211
+    },
+    {
+     "word": "l'histoire",
+     "start": 84.223,
+     "end": 84.86
+    }
+   ]
+  },
+  {
+   "text": "« Pas ce soir, ma puce. Papa est fatigué. »",
+   "start": 85.2,
+   "end": 88.687,
+   "words": [
+    {
+     "word": "Pas",
+     "start": 85.24,
+     "end": 85.408
+    },
+    {
+     "word": "ce",
+     "start": 85.42,
+     "end": 85.565
+    },
+    {
+     "word": "soir",
+     "start": 85.577,
+     "end": 85.997
+    },
+    {
+     "word": "ma",
+     "start": 86.19,
+     "end": 86.31
+    },
+    {
+     "word": "puce",
+     "start": 86.322,
+     "end": 86.754
+    },
+    {
+     "word": "Papa",
+     "start": 87.582,
+     "end": 87.882
+    },
+    {
+     "word": "est",
+     "start": 87.894,
+     "end": 87.967
+    },
+    {
+     "word": "fatigué",
+     "start": 87.979,
+     "end": 88.567
+    }
+   ]
+  },
+  {
+   "text": "Ce « pas ce soir » va durer quatre mois.",
+   "start": 89.087,
+   "end": 91.747,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 89.127,
+     "end": 89.452
+    },
+    {
+     "word": "pas",
+     "start": 89.62,
+     "end": 89.752
+    },
+    {
+     "word": "ce",
+     "start": 89.764,
+     "end": 89.908
+    },
+    {
+     "word": "soir",
+     "start": 89.92,
+     "end": 90.329
+    },
+    {
+     "word": "va",
+     "start": 90.605,
+     "end": 90.726
+    },
+    {
+     "word": "durer",
+     "start": 90.738,
+     "end": 91.014
+    },
+    {
+     "word": "quatre",
+     "start": 91.026,
+     "end": 91.327
+    },
+    {
+     "word": "mois",
+     "start": 91.339,
+     "end": 91.627
+    }
+   ]
+  },
+  {
+   "text": "En août, il y a la bière du soir. Une, pour décompresser.",
+   "start": 92.947,
+   "end": 97.301,
+   "words": [
+    {
+     "word": "En",
+     "start": 92.987,
+     "end": 93.143
+    },
+    {
+     "word": "août",
+     "start": 93.155,
+     "end": 93.396
+    },
+    {
+     "word": "il",
+     "start": 93.696,
+     "end": 93.804
+    },
+    {
+     "word": "y",
+     "start": 93.816,
+     "end": 93.889
+    },
+    {
+     "word": "a",
+     "start": 93.901,
+     "end": 93.925
+    },
+    {
+     "word": "la",
+     "start": 93.937,
+     "end": 94.033
+    },
+    {
+     "word": "bière",
+     "start": 94.045,
+     "end": 94.249
+    },
+    {
+     "word": "du",
+     "start": 94.261,
+     "end": 94.369
+    },
+    {
+     "word": "soir",
+     "start": 94.381,
+     "end": 94.838
+    },
+    {
+     "word": "Une",
+     "start": 95.666,
+     "end": 95.955
+    },
+    {
+     "word": "pour",
+     "start": 96.195,
+     "end": 96.376
+    },
+    {
+     "word": "décompresser",
+     "start": 96.388,
+     "end": 97.181
+    }
+   ]
+  },
+  {
+   "text": "Puis deux. Puis trois. Puis le verre de quelque chose de plus fort, quand tout le monde dort.",
+   "start": 97.521,
+   "end": 103.508,
+   "words": [
+    {
+     "word": "Puis",
+     "start": 97.561,
+     "end": 97.777
+    },
+    {
+     "word": "deux",
+     "start": 97.789,
+     "end": 98.042
+    },
+    {
+     "word": "Puis",
+     "start": 98.869,
+     "end": 99.062
+    },
+    {
+     "word": "trois",
+     "start": 99.074,
+     "end": 99.494
+    },
+    {
+     "word": "Puis",
+     "start": 100.336,
+     "end": 100.48
+    },
+    {
+     "word": "le",
+     "start": 100.492,
+     "end": 100.6
+    },
+    {
+     "word": "verre",
+     "start": 100.612,
+     "end": 100.804
+    },
+    {
+     "word": "de",
+     "start": 100.816,
+     "end": 100.913
+    },
+    {
+     "word": "quelque",
+     "start": 100.925,
+     "end": 101.213
+    },
+    {
+     "word": "chose",
+     "start": 101.225,
+     "end": 101.465
+    },
+    {
+     "word": "de",
+     "start": 101.477,
+     "end": 101.574
+    },
+    {
+     "word": "plus",
+     "start": 101.586,
+     "end": 101.766
+    },
+    {
+     "word": "fort",
+     "start": 101.778,
+     "end": 102.187
+    },
+    {
+     "word": "quand",
+     "start": 102.439,
+     "end": 102.559
+    },
+    {
+     "word": "tout",
+     "start": 102.571,
+     "end": 102.691
+    },
+    {
+     "word": "le",
+     "start": 102.703,
+     "end": 102.775
+    },
+    {
+     "word": "monde",
+     "start": 102.787,
+     "end": 102.992
+    },
+    {
+     "word": "dort",
+     "start": 103.004,
+     "end": 103.388
+    }
+   ]
+  },
+  {
+   "text": "L'alcool éteint l'alarme pour une soirée. Et la rallume plus fort le lendemain.",
+   "start": 103.808,
+   "end": 108.269,
+   "words": [
+    {
+     "word": "L'alcool",
+     "start": 103.848,
+     "end": 104.305
+    },
+    {
+     "word": "éteint",
+     "start": 104.317,
+     "end": 104.533
+    },
+    {
+     "word": "l'alarme",
+     "start": 104.545,
+     "end": 104.99
+    },
+    {
+     "word": "pour",
+     "start": 105.002,
+     "end": 105.17
+    },
+    {
+     "word": "une",
+     "start": 105.182,
+     "end": 105.278
+    },
+    {
+     "word": "soirée",
+     "start": 105.29,
+     "end": 105.723
+    },
+    {
+     "word": "Et",
+     "start": 106.55,
+     "end": 106.611
+    },
+    {
+     "word": "la",
+     "start": 106.623,
+     "end": 106.731
+    },
+    {
+     "word": "rallume",
+     "start": 106.743,
+     "end": 107.091
+    },
+    {
+     "word": "plus",
+     "start": 107.103,
+     "end": 107.26
+    },
+    {
+     "word": "fort",
+     "start": 107.272,
+     "end": 107.524
+    },
+    {
+     "word": "le",
+     "start": 107.536,
+     "end": 107.632
+    },
+    {
+     "word": "lendemain",
+     "start": 107.644,
+     "end": 108.149
+    }
+   ]
+  },
+  {
+   "text": "Troisième signe : l'alcool, ou d'autres produits, pour tenir.",
+   "start": 108.569,
+   "end": 112.443,
+   "words": [
+    {
+     "word": "Troisième",
+     "start": 108.609,
+     "end": 109.042
+    },
+    {
+     "word": "signe",
+     "start": 109.054,
+     "end": 109.462
+    },
+    {
+     "word": "l'alcool",
+     "start": 109.667,
+     "end": 110.22
+    },
+    {
+     "word": "ou",
+     "start": 110.568,
+     "end": 110.616
+    },
+    {
+     "word": "d'autres",
+     "start": 110.628,
+     "end": 110.941
+    },
+    {
+     "word": "produits",
+     "start": 110.953,
+     "end": 111.361
+    },
+    {
+     "word": "pour",
+     "start": 111.554,
+     "end": 111.722
+    },
+    {
+     "word": "tenir",
+     "start": 111.734,
+     "end": 112.323
+    }
+   ]
+  },
+  {
+   "text": "Inès essaie de lui parler. « Tom, ça va pas en ce moment. »",
+   "start": 112.843,
+   "end": 116.883,
+   "words": [
+    {
+     "word": "Inès",
+     "start": 112.883,
+     "end": 113.328
+    },
+    {
+     "word": "essaie",
+     "start": 113.34,
+     "end": 113.556
+    },
+    {
+     "word": "de",
+     "start": 113.568,
+     "end": 113.664
+    },
+    {
+     "word": "lui",
+     "start": 113.676,
+     "end": 113.797
+    },
+    {
+     "word": "parler",
+     "start": 113.809,
+     "end": 114.325
+    },
+    {
+     "word": "Tom",
+     "start": 115.165,
+     "end": 115.465
+    },
+    {
+     "word": "ça",
+     "start": 115.766,
+     "end": 115.898
+    },
+    {
+     "word": "va",
+     "start": 115.91,
+     "end": 116.018
+    },
+    {
+     "word": "pas",
+     "start": 116.03,
+     "end": 116.15
+    },
+    {
+     "word": "en",
+     "start": 116.162,
+     "end": 116.247
+    },
+    {
+     "word": "ce",
+     "start": 116.259,
+     "end": 116.391
+    },
+    {
+     "word": "moment",
+     "start": 116.403,
+     "end": 116.763
+    }
+   ]
+  },
+  {
+   "text": "« Si, ça va. Je suis juste crevé. »",
+   "start": 117.103,
+   "end": 120.23,
+   "words": [
+    {
+     "word": "Si",
+     "start": 117.143,
+     "end": 117.504
+    },
+    {
+     "word": "ça",
+     "start": 117.732,
+     "end": 117.888
+    },
+    {
+     "word": "va",
+     "start": 117.9,
+     "end": 118.141
+    },
+    {
+     "word": "Je",
+     "start": 118.968,
+     "end": 119.148
+    },
+    {
+     "word": "suis",
+     "start": 119.16,
+     "end": 119.317
+    },
+    {
+     "word": "juste",
+     "start": 119.329,
+     "end": 119.617
+    },
+    {
+     "word": "crevé",
+     "start": 119.629,
+     "end": 120.11
+    }
+   ]
+  },
+  {
+   "text": "Colère, fuite, alcool. Trois signes. Et pas une seule larme.",
+   "start": 120.73,
+   "end": 126.309,
+   "words": [
+    {
+     "word": "Colère",
+     "start": 120.77,
+     "end": 121.287
+    },
+    {
+     "word": "fuite",
+     "start": 121.467,
+     "end": 121.912
+    },
+    {
+     "word": "alcool",
+     "start": 122.08,
+     "end": 122.669
+    },
+    {
+     "word": "Trois",
+     "start": 123.509,
+     "end": 123.737
+    },
+    {
+     "word": "signes",
+     "start": 123.749,
+     "end": 124.23
+    },
+    {
+     "word": "Et",
+     "start": 125.059,
+     "end": 125.155
+    },
+    {
+     "word": "pas",
+     "start": 125.167,
+     "end": 125.311
+    },
+    {
+     "word": "une",
+     "start": 125.323,
+     "end": 125.492
+    },
+    {
+     "word": "seule",
+     "start": 125.504,
+     "end": 125.744
+    },
+    {
+     "word": "larme",
+     "start": 125.756,
+     "end": 126.189
+    }
+   ]
+  },
+  {
+   "text": "Mais le plus surprenant, c'est le quatrième. Et Tom, lui, l'a déjà. Depuis des mois.",
+   "start": 126.709,
+   "end": 133.443,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 126.749,
+     "end": 126.905
+    },
+    {
+     "word": "le",
+     "start": 126.917,
+     "end": 127.025
+    },
+    {
+     "word": "plus",
+     "start": 127.038,
+     "end": 127.194
+    },
+    {
+     "word": "surprenant",
+     "start": 127.206,
+     "end": 127.771
+    },
+    {
+     "word": "c'est",
+     "start": 127.951,
+     "end": 128.083
+    },
+    {
+     "word": "le",
+     "start": 128.095,
+     "end": 128.179
+    },
+    {
+     "word": "quatrième",
+     "start": 128.191,
+     "end": 128.888
+    },
+    {
+     "word": "Et",
+     "start": 129.728,
+     "end": 129.872
+    },
+    {
+     "word": "Tom",
+     "start": 129.884,
+     "end": 130.269
+    },
+    {
+     "word": "lui",
+     "start": 130.569,
+     "end": 130.798
+    },
+    {
+     "word": "l'a",
+     "start": 131.074,
+     "end": 131.182
+    },
+    {
+     "word": "déjà",
+     "start": 131.194,
+     "end": 131.615
+    },
+    {
+     "word": "Depuis",
+     "start": 132.457,
+     "end": 132.794
+    },
+    {
+     "word": "des",
+     "start": 132.806,
+     "end": 132.914
+    },
+    {
+     "word": "mois",
+     "start": 132.926,
+     "end": 133.323
+    }
+   ]
+  },
+  {
+   "text": "Pour le comprendre, il faut regarder ce qui se passe dans sa tête.",
+   "start": 133.743,
+   "end": 136.968,
+   "words": [
+    {
+     "word": "Pour",
+     "start": 133.783,
+     "end": 133.915
+    },
+    {
+     "word": "le",
+     "start": 133.927,
+     "end": 134.011
+    },
+    {
+     "word": "comprendre",
+     "start": 134.023,
+     "end": 134.624
+    },
+    {
+     "word": "il",
+     "start": 134.769,
+     "end": 134.865
+    },
+    {
+     "word": "faut",
+     "start": 134.877,
+     "end": 135.009
+    },
+    {
+     "word": "regarder",
+     "start": 135.021,
+     "end": 135.442
+    },
+    {
+     "word": "ce",
+     "start": 135.454,
+     "end": 135.586
+    },
+    {
+     "word": "qui",
+     "start": 135.598,
+     "end": 135.742
+    },
+    {
+     "word": "se",
+     "start": 135.754,
+     "end": 135.898
+    },
+    {
+     "word": "passe",
+     "start": 135.91,
+     "end": 136.175
+    },
+    {
+     "word": "dans",
+     "start": 136.187,
+     "end": 136.295
+    },
+    {
+     "word": "sa",
+     "start": 136.307,
+     "end": 136.439
+    },
+    {
+     "word": "tête",
+     "start": 136.451,
+     "end": 136.848
+    }
+   ]
+  }
+ ]
+}
