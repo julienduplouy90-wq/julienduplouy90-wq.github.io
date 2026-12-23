@@ -24,6 +24,9 @@ const VIDES = new Set(("j ai je on a avons nous et puis ensuite aussi avec dans 
 const singulier = (m) => (m === "radis" || m === "pois" || m === "panais" || m === "maiss" || m === "mais" ? m : m === "aulx" ? "ail" : m.replace(/eaux$/, "eau").replace(/oux$/, "ou").replace(/s$/, ""));
 function mots(t) {
   return t.toLowerCase().replace(/œ/g, "oe").replace(/ma[iï]s(?= doux)|maïs/g, "maiss").replace(/\b(du|de|le|les|des) mais\b/g, "$1 maiss").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    // « planche numéro un », « planche n° 1 », « la première planche » → planche 1
+    .replace(/\bnumeros?\b|\bn ?[°º]|\bno\.? ?(?=\d)|#(?= ?\d)/g, " ")
+    .replace(/\b(premiere?|deuxieme|seconde?|troisieme|quatrieme|cinquieme|sixieme|septieme|huitieme|neuvieme|dixieme) (planche|bac|carre)\b/g, (_, r, l) => l + " " + { pr: 1, de: 2, se: r[2] === "p" ? 7 : 2, tr: 3, qu: 4, ci: 5, si: 6, hu: 8, ne: 9, di: 10 }[r.slice(0, 2)])
     .replace(/(\d)[ \u00a0\u202f](\d{3})(?= ?(g|gr|grammes?)\b)/g, "$1$2").replace(/(\d)[.,](\d)/g, "$1#$2").replace(/(\d)([a-z])/g, "$1 $2").replace(/[^a-z0-9#]+/g, " ").replace(/#/g, ".").trim().split(" ").filter(Boolean);
 }
 const LEGUMES_VOIX = [...Object.entries(NOMS_VOIX).flatMap(([id, l]) => l.split("|").map((n) => [id, n.split(" ")])), ...AUTRES_VOIX.map((n) => [null, n.split(" ")])].sort((a, b) => b[1].length - a[1].length);
