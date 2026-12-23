@@ -49,3 +49,11 @@ Les noms et les courtes descriptions de `varietes.js` viennent de connaissances 
 - Mâche à l'ombre : https://www.bosch-diy.com/fr/fr/all-about-diy/fruits-et-legumes-a-planter-a-l-ombre (lu à travers le résumé de recherche).
 - Sans source précise : concombre et maïs classés plein soleil ; pomme de terre, oignon, ail, échalote, poireau, fève, panais, navet, céleri, aneth et capucine classés « demi-journée », pour ne pas alerter à tort.
 - « Soleil le matin » et « Soleil l'après-midi » sont traités de la même façon : une demi-journée.
+
+## Protections (voiles, tunnel nantais, filet anti-insectes)
+
+Règles dans `protege.js` (`REGLES_PROTEC`).
+
+- Filet : quels légumes et contre quoi : [CTIFL / GRAB, fiche filets](https://www.grab.fr/wp-content/uploads/2016/04/4-fiche-filets-ctifl-.pdf). Mouche mineuse du poireau (vols d'avril à juin puis de fin août à début novembre) : [DRAAF Grand Est](https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/maraichage_ravageur_mouche_mineuse.pdf). Mouche de la carotte (mi-avril à fin mai, puis fin août et septembre) : [DRAAF Centre-Val de Loire](https://draaf.centre-val-de-loire.agriculture.gouv.fr/IMG/pdf/Je_protege_mon_jardin_N_5_cle012f88.pdf). Mailles : [FREDON](https://fredon.fr/cvl/sites/default/files/2025-03/Les%20filets%20anti-insectes.pdf).
+- Voiles (17 et 30 g/m², retrait quand il fait plus de 10 °C le jour et 5 °C la nuit) : [Jardiner Malin, voile d'hivernage](https://www.jardiner-malin.fr/fiche/voile-hivernage.html). Semis sous tunnel et fraisiers : [Jardiner Malin, serre tunnel](https://www.jardiner-malin.fr/fiche/serre-tunnel-semis-plantation-protection-hiver.html). Avance des semis et pollinisation des melons : [GrowVeg](https://www.growveg.co.uk/guides/how-to-set-up-a-low-tunnel-for-cool-season-crops/).
+- Usage courant, sans source précise trouvée : avril à octobre pour les ravageurs des choux, mois exacts des voiles et du tunnel, décalage selon le climat, durée de protection après la plantation des légumes d'été.

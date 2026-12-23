@@ -549,7 +549,7 @@ body[data-plan="jardin"] #v-plan.active { display: block; }
 #toile { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 #toile:focus-visible { box-shadow: inset 0 0 0 3px var(--vert); }
 .outil { border: 0; background: rgba(255,255,255,.94); color: var(--vert); font-weight: 600; font-size: 14px; min-width: 40px; height: 40px; padding: 0 12px; border-radius: 12px; box-shadow: 0 2px 6px rgba(30,50,20,.25); }
-#btnTerrain { position: absolute; left: 8px; top: 8px; }
+.outils-g { position: absolute; left: 8px; top: 8px; z-index: 2; display: flex; gap: 6px; }
 .zooms { position: absolute; right: 8px; top: 8px; display: flex; gap: 6px; }
 .zooms .outil { padding: 0; font-size: 20px; line-height: 1; }
 .avis-jardin { position: absolute; left: 8px; right: 8px; top: 54px; margin: 0 auto; width: fit-content; padding: 5px 10px; border-radius: 10px; background: #fdebe6; color: #8a2a17; font-size: 12.5px; line-height: 1.25; pointer-events: none; }
@@ -618,7 +618,7 @@ body[data-plan="jardin"] #v-plan.active { display: block; }
   body[data-vue="plan"][data-plan="jardin"] .bandeau b { font-size: 24px; }
   body[data-vue="plan"][data-plan="jardin"] main { max-width: none; padding: 14px 24px 0; }
   .panneau { left: 12px; right: auto; top: 60px; bottom: auto; width: 306px; margin: 0; border-radius: 18px; padding: 12px; box-shadow: 0 4px 16px rgba(20,40,15,.22); max-height: calc(100% - 72px); overflow-y: auto; }
-  #btnTerrain { left: 12px; top: 12px; } .retours.retours { left: 92px; top: 12px; }
+  .outils-g { left: 12px; top: 12px; } .retours.retours { left: 200px; top: 12px; }
   .ajouts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 2px; }
   .mesures { flex-wrap: wrap; } .mesures label { flex: 1 0 40%; flex-direction: column; align-items: stretch; gap: 2px; } .mesures em { display: none; } .mesures button { flex: 1 0 40%; }
   .aspects { flex-wrap: wrap; }
@@ -664,7 +664,7 @@ button { touch-action: manipulation; } /* deux touchers rapides sur + ou − : p
   .panneau .mot { font-size: 11.5px; }
   .ajouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 2px; }
   .ajouts img { width: 38px; height: 38px; }
-  #btnTerrain { left: 216px; top: 8px; } .retours.retours { left: 216px; }
+  .outils-g { left: 216px; top: 8px; } .retours.retours { left: 216px; }
   .avis-jardin { left: 216px; right: 8px; }
   .mesures { flex-wrap: wrap; } .mesures label { flex: 1 0 40%; flex-direction: column; align-items: stretch; gap: 1px; font-size: 11px; } .mesures em { display: none; } .mesures button { flex: 1 0 40%; min-height: 34px; }
   .mesures input { min-height: 34px; }
@@ -769,5 +769,20 @@ button { touch-action: manipulation; } /* deux touchers rapides sur + ou − : p
 @media (max-width: 340px) { #carnet .journal li { gap: 6px; } #carnet .journal .qui { flex: 1 1 auto; } #carnet .journal .quand { font-size: 12px; flex: 0 1 auto; min-width: 0; text-align: right; } }
 /* Planche à même le sol : de la terre, sans planches de bois autour ; bac : bords en bois et profondeur */
 .planche.ausol .bac { padding: 5px; background: #7a5a41; border-radius: 14px; } .planche.ausol:not(.serre) .bac { box-shadow: none; }
-.sol-prof { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 15px; } .sol-prof[hidden] { display: none; } .sol-prof input { width: 78px; min-height: 40px; border: 1px solid var(--ligne); border-radius: 10px; background: var(--fond); text-align: center; font-size: 16px; } .sol-prof em { font-style: normal; color: var(--gris); }
-@media (max-width: 375px) { .mesures:has(.prof) { flex-wrap: wrap; } .mesures:has(.prof) label { flex: 1 0 28%; } .mesures:has(.prof) button { flex: 1 0 40%; } }
+.dlg #solProfBloc { display: flex; flex-direction: row; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 15px; } .dlg #solProfBloc[hidden] { display: none; } .dlg .sol-prof input { width: 78px; min-height: 40px; border: 1px solid var(--ligne); border-radius: 10px; background: var(--fond); text-align: center; font-size: 16px; } .sol-prof em { font-style: normal; color: var(--gris); }
+@media (max-width: 375px) { .mesures:has(.prof) { gap: 3px; } .mesures:has(.prof) input { padding: 2px; } .mesures:has(.prof) button { padding: 0 3px; font-size: 12px; } .mesures .prof { white-space: nowrap; } }
+/* Protections : voiles, tunnel, filet */
+.btn-pro.btn-pro { border: 1px solid #9db8c4; background: #edf5f8; color: #234a59; border-radius: 10px; min-height: 34px; padding: 0 10px; font-size: 13.5px; font-weight: 500; white-space: nowrap; position: relative; } .btn-pro.signal::after { content: ""; position: absolute; top: -4px; right: -4px; width: 11px; height: 11px; border-radius: 50%; background: #e0762b; border: 2px solid #fff; }
+.pro-conseils { list-style: none; margin: 6px 0 14px; padding: 0; display: grid; gap: 6px; } .pro-conseils li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 8px; padding: 8px 10px; border-radius: 12px; background: var(--fond); font-size: 14.5px; line-height: 1.35; } .pro-conseils li span { flex: 1 0 100%; } .pro-conseils li em { font-style: normal; font-weight: 500; } .pro-conseils small { color: var(--gris); font-size: 13px; } .pro-conseils .oui { background: #fff3e2; } .pro-conseils .oui small { color: #a34e10; font-weight: 600; } .pro-conseils .ote { background: #fdebe6; }
+.pro-ligne { margin: 0 0 6px; } .pro-ligne .puce-sol { width: 100%; text-align: left; } .pro-ligne .puce-sol span { flex: 1; line-height: 1.25; } .pro-ligne small { display: block; font-size: 12.5px; opacity: .75; } .pro-ligne label { display: flex; align-items: center; gap: 8px; padding: 6px 4px 4px 12px; font-size: 14px; } .pro-ligne input { flex: 1; min-width: 0; min-height: 40px; border: 1px solid var(--ligne); border-radius: 10px; background: var(--fond); padding: 0 8px; font-size: 16px; }
+.puce-sol i.pro-ico { width: 28px; height: 28px; border-radius: 8px; border: 1px solid #b9c7bd; background: #7a9b62; } .pro-ico.hiver { box-shadow: inset 0 0 0 20px rgba(255,255,255,.8); } .pro-ico.forcage { box-shadow: inset 0 0 0 20px rgba(255,255,255,.5); } .puce-sol i.pro-ico.tunnel { background: repeating-linear-gradient(90deg, #fff 0 2px, rgba(200,225,235,.75) 2px 8px); } .puce-sol i.pro-ico.filet { background: repeating-linear-gradient(0deg, rgba(255,255,255,.8) 0 1px, transparent 1px 5px), repeating-linear-gradient(90deg, rgba(255,255,255,.8) 0 1px, transparent 1px 5px), #7a9b62; }
+.pro-liste { list-style: none; margin: 0; padding: 0; } .pro-liste button { width: 100%; text-align: left; border: 0; border-left: 3px solid #e0a15f; background: #fff7ec; border-radius: 0 10px 10px 0; padding: 9px 10px; margin-bottom: 5px; font-size: 15px; line-height: 1.3; color: var(--encre); } .pro-liste b { font-weight: 600; } .pro-liste b::after { content: " :"; }
+[class*=" pro-"].planche .bac { position: relative; } [class*=" pro-"].planche .bac::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; }
+.planche.pro-filet .bac::before { background: repeating-linear-gradient(0deg, rgba(255,255,255,.55) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 1px, transparent 1px 6px); } .planche.pro-forcage .bac::before { background: rgba(255,255,255,.28); } .planche.pro-tunnel .bac::before { background: repeating-linear-gradient(90deg, rgba(255,255,255,.9) 0 3px, rgba(215,234,242,.3) 3px 60px); } .planche.pro-hiver .bac::before { background: rgba(255,255,255,.42); }
+@media (max-width: 420px) { .panneau .ligne-nom:has(.btn-pro) { flex-wrap: wrap; row-gap: 5px; } .panneau .ligne-nom:has(.btn-pro) .nom { flex: 1 0 70%; } .panneau .ligne-nom:has(.btn-pro) .fermer { order: 1; } .panneau .ligne-nom:has(.btn-pro) .btn-note { order: 2; flex: 1 1 26%; padding: 0 4px; } }
+/* Mètre et surfaces */
+#planMetre { display: inline-flex; align-items: center; justify-content: center; gap: 5px; } #planMetre[aria-pressed="true"] { background: #ffd84d; color: #3d3000; }
+.metre-titre { flex: 1; font-size: 17px; } .metre-res { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin: 4px 0 8px; } .metre-res b { font-size: 26px; color: var(--vert); } .metre-res small { color: var(--gris); font-size: 14px; }
+.surfaces summary { padding: 8px 0; font-weight: 500; font-size: 15px; cursor: pointer; } .surfaces dl { margin: 0; font-size: 14.5px; } .surfaces dl div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-top: 1px solid var(--ligne); } .surfaces dd { margin: 0; font-weight: 600; white-space: nowrap; }
+@media (max-width: 340px), (orientation: landscape) and (max-height: 300px) { .metre-res b { font-size: 22px; } .surfaces dl { font-size: 13.5px; } .surfaces dl div { padding: 2px 0; } .surfaces summary { padding: 6px 0; } }
+@media (max-width: 500px), (orientation: landscape) and (max-height: 500px) { #planMetre { padding: 0; } #planMetre span { display: none; } }

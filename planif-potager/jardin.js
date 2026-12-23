@@ -153,7 +153,7 @@ function creerJardin(app) {
   // Une planche posée dans une serre dessinée suit les dates « sous serre » ; ressortie, elle repasse en plein air.
   // Au plus près d'un élément (cote : d, g, h, b), sinon au milieu du terrain, sans rien recouvrir et avec de quoi passer.
   function poserPres(o, ref, cote) {
-    const t = S().terrain, r = ref && trouver(ref), R = r && cadre(r);
+    const t = S().terrain, r = ref && trouver(ref), R = r && cadre(r); if (!r && placeLogique(o)) return;
     o.rot = r && r.cols && !r.rond && (r.rot || 0) % 90 === 0 ? r.rot % 180 : 0; // parallèle à la planche voisine
     const droit = o.rot === 90, L = droit ? larg(o) : long(o), W = droit ? long(o) : larg(o), autres = tous().filter((x) => x !== o && Number.isFinite(x.x)).map((x) => ({ ...cadre(x), colle: ["allee", "terrasse"].includes(type(x)) }));
     const pas = Math.max(10, Math.ceil(Math.max(t.l, t.w) / 150 / 5) * 5), serie = (max, plus) => { const s = plus.filter((v) => v >= 0 && v <= max); for (let v = 0; v <= max; v += pas) s.push(v); return s; };
@@ -171,6 +171,53 @@ function creerJardin(app) {
       }
     }
     o.rot = 0; placer(o);
+  }
+  /* La place la plus logique pour un nouvel élément ; on le glisse ensuite où l'on veut.
+     pres : [types, distance voulue, poids] ; loin : [types, distance minimale, poids] ; bord : attiré par la limite du terrain ;
+     coin : attiré par un angle ; air : cherche le vide ; e : place laissée autour ; tourne : essaie aussi à la verticale. */
+  const CULTIVES = ["planche", "bac", "bacrect"], MURS = ["maison", "cabanon"], FRUITS = ["petitfruit", "vigne"];
+  const LOGIQUE = {
+    planche: { pres: [[["planche"], 60, 3], [CULTIVES, 60, 2], [["serre", "robinet", "eau", "puits"], 150, 0.4]], loin: [[["arbre", "haie"], 200, 2], [["maison"], 150, 0.6]], e: 60 },
+    bacrect: { pres: [[["bac", "bacrect"], 60, 3], [CULTIVES, 60, 2], [["terrasse", "robinet", "eau", "puits"], 150, 0.4]], loin: [[["arbre", "haie"], 200, 2], [["maison"], 150, 0.6]], e: 60 },
+    arbre: { loin: [[["arbre"], 250, 1.5], [CULTIVES, 400, 2], [["serre"], 400, 2], [MURS, 400, 1.5], [["mare", "puits"], 300, 0.8]], bord: 0.25, air: true, e: 40 },
+    arbuste: { pres: [[["arbuste"], 60, 0.8], [["terrasse", "maison"], 100, 0.6]], loin: [[CULTIVES, 150, 1.5]], bord: 0.6, e: 30 },
+    petitfruit: { pres: [[["petitfruit"], 70, 2], [[...CULTIVES, "vigne"], 100, 1]], loin: [[["arbre"], 100, 1.5]], bord: 0.5, e: 60, tourne: true },
+    vigne: { pres: [[["vigne"], 120, 2], [["petitfruit"], 100, 0.8]], loin: [[["arbre"], 150, 1.5], [CULTIVES, 100, 0.5]], bord: 1, e: 50, tourne: true },
+    maison: { bord: 0.6, coin: 0.5, air: true, e: 60 }, cabanon: { pres: [[CULTIVES, 250, 0.4]], coin: 1, e: 40, tourne: true },
+    terrasse: { pres: [[["maison"], 0, 5]], e: 0, tourne: true }, allee: { pres: [[["maison", "terrasse", "allee"], 0, 2], [CULTIVES, 30, 2]], e: 0, tourne: true },
+    serre: { pres: [[CULTIVES, 100, 1.5], [["eau", "robinet", "puits"], 150, 0.3]], loin: [[["arbre", "haie"], 300, 2]], e: 60, tourne: true },
+    haie: { bord: 6, loin: [[CULTIVES, 200, 0.5]], e: 0, tourne: true }, cloture: { bord: 8, e: 0, tourne: true },
+    compost: { pres: [[CULTIVES, 200, 0.6], [["compost"], 10, 3]], loin: [[["maison", "terrasse"], 500, 1]], coin: 0.8, e: 30 },
+    eau: { pres: [[MURS, 10, 4], [CULTIVES, 200, 0.5]], e: 5 }, puits: { pres: [[CULTIVES, 150, 1]], loin: [[["arbre", "maison"], 200, 0.8]], e: 60 },
+    mare: { loin: [[["arbre"], 300, 1], [["maison"], 300, 0.6], [CULTIVES, 150, 0.6]], air: true, e: 60 },
+    robinet: { pres: [[MURS, 0, 5], [CULTIVES, 60, 1]], e: 0 }, elec: { pres: [[MURS, 0, 5], [["terrasse"], 60, 0.6]], e: 0 },
+    banc: { pres: [[["terrasse", "arbre", "mare"], 30, 2], [["maison"], 60, 1]], e: 20, tourne: true }, autre: { e: 40 },
+  };
+  LOGIQUE.bac = LOGIQUE.bacrect;
+  function placeLogique(o) {
+    const t = S().terrain, R = LOGIQUE[type(o)] || LOGIQUE.autre, A = tous().filter((x) => x !== o && Number.isFinite(x.x)).map((x) => ({ ...cadre(x), t: type(x), o: x, colle: ["allee", "terrasse"].includes(type(x)) }));
+    const voisin = o.cols && !o.rond && A.filter((a) => a.o.cols && !a.o.rond && (a.o.rot || 0) % 90 === 0).pop()?.o, rots = voisin ? [(voisin.rot || 0) % 180] : R.tourne ? [0, 90] : [0];
+    const pas = Math.max(10, Math.ceil(Math.max(t.l, t.w) / 90 / 5) * 5), cible = R.pres ? R.pres.map(([T, d, k]) => [A.filter((a) => T.includes(a.t)), d, k]).filter(([l]) => l.length) : [];
+    for (const e of [...new Set([R.e, Math.min(9, R.e), -1])]) { // -1 : jardin plein, on recouvre le moins possible
+      let m = Infinity, pris = null;
+      for (const rot of rots) {
+        const L = rot % 180 ? larg(o) : long(o), W = rot % 180 ? long(o) : larg(o); if (L > t.l + 0.5 || W > t.w + 0.5) continue;
+        const serie = (max, a, b, taille) => { const s = new Set([0, max]); for (let v = 0; v <= max; v += pas) s.add(v); for (const [l, d] of cible) for (const c of l) for (const v of [c[a], c[b] - taille, c[b] + Math.max(d, c.colle ? 0 : e, 0), c[a] - taille - Math.max(d, c.colle ? 0 : e, 0)]) if (v >= 0 && v <= max) s.add(v); return [...s]; };
+        for (const x of serie(Math.max(0, t.l - L), "x1", "x2", L)) for (const y of serie(Math.max(0, t.w - W), "y1", "y2", W)) {
+          if (e >= 0 && !A.every((a) => { const j = a.colle ? 0 : e; return x + L + j <= a.x1 + 0.01 || x - j >= a.x2 - 0.01 || y + W + j <= a.y1 + 0.01 || y - j >= a.y2 - 0.01; })) continue;
+          const D = (a) => Math.hypot(Math.max(0, x - a.x2, a.x1 - x - L), Math.max(0, y - a.y2, a.y1 - y - W)), bx = Math.min(x, t.l - x - L), by = Math.min(y, t.w - y - W);
+          let s = 0.02 * Math.hypot(x + L / 2 - t.l / 2, y + W / 2 - t.w / 2);
+          if (e < 0) for (const a of A) s += (a.colle ? 0.05 : 0.2) * Math.max(0, Math.min(x + L, a.x2) - Math.max(x, a.x1)) * Math.max(0, Math.min(y + W, a.y2) - Math.max(y, a.y1));
+          for (const [l, d, k] of cible) { let n = Infinity, q = null; for (const a of l) { const v = Math.abs(D(a) - d); if (v < n) { n = v; q = a; } } s += k * n + 0.15 * k * Math.min(Math.abs(x - q.x1), Math.abs(y - q.y1), Math.abs(x + L - q.x2), Math.abs(y + W - q.y2)); } // aligné sur son voisin
+          for (const [T, d, k] of R.loin || []) for (const a of A) if (T.includes(a.t)) s += k * Math.max(0, d - D(a));
+          if (R.bord) s += R.bord * (rots.length > 1 ? (rot % 180 ? bx : by) : Math.min(bx, by)); if (R.coin) s += R.coin * (bx + by);
+          if (R.air) s -= 0.5 * Math.min(600, ...A.map(D), 600);
+          if (s < m) { m = s; pris = [x + L / 2, y + W / 2, rot]; }
+        }
+      }
+      if (pris) { [o.x, o.y, o.rot] = pris; return true; }
+    }
+    return false;
   }
   // Comment on peut appeler chaque élément posé, pour la voix.
   const APPELS = { maison: ["maison", "mur"], cabanon: ["cabanon", "cabane", "abri de jardin", "abri"], serre: ["serre"], allee: ["allee", "chemin"], terrasse: ["terrasse"], arbre: ["arbre"], haie: ["haie"], mare: ["mare", "bassin", "etang"], puits: ["puits"], robinet: ["robinet", "point d'eau", "eau"], elec: ["prise", "prise electrique", "point electrique", "electricite"], banc: ["banc"], vigne: ["vigne"], arbuste: ["arbuste"], compost: ["compost", "composteur"], eau: ["cuve", "recuperateur", "recuperateur d'eau", "citerne"] };
@@ -392,9 +439,27 @@ function creerJardin(app) {
     g.fillStyle = "rgba(20,35,15,.3)"; g.beginPath(); g.arc(1.2, 1.8, 13, 0, 7); g.fill();
     g.fillStyle = "#fff"; g.beginPath(); g.arc(0, 0, 13, 0, 7); g.fill(); g.fillStyle = fond; g.beginPath(); g.arc(0, 0, 11.3, 0, 7); g.fill(); g.fillStyle = "#fff"; signe(g);
   }
+  // Voile, tunnel ou filet par-dessus les légumes, qu'on devine toujours dessous.
+  function proteges(g, o) {
+    const l = long(o), w = larg(o);
+    for (const { t } of o.protec || []) {
+      g.save(); g.beginPath(); if (o.rond) g.arc(0, 0, l / 2 + 3, 0, 7); else g.rect(-l / 2 - 5, -w / 2 - 5, l + 10, w + 10); g.clip();
+      const court = l >= w, L = Math.max(l, w) + 10, W = Math.min(l, w) + 10; if (!court) g.rotate(Math.PI / 2);
+      if (t === "filet") { g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(-L / 2, -W / 2, L, W); g.strokeStyle = "rgba(255,255,255,.6)"; g.lineWidth = 0.9; g.beginPath(); for (let x = -L / 2; x <= L / 2; x += 7) { g.moveTo(x, -W / 2); g.lineTo(x, W / 2); } for (let y = -W / 2; y <= W / 2; y += 7) { g.moveTo(-L / 2, y); g.lineTo(L / 2, y); } g.stroke(); }
+      else if (t === "tunnel") {
+        const d = g.createLinearGradient(0, -W / 2, 0, W / 2); d.addColorStop(0, "rgba(205,228,238,.6)"); d.addColorStop(0.4, "rgba(255,255,255,.22)"); d.addColorStop(0.55, "rgba(255,255,255,.4)"); d.addColorStop(1, "rgba(170,200,212,.62)"); g.fillStyle = d; g.fillRect(-L / 2, -W / 2, L, W);
+        const n = Math.max(2, Math.round(L / 80)); g.strokeStyle = "rgba(255,255,255,.95)"; g.lineWidth = 3; g.beginPath(); for (let i = 0; i <= n; i++) { const x = -L / 2 + 4 + ((L - 8) * i) / n; g.moveTo(x, -W / 2); g.lineTo(x, W / 2); } g.stroke();
+      } else {
+        g.fillStyle = t === "hiver" ? "rgba(250,251,248,.62)" : "rgba(252,253,250,.4)"; g.fillRect(-L / 2, -W / 2, L, W); g.strokeStyle = "rgba(150,160,155,.35)"; g.lineWidth = 2; g.beginPath();
+        for (let x = -L / 2 + 25; x < L / 2; x += 45) { g.moveTo(x, -W / 2); g.quadraticCurveTo(x + 10, 0, x - 4, W / 2); } g.stroke();
+        g.fillStyle = "#8d8a80"; for (let x = -L / 2 + 8; x < L / 2; x += 60) for (const y of [-W / 2 + 5, W / 2 - 5]) { g.beginPath(); g.arc(x, y, 3.4, 0, 7); g.fill(); } // cailloux qui tiennent le voile
+      }
+      g.restore();
+    }
+  }
   const PEINDRE = {
     allee: sol, terrasse: sol, maison: toit, cabanon: toit,
-    bac(g, o) { ombre(g, o, 12, true); const i = imagePlanche(o); g.drawImage(i, -long(o) / 2 - BORD, -long(o) / 2 - BORD, long(o) + 2 * BORD, long(o) + 2 * BORD); },
+    bac(g, o) { ombre(g, o, 12, true); const i = imagePlanche(o); g.drawImage(i, -long(o) / 2 - BORD, -long(o) / 2 - BORD, long(o) + 2 * BORD, long(o) + 2 * BORD); proteges(g, o); },
     petitfruit(g, o) { g.drawImage(...massif(o)); },
     mare(g, o) {
       const l = o.l, w = o.w, r = hasard(graine(o.id)), B = Math.min(18, Math.min(l, w) * 0.12), nat = o.aspect !== "bassin";
@@ -422,7 +487,7 @@ function creerJardin(app) {
       for (let i = 0; i <= n; i++) { const x = -l / 2 + 4 + ((l - 8) * i) / n; g.fillStyle = "rgba(0,0,0,.3)"; g.beginPath(); g.arc(x + 2, 3, 5, 0, 7); g.fill(); g.fillStyle = "#b08a5c"; g.beginPath(); g.arc(x, 0, 5, 0, 7); g.fill(); }
     },
     bacrect(g, o) { PEINDRE.planche(g, o); },
-    planche(g, o) { if (o.bac) ombre(g, o, 8 + Math.min(80, o.prof || 30) * 0.15); const i = imagePlanche(o); g.drawImage(i, -long(o) / 2 - BORD, -larg(o) / 2 - BORD, long(o) + 2 * BORD, larg(o) + 2 * BORD); },
+    planche(g, o) { if (o.bac) ombre(g, o, 8 + Math.min(80, o.prof || 30) * 0.15); const i = imagePlanche(o); g.drawImage(i, -long(o) / 2 - BORD, -larg(o) / 2 - BORD, long(o) + 2 * BORD, larg(o) + 2 * BORD); proteges(g, o); },
     serre(g, o) { ombre(g, o, 16); g.fillStyle = M.chemin(); g.fillRect(-o.l / 2, -o.w / 2, o.l, o.w); g.fillStyle = "rgba(235,240,225,.35)"; g.fillRect(-o.l / 2, -o.w / 2, o.l, o.w); },
     vitres(g, o) {
       const l = o.l, w = o.w, d = g.createLinearGradient(-l / 2, -w / 2, l / 2, w / 2);
@@ -560,10 +625,10 @@ function creerJardin(app) {
       const P = coins(sel).map((p) => ecran(...p));
       for (const [c, e] of [["rgba(20,40,20,.55)", 5], ["#fff", 2.5]]) { ctx.strokeStyle = c; ctx.lineWidth = e; ctx.beginPath(); if (T(sel).rond) ctx.arc(...ecran(sel.x, sel.y), ((T(sel).point ? taillePoint(sel) : long(sel)) / 2) * vue.k + (T(sel).point ? 4 : 0), 0, 7); else { P.forEach((p) => ctx.lineTo(...p)); ctx.closePath(); } if (sel === attente) ctx.setLineDash([9, 6]); ctx.stroke(); ctx.setLineDash([]); }
       if (!T(sel).point) { const [hx, hy] = poignee(sel); ctx.fillStyle = "#fff"; ctx.strokeStyle = "#1f4d2b"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(hx, hy, 9, 0, 7); ctx.fill(); ctx.stroke(); }
-      const yh = Math.min(...P.map((p) => p[1])), [xc, yc] = ecran(sel.x, sel.y); pastille(T(sel).point ? T(sel).nom : mesures(sel), xc, yh - 16 > 60 ? yh - 16 : yc, "#1f4d2b", "#fff");
+      const yh = Math.min(...P.map((p) => p[1])), [xc, yc] = ecran(sel.x, sel.y); pastille(T(sel).point ? T(sel).nom : `${mesures(sel)} · ${m2(surface(sel))}`, xc, yh - 16 > 60 ? yh - 16 : yc, "#1f4d2b", "#fff");
     }
     for (const [, , d, a, b] of passages()) { trait(a, b, "#d9472b", 3); if (vue.k > 0.18) { const [x, y] = ecran((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pastille(mt(d), x, y, "#d9472b", "#fff"); } }
-    echelle();
+    dessinerMetre(); echelle();
   }
   const distanceOuverte = (arbre, o) => { const c = cadre(o); return Math.hypot(Math.max(c.x1 - arbre.x, 0, arbre.x - c.x2), Math.max(c.y1 - arbre.y, 0, arbre.y - c.y2)) < arbre.l / 2; };
   // La poignée s'écarte des petits éléments : au milieu, le doigt doit déplacer, pas agrandir.
@@ -576,6 +641,50 @@ function creerJardin(app) {
     const pas = [50, 100, 200, 500, 1000, 2000, 5000].find((p) => p * vue.k >= 36) || 5000, w = pas * vue.k, v = visible(), y = LH - v.bas - 6, x = v.gauche + 12;
     for (const [c, e] of [["rgba(25,45,20,.7)", 5], ["#fff", 2.5]]) { ctx.strokeStyle = c; ctx.lineWidth = e; ctx.beginPath(); ctx.moveTo(x, y - 6); ctx.lineTo(x, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y - 6); ctx.stroke(); }
     ctx.font = '600 12px "Outfit", system-ui, sans-serif'; ctx.textAlign = "center"; ctx.strokeStyle = "rgba(25,45,20,.7)"; ctx.lineWidth = 3; ctx.strokeText(mt(pas), x + w / 2, y - 10); ctx.fillStyle = "#fff"; ctx.fillText(mt(pas), x + w / 2, y - 10);
+  }
+
+  /* ---------- Mètre : 2 points pour une distance, 3 ou plus pour une surface ---------- */
+  let metre = null; // [[x, y] en cm] pendant la mesure ; rien n'est gardé
+  const m2 = (cm2) => (cm2 / 10000).toLocaleString("fr-FR", { maximumFractionDigits: cm2 < 1e6 ? 2 : 1 }) + " m²";
+  const surface = (o) => (T(o).rond ? (Math.PI * long(o) ** 2) / 4 : long(o) * larg(o));
+  const airePoly = (P) => Math.abs(P.reduce((s, p, i) => { const q = P[(i + 1) % P.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+  const longueur = (P, ferme) => P.reduce((s, p, i) => { const q = P[i + 1] || (ferme && P[0]); return q ? s + Math.hypot(q[0] - p[0], q[1] - p[1]) : s; }, 0);
+  function croise(P) { // deux côtés qui se coupent : la surface n'aurait pas de sens
+    const c = (a, b, d) => (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]), n = P.length;
+    for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) { if (!i && j === n - 1) continue; const [a, b, d, e] = [P[i], P[i + 1], P[j], P[(j + 1) % n]]; if (c(a, b, d) * c(a, b, e) < 0 && c(d, e, a) * c(d, e, b) < 0) return true; }
+    return false;
+  }
+  // Le point se colle au coin ou au bord le plus proche, pour mesurer juste avec un doigt.
+  function coller(px, py) {
+    const t = S().terrain, seuil = 14 / vue.k; let [x, y] = monde(px, py); x = Math.max(0, Math.min(t.l, x)); y = Math.max(0, Math.min(t.w, y));
+    const F = [[[0, 0], [t.l, 0], [t.l, t.w], [0, t.w]], ...tous().filter((o) => !T(o).rond).map(coins)]; let m = seuil, r = null;
+    for (const f of F) for (const [a, b] of f) { const d = Math.hypot(a - x, b - y); if (d < m) { m = d; r = [a, b]; } }
+    if (r) return r;
+    for (const f of F) f.forEach((s, i) => { const q = f[(i + 1) % 4], dx = q[0] - s[0], dy = q[1] - s[1], k = Math.max(0, Math.min(1, ((x - s[0]) * dx + (y - s[1]) * dy) / (dx * dx + dy * dy || 1))), a = s[0] + k * dx, b = s[1] + k * dy, d = Math.hypot(a - x, b - y); if (d < m) { m = d; r = [a, b]; } });
+    for (const o of tous()) if (T(o).rond && !T(o).point) { const dx = x - o.x, dy = y - o.y, n = Math.hypot(dx, dy) || 1, d = Math.abs(n - long(o) / 2); if (d < m) { m = d; r = [o.x + (dx / n) * (long(o) / 2), o.y + (dy / n) * (long(o) / 2)]; } }
+    return r || [Math.round(x), Math.round(y)];
+  }
+  function sortirMetre(oui) { if (oui && choisi) choisir(null); metre = oui ? [] : null; $("#planMetre").setAttribute("aria-pressed", !!oui); rendrePanneau(); dessinerBientot(); }
+  function dessinerMetre() {
+    if (!metre?.length) return;
+    const P = metre.map((p) => ecran(...p)), F = P.length > 2;
+    if (F) { ctx.fillStyle = "rgba(255,216,77,.3)"; ctx.beginPath(); P.forEach((p) => ctx.lineTo(...p)); ctx.closePath(); ctx.fill(); }
+    for (const [c, e] of [["rgba(40,35,0,.6)", 5], ["#ffd84d", 2.5]]) { ctx.strokeStyle = c; ctx.lineWidth = e; ctx.beginPath(); P.forEach((p) => ctx.lineTo(...p)); if (F) ctx.closePath(); ctx.stroke(); }
+    for (const [x, y] of P) { ctx.fillStyle = "#fff"; ctx.strokeStyle = "#7a5c00"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fill(); ctx.stroke(); }
+    metre.forEach((p, i) => { const j = i + 1 < metre.length ? i + 1 : F ? 0 : -1; if (j < 0) return; const q = metre[j], a = P[i], b = P[j]; if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 40) pastille(mt(Math.hypot(p[0] - q[0], p[1] - q[1])), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, "#ffd84d", "#3d3000"); });
+  }
+  // Surfaces du jardin ; « libre » : ce qui n'est recouvert par rien (sous les arbres, c'est encore libre).
+  function surfaces() {
+    const t = S().terrain, O = tous(), s = (...q) => O.filter((o) => q.includes(type(o))).reduce((a, o) => a + surface(o), 0), plein = O.filter((o) => !["arbre", "robinet", "elec"].includes(type(o)));
+    const pas = Math.max(10, Math.sqrt((t.l * t.w) / 12000)); let n = 0, libre = 0; for (let x = pas / 2; x < t.l; x += pas) for (let y = pas / 2; y < t.w; y += pas) { n++; if (!plein.some((o) => contient(o, x, y))) libre++; }
+    return [["Terrain", t.l * t.w], ["Planches", s("planche")], ["Bacs", s("bac", "bacrect")], ["Serres", s("serre")], ["Maison, cabanon", s("maison", "cabanon")], ["Terrasse, allées", s("terrasse", "allee")], ["Reste libre, environ", Math.round(((libre / (n || 1)) * t.l * t.w) / 10000) * 10000]].filter(([, v]) => v > 0);
+  }
+  function panneauMetre() {
+    const n = metre.length, x = n > 2 && croise(metre);
+    return `<div class="ligne-nom"><b class="metre-titre">Mètre</b><button type="button" class="fermer" data-act="fermer" aria-label="Ranger le mètre">✕</button></div>
+      ${n < 2 ? `<p class="mot">${n ? "Touchez un deuxième point." : "Touchez deux points du plan pour mesurer une distance, trois ou plus pour une surface."}</p>` : `<p class="metre-res">${n > 2 ? (x ? "<b>Les traits se croisent</b><small>Déplacez un point pour avoir la surface.</small>" : `<b>${m2(airePoly(metre))}</b><small>tour : ${mt(longueur(metre, true))}</small>`) : `<b>${mt(longueur(metre))}</b><small>Ajoutez un point pour une surface.</small>`}</p>`}
+      ${n ? '<div class="actes"><button type="button" class="btn" data-act="moins">Retour</button><button type="button" class="btn" data-act="zero">Recommencer</button></div>' : ""}
+      <details class="surfaces"${n || !grand.matches ? "" : " open"}><summary>Surfaces du jardin</summary><dl>${surfaces().map(([k, v]) => `<div><dt>${k}</dt><dd>${m2(v)}</dd></div>`).join("")}</dl></details>`;
   }
 
   /* ---------- Gestes ---------- */
@@ -599,6 +708,7 @@ function creerJardin(app) {
     pince = null;
     if (doigts.size === 2) { annulerGeste(); const [a, b] = [...doigts.values()]; pince = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; return; }
     if (doigts.size !== 1) return;
+    if (metre) { const [px, py] = [...doigts.values()][0]; let i = -1, m = 24; metre.forEach((p, j) => { const q = ecran(...p), d = Math.hypot(q[0] - px, q[1] - py); if (d < m) { m = d; i = j; } }); geste = { mode: i < 0 ? "vue" : "point", i, avant: metre[i], px, py, bouge: false, vx: vue.x, vy: vue.y }; return; }
     const [px, py] = [...doigts.values()][0], o = choisi && trouver(choisi), h = o && poignee(o), [x, y] = monde(px, py);
     const mode = o && !T(o).point && Math.hypot(h[0] - px, h[1] - py) < 20 ? "taille" : o && contient(o, x, y, 14 / vue.k) ? "bouge" : "vue";
     geste = { mode, px, py, bouge: false, vx: vue.x, vy: vue.y, o, x0: o?.x, y0: o?.y, l0: o && long(o), w0: o && larg(o) };
@@ -623,8 +733,9 @@ function creerJardin(app) {
     const g = geste; if (!g) return;
     const [px, py] = pos(e), dx = px - g.px, dy = py - g.py;
     g.fx = px; g.fy = py;
-    if (!g.bouge) { if (Math.hypot(dx, dy) < 6) return; g.bouge = true; if (choisi) panneau.classList.add("discret"); if (g.mode !== "vue") changer(g.o); if (g.mode === "bouge") requestAnimationFrame(() => suivreBord(g)); }
+    if (!g.bouge) { if (Math.hypot(dx, dy) < 6) return; g.bouge = true; if (choisi) panneau.classList.add("discret"); if (g.mode !== "vue" && g.mode !== "point") changer(g.o); if (g.mode === "bouge") requestAnimationFrame(() => suivreBord(g)); }
     if (g.mode === "vue") { vue.x = g.vx - dx / vue.k; vue.y = g.vy - dy / vue.k; borner(); }
+    if (g.mode === "point") metre[g.i] = coller(px, py);
     if (g.mode === "bouge") glisser(g);
     if (g.mode === "taille") etirer(g, dx / vue.k, dy / vue.k);
     dessinerBientot();
@@ -648,6 +759,10 @@ function creerJardin(app) {
     }
     const g = geste; geste = null; guides = [];
     if (!g) return;
+    if (g.mode === "point" || metre) {
+      if (!annule && !g.bouge && g.mode === "vue" && metre.length < 60) metre.push(coller(g.px, g.py));
+      rendrePanneau(); dessinerBientot(); return;
+    }
     if (!g.bouge) { 
       if (annule) return;
       if (attente) { [attente.x, attente.y] = monde(g.px, g.py); aimanter(attente); guides = []; fini(attente); } // toucher ailleurs : l'aperçu y va
@@ -661,10 +776,12 @@ function creerJardin(app) {
   // Un deuxième doigt arrive : on voulait zoomer, l'élément revient où il était.
   function annulerGeste() {
     const g = geste; geste = null; guides = []; panneau.classList.remove("discret");
+    if (g?.mode === "point") { if (g.bouge && metre) metre[g.i] = g.avant; return; }
     if (g?.bouge && g.mode !== "vue") { g.o.x = g.x0; g.o.y = g.y0; donnerTaille(g.o, g.l0, g.w0); if (g.o !== attente) app.finMemo(); }
   }
   toile.addEventListener("wheel", (e) => { if (!S().terrain) return; e.preventDefault(); zoomer(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016)), ...pos(e)); }, { passive: false });
   toile.addEventListener("keydown", (e) => {
+    if (metre && e.key === "Escape") return sortirMetre(false);
     const o = choisi && trouver(choisi); if (!o) return;
     const d = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
     if (d) { e.preventDefault(); changer(o); o.x += d[0]; o.y += d[1]; dansTerrain(o); fini(o); }
@@ -719,9 +836,13 @@ function creerJardin(app) {
   }
   const esc = app.esc;
   function rendrePanneau() {
+    if (metre) {
+      const c = "metre" + JSON.stringify(metre) + JSON.stringify(tous().map((o) => [type(o), long(o), larg(o), o.x, o.y])); if (panneau.dataset.cle === c) return;
+      panneau.dataset.cle = c; panneau.classList.remove("apercu", "deplie"); panneau.classList.add("ouvert"); panneau.innerHTML = panneauMetre(); return;
+    }
     const o = choisi && trouver(choisi); if (choisi && !o) choisi = null;
     panneau.classList.toggle("apercu", !!attente);
-    const cle = o ? (o === attente ? "a" : "o") + o.id + JSON.stringify([long(o), larg(o), o.rot, o.aspect, o.nom, o.abri, o.note, o.prof, o.bac, o.cols ? app.manque(o) : ""]) : "liste";
+    const cle = o ? (o === attente ? "a" : "o") + o.id + JSON.stringify([long(o), larg(o), o.rot, o.aspect, o.nom, o.abri, o.note, o.prof, o.bac, o.cols ? app.manque(o) : "", o.cols ? app.aProteger(o) : 0]) : "liste";
     if (panneau.dataset.cle === cle) return;
     const defile = panneau.querySelector(".aspects")?.scrollLeft || 0; // la liste des espèces reste où elle était
     panneau.dataset.cle = cle; panneau.classList.toggle("ouvert", !!o); panneau.classList.remove("deplie");
@@ -732,8 +853,8 @@ function creerJardin(app) {
     const t = type(o), v = (n) => +(n / 100).toFixed(2), pas = o.cols ? 0.25 : 0.1;
     const champ = (q, n, txt) => `<label><span>${txt}</span><input type="number" inputmode="decimal" data-champ="${q}" min="0.05" max="100" step="any" value="${v(n)}" aria-label="${txt} en mètres"></label>`;
     panneau.innerHTML = `${o === attente ? '<p class="mot"><b>Aperçu :</b> glissez-le à sa place.</p>' : ""}
-      <div class="ligne-nom"><input class="nom" data-champ="nom" value="${esc(o.nom || "")}" placeholder="${ESPECES[o.aspect]?.re || ESPECES[o.aspect]?.fl ? espece(o) + " : quelle variété ?" : T(o).nom}" maxlength="40" aria-label="Nom">${o === attente ? "" : `<button type="button" class="btn-note" data-act="note">${o.note ? "Voir la note" : "+ Note"}</button>${o.cols ? '<button type="button" class="btn-note btn-terre" data-act="sol">Sol</button>' : ""}`}<button type="button" class="fermer" data-act="fermer" aria-label="Fermer">✕</button></div>
-      ${T(o).point ? "" : `<div class="mesures">${T(o).rond ? champ("l", long(o), t === "arbre" ? "Largeur" : "Diamètre") : champ("l", long(o), "Longueur") + champ("w", larg(o), t === "cloture" ? "Épaisseur" : "Largeur")}<em>m</em>${o.cols && estBac(o) ? `<label class="prof"><span>Profond. (cm)</span><input type="number" inputmode="numeric" data-champ="prof" min="5" max="200" value="${o.prof || ""}" placeholder="?" aria-label="Profondeur du bac en centimètres"></label>` : ""}
+      <div class="ligne-nom"><input class="nom" data-champ="nom" value="${esc(o.nom || "")}" placeholder="${ESPECES[o.aspect]?.re || ESPECES[o.aspect]?.fl ? espece(o) + " : quelle variété ?" : T(o).nom}" maxlength="40" aria-label="Nom">${o === attente ? "" : `<button type="button" class="btn-note" data-act="note">${o.note ? "Voir la note" : "+ Note"}</button>${o.cols ? '<button type="button" class="btn-note btn-terre" data-act="sol">Sol</button>' + `<button type="button" class="btn-note btn-pro${app.aProteger(o) ? " signal" : ""}" data-act="proteger">Protéger</button>` : ""}`}<button type="button" class="fermer" data-act="fermer" aria-label="Fermer">✕</button></div>
+      ${T(o).point ? "" : `<div class="mesures">${T(o).rond ? champ("l", long(o), t === "arbre" ? "Largeur" : "Diamètre") : champ("l", long(o), "Longueur") + champ("w", larg(o), t === "cloture" ? "Épaisseur" : "Largeur")}<em>m</em>${o.cols && estBac(o) ? `<label class="prof"><span>Prof. cm</span><input type="number" inputmode="numeric" data-champ="prof" min="5" max="200" value="${o.prof || ""}" placeholder="?" aria-label="Profondeur du bac en centimètres"></label>` : ""}
         ${T(o).rond ? "" : `<button type="button" data-act="tourne15" aria-label="Tourner un peu">↻ 15°</button><button type="button" data-act="tourne90" aria-label="Tourner d'un quart de tour">↻ 90°</button>`}</div>`}
       ${T(o).aspects ? `<div class="aspects">${T(o).aspects.map((a) => `<button type="button" data-aspect="${a}" class="${a === o.aspect ? "sel" : ""}" aria-pressed="${a === o.aspect}"><img src="${vignette(t, a)}" alt="">${ASPECTS_JARDIN[a]}</button>`).join("")}</div>` : ""}
       ${ESPECES[o.aspect]?.re ? `<p class="mot recolte">Récolte : ${ESPECES[o.aspect].re}</p>` : ESPECES[o.aspect]?.fl ? `<p class="mot recolte">Floraison : ${ESPECES[o.aspect].fl}</p>` : ""}
@@ -742,7 +863,7 @@ function creerJardin(app) {
     const A = panneau.querySelector(".aspects"); if (A) A.scrollLeft = defile;
   }
   const tailleAdulte = (o) => { const E = ESPECES[o.aspect]; if (E) { o.l = Math.min(E.d || E.l, S().terrain.l); o.w = E.d ? o.l : Math.min(E.w, S().terrain.w); } };
-  function choisir(o) { if (attente && o !== attente) { attente = null; app.majAnnuler(); avis(); } choisi = o ? o.id : null; rendrePanneau(); if (o) montrer(o); dessinerBientot(); }
+  function choisir(o) { if (metre && o) { metre = null; $("#planMetre").setAttribute("aria-pressed", false); } if (attente && o !== attente) { attente = null; app.majAnnuler(); avis(); } choisi = o ? o.id : null; rendrePanneau(); if (o) montrer(o); dessinerBientot(); }
   async function supprimer(o) {
     if (o.cols && Object.keys(o.cases).length && !(await app.demander(`Supprimer « ${o.nom} » et ses légumes ?`))) return;
     app.memo(); const s = S(); s.planches = s.planches.filter((x) => x.id !== o.id); s.objets = s.objets.filter((x) => x.id !== o.id); choisi = null; majSerres(); app.rendre();
@@ -753,6 +874,7 @@ function creerJardin(app) {
     majSerres(); app.rendre(); choisir(null); app.info(`Ajouté : ${(o.nom || T(o).nom)} ✔`);
   }
   function essayer(o) { attente = o; app.majAnnuler(); choisir(o); avis(); const c = cadre(o), v = visible(); if ((c.y2 - c.y1) * vue.k > LH - v.haut - v.bas) toutVoir(); } // trop grand pour la vue : on recule
+  let auto = ""; // place choisie par l'appli, tant qu'on n'a pas déplacé l'élément
   function auCentre(o) {
     const v = visible(), t = S().terrain, [x, y] = monde((LW + v.gauche) / 2, (v.haut + LH - v.bas) / 2);
     o.x = Math.max(0, Math.min(t.l, x)); o.y = Math.max(0, Math.min(t.w, y));
@@ -765,12 +887,13 @@ function creerJardin(app) {
     if (b.dataset.ajout) {
       const t = b.dataset.ajout, D = TYPES_JARDIN[t]; if ((s.objets || []).length >= 200) return app.info("200 éléments au maximum.");
       let o;
-      if (t === "planche" || t === "bac" || t === "bacrect") { o = app.nouvellePlanche(t === "bac", t === "bacrect"); placer(o); }
-      else { o = { id: app.uid(), type: t, rot: 0, l: Math.min(D.l, s.terrain.l), w: Math.min(D.w, s.terrain.w), aspect: D.aspects?.[0] }; if (D.rond) o.w = o.l; tailleAdulte(o); auCentre(o); }
-      essayer(o); return;
+      if (t === "planche" || t === "bac" || t === "bacrect") { o = app.nouvellePlanche(t === "bac", t === "bacrect"); if (!placeLogique(o)) placer(o); }
+      else { o = { id: app.uid(), type: t, rot: 0, l: Math.min(D.l, s.terrain.l), w: Math.min(D.w, s.terrain.w), aspect: D.aspects?.[0] }; if (D.rond) o.w = o.l; tailleAdulte(o); if (!placeLogique(o)) auCentre(o); }
+      auto = [o.x, o.y].join(); essayer(o); return;
     }
+    if (metre) { const a = b.dataset.act; if (a === "fermer") sortirMetre(false); if (a === "moins") metre.pop(); if (a === "zero") metre = []; if (a !== "fermer") { rendrePanneau(); dessinerBientot(); } return; }
     const o = choisi && trouver(choisi); if (!o) return;
-    if (b.dataset.aspect) { changer(o); o.aspect = b.dataset.aspect; if (o === attente) tailleAdulte(o); fini(o); return; }
+    if (b.dataset.aspect) { changer(o); o.aspect = b.dataset.aspect; if (o === attente) { tailleAdulte(o); if (auto === [o.x, o.y].join() && placeLogique(o)) auto = [o.x, o.y].join(); } fini(o); if (o === attente) montrer(o); return; }
     const a = b.dataset.act;
     if (a === "fermer") choisir(null);
     if (a === "poser") poser();
@@ -779,9 +902,10 @@ function creerJardin(app) {
     if (a === "tourne15" || a === "tourne90") { changer(o); o.rot = ((o.rot || 0) + (a === "tourne90" ? 90 : 15)) % 360; fini(o); }
     if (a === "note") return app.noter(o);
     if (a === "sol") return app.ouvrirSol(o);
+    if (a === "proteger") return app.proteger(o);
     if (a === "copier") {
       const n = JSON.parse(JSON.stringify(o)); n.id = app.uid(); delete n.note; if (n.sol) { n.sol.apports = []; if (!n.sol.type && !n.sol.couches.length) delete n.sol; } /* la copie garde le sol, pas ses apports datés */ if (o.cols) n.nom = app.nouvellePlanche(o.rond, o.bac).nom;
-      if (o.cols) { delete n.abri; placer(n); } else { n.x += 60; n.y += 60; dansTerrain(n); }
+      delete n.abri; delete n.protec; n.x = n.y = NaN; const rot = o.rot || 0; poserPres(n, o.id); if (n.rot !== rot && !o.cols) { n.rot = rot; dansTerrain(n); } // à côté de l'original
       essayer(n);
     }
   });
@@ -797,6 +921,7 @@ function creerJardin(app) {
     panneau.dataset.cle = ""; fini(o);
   });
   panneau.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("input")) e.target.blur(); });
+  $("#planMetre").onclick = () => sortirMetre(!metre);
   $("#zoomPlus").onclick = () => zoomer(1.5); $("#zoomMoins").onclick = () => zoomer(1 / 1.5); $("#zoomTout").onclick = toutVoir;
 
   /* ---------- Taille du terrain ---------- */
