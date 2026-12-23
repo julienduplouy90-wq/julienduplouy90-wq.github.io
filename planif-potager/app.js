@@ -434,11 +434,14 @@ function rendreCalendrier(B) {
 
 function rendreRecoltes(B) {
   const tot = B.mois.map((x) => x.reduce((a, y) => a + y.kg, 0));
-  const max = Math.max(1, ...tot), pic = tot.indexOf(Math.max(...tot));
+  const max = Math.max(...tot) || 1;
+  // Les meilleurs mois : un seul, ou plusieurs qui se suivent. Sinon on ne dit rien.
+  const top = tot.flatMap((t, i) => (t >= max * 0.95 ? [i] : [])), suite = top[top.length - 1] - top[0] === top.length - 1;
+  const quand = !suite || !B.kg ? "" : top.length === 1 ? `, surtout en ${MOIS_LONG[top[0]]}` : `, surtout de ${MOIS_LONG[top[0]]} à ${MOIS_LONG[top[top.length - 1]]}`;
   const forts = tot.filter((x) => x >= max * 0.15).length;
-  $("#resume").innerHTML = B.kg ? `Environ <b>${fmt(B.kg / Math.max(1, forts * 4.3), 1)} kg par semaine</b> pendant ${forts} mois, avec un pic en ${MOIS_LONG[pic]}.` : "Placez des légumes sur le plan pour estimer vos récoltes.";
-  $("#graph").hidden = !B.kg; // potager vide : pas de grand cadre blanc
-  $("#graph").innerHTML = tot.map((t, i) => `<div class="col"><span class="v">${t >= 0.5 ? fmt(t) : ""}</span><div class="pile">${B.mois[i].sort((a, b) => b.kg - a.kg).map((x) => `<i style="height:${(x.kg / max) * 100}%;--c:${x.l.c.c}" data-info="${x.l.c.e} ${esc(x.l.c.nom)}${x.l.serre ? " (serre)" : ""} : ${fmt(x.kg, 1)} kg"></i>`).join("")}</div><span class="m ${i === new Date().getMonth() ? "cur" : ""}"><span class="l">${MOIS[i]}</span><span class="c">${MOIS[i][0]}</span></span></div>`).join("");
+  $("#resume").innerHTML = B.kg ? `Environ <b>${fmt(B.kg / Math.max(1, forts * 4.3), 1)} kg par semaine</b> pendant ${forts} mois${quand.replace(/de (?=[ao])/, "d'")}.` : "Placez des légumes sur le plan pour estimer vos récoltes.";
+  $("#graph").hidden = $("#graphTitre").hidden = !B.kg; // potager vide : pas de grand cadre blanc
+  $("#graph").innerHTML = tot.map((t, i) => `<div class="col"><span class="v">${t >= 0.05 ? `${fmt(t, t < 9.95 ? 1 : 0)}<small>kg</small>` : ""}</span><div class="pile">${B.mois[i].sort((a, b) => b.kg - a.kg).map((x) => `<i style="height:${(x.kg / max) * 100}%;--c:${x.l.c.c}" data-info="${x.l.c.e} ${esc(x.l.c.nom)}${x.l.serre ? " (serre)" : ""} : ${fmt(x.kg, 1)} kg"></i>`).join("")}</div><span class="m ${i === new Date().getMonth() ? "cur" : ""}"><span class="l">${MOIS[i]}</span><span class="c">${MOIS[i][0]}</span></span></div>`).join("");
   const an = String(new Date().getFullYear()), reel = {};
   for (const r of S.recoltes || []) if (r.d.startsWith(an)) reel[r.c] = (reel[r.c] || 0) + r.g / 1000;
   const vus = new Set();
