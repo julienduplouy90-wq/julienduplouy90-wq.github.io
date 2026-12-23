@@ -56,7 +56,7 @@ export const FaceShort = ({ VO, plans, slug, musique, volume = 0.085, visageY = 
       )}
       {plans.map(({ C, cadre, suite }, i) => (
         <Sequence key={i} from={D[i]} durationInFrames={F(i) - D[i]} name={`Plan ${i + 1}`}>
-          {cadre === "papier" ? <Feuille d={F(i) - D[i]}>{C && <Drawn><svg width={0} height={0}><HaloDefs /></svg><C /></Drawn>}</Feuille> : C && <Drawn><svg width={0} height={0}><HaloDefs /></svg>{cadre === "haut" ? <AbsoluteFill style={{ transform: "scale(0.77)", transformOrigin: "540px 280px" }}><C /></AbsoluteFill> : <C />}</Drawn>}
+          {cadre === "papier" ? <Feuille d={F(i) - D[i]}>{C && <Drawn><svg width={0} height={0}><HaloDefs /></svg><C /></Drawn>}</Feuille> : C && <Drawn><svg width={0} height={0}><HaloDefs /></svg>{cadre === "haut" ? <AbsoluteFill style={{ transform: `translateY(${(h - 1) * (PLI + 40)}px) scale(0.77)`, transformOrigin: "540px 280px" }}><C /></AbsoluteFill> : <C />}</Drawn>}
           {i > 0 && !suite && <Sfx at={0} file="swish.wav" volume={0.16} />}
         </Sequence>
       ))}
