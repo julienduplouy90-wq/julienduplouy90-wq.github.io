@@ -48,7 +48,7 @@ Ne pas l'ajouter, même si c'est rapide à coder :
 - **Préparer le plan à la voix** (demandé par l'utilisateur le 2026-12-23, v34) : enlever, remplacer, vider, prévoir. Ne coche rien comme fait.
 - **Variétés** (demandé par l'utilisateur le 2026-12-23, v33) : facultatives, pour tous les légumes. Elles ne changent ni les dates, ni la place, ni les kilos, qui restent ceux du légume.
 - **Notes** (demandé par l'utilisateur le 2026-12-23, v32) : datées, ou attachées à un élément du plan. Texte seul, sans photo.
-- **Dire ce que j'ai fait** (demandé par l'utilisateur le 2026-12-23, v31) : récoltes, plantations et semis dictés au clavier du téléphone. Pas de bouton micro dans l'app : la reconnaissance vocale du navigateur est signalée en panne dans les apps de l'écran d'accueil iPhone. Suite possible : ajouter les éléments du jardin à la voix. Depuis la v33 : calculs dits à l'oral, poids estimés signalés comme tels, et création de planches ou bacs (pas des autres éléments).
+- **Dire ce que j'ai fait** (demandé par l'utilisateur le 2026-12-23, v31) : récoltes, plantations et semis dictés au clavier du téléphone. Sur ordinateur (v37, demandé le 2026-12-23), un bouton « Parler » utilise la reconnaissance vocale du navigateur. Pas de bouton micro dans l'app sur téléphone : la reconnaissance vocale du navigateur est signalée en panne dans les apps de l'écran d'accueil iPhone. Suite possible : ajouter les éléments du jardin à la voix. Depuis la v33 : calculs dits à l'oral, poids estimés signalés comme tels, et création de planches ou bacs (pas des autres éléments).
 
 ## Stack
 
