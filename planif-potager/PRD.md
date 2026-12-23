@@ -27,6 +27,8 @@ Ne pas l'ajouter, même si c'est rapide à coder :
 - ajout de variétés précises (on reste au niveau « tomate », « carotte », « pommier » ; la variété exacte se note dans le nom de l'élément) ;
 - application native iOS ou Android.
 
+Exception décidée par l'utilisateur (2026-12-23) : une liste d'attente pour une future version complète (`complete.js`, `attente.php`), afin de mesurer l'intérêt. Les comptes et le paiement restent hors cadre tant que le résultat n'est pas connu.
+
 ## V2 — une fois la V1 en ligne et utilisée
 
 À reprendre **une par une**, seulement si l'usage le demande :

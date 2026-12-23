@@ -4,7 +4,7 @@
 //   HOSTINGER_API_TOKEN=... node planif-potager/deploy-hostinger.mjs (ailleurs)
 // Domaine : champ "domain" de hostinger.json ("auto" = sous-domaine gratuit *.hostingersite.com, écrit dans le fichier).
 // Envoie les fichiers servis de l'app (pas les docs ni ce script), avec noindex (robots.txt + en-tête X-Robots-Tag).
-// Le déploiement par archive VIDE public_html : l'app ne garde aucune donnée sur le serveur (tout est dans le navigateur).
+// Le déploiement par archive VIDE public_html : le potager reste dans le navigateur, et la liste d'attente (attente.php) est rangée à côté de public_html.
 import { readFile, writeFile, stat } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const SERVIS = ["index.html", "style.css", "app.js", "voix.js", "sol.js", "journal.js", "protege.js", "poules.js", "eau.js", "potagers.js", "quantites.js", "ranger.js", "suite.js", "dossier.js", "jardin.js", "data.js", "varietes.js", "credits.js", "sw.js", "manifest.webmanifest", "icon.svg", "icones", "polices", "img"];
+const SERVIS = ["index.html", "style.css", "app.js", "voix.js", "sol.js", "journal.js", "protege.js", "poules.js", "eau.js", "potagers.js", "quantites.js", "ranger.js", "suite.js", "dossier.js", "complete.js", "attente.php", "jardin.js", "data.js", "varietes.js", "credits.js", "sw.js", "manifest.webmanifest", "icon.svg", "icones", "polices", "img"];
 const API = "https://developers.hostinger.com/api/hosting/v1";
 const TOKEN = process.env.HOSTINGER_API_TOKEN ?? "proxy-injected";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
