@@ -2,7 +2,8 @@
 {
 /* ---------- Réglages de base ---------- */
 const mobile = matchMedia("(max-width: 820px)");
-const CASE_M2 = 0.25; // une case = 50 × 50 cm
+const PAS = 4; // carrés par mètre : le plan est une grille de 25 cm
+const CASE_M2 = 1 / (PAS * PAS);
 const MOIS = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"];
 const MOIS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 const CLE = "planif-potager-v2";
@@ -22,17 +23,17 @@ let choix = "tomate"; // culture sélectionnée, ou "" pour la gomme
 let peint = false;
 
 function exemple() {
-  const s = { climat: "par", exemple: true, planches: [] };
-  const P = (nom, cols, rows, motif) => {
-    const p = { id: uid(), nom, cols, rows, cases: {} };
-    motif.forEach((ligne, r) => ligne.forEach((id, c) => { if (id) p.cases[r + "," + c] = id; }));
+  const s = { climat: "par", grille: 25, exemple: true, planches: [] };
+  // Chaque bloc : culture, première colonne, première ligne, longueur, largeur (en carrés de 25 cm).
+  const P = (nom, cols, blocs) => {
+    const p = { id: uid(), nom, cols, rows: 4, cases: {} };
+    for (const [id, c, r, w, h] of blocs) for (let i = r; i < r + h; i++) for (let j = c; j < c + w; j++) p.cases[i + "," + j] = id;
     s.planches.push(p);
   };
-  const x = (id, n) => Array(n).fill(id);
-  P("Planche 1", 8, 2, [[...x("tomate", 5), ...x("poivron", 3)], [...x("basilic", 3), ...x("carotte", 2), ...x("aubergine", 3)]]);
-  P("Planche 2", 8, 2, [[...x("carotte", 4), ...x("laitue", 2), ...x("betterave", 2)], [...x("oignon", 4), ...x("radis", 2), ...x("betterave", 2)]]);
-  P("Planche 3", 8, 2, [[...x("haricot", 3), ...x("courgette", 2), ...x("courge", 3)], [...x("haricot", 3), ...x("courgette", 2), ...x("courge", 3)]]);
-  P("Carré d'hiver", 4, 2, [x("poireau", 4), x("chou", 4)]);
+  P("Planche 1", 16, [["tomate", 0, 0, 12, 2], ["poivron", 12, 0, 4, 2], ["basilic", 0, 2, 6, 2], ["carotte", 6, 2, 4, 2], ["aubergine", 10, 2, 6, 2]]);
+  P("Planche 2", 16, [["carotte", 0, 0, 8, 2], ["laitue", 8, 0, 4, 2], ["betterave", 12, 0, 4, 4], ["oignon", 0, 2, 8, 2], ["radis", 8, 2, 4, 2]]);
+  P("Planche 3", 16, [["haricot", 0, 0, 6, 4], ["courgette", 6, 0, 4, 4], ["courge", 10, 0, 6, 4]]);
+  P("Carré d'hiver", 8, [["poireau", 0, 0, 8, 2], ["chou", 0, 2, 8, 2]]);
   return s;
 }
 // Remet d'équerre des données lues (navigateur ou fichier) : tout ce qui est inattendu est écarté.
@@ -40,23 +41,41 @@ function nettoyer(s) {
   if (!s || !Array.isArray(s.planches)) return null;
   const ent = (v, max) => Math.max(1, Math.min(max, Math.round(v) || 1));
   const jour = /^\d{4}-\d{2}-\d{2}$/;
+  const fin = s.grille === 25, k = fin ? 1 : 2; // avant la v24, une case faisait 50 cm
   const net = {
+    grille: 25,
     climat: ["string", "number"].includes(typeof s.climat) ? s.climat : "par",
     planches: s.planches.filter((p) => p && typeof p === "object").map((p) => ({
-      id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols, 60), rows: ent(p.rows, 20), serre: !!p.serre,
+      id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols * k, 120), rows: ent(p.rows * k, 40), serre: !!p.serre,
       // v1 : une case était un objet { p: culture }
       cases: Object.fromEntries(Object.entries(p.cases || {}).map(([k, v]) => [k, v && typeof v === "object" ? v.p : v]).filter(([k, v]) => /^\d+,\d+$/.test(k) && Object.hasOwn(CULTURE, v))),
     })),
     recoltes: (Array.isArray(s.recoltes) ? s.recoltes : []).filter((r) => r && Object.hasOwn(CULTURE, r.c) && r.g > 0 && jour.test(r.d)).map((r) => ({ id: uid(), c: r.c, g: +r.g, d: r.d })),
     faits: Object.fromEntries(Object.entries(s.faits || {}).filter(([k, v]) => jour.test(v))),
   };
+  if (!fin) net.planches.forEach(affiner);
   if (s.exemple) net.exemple = true;
   return net;
+}
+// Ancien plan en cases de 50 cm : chaque case devient quatre carrés de 25 cm. Là où des gros légumes
+// étaient trop serrés, on garde ceux qui tiennent à leur vraie taille et on libère la bande restante.
+function affiner(p) {
+  const fines = {};
+  for (const [k, id] of Object.entries(p.cases)) {
+    const [r, c] = k.split(",").map(Number);
+    for (const i of [0, 1]) for (const j of [0, 1]) fines[(2 * r + i) + "," + (2 * c + j)] = id;
+  }
+  p.cases = fines;
+  const liste = plants(p), entiers = new Set(liste.filter((t) => !t.etroit).map((t) => t.id));
+  for (const t of liste) if (t.etroit && entiers.has(t.id)) for (const k of casesDe(t)) delete p.cases[k];
 }
 function charger() {
   try {
     for (const cle of [CLE, "planif-potager-v1"]) {
-      const s = nettoyer(JSON.parse(localStorage.getItem(cle)));
+      const brut = localStorage.getItem(cle), lu = JSON.parse(brut);
+      // Copie de secours du plan d'origine avant de le convertir à la grille de 25 cm.
+      if (lu && lu.grille !== 25 && !localStorage.getItem("planif-potager-avant-v24")) localStorage.setItem("planif-potager-avant-v24", brut);
+      const s = nettoyer(lu);
       if (s) return s;
     }
   } catch { /* stockage indisponible ou illisible */ }
@@ -67,7 +86,7 @@ function sauver() {
   try { localStorage.setItem(CLE, JSON.stringify(S)); }
   catch { if (!alerteStockage) { alerteStockage = true; setTimeout(() => info("Attention : ce navigateur n'enregistre pas votre potager (navigation privée ?)."), 300); } }
 }
-const planVide = () => ({ climat: S.climat, recoltes: S.recoltes || [], faits: {}, planches: [{ id: uid(), nom: "Planche 1", cols: 8, rows: 2, cases: {} }] });
+const planVide = () => ({ climat: S.climat, grille: 25, recoltes: S.recoltes || [], faits: {}, planches: [{ id: uid(), nom: "Planche 1", cols: 16, rows: 4, cases: {} }] });
 
 /* ---------- Climats de France ----------
    dP : décalage du printemps (dernières gelées), dA : décalage de l'automne (premières gelées), en mois
@@ -86,17 +105,18 @@ const ZONES = [
 ];
 // Les anciennes versions gardaient un simple décalage chiffré.
 const zone = () => ZONES.find((z) => z.id === S.climat) || ZONES.find((z) => z.id === ({ "-0.5": "so", "0": "par", "0.5": "cont", "1": "mont" }[String(S.climat)])) || ZONES[5];
-// Légumes d'été, tués par le gel : leur récolte s'arrête aux premières gelées.
+// Légumes d'été, tués par le gel. Plantés plus tôt, ils ne mûrissent pas d'autant plus tôt (nuits fraîches),
+// et les tomates ou poivrons s'arrêtent avec le froid, un peu avant les premières gelées.
 const ETE = new Set(["tomate", "aubergine", "poivron", "courgette", "concombre", "courge", "melon", "haricot", "mais", "basilic", "capucine"]);
 // Légumes qui montent en graine ou brûlent en plein été dans le Sud.
 const FRAIS = new Set(["laitue", "epinard", "radis", "roquette", "pois"]);
 // Sous serre ou tunnel non chauffé : printemps ~1 mois plus tôt, automne ~1 mois plus tard,
 // été chaud sous la bâche (salades et radis évités en juillet-août), hiver adouci d'un cran,
-// +20 % de rendement pour les légumes d'été, plus besoin du conseil « sous abri ».
+// +40 % de rendement pour les légumes d'été, plus besoin du conseil « sous abri ».
 function zoneS(serre) {
   const z = zone();
   if (!serre) return z;
-  return { ...z, dP: z.dP - 1, dA: z.dA + 1, ete: true, hiver: z.hiver === "rude" ? "normal" : "doux", f: z.f * 1.2, abri: [] };
+  return { ...z, dP: z.dP - 1, dA: z.dA + 1, ete: true, hiver: z.hiver === "rude" ? "normal" : "doux", f: z.f * 1.4, abri: [] };
 }
 const rendement = (c, serre) => c.rdt * (ETE.has(c.id) ? zoneS(serre).f : 1);
 const abri = (c, serre) => zoneS(serre).abri.includes(c.id);
@@ -127,9 +147,9 @@ function calSeg(c, mois, action, serre) {
     if (c.id !== "fraisier") {
       if (action !== "re") { d1 = s <= 7 ? z.dP : z.dA; d2 = e <= 6 ? z.dP : z.dA; }
       else {
-        d1 = ETE.has(c.id) ? z.dP : FRAIS.has(c.id) && s >= 8 ? z.dA : s <= 9 ? z.dP : z.dA;
+        d1 = ETE.has(c.id) ? (z.dP < 0 ? Math.min(0, z.dP + 0.5) : z.dP) : FRAIS.has(c.id) && s >= 8 ? z.dA : s <= 9 ? z.dP : z.dA;
         const em = ((e - 1) % 12) + 1;
-        d2 = ETE.has(c.id) ? (em >= 9 ? z.dA : z.dP) : em >= 5 && em <= 9 ? z.dP : em >= 10 ? z.dA : { doux: 0.5, normal: 0, rude: -0.5 }[z.hiver];
+        d2 = ETE.has(c.id) ? (em >= 10 ? Math.min(z.dA, Math.max(0, z.dA - 0.75)) : em === 9 ? z.dA : z.dP) : em >= 5 && em <= 9 ? z.dP : em >= 10 ? z.dA : { doux: 0.5, normal: 0, rude: -0.5 }[z.hiver];
       }
     }
     let a = s - 1 + d1, b = Math.max(e + d2, a + 0.5);
@@ -152,8 +172,9 @@ function periode(segs) {
   if (!s.length) return "—";
   for (let i = 1; i < s.length; i++) if (s[i][0] <= s[i - 1][1] + 0.5) { s[i - 1][1] = Math.max(s[i - 1][1], s[i][1]); s.splice(i--, 1); }
   if (s.length > 1 && s[0][0] <= 0.5 && s[s.length - 1][1] >= 11.5) { const p = s.shift(); s[s.length - 1][1] = p[1] + 12; }
-  const m = (x) => MOIS_LONG[((Math.floor(x + 0.001) % 12) + 12) % 12];
-  return s.map(([a, b]) => (b - a <= 1.01 ? m(a) : `${m(a)} → ${m(Math.ceil(b - 0.001) - 1)}`)).join(", ");
+  // Un mois à peine entamé (moins d'une dizaine de jours) n'est pas annoncé.
+  const nom = (i) => MOIS_LONG[((i % 12) + 12) % 12];
+  return s.map(([a, b]) => { const d = Math.floor(a + 0.301), f = Math.max(d, Math.ceil(b - 0.301) - 1); return d === f ? nom(d) : `${nom(d)} → ${nom(f)}`; }).join(", ");
 }
 
 
@@ -162,16 +183,16 @@ function casesValides(p) {
   return Object.entries(p.cases).filter(([k, id]) => { const [r, c] = k.split(",").map(Number); return r < p.rows && c < p.cols && CULTURE[id]; });
 }
 /* ---------- Place réelle des plants ----------
-   Le plan reste enregistré case par case (50 cm). Un gros plant couvre plusieurs cases,
-   un petit légume est répété dans la case, d'après sa densité (plants au m²). */
-const parCase = (c) => c.dens * CASE_M2;
-// Cases couvertes par un seul plant : 1, 2 (concombre), 4 (courgette, melon) ou 6 (courge).
-const emprise = (c) => (parCase(c) <= 0.55 ? Math.round(1 / parCase(c)) : 1);
-const nbParCase = (c) => Math.max(1, Math.round(parCase(c)));
-// Forme du plant (en cases), pliée à la taille de la planche.
+   Le plan est enregistré carré par carré (25 cm). Un gros légume (`place`) couvre plusieurs carrés ;
+   les autres se sèment ou se repiquent par touffes de 50 × 50 cm, d'après leur densité. */
+// (Des `function`, pas des `const` : la conversion des anciens plans s'en sert dès le chargement.)
+function placeDe(c) { return c.place || [2, 2]; }
+function emprise(c) { return placeDe(c)[0] * placeDe(c)[1]; }
+const nbPlants = (c, carres) => (c.place ? 1 : Math.max(1, Math.round(c.dens * CASE_M2 * carres)));
+// Forme du plant, pliée à la taille de la planche.
 function forme(c, p) {
   const A = emprise(c);
-  let h = Math.min(A >= 4 ? 2 : 1, p.rows), w = Math.min(Math.ceil(A / h), p.cols);
+  let h = Math.min(placeDe(c)[1], p.rows), w = Math.min(Math.ceil(A / h), p.cols);
   if (w * h < A) h = Math.min(Math.ceil(A / w), p.rows);
   return [w, h];
 }
@@ -195,11 +216,15 @@ function plants(p) {
       t = [[w, h], ...essais].find(([i, j]) => libre(id, r, c, i, j));
     }
     for (let i = r; i < r + t[1]; i++) for (let j = c; j < c + t[0]; j++) vus.add(i + "," + j);
-    out.push({ id, r, c, w: t[0], h: t[1], etroit: t[0] * t[1] < A * 0.75 });
+    out.push({ id, r, c, w: t[0], h: t[1], etroit: !!cu.place && (t[0] * t[1] < A * 0.6 || (Math.min(...t) < 2 && Math.min(p.rows, p.cols) > 1)) });
   }
   return out;
 }
-const casesDe = (t) => { const l = []; for (let i = t.r; i < t.r + t.h; i++) for (let j = t.c; j < t.c + t.w; j++) l.push(i + "," + j); return l; };
+function casesDe(t) {
+  const l = [];
+  for (let i = t.r; i < t.r + t.h; i++) for (let j = t.c; j < t.c + t.w; j++) l.push(i + "," + j);
+  return l;
+}
 
 function bilan() {
   const par = {};
@@ -207,7 +232,7 @@ function bilan() {
   for (const p of S.planches) {
     total += p.rows * p.cols;
     for (const [, id] of casesValides(p)) { occ++; (par[id + (p.serre ? "|s" : "")] ||= { c: CULTURE[id], serre: !!p.serre, n: 0, plants: 0 }).n++; }
-    for (const t of plants(p)) par[t.id + (p.serre ? "|s" : "")].plants += emprise(CULTURE[t.id]) > 1 ? 1 : nbParCase(CULTURE[t.id]);
+    for (const t of plants(p)) par[t.id + (p.serre ? "|s" : "")].plants += nbPlants(CULTURE[t.id], t.w * t.h);
   }
   const lignes = Object.values(par).map((x) => {
     const surf = x.n * CASE_M2, kg = surf * rendement(x.c, x.serre);
@@ -289,9 +314,12 @@ function ficheHTML(c) {
     </dl>`;
 }
 function espace(c) {
-  const A = emprise(c), n = nbParCase(c);
-  if (A > 1) return `1 plant prend ${{ 2: "2 cases", 4: "2 × 2 cases (1\u00a0m²)", 6: "3 × 2 cases (1,5\u00a0m²)" }[A] || A + " cases"}`;
-  return n > 1 ? `${n} plants par case` : "1 plant par case";
+  if (c.place) {
+    const [a, b] = c.place.map((n) => n * 25), m = (n) => fmt(n / 100, n % 100 ? 1 : 0);
+    return "1 plant prend " + (b >= 100 ? `${m(a)}\u00a0×\u00a0${m(b)}\u00a0m` : a >= 100 ? `${m(a)}\u00a0m\u00a0×\u00a0${b}\u00a0cm` : `${a}\u00a0×\u00a0${b}\u00a0cm`);
+  }
+  const n = nbPlants(c, 4);
+  return `${n > 12 ? "environ " + Math.round(n / 5) * 5 : n} plants par carré de 50\u00a0cm`;
 }
 // Grande fiche : tout sur un écran de téléphone. L'année en frise, les voisins sur deux colonnes.
 const MOIS_COURT = { janvier: "janv.", "février": "févr.", juillet: "juil.", septembre: "sept.", octobre: "oct.", novembre: "nov.", "décembre": "déc." };
@@ -339,16 +367,15 @@ $("#fiche").addEventListener("click", (e) => { if (e.target.closest("#btnFiche")
 
 // Sur téléphone, les cases rétrécissent pour qu'une planche longue tienne dans l'écran.
 const etroit = () => largeurPage() <= 340;
-const ecart = (p) => (mobile.matches && (p.cols > 10 || etroit()) ? 1 : 3);
 const largeurPage = () => document.documentElement.clientWidth; // Safari fausse innerWidth quand on zoome
-const tailleCase = (p) => (mobile.matches ? Math.max(etroit() ? 13 : 16, Math.min(largeurPage() > 600 ? 40 : 36, Math.floor((largeurPage() - (etroit() ? 36 : 80) - ecart(p) * (p.cols - 1)) / p.cols))) : 42);
+const tailleCase = (p) => (mobile.matches ? Math.max(etroit() ? 7 : 8.5, Math.min(largeurPage() > 600 ? 21 : 19, Math.floor(((largeurPage() - (etroit() ? 36 : 80)) / p.cols) * 2) / 2)) : 22);
 // Position des petits plants dans une case, en %, et leur taille.
 const SEMIS = { 2: [56, [[0, 50], [100, 50]]], 3: [54, [[50, 0], [0, 100], [100, 100]]], 4: [52, [[0, 0], [100, 0], [0, 100], [100, 100]]], 5: [42, [[0, 0], [100, 0], [50, 50], [0, 100], [100, 100]]], 6: [40, [[0, 10], [50, 10], [100, 10], [0, 90], [50, 90], [100, 90]]] };
 function dessinPlant(t) {
-  const c = CULTURE[t.id], n = nbParCase(c);
+  const c = CULTURE[t.id], n = nbPlants(c, t.w * t.h);
   if (n === 1 || !PHOTOS.has(c.id)) return ico(c);
   const u = `url(img/${c.id}.webp)`;
-  if (!SEMIS[n]) { const g = Math.round(Math.sqrt(n)); return `<span class="semis" style="background:${u} 0 0/${100 / g}% ${100 / g}%"></span>`; }
+  if (!SEMIS[n]) { const g = n < 12 ? 3 : n < 25 ? 4 : 5; return `<span class="semis" style="background:${u} 0 0/${200 / t.w / g}% ${200 / t.h / g}%"></span>`; }
   const [taille, pos] = SEMIS[n];
   return `<span class="semis" style="background:${pos.map(([x, y]) => `${u} ${x}% ${y}%/${taille}% no-repeat`).join(",")}"></span>`;
 }
@@ -357,7 +384,7 @@ function dessin(p, K) {
   const out = {};
   for (const t of plants(p)) {
     const cu = CULTURE[t.id], cs = casesDe(t);
-    let cls = "plante" + (t.w * t.h > 1 || emprise(cu) > 1 ? " grande" : "");
+    let cls = "plante" + (emprise(cu) > 6 ? " grande" : "");
     if (cs.some((k) => K.cases.has(p.id + k))) cls += " mal";
     if (t.etroit) cls += " etroit";
     if (CULTURE[choix] && t.id !== choix) cls += amis(choix, t.id) ? " ami" : ennemis(choix, t.id) ? " ennemi" : "";
@@ -374,10 +401,10 @@ function rendreJardin(K) {
       const k = r + "," + c, d = D[k];
       cells += `<div class="case" data-p="${p.id}" data-k="${k}" ${d ? `title="${esc(d.nom)}"` : ""}>${d ? d.html : ""}</div>`;
     }
-    return `<article class="planche${p.serre ? " serre" : ""}" data-id="${p.id}" style="--case:${tailleCase(p)}px;--ecart:${ecart(p)}px">
+    return `<article class="planche${p.serre ? " serre" : ""}" data-id="${p.id}" style="--case:${tailleCase(p)}px">
       <header>
         <input class="nom" value="${esc(p.nom)}" data-a="nom" aria-label="Nom">
-        <span class="taille"><input type="number" min="0.5" max="30" step="0.5" value="${p.cols / 2}" data-a="l" aria-label="Longueur en mètres">×<input type="number" min="0.5" max="10" step="0.5" value="${p.rows / 2}" data-a="w" aria-label="Largeur en mètres">m</span>
+        <span class="taille"><input type="number" min="0.5" max="30" step="0.5" value="${p.cols / PAS}" data-a="l" aria-label="Longueur en mètres">×<input type="number" min="0.5" max="10" step="0.5" value="${p.rows / PAS}" data-a="w" aria-label="Largeur en mètres">m</span>
         <button class="suppr" data-a="suppr" aria-label="Supprimer la planche">✕</button>
       </header>
       <div class="bac"><div class="grille" style="grid-template-columns:repeat(${p.cols},var(--case))">${cells}</div></div>
@@ -429,21 +456,22 @@ function poser(el, toucher) {
   const liste = plants(p), de = {};
   for (const t of liste) for (const x of casesDe(t)) de[x] = t;
   if (de[k] ? de[k].id === choix && !(toucher && de[k].etroit) : !cu) return;
-  const enlever = (x) => { if (de[x]) for (const y of casesDe(de[x])) delete p.cases[y]; };
-  if (!cu) enlever(k);
+  // Un gros légume s'enlève en entier ; un semis peut être rogné.
+  const enlever = (x, tout) => { if (de[x]) for (const y of tout || CULTURE[de[x].id].place ? casesDe(de[x]) : [x]) delete p.cases[y]; };
+  if (!cu) enlever(k, true);
   else {
     // Parmi les emplacements qui contiennent la case touchée, celui qui dérange le moins.
     const [w, h] = forme(cu, p);
     let mieux = null;
     for (let i = Math.max(0, r - h + 1); i <= Math.min(r, p.rows - h); i++) for (let j = Math.max(0, c - w + 1); j <= Math.min(c, p.cols - w); j++) {
       const t = { r: i, c: j, w, h };
-      const cout = casesDe(t).reduce((a, x) => a + (!de[x] ? 0 : de[x].id === choix && !de[x].etroit ? 100 : 1), 0) + (r - i + c - j) / 100;
+      const cout = casesDe(t).reduce((a, x) => a + (!de[x] ? 0 : de[x].id !== choix ? 1 : cu.place && !de[x].etroit ? 100 : 0.3), 0)
+        + (i % h ? 0.2 : 0) + (j % w ? 0.2 : 0) + (r - i + c - j) / 100;
       if (!mieux || cout < mieux.cout) mieux = { ...t, cout };
     }
     if (mieux.cout >= 100) {
       if (!toucher) return;
-      if (de[k]) return info(`Pas assez de place : ${espace(cu)}.`);
-      mieux = { r, c, w: 1, h: 1 };
+      return info(`Pas assez de place ici : ${espace(cu)}.`);
     }
     for (const x of casesDe(mieux)) enlever(x);
     for (const x of casesDe(mieux)) p.cases[x] = choix;
@@ -501,14 +529,14 @@ J.addEventListener("change", (e) => {
   memo();
   if (a === "serre") p.serre = e.target.checked;
   if (a === "nom") p.nom = e.target.value.trim() || "Planche";
-  if (a === "l") p.cols = Math.max(1, Math.min(60, Math.round(e.target.value * 2) || 1));
-  if (a === "w") p.rows = Math.max(1, Math.min(20, Math.round(e.target.value * 2) || 1));
+  if (a === "l") p.cols = Math.max(1, Math.min(120, Math.round(e.target.value * PAS) || 1));
+  if (a === "w") p.rows = Math.max(1, Math.min(40, Math.round(e.target.value * PAS) || 1));
   rendre();
 });
 J.addEventListener("click", async (e) => {
   if (e.target.closest("#ajout")) {
     memo();
-    S.planches.push({ id: uid(), nom: "Planche " + (S.planches.length + 1), cols: 8, rows: 2, cases: {} });
+    S.planches.push({ id: uid(), nom: "Planche " + (S.planches.length + 1), cols: 16, rows: 4, cases: {} });
     return rendre();
   }
   const b = e.target.closest('[data-a="suppr"]');
