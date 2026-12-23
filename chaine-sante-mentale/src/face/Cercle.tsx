@@ -6,7 +6,7 @@ import { Pers } from "../long/props";
 import { HeartLevel } from "../short/viralkit";
 import { VOData } from "../short/voshort";
 import { FaceShort, faceSeconds, mots } from "./engine";
-import { ACCENT, Anneau, At, Chaussure, circle, Cloche, ease, Etoile, GREY, Ink, PAPER, Pop, S, Sol, Stick, useT, V } from "./kit";
+import { ACCENT, Anneau, At, Chaussure, circle, ease, Etoile, GREY, Ink, PAPER, Pop, S, Sol, Stick, useT, V } from "./kit";
 const VO = data as VOData, at = mots(VO);
 export const FACE_CERCLE_S = faceSeconds(VO);
 const Billet = ({ x = 0 }: { x?: number }) => <g><Ink d="M-90 -80 h180 v170 h-180 z M-90 -36 h180 M-44 -104 v44 M44 -104 v44" width={9} fill={PAPER} /><At y={28} s={0.9}><Etoile /></At><Ink d="M-120 110 L120 -110" p={x} width={18} color={ACCENT} /></g>;
@@ -28,7 +28,7 @@ const Ouvre = () => { const t = useT(), v = at(6, "vertueux"), k = ease(t, v - 0
 const Aides = () => { const a = at(7, "thérapie"), b = at(7, "traitement"), c = at(7, "gestes"), d = at(7, "proche"); return (
   <V><Pop at={a - 0.15} x={300} y={410} s={0.95}><Bulles /></Pop><Pop at={b - 0.15} x={780} y={410} s={1.1}><Gelule /></Pop><Pop at={c - 0.25} x={300} y={680} s={1}><Chaussure /></Pop><Pop at={d - 0.15} x={780} y={690} s={1}><g><Pers x={-60} y={-60} s={0.32} mouth="smile" eyes="open" /><Pers x={60} y={-60} s={0.32} mouth="smile" eyes="open" /></g></Pop>
     {[a, b, c, d].map((k, i) => <S key={i} at={k - 0.12} f="pop" v={0.27} />)}</V>); };
-const Fin = () => { const t = useT(), s = at(8, "seul"), c = at(8, "commencer"); return <V>{t < c - 0.1 && <Stick at={s} s={0.85}><Chaussure /></Stick>}<Stick at={c - 0.1} f="ding2"><Cloche /></Stick></V>; };
+const Fin = () => { const t = useT(), s = at(8, "seul"), c = at(8, "commencer"); return <V><Stick at={s} s={0.85 + 0.12 * ease(t, c, c + 0.3)}><Chaussure color={t > c ? "#F2C14E" : PAPER} /></Stick><S at={c} f="ding2" v={0.25} /></V>; };
 void Sol;
 export const FaceCercle = () => <FaceShort VO={VO} slug="cercle" musique="musique-face-cercle.mp3" plans={[
   { cadre: "plein", C: Hook, z: [1.0, 1.06] }, { cadre: "haut", C: Annule }, { cadre: "plein", C: Soulage, z: [1.12, 1.16] }, { cadre: "haut", C: Semaine }, { cadre: "haut", C: Baisse, z: [1.05, 1.1], suite: true }, { cadre: "papier", C: Vicieux }, { cadre: "haut", C: Ouvre }, { cadre: "haut", C: Aides, z: [1.05, 1.1], suite: true }, { cadre: "plein", C: Fin, z: [1.08, 1.02] }]} />;
