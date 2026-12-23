@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/tomate-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=51">
+  <link rel="stylesheet" href="style.css?v=52">
 </head>
 <body>
   <header class="top">
@@ -93,8 +93,9 @@
         <div class="aide" id="aide" hidden>
           <ol>
             <li><b>Choisissez un légume</b> dans la liste<span class="sur-mobile"> en bas de l'écran</span>.</li>
-            <li><b>Touchez une case</b> pour voir l'aperçu, ou glissez de côté pour en remplir plusieurs. Chaque légume prend sa vraie place. Rien n'est ajouté avant <b>« Planter »</b>.</li>
+            <li><b>Touchez une case</b> pour voir l'aperçu, ou glissez de côté pour en remplir plusieurs. Un poireau ou une laitue tient dans un seul carré de 25&nbsp;cm ; une tomate prend sa vraie place. Rien n'est ajouté avant <b>« Planter »</b>.</li>
             <li><b>Touchez un plant déjà en place</b> pour le sélectionner : lire sa fiche ou l'enlever.</li>
+            <li><b>Mélangez deux légumes</b> avec « Associer » : un rang de chaque, ou le petit au pied du gros (basilic sous les tomates).</li>
             <li><b>Regardez les bordures :</b> <span class="pt vert"></span>bons voisins du légume choisi, <span class="pt rouge"></span>mauvais voisins. Un point rouge signale deux légumes qui se gênent.</li>
           </ol>
           <button class="btn plein" id="btnAide">Compris</button>
@@ -218,6 +219,14 @@
         <button type="button" class="btn plein gros" id="poidsNoter" disabled>Noter</button>
       </div>
       <button type="button" class="btn" id="recolteFermer">Annuler</button>
+    </form>
+  </dialog>
+
+  <dialog id="assoDlg">
+    <form class="dlg" novalidate>
+      <h2 id="assoTitre">Associer</h2>
+      <div id="assoListe"></div>
+      <div class="actions fin collant"><button type="button" class="btn" id="assoFermer">Annuler</button></div>
     </form>
   </dialog>
 
@@ -381,21 +390,21 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=51"></script>
-  <script src="varietes.js?v=51"></script>
-  <script src="credits.js?v=51"></script>
-  <script src="jardin.js?v=51"></script>
-  <script src="voix.js?v=51"></script>
-  <script src="sol.js?v=51"></script>
-  <script src="journal.js?v=51"></script>
-  <script src="protege.js?v=51"></script>
-  <script src="poules.js?v=51"></script>
-  <script src="eau.js?v=51"></script>
-  <script src="potagers.js?v=51"></script>
-  <script src="quantites.js?v=51"></script>
-  <script src="ranger.js?v=51"></script>
-  <script src="suite.js?v=51"></script>
-  <script src="dossier.js?v=51"></script>
-  <script src="app.js?v=51"></script>
+  <script src="data.js?v=52"></script>
+  <script src="varietes.js?v=52"></script>
+  <script src="credits.js?v=52"></script>
+  <script src="jardin.js?v=52"></script>
+  <script src="voix.js?v=52"></script>
+  <script src="sol.js?v=52"></script>
+  <script src="journal.js?v=52"></script>
+  <script src="protege.js?v=52"></script>
+  <script src="poules.js?v=52"></script>
+  <script src="eau.js?v=52"></script>
+  <script src="potagers.js?v=52"></script>
+  <script src="quantites.js?v=52"></script>
+  <script src="ranger.js?v=52"></script>
+  <script src="suite.js?v=52"></script>
+  <script src="dossier.js?v=52"></script>
+  <script src="app.js?v=52"></script>
 </body>
 </html>

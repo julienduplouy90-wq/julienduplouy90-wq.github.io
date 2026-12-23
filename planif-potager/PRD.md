@@ -8,7 +8,7 @@ Test appliqué à chaque fonctionnalité : *« si je la retire, l'app résout-el
 
 | # | Fonctionnalité | État |
 |---|---|---|
-| 1 | **Plan visuel** : planches sur une grille de 25 cm, on peint les cultures (36 légumes en photo), dessinées à leur place réelle : une tomate couvre 75 × 50 cm, une courgette 1 m², une courge 1,5 m², dix-huit carottes tiennent dans un carré de 50 cm | fait |
+| 1 | **Plan visuel** : planches sur une grille de 25 cm, on peint les cultures (36 légumes en photo), dessinées à leur place réelle : une tomate couvre 75 × 50 cm, une courgette 1 m², une courge 1,5 m², un poireau ou une laitue se pose dans un seul carré de 25 cm ; associations de deux légumes, en rangs ou au pied d'un gros plant | fait |
 | 2 | **Calendrier selon le climat** : semis, plantation, récolte, recalés sur 9 climats français (gel de printemps et d'automne, été chaud, hiver rude, abri conseillé) ; option « Sous serre » par planche (serre ou tunnel non chauffé : printemps ~1 mois plus tôt, automne ~1 mois plus tard, +20 % pour les légumes d'été, salades évitées en juillet-août) | fait |
 | 3 | **Récoltes estimées** : kg, valeur en € et m² cultivés, total et mois par mois | fait |
 | 4 | **Alertes de voisinage** : cultures ennemies côte à côte signalées, amis et ennemis dans la fiche | fait |

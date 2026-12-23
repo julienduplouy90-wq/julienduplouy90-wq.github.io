@@ -58,6 +58,12 @@ Règles dans `protege.js` (`REGLES_PROTEC`).
 - Voiles (17 et 30 g/m², retrait quand il fait plus de 10 °C le jour et 5 °C la nuit) : [Jardiner Malin, voile d'hivernage](https://www.jardiner-malin.fr/fiche/voile-hivernage.html). Semis sous tunnel et fraisiers : [Jardiner Malin, serre tunnel](https://www.jardiner-malin.fr/fiche/serre-tunnel-semis-plantation-protection-hiver.html). Avance des semis et pollinisation des melons : [GrowVeg](https://www.growveg.co.uk/guides/how-to-set-up-a-low-tunnel-for-cool-season-crops/).
 - Usage courant, sans source précise trouvée : avril à octobre pour les ravageurs des choux, mois exacts des voiles et du tunnel, décalage selon le climat, durée de protection après la plantation des légumes d'été.
 
+## Plus petite surface et associations (v52)
+
+- Un carré de 25 cm est la plus petite surface plantable. `par` = densité au m² divisée par 16, arrondie, au moins 1 : 2 poireaux, 4 carottes, 1 laitue. Le nombre de plants peut donc s'écarter un peu de la densité exacte. Laitue : 25 cm en tous sens (les sources vont de 22 à 30 cm). Maïs, blette, chicorée et fraisier ne tiennent pas dans 25 cm : 1 plant pour 25 × 50 cm.
+- Carotte et poireau en rangs alternés, basilic entre les tomates, laitue près des choux : [Good Food Brussels, bon voisinage](https://goodfood.brussels/sites/default/files/inline-files/Fiche_1B_Bon_voisinage_Associations.pdf), [Parc naturel de Chevreuse, associations de plantes](https://www.parc-naturel-chevreuse.fr/sites/default/files/media/fiche_-_les_associations_de_plantes_idf.pdf), [Jardiner Malin](https://www.jardiner-malin.fr/fiche/association-legumes-potager.html) (lus à travers le résumé de recherche). Ces effets viennent surtout de l'observation des jardiniers.
+- Choix de l'app, sans source : 1 petit légume au pied d'un chou, 2 au pied d'une tomate, 4 au pied d'une courgette ; un légume placé au pied d'un gros compte pour la moitié de son rendement.
+
 ## Poulailler
 
 Repères dans `poules.js`, pour quelques poules de jardin.
