@@ -8,3 +8,5 @@
 | Mode « Au jardin » : « Cette semaine » + carnet de récolte en deux touches | utilisateur (V2, n°1) | 2026-12-19 |
 | Case « C'est fait » (semé, planté), sans rappel | Claude, dans la révision demandée par l'utilisateur | 2026-12-23 |
 | Journal « J'ai semé » avec rappels ; « X à côté de Y ? » | Claude (écarté pour l'instant) | 2026-12-19 |
+
+- Idée de l'utilisateur (2026-12-23), mise de côté « pour le moment » : partir d'une photo du jardin pour une première esquisse. Piste retenue : vue aérienne et contours des bâtiments et parcelles de l'IGN (à vérifier), pas de photo prise au sol.

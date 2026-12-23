@@ -17,9 +17,10 @@ const TYPES_JARDIN = {
   cabanon: { nom: "Cabanon", l: 300, w: 200, rang: 6, aspects: ["brun", "tuile", "ardoise", "plat"] },
   compost: { nom: "Compost", l: 100, w: 100, rang: 4 },
   eau: { nom: "Récup. d'eau", l: 80, w: 80, rang: 4, rond: true },
+  banc: { nom: "Banc", l: 150, w: 50, rang: 4, aspects: ["bois", "pierre", "metal", "autre"] },
   autre: { nom: "Autre", l: 200, w: 200, rang: 4 },
 };
-const ASPECTS_JARDIN = { beton: "Béton", dalles: "Dalles", gravier: "Gravier", bois: "Bois", terre: "Terre", herbe: "Herbe rase", tuile: "Tuiles", ardoise: "Ardoise", brun: "Brun", plat: "Toit plat", fruitier: "Autre fruitier", pommier: "Pommier", poirier: "Poirier", cerisier: "Cerisier", prunier: "Prunier", pecher: "Pêcher", abricotier: "Abricotier", figuier: "Figuier", cognassier: "Cognassier", noyer: "Noyer", noisetier: "Noisetier", amandier: "Amandier", olivier: "Olivier", kaki: "Kaki", framboisier: "Framboisier", groseillier: "Groseillier", maquereau: "Groseille maquereau", cassissier: "Cassissier", myrtillier: "Myrtillier", murier: "Mûrier (ronce)", noir: "Raisin noir", blanc: "Raisin blanc", kiwi: "Kiwi", feuillu: "Feuillu", sapin: "Sapin" };
+const ASPECTS_JARDIN = { beton: "Béton", dalles: "Dalles", gravier: "Gravier", bois: "Bois", pierre: "Pierre", metal: "Métal", autre: "Autre", terre: "Terre", herbe: "Herbe rase", tuile: "Tuiles", ardoise: "Ardoise", brun: "Brun", plat: "Toit plat", fruitier: "Autre fruitier", pommier: "Pommier", poirier: "Poirier", cerisier: "Cerisier", prunier: "Prunier", pecher: "Pêcher", abricotier: "Abricotier", figuier: "Figuier", cognassier: "Cognassier", noyer: "Noyer", noisetier: "Noisetier", amandier: "Amandier", olivier: "Olivier", kaki: "Kaki", framboisier: "Framboisier", groseillier: "Groseillier", maquereau: "Groseille maquereau", cassissier: "Cassissier", myrtillier: "Myrtillier", murier: "Mûrier (ronce)", noir: "Raisin noir", blanc: "Raisin blanc", kiwi: "Kiwi", feuillu: "Feuillu", sapin: "Sapin" };
 // Par espèce : taille adulte courante en cm (diamètre, ou longueur × largeur), mois de récolte, feuillage du sombre au clair, couleur, grosseur et nombre de fruits.
 const VERT = ["#3f6b2c", "#4f8036", "#629542", "#79aa52", "#93bf68"], SOMBRE = ["#2c5528", "#386730", "#477b3a", "#5a9048", "#73a75a"], GRIS = ["#56694f", "#6a7d61", "#809276", "#99a98d", "#b4c1a6"], CLAIR = ["#4c7a2c", "#639338", "#7cab48", "#97c05d", "#b2d37a"];
 const ESPECES = {
@@ -348,6 +349,20 @@ function creerJardin(app) {
       g.strokeStyle = "#a97c52"; g.lineWidth = 3; g.strokeRect(-l / 2 + 2, -w / 2 + 2, l - 4, w - 4);
     },
     eau(g, o) { ombre(g, o, 16, true); const R = o.l / 2, d = g.createRadialGradient(-R * 0.3, -R * 0.4, R * 0.1, 0, 0, R); d.addColorStop(0, "#a9d6e2"); d.addColorStop(1, "#4b8fa6"); g.fillStyle = "#35604a"; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill(); g.fillStyle = d; g.beginPath(); g.arc(0, 0, R * 0.84, 0, 7); g.fill(); },
+    banc(g, o) { // vu du dessus : dossier en haut, assise en bas ; en pierre, une dalle sans dossier
+      const l = o.l, w = o.w, x = -l / 2, y = -w / 2; ombre(g, o, 9);
+      if (o.aspect === "pierre") {
+        const r = hasard(graine(o.id)); g.fillStyle = "#77736a"; g.fillRect(x, y, l, w); g.fillStyle = "#b9b4a7"; g.fillRect(x + 1.5, y + 1.5, l - 4, w - 4.5);
+        for (let i = 0; i < (l * w) / 45; i++) { g.fillStyle = ["rgba(90,86,76,.28)", "rgba(255,255,250,.3)", "rgba(120,130,95,.25)"][i % 3]; g.beginPath(); g.arc(x + 4 + r() * (l - 9), y + 4 + r() * (w - 10), 0.6 + r() * 1.6, 0, 7); g.fill(); }
+        g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x + 2, y + w - 5); g.lineTo(x + 2, y + 2); g.lineTo(x + l - 4, y + 2); g.stroke(); return;
+      }
+      const [fond, latte, clair] = { bois: ["#5d3f25", "#b07d4b", "#cb9a66"], metal: ["#1f2a2c", "#45575a", "#74888b"], autre: ["#8e8a80", "#dedace", "#f6f4ee"] }[o.aspect] || ["#5d3f25", "#b07d4b", "#cb9a66"];
+      g.fillStyle = fond; g.fillRect(x + 3, y, l - 6, w);
+      const n = Math.max(3, Math.round(w / 10)), p = w / n;
+      for (let i = 0; i < n; i++) { g.fillStyle = latte; g.fillRect(x + 2, y + i * p + 0.8, l - 4, p - 2.2); g.fillStyle = clair; g.fillRect(x + 2, y + i * p + 0.8, l - 4, 1.2); }
+      g.fillStyle = "rgba(0,0,0,.3)"; g.fillRect(x + 2, y + p - 1, l - 4, 3.5); // ombre du dossier sur l'assise
+      g.fillStyle = fond; for (const q of [x, x + l - 5]) g.fillRect(q, y, 5, w); g.fillStyle = clair; for (const q of [x + 1, x + l - 4]) g.fillRect(q, y + 1, 2, w - 2); // accoudoirs
+    },
     autre(g, o) { ombre(g, o, 10); g.fillStyle = "#d9d3c4"; g.fillRect(-o.l / 2, -o.w / 2, o.l, o.w); g.strokeStyle = "#a59d89"; g.lineWidth = 4; g.strokeRect(-o.l / 2 + 2, -o.w / 2 + 2, o.l - 4, o.w - 4); },
   };
   const peindre = (g, o, quoi) => { g.save(); g.translate(o.x, o.y); g.rotate(rad(o)); PEINDRE[quoi](g, o); g.restore(); };
