@@ -54,7 +54,7 @@ function creerJournal({ $, etat, esc, plants, nbPlants, isoJour, jourTxt, kgTxt,
             for (const id of new Set([...Object.keys(x), ...Object.keys(y)])) { const e = (y[id] || 0) - (x[id] || 0); if (e > 0) { if (!dits.includes(CULTURE[id].idb)) pl[id] = e; } else if (e < 0) mo[id] = -e; }
             const l = [Object.keys(mo).length && "enlevé " + liste(mo), Object.keys(pl).length && "ajouté au plan " + liste(pl)].filter(Boolean); if (l.length) dire(`${n} : ${l.join(" ; ")}`);
           }
-          if (b.cols && estBac(a) !== estBac(b)) dire(estBac(b) ? `${n} : maintenant un bac` : `${n} : maintenant à même le sol`, "genre" + b.id);
+          if (b.cols && genreDe(a) !== genreDe(b)) dire(`${n} : maintenant ${{ sol: "à même le sol", bac: "un bac", haut: "un bac surélevé" }[genreDe(b)]}`, "genre" + b.id);
           if (a.prof !== b.prof && b.prof) dire(`${n} : ${b.prof} cm de profondeur`, "prof" + b.id);
           if (a.expo !== b.expo && b.expo) dire(`${n} : ${EXPOS[b.expo].toLowerCase()}`, "expo" + b.id);
           const sol = (p) => JSON.stringify([p.sol?.type, p.sol?.couches]); if (sol(a) !== sol(b) && b.sol?.type) dire(`${n} : ${SOLS[b.sol.type].toLowerCase()}${b.sol.type === "lasagne" && b.sol.couches.length ? ` (${b.sol.couches.map((x) => MATIERES[x.m][0].toLowerCase()).join(", ")})` : ""}`, "sol" + b.id);

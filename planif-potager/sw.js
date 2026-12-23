@@ -1,10 +1,10 @@
 /* Hors-ligne : tout est gardé dès la première visite (photos comprises).
    Page : réseau d'abord, mais 3 s au plus (réseau faible au jardin). Le reste : cache d'abord.
    V doit être égal au ?v= de index.html. */
-const V = "40";
+const V = "42";
 const CACHE = "planif-potager-v" + V;
 importScripts("data.js?v=" + V);
-const FICHIERS = ["./", "style.css?v=" + V, "data.js?v=" + V, "varietes.js?v=" + V, "credits.js?v=" + V, "jardin.js?v=" + V, "app.js?v=" + V, "voix.js?v=" + V, "sol.js?v=" + V, "journal.js?v=" + V, "protege.js?v=" + V, "poules.js?v=" + V, "icon.svg", "manifest.webmanifest", "polices/outfit.woff2"];
+const FICHIERS = ["./", "style.css?v=" + V, "data.js?v=" + V, "varietes.js?v=" + V, "credits.js?v=" + V, "jardin.js?v=" + V, "app.js?v=" + V, "voix.js?v=" + V, "sol.js?v=" + V, "journal.js?v=" + V, "protege.js?v=" + V, "poules.js?v=" + V, "ranger.js?v=" + V, "suite.js?v=" + V, "dossier.js?v=" + V, "icon.svg", "manifest.webmanifest", "polices/outfit.woff2"];
 const PHOTOS = CULTURES.map((c) => `img/${c.id}.webp`);
 const neuf = (u) => new Request(u, { cache: "reload" });
 
