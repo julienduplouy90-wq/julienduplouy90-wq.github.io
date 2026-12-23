@@ -22,6 +22,7 @@
 - 2026-12-23 (v25), « je ne comprends pas les chiffres au-dessus du graphique » : titre « Kilos à récolter chaque mois », unité sous chaque chiffre, phrase du pic corrigée quand plusieurs mois se valent. Mise en ligne validée.
 - 2026-12-23 (v26), demande de l'utilisateur : échelle des kilos à gauche du graphique, à la place des chiffres au-dessus des barres. Mise en ligne validée.
 - 2026-12-23 (v27), demandes de l'utilisateur : jardin entier à l'échelle (`jardin.js`, données `terrain`, `objets`, et `x`, `y`, `rot` sur les planches), et sélection puis aperçu avant tout ajout, dans le jardin comme dans les planches. Mise en ligne validée (PR n°18).
+- 2026-12-23 (v28), « le logo, je préférais la tomate » : logo tomate à la place de la pousse.
 
 ## Reste à faire
 
