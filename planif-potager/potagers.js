@@ -16,10 +16,19 @@ function creerPotagers({ $, esc, etat, montrer, nettoyer, surface, planVide, inf
     const titre = nomLibre(); s.pid = Math.max(Date.now(), ...liste().map((x) => x.pid + 1)); if (titre) s.titre = titre; else delete s.titre;
     montrer(s); ranger(); return true;
   }
-  function aller(pid) {
+  function aller(pid, muet) {
     if (pid === etat().pid || !ranger()) return; const x = lire().find((q) => q.pid === pid), s = x && nettoyer(x.etat); if (!s) return info("Ce potager n'a pas pu être ouvert.");
-    s.pid = pid; montrer(s); $("#potDlg").close(); info(`${nomDe(s)} ✔`);
+    s.pid = pid; montrer(s); $("#potDlg").close(); if (!muet) info(`${nomDe(s)} ✔`);
   }
+  // Dès qu'il y a deux potagers : leurs noms sous le menu, un toucher suffit pour changer.
+  let barre = "";
+  function montrerBarre() {
+    const L = liste(), ici = etat().pid, B = $("#potBarre"), deux = L.length > 1; B.hidden = $("#potRond").hidden = !deux;
+    const h = deux ? L.map(({ pid, etat: s }) => `<button type="button" data-pot="${pid}" aria-pressed="${pid === ici}">${esc(nomDe(s))}</button>`).join("") + '<button type="button" class="tous" aria-label="Gérer mes potagers" title="Renommer, supprimer, ajouter">•••</button>' : "";
+    if (h !== barre) { barre = h; B.innerHTML = h; const b = B.querySelector('[aria-pressed="true"]'); if (b) B.scrollLeft = b.offsetLeft - (B.clientWidth - b.offsetWidth) / 2; }
+    return L.length;
+  }
+  $("#potBarre").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (!b.dataset.pot) return ouvrir(); const pid = +b.dataset.pot; aller(pid, true); $("#potBarre").querySelector(`[data-pot="${pid}"]`)?.focus({ preventScroll: true }); });
   let renomme = 0;
   function dessiner() {
     const L = liste(), ici = etat().pid;
@@ -31,7 +40,7 @@ function creerPotagers({ $, esc, etat, montrer, nettoyer, surface, planVide, inf
   }
   function renommer(pid) {
     const t = $("#potSaisie").value.trim().slice(0, 30), poser = (s) => { if (t && t !== "Mon potager") s.titre = t; else delete s.titre; }; renomme = 0;
-    if (pid === etat().pid) { poser(etat()); montrer(etat(), true); } else { const l = lire(), x = l.find((q) => q.pid === pid); if (x) { poser(x.etat); ecrire(l); } }
+    if (pid === etat().pid) { poser(etat()); montrer(etat(), true); } else { const l = lire(), x = l.find((q) => q.pid === pid); if (x) { poser(x.etat); ecrire(l); montrerBarre(); } }
     dessiner();
   }
   $("#potListe").addEventListener("click", async (e) => {
@@ -39,12 +48,13 @@ function creerPotagers({ $, esc, etat, montrer, nettoyer, surface, planVide, inf
     if (d.pot) return +d.pot === etat().pid ? $("#potDlg").close() : aller(+d.pot);
     if (d.potNom) { renomme = +d.potNom; dessiner(); $("#potSaisie").focus(); $("#potSaisie").select(); return; }
     if (d.potOk) return renommer(+d.potOk);
-    if (d.potSup) { const x = liste().find((q) => q.pid === +d.potSup); if (!x || !(await demander(`Supprimer « ${nomDe(x.etat)} » avec son carnet et ses notes ? C'est définitif.`))) return; if (ecrire(liste().filter((q) => q.pid !== x.pid))) dessiner(); }
+    if (d.potSup) { const x = liste().find((q) => q.pid === +d.potSup); if (!x || !(await demander(`Supprimer « ${nomDe(x.etat)} » avec son carnet et ses notes ? C'est définitif.`))) return; if (ecrire(liste().filter((q) => q.pid !== x.pid))) { dessiner(); montrer(etat(), true); } }
   });
   $("#potListe").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "potSaisie") { e.preventDefault(); renommer(renomme); } });
   $("#potVide").onclick = () => { const v = planVide(); if (!ajouter({ ...v, recoltes: [], notes: [], journal: [] })) return; $("#potDlg").close(); versPlan(); };
   $("#potFaire").onclick = () => { $("#potDlg").close(); composer(); };
   // Le même appareil, deux onglets : si l'autre a changé de potager, celui-ci se remet à jour au lieu de l'écraser.
   addEventListener("storage", (e) => { if (e.key !== "planif-potager-v2" || !e.newValue) return; try { const p = JSON.parse(e.newValue).pid; if (p && p !== etat().pid) location.reload(); } catch { /* illisible */ } });
-  return { nomDe, ajouter, nombre: () => liste().length, ouvrir() { renomme = 0; dessiner(); ouvrirDlg("#potDlg"); } };
+  function ouvrir() { renomme = 0; dessiner(); ouvrirDlg("#potDlg"); }
+  return { nomDe, ajouter, montrerBarre, ouvrir };
 }

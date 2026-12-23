@@ -304,7 +304,7 @@ function rendre() {
   sauver();
   const B = bilan(), K = conflits();
   $("#zoneNom").textContent = zone().nom.replace(/ \(.*\)/, "") + " ▾";
-  $("#annee").textContent = anPlan(); $("#potTitre").textContent = potagers.nomDe(S); { const n = potagers.nombre(); $("#plusPotagersD").textContent = n > 1 ? `Vous en avez ${n} : passer de l'un à l'autre` : "En ajouter un deuxième, sans toucher au premier"; }
+  $("#annee").textContent = anPlan(); $("#potTitre").textContent = potagers.nomDe(S); { const n = potagers.montrerBarre(); $("#plusPotagersD").textContent = n > 1 ? `Vous en avez ${n} : passer de l'un à l'autre` : "En ajouter un deuxième, sans toucher au premier"; }
   $("#bandeau").innerHTML = `
     <div><b>${fmt(B.kg)}<small> kg</small></b><span>de légumes attendus</span></div>
     <div><b>${fmt(B.eur)}<small> €</small></b><span>au prix du marché</span></div>
@@ -573,8 +573,8 @@ function gestes(planches, m) {
 const eau = creerEau({ $, etat: () => S, culture: (id) => CULTURE[id], casesValides, enTerre: (id, serre, m) => pousse(CULTURE[id], serre, m) > 0, chaud: () => !!zone().ete, memo, rendre, ouvrirDlg, MOIS_LONG, versPlan: () => $('.onglet[data-v="plan"]').click() });
 $("#plusEau").onclick = eau.ouvrir;
 const potagers = creerPotagers({ $, esc, etat: () => S, nettoyer, surface, planVide, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, composer: () => suite.ouvrirFaire(true), versPlan: () => { $('.onglet[data-v="plan"]').click(); jardin.demanderTaille(); },
-  montrer(s, meme) { S = s; if (!meme) { histo.length = 0; refaits = []; refaitsAvant = []; essais = {}; ouverte = null; jardin.abandonner(); majAnnuler(); } rendre(); if (!meme && S.terrain) jardin.toutVoir(); } });
-$("#potNom").onclick = $("#plusPotagers").onclick = potagers.ouvrir;
+  montrer(s, meme) { S = s; if (!meme) { histo.length = 0; refaits = []; refaitsAvant = []; essais = {}; ouverte = null; jardin.abandonner(); majAnnuler(); } if (!meme) $("#toast").hidden = true; rendre(); if (!meme) jardin.recadrer(); } });
+$("#potNom").onclick = $("#potRond").onclick = $("#plusPotagers").onclick = potagers.ouvrir;
 const suite = creerSuite({ potagers, gestes, MOIS_LONG, avecEtat: (n, f) => { const v = S; try { S = n; return f(); } finally { S = v; } }, $, esc, ico, fmt, etat: () => S, poserEtat: (n) => { S = n; }, planVide, rangeur, jardin, casesValides, plants, nbPlants, hors, bilan, anPlan, abri, uid, nomLibre, memo, rendre, sauver, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, isoJour: () => isoJour(), allerPlan: () => { essais = {}; ouverte = null; $('.onglet[data-v="plan"]').click(); } });
 const dossier = creerDossier({ $, etat: () => S, avecPlanches: (l, f) => { const v = S; try { S = { ...v, planches: l }; return f(); } finally { S = v; } }, jardin, bilan, cal, poids, periode, plants, nbPlants, casesValides, surface, resumeSol: (p) => sol.resume(p), zone, anPlan, fmt, info: (t) => info(t), ouvrirDlg, isoJour: () => isoJour(), mobile, MOIS, MOIS_LONG, actions: () => ACTIONS });
 $("#plusFaire").onclick = () => suite.ouvrirFaire(); $("#plusSuite").onclick = suite.ouvrirSuite; $("#plusDossier").onclick = dossier.ouvrir;
