@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/tomate-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=48">
+  <link rel="stylesheet" href="style.css?v=49">
 </head>
 <body>
   <header class="top">
@@ -299,6 +299,7 @@
         <label>Longueur (m)<input id="terL" inputmode="decimal" autocomplete="off" placeholder="ex. 20"></label>
         <label>Largeur (m)<input id="terW" inputmode="decimal" autocomplete="off" placeholder="ex. 12"></label>
       </div>
+      <label class="debut-l">Quand démarre ce potager ?<select id="terDebut" class="debut-sel"></select></label>
       <p class="erreur" id="terErreur" role="alert" hidden>Indiquez deux nombres entre 2 et 100 mètres.</p>
       <button type="button" class="lien" id="terNord">Indiquer où est le nord</button>
       <div class="actions fin"><button type="button" class="btn" id="terFermer">Plus tard</button><button class="btn plein" id="terOk">Valider</button></div>
@@ -320,6 +321,7 @@
     <form method="dialog" class="dlg">
       <div class="tete-dlg"><h2>Mes potagers</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
       <ul id="potListe"></ul>
+      <label id="potDebutL"><span id="potDebutQ"></span><select id="potDebut" class="debut-sel"></select></label>
       <button type="button" class="lien rouge" id="potTous" hidden>Supprimer tous mes potagers</button>
       <h3>Ajouter un potager</h3>
       <div class="actions colonne"><button type="button" class="btn plein" id="potFaire">Fais-moi mon potager</button><button type="button" class="btn" id="potVide">Partir d'un terrain vide</button></div>
@@ -379,21 +381,21 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=48"></script>
-  <script src="varietes.js?v=48"></script>
-  <script src="credits.js?v=48"></script>
-  <script src="jardin.js?v=48"></script>
-  <script src="voix.js?v=48"></script>
-  <script src="sol.js?v=48"></script>
-  <script src="journal.js?v=48"></script>
-  <script src="protege.js?v=48"></script>
-  <script src="poules.js?v=48"></script>
-  <script src="eau.js?v=48"></script>
-  <script src="potagers.js?v=48"></script>
-  <script src="quantites.js?v=48"></script>
-  <script src="ranger.js?v=48"></script>
-  <script src="suite.js?v=48"></script>
-  <script src="dossier.js?v=48"></script>
-  <script src="app.js?v=48"></script>
+  <script src="data.js?v=49"></script>
+  <script src="varietes.js?v=49"></script>
+  <script src="credits.js?v=49"></script>
+  <script src="jardin.js?v=49"></script>
+  <script src="voix.js?v=49"></script>
+  <script src="sol.js?v=49"></script>
+  <script src="journal.js?v=49"></script>
+  <script src="protege.js?v=49"></script>
+  <script src="poules.js?v=49"></script>
+  <script src="eau.js?v=49"></script>
+  <script src="potagers.js?v=49"></script>
+  <script src="quantites.js?v=49"></script>
+  <script src="ranger.js?v=49"></script>
+  <script src="suite.js?v=49"></script>
+  <script src="dossier.js?v=49"></script>
+  <script src="app.js?v=49"></script>
 </body>
 </html>

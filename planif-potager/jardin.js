@@ -1047,13 +1047,13 @@ function creerJardin(app) {
   $("#zoomPlus").onclick = () => zoomer(1.5); $("#zoomMoins").onclick = () => zoomer(1 / 1.5); $("#zoomTout").onclick = toutVoir;
 
   /* ---------- Taille du terrain ---------- */
-  function ouvrirTerrain() { const t = S().terrain; $("#terL").value = t ? t.l / 100 : ""; $("#terW").value = t ? t.w / 100 : ""; $("#terTitre").textContent = t ? "Mon terrain" : "Quelle taille fait votre terrain ?"; $("#terOk").textContent = t ? "Valider" : "Créer mon jardin"; }
+  function ouvrirTerrain(neuf) { const t = S().terrain; neuf ||= !t && !S().exemple && S().planches.every((p) => !Object.keys(p.cases).length); $("#terDebut").innerHTML = app.optionsDebut(S().debut || (neuf ? app.ceMois() : "")); $("#terL").value = t ? t.l / 100 : ""; $("#terW").value = t ? t.w / 100 : ""; $("#terTitre").textContent = t ? "Mon terrain" : "Quelle taille fait votre terrain ?"; $("#terOk").textContent = t ? "Valider" : "Créer mon jardin"; }
   $("#btnTerrain").onclick = () => { ouvrirTerrain(); app.ouvrirDlg("#terrainDlg"); };
   $("#terCreer").onclick = () => $("#btnTerrain").onclick();
   $("#terrainForm").addEventListener("submit", (e) => {
     e.preventDefault(); const L = parseFloat($("#terL").value.replace(",", ".")), W = parseFloat($("#terW").value.replace(",", "."));
     if (!(L >= 2 && L <= 100 && W >= 2 && W <= 100)) { $("#terErreur").hidden = false; return; }
-    $("#terErreur").hidden = true; app.memo(); const s = S(); s.terrain = { l: Math.round(L * 100), w: Math.round(W * 100) }; s.objets ||= [];
+    $("#terErreur").hidden = true; app.memo(); const s = S(); s.terrain = { l: Math.round(L * 100), w: Math.round(W * 100) }; s.objets ||= []; if ($("#terDebut").value) s.debut = $("#terDebut").value; else delete s.debut;
     for (const o of tous()) dansTerrain(o);
     $("#terrainDlg").close(); vue = null; app.versJardin();
   });
@@ -1077,5 +1077,5 @@ function creerJardin(app) {
     dessinerBientot();
   }
   document.fonts?.ready.then(dessinerBientot);
-  return { vignette, poserObjet: (o) => placeLogique(o, true), image, photosPretes, placer: placerTout, dessinPlanche: (p) => imagePlanche({ ...p, id: "v", rot: 0 }), poserPres, reperes, nomDe: (o) => o.nom || espece(o) || T(o).nom, ouvrir: (o) => { if (trouver(o.id)) choisir(o); }, rendre, preparer, toutVoir, recadrer() { vue = null; dessinerBientot(); }, demanderTaille: () => $("#btnTerrain").onclick(), enAttente: () => !!attente, abandonner: () => { if (!attente) return false; choisir(null); return true; }, essais: { choisir, ecran, tous, passages, vue: () => vue, choisi: () => choisi, dessiner, placer } };
+  return { vignette, poserObjet: (o) => placeLogique(o, true), image, photosPretes, placer: placerTout, dessinPlanche: (p) => imagePlanche({ ...p, id: "v", rot: 0 }), poserPres, reperes, nomDe: (o) => o.nom || espece(o) || T(o).nom, ouvrir: (o) => { if (trouver(o.id)) choisir(o); }, rendre, preparer, toutVoir, recadrer() { vue = null; dessinerBientot(); }, demanderTaille: () => { ouvrirTerrain(true); app.ouvrirDlg("#terrainDlg"); }, enAttente: () => !!attente, abandonner: () => { if (!attente) return false; choisir(null); return true; }, essais: { choisir, ecran, tous, passages, vue: () => vue, choisi: () => choisi, dessiner, placer } };
 }

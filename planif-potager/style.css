@@ -813,8 +813,8 @@ button { touch-action: manipulation; } /* deux touchers rapides sur + ou − : p
 #planDroit, #planNord { position: absolute; right: 8px; top: 100px; z-index: 2; padding: 0; display: inline-flex; align-items: center; justify-content: center; } #planDroit[hidden] { display: none; }
 @media (max-width: 340px) { #planDroit, #planNord { top: 90px; } }
 /* Options Plus */
-.plus > button { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--ligne); background: none; color: var(--encre); padding: 13px 2px; font: inherit; cursor: pointer; } .plus > button svg { flex: none; color: var(--vert); } .plus > button::after { content: "›"; margin-left: auto; font-size: 22px; color: var(--gris); }
-.plus b, .plus small { display: block; } .plus b { font-weight: 600; } .plus small { color: var(--gris); font-size: 14px; }
+.carte.plus > button { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--ligne); background: none; color: var(--encre); padding: 13px 2px; font: inherit; cursor: pointer; } .carte.plus > button svg { flex: none; color: var(--vert); } .carte.plus > button::after { content: "›"; margin-left: auto; font-size: 22px; color: var(--gris); }
+.carte.plus b, .carte.plus small { display: block; } .carte.plus b { font-weight: 600; } .carte.plus small { color: var(--gris); font-size: 14px; }
 dialog.grand { width: min(720px, 100vw - 24px); max-width: none; } .tete-dlg { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .grand h3 { margin: 14px 0 6px; font-size: 16px; } .grand .dlg > div > h3:first-child { margin-top: 0; } .grand .genres { margin: 6px 0; } .grand .genres button { min-height: 42px; font-size: 14.5px; }
 .grand .collant { flex-wrap: nowrap; gap: 8px; z-index: 2; } .grand .collant .btn { padding: 6px 10px; white-space: normal; line-height: 1.2; text-align: center; } .travaille { opacity: .6; }
@@ -842,7 +842,7 @@ dialog #toast { top: calc(14px + env(safe-area-inset-top)); bottom: auto; }
 #faireJardin { margin: 10px 0 4px; } #faireVue { display: block; width: auto; max-width: 100%; max-height: 58dvh; margin: 6px auto 0; border-radius: 12px; } #faireMois { display: flex; align-items: center; gap: 10px; margin: 8px 0 2px; } #faireJouer { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--vert); color: #fff; font-size: 15px; cursor: pointer; } #faireCurseur { flex: 1; min-width: 0; height: 40px; accent-color: var(--vert); } #faireMoisNom { flex: none; width: 82px; font-size: 16px; } #faireActions p { margin: 4px 0; }
 .ligne-eau { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0; } .ligne-eau label { display: flex; align-items: center; gap: 7px; } .ligne-eau input { width: 84px; min-height: 40px; font: 600 16px "Outfit", system-ui, sans-serif; border: 1px solid var(--ligne); border-radius: 10px; padding: 0 8px; background: var(--blanc); color: var(--encre); } .ligne-eau em { font-style: normal; color: var(--gris); }
 .eau-total { background: #e3f1f6; border-radius: 14px; padding: 14px; text-align: center; } .eau-total span, .eau-total small { display: block; } .eau-total strong { display: block; font-size: 34px; line-height: 1.15; color: #1d5f78; } #eauCorps h3 { margin: 16px 0 6px; font-size: 16px; }
-.plus > button[hidden] { display: none; }
+.carte.plus > button[hidden] { display: none; }
 #faireDlg .compteur { max-width: 100%; }
 #faireAvis .note:last-child { margin-bottom: 0; }
 /* Mes potagers */
@@ -865,3 +865,7 @@ dialog #toast { top: calc(14px + env(safe-area-inset-top)); bottom: auto; }
 .chip .combien { font-weight: 600; margin-left: 4px; } .etats .comment { grid-column: 1 / -1; margin: 0; font-size: 15px; color: var(--encre); line-height: 1.4; } .etats .comment:empty { display: none; }
 #prevoirListe { list-style: none; margin: 10px 0 0; padding: 0; } #prevoirListe li { display: grid; grid-template-columns: 30px minmax(110px, 1fr) minmax(0, 1.6fr); gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--ligne); } #prevoirListe b { font-weight: 600; }
 @media (max-width: 420px) { #prevoirListe li { grid-template-columns: 30px 1fr; row-gap: 0; } #prevoirListe li > span:last-child { grid-column: 2; } }
+
+/* Démarrage du potager */
+.debut-sel { display: block; width: 100%; box-sizing: border-box; border: 1px solid var(--ligne); border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 16px; min-height: 48px; background: var(--fond); color: var(--encre); }
+#terrainDlg .debut-l, #potDebutL { display: block; margin: 14px 0; } #terrainDlg .debut-sel, #potDebutL .debut-sel { margin-top: 6px; }
