@@ -225,7 +225,7 @@ function rendrePastilles() {
 
 function rendreFiche() {
   const c = CULTURE[choix];
-  $("#fiche").innerHTML = c ? ficheHTML(c) + `<p class="court"><b>${esc(c.nom.split(" (")[0])}</b>${c.re.length ? " · récolte " + periode(cal(c).rec) : ""}</p><button type="button" class="voir" id="btnFiche">Fiche complète ›</button>` : `<p class="note">Glissez sur les cases pour les vider.</p>`;
+  $("#fiche").innerHTML = c ? ficheHTML(c) + `<button type="button" class="voir" id="btnFiche" aria-label="Fiche complète : ${esc(c.nom)}"><span class="court"><b>${esc(c.nom.split(" (")[0])}</b>${c.re.length ? " · récolte " + periode(cal(c).rec) : ""}</span><span>Fiche ›</span></button>` : `<p class="note">Glissez sur les cases pour les vider.</p>`;
 }
 // complet : amis et ennemis avec leur nom (fiche ouverte en grand sur téléphone).
 function ficheHTML(c, complet) {
@@ -253,8 +253,10 @@ function ouvrirFiche() {
 $("#fiche").addEventListener("click", (e) => { if (e.target.closest("#btnFiche")) ouvrirFiche(); });
 
 // Sur téléphone, les cases rétrécissent pour qu'une planche longue tienne dans l'écran.
-const ecart = (p) => (mobile.matches && p.cols > 10 ? 1 : 3);
-const tailleCase = (p) => (mobile.matches ? Math.max(16, Math.min(36, Math.floor((innerWidth - 80 - ecart(p) * (p.cols - 1)) / p.cols))) : 42);
+const etroit = () => largeurPage() <= 340;
+const ecart = (p) => (mobile.matches && (p.cols > 10 || etroit()) ? 1 : 3);
+const largeurPage = () => document.documentElement.clientWidth; // Safari fausse innerWidth quand on zoome
+const tailleCase = (p) => (mobile.matches ? Math.max(etroit() ? 13 : 16, Math.min(largeurPage() > 600 ? 40 : 36, Math.floor((largeurPage() - (etroit() ? 36 : 80) - ecart(p) * (p.cols - 1)) / p.cols))) : 42);
 function rendreJardin(K) {
   $("#jardin").innerHTML = S.planches.map((p) => {
     let cells = "", kg = 0;
@@ -292,7 +294,8 @@ function rendreCalendrier(B) {
   const now = new Date(), pos = ((now.getMonth() + (now.getDate() - 1) / 31) / 12) * 100;
   const bar = (k, segs) => segs.map(([a, b]) => `<i class="${k}" style="left:${(a / 12) * 100}%;width:${((b - a) / 12) * 100}%"></i>`).join("");
   const lignes = [...B.lignes].sort((a, b) => a.c.nom.localeCompare(b.c.nom) || a.serre - b.serre);
-  $("#frise").innerHTML = `<div class="ligne tete"><span></span><div class="axe">${MOIS.map((x) => `<em><span class="l">${x}</span><span class="c">${x[0]}</span></em>`).join("")}</div></div>` +
+  $(".legende").hidden = !B.lignes.length;
+  $("#frise").innerHTML = (B.lignes.length ? `<div class="ligne tete"><span></span><div class="axe">${MOIS.map((x) => `<em><span class="l">${x}</span><span class="c">${x[0]}</span></em>`).join("")}</div></div>` : "") +
     (lignes.length ? lignes.map((l) => { const C = cal(l.c, l.serre); return `<div class="ligne"><span><i style="--c:${l.c.c}">${ico(l.c)}</i><span>${nomL(l)}</span></span><div class="axe">${bar("sem", C.sem)}${bar("pla", C.pla)}${bar("rec", C.rec)}<b style="left:${pos}%"></b></div></div>`; }).join("")
       : '<p class="note">Placez des légumes sur le plan pour voir leur calendrier.</p>');
 }
@@ -302,7 +305,8 @@ function rendreRecoltes(B) {
   const max = Math.max(1, ...tot), pic = tot.indexOf(Math.max(...tot));
   const forts = tot.filter((x) => x >= max * 0.15).length;
   $("#resume").innerHTML = B.kg ? `Environ <b>${fmt(B.kg / Math.max(1, forts * 4.3), 1)} kg par semaine</b> pendant ${forts} mois, avec un pic en ${MOIS_LONG[pic]}.` : "Placez des légumes sur le plan pour estimer vos récoltes.";
-  $("#graph").innerHTML = tot.map((t, i) => `<div class="col"><span class="v">${t >= 0.5 ? fmt(t) : ""}</span><div class="pile">${B.mois[i].sort((a, b) => b.kg - a.kg).map((x) => `<i style="height:${(x.kg / max) * 100}%;--c:${x.l.c.c}" data-info="${x.l.c.e} ${esc(x.l.c.nom)}${x.l.serre ? " (serre)" : ""} : ${fmt(x.kg, 1)} kg"></i>`).join("")}</div><span class="m ${i === new Date().getMonth() ? "cur" : ""}">${MOIS[i]}</span></div>`).join("");
+  $("#graph").hidden = !B.kg; // potager vide : pas de grand cadre blanc
+  $("#graph").innerHTML = tot.map((t, i) => `<div class="col"><span class="v">${t >= 0.5 ? fmt(t) : ""}</span><div class="pile">${B.mois[i].sort((a, b) => b.kg - a.kg).map((x) => `<i style="height:${(x.kg / max) * 100}%;--c:${x.l.c.c}" data-info="${x.l.c.e} ${esc(x.l.c.nom)}${x.l.serre ? " (serre)" : ""} : ${fmt(x.kg, 1)} kg"></i>`).join("")}</div><span class="m ${i === new Date().getMonth() ? "cur" : ""}"><span class="l">${MOIS[i]}</span><span class="c">${MOIS[i][0]}</span></span></div>`).join("");
   const an = String(new Date().getFullYear()), reel = {};
   for (const r of S.recoltes || []) if (r.d.startsWith(an)) reel[r.c] = (reel[r.c] || 0) + r.g / 1000;
   const vus = new Set();
