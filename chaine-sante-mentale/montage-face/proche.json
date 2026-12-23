@@ -1,0 +1,9 @@
+{"slug": "proche", "phrases": [
+ {"texte": "Ne dis plus « appelle-moi si tu as besoin ».", "prises": [[0.97, 3.53]]},
+ {"texte": "« Appelle-moi si tu as besoin », c'est gentil, c'est clair.", "prises": [[6.5, 9.17]]},
+ {"texte": "Mais ça laisse à l'autre tout l'effort de le faire.", "prises": [[12.07, 14.83]]},
+ {"texte": "Et dans la dépression, c'est justement l'effort qui va coûter à la personne.", "prises": [[18.83, 22.87]]},
+ {"texte": "Propose-lui donc quelque chose de concret :", "prises": [[37.33, 39.17]]},
+ {"texte": "je passe, et j'apporte à manger.", "prises": [[40.37, 42.1]]},
+ {"texte": "Et envoie ce Short à quelqu'un qui cherche ses mots. Allez, abonne-toi !", "prises": [[61.53, 65.07]], "corrige": {"0": "Et", "3": "Short", "10": "Allez"}}
+]}

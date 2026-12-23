@@ -1,0 +1,374 @@
+{
+ "duration": 19.133,
+ "sentences": [
+  {
+   "text": "Ne dis plus « appelle-moi si tu as besoin ».",
+   "start": 0.0,
+   "end": 2.567,
+   "words": [
+    {
+     "word": "Ne",
+     "start": 0.0,
+     "end": 0.213
+    },
+    {
+     "word": "dis",
+     "start": 0.213,
+     "end": 0.413
+    },
+    {
+     "word": "plus",
+     "start": 0.413,
+     "end": 0.813
+    },
+    {
+     "word": "appelle-moi",
+     "start": 1.093,
+     "end": 1.613
+    },
+    {
+     "word": "si",
+     "start": 1.613,
+     "end": 1.833
+    },
+    {
+     "word": "tu",
+     "start": 1.833,
+     "end": 1.973
+    },
+    {
+     "word": "as",
+     "start": 1.973,
+     "end": 2.093
+    },
+    {
+     "word": "besoin",
+     "start": 2.093,
+     "end": 2.453
+    }
+   ]
+  },
+  {
+   "text": "« Appelle-moi si tu as besoin », c'est gentil, c'est clair.",
+   "start": 2.567,
+   "end": 5.233,
+   "words": [
+    {
+     "word": "Appelle-moi",
+     "start": 2.567,
+     "end": 3.047
+    },
+    {
+     "word": "si",
+     "start": 3.047,
+     "end": 3.227
+    },
+    {
+     "word": "tu",
+     "start": 3.227,
+     "end": 3.327
+    },
+    {
+     "word": "as",
+     "start": 3.327,
+     "end": 3.427
+    },
+    {
+     "word": "besoin",
+     "start": 3.427,
+     "end": 3.747
+    },
+    {
+     "word": "c'est",
+     "start": 3.987,
+     "end": 4.147
+    },
+    {
+     "word": "gentil",
+     "start": 4.147,
+     "end": 4.547
+    },
+    {
+     "word": "c'est",
+     "start": 4.727,
+     "end": 4.847
+    },
+    {
+     "word": "clair",
+     "start": 4.847,
+     "end": 5.067
+    }
+   ]
+  },
+  {
+   "text": "Mais ça laisse à l'autre tout l'effort de le faire.",
+   "start": 5.233,
+   "end": 8.0,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 5.233,
+     "end": 5.447
+    },
+    {
+     "word": "ça",
+     "start": 5.447,
+     "end": 5.707
+    },
+    {
+     "word": "laisse",
+     "start": 5.707,
+     "end": 6.027
+    },
+    {
+     "word": "à",
+     "start": 6.027,
+     "end": 6.207
+    },
+    {
+     "word": "l'autre",
+     "start": 6.207,
+     "end": 6.567
+    },
+    {
+     "word": "tout",
+     "start": 6.567,
+     "end": 6.887
+    },
+    {
+     "word": "l'effort",
+     "start": 6.887,
+     "end": 7.327
+    },
+    {
+     "word": "de",
+     "start": 7.327,
+     "end": 7.487
+    },
+    {
+     "word": "le",
+     "start": 7.487,
+     "end": 7.587
+    },
+    {
+     "word": "faire",
+     "start": 7.587,
+     "end": 7.847
+    }
+   ]
+  },
+  {
+   "text": "Et dans la dépression, c'est justement l'effort qui va coûter à la personne.",
+   "start": 8.0,
+   "end": 12.033,
+   "words": [
+    {
+     "word": "Et",
+     "start": 8.0,
+     "end": 8.187
+    },
+    {
+     "word": "dans",
+     "start": 8.187,
+     "end": 8.487
+    },
+    {
+     "word": "la",
+     "start": 8.487,
+     "end": 8.627
+    },
+    {
+     "word": "dépression",
+     "start": 8.627,
+     "end": 9.187
+    },
+    {
+     "word": "c'est",
+     "start": 9.487,
+     "end": 9.567
+    },
+    {
+     "word": "justement",
+     "start": 9.567,
+     "end": 9.947
+    },
+    {
+     "word": "l'effort",
+     "start": 9.947,
+     "end": 10.667
+    },
+    {
+     "word": "qui",
+     "start": 10.667,
+     "end": 10.807
+    },
+    {
+     "word": "va",
+     "start": 10.807,
+     "end": 10.947
+    },
+    {
+     "word": "coûter",
+     "start": 10.947,
+     "end": 11.347
+    },
+    {
+     "word": "à",
+     "start": 11.347,
+     "end": 11.447
+    },
+    {
+     "word": "la",
+     "start": 11.447,
+     "end": 11.527
+    },
+    {
+     "word": "personne",
+     "start": 11.527,
+     "end": 11.887
+    }
+   ]
+  },
+  {
+   "text": "Propose-lui donc quelque chose de concret :",
+   "start": 12.033,
+   "end": 13.867,
+   "words": [
+    {
+     "word": "Propose-lui",
+     "start": 12.033,
+     "end": 12.52
+    },
+    {
+     "word": "donc",
+     "start": 12.52,
+     "end": 12.7
+    },
+    {
+     "word": "quelque",
+     "start": 12.7,
+     "end": 12.94
+    },
+    {
+     "word": "chose",
+     "start": 12.94,
+     "end": 13.16
+    },
+    {
+     "word": "de",
+     "start": 13.16,
+     "end": 13.28
+    },
+    {
+     "word": "concret",
+     "start": 13.28,
+     "end": 13.66
+    }
+   ]
+  },
+  {
+   "text": "je passe, et j'apporte à manger.",
+   "start": 13.867,
+   "end": 15.6,
+   "words": [
+    {
+     "word": "je",
+     "start": 13.867,
+     "end": 14.04
+    },
+    {
+     "word": "passe",
+     "start": 14.04,
+     "end": 14.48
+    },
+    {
+     "word": "et",
+     "start": 14.48,
+     "end": 14.74
+    },
+    {
+     "word": "j'apporte",
+     "start": 14.74,
+     "end": 15.12
+    },
+    {
+     "word": "à",
+     "start": 15.12,
+     "end": 15.2
+    },
+    {
+     "word": "manger",
+     "start": 15.2,
+     "end": 15.46
+    }
+   ]
+  },
+  {
+   "text": "Et envoie ce Short à quelqu'un qui cherche ses mots. Allez, abonne-toi !",
+   "start": 15.6,
+   "end": 19.133,
+   "words": [
+    {
+     "word": "Et",
+     "start": 15.6,
+     "end": 15.727
+    },
+    {
+     "word": "envoie",
+     "start": 15.727,
+     "end": 16.087
+    },
+    {
+     "word": "ce",
+     "start": 16.087,
+     "end": 16.227
+    },
+    {
+     "word": "Short",
+     "start": 16.227,
+     "end": 16.607
+    },
+    {
+     "word": "à",
+     "start": 16.607,
+     "end": 16.867
+    },
+    {
+     "word": "quelqu'un",
+     "start": 16.867,
+     "end": 17.327
+    },
+    {
+     "word": "qui",
+     "start": 17.327,
+     "end": 17.547
+    },
+    {
+     "word": "cherche",
+     "start": 17.547,
+     "end": 17.867
+    },
+    {
+     "word": "ses",
+     "start": 17.867,
+     "end": 18.047
+    },
+    {
+     "word": "mots",
+     "start": 18.047,
+     "end": 18.227
+    },
+    {
+     "word": "Allez",
+     "start": 18.227,
+     "end": 18.567
+    },
+    {
+     "word": "abonne-toi",
+     "start": 18.567,
+     "end": 18.867
+    }
+   ]
+  }
+ ]
+}

@@ -6,3 +6,7 @@ out/
 livraison/
 # voix réelle de Julien : jamais dans le dépôt public sans son accord
 public/vo-expl-*.mp3
+# vidéos face caméra de Julien : jamais dans le dépôt public
+public/face-*.mp4
+public/vo-face-*.mp3
+__pycache__/

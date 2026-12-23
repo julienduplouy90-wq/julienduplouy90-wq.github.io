@@ -207,6 +207,8 @@ TRACKS = {
     "expl-douce": dict(dur=125, bpm=58, chords=["Cmaj7", "Am7", "Fmaj7", "Gsus", "Em7", "Am7", "Dm7", "Gsus"], lead="keys", arp=[0, -1, 2, -1, -1, 1, -1, -1], arp2=[-1, 0, -1, 1, -1, -1, 3, -1], drums="none", pad=1.1),
     "expl-boucle": dict(dur=70, bpm=70, chords=["Am", "G", "Fmaj7", "Em7"], lead="bell", arp=[0, 1, 2, 3, 2, 1, 0, -1], drums="soft", pad=0.9),
     "expl-ouvre": dict(dur=170, bpm=80, chords=["F", "C", "Gm7", "Bbmaj7", "F", "Am7", "Bbmaj7", "C"], lead="pluck", arp=[0, 1, 2, -1, 3, 2, 1, -1], arp2=[0, 2, 1, 3, -1, 2, 3, 1], drums="soft", pad=0.8),
+    # Shorts face caméra : une musique différente chacun
+    "face-proche": dict(dur=30, bpm=100, chords=["Dmaj7", "Bm7", "Gmaj7", "Gm"], lead="pluck", arp=[0, 2, 3, -1, 1, -1, 2, 0], arp2=[3, -1, 2, 1, -1, 0, 1, 2], drums="shaker", pad=0.6),
     # Shorts post-partum (histoires) : une musique différente chacun
     "ppmessage": dict(bpm=80, chords=["Ebm7", "Bmaj7", "Db", "Absus"], lead="synth", arp=[0, 2, -1, 1, -1, 3, 2, -1], drums="shaker", pad=0.9),
     "ppsourire": dict(bpm=94, chords=["Bm7", "Gmaj7", "Em7", "F#sus"], lead="marimba", arp=[0, -1, 1, 3, -1, 2, 1, -1], drums="lofi", pad=0.5),
