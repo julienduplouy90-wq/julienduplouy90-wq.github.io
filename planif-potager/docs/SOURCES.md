@@ -30,3 +30,4 @@ Lues à travers les résumés de recherche, pas document par document. Sans sour
 rendement de la courge, du melon et du haricot à rames sur treillis, écartement du haricot à rames, largeur adulte du figuier,
 du noyer, du noisetier, de l'amandier, de l'olivier et du kaki, taille des groseilliers, myrtilliers et de la vigne, mois de récolte des fruits.
 Tailles d'arbres : demi-tige adulte, modifiables par l'utilisateur.
+Arbustes, fraisier et rhubarbe hors planche : tailles, floraisons et récoltes de connaissance générale, sans source.

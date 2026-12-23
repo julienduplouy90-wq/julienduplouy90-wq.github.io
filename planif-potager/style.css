@@ -671,3 +671,29 @@ button { touch-action: manipulation; } /* deux touchers rapides sur + ou − : p
   .actes { flex-wrap: wrap; } .actes .btn { min-height: 36px; padding: 3px 4px; font-size: 13.5px; } .actes .btn.plein { flex: 1 0 100%; order: -1; }
   .panneau.apercu .actes { position: sticky; bottom: -8px; background: var(--blanc); padding-bottom: 4px; flex-wrap: nowrap; } .panneau.apercu .actes .btn.plein { flex: 1; order: 0; }
 }
+
+/* Élément en cours de déplacement : le panneau s'efface, on voit la carte */
+@media (max-width: 820px) and (orientation: portrait) {
+  .panneau.discret > :not(.actes) { display: none; }
+  .panneau.apercu { padding-top: 7px; } .panneau.apercu .mot { margin-bottom: 3px; }
+  .panneau.apercu > div + div { margin-top: 5px; } .panneau.apercu .recolte { margin: 4px 2px 0; }
+}
+
+/* Dire ce que j'ai fait */
+.btn.gros:has(+ .dire) { margin-bottom: 10px; }
+.dire { gap: 8px; color: var(--vert); border: 1.5px solid var(--vert); }
+.dit-saisie { position: relative; }
+#ditTexte { width: 100%; box-sizing: border-box; border: 1.5px solid var(--vert); border-radius: 14px; padding: 10px 40px 10px 12px; font: inherit; font-size: 17px; line-height: 1.35; background: var(--fond); color: var(--encre); resize: none; }
+.dit-saisie .suppr-r { position: absolute; right: 6px; top: 6px; }
+.dlg .note svg { vertical-align: -2px; }
+.dit { border: 1px solid var(--ligne); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 8px; }
+.dit.attend { border-color: #e2a53a; background: #fff9ec; }
+.dit-tete { display: flex; align-items: center; gap: 6px; } .dit-tete b { line-height: 1.15; } .dit-tete .suppr-r { flex: none; } .dit-tete .dit-quoi { flex: 1; min-width: 0; text-align: right; line-height: 1.2; color: var(--gris); font-size: 13.5px; }
+.dlg label.dit-champ:not(.btn) { flex-direction: row; align-items: center; gap: 8px; font-size: 14.5px; }
+.dit-champ span { flex: none; } .dit-quoi i { font-style: normal; } .dit-champ em { font-style: normal; color: var(--gris); }
+.dit-champ input, .dlg .dit-champ select { flex: 1; min-width: 0; width: 0; border: 1px solid var(--ligne); border-radius: 10px; padding: 7px 10px; font-size: 16px; background: var(--blanc); color: var(--encre); }
+.dit .actions { gap: 6px; } .dit .actions .btn { flex: 1; justify-content: center; padding: 6px 4px; min-height: 40px; }
+#ditListe .alerte { color: #8a4b10; font-size: 13.5px; }
+#ditListe:empty { display: none; }
+.collant { position: sticky; bottom: 0; background: var(--blanc); padding: 8px 0 12px; margin-bottom: -12px; } .collant .btn { flex: 1; justify-content: center; min-height: 46px; }
+@media (max-width: 375px) { #ditTexte { font-size: 16px; } #ditDlg .dlg { gap: 9px; } .dit { padding: 8px; } .dit-tete .dit-quoi i, .dit-champ .ou { display: none; } .dit-tete .dit-quoi { font-size: 12px; } .collant .btn { font-size: 15px; padding: 6px; white-space: nowrap; } }
