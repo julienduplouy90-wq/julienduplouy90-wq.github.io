@@ -35,6 +35,7 @@
 - **Version 37** : bouton « Parler » dans « Dire » sur ordinateur (Chrome, Edge, Safari) ; ailleurs, le raccourci de dictée du système est indiqué. Mise en ligne validée le 2026-12-23.
 - **Version 38** : bouton « Parler » retiré à la demande de l'utilisateur, remplacé par un mode d'emploi de la dictée selon l'ordinateur. Mise en ligne validée le 2026-12-23.
 - **Version 39** : onglet Récoltes en deux vues, « À venir » et « Déjà récolté » (par mois, par légume et par variété, avec les dates) ; toutes les variétés proposées en notant une récolte. Mise en ligne validée le 2026-12-23.
+- **Version 40** : poulailler sur le plan (nombre de poules, coq, taille de parc conseillée, abri, perchoirs, pondoirs, eau, nourriture, œufs, règles à connaître). Mise en ligne à valider.
 
 ## Reste à faire
 
