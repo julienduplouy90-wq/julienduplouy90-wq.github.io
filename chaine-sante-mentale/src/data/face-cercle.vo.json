@@ -1,5 +1,5 @@
 {
- "duration": 27.6,
+ "duration": 27.2,
  "sentences": [
   {
    "text": "Annuler une sortie, ça te soulage. Mais c'est le piège.",
@@ -153,9 +153,9 @@
    ]
   },
   {
-   "text": "Mais ta semaine, elle, elle contient quelque chose de bien en moins.",
+   "text": "Mais ta semaine, elle contient quelque chose de bien en moins.",
    "start": 6.9,
-   "end": 10.567,
+   "end": 10.167,
    "words": [
     {
      "word": "Mais",
@@ -174,376 +174,372 @@
     },
     {
      "word": "elle",
-     "start": 7.547,
-     "end": 8.007
-    },
-    {
-     "word": "elle",
-     "start": 8.007,
-     "end": 8.267
+     "start": 7.7,
+     "end": 7.867
     },
     {
      "word": "contient",
-     "start": 8.267,
-     "end": 8.647
+     "start": 7.867,
+     "end": 8.247
     },
     {
      "word": "quelque",
-     "start": 8.647,
-     "end": 8.907
+     "start": 8.247,
+     "end": 8.507
     },
     {
      "word": "chose",
-     "start": 8.907,
-     "end": 9.247
+     "start": 8.507,
+     "end": 8.847
     },
     {
      "word": "de",
-     "start": 9.247,
-     "end": 9.527
+     "start": 8.847,
+     "end": 9.127
     },
     {
      "word": "bien",
-     "start": 9.527,
-     "end": 9.827
+     "start": 9.127,
+     "end": 9.427
     },
     {
      "word": "en",
-     "start": 9.827,
-     "end": 10.033
+     "start": 9.427,
+     "end": 9.633
     },
     {
      "word": "moins",
-     "start": 10.18,
-     "end": 10.42
+     "start": 9.78,
+     "end": 10.02
     }
    ]
   },
   {
    "text": "Alors ton humeur, elle baisse, ton énergie, elle baisse, et tu vas annuler la sortie suivante.",
-   "start": 10.567,
-   "end": 15.767,
+   "start": 10.167,
+   "end": 15.367,
    "words": [
     {
      "word": "Alors",
-     "start": 10.567,
-     "end": 10.873
+     "start": 10.167,
+     "end": 10.473
     },
     {
      "word": "ton",
-     "start": 10.873,
-     "end": 11.213
+     "start": 10.473,
+     "end": 10.813
     },
     {
      "word": "humeur",
-     "start": 11.213,
-     "end": 11.613
+     "start": 10.813,
+     "end": 11.213
     },
     {
      "word": "elle",
-     "start": 11.613,
+     "start": 11.213,
+     "end": 11.373
+    },
+    {
+     "word": "baisse",
+     "start": 11.373,
      "end": 11.773
     },
     {
-     "word": "baisse",
-     "start": 11.773,
-     "end": 12.173
-    },
-    {
      "word": "ton",
-     "start": 12.173,
-     "end": 12.373
+     "start": 11.773,
+     "end": 11.973
     },
     {
      "word": "énergie",
-     "start": 12.373,
-     "end": 12.933
+     "start": 11.973,
+     "end": 12.533
     },
     {
      "word": "elle",
-     "start": 12.933,
-     "end": 13.273
+     "start": 12.533,
+     "end": 12.873
     },
     {
      "word": "baisse",
-     "start": 13.273,
-     "end": 13.653
+     "start": 12.873,
+     "end": 13.253
     },
     {
      "word": "et",
-     "start": 13.653,
-     "end": 13.833
+     "start": 13.253,
+     "end": 13.433
     },
     {
      "word": "tu",
-     "start": 13.833,
-     "end": 14.133
+     "start": 13.433,
+     "end": 13.733
     },
     {
      "word": "vas",
-     "start": 14.133,
-     "end": 14.273
+     "start": 13.733,
+     "end": 13.873
     },
     {
      "word": "annuler",
-     "start": 14.273,
-     "end": 14.753
+     "start": 13.873,
+     "end": 14.353
     },
     {
      "word": "la",
-     "start": 14.753,
-     "end": 14.973
+     "start": 14.353,
+     "end": 14.573
     },
     {
      "word": "sortie",
-     "start": 14.973,
-     "end": 15.193
+     "start": 14.573,
+     "end": 14.793
     },
     {
      "word": "suivante",
-     "start": 15.193,
-     "end": 15.673
+     "start": 14.793,
+     "end": 15.273
     }
    ]
   },
   {
    "text": "C'est un cercle vicieux, et pourtant, c'est la faute de personne.",
-   "start": 15.767,
-   "end": 18.333,
+   "start": 15.367,
+   "end": 17.933,
    "words": [
     {
      "word": "C'est",
-     "start": 15.767,
-     "end": 15.96
+     "start": 15.367,
+     "end": 15.56
     },
     {
      "word": "un",
-     "start": 15.96,
-     "end": 16.06
+     "start": 15.56,
+     "end": 15.66
     },
     {
      "word": "cercle",
-     "start": 16.06,
-     "end": 16.38
+     "start": 15.66,
+     "end": 15.98
     },
     {
      "word": "vicieux",
-     "start": 16.38,
-     "end": 16.78
+     "start": 15.98,
+     "end": 16.38
     },
     {
      "word": "et",
-     "start": 16.78,
-     "end": 17.0
+     "start": 16.38,
+     "end": 16.6
     },
     {
      "word": "pourtant",
-     "start": 17.0,
-     "end": 17.3
+     "start": 16.6,
+     "end": 16.9
     },
     {
      "word": "c'est",
-     "start": 17.3,
-     "end": 17.5
+     "start": 16.9,
+     "end": 17.1
     },
     {
      "word": "la",
-     "start": 17.5,
-     "end": 17.58
+     "start": 17.1,
+     "end": 17.18
     },
     {
      "word": "faute",
-     "start": 17.58,
-     "end": 17.74
+     "start": 17.18,
+     "end": 17.34
     },
     {
      "word": "de",
-     "start": 17.74,
-     "end": 17.84
+     "start": 17.34,
+     "end": 17.44
     },
     {
      "word": "personne",
-     "start": 17.84,
-     "end": 18.1
+     "start": 17.44,
+     "end": 17.7
     }
    ]
   },
   {
    "text": "La bonne nouvelle, c'est que c'est un cercle qui peut redevenir vertueux à plusieurs endroits.",
-   "start": 18.333,
-   "end": 22.7,
+   "start": 17.933,
+   "end": 22.3,
    "words": [
     {
      "word": "La",
-     "start": 18.333,
-     "end": 18.48
+     "start": 17.933,
+     "end": 18.08
     },
     {
      "word": "bonne",
-     "start": 18.48,
-     "end": 18.66
+     "start": 18.08,
+     "end": 18.26
     },
     {
      "word": "nouvelle",
-     "start": 18.66,
-     "end": 18.98
+     "start": 18.26,
+     "end": 18.58
     },
     {
      "word": "c'est",
-     "start": 19.16,
-     "end": 19.24
+     "start": 18.76,
+     "end": 18.84
     },
     {
      "word": "que",
-     "start": 19.24,
-     "end": 19.3
+     "start": 18.84,
+     "end": 18.9
     },
     {
      "word": "c'est",
-     "start": 19.3,
-     "end": 19.42
+     "start": 18.9,
+     "end": 19.02
     },
     {
      "word": "un",
-     "start": 19.42,
-     "end": 19.52
+     "start": 19.02,
+     "end": 19.12
     },
     {
      "word": "cercle",
-     "start": 19.52,
-     "end": 19.86
+     "start": 19.12,
+     "end": 19.46
     },
     {
      "word": "qui",
-     "start": 19.86,
-     "end": 20.02
+     "start": 19.46,
+     "end": 19.62
     },
     {
      "word": "peut",
-     "start": 20.02,
-     "end": 20.24
+     "start": 19.62,
+     "end": 19.84
     },
     {
      "word": "redevenir",
-     "start": 20.24,
-     "end": 20.78
+     "start": 19.84,
+     "end": 20.38
     },
     {
      "word": "vertueux",
-     "start": 20.78,
-     "end": 21.58
+     "start": 20.38,
+     "end": 21.18
     },
     {
      "word": "à",
-     "start": 21.58,
-     "end": 21.92
+     "start": 21.18,
+     "end": 21.52
     },
     {
      "word": "plusieurs",
-     "start": 21.92,
-     "end": 22.16
+     "start": 21.52,
+     "end": 21.76
     },
     {
      "word": "endroits",
-     "start": 22.16,
-     "end": 22.6
+     "start": 21.76,
+     "end": 22.2
     }
    ]
   },
   {
    "text": "Une thérapie, un traitement, des petits gestes, un proche.",
-   "start": 22.7,
-   "end": 26.033,
+   "start": 22.3,
+   "end": 25.633,
    "words": [
     {
      "word": "Une",
-     "start": 22.747,
-     "end": 22.897
+     "start": 22.347,
+     "end": 22.497
     },
     {
      "word": "thérapie",
-     "start": 22.897,
-     "end": 23.597
+     "start": 22.497,
+     "end": 23.197
     },
     {
      "word": "un",
-     "start": 23.597,
-     "end": 23.697
+     "start": 23.197,
+     "end": 23.297
     },
     {
      "word": "traitement",
-     "start": 23.697,
-     "end": 24.377
+     "start": 23.297,
+     "end": 23.977
     },
     {
      "word": "des",
-     "start": 24.377,
-     "end": 24.457
+     "start": 23.977,
+     "end": 24.057
     },
     {
      "word": "petits",
-     "start": 24.457,
-     "end": 24.717
+     "start": 24.057,
+     "end": 24.317
     },
     {
      "word": "gestes",
-     "start": 24.717,
-     "end": 25.267
+     "start": 24.317,
+     "end": 24.867
     },
     {
      "word": "un",
-     "start": 25.333,
-     "end": 25.493
+     "start": 24.933,
+     "end": 25.093
     },
     {
      "word": "proche",
-     "start": 25.493,
-     "end": 25.873
+     "start": 25.093,
+     "end": 25.473
     }
    ]
   },
   {
    "text": "Un seul suffit parfois pour commencer.",
-   "start": 26.033,
-   "end": 27.6,
+   "start": 25.633,
+   "end": 27.2,
    "words": [
     {
      "word": "Un",
-     "start": 26.08,
-     "end": 26.18
+     "start": 25.68,
+     "end": 25.78
     },
     {
      "word": "seul",
-     "start": 26.18,
-     "end": 26.36
+     "start": 25.78,
+     "end": 25.96
     },
     {
      "word": "suffit",
-     "start": 26.36,
-     "end": 26.64
+     "start": 25.96,
+     "end": 26.24
     },
     {
      "word": "parfois",
-     "start": 26.64,
-     "end": 26.88
+     "start": 26.24,
+     "end": 26.48
     },
     {
      "word": "pour",
-     "start": 26.88,
-     "end": 27.06
+     "start": 26.48,
+     "end": 26.66
     },
     {
      "word": "commencer",
-     "start": 27.06,
-     "end": 27.55
+     "start": 26.66,
+     "end": 27.15
     }
    ]
   }
  ],
  "coupes": [
   1.9,
-  10.033,
-  13.833,
-  25.333
+  7.7,
+  9.633,
+  13.433,
+  24.933
  ]
 }

@@ -1,7 +1,7 @@
 // Short face caméra 4 : la pensée symptôme (IMG_8048).
 import React from "react";
 import data from "../data/face-nul.vo.json";
-import { Lune, Thermo } from "./reexport";
+import { Dormeur, Thermo } from "./reexport";
 import { Pers } from "../long/props";
 import { VOData } from "../short/voshort";
 import { FaceShort, faceSeconds, mots } from "./engine";
@@ -14,7 +14,7 @@ const Fievre = () => { const t = useT(), f = at(1, "fièvre"), c = at(1, "cloche
 const Lucide = () => { const t = useT(), n = at(2, "nul"), l = at(2, "lucide"), g = ease(t, l - 0.4, l); return (
   <V><Sol /><Pers x={350} y={560} s={0.5} mouth="flat" eyes="open" brows="none" /><Pop at={n - 0.3} x={710} y={440} s={1.15}><Pensee p={ease(t, n - 0.1, n + 0.5)} /></Pop>
     <At x={350} y={560 - (1 - g) * 160} s={0.5} o={g}><Ink d="M-74 -10 a34 34 0 1 0 68 0 a34 34 0 1 0 -68 0 M6 -10 a34 34 0 1 0 68 0 a34 34 0 1 0 -68 0 M-6 -10 h12" width={10} color={ACCENT} /></At><S at={n - 0.3} f="pop" v={0.25} /><S at={l - 0.1} f="ding1" v={0.22} /></V>); };
-const Signe = () => { const t = useT(), s = at(3, "signe"), i = at(3, "l'insomnie"); return <V>{t < i - 0.12 && <Stick at={s - 0.5} y={410} s={0.85} r={-3}><Pensee color={ACCENT} /></Stick>}<Stick at={i - 0.12} s={0.95}><Lune /></Stick></V>; };
+const Signe = () => { const s = at(3, "signe"), i = at(3, "l'insomnie"); return <V><Stick at={at(3, "dévaloriser") - 0.2} x={225} y={370} s={0.85} r={-3}><Pensee /></Stick><Stick at={i - 0.12} x={850} y={385} s={0.4}><Dormeur eyes="wide" /></Stick><S at={s} f="ding1" v={0.2} /></V>; };
 const Interieur = () => { const t = useT(), d = at(4, "difficile"), k = ease(t, 0.2, d); return (
   <V><Ink d="M60 1260 H1020" width={9} /><Pers x={540} y={800} s={0.95} brows="worried" mouth="flat" eyes="open" look={[Math.sin(t * 2.4) * 14, 0]} />
     {[0, 1, 2, 3, 4, 5].map((i) => <g key={i} opacity={k * 0.9} transform={`translate(${540 + Math.sin(t * 1.3 + i * 1.7) * 40} ${600 + i * 118})`}><Ink d="M-330 0 q55 -44 110 0 t110 0 t110 0 t110 0 t110 0 t110 0" width={16} color={i % 2 ? GREY : "#C9C2B4"} /></g>)}

@@ -1,5 +1,5 @@
 {
- "duration": 22.8,
+ "duration": 22.1,
  "sentences": [
   {
    "text": "Tu dors dix heures, et tu te lèves épuisé ?",
@@ -165,303 +165,302 @@
   {
    "text": "C'est un vrai signe de la maladie, comme le sommeil ou l'appétit qui se dérègle.",
    "start": 6.6,
-   "end": 11.8,
+   "end": 11.1,
    "words": [
     {
      "word": "C'est",
-     "start": 6.6,
-     "end": 6.793
+     "start": 6.643,
+     "end": 6.803
     },
     {
      "word": "un",
-     "start": 6.793,
-     "end": 6.953
+     "start": 6.803,
+     "end": 6.963
     },
     {
      "word": "vrai",
-     "start": 6.953,
-     "end": 7.173
+     "start": 6.963,
+     "end": 7.203
     },
     {
      "word": "signe",
-     "start": 7.173,
-     "end": 7.573
+     "start": 7.203,
+     "end": 7.583
     },
     {
      "word": "de",
-     "start": 7.573,
-     "end": 7.713
+     "start": 7.583,
+     "end": 7.723
     },
     {
      "word": "la",
-     "start": 7.713,
-     "end": 7.873
+     "start": 7.723,
+     "end": 7.883
     },
     {
      "word": "maladie",
-     "start": 7.873,
-     "end": 8.473
+     "start": 7.883,
+     "end": 8.583
     },
     {
      "word": "comme",
-     "start": 8.6,
-     "end": 8.88
+     "start": 8.663,
+     "end": 8.803
     },
     {
      "word": "le",
-     "start": 8.88,
-     "end": 9.3
+     "start": 8.803,
+     "end": 9.003
     },
     {
      "word": "sommeil",
-     "start": 9.673,
-     "end": 10.133
+     "start": 9.003,
+     "end": 9.443
     },
     {
      "word": "ou",
-     "start": 10.133,
-     "end": 10.293
+     "start": 9.443,
+     "end": 9.603
     },
     {
      "word": "l'appétit",
-     "start": 10.293,
-     "end": 10.873
+     "start": 9.603,
+     "end": 10.183
     },
     {
      "word": "qui",
-     "start": 10.873,
-     "end": 11.013
+     "start": 10.183,
+     "end": 10.303
     },
     {
      "word": "se",
-     "start": 11.013,
-     "end": 11.193
+     "start": 10.303,
+     "end": 10.503
     },
     {
      "word": "dérègle",
-     "start": 11.193,
-     "end": 11.633
+     "start": 10.503,
+     "end": 11.083
     }
    ]
   },
   {
    "text": "Mais ça peut aussi avoir une autre cause, la thyroïde par exemple.",
-   "start": 11.8,
-   "end": 15.0,
+   "start": 11.1,
+   "end": 14.3,
    "words": [
     {
      "word": "Mais",
-     "start": 11.8,
-     "end": 11.947
+     "start": 11.1,
+     "end": 11.247
     },
     {
      "word": "ça",
-     "start": 11.947,
-     "end": 12.227
+     "start": 11.247,
+     "end": 11.527
     },
     {
      "word": "peut",
-     "start": 12.227,
-     "end": 12.367
+     "start": 11.527,
+     "end": 11.667
     },
     {
      "word": "aussi",
-     "start": 12.367,
-     "end": 12.667
+     "start": 11.667,
+     "end": 11.967
     },
     {
      "word": "avoir",
-     "start": 12.667,
-     "end": 12.867
+     "start": 11.967,
+     "end": 12.167
     },
     {
      "word": "une",
-     "start": 12.867,
-     "end": 13.027
+     "start": 12.167,
+     "end": 12.327
     },
     {
      "word": "autre",
+     "start": 12.327,
+     "end": 12.487
+    },
+    {
+     "word": "cause",
+     "start": 12.487,
+     "end": 12.827
+    },
+    {
+     "word": "la",
      "start": 13.027,
      "end": 13.187
     },
     {
-     "word": "cause",
-     "start": 13.187,
-     "end": 13.527
-    },
-    {
-     "word": "la",
-     "start": 13.727,
-     "end": 13.887
-    },
-    {
      "word": "thyroïde",
-     "start": 13.887,
-     "end": 14.447
+     "start": 13.187,
+     "end": 13.747
     },
     {
      "word": "par",
-     "start": 14.447,
-     "end": 14.567
+     "start": 13.747,
+     "end": 13.867
     },
     {
      "word": "exemple",
-     "start": 14.567,
-     "end": 14.907
+     "start": 13.867,
+     "end": 14.207
     }
    ]
   },
   {
    "text": "Donc si ça dure depuis plus de deux semaines, le bon réflexe, c'est d'en parler à un médecin,",
-   "start": 15.0,
-   "end": 19.567,
+   "start": 14.3,
+   "end": 18.867,
    "words": [
     {
      "word": "Donc",
-     "start": 15.0,
-     "end": 15.173
+     "start": 14.3,
+     "end": 14.473
     },
     {
      "word": "si",
-     "start": 15.173,
-     "end": 15.333
+     "start": 14.473,
+     "end": 14.633
     },
     {
      "word": "ça",
-     "start": 15.333,
-     "end": 15.473
+     "start": 14.633,
+     "end": 14.773
     },
     {
      "word": "dure",
-     "start": 15.473,
-     "end": 15.673
+     "start": 14.773,
+     "end": 14.973
     },
     {
      "word": "depuis",
-     "start": 15.673,
-     "end": 15.953
+     "start": 14.973,
+     "end": 15.253
     },
     {
      "word": "plus",
-     "start": 15.953,
-     "end": 16.273
+     "start": 15.253,
+     "end": 15.573
     },
     {
      "word": "de",
-     "start": 16.273,
-     "end": 16.473
+     "start": 15.573,
+     "end": 15.773
     },
     {
      "word": "deux",
-     "start": 16.473,
-     "end": 16.673
+     "start": 15.773,
+     "end": 15.973
     },
     {
      "word": "semaines",
-     "start": 16.673,
-     "end": 17.033
+     "start": 15.973,
+     "end": 16.333
     },
     {
      "word": "le",
-     "start": 17.267,
-     "end": 17.393
+     "start": 16.567,
+     "end": 16.693
     },
     {
      "word": "bon",
-     "start": 17.393,
-     "end": 17.533
+     "start": 16.693,
+     "end": 16.833
     },
     {
      "word": "réflexe",
-     "start": 17.533,
-     "end": 18.267
+     "start": 16.833,
+     "end": 17.567
     },
     {
      "word": "c'est",
-     "start": 18.267,
-     "end": 18.427
+     "start": 17.567,
+     "end": 17.727
     },
     {
      "word": "d'en",
-     "start": 18.427,
-     "end": 18.547
+     "start": 17.727,
+     "end": 17.847
     },
     {
      "word": "parler",
-     "start": 18.547,
-     "end": 18.827
+     "start": 17.847,
+     "end": 18.127
     },
     {
      "word": "à",
-     "start": 18.827,
-     "end": 18.987
+     "start": 18.127,
+     "end": 18.287
     },
     {
      "word": "un",
-     "start": 18.987,
-     "end": 19.107
+     "start": 18.287,
+     "end": 18.407
     },
     {
      "word": "médecin",
-     "start": 19.107,
-     "end": 19.427
+     "start": 18.407,
+     "end": 18.727
     }
    ]
   },
   {
    "text": "Parce qu'une fatigue qui dure, ça s'explore. Abonne-toi !",
-   "start": 19.567,
-   "end": 22.8,
+   "start": 18.867,
+   "end": 22.1,
    "words": [
     {
      "word": "Parce",
-     "start": 19.567,
-     "end": 19.747
+     "start": 18.867,
+     "end": 19.047
     },
     {
      "word": "qu'une",
-     "start": 19.747,
-     "end": 20.187
+     "start": 19.047,
+     "end": 19.487
     },
     {
      "word": "fatigue",
-     "start": 20.187,
-     "end": 20.527
+     "start": 19.487,
+     "end": 19.827
     },
     {
      "word": "qui",
-     "start": 20.527,
-     "end": 20.987
+     "start": 19.827,
+     "end": 20.287
     },
     {
      "word": "dure",
-     "start": 20.987,
-     "end": 21.327
+     "start": 20.287,
+     "end": 20.627
     },
     {
      "word": "ça",
-     "start": 21.467,
-     "end": 21.733
+     "start": 20.767,
+     "end": 21.033
     },
     {
      "word": "s'explore",
-     "start": 21.733,
-     "end": 22.233
+     "start": 21.033,
+     "end": 21.533
     },
     {
      "word": "Abonne-toi",
-     "start": 22.3,
-     "end": 22.653
+     "start": 21.6,
+     "end": 21.953
     }
    ]
   }
  ],
  "coupes": [
   8.6,
-  9.3,
-  17.267,
-  18.267,
-  21.467,
-  22.3
+  16.567,
+  17.567,
+  20.767,
+  21.6
  ]
 }

@@ -1,5 +1,5 @@
 {
- "duration": 29.267,
+ "duration": 27.567,
  "sentences": [
   {
    "text": "Oh, je suis nul. Et si c'était un symptôme ?",
@@ -200,318 +200,317 @@
   {
    "text": "Pourtant, dans la dépression, se dévaloriser, c'est un signe, au même titre que l'insomnie.",
    "start": 9.0,
-   "end": 15.567,
+   "end": 13.867,
    "words": [
     {
      "word": "Pourtant",
-     "start": 9.0,
-     "end": 9.38
+     "start": 9.103,
+     "end": 9.463
     },
     {
      "word": "dans",
-     "start": 9.38,
-     "end": 9.54
+     "start": 9.463,
+     "end": 9.523
     },
     {
      "word": "la",
-     "start": 9.54,
-     "end": 9.68
+     "start": 9.523,
+     "end": 9.663
     },
     {
      "word": "dépression",
-     "start": 9.68,
-     "end": 10.32
+     "start": 9.663,
+     "end": 10.383
     },
     {
      "word": "se",
-     "start": 10.7,
-     "end": 12.153
+     "start": 10.383,
+     "end": 10.463
     },
     {
      "word": "dévaloriser",
-     "start": 12.153,
-     "end": 12.953
+     "start": 10.463,
+     "end": 11.483
     },
     {
      "word": "c'est",
-     "start": 12.953,
-     "end": 13.353
+     "start": 11.483,
+     "end": 11.663
     },
     {
      "word": "un",
-     "start": 13.353,
-     "end": 13.473
+     "start": 11.663,
+     "end": 11.783
     },
     {
      "word": "signe",
-     "start": 13.473,
-     "end": 13.933
+     "start": 11.783,
+     "end": 12.363
     },
     {
      "word": "au",
-     "start": 14.067,
-     "end": 14.207
+     "start": 12.427,
+     "end": 12.497
     },
     {
      "word": "même",
-     "start": 14.207,
-     "end": 14.367
+     "start": 12.497,
+     "end": 12.677
     },
     {
      "word": "titre",
-     "start": 14.367,
-     "end": 14.727
+     "start": 12.677,
+     "end": 13.133
     },
     {
      "word": "que",
-     "start": 14.833,
-     "end": 14.94
+     "start": 13.19,
+     "end": 13.25
     },
     {
      "word": "l'insomnie",
-     "start": 14.94,
-     "end": 15.4
+     "start": 13.25,
+     "end": 13.867
     }
    ]
   },
   {
    "text": "Et c'est d'ailleurs ce qui rend cette maladie difficile à repérer de l'intérieur.",
-   "start": 15.567,
-   "end": 19.533,
+   "start": 13.867,
+   "end": 17.833,
    "words": [
     {
      "word": "Et",
-     "start": 15.567,
-     "end": 15.687
+     "start": 13.867,
+     "end": 13.987
     },
     {
      "word": "c'est",
-     "start": 15.687,
-     "end": 15.887
+     "start": 13.987,
+     "end": 14.187
     },
     {
      "word": "d'ailleurs",
-     "start": 15.887,
-     "end": 16.167
+     "start": 14.187,
+     "end": 14.467
     },
     {
      "word": "ce",
-     "start": 16.167,
-     "end": 16.347
+     "start": 14.467,
+     "end": 14.647
     },
     {
      "word": "qui",
-     "start": 16.347,
-     "end": 16.427
+     "start": 14.647,
+     "end": 14.727
     },
     {
      "word": "rend",
-     "start": 16.427,
-     "end": 16.607
+     "start": 14.727,
+     "end": 14.907
     },
     {
      "word": "cette",
-     "start": 16.607,
-     "end": 16.947
+     "start": 14.907,
+     "end": 15.247
     },
     {
      "word": "maladie",
-     "start": 16.947,
-     "end": 17.567
+     "start": 15.247,
+     "end": 15.867
     },
     {
      "word": "difficile",
-     "start": 17.567,
-     "end": 18.047
+     "start": 15.867,
+     "end": 16.347
     },
     {
      "word": "à",
-     "start": 18.047,
-     "end": 18.367
+     "start": 16.347,
+     "end": 16.667
     },
     {
      "word": "repérer",
-     "start": 18.367,
-     "end": 18.807
+     "start": 16.667,
+     "end": 17.107
     },
     {
      "word": "de",
-     "start": 18.807,
-     "end": 18.947
+     "start": 17.107,
+     "end": 17.247
     },
     {
      "word": "l'intérieur",
-     "start": 18.947,
-     "end": 19.307
+     "start": 17.247,
+     "end": 17.607
     }
    ]
   },
   {
    "text": "En thérapie, on apprend à remarquer ces différentes pensées, et ensuite, on apprend à les vérifier, tout simplement.",
-   "start": 19.533,
-   "end": 25.3,
+   "start": 17.833,
+   "end": 23.6,
    "words": [
     {
      "word": "En",
-     "start": 19.533,
-     "end": 19.653
+     "start": 17.833,
+     "end": 17.953
     },
     {
      "word": "thérapie",
-     "start": 19.653,
-     "end": 20.093
+     "start": 17.953,
+     "end": 18.393
     },
     {
      "word": "on",
-     "start": 20.213,
-     "end": 20.273
+     "start": 18.513,
+     "end": 18.573
     },
     {
      "word": "apprend",
-     "start": 20.273,
-     "end": 20.593
+     "start": 18.573,
+     "end": 18.893
     },
     {
      "word": "à",
-     "start": 20.593,
-     "end": 20.873
+     "start": 18.893,
+     "end": 19.173
     },
     {
      "word": "remarquer",
-     "start": 20.873,
-     "end": 21.453
+     "start": 19.173,
+     "end": 19.753
     },
     {
      "word": "ces",
-     "start": 21.453,
-     "end": 21.873
+     "start": 19.753,
+     "end": 20.173
     },
     {
      "word": "différentes",
-     "start": 21.873,
-     "end": 22.253
+     "start": 20.173,
+     "end": 20.553
     },
     {
      "word": "pensées",
-     "start": 22.253,
-     "end": 22.673
+     "start": 20.553,
+     "end": 20.973
     },
     {
      "word": "et",
-     "start": 22.8,
-     "end": 22.94
+     "start": 21.1,
+     "end": 21.24
     },
     {
      "word": "ensuite",
-     "start": 22.94,
-     "end": 23.3
+     "start": 21.24,
+     "end": 21.6
     },
     {
      "word": "on",
-     "start": 23.44,
-     "end": 23.48
+     "start": 21.74,
+     "end": 21.78
     },
     {
      "word": "apprend",
-     "start": 23.48,
-     "end": 23.78
+     "start": 21.78,
+     "end": 22.08
     },
     {
      "word": "à",
-     "start": 23.78,
-     "end": 24.0
+     "start": 22.08,
+     "end": 22.3
     },
     {
      "word": "les",
-     "start": 24.0,
-     "end": 24.12
+     "start": 22.3,
+     "end": 22.42
     },
     {
      "word": "vérifier",
-     "start": 24.12,
-     "end": 24.56
+     "start": 22.42,
+     "end": 22.86
     },
     {
      "word": "tout",
-     "start": 24.56,
-     "end": 24.72
+     "start": 22.86,
+     "end": 23.02
     },
     {
      "word": "simplement",
-     "start": 24.72,
-     "end": 25.06
+     "start": 23.02,
+     "end": 23.36
     }
    ]
   },
   {
    "text": "Une pensée peut donc sembler vraie et être un symptôme. Abonne-toi !",
-   "start": 25.3,
-   "end": 29.267,
+   "start": 23.6,
+   "end": 27.567,
    "words": [
     {
      "word": "Une",
-     "start": 25.3,
-     "end": 25.45
+     "start": 23.6,
+     "end": 23.75
     },
     {
      "word": "pensée",
-     "start": 25.45,
-     "end": 25.75
+     "start": 23.75,
+     "end": 24.05
     },
     {
      "word": "peut",
-     "start": 25.75,
-     "end": 25.95
+     "start": 24.05,
+     "end": 24.25
     },
     {
      "word": "donc",
-     "start": 25.95,
-     "end": 26.19
+     "start": 24.25,
+     "end": 24.49
     },
     {
      "word": "sembler",
-     "start": 26.19,
-     "end": 26.81
+     "start": 24.49,
+     "end": 25.11
     },
     {
      "word": "vraie",
-     "start": 26.81,
-     "end": 27.25
+     "start": 25.11,
+     "end": 25.55
     },
     {
      "word": "et",
-     "start": 27.267,
-     "end": 27.453
+     "start": 25.567,
+     "end": 25.753
     },
     {
      "word": "être",
-     "start": 27.453,
-     "end": 27.953
+     "start": 25.753,
+     "end": 26.253
     },
     {
      "word": "un",
-     "start": 27.953,
-     "end": 28.093
+     "start": 26.253,
+     "end": 26.393
     },
     {
      "word": "symptôme",
-     "start": 28.093,
-     "end": 28.513
+     "start": 26.393,
+     "end": 26.813
     },
     {
      "word": "Abonne-toi",
-     "start": 28.633,
-     "end": 29.04
+     "start": 26.933,
+     "end": 27.34
     }
    ]
   }
  ],
  "coupes": [
-  10.7,
-  14.067,
-  14.833,
-  22.8,
-  27.267,
-  28.633
+  12.367,
+  13.133,
+  21.1,
+  25.567,
+  26.933
  ]
 }

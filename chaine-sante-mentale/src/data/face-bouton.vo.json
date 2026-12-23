@@ -1,5 +1,5 @@
 {
- "duration": 41.467,
+ "duration": 39.033,
  "sentences": [
   {
    "text": "Dépression ou manque de volonté ? Des chercheurs ont testé.",
@@ -404,216 +404,216 @@
   {
    "text": "La différence se joue donc avant, quand le cerveau compare l'effort et la récompense.",
    "start": 25.733,
-   "end": 32.067,
+   "end": 30.967,
    "words": [
     {
      "word": "La",
-     "start": 25.733,
-     "end": 25.86
+     "start": 25.79,
+     "end": 25.87
     },
     {
      "word": "différence",
-     "start": 25.86,
-     "end": 26.26
+     "start": 25.87,
+     "end": 26.33
     },
     {
      "word": "se",
-     "start": 26.26,
-     "end": 26.6
+     "start": 26.33,
+     "end": 26.59
     },
     {
      "word": "joue",
-     "start": 26.6,
-     "end": 26.7
+     "start": 26.59,
+     "end": 26.71
     },
     {
      "word": "donc",
-     "start": 26.7,
-     "end": 27.0
+     "start": 26.71,
+     "end": 27.01
     },
     {
      "word": "avant",
-     "start": 27.0,
-     "end": 27.58
+     "start": 27.01,
+     "end": 27.79
     },
     {
      "word": "quand",
-     "start": 27.8,
-     "end": 27.94
+     "start": 27.843,
+     "end": 27.923
     },
     {
      "word": "le",
-     "start": 27.94,
-     "end": 28.1
+     "start": 27.923,
+     "end": 28.083
     },
     {
      "word": "cerveau",
-     "start": 28.56,
-     "end": 28.9
+     "start": 28.083,
+     "end": 28.563
     },
     {
      "word": "compare",
-     "start": 29.613,
-     "end": 30.053
+     "start": 28.563,
+     "end": 28.963
     },
     {
      "word": "l'effort",
-     "start": 30.053,
-     "end": 30.833
+     "start": 28.963,
+     "end": 29.723
     },
     {
      "word": "et",
-     "start": 30.833,
-     "end": 31.213
+     "start": 29.723,
+     "end": 30.123
     },
     {
      "word": "la",
-     "start": 31.213,
-     "end": 31.353
+     "start": 30.123,
+     "end": 30.263
     },
     {
      "word": "récompense",
-     "start": 31.353,
-     "end": 31.953
+     "start": 30.263,
+     "end": 30.963
     }
    ]
   },
   {
    "text": "Dans la dépression, l'effort paraît plus lourd, et la récompense plus faible.",
-   "start": 32.067,
-   "end": 37.333,
+   "start": 30.967,
+   "end": 34.9,
    "words": [
     {
      "word": "Dans",
-     "start": 32.067,
-     "end": 32.187
+     "start": 31.01,
+     "end": 31.09
     },
     {
      "word": "la",
-     "start": 32.187,
-     "end": 32.327
+     "start": 31.09,
+     "end": 31.21
     },
     {
      "word": "dépression",
-     "start": 32.327,
-     "end": 32.907
+     "start": 31.21,
+     "end": 31.87
     },
     {
      "word": "l'effort",
-     "start": 34.293,
-     "end": 34.593
+     "start": 31.87,
+     "end": 32.17
     },
     {
      "word": "paraît",
-     "start": 34.593,
-     "end": 34.913
+     "start": 32.17,
+     "end": 32.49
     },
     {
      "word": "plus",
-     "start": 34.913,
-     "end": 35.233
+     "start": 32.49,
+     "end": 32.81
     },
     {
      "word": "lourd",
-     "start": 35.233,
-     "end": 35.553
+     "start": 32.81,
+     "end": 33.267
     },
     {
      "word": "et",
-     "start": 35.7,
-     "end": 35.793
+     "start": 33.32,
+     "end": 33.39
     },
     {
      "word": "la",
-     "start": 35.793,
-     "end": 35.933
+     "start": 33.39,
+     "end": 33.51
     },
     {
      "word": "récompense",
-     "start": 35.933,
-     "end": 36.473
+     "start": 33.51,
+     "end": 34.09
     },
     {
      "word": "plus",
-     "start": 36.473,
-     "end": 36.813
+     "start": 34.09,
+     "end": 34.39
     },
     {
      "word": "faible",
-     "start": 36.813,
-     "end": 37.173
+     "start": 34.39,
+     "end": 34.89
     }
    ]
   },
   {
    "text": "Dire « fais un effort » à quelqu'un, c'est donc viser complètement à côté. Abonne-toi !",
-   "start": 37.333,
-   "end": 41.467,
+   "start": 34.9,
+   "end": 39.033,
    "words": [
     {
      "word": "Dire",
-     "start": 37.333,
-     "end": 37.72
+     "start": 34.9,
+     "end": 35.287
     },
     {
      "word": "fais",
-     "start": 38.0,
-     "end": 38.1
+     "start": 35.567,
+     "end": 35.667
     },
     {
      "word": "un",
-     "start": 38.1,
-     "end": 38.28
+     "start": 35.667,
+     "end": 35.847
     },
     {
      "word": "effort",
-     "start": 38.28,
-     "end": 38.58
+     "start": 35.847,
+     "end": 36.147
     },
     {
      "word": "à",
-     "start": 38.68,
-     "end": 38.76
+     "start": 36.247,
+     "end": 36.327
     },
     {
      "word": "quelqu'un",
-     "start": 38.76,
-     "end": 39.14
+     "start": 36.327,
+     "end": 36.707
     },
     {
      "word": "c'est",
-     "start": 39.26,
-     "end": 39.38
+     "start": 36.827,
+     "end": 36.947
     },
     {
      "word": "donc",
-     "start": 39.38,
-     "end": 39.56
+     "start": 36.947,
+     "end": 37.127
     },
     {
      "word": "viser",
-     "start": 39.56,
-     "end": 39.96
+     "start": 37.127,
+     "end": 37.527
     },
     {
      "word": "complètement",
-     "start": 39.96,
-     "end": 40.34
+     "start": 37.527,
+     "end": 37.907
     },
     {
      "word": "à",
-     "start": 40.34,
-     "end": 40.52
+     "start": 37.907,
+     "end": 38.087
     },
     {
      "word": "côté",
-     "start": 40.52,
-     "end": 40.72
+     "start": 38.087,
+     "end": 38.287
     },
     {
      "word": "Abonne-toi",
-     "start": 40.867,
-     "end": 41.253
+     "start": 38.433,
+     "end": 38.82
     }
    ]
   }
@@ -625,9 +625,7 @@
   12.533,
   22.367,
   27.8,
-  28.9,
-  33.4,
-  35.7,
-  40.867
+  33.267,
+  38.433
  ]
 }
