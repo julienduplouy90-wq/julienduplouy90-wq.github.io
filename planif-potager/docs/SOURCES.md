@@ -16,3 +16,17 @@ Quand les sources divergent, la valeur retenue est prudente. Arrondis : la grill
 **Sans source trouvée, valeurs de connaissance générale** : aneth, fraisier, rendement du basilic, du maïs et du persil,
 bonus de rendement sous serre (+40 %), dates par climat, prix au kilo, bons et mauvais voisins.
 Courge : 1,5 m² convient aux variétés peu coureuses ; un potiron coureur demande jusqu'à 4 m².
+
+**Légumes sur treillis** (`GRIMPANTS` dans `data.js`), consultées le 2026-12-23
+- Concombre, 50 cm entre plants sur treillis au lieu de 80 cm au sol : https://www.letribunaldunet.fr/jardinage/concombres-treillis-culture-verticale-potager-espace.html
+- Concombre palissé sous tunnel, environ 5,6 kg/m² (essai professionnel, donc plutôt haut pour un jardin) : https://www.grab.fr/wp-content/uploads/2020/12/4-CONCOMBRE-ABRIS-CR-VARIETES-PG-AB-GRAB-2020.pdf
+- Courges et melons palissés, 45 à 60 cm entre plants : https://sunset.com/garden/fruits-veggies/vertical-veggies
+
+**Fruitiers et petits fruits** (`ESPECES` dans `jardin.js`)
+- Distances de plantation des fruitiers (ProSpecieRara) : https://www.prospecierara.ch/fileadmin/user_upload/prospecierara.ch/Pflanzen/Obst/Distances_plantations_arbres.pdf
+- Arbustes à petits fruits (Bruxelles Environnement) : https://document.environnement.brussels/opac_css/elecfile/IF%20Potager%2007%20Arbustes%20petits%20fruits%20FR
+
+Lues à travers les résumés de recherche, pas document par document. Sans source trouvée, valeurs de connaissance générale :
+rendement de la courge, du melon et du haricot à rames sur treillis, écartement du haricot à rames, largeur adulte du figuier,
+du noyer, du noisetier, de l'amandier, de l'olivier et du kaki, taille des groseilliers, myrtilliers et de la vigne, mois de récolte des fruits.
+Tailles d'arbres : demi-tige adulte, modifiables par l'utilisateur.

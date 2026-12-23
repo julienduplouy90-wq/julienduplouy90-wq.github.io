@@ -53,5 +53,15 @@ const CULTURES = [
   { id: "capucine", nom: "Capucine (auxiliaire)", e: "🌼", fam: "aut", c: "#ffcc80", place: [2, 2], rdt: 0, prix: 0, sd: [4, 5, 6], re: [], amis: ["courgette", "tomate", "chou"], ennemis: [] },
 ];
 
-for (const c of CULTURES) if (c.place) c.dens = 16 / (c.place[0] * c.place[1]);
-const CULTURE = Object.fromEntries(CULTURES.map((c) => [c.id, c]));
+// Les mêmes, menées en hauteur sur un treillis : le plant tient au sol dans moins de place.
+// `base` renvoie au légume d'origine (photo, voisins, dates, carnet). Sources : docs/SOURCES.md.
+const GRIMPANTS = [
+  { base: "concombre", nom: "Concombre grimpant", place: [2, 2], rdt: 5 },
+  { base: "courge", nom: "Courge grimpante", place: [3, 2], rdt: 5 },
+  { base: "melon", nom: "Melon grimpant", place: [2, 2], rdt: 4 },
+  { base: "haricot", nom: "Haricot à rames", dens: 16, rdt: 2 },
+].map((g) => ({ ...CULTURES.find((c) => c.id === g.base), ...g, id: g.base + "-v" }));
+
+for (const c of [...CULTURES, ...GRIMPANTS]) if (c.place) c.dens = 16 / (c.place[0] * c.place[1]);
+const CULTURE = Object.fromEntries([...CULTURES, ...GRIMPANTS].map((c) => [c.id, c]));
+for (const c of Object.values(CULTURE)) c.idb = c.base || c.id;
