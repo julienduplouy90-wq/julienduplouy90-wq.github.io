@@ -277,7 +277,7 @@ function creerJardin(app) {
   // Une planche avec ses légumes, chacun à sa taille ; gardée en image tant que son contenu ne change pas.
   const BORD = 20;
   function imagePlanche(p) {
-    const cle = "p" + (p.rond ? "o" : "") + p.cols + "x" + p.rows + JSON.stringify(p.cases);
+    const cle = "p" + (p.rond ? "o" : "") + p.cols + "x" + p.rows + "r" + (p.rot || 0) + JSON.stringify(p.cases);
     if (!cache.has(cle) && cache.size > 160) for (const k of cache.keys()) if (k[0] === "p") cache.delete(k);
     return memoire(cle, () => {
       const l = long(p), w = larg(p), e = Math.min(2.4, 1800 / (Math.max(l, w) + 2 * BORD)), [c, g] = feuille((l + 2 * BORD) * e, (w + 2 * BORD) * e);
@@ -290,20 +290,29 @@ function creerJardin(app) {
       g.fillStyle = "#8a5d3b"; g.fillRect(-4, -4, l + 8, w + 8); g.fillStyle = "#b98558"; g.fillRect(-4, -4, l + 8, 2.5); g.fillRect(-4, -4, 2.5, w + 8);
       g.fillStyle = M.terre(); g.fillRect(0, 0, l, w); g.fillStyle = "rgba(0,0,0,.22)"; g.fillRect(0, 0, l, 4); g.fillRect(0, 0, 4, w);
       }
+      // Les photos de plants sont vues un peu de face : elles restent droites à l'écran même si la planche est tournée,
+      // et celles du bas de l'écran passent devant.
+      const A = rad(p), pieds = [], fils = [];
       for (const t of app.plants(p)) {
         const cu = app.culture(t.id), n = Math.min(25, app.nbPlants(cu, t.w * t.h)), L = t.w * 25, H = t.h * 25, im = photo(cu.idb);
         const gx = Math.max(1, Math.min(n, Math.round(Math.sqrt((n * L) / H) + 0.2))), gy = Math.ceil(n / gx), z = Math.min(L / gx, H / gy) * (n === 1 ? 1.12 : 1.22);
         for (let i = 0; i < n; i++) {
           const li = Math.floor(i / gx), nl = li === gy - 1 ? n - gx * li : gx, x = t.c * 25 + (((i % gx) + 0.5) * L) / nl, y = t.r * 25 + ((li + 0.5) * H) / gy;
-          g.fillStyle = "rgba(0,0,0,.22)"; g.beginPath(); g.ellipse(x + z * 0.06, y + z * 0.1, z * 0.4, z * 0.36, 0, 0, 7); g.fill();
-          if (im) g.drawImage(im, x - z / 2, y - z / 2, z, z);
-          else { g.fillStyle = cu.c; g.beginPath(); g.arc(x, y, z * 0.35, 0, 7); g.fill(); }
+          pieds.push({ x, y, z, im, c: cu.c, bas: Math.round(x * Math.sin(A) + y * Math.cos(A)) });
         }
-        if (cu.base) { // treillis : piquets et fils le long du rang
+        if (cu.treillis) fils.push(() => { // treillis : piquets et fils le long du rang
           const y = t.r * 25 + H * 0.5, x = t.c * 25; g.strokeStyle = "rgba(245,235,210,.9)"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + L, y); for (let q = 6; q < L; q += 12) { g.moveTo(x + q, y - 4); g.lineTo(x + q, y + 4); } g.stroke();
           g.fillStyle = "#c79a63"; for (const q of [x + 1, x + L - 1]) { g.beginPath(); g.arc(q, y, 3, 0, 7); g.fill(); }
-        }
+        });
       }
+      for (const { x, y, z, im, c } of pieds.sort((a, b) => a.bas - b.bas)) {
+        g.save(); g.translate(x, y); g.rotate(-A);
+        g.fillStyle = "rgba(0,0,0,.22)"; g.beginPath(); g.ellipse(z * 0.06, z * 0.1, z * 0.4, z * 0.36, 0, 0, 7); g.fill();
+        if (im) g.drawImage(im, -z / 2, -z / 2, z, z);
+        else { g.fillStyle = c; g.beginPath(); g.arc(0, 0, z * 0.35, 0, 7); g.fill(); }
+        g.restore();
+      }
+      for (const f of fils) f();
       return c;
     });
   }
@@ -347,7 +356,7 @@ function creerJardin(app) {
   // Robinet, prise : 30 cm en vrai, mais jamais plus petit que 22 pixels à l'écran.
   const taillePoint = (o) => (o.id === "v" || !vue ? o.l : Math.max(o.l, 22 / vue.k));
   function point(g, o, fond, signe) {
-    const e = taillePoint(o) / 26; g.scale(e, e);
+    const e = taillePoint(o) / 26; g.scale(e, e); g.rotate(-rad(o)); // le dessin reste droit
     g.fillStyle = "rgba(20,35,15,.3)"; g.beginPath(); g.arc(1.2, 1.8, 13, 0, 7); g.fill();
     g.fillStyle = "#fff"; g.beginPath(); g.arc(0, 0, 13, 0, 7); g.fill(); g.fillStyle = fond; g.beginPath(); g.arc(0, 0, 11.3, 0, 7); g.fill(); g.fillStyle = "#fff"; signe(g);
   }

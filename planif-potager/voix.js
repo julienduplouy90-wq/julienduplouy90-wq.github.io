@@ -31,6 +31,18 @@ function legumeA(M, i) {
   for (const [id, n] of LEGUMES_VOIX) if (n.every((x, j) => M[i + j] !== undefined && singulier(M[i + j]) === singulier(x))) return { id, n: n.length };
   return null;
 }
+// Variétés : dites après le légume (« tomates noires de Crimée »), ou seules quand le nom ne prête pas à confusion.
+const VAR_VOIX = Object.entries(VARIETES).flatMap(([id, l]) => l.map((v) => ({ id, v: v.n, n: mots(v.n).map(singulier) }))).sort((a, b) => b.n.length - a.n.length);
+const VAR_AMBIGUES = new Set(["Cerise rouge", "Cerise noire", "Poire jaune", "Grand vert", "Fin vert", "Plein le panier", "Violette longue", "Gros long d'été", "Grosse bouclée", "Feuille de laitue", "Boule de neige", "Violet à jets"]);
+const VAR_CONNUES = new Set("Marmande|Ratte|Bintje|Roseval|Vitelotte|Amandine|Butternut|Gariguette|Sucrine|Iceberg|Romanesco|Sungold|Patidou|Contender|Crapaudine".split("|"));
+const VAR_SEULES = VAR_VOIX.filter((x) => (VAR_CONNUES.has(x.v) || (x.n.length > 1 && !["de", "d", "a", "des"].includes(x.n[0]) && !VAR_AMBIGUES.has(x.v))) && VAR_VOIX.filter((y) => y.n.join() === x.n.join()).length === 1);
+const suiteA = (M, i, n) => n.every((x, j) => M[i + j] !== undefined && singulier(M[i + j]) === x);
+const varSeuleA = (M, i) => VAR_SEULES.find((x) => suiteA(M, i, x.n));
+// Variété dite dans le nom même du légume (« butternut ») ou juste après ; n = mots en tout.
+function varieteA(M, i, leg) {
+  for (let j = i; j <= i + leg.n; j++) { const x = VAR_VOIX.find((y) => y.id === leg.id && suiteA(M, j, y.n) && j + y.n.length >= i + leg.n); if (x) return { v: x.v, n: j - i + x.n.length }; }
+  return null;
+}
 // Nombre écrit en chiffres ou en lettres : { v, n mots }.
 function nombreA(M, i) {
   if (/^\d/.test(M[i] || "")) return { v: +M[i], n: 1 };
@@ -80,7 +92,7 @@ function comprendre(texte, planches = [], jour = new Date()) {
     return M[i] === "serre" ? { serre: true, n: 1 } : null;
   };
   // La quantité annonce-t-elle le légume suivant (« 2 kilos de tomates ») ou complète-t-elle le précédent (« tomates, 2 kilos ») ?
-  const ensuite = (i) => { while (LIENS.has(M[i]) && !legumeA(M, i)) i++; return !!legumeA(M, i) || M[i - 1] === "de" || M[i - 1] === "d"; };
+  const ensuite = (i) => { while (LIENS.has(M[i]) && !legumeA(M, i)) i++; return !!legumeA(M, i) || !!varSeuleA(M, i) || M[i - 1] === "de" || M[i - 1] === "d"; };
   const quantite = (o, i, debut) => {
     const der = actions[actions.length - 1], colle = o.g && der?.fin === debut && !["de", "d"].includes(M[i]); // « tomates 2 kg courgettes 1 kg »
     if ((colle || !ensuite(i)) && der && (actions.length > dVerbe || colle) && !der.g && (o.g ? der.quoi === "rec" || !der.quoi : !der.n && !der.rangs)) Object.assign(der, o, o.g ? { quoi: "rec" } : {}); else q = o;
@@ -103,12 +115,14 @@ function comprendre(texte, planches = [], jour = new Date()) {
     }
     if (["encore", "autre", "autres"].includes(m) || (m === "plus" && M[i - 1] === "en")) { plus = true; if (actions.length > dVerbe && m === "plus") actions[actions.length - 1].plus = true; i++; continue; }
     if (m === "demi" && GRAMMES[M[i + 1]]) { quantite({ g: GRAMMES[M[i + 1]] / 2 }, i + 2, i); i += 2; continue; }
-    const leg = legumeA(M, i);
+    let leg = legumeA(M, i), vari = null;
+    if (leg?.id) { vari = varieteA(M, i, leg); if (vari) leg = { id: leg.id, n: vari.n }; }
+    else if (!leg) { const x = varSeuleA(M, i); if (x) { leg = { id: x.id, n: x.n.length }; vari = x; } }
     if (leg) {
       const der = actions[actions.length - 1];
       if (!leg.id) { inconnus.push((q ? qTxt(q) + " " : "") + M.slice(i, i + leg.n).join(" ")); q = null; }
-      else if (!q && der && der.id === leg.id && der.fin === i) der.fin = i + leg.n; // « courge butternut » dit en deux noms
-      else { actions.push({ quoi: q?.g ? (quoi && quoi !== "rec" ? quoi : "rec") : quoi, id: leg.id, ...(q || {}), ...(quoi !== "rec" && lieu ? lieu : {}), ...(plus ? { plus: true } : {}), d: date, fin: i + leg.n }); q = null; plus = false; }
+      else if (!q && der && der.id === leg.id && der.fin === i) { der.fin = i + leg.n; if (vari) der.v = vari.v; } // « courge butternut » dit en deux noms
+      else { actions.push({ quoi: q?.g ? (quoi && quoi !== "rec" ? quoi : "rec") : quoi, id: leg.id, ...(vari ? { v: vari.v } : {}), ...(q || {}), ...(quoi !== "rec" && lieu ? lieu : {}), ...(plus ? { plus: true } : {}), d: date, fin: i + leg.n }); q = null; plus = false; }
       i += leg.n; continue;
     }
     const N = m === "un" && M[i + 1] === "peu" ? null : nombreA(M, i);
@@ -138,7 +152,7 @@ function comprendre(texte, planches = [], jour = new Date()) {
 const qTxt = (q) => (q.g ? (q.g >= 1000 ? q.g / 1000 + " kg" : q.g + " g") : String(q.n || q.rangs));
 
 /* Branché par app.js, qui prête ses fonctions (comme creerJardin). */
-function creerVoix({ etat, $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg }) {
+function creerVoix({ etat, $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg, nomBas, plants, casesDe }) {
 /* ---------- Placer sur une planche ---------- */
 // Cherche la place de n plants (ou de rangs entiers) ; renvoie les cases à remplir et ce qui tient.
 function placerVoix(p, id, { n, rangs }) {
@@ -163,7 +177,8 @@ function placerVoix(p, id, { n, rangs }) {
 /* ---------- La fenêtre ---------- */
 let dits = [], ditTexte = null, ditInconnus = [], ditRefus = "";
 const VERBES = { rec: "Récolté", pla: "Planté", sem: "Semé" };
-const auPlanVoix = (id) => etat().planches.filter((p) => casesValides(p).some(([, x]) => base(x) === base(id)));
+// Avec une variété, on ne reconnaît sur le plan que la même, ou des plants dont la variété n'est pas précisée.
+const auPlanVoix = (id) => etat().planches.filter((p) => casesValides(p).some(([, x]) => base(x) === base(id) && (!CULTURE[id].variete || !CULTURE[x].variete || CULTURE[x].variete === CULTURE[id].variete)));
 function lireVoix() {
   const t = $("#ditTexte").value;
   if (t === ditTexte) return;
@@ -172,6 +187,8 @@ function lireVoix() {
   const R = comprendre(t, etat().planches);
   ditInconnus = [...new Set(R.inconnus)]; ditRefus = R.refus || "";
   dits = R.actions.map((a) => {
+    if (a.v) { a.id = avecVariete(a.id, a.v); connue(a.id); }
+    a.dit = a.n;
     if (a.quoi === "rec" || !a.quoi) return { ...a, k: uid() };
     const deja = auPlanVoix(a.id), ici = a.serre ? etat().planches.filter((p) => p.serre) : etat().planches;
     // déjà prévu sur le plan : on coche, on ne plante pas en double (sauf « encore », « autres »)
@@ -195,7 +212,7 @@ const pretVoix = (a) => (!a.quoi ? false : a.quoi === "rec" ? a.g > 0 : a.ou ===
 function rendreVoix() {
   simulerVoix();
   $("#ditListe").innerHTML = dits.map((a) => {
-    const c = CULTURE[a.id], tete = `<div class="dit-tete"><span class="mini">${ico(c)}</span><b>${esc(c.nom.split(" (")[0])}</b><span class="dit-quoi">${a.quoi ? VERBES[a.quoi] : ""}${a.quoi ? (a.d === isoJour() ? "<i> aujourd'hui</i>" : " le " + jourTxt(a.d)) : ""}</span><button type="button" class="suppr-r" data-non="1" aria-label="Retirer ${esc(c.nom)}">✕</button></div>`;
+    const c = CULTURE[a.id], tete = `<div class="dit-tete"><span class="mini">${ico(c)}</span><b>${esc(c.court || c.nom.split(" (")[0])}${c.variete ? `<small>${esc(c.variete)}</small>` : ""}</b><span class="dit-quoi">${a.quoi ? VERBES[a.quoi] : ""}${a.quoi ? (a.d === isoJour() ? "<i> aujourd'hui</i>" : " le " + jourTxt(a.d)) : ""}</span><button type="button" class="suppr-r" data-non="1" aria-label="Retirer ${esc(c.nom)}">✕</button></div>`;
     let corps;
     if (!a.quoi) corps = `<p>Qu'avez-vous fait ?</p><div class="actions">${Object.entries(VERBES).map(([k, t]) => `<button type="button" class="btn" data-quoi="${k}">${t}</button>`).join("")}</div>`;
     else if (a.quoi === "rec") corps = `<label class="dit-champ"><span>${a.g ? "Poids" : a.n ? `${a.n} pièce${a.n > 1 ? "s" : ""}, poids` : "Quel poids ?"}</span><input type="number" inputmode="decimal" min="0" step="any" data-v="g" value="${a.g ? a.g / 1000 : ""}" placeholder="0" aria-label="Poids en kilos"><em>kg</em></label>`;
@@ -246,10 +263,15 @@ $("#ditOk").onclick = () => {
   const etats = simulerVoix(), fait = [];
   etat().faits ||= {};
   for (const a of dits) {
-    const c = CULTURE[a.id], nom = c.nom.split(" (")[0].toLowerCase();
-    if (a.quoi === "rec") { recoltes().push({ id: uid(), c: c.idb, g: a.g, d: a.d }); fait.push(`${kgTxt(a.g)} de ${nom}`); continue; }
+    const c = CULTURE[a.id], nom = nomBas(c);
+    if (a.quoi === "rec") { recoltes().push({ id: uid(), c: c.idb, g: a.g, d: a.d, ...(c.variete ? { v: c.variete } : {}) }); fait.push(`${kgTxt(a.g)} de ${nom}`); continue; }
     const la = a.ou === "deja" ? auPlanVoix(a.id).filter((p) => !a.planche || p.id === a.planche || !auPlanVoix(a.id).some((x) => x.id === a.planche)) : [etat().planches.find((p) => p.id === a.ou)];
     for (const p of la) etat().faits[cleL({ c, serre: p.serre }) + "|" + a.quoi] = a.d;
+    // déjà prévu sans variété : on précise laquelle sur les plants cochés
+    if (a.ou === "deja" && c.variete && !la.some((p) => casesValides(p).some(([, x]) => base(x) === c.idb && CULTURE[x].variete === c.variete))) {
+      let reste = a.dit || Infinity;
+      for (const p of la) for (const t of plants(p)) if (reste > 0 && base(t.id) === c.idb && !CULTURE[t.id].variete) { const id = avecVariete(t.id, c.variete); connue(id); for (const k of casesDe(t)) p.cases[k] = id; reste -= nbPlants(CULTURE[id], t.w * t.h); }
+    }
     fait.push(`${nom} ${a.quoi === "sem" ? "semé" : "planté"}`);
   }
   for (const [id, v] of Object.entries(etats)) etat().planches.find((p) => p.id === id).cases = v.cases;

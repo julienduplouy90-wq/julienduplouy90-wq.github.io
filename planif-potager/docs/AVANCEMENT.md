@@ -27,6 +27,7 @@
 - 2026-12-23 (v30), demande de l'utilisateur : banc en bois, pierre, métal ou autre (150 × 50 cm, modifiable). Mise en ligne validée.
 - 2026-12-23 (v31), demandes de l'utilisateur : « je ne peux pas descendre plus bas » → la carte défile jusqu'en bas malgré le panneau, avance quand on tient un élément près du bord, le panneau s'efface pendant le geste, la poignée s'écarte des petits éléments. « Dire ce que j'ai fait » (`voix.js`) : récoltes, plantations et semis dictés avec le micro du clavier, validés avant d'être notés, compris sur l'appareil. Nouveaux éléments : arbustes, fraisier, rhubarbe, robinet, prise électrique, mare ou bassin. Mise en ligne validée.
 - 2026-12-23 (v32), demande de l'utilisateur : notes datées dans « Au jardin » (`notes`), et note attachée à un élément du plan (champ `note`), signalée par un papier jaune. Mise en ligne validée.
+- 2026-12-23 (v33), demandes de l'utilisateur : 282 variétés réparties sur tous les légumes, plus la sienne à écrire (`varietes.js`, identifiant `tomate~Noire de Crimée`, champ `v` au carnet), choisies à la plantation, sur un plant en place, à la récolte ou à la voix. Correction : dans une planche tournée, les plants étaient dessinés tête en bas ; ils restent droits à l'écran. Mise en ligne à valider.
 
 ## Reste à faire
 

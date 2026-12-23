@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/tomate-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="stylesheet" href="style.css?v=33">
 </head>
 <body>
   <header class="top">
@@ -188,10 +188,20 @@
           <button type="button" class="btn" id="poidsZero">Remettre à 0</button>
           <button type="button" class="btn" id="poidsRetour">‹ Autre légume</button>
         </div>
+        <label class="date-r" id="varRecolteL" hidden>Variété<select id="varRecolte"></select></label>
         <label class="date-r">Récolté le<input type="date" id="dateRecolte"></label>
         <button type="button" class="btn plein gros" id="poidsNoter" disabled>Noter</button>
       </div>
       <button type="button" class="btn" id="recolteFermer">Annuler</button>
+    </form>
+  </dialog>
+
+  <dialog id="varDlg">
+    <form class="dlg" novalidate>
+      <h2 id="varTitre">Variété</h2>
+      <input type="search" class="cherche" id="varCherche" placeholder="Chercher ou écrire" aria-label="Chercher ou écrire une variété" autocomplete="off" maxlength="40" enterkeyhint="done">
+      <div id="varListe"></div>
+      <div class="actions fin collant"><button type="button" class="btn" id="varFermer">Annuler</button></div>
     </form>
   </dialog>
 
@@ -240,10 +250,11 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=32"></script>
-  <script src="credits.js?v=32"></script>
-  <script src="jardin.js?v=32"></script>
-  <script src="voix.js?v=32"></script>
-  <script src="app.js?v=32"></script>
+  <script src="data.js?v=33"></script>
+  <script src="varietes.js?v=33"></script>
+  <script src="credits.js?v=33"></script>
+  <script src="jardin.js?v=33"></script>
+  <script src="voix.js?v=33"></script>
+  <script src="app.js?v=33"></script>
 </body>
 </html>
