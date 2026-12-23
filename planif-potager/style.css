@@ -304,9 +304,13 @@ dialog { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overfl
 .m .c { display: none; }
 .sous { margin: -6px 0 18px; color: var(--gris); }
 .graph { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(3px, 1vw, 12px); height: 260px; }
+.graph-titre { margin: 18px 0 10px; font-size: 15px; }
+.graph-titre[hidden] { display: none; }
+.col .v small { display: block; font-size: 10px; font-weight: 500; line-height: 1; }
 .col { display: flex; flex-direction: column; align-items: center; }
-.v { font-size: 13px; font-weight: 600; color: var(--vert); height: 20px; }
-.pile { flex: 1; width: 100%; max-width: 52px; display: flex; flex-direction: column-reverse; border-radius: 10px; overflow: hidden; }
+.v { font-size: 13px; font-weight: 600; color: var(--vert); height: 32px; line-height: 1.2; text-align: center; flex: none; }
+.pile { flex: 1; width: 100%; max-width: 52px; display: flex; flex-direction: column-reverse; }
+.pile i:last-child { border-radius: 8px 8px 0 0; }
 .pile i { background: var(--c); min-height: 1px; }
 .pile i + i { border-bottom: 1.5px solid #fff; }
 .m { font-size: 13px; color: var(--gris); margin-top: 6px; }
