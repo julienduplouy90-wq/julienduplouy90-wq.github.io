@@ -31,6 +31,7 @@ const VIDES = new Set(("couche couches epaisseur epandu epandre etale etaler eta
 const singulier = (m) => (m === "radis" || m === "pois" || m === "panais" || m === "maiss" || m === "mais" ? m : m === "aulx" ? "ail" : m.replace(/eaux$/, "eau").replace(/oux$/, "ou").replace(/s$/, ""));
 function mots(t) {
   return t.toLowerCase().replace(/œ/g, "oe").replace(/½|\b1\/2\b/g, " demi ").replace(/¼|\b1\/4\b/g, " un quart ").replace(/¾|\b3\/4\b/g, " trois quarts ").replace(/(\d) ?[x×*] ?(?=\d)/g, "$1 fois ").replace(/[x×] ?(?=\d)/g, " fois ").replace(/ma[iï]s(?= doux)|maïs/g, "maiss").replace(/\b(du|de|le|les|des) mais\b/g, "$1 maiss").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/\b(?:mini |petits? )?tun+(?:el|elle|e)?s? (?:nantais\w*|nante[sz]?)\b/g, "protection tunnelnantais")
     .replace(/\bsous (?:un |le |la |l |mon |ma )?(?:tunnel|abri|chassis|verriere)\b/g, "sous serre").replace(/\b(dans|sous) (?:mon |le |un )(?:tunnel|chassis)\b/g, "sous serre")
     // « planche numéro un », « planche n° 1 », « la première planche » → planche 1
     .replace(/\bnumeros?\b|\bn ?[°º]|\bno\.? ?(?=\d)|#(?= ?\d)/g, " ")
@@ -80,8 +81,28 @@ function mesureA(M, i) {
   j++; let cm = N.v * 100;
   if (M[j] === "et" && /^demie?$/.test(M[j + 1] || "")) return { cm: cm + 50, n: j + 2 - i };
   const s = nombreA(M, j);
-  if (s && s.v < 100 && Number.isInteger(s.v) && !/^(m|metres?|kg|kilos?|g|gr|grammes?|fois|plants?|pieds?|rangs?)$/.test(M[j + s.n] || "") && !legumeA(M, j + s.n)) { cm += s.v < 10 ? s.v * 10 : s.v; j += s.n + (/^(cm|centimetres?)$/.test(M[j + s.n] || "") ? 1 : 0); }
+  const prof = s && /^(cm|centimetres?)$/.test(M[j + s.n] || "") && /^(de|d|en) (profond|haut)|^(profond|haut)/.test(M.slice(j + s.n + 1, j + s.n + 3).join(" ")); // « 1 m, 40 cm de profondeur » : deux mesures
+  if (s && !prof && s.v < 100 && Number.isInteger(s.v) && !/^(m|metres?|kg|kilos?|g|gr|grammes?|fois|plants?|pieds?|rangs?)$/.test(M[j + s.n] || "") && !legumeA(M, j + s.n)) { cm += s.v < 10 ? s.v * 10 : s.v; j += s.n + (/^(cm|centimetres?)$/.test(M[j + s.n] || "") ? 1 : 0); }
   return { cm, n: j - i };
+}
+// Une protection à partir de i → { t, n } : voile d'hivernage, de forçage, tunnel nantais, filet anti-insectes. « voile » seul : selon le mois.
+function protecA(M, i, mois) {
+  let k = i; if (M[k] === "protection") k++;
+  if (M[k] === "tunnelnantais") return { t: "tunnel", n: k + 1 - i };
+  if (/^filets?$/.test(M[k] || "")) { k++; while (/^(anti|contre|a|les|aux|l|de|d|insectes?|antiinsectes?|protection|mouches?|altises?|pucerons?|pieride|mailles?|fines?)$/.test(M[k] || "")) { if (M[k] === "de" && !/^(protection|mailles?)$/.test(M[k + 1] || "")) break; if (/^(les|l|a|d)$/.test(M[k]) && !/^(insectes?|mouches?|altises?|pucerons?|mailles?)$/.test(M[k + 1] || "")) break; k++; } return { t: "filet", n: k - i }; }
+  if (/^(voiles?|p17|p30)$/.test(M[k] || "")) {
+    let t = M[k] === "p17" ? "forcage" : M[k] === "p30" ? "hiver" : ""; let j = k + 1; while (/^(de|d|anti|a|l)$/.test(M[j] || "")) j++;
+    if (/^(hivernages?|hiver|gel|protection|p30)$/.test(M[j] || "")) { t = "hiver"; k = j; } else if (/^(forcages?|forsages?|croissance|p17)$/.test(M[j] || "")) { t = "forcage"; k = j; } else if (/^insectes?$/.test(M[j] || "")) { t = "filet"; k = j; }
+    return { t: t || (mois >= 9 || mois <= 1 ? "hiver" : "forcage"), n: k + 1 - i };
+  }
+  return null;
+}
+// « 40 cm de profondeur », « profond de 40 cm » à partir de i → { cm, n }. haut : « 40 cm de haut » aussi
+function profA(M, i, haut) {
+  const mot = haut ? /^(profondeurs?|profonde?s?|haut|haute|hauteur)$/ : /^(profondeurs?|profonde?s?)$/, cm = (x) => Math.max(5, Math.min(200, Math.round(x.nu ? (parseFloat(x.cm) >= 500 ? x.cm / 100 : x.cm) : x.cm)));
+  if (mot.test(M[i] || "")) { let k = i + 1; while (/^(de|d|est|fait|a|environ)$/.test(M[k] || "")) k++; const x = mesureA(M, k); return x ? { cm: cm(x), n: k + x.n - i } : null; }
+  const x = mesureA(M, i); if (!x || (x.nu && /^une?$/.test(M[i]))) return null;
+  let k = i + x.n; while (/^(de|d|en)$/.test(M[k] || "")) k++; return mot.test(M[k] || "") && !(/^profonde?s?$/.test(M[k]) && M[k + 1] === "de" && mesureA(M, k + 2)) ? { cm: cm(x), n: k + 1 - i } : null;
 }
 const BACS = /^(planches?|bacs?|carres?|parcelles?|plates?bandes?|platebandes?)$/, NEUF = /^nouve(au|aux|lles?)$/;
 const CREER = /^(cree\w*|creation|ajoute\w*|rajoute\w*|construi\w*|fabriqu\w*|fait|faire|fais|monte[rsz]?|montee?s?|prepar\w*|install\w*|amenag\w*|ouvert\w*|ouvr\w*|mis|mets|mettre|pose[rs]?|posee?s?)$/;
@@ -99,7 +120,7 @@ function creationsA(M, reperes, valeur) {
     const cree = M.slice(Math.max(0, b - 4), Math.max(0, b)).some((x) => CREER.test(x)) || CREER.test(M[b] || "");
     if (!neuve && !(nb && cree && !legumeA(M, i + 2) && !legumeA(M, i + 1))) continue;
     if (neuve && defini && !cree && !mesureA(M, M[i + 1] === "de" ? i + 2 : i + 1)) continue;
-    const de = nb ? b : b + 1, o = { rond: /^rond/.test(M[i + 1] || "") || /^rond/.test(M[i - 1] || "") }, k = "@" + C.length;
+    const de = nb ? b : b + 1, o = { rond: /^rond/.test(M[i + 1] || "") || /^rond/.test(M[i - 1] || ""), ...(/^bacs?$/.test(M[i]) ? { bac: true } : {}) }, k = "@" + C.length;
     M.splice(de, i + 1 - de + (NEUF.test(M[i + 1] || "") ? 1 : 0), k); C.push(o);
     for (let n = 1; n < Math.min(6, nb?.v || 1); n++) C.push({ copie: C.length - n });
     i = de;
@@ -124,6 +145,7 @@ function creationsA(M, reperes, valeur) {
   const relie = /^(sur|par|fois|et|de|d|en)$/, mot = /^(longs?|longueur|larges?|largeur|diametre|cote|profondeur)$/;
   for (let c = C.length - 1; c >= 0; c--) {
     const o = C[c], at = M.indexOf("@" + c); if (at < 0) continue;
+    for (let i = at + 1; i < M.length && M[i][0] !== "@"; i++) { const x = profA(M, i, true); if (!x) continue; let a = i; while (/^(et|avec|une?|de|d|sur|fait|a|la|sa)$/.test(M[a - 1] || "") && a - 1 > at) a--; o.prof = x.cm; o.bac = true; M.splice(a, i + x.n - a); break; }
     for (let i = at + 1; i < M.length && M[i][0] !== "@"; i++) {
       const A = mesureA(M, i); if (!A) continue;
       const role = (k) => { let j = k; if (/^(de|d|en|du)$/.test(M[j] || "")) j++; return mot.test(M[j] || "") ? { r: M[j], n: j + 1 - k } : { r: "", n: 0 }; };
@@ -132,7 +154,7 @@ function creationsA(M, reperes, valeur) {
       if (A.nu && !lie) { i += A.n - 1; continue; }
       if (GRAMMES[M[i + A.n]]) { i += A.n - 1; continue; }
       let fin = j;
-      if (lie) { fin = s + B.n; const rb = role(fin); fin += rb.n; [o.l, o.w] = /^larg/.test(ra.r) || /^long/.test(rb.r) ? [B.cm, A.cm] : [A.cm, B.cm]; }
+      if (lie) { fin = s + B.n; const rb = role(fin); fin += rb.n; [o.l, o.w] = /^larg/.test(ra.r) || /^long/.test(rb.r) ? [B.cm, A.cm] : [A.cm, B.cm]; const h = /^(sur|par|fois)$/.test(M[fin] || "") && mesureA(M, fin + 1); if (h && !legumeA(M, fin + 1 + h.n)) { o.prof ||= Math.max(5, Math.min(200, Math.round(h.cm))); o.bac = true; fin += 1 + h.n; } }
       else if (/^larg/.test(ra.r)) o.w = A.cm; else if (/^(diam|cote)/.test(ra.r) || o.rond || /^carre/.test(M[at + 1] || "")) { o.l = o.w = A.cm; if (/^diam/.test(ra.r)) o.rond = true; } else o.l = A.cm;
       let a = i; while (/^(de|d|fait|qui|mesure|mesurant|elle|il|faisant|environ|a|avec|dimensions?|taille)$/.test(M[a - 1] || "") && a - 1 > at) a--;
       M.splice(a, fin - a); break;
@@ -289,6 +311,15 @@ function comprendre(texte, planches = [], jour = new Date(), objets = []) {
       dLieu = actions.length; i += n; continue;
     }
     if (/^(non|pardon|plutot|rectification|erreur)$/.test(m)) { corrige = true; i++; continue; }
+    if (/^(proteg|couvr|couvert|voile$)/.test(m) && M.slice(i + 1).some((_, j) => protecA(M, i + 1 + j, 0)) && !protecA(M, i, 0)) { quoi = null; i++; continue; } // « j'ai couvert la planche 2 avec un voile »
+    const pro = protecA(M, i, jour.getMonth());
+    if (pro) { let fin = false; for (let j = i - 1; j >= 0; j--) { if (OTER.test(M[j])) { fin = true; break; } if (/^(mis|mets|met|mettre|pos|install|couv|proteg|ajout|rajout|plant|sem)/.test(M[j])) break; }
+      actions.push({ quoi: "prot", t: pro.t, ...(fin ? { parti: true } : {}), ...(lieu || {}), d: date }); i += pro.n; q = null; continue; }
+    { // « la profondeur du bac 1 est de 40 cm », « le bac 1 fait 40 cm de profondeur »
+      let x = profA(M, i, M.some((y) => /^bacs?$/.test(y))), n = x?.n;
+      if (!x && m === "profondeur") for (let k = i + 1; k < Math.min(M.length, i + 9); k++) { const y = mesureA(M, k); if (y && (!y.nu || k > i + 3) && !nombreA(M, k - 1)) { const z = profA(["profondeur", ...M.slice(k, k + y.n)], 0); x = z; n = 1; M.splice(k, y.n); break; } }
+      if (x && !(actions[actions.length - 1]?.quoi === "apport" && !/^bacs?$/.test(M.join(" ")))) { actions.push({ quoi: "prof", cm: x.cm, ...(lieu || {}), d: date }); i += n; q = null; continue; }
+    }
     const X = m === "plein" && M[i + 1] === "soleil" ? ["soleil", 2] : /^(mi|demi)$/.test(m) && M[i + 1] === "ombre" ? ["matin", 2] : m === "soleil" ? (/\bmatin\b/.test(M.slice(i, i + 4).join(" ")) ? ["matin", 1] : /\b(apres|soir)\b/.test(M.slice(i, i + 5).join(" ")) ? ["aprem", 1] : ["soleil", 1]) : m === "ombre" ? ["ombre", 1] : null;
     if (X) { const a = actions[actions.length - 1]; if (a?.quoi === "expo" && !a.planche) a.x = X[0]; else actions.push({ quoi: "expo", x: X[0], ...(lieu || {}), d: date }); i += X[1]; continue; }
     const mat = quoi !== "ote" && quoi !== "rec" && !legumeA(M, i) && !/^(au|aux)$/.test(M[i - 1] || "") && matiereA(M, i, lasagne && iL(i));
@@ -333,7 +364,7 @@ function comprendre(texte, planches = [], jour = new Date(), objets = []) {
       if (pris) { quoi = "ote"; grp++; remplit = 0; dVerbe = dLieu = actions.length; q = null; if (M[k - 1] === "et") k--; i = k; continue; }
     }
     if (OTER.test(m) || (/^arrach/.test(m) && (intention || remplace) && !dit) || (m === "plus" && /^(veux|veut|voulons|voudrais)$/.test(M[i - 1]) && /^(de|d|aucune?)$/.test(M[i + 1] || ""))) {
-      const vise = M.slice(i + 1, i + 5), autre = vise.some((x) => /^(gourmands?|feuilles?|herbes?|limaces?|escargots?|pucerons?|doryphores?|chenilles?|bache|voile|filet|fleurs?|rejets?|stolons?|cailloux|terre|paillage)$/.test(x));
+      const vise = M.slice(i + 1, i + 5), autre = vise.some((x) => /^(gourmands?|feuilles?|herbes?|limaces?|escargots?|pucerons?|doryphores?|chenilles?|bache|fleurs?|rejets?|stolons?|cailloux|terre|paillage)$/.test(x));
       if (autre) { quoi = "autre"; autres.push(m); } else { quoi = "ote"; grp++; remplit = 0; }
       dVerbe = actions.length; i++; continue;
     }
@@ -435,9 +466,9 @@ function comprendre(texte, planches = [], jour = new Date(), objets = []) {
     if ((a.quoi === "pla" || a.quoi === "sem") && a.u && !/^(godet|pot|motte|gousse|plaque)$/.test(a.u)) delete a.n; // « semé un sachet de radis »
     if (a.quoi === "pla" || a.quoi === "sem") delete a.u;
     if (a.quoi === "rec" || !a.quoi) { a.id = CULTURE[a.id].idb; } if (a.quoi === "rec") { delete a.planche; delete a.serre; } }
-  const solDit = actions.filter((a) => a.quoi === "apport" || a.quoi === "sol" || a.quoi === "expo");
+  const solDit = actions.filter((a) => a.quoi === "apport" || a.quoi === "sol" || a.quoi === "expo" || a.quoi === "prof" || a.quoi === "prot");
   if (solDit.length) {
-    if (intention && !solDit.some((a) => a.quoi === "expo") && actions.length === solDit.length) return { actions: [], inconnus: [], creees: [], refus: "Dites-le une fois que c'est fait, par exemple « j'ai mis du compost dans la planche 1 »." };
+    if (intention && !solDit.some((a) => a.quoi === "expo" || a.quoi === "prof" || a.quoi === "prot") && actions.length === solDit.length) return { actions: [], inconnus: [], creees: [], refus: "Dites-le une fois que c'est fait, par exemple « j'ai mis du compost dans la planche 1 »." };
     for (let i = autres.length; i--;) if (/^(amend|fertilis|paill|purin)/.test(autres[i])) autres.splice(i, 1);
     actions.forEach((a, i) => { if (solDit.includes(a) && !a.planche) { const x = actions.slice(0, i).reverse().find((y) => y.planche); if (x) a.planche = x.planche; } });
   }
@@ -452,7 +483,7 @@ const qTxt = (q) => (q.part ? "la moitié" : q.g ? (q.g >= 1000 ? String(q.g / 1
 const estimer = (a) => (a.v || !a.n ? 0 : a.petit ? 12 : a.u === "botte" ? BOTTE[a.id] || 0 : a.u ? 0 : PIECE[a.id] || 0);
 
 /* Branché par app.js, qui prête ses fonctions (comme creerJardin). */
-function creerVoix({ etat, $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg, nomBas, plants, casesDe, nouvellePlanche, reperes, poserPres, montrerPlanche, ouverte }) {
+function creerVoix({ etat, $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg, nomBas, plants, casesDe, nouvellePlanche, reperes, poserPres, preciser, montrerPlanche, ouverte }) {
 /* ---------- Placer sur une planche ---------- */
 // Cherche la place de n plants (ou de rangs entiers) ; renvoie les cases à remplir et ce qui tient.
 // dans : si donné, seulement sur ces cases (la place libérée).
@@ -482,8 +513,8 @@ const toutes = () => [...etat().planches, ...neuves.map((x) => x.p)];
 const carreaux = (cm, max) => Math.max(1, Math.min(max, Math.round(cm / 25)));
 const metres = (c) => String(c / 4).replace(".", ",");
 let dits = [], ditTexte = null, ditInconnus = [], ditAutres = [], ditRefus = "";
-const VERBES = { rec: "Récolté", pla: "Planté", sem: "Semé" }, TITRES = { ...VERBES, ote: "À enlever", prevu: "À prévoir", apport: "Apporté", sol: "Sol", expo: "Exposition", supp: "À supprimer" };
-const auSol = (a) => a.quoi === "apport" || a.quoi === "sol" || a.quoi === "expo";
+const VERBES = { rec: "Récolté", pla: "Planté", sem: "Semé" }, TITRES = { ...VERBES, ote: "À enlever", prevu: "À prévoir", apport: "Apporté", sol: "Sol", expo: "Exposition", prof: "Profondeur", prot: "Protection", supp: "À supprimer" };
+const auSol = (a) => a.quoi === "apport" || a.quoi === "sol" || a.quoi === "expo" || a.quoi === "prof" || a.quoi === "prot";
 const surPlan = (a) => a.quoi === "ote" || a.quoi === "prevu" || a.quoi === "supp"; // prépare le plan : ni date, ni « fait »
 const source = (a) => a.pour && dits.find((x) => x.grp === a.pour); // ce qui est remplacé par a
 // Les planches où se trouve ce qu'il faut enlever, et ce qu'on y enlève : les plants entiers, les derniers d'abord.
@@ -505,12 +536,12 @@ function lireVoix() {
   const R = comprendre(t, etat().planches, new Date(), reperes());
   ditInconnus = [...new Set(R.inconnus)]; ditRefus = R.refus || ""; ditAutres = [...new Set(R.autres || [])];
   neuves = R.creees.map((o) => {
-    const p = nouvellePlanche(o.rond);
+    const p = nouvellePlanche(o.rond, o.bac); if (o.prof) p.prof = o.prof;
     if (o.l || o.w) { p.cols = carreaux(o.l || Math.max(o.w, p.cols * 25), p.rond ? 40 : 120); p.rows = p.rond ? p.cols : carreaux(o.w || p.rows * 25, 40); }
     if (o.serre) p.serre = true;
     return { ...o, p };
   });
-  for (const rond of [true, false]) neuves.filter((x) => !!x.p.rond === rond).forEach((x, i) => { x.p.nom = x.p.nom.replace(/\d+$/, (n) => +n + i); });
+  for (const rond of [true, false]) neuves.filter((x) => estBac(x.p) === rond).forEach((x, i) => { x.p.nom = x.p.nom.replace(/\d+$/, (n) => +n + i); });
   dits = R.actions.map((a) => {
     if (a.planche?.[0] === "@") a.planche = neuves[+a.planche.slice(1)].p.id;
     if (a.quoi === "supp") return { ...a, k: uid(), flou: a.els.length > 1 && a.els[0].endsWith("?"), els: a.els.map((x) => x.replace("?", "")) };
@@ -562,12 +593,12 @@ function rendreVoix() {
   simulerVoix();
   $("#ditListe").innerHTML = neuves.map((x) => {
     const { p } = x, dit = (cm, c) => cm && Math.abs(cm - c * 25) > 1;
-    return `<div class="dit" data-n="${p.id}"><div class="dit-tete"><b>${esc(p.nom)}<small>${p.rond ? "nouveau bac rond" : "nouvelle planche"}${p.serre ? ", sous serre" : ""}</small></b><span class="dit-quoi"></span><button type="button" class="suppr-r" data-non="1" aria-label="Ne pas créer">✕</button></div>
+    return `<div class="dit" data-n="${p.id}"><div class="dit-tete"><b>${esc(p.nom)}<small>${p.rond ? "nouveau bac rond" : p.bac ? "nouveau bac" : "nouvelle planche"}${p.prof ? `, ${p.prof} cm de profondeur` : ""}${p.serre ? ", sous serre" : ""}</small></b><span class="dit-quoi"></span><button type="button" class="suppr-r" data-non="1" aria-label="Ne pas créer">✕</button></div>
       <div class="dit-champ dit-taille"><input type="text" inputmode="decimal" data-t="cols" value="${metres(p.cols)}" aria-label="${p.rond ? "Diamètre" : "Longueur"} en mètres">${p.rond ? "" : `<span>×</span><input type="text" inputmode="decimal" data-t="rows" value="${metres(p.rows)}" aria-label="Largeur en mètres">`}<em>m</em></div>
       ${etat().terrain ? `<label class="dit-champ"><span class="ou">Où ?</span><select data-t="pres" aria-label="Où ?"><option value="">Au milieu</option>${reperes().map((o) => `<option value="${o.id}" ${o.id === x.pres ? "selected" : ""}>Près de : ${esc(o.nom)}</option>`).join("")}</select></label>` : ""}
       ${x.perdu ? `<p class="alerte">« ${esc(x.perdu)} » n'est pas sur votre plan.</p>` : ""}<p class="note">${dit(x.l, p.cols) || dit(x.w, p.rows) ? "Arrondi : le plan avance par carrés de 25 cm. " : ""}${etat().terrain ? "Vous pourrez la glisser avec le doigt." : ""}</p></div>`;
   }).join("") + dits.map((a) => {
-    const c = a.quoi === "supp" ? { nom: a.flou || a.els.length > 1 ? `${elDe(a.els[0]).nom} × ${a.els.length}` : elDe(a.els[0]).nom } : a.tout ? { nom: "Tout" } : a.quoi === "apport" ? { nom: MATIERES[a.m][0] } : a.quoi === "sol" ? { nom: "Lasagne" } : a.quoi === "expo" ? { nom: EXPOS[a.x] } : CULTURE[a.id], tete = `<div class="dit-tete">${a.tout || a.quoi === "supp" || auSol(a) ? "" : `<span class="mini">${ico(c)}</span>`}<b>${esc(c.court || c.nom.split(" (")[0])}${c.variete ? `<small>${esc(c.variete)}</small>` : ""}</b><span class="dit-quoi">${a.quoi ? TITRES[a.quoi] : ""}${a.quoi && !surPlan(a) && a.quoi !== "sol" && a.quoi !== "expo" ? (a.d === isoJour() ? "<i> aujourd'hui</i>" : " le " + jourTxt(a.d)) : ""}</span><button type="button" class="suppr-r" data-non="1" aria-label="Retirer ${esc(c.nom)}">✕</button></div>`;
+    const c = a.quoi === "supp" ? { nom: a.flou || a.els.length > 1 ? `${elDe(a.els[0]).nom} × ${a.els.length}` : elDe(a.els[0]).nom } : a.tout ? { nom: "Tout" } : a.quoi === "apport" ? { nom: MATIERES[a.m][0] } : a.quoi === "sol" ? { nom: "Lasagne" } : a.quoi === "expo" ? { nom: EXPOS[a.x] } : a.quoi === "prof" ? { nom: a.cm + " cm" } : a.quoi === "prot" ? { nom: PROTECS[a.t].nom } : CULTURE[a.id], tete = `<div class="dit-tete">${a.tout || a.quoi === "supp" || auSol(a) ? "" : `<span class="mini">${ico(c)}</span>`}<b>${esc(c.court || c.nom.split(" (")[0])}${c.variete ? `<small>${esc(c.variete)}</small>` : ""}</b><span class="dit-quoi">${a.quoi ? TITRES[a.quoi] : ""}${a.quoi && !surPlan(a) && a.quoi !== "sol" && a.quoi !== "expo" ? (a.d === isoJour() ? "<i> aujourd'hui</i>" : " le " + jourTxt(a.d)) : ""}</span><button type="button" class="suppr-r" data-non="1" aria-label="Retirer ${esc(c.nom)}">✕</button></div>`;
     let corps;
     if (!a.quoi) corps = `<p>Qu'avez-vous fait ?</p><div class="actions">${Object.entries(VERBES).map(([k, t]) => `<button type="button" class="btn" data-quoi="${k}">${t}</button>`).join("")}</div>`;
     else if (a.quoi === "rec") corps = `<label class="dit-champ"><span>${a.g ? "Poids" : a.n ? `${a.n} ${(a.u || "pièce") + (a.n > 1 ? (/eau$/.test(a.u || "") ? "x" : "s") : "")}, poids` : "Quel poids ?"}</span><input type="number" inputmode="decimal" min="0" step="any" data-v="g" value="${a.g ? a.g / a.unite : ""}" placeholder="0" aria-label="Poids en ${a.unite === 1 ? "grammes" : "kilos"}"><em>${a.unite === 1 ? "g" : "kg"}</em></label>${a.calc ? `<p class="note calc">${a.calc} = ${qTxt(a)}</p>` : a.est && a.g ? `<p class="note calc">Estimé, ${a.est} environ. Corrigez si vous avez pesé.</p>` : ""}`;
@@ -576,7 +607,7 @@ function rendreVoix() {
       corps = a.flou ? `<p class="alerte">Vous en avez ${a.els.length} : touchez celui à enlever sur le plan, puis « Supprimer ».</p>` : `<p class="note">${dedans.length ? `Avec ce qui est dedans : ${dedans.slice(0, 5).join(", ")}${dedans.length > 5 ? "…" : ""}.` : a.els.length > 1 ? "Tous seront retirés du plan." : "Sera retiré du plan."}</p>`;
     }
     else if (auSol(a)) corps = `<label class="dit-champ"><span class="ou">Où ?</span><select data-v="ou" aria-label="Où ?">${a.ou ? "" : '<option value="" selected>Choisir une planche</option>'}${toutes().map((p) => `<option value="${p.id}" ${p.id === a.ou ? "selected" : ""}>${esc(p.nom)}</option>`).join("")}</select></label>` +
-      (a.quoi === "expo" ? "" : a.quoi === "apport" ? (a.q ? `<p class="note">${esc(a.q)}</p>` : "") : `<p class="note">${a.couches.length ? "Du fond vers le haut : " + a.couches.map((x) => MATIERES[x.m][0].toLowerCase() + (x.e ? ` ${x.e} cm` : "")).join(", ") + "." : "Vous pourrez détailler les couches avec « Sol »."}</p>`);
+      (a.quoi === "expo" ? "" : a.quoi === "prot" ? (a.parti ? '<p class="note">Sera noté comme retiré.</p>' : "") : a.quoi === "prof" ? (toutes().some((p) => p.id === a.ou && !estBac(p)) ? '<p class="note">Cette planche deviendra un bac.</p>' : "") : a.quoi === "apport" ? (a.q ? `<p class="note">${esc(a.q)}</p>` : "") : `<p class="note">${a.couches.length ? "Du fond vers le haut : " + a.couches.map((x) => MATIERES[x.m][0].toLowerCase() + (x.e ? ` ${x.e} cm` : "")).join(", ") + "." : "Vous pourrez détailler les couches avec « Sol »."}</p>`);
     else if (a.quoi === "ote") {
       const la = ouOter(a), x = a.ote, tous = !x || x.plants >= x.total;
       corps = !la.length ? `<p class="alerte">Il n'y en a pas sur votre plan : touchez ✕.</p>` : `${a.absent ? `<p class="alerte">Il n'y en a pas dans ${esc(etat().planches.find((p) => p.id === a.planche)?.nom || "cette planche")}.</p>` : ""}<label class="dit-champ"><span class="ou">D'où ?</span><select data-v="ou" aria-label="D'où ?">${a.ou ? "" : '<option value="" selected>Choisir une planche</option>'}${la.map((p) => `<option value="${p.id}" ${p.id === a.ou ? "selected" : ""}>${esc(p.nom)}</option>`).join("")}${la.length > 1 ? `<option value="tout" ${a.ou === "tout" ? "selected" : ""}>Toutes les planches</option>` : ""}</select></label>` +
@@ -647,13 +678,18 @@ $("#ditListe").addEventListener("change", (e) => {
 $("#ditOk").onclick = () => {
   if (!(dits.length + neuves.length) || !dits.every(pretVoix)) return;
   memo();
-  const etats = simulerVoix(), fait = [], posees = neuves;
+  const etats = simulerVoix(), fait = [], posees = neuves, precis = [];
   neuves = [];
   for (const x of posees) { etat().planches.push(x.p); if (etat().terrain) poserPres(x.p, x.pres, x.cote); fait.push(`${x.p.nom} créée`.replace(/^(Bac.*)e$/, "$1")); }
 
   etat().faits ||= {};
   for (const a of dits) {
     if (auSol(a)) {
+      if (a.quoi === "prot") {
+        const p = toutes().find((x) => x.id === a.ou), l = (p.protec || []).filter((x) => x.t !== a.t); if (!a.parti) l.push({ t: a.t, d: a.d }); if (l.length) p.protec = l; else delete p.protec;
+        fait.push(`${PROTECS[a.t].nom.toLowerCase()} ${a.parti ? "retiré" : "posé"} (${p.nom})`); continue;
+      }
+      if (a.quoi === "prof") { const p = toutes().find((x) => x.id === a.ou); p.prof = a.cm; if (!p.rond) p.bac = true; fait.push(`${a.cm} cm de profondeur (${p.nom})`); continue; }
       if (a.quoi === "expo") { const p = toutes().find((x) => x.id === a.ou); p.expo = a.x; fait.push(`${EXPOS[a.x].toLowerCase()} (${p.nom})`); continue; }
       const p = toutes().find((x) => x.id === a.ou), s = (p.sol ||= { couches: [], apports: [] });
       if (a.quoi === "apport") s.apports.push({ m: a.m, d: a.d, ...(a.q ? { q: a.q } : {}) }); else { s.type = "lasagne"; if (a.couches.length) s.couches = a.couches; }
@@ -663,9 +699,12 @@ $("#ditOk").onclick = () => {
     if (a.quoi === "ote") { fait.push(`${a.tout ? "tout" : nomBas(CULTURE[a.id])} (enlevé)`); continue; }
     const c = CULTURE[a.id], nom = nomBas(c);
     if (a.quoi === "prevu") { fait.push(`${nom} (prévu)`); continue; }
-    if (a.quoi === "rec") { recoltes().push({ id: uid(), c: c.idb, g: a.g, d: a.d, ...(c.variete ? { v: c.variete } : {}) }); fait.push(`${kgTxt(a.g)} de ${nom}`); continue; }
+    if (a.quoi === "rec") { recoltes().push({ id: uid(), c: c.idb, g: a.g, d: a.d, ...(a.n > 0 && !a.u ? { n: a.n } : {}), ...(c.variete ? { v: c.variete } : {}) }); fait.push(`${kgTxt(a.g)} de ${nom}`); continue; }
     const la = a.ou === "deja" ? auPlanVoix(a.id).filter((p) => !a.planche || p.id === a.planche || !auPlanVoix(a.id).some((x) => x.id === a.planche)) : a.ou === "place" ? Object.keys(source(a)?.libre || {}).map((id) => toutes().find((p) => p.id === id)) : [toutes().find((p) => p.id === a.ou)];
-    for (const p of la) etat().faits[cleL({ c, serre: p.serre }) + "|" + a.quoi] = a.d;
+    for (const p of la) {
+      const k = cleL({ c, serre: p.serre }) + "|" + a.quoi, prevus = casesValides(p).length && a.ou === "deja" ? plants(p).filter((t) => base(t.id) === base(a.id) || CULTURE[t.id].idb === c.idb).reduce((s, t) => s + nbPlants(CULTURE[t.id], t.w * t.h), 0) : 0;
+      etat().faits[k] = a.d; precis.push({ k, quoi: a.quoi, id: a.id, d: a.d, p: p.id, nom: p.nom, n: a.dit || (a.ou === "deja" ? prevus : la.length === 1 ? a.place?.plants : 0), rangs: a.rangs });
+    }
     // déjà prévu sans variété : on précise laquelle sur les plants cochés
     if (a.ou === "deja" && c.variete && !la.some((p) => casesValides(p).some(([, x]) => base(x) === c.idb && CULTURE[x].variete === c.variete))) {
       let reste = a.dit || Infinity;
@@ -677,7 +716,7 @@ $("#ditOk").onclick = () => {
   const partis = new Set(dits.flatMap((a) => (a.quoi === "supp" ? a.els : [])));
   if (partis.size) { etat().planches = etat().planches.filter((p) => !partis.has(p.id)); etat().objets = (etat().objets || []).filter((o) => !partis.has(o.id)); }
   const change = !ouverte() && dits.some(surPlan) && etat().planches.find((p) => etats[p.id]); // voir tout de suite ce qui a changé
-  $("#ditDlg").close(); rendre();
+  $("#ditDlg").close(); preciser(precis); rendre();
   if (partis.size && !change && !posees.length) montrerPlanche(null);
   if (posees.length || change) montrerPlanche(posees.length ? posees[0].p : change);
   info(`Noté : ${fait.join(", ")} ✔`);

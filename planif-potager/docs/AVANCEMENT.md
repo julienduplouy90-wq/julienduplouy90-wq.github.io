@@ -31,6 +31,8 @@
 - 2026-12-23 (v34), retour de l'utilisateur : deux planches pouvaient porter le même numéro après une suppression, et la voix visait la première. Une nouvelle planche prend le plus grand numéro + 1 ; les doublons déjà enregistrés sont renumérotés à l'ouverture. Aussi, à sa demande : la voix enlève, remplace, vide et prévoit (sans cocher « fait »), avec un bouton « Dire » sur la carte et dans une planche ; sol, couches de lasagne, apports datés et exposition par planche (`sol.js`) ; puits ; robinet et prise plus petits ; liste des éléments dépliable (« Tout voir », les arbustes n'étaient pas trouvés). Mise en ligne validée.
 - 2026-12-23 (v35), demandes de l'utilisateur : alerte quand un légume manque de soleil selon l'exposition de sa planche (carte, planche, fenêtre « Sol », aperçu et voix) ; affichage environ 15 % plus petit sur très petit écran (iPhone en affichage agrandi) ; historique automatique du jardin (`journal.js`, carte « Historique » d'« Au jardin », gardé sur l'appareil et dans la sauvegarde) ; suppression à la voix d'une planche ou d'un élément entier (« j'ai supprimé la mare »). Mise en ligne validée par l'utilisateur.
 
+- **Version 36** : bacs de culture distincts des planches au sol (rectangulaires ou ronds, avec profondeur) ; protections posées sur les planches (voile d'hivernage, voile de forçage, tunnel nantais, filet anti-insectes) et conseils selon le légume, la saison et le climat ; historique précis (quantité, variété, planche, nombre de pièces) ; placement logique des éléments ajoutés ; mètre (distances et surfaces) et tableau des surfaces du jardin. Mise en ligne validée le 2026-12-23.
+
 ## Reste à faire
 
 - Faire tester l'app par 2 ou 3 personnes et noter leurs retours dans `docs/BACKLOG.md`.
