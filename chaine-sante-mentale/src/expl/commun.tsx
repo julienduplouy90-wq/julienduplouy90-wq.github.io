@@ -21,9 +21,8 @@ export const Mini = ({ color = INK, triste = false, plein, r = 0 }: { color?: st
 export const Groupe = ({ n, cols, at = 0, x, y, s = 1, dx = 90, dy = 190, triste, color, d = 0.06 }: { n: number; cols: number; at?: number; x: number; y: number; s?: number; dx?: number; dy?: number; triste?: boolean; color?: string | ((i: number) => string); d?: number }) => (
   <g>{new Array(n).fill(0).map((_, i) => { const c = i % cols, r = Math.floor(i / cols), m = Math.min(cols, n - r * cols); return <Pop key={i} at={at + i * d} x={x + (c - (m - 1) / 2) * dx * s} y={y + r * dy * s} s={s}><Mini triste={triste} color={typeof color === "function" ? color(i) : color} /></Pop>; })}</g>
 );
-export const Poids = ({ s = 1, color = INK, text }: { s?: number; color?: string; text?: string }) => (
-  <g transform={`scale(${s})`}><Ink d="M-34 -120 q0 -40 34 -40 q34 0 34 40" width={9} color={color} /><Ink d="M-62 -120 h124 l22 120 h-168 z" width={9} color={color} fill={PAPER} />{text && <text y={-42} textAnchor="middle" fontFamily={HAND} fontWeight={700} fontSize={46} fill={color}>{text}</text>}</g>
-);
+/** Poids orange marqué « kg » : l'effort, ce qui pèse. */
+export const Poids = ({ s = 1 }: { s?: number; color?: string }) => <g transform={`scale(${s})`}><Ink d="M-26 -120 a30 30 0 1 1 52 0" width={14} /><Ink d="M-58 -118 h116 l30 118 h-176 z" width={9} fill={ACCENT} /><text y={-30} textAnchor="middle" fontFamily={HAND} fontWeight={700} fontSize={70} fill={PAPER}>kg</text></g>;
 export const Lune = ({ color = INK }: { color?: string }) => <Ink d="M-20 -92 a94 94 0 1 0 104 122 a76 76 0 0 1 -104 -122 z" width={8} color={color} fill={PAPER} />;
 export const Larme = ({ s = 1 }: { s?: number }) => <g transform={`scale(${s})`}><Ink d="M0 -90 C18 -48 56 -14 56 24 a56 56 0 0 1 -112 0 C-56 -14 -18 -48 0 -90 z" width={8 / s} color={ACCENT} fill={ACCENT} /></g>;
 export const Couverts = () => <Ink d="M-52 -90 v52 q0 26 24 30 v98 M-76 -90 v52 q0 26 24 26 M-28 -90 v52 q0 26 -24 26 M46 90 V-90 q46 30 34 100 h-34" width={8} />;

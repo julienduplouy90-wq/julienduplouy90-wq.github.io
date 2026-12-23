@@ -1,13 +1,13 @@
 // Partie 1 « La question » : ouverture sans carton, voix de Julien.
 import React from "react";
 import { interpolate } from "remotion";
-import { ACCENT, circle, GREY, INK, Ink, PAPER } from "../film2/kit2";
+import { ACCENT, circle, GREY, HAND, INK, Ink, PAPER } from "../film2/kit2";
 import { G, Tangle } from "../film2/cast";
 import { Heart, Lens } from "../short/viralkit";
 import VO from "../data/expl-partie1.vo.json";
 import { Chapter, chapterSeconds, CX, ease, Fade, Head1, Pop, S, Sc, Shot, Tx, useShot } from "../long/engine";
 import { Bulle, Cerveau, Croix, Pers, Porte } from "../long/props";
-import { Bureau, Enveloppe, Etiquette, Evier, Fiole, Tampon, Thermo } from "./dessins";
+import { Bureau, Enveloppe, Etiquette, Evier, Fiole, Silhouette, Tampon } from "./dessins";
 
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const SOL = 800;
@@ -21,9 +21,7 @@ const Mini = ({ color = INK, triste = false }: { color?: string; triste?: boolea
     <Ink d={triste ? "M-10 -126 q10 -7 20 0" : "M-10 -130 q10 8 20 0"} width={4} color={color} />
   </g>
 );
-const Poids = ({ s = 1, color = INK }: { s?: number; color?: string }) => (
-  <g transform={`scale(${s})`}><Ink d="M-34 -72 q0 -40 34 -40 q34 0 34 40" width={9} color={color} /><Ink d="M-62 -72 h124 l22 122 h-168 z" width={9} color={color} fill={PAPER} /></g>
-);
+const Poids = ({ s = 1 }: { s?: number }) => <g transform={`scale(${s})`}><Ink d="M-26 -70 a30 30 0 1 1 52 0" width={14} /><Ink d="M-58 -68 h116 l30 118 h-176 z" width={9} fill={ACCENT} /><text y={20} textAnchor="middle" fontFamily={HAND} fontWeight={700} fontSize={70} fill={PAPER}>kg</text></g>;
 
 // 0 : au bureau, puis devant l'évier. Tout est déjà dessiné à la première image.
 const Question = () => {
@@ -136,7 +134,7 @@ const Groupes = () => {
         <Fade at={g2 + 0.3}><Tx x={1402} y={y + 80} text="sans dépression" size={66} /></Fade>
         <Ink d={`M960 ${y - 210} V${y + 70}`} p={ease(t, g2 - 0.2, g2 + 0.2)} width={6} color={GREY} />
         <Pop at={f} x={690} y={735}><Poids s={0.72} /><Tx x={-85} y={18} text="facile" size={74} anchor="end" /></Pop>
-        <Pop at={p} x={1220} y={735}><Poids s={1.35} /><Tx x={140} y={18} text="pénible" size={74} anchor="start" /></Pop>
+        <Pop at={p} x={1220} y={735}><Poids s={1.05} /><Tx x={140} y={18} text="pénible" size={74} anchor="start" /></Pop>
       </Sc>
       <S at={g1} f="pop" /><S at={g2} f="pop" /><S at={f} f="toc" v={0.3} /><S at={p} f="thump" v={0.4} />
     </>
@@ -170,7 +168,7 @@ const Sommaire = () => {
     <>
       <Sc z={[1, 1.05]}>
         {t < K[0] + 0.2 && <Fade at={0.05} until={K[0] - 0.15}><Pers x={CX} y={350} s={0.9} mouth="flat" brows="none" look={[ease(t, 0.8, 1.5, -10, 10), 0]} /><Ink d="M500 782 H1420" width={7} /></Fade>}
-        <Pop at={K[0]} x={440} y={470} s={1.35}><Heart /></Pop><Pop at={K[1]} x={960} y={455} s={1.25}><Thermo v={0.7} /></Pop><Pop at={K[2]} x={1480} y={460} s={1.35}><Cerveau /></Pop>
+        <Pop at={K[0]} x={440} y={470} s={1.35}><Heart /></Pop><Pop at={K[1]} x={960} y={455} s={1.25}><Silhouette /></Pop><Pop at={K[2]} x={1480} y={460} s={1.35}><Cerveau /></Pop>
         {["l'envie", "le corps", "les pensées"].map((w, i) => <Fade key={w} at={K[i] + 0.1}><Tx x={[440, 960, 1480][i]} y={770} text={w} size={100} /></Fade>)}
       </Sc>
       {K.map((k, i) => <S key={i} at={k} f={`ding${i + 1}`} v={0.25} />)}

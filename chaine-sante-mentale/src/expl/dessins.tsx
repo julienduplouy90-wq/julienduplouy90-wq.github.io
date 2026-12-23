@@ -49,6 +49,8 @@ export const Fiole = ({ n = 0.5, t = 0 }: { n?: number; t?: number }) => {
     </g>
   );
 };
+/** Silhouette humaine : « le corps ». */
+export const Silhouette = () => <g><Ink d={circle(0, -124, 42)} width={9} fill="#F3B7A4" /><Ink d="M-34 -72 H34 Q70 -72 76 -36 L90 60 Q90 78 76 78 Q64 78 61 62 L46 -16 V60 L42 172 H9 L0 80 L-9 172 H-42 L-46 60 V-16 L-61 62 Q-64 78 -76 78 Q-90 78 -90 60 L-76 -36 Q-70 -72 -34 -72 Z" width={9} fill="#F3B7A4" /></g>;
 export const Thermo = ({ v = 0.6 }: { v?: number }) => (
   <g>
     <Ink d="M-26 -150 a26 26 0 0 1 52 0 V58 a58 58 0 1 1 -52 0 z" width={9} fill={PAPER} />

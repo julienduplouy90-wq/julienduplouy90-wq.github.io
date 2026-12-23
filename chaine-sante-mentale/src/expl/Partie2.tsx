@@ -48,7 +48,7 @@ const Cinq = () => { const { t, at } = useShot(); const c = at(0, "cinq") - 0.7,
 const Duree = () => { const { t, at } = useShot(); const a = at(0, "toute") - 0.1, b = at(0, "semaines"); const n = Math.floor(ease(t, a, b, 0, 14.01)); return (<>
   <Sc z={[1, 1.03]}><Etape n={2} l="la durée" x={190} /><G x={1280} y={470} s={1.12}><Jours n={n} c={125} /></G><Fade at={at(0, "deux") - 0.1}><Tx x={1280} y={740} text="au moins deux semaines" size={96} color={ACCENT} /></Fade></Sc>
   <Sons l={[[0.3, "ding"], ...new Array(7).fill(0).map((_, i) => [a + (b - a) * (i + 0.5) / 7, "tick", 0.18] as [number, string, number])]} /></>); };
-const Consequences = () => { const { t, at } = useShot(); const K = [at(0, "travail"), at(0, "relations"), at(0, "vie")]; const C = [<G s={0.5} y={-10}><Bureau /></G>, <G y={95} s={1.05}><G x={-50}><Mini /></G><G x={50}><Mini /></G></G>, <Maison />]; return (<>
+const Consequences = () => { const { t, at } = useShot(); const K = [at(0, "travail"), at(0, "relations"), at(0, "vie")]; const C = [<G s={0.5} y={-10}><Bureau /></G>, <G y={95} s={1.05}><G x={-50}><Mini triste={t > K[1]} /></G><G x={50}><Mini triste={t > K[1]} /></G></G>, <Maison />]; return (<>
   <Sc z={[1, 1.03]}><Etape n={3} l="les conséquences" x={150} />
     {K.map((k, i) => { const x = 930 + i * 330, y = ease(t, k, k + 0.22, -200, i === 1 ? 420 : 440); return <g key={i}><Pop at={0.5 + i * 0.15} x={x} y={600}>{C[i]}</Pop>{t > k && <G x={x} y={y} s={0.95}><Poids color={ACCENT} /></G>}<Fade at={k + 0.1}><Tx x={x} y={790} text={["travail", "relations", "quotidien"][i]} size={74} /></Fade></g>; })}
   </Sc><Sons l={[[0.3, "ding"], ...K.map((k) => [k + 0.2, "thump", 0.35] as [number, string, number])]} /></>); };

@@ -304,7 +304,11 @@ export const Head1 = ({ text, at = 0.1, y = 150, size = 104, hi }: { text: strin
   return (
     <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
       <g transform={`translate(${CX} ${y}) scale(${s}) rotate(-1)`}>
-        <text x={-w / 2} fontFamily={HAND} fontWeight={700} fontSize={size} stroke={PAPER} strokeWidth={size * 0.2} paintOrder="stroke" strokeLinejoin="round">
+        {/* Halo d'abord, lettres ensuite : sinon le halo d'une lettre mange le haut de la précédente. */}
+        <text x={-w / 2} fontFamily={HAND} fontWeight={700} fontSize={size} fill={PAPER} stroke={PAPER} strokeWidth={size * 0.2} strokeLinejoin="round">
+          {Array.from(text).map((c, i) => <tspan key={i} opacity={i < n ? 1 : 0}>{c}</tspan>)}
+        </text>
+        <text x={-w / 2} fontFamily={HAND} fontWeight={700} fontSize={size}>
           {Array.from(text).map((c, i) => <tspan key={i} fill={hs >= 0 && i >= hs && i < hs + hi!.length ? ACCENT : INK} opacity={i < n ? 1 : 0}>{c}</tspan>)}
         </text>
         <Ink d={`M${-w / 2} ${size * 0.3} q${w / 2} -18 ${w} 4`} p={interpolate(t, [done, done + 0.35], [0, 1], clamp)} color={ACCENT} width={8} />
