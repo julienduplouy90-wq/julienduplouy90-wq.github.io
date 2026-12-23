@@ -851,3 +851,5 @@ dialog #toast { top: calc(14px + env(safe-area-inset-top)); bottom: auto; }
 .formes { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); margin-bottom: 8px; } .formes i { height: 40px; } .titre-forme { font-weight: 600; margin: 10px 0 0 !important; } #faireDlg .genres button { padding-left: 6px; padding-right: 6px; }
 @media (max-width: 420px) { .formes { grid-template-columns: repeat(3, 1fr); } } .pot .lien { padding: 0; } .pot-nom { flex-basis: 130px; }
 #potNom small { font-size: 13px; } @media (max-width: 340px) { #faireDlg .genres button { font-size: 13px; padding-left: 3px; padding-right: 3px; } }
+/* Nord réglé : une petite boussole discrète, sans fond ; la zone à toucher reste la même */
+#planNord:not(.inconnu) { background: none; border-color: transparent; box-shadow: none; } #planNord:not(.inconnu) i { inset: 7px; border-width: 1.5px; border-color: rgba(255,255,255,.85); background: rgba(255,255,255,.45); } #planNord:not(.inconnu) i::after { bottom: 3px; height: 8px; background: rgba(60,80,60,.5); } #planNord:not(.inconnu) b { width: 15px; height: 15px; margin-left: -7.5px; top: -4px; font-size: 10px; line-height: 15px; }
