@@ -670,6 +670,7 @@ function gestes(planches, m) {
 }
 const eau = creerEau({ $, etat: () => S, culture: (id) => CULTURE[id], casesValides, enTerre: (id, serre, m) => pousse(CULTURE[id], serre, m) > 0, chaud: () => !!zone().ete, memo, rendre, ouvrirDlg, MOIS_LONG, versPlan: () => $('.onglet[data-v="plan"]').click() });
 $("#plusEau").onclick = eau.ouvrir;
+creerComplete({ $, ouvrirDlg, isoJour: () => isoJour() });
 function montrerPotager(s, meme) { S = s; if (!meme) { histo.length = 0; refaits = []; refaitsAvant = []; essais = {}; ouverte = null; jardin.abandonner(); majAnnuler(); } if (!meme) $("#toast").hidden = true; rendre(); if (!meme) jardin.recadrer(); }
 const potagers = creerPotagers({ ...demarrage, repartir() { const n = exemple(); n.climat = S.climat; montrerPotager(n); allerA("plan"); ouvrirAccueil(true); }, montrer: montrerPotager, $, esc, etat: () => S, nettoyer, surface, planVide, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, composer: () => suite.ouvrirFaire(true), versPlan: () => { $('.onglet[data-v="plan"]').click(); jardin.demanderTaille(); }, });
 $("#potDebut").addEventListener("change", (e) => { memo(); poserDebut(e.target.value); rendre(); potagers.redessiner(); info(S.debut ? `Dates recalées : démarrage en ${debutLong(S.debut)}` : "Dates recalées sur une année entière"); });
