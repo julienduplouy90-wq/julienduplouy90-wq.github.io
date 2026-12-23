@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/tomate-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=38">
+  <link rel="stylesheet" href="style.css?v=39">
 </head>
 <body>
   <header class="top">
@@ -103,13 +103,15 @@
     <section class="vue" id="v-recoltes">
       <div class="carte">
         <h2>Vos paniers, mois par mois</h2>
+        <div class="deux-vues" role="group" aria-label="Récoltes à afficher"><button type="button" data-rec="venir" aria-pressed="true">À venir</button><button type="button" data-rec="fait" aria-pressed="false">Déjà récolté</button></div>
+        <div id="recAnnees"></div>
         <p class="sous" id="resume"></p>
         <h3 class="graph-titre" id="graphTitre">Kilos à récolter chaque mois</h3>
         <div class="graph" id="graph"></div>
       </div>
       <div class="carte">
         <ul class="liste" id="liste"></ul>
-        <p class="note">Estimations moyennes d'un potager amateur ; valeur au prix des légumes bio au marché.</p>
+        <p class="note" id="recNote">Estimations moyennes d'un potager amateur ; valeur au prix des légumes bio au marché.</p>
       </div>
     </section>
   </main>
@@ -284,14 +286,14 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=38"></script>
-  <script src="varietes.js?v=38"></script>
-  <script src="credits.js?v=38"></script>
-  <script src="jardin.js?v=38"></script>
-  <script src="voix.js?v=38"></script>
-  <script src="sol.js?v=38"></script>
-  <script src="journal.js?v=38"></script>
-  <script src="protege.js?v=38"></script>
-  <script src="app.js?v=38"></script>
+  <script src="data.js?v=39"></script>
+  <script src="varietes.js?v=39"></script>
+  <script src="credits.js?v=39"></script>
+  <script src="jardin.js?v=39"></script>
+  <script src="voix.js?v=39"></script>
+  <script src="sol.js?v=39"></script>
+  <script src="journal.js?v=39"></script>
+  <script src="protege.js?v=39"></script>
+  <script src="app.js?v=39"></script>
 </body>
 </html>
