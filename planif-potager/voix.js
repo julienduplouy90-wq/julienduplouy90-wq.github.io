@@ -389,12 +389,12 @@ function lireVoix() {
   const R = comprendre(t, etat().planches, new Date(), reperes());
   ditInconnus = [...new Set(R.inconnus)]; ditRefus = R.refus || ""; ditAutres = [...new Set(R.autres || [])];
   neuves = R.creees.map((o) => {
-    const p = nouvellePlanche(o.rond), k = [...etat().planches].filter((x) => !x.rond === !p.rond).length;
+    const p = nouvellePlanche(o.rond);
     if (o.l || o.w) { p.cols = carreaux(o.l || Math.max(o.w, p.cols * 25), p.rond ? 40 : 120); p.rows = p.rond ? p.cols : carreaux(o.w || p.rows * 25, 40); }
     if (o.serre) p.serre = true;
-    return { ...o, p, k };
+    return { ...o, p };
   });
-  for (const rond of [true, false]) neuves.filter((x) => !!x.p.rond === rond).forEach((x, i) => { x.p.nom = (rond ? "Bac " : "Planche ") + (x.k + 1 + i); });
+  for (const rond of [true, false]) neuves.filter((x) => !!x.p.rond === rond).forEach((x, i) => { x.p.nom = x.p.nom.replace(/\d+$/, (n) => +n + i); });
   dits = R.actions.map((a) => {
     if (a.planche?.[0] === "@") a.planche = neuves[+a.planche.slice(1)].p.id;
     if (a.v) { a.id = avecVariete(a.id, a.v); connue(a.id); }

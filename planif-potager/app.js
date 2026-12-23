@@ -43,6 +43,11 @@ function exemple() {
     .map(([type, x, y, l, w, aspect, nom]) => ({ id: uid(), type, x, y, l, w, rot: 0, aspect, nom }));
   return s;
 }
+// « Planche 9 » : toujours au-dessus du plus grand numéro déjà donné, pour que chaque nom désigne une seule planche.
+function nomLibre(mot, liste = S.planches) {
+  const n = liste.map((p) => +(new RegExp("^" + mot + " (\\d{1,4})$", "i").exec(p.nom.trim())?.[1] || 0));
+  return mot + " " + (Math.max(0, ...n) + 1);
+}
 // Remet d'équerre des données lues (navigateur ou fichier) : tout ce qui est inattendu est écarté.
 function nettoyer(s) {
   if (!s || !Array.isArray(s.planches)) return null;
@@ -62,6 +67,8 @@ function nettoyer(s) {
     notes: (Array.isArray(s.notes) ? s.notes : []).filter((n) => n && n.t && jour.test(n.d)).map((n) => ({ id: uid(), t: String(n.t).slice(0, 1000), d: n.d })),
     faits: Object.fromEntries(Object.entries(s.faits || {}).filter(([k, v]) => jour.test(v))),
   };
+  // deux planches du même numéro (possible jusqu'à la v33) : la plus récente en reçoit un nouveau
+  net.planches.forEach((p, i) => { const m = /^(planche|bac) \d+$/i.exec(p.nom.trim()); if (m && net.planches.slice(0, i).some((q) => q.nom.trim().toLowerCase() === p.nom.trim().toLowerCase())) p.nom = nomLibre(m[1][0].toUpperCase() + m[1].slice(1).toLowerCase(), net.planches); });
   if (!fin) net.planches.forEach(affiner);
   if (s.exemple) net.exemple = true;
   return net;
@@ -492,7 +499,7 @@ function rendreRecoltes(B) {
 }
 
 /* ---------- Jardin entier (jardin.js) et planche ouverte ---------- */
-const nouvellePlanche = (rond) => (rond ? { id: uid(), nom: "Bac " + (S.planches.filter((p) => p.rond).length + 1), cols: 4, rows: 4, rond: true, cases: {} } : { id: uid(), nom: "Planche " + (S.planches.filter((p) => !p.rond).length + 1), cols: 16, rows: 4, cases: {} });
+const nouvellePlanche = (rond) => (rond ? { id: uid(), nom: nomLibre("Bac"), cols: 4, rows: 4, rond: true, cases: {} } : { id: uid(), nom: nomLibre("Planche"), cols: 16, rows: 4, cases: {} });
 const jardin = creerJardin({ etat: () => S, culture: (id) => CULTURE[id], plants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin, noter: (el) => ouvrirNote({ el }),
   nouvellePlanche: (rond) => nouvellePlanche(rond) });
 if (location.hostname === "localhost") window.__J = jardin; // essais
@@ -658,7 +665,7 @@ J.addEventListener("change", (e) => {
 J.addEventListener("click", async (e) => {
   if (e.target.closest("#ajout")) {
     memo();
-    S.planches.push({ id: uid(), nom: "Planche " + (S.planches.length + 1), cols: 16, rows: 4, cases: {} });
+    S.planches.push({ id: uid(), nom: nomLibre("Planche"), cols: 16, rows: 4, cases: {} });
     return rendre();
   }
   const b = e.target.closest('[data-a="suppr"]');
