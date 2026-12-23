@@ -37,6 +37,7 @@ Ne pas l'ajouter, même si c'est rapide à coder :
 2. Rotation sur plusieurs années (alerte si la même famille revient sur la même planche).
 3. Impression ou export image du plan.
 4. Cultures personnalisées (nom, photo, dates, rendement).
+- **Jardin à l'échelle** (choisi par l'utilisateur le 2026-12-23) : plan du terrain vu du dessus, maison, allées, arbres, serre et planches à leurs vraies mesures. Conception : `docs/JARDIN-A-L-ECHELLE.md`. Construit (v27).
 
 ## Stack
 
