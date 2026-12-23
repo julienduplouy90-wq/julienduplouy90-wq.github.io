@@ -41,6 +41,7 @@
 - **Version 43** : direction du nord réglable ; N, E, S, O affichés au bord du terrain, sur le plan et dans le dossier imprimé. Récupérateur d'eau rond ou carré avec sa capacité, et « Combien d'eau prévoir ? » (`eau.js`). « Fais-moi mon potager » : surface au m² près, taille des planches au choix, proposition sur un jardin carré tout prêt, visible mois par mois. « Préparer l'année suivante » est mis de côté à la demande de l'utilisateur (bouton caché, code et données gardés). Mise en ligne validée le 2026-12-23.
 - **Version 44** : plusieurs potagers (`potagers.js`, touchez le nom en haut). « Fais-moi mon potager » demande aussi les formes de planches et de bacs (au sol, bac, carré, rond, surélevé, mélangés), la façon de cultiver (classique, sans bêcher, lasagnes), le treillis et les aménagements (serre plantée, poulailler, arbres, cabanon…). Le résultat peut devenir un nouveau potager sans toucher à l'actuel. Mise en ligne validée le 2026-12-23.
 - **Version 45** : une fois le nord réglé, plus de lettres sur le plan, seulement une petite boussole discrète (aussi sur le dossier imprimé). Mise en ligne validée le 2026-12-23.
+- **Version 46** : dès qu'il y a deux potagers, leurs noms s'affichent sous le menu : un toucher pour changer, sans quitter l'onglet. Téléphone couché : un bouton en haut. Mise en ligne à valider.
 
 ## Reste à faire
 
