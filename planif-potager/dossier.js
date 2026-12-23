@@ -63,18 +63,17 @@ function creerDossier({ $, etat, avecPlanches, jardin, bilan, cal, poids, period
     /* 4. Mois par mois, à cocher */
     K.page(); K.titre("À faire, mois par mois");
     for (let m = 0; m < 12; m++) {
-      const T = actions().map(([k, , t]) => [t, B.lignes.filter((l) => poids(cal(l.c, l.serre)[k])[m] > 0.1)]).filter(([, l]) => l.length); K.place(60 + Math.max(1, T.length) * 64); g = K.g; K.sous(MOIS_LONG[m][0].toUpperCase() + MOIS_LONG[m].slice(1));
+      const T = actions().map(([k, , t]) => [t, k, B.lignes.filter((l) => poids(cal(l.c, l.serre)[k])[m] > 0.1)]).map(([t, k, l]) => [t, l, k]).filter(([, l]) => l.length); K.place(60 + Math.max(1, T.length) * 64); g = K.g; K.sous(MOIS_LONG[m][0].toUpperCase() + MOIS_LONG[m].slice(1));
       if (!T.length) K.texte("Rien d'obligatoire : préparez la terre, nettoyez les outils.", { coul: GRIS, taille: 21 });
-      for (const [t, l] of T) { K.case(M, K.y + 5); const y = K.y; police(g, 21, 600); g.fillStyle = "#26302a"; g.fillText(t, M + 34, y + 21); K.texte(l.map((x) => nom(x.c).toLowerCase() + (x.serre ? " (serre)" : "")).join(", "), { x: M + 250, l: W - 2 * M - 250, taille: 21 }); K.y = Math.max(K.y, y + 30) + 5; }
+      for (const [t, l, k] of T) { K.case(M, K.y + 5); const y = K.y; police(g, 21, 600); g.fillStyle = "#26302a"; g.fillText(t, M + 34, y + 21); K.texte(l.map((x) => { const q = combien(x.c, k, x.plants), d = [x.serre && "serre", q].filter(Boolean).join(", "); return nom(x.c).toLowerCase() + (d ? ` (${d})` : ""); }).join(", "), { x: M + 250, l: W - 2 * M - 250, taille: 21 }); K.y = Math.max(K.y, y + 30) + 5; }
       K.y += 18;
     }
     /* 5. La liste de courses */
     K.page(); const enTete = () => { K.titre("Graines et plants à prévoir"); g = K.g; }; enTete();
-    K.texte("Nombre de plants à mettre en place. Pour les semis, prévoyez un peu plus : toutes les graines ne lèvent pas.", { coul: GRIS, taille: 21 }); K.y += 16;
+    K.texte("Quantités pour tout votre plan. Les graines en plus sont déjà comptées : toutes ne lèvent pas.", { coul: GRIS, taille: 21 }); K.y += 16;
     const total = {}; for (const l of B.lignes) for (const [v, n] of Object.entries(l.vars)) { const x = (total[l.c.idb + "|" + v] ||= { c: CULTURE[l.c.idb], v, n: 0 }); x.n += n; }
     for (const { c, v, n } of Object.values(total).sort((a, b) => a.c.nom.localeCompare(b.c.nom) || a.v.localeCompare(b.v))) {
-      if (K.y + 48 > H - 90) { K.page(); enTete(); } const y = K.y; K.case(M, y + 9); police(g, 23, 600); g.fillStyle = "#26302a"; g.fillText(nom(c) + (v ? " " + v : ""), M + 38, y + 28); police(g, 21); g.fillText(`${n > 20 ? "environ " + Math.round(n / 5) * 5 : n} plant${n > 1 ? "s" : ""}`, M + 480, y + 28); g.fillStyle = GRIS;
-      const S1 = c.sa || c.sd, quoi = { pdt: "plants (tubercules)", ail: "caïeux", echalote: "bulbes", oignon: "bulbilles", fraisier: "plants" }[c.id] || (S1 && c.pl ? "graines, ou plants tout prêts" : "graines"); g.fillText(quoi, M + 700, y + 28); g.strokeStyle = LIGNE; g.lineWidth = 1.5; g.beginPath(); g.moveTo(M, y + 44); g.lineTo(W - M, y + 44); g.stroke(); K.y += 48;
+      if (K.y + 48 > H - 90) { K.page(); enTete(); } const y = K.y; K.case(M, y + 9); police(g, 23, 600); g.fillStyle = "#26302a"; g.fillText(nom(c) + (v ? " " + v : ""), M + 38, y + 28); police(g, 21); g.fillText(aPrevoir(c, n), M + 480, y + 28); g.strokeStyle = LIGNE; g.lineWidth = 1.5; g.beginPath(); g.moveTo(M, y + 44); g.lineTo(W - M, y + 44); g.stroke(); K.y += 48;
     }
     const jpgs = []; for (const c of K.pages) { const b = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.88)); jpgs.push({ jpg: new Uint8Array(await b.arrayBuffer()), w: c.width, h: c.height }); }
     const vues = K.pages.map((c) => { const v = document.createElement("canvas"); v.width = 420; v.height = Math.round((420 * H) / W); const q = v.getContext("2d"); q.imageSmoothingQuality = "high"; q.drawImage(c, 0, 0, v.width, v.height); c.width = c.height = 0; return v; });

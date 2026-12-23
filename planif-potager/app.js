@@ -468,6 +468,8 @@ function rendreJardin() {
 
 let moisVu = new Date().getMonth();
 function rendreCalendrier(B) {
+  const tot = {}; for (const l of B.lignes) (tot[l.c.idb + (l.c.treillis ? "-v" : "")] ||= { c: l.c, n: 0 }).n += l.plants;
+  $("#prevoir").hidden = !B.lignes.length; $("#prevoirListe").innerHTML = Object.values(tot).sort((x, y) => x.c.nom.localeCompare(y.c.nom)).map(({ c, n }) => `<li><span class="mini">${ico(c)}</span><b>${nomC(c)}</b><span>${aPrevoir(c, n)}</span></li>`).join("");
   const m = moisVu;
   $("#titreMois").textContent = (m === new Date().getMonth() ? "Ce mois-ci, en " : "En ") + MOIS_LONG[m];
   const t = [];
@@ -475,7 +477,7 @@ function rendreCalendrier(B) {
     const C = cal(l.c, l.serre);
     for (const [k, coul, titre] of ACTIONS) if (poids(C[k])[m] > 0.1) t.push([k, coul, titre, l]);
   }
-  $("#mois").innerHTML = t.length ? ACTIONS.map(([k, coul, titre]) => { const x = t.filter((y) => y[0] === k); return x.length ? `<div class="groupe"><h3>${titre}</h3><div class="chips">${x.map((y) => puce(y[3], coul)).join("")}</div></div>` : ""; }).join("") : `<p class="note">${B.lignes.length ? "Rien à faire pour vos cultures ce mois-là." : "Placez des légumes sur le plan pour voir quoi faire."}</p>`;
+  $("#mois").innerHTML = t.length ? ACTIONS.map(([k, coul, titre]) => { const x = t.filter((y) => y[0] === k); return x.length ? `<div class="groupe"><h3>${titre}</h3><div class="chips">${x.map((y) => puce(y[3], coul, k)).join("")}</div></div>` : ""; }).join("") : `<p class="note">${B.lignes.length ? "Rien à faire pour vos cultures ce mois-là." : "Placez des légumes sur le plan pour voir quoi faire."}</p>`;
   const now = new Date(), pos = ((now.getMonth() + (now.getDate() - 1) / 31) / 12) * 100;
   const bar = (k, segs) => segs.map(([a, b]) => `<i class="${k}" style="left:${(a / 12) * 100}%;width:${((b - a) / 12) * 100}%"></i>`).join("");
   const lignes = [...B.lignes].sort((a, b) => a.c.nom.localeCompare(b.c.nom) || a.serre - b.serre);
@@ -566,9 +568,9 @@ function pousse(c, serre, m) {
 }
 // Les gestes du mois pour ces planches : { recolter, planter, semer } (noms de légumes)
 function gestes(planches, m) {
-  const G = { recolter: new Set(), planter: new Set(), semer: new Set() };
-  for (const p of planches) for (const id of new Set(casesValides(p).map((x) => x[1]))) { const c = CULTURE[id], C = cal(c, p.serre), n = CULTURE[racine(id)].nom.split(" (")[0].toLowerCase(), k = (l) => poids(l)[m] > 0.2; if (k(C.rec)) G.recolter.add(n); if (k(C.pla)) G.planter.add(n); if (k(C.sd)) G.semer.add(n); }
-  return Object.fromEntries(Object.entries(G).map(([k, v]) => [k, [...v]]));
+  const G = { recolter: [], planter: [], semer: [], chaud: [] };
+  for (const l of bilan(planches).lignes) { const C = cal(l.c, l.serre), n = l.c.nom.split(" (")[0].toLowerCase(), k = (x) => poids(x)[m] > 0.2, avec = (q) => { const x = combien(l.c, q, l.plants); return x ? `${n} (${x})` : n; }; if (k(C.rec)) G.recolter.push(n); if (k(C.pla)) G.planter.push(avec("pla")); if (k(C.sd)) G.semer.push(avec("sd")); if (k(C.sa)) G.chaud.push(avec("sa")); }
+  return Object.fromEntries(Object.entries(G).map(([k, v]) => [k, [...new Set(v)]]));
 }
 const eau = creerEau({ $, etat: () => S, culture: (id) => CULTURE[id], casesValides, enTerre: (id, serre, m) => pousse(CULTURE[id], serre, m) > 0, chaud: () => !!zone().ete, memo, rendre, ouvrirDlg, MOIS_LONG, versPlan: () => $('.onglet[data-v="plan"]').click() });
 $("#plusEau").onclick = eau.ouvrir;
@@ -839,7 +841,7 @@ const ACTIONS = [
 ];
 const AIDE_ACTION = { sa: "En godets, à l'intérieur ou en serre chauffée.", sd: "Directement dans la terre du potager." };
 const cleL = (l) => l.c.idb + (l.serre ? "|s" : "");
-const puce = (l, coul) => `<button type="button" class="chip ${coul}" data-quand="${cleL(l)}"><span class="mini">${ico(l.c)}</span>${nomL(l)}</button>`;
+const puce = (l, coul, k) => { const q = k ? combien(l.c, k, l.plants) : ""; return `<button type="button" class="chip ${coul}" data-quand="${cleL(l)}"><span class="mini">${ico(l.c)}</span>${nomL(l)}${q ? ` <b class="combien">${q}</b>` : ""}</button>`; };
 const isoJour = (d = auj()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const jourTxt = (s) => { const [, m, j] = s.split("-").map(Number); return `${j === 1 ? "1er" : j} ${MOIS_LONG[m - 1]}`; };
 // Une tâche cochée reste « faite » 4 mois ; 3 semaines pour les légumes qu'on ressème souvent (salades, radis…).
@@ -861,12 +863,12 @@ function rendreAuJardin(B) {
     for (const l of saison) if (faitLe(l, quoi)) faits.set(cleL(l) + quoi, [l, coul, quoi]);
     const autres = k === "rec" ? [] : CULTURES.filter((c) => !dansPlan.has(c.idb) && cetteSemaine(cal(c)[k])).map((c) => ({ c, serre: false }));
     const aide = AIDE_ACTION[k] ? `<p class="aussi">${AIDE_ACTION[k]}</p>` : "";
-    if (miens.length) html += `<div class="groupe"><h3>${titre}</h3>${aide}<div class="chips">${miens.map((l) => puce(l, coul)).join("")}</div></div>`;
+    if (miens.length) html += `<div class="groupe"><h3>${titre}</h3>${aide}<div class="chips">${miens.map((l) => puce(l, coul, k)).join("")}</div></div>`;
     if (autres.length) { nAutres += autres.length; autresHtml += `<div class="groupe"><h3>${titre}</h3><div class="chips autres">${autres.map((l) => puce(l, coul)).join("")}</div></div>`; }
   }
   for (const [titre, l] of protege.semaine()) html += `<div class="groupe"><h3>${titre}</h3><ul class="pro-liste">${l.map(([p, t]) => `<li><button type="button" data-protege="${p.id}"><b>${esc(p.nom)}</b> ${esc(t)}</button></li>`).join("")}</ul></div>`;
   const ouvert = $("#semaine details")?.open ?? !B.lignes.length;
-  $("#semaine").innerHTML = (html ? html + `<p class="note">Touchez un légume pour voir jusqu'à quand, ou cocher ce qui est fait.</p>`
+  $("#semaine").innerHTML = (html ? html + `<p class="note">Touchez un légume pour voir comment faire, jusqu'à quand, ou cocher ce qui est fait.</p>`
     : `<p class="note">${!B.lignes.length ? "Votre plan est vide : dessinez-le dans l'onglet Plan pour avoir votre liste ici." : faits.size ? "Tout est fait pour cette semaine, bravo." : "Rien à faire pour vos légumes cette semaine : paillage et repos du sol."}</p>`) +
     (faits.size ? `<div class="groupe faits"><h3>Déjà fait</h3><div class="chips">${[...faits.values()].map(([l, coul, quoi]) => puce(l, coul).replace("</button>", ` <small>${quoi === "sem" ? "semé" : "planté"} ✓</small></button>`)).join("")}</div></div>` : "") +
     (nAutres ? `<details class="saison" ${ouvert ? "open" : ""}><summary>Aussi de saison, hors de votre plan</summary>${autresHtml}</details>` : "");
@@ -889,7 +891,8 @@ function ouvrirQuand(c, serre) {
 }
 function rendreQuand() {
   const l = quandL, { c, serre } = l, C = cal(c, serre);
-  const auPlan = bilan().lignes.some((x) => cleL(x) === cleL(l));
+  const L = bilan().lignes.filter((x) => cleL(x) === cleL(l)), auPlan = L.length > 0, nb = L.reduce((a, x) => a + x.plants, 0) || Math.max(1, Math.round(c.dens)), modele = L.length === 1 ? L[0].c : c;
+  const ou = S.planches.map((p) => [p, !!p.serre === !!serre ? plants(p).filter((t) => base(t.id) === c.idb).reduce((a, t) => a + nbPlants(CULTURE[t.id], t.w * t.h), 0) : 0]).filter((x) => x[1]);
   const vus = new Set();
   const lignes = ACTIONS.map(([k, , , verbe, quoi]) => {
     const e = etat(C[k]);
@@ -901,9 +904,12 @@ function rendreQuand() {
       return `<li class="oui"><b>${quoi === "sem" ? "Semé" : "Planté"} ✓</b><span>le ${jourTxt(fait)}</span><button type="button" class="btn" data-fait="${quoi}" data-non="1">Décocher</button></li>`;
     }
     const cocher = auPlan && quoi && e.oui ? `<button type="button" class="btn" data-fait="${quoi}">C'est fait</button>` : "";
-    return `<li class="${e.oui ? "oui" : "non"}"><b>${verbe}</b><span>${e.oui ? "Oui, " : "Pas maintenant, "}${e.txt}</span>${cocher}</li>`;
+    return `<li class="${e.oui ? "oui" : "non"}"><b>${verbe}</b><span>${e.oui ? "Oui, " : "Pas maintenant, "}${e.txt}</span>${cocher}${quoi ? `<p class="comment">${auPlan ? "" : "Pour 1 m² : "}${commentFaire(modele, k, nb)}</p>` : ""}</li>`;
   }).join("");
   $("#quand").innerHTML = `<h2 class="titre-ico"><i style="--c:${c.c}">${ico(c)}</i><span>${nomL(l)}</span></h2><ul class="etats">${lignes}</ul>` +
+    (ou.length ? `<p class="note">Sur votre plan : ${ou.map(([p, n]) => `${arrondi(n)} dans ${esc(p.nom)}`).join(", ")}.</p>` : "") +
+    (c.sd && c.pl ? `<p class="note">Semer ou planter : choisissez une seule façon.</p>` : "") +
+    (auPlan && FRAIS.has(c.idb) && c.idb !== "pois" ? `<p class="note">Vous pouvez semer en plusieurs fois, toutes les 3 semaines, pour récolter plus longtemps.</p>` : "") +
     (abri(c, serre) ? `<p class="note">Dans votre climat : plutôt sous serre ou tunnel.</p>` : "");
 }
 $("#quand").addEventListener("click", (e) => {
