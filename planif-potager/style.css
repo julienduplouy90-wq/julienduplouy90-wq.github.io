@@ -182,15 +182,12 @@ dialog:focus { outline: none; }
 .suppr:hover { background: #fff; color: var(--tomate); }
 .bac { padding: 7px; border-radius: 12px; background: linear-gradient(var(--bois), var(--bois-f)); box-shadow: 0 6px 14px rgba(60,40,20,.22); width: max-content; max-width: 100%; overflow-x: auto; }
 .planche { max-width: 100%; }
-.grille { display: grid; gap: var(--ecart, 3px); padding: 4px; border-radius: 7px; background: var(--terre); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.case {
-  width: var(--case); height: var(--case); border-radius: 7px; display: grid; place-items: center;
-  font-size: calc(var(--case) * .56); line-height: 1; cursor: crosshair; position: relative;
-  background: #6b4a35 radial-gradient(circle, rgba(0,0,0,.18) 1px, transparent 1.5px) 0 0 / 7px 7px;
-}
+.grille { display: grid; padding: 4px; border-radius: 7px;
+  background: radial-gradient(circle, rgba(0,0,0,.2) 1px, transparent 1.6px) content-box 0 0 / var(--case) var(--case), linear-gradient(rgba(0,0,0,.16) 1px, transparent 1px) content-box 0 0 / 100% calc(var(--case) * 2), linear-gradient(90deg, rgba(0,0,0,.16) 1px, transparent 1px) content-box 0 0 / calc(var(--case) * 2) 100%, #6d4c38; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.case { width: var(--case); height: var(--case); position: relative; cursor: crosshair; }
 .case:hover { outline: 2px solid #fff; z-index: 1; }
-.plante.ami { box-shadow: 0 0 0 3px #59c26b; }
-.plante.ennemi { box-shadow: 0 0 0 3px var(--tomate); }
+.plante.ami { box-shadow: 0 0 0 2px #59c26b; }
+.plante.ennemi { box-shadow: 0 0 0 2px var(--tomate); }
 .plante.mal::after { content: ""; position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--tomate); box-shadow: 0 0 0 2px #fff; }
 .planche footer { font-size: 13px; color: var(--gris); padding: 6px 6px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
@@ -513,8 +510,8 @@ button, .case, summary, label { -webkit-tap-highlight-color: transparent; }
 .pas i:has(img) { width: 46px; height: 46px; }
 .fiche h3 i:has(img) { width: 48px; height: 48px; }
 .frise span i:has(img), .liste i:has(img) { width: 40px; height: 40px; }
-.plante { position: absolute; top: 0; left: 0; z-index: 2; pointer-events: none; display: grid; grid-template: 100% / 100%; place-items: center; border-radius: 7px;
-  width: calc(var(--w) * var(--case) + (var(--w) - 1) * var(--ecart)); height: calc(var(--h) * var(--case) + (var(--h) - 1) * var(--ecart));
+.plante { position: absolute; top: 1px; left: 1px; font-size: calc(var(--case) * 1.1); line-height: 1; z-index: 2; pointer-events: none; display: grid; grid-template: 100% / 100%; place-items: center; border-radius: 7px;
+  width: calc(var(--w) * var(--case) - 2px); height: calc(var(--h) * var(--case) - 2px);
   background: #7a5640 radial-gradient(circle, rgba(0,0,0,.16) 1px, transparent 1.5px) 0 0 / 7px 7px; }
 .plante img { width: 112%; height: 112%; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
 .plante .semis { width: 100%; height: 100%; }
