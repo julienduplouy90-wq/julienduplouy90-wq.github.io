@@ -2,20 +2,19 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Planif'Potager</title>
   <meta name="claude:search" content="Planificateur de potager en français : on place ses légumes case par case sur des planches en bois, et l'app donne le calendrier des semis, plantations et récoltes et les kilos attendus sur la saison. Signale les légumes qui se gênent côte à côte. Interface épurée aux couleurs du jardin, façon plan de potager en carrés.">
   <meta name="theme-color" content="#1f4d2b">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="apple-touch-icon" href="icones/icone-180.png">
+  <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
   <header class="top">
-    <div class="marque"><img src="icon.svg" alt="" width="34" height="34"><span>Mon potager <b id="annee"></b><small id="zoneNom"></small></span></div>
+    <div class="marque"><img src="icon.svg" alt="" width="34" height="34"><span>Mon potager <b id="annee"></b><button type="button" id="zoneNom" title="Changer de climat"></button></span></div>
     <nav class="onglets">
       <button class="onglet" data-v="aujardin">Au jardin</button>
       <button class="onglet actif" data-v="plan">Plan</button>
@@ -33,6 +32,13 @@
   <section class="bandeau" id="bandeau"></section>
 
   <main>
+    <div class="exemple" id="exemple" hidden>
+      <p><b>Potager d'exemple</b><span class="large"> : ce n'est pas encore le vôtre.</span></p>
+      <div class="actions">
+        <button class="btn plein" id="btnVider">Créer le mien</button>
+        <button class="btn" id="btnGarder">Garder<span class="large">&nbsp;celui-ci</span></button>
+      </div>
+    </div>
     <section class="vue" id="v-aujardin">
       <button class="btn plein gros" id="btnRecolte">＋ J'ai récolté</button>
       <div class="carte">
@@ -40,6 +46,10 @@
         <div id="semaine"></div>
       </div>
       <div class="carte" id="carnet"></div>
+      <div class="carte installer" id="installer" hidden>
+        <div><b>Gardez l'app sous la main</b><p class="note" id="installerTxt"></p></div>
+        <div class="actions"><button class="btn plein" id="btnInstaller" hidden>Installer</button><button class="btn" id="btnPlusTard">Masquer</button></div>
+      </div>
     </section>
 
     <section class="vue active" id="v-plan">
@@ -52,17 +62,10 @@
         <div class="aide" id="aide" hidden>
           <ol>
             <li><b>Choisissez un légume</b> dans la liste<span class="sur-mobile"> en bas de l'écran</span>.</li>
-            <li><b>Glissez le doigt ou la souris</b> sur les cases pour le planter. La gomme les vide.</li>
+            <li><b>Touchez une case</b> pour le planter, ou glissez de côté pour en remplir plusieurs. La gomme les vide.</li>
             <li><b>Regardez les bordures :</b> <span class="pt vert"></span>bons voisins du légume choisi, <span class="pt rouge"></span>mauvais voisins. Un point rouge signale deux légumes qui se gênent.</li>
           </ol>
           <button class="btn plein" id="btnAide">Compris</button>
-        </div>
-        <div class="exemple" id="exemple" hidden>
-          <p>Ceci est un <b>potager d'exemple</b> pour découvrir l'app.</p>
-          <div class="actions">
-            <button class="btn plein" id="btnVider">Partir d'un potager vide</button>
-            <button class="btn" id="btnGarder">Garder l'exemple</button>
-          </div>
         </div>
         <p class="alerte" id="alerte" hidden></p>
         <div class="jardin" id="jardin"></div>
@@ -71,7 +74,7 @@
 
     <section class="vue" id="v-calendrier">
       <div class="carte">
-        <h2 id="titreMois"></h2>
+        <div class="tete-mois"><button class="rond" id="moisAvant" aria-label="Mois précédent">‹</button><h2 id="titreMois" aria-live="polite"></h2><button class="rond" id="moisApres" aria-label="Mois suivant">›</button></div>
         <div class="chips" id="mois"></div>
       </div>
       <div class="carte">
@@ -97,22 +100,40 @@
     <form method="dialog" class="dlg">
       <h2>Réglages</h2>
       <label>Mon climat
-        <select id="inClimat"></select>
+        <button type="button" class="btn" id="btnTrouver">Le trouver avec mon département</button>
+        <select id="inClimat" aria-label="Choisir mon climat dans la liste"></select>
         <small class="aide-zone" id="zoneAide"></small>
       </label>
       <div class="actions">
         <button type="button" class="btn" id="btnExport">Sauvegarder</button>
         <button type="button" class="btn" id="btnCopie">Copier</button>
-        <label class="btn">Charger<input type="file" id="inImport" accept="application/json" hidden></label>
+        <label class="btn">Charger<input type="file" id="inImport" accept="application/json,.json" hidden></label>
         <button type="button" class="btn rouge" id="btnReset">Tout effacer</button>
       </div>
       <button type="button" class="lien" id="btnRevoirAide">Revoir le mode d'emploi</button>
-      <p class="note">Votre potager est enregistré dans ce navigateur. Sauvegardez-le pour le retrouver sur un autre appareil.</p>
+      <p class="note">Votre potager et votre carnet restent sur cet appareil, rien n'est envoyé. « Sauvegarder » crée un fichier à garder ou à recharger sur un autre appareil.</p>
       <details class="credits"><summary>Crédits photos</summary>
-        <p class="note">Photos de Wikimedia Commons sous licence libre. Les photos de tomate, courgette, laitue, ail, betterave, blette, échalote, pomme de terre, pois, chou-fleur, courge, concombre, aubergine, poivron et haricot sont les vôtres.</p>
+        <p class="note">Photos de Wikimedia Commons sous licence libre. Les photos de tomate, courgette, laitue, ail, betterave, blette, échalote, pomme de terre, pois, chou-fleur, courge, concombre, aubergine, poivron et haricot sont fournies par l'auteur de l'app. Police Outfit, licence SIL OFL 1.1.</p>
         <ul id="credits"></ul>
       </details>
       <button class="btn plein" value="ok">Fermer</button>
+    </form>
+  </dialog>
+
+  <dialog id="accueil">
+    <form method="dialog" class="dlg">
+      <h2 id="accueilTitre">Bienvenue au potager</h2>
+      <p>Les dates de semis changent selon l'endroit. Où est votre jardin ?</p>
+      <div class="lieu">
+        <label>Département<input id="inDep" inputmode="text" maxlength="5" autocomplete="off" placeholder="ex. 65"></label>
+        <label>Altitude<select id="inAlt"><option value="0">Moins de 500 m</option><option value="1">500 à 1 000 m</option><option value="2">Plus de 1 000 m</option></select></label>
+      </div>
+      <p class="climat-trouve" id="climatTrouve" aria-live="polite"></p>
+      <div class="actions colonne" id="accueilDebut">
+        <button type="button" class="btn plein" data-debut="vide">Créer mon potager</button>
+        <button type="button" class="btn" data-debut="exemple">Voir un exemple d'abord</button>
+      </div>
+      <button type="button" class="btn plein" id="accueilOk" hidden>Utiliser ce climat</button>
     </form>
   </dialog>
 
@@ -153,9 +174,10 @@
           <button type="button" class="btn" id="poidsZero">Remettre à 0</button>
           <button type="button" class="btn" id="poidsRetour">‹ Autre légume</button>
         </div>
+        <label class="date-r">Récolté le<input type="date" id="dateRecolte"></label>
         <button type="button" class="btn plein gros" id="poidsNoter" disabled>Noter</button>
       </div>
-      <button class="btn" value="annule">Annuler</button>
+      <button type="button" class="btn" id="recolteFermer">Annuler</button>
     </form>
   </dialog>
 
@@ -170,10 +192,10 @@
   </dialog>
 
   <div class="bulle" id="bulle" hidden></div>
-  <div class="toast" id="toast" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=19"></script>
-  <script src="credits.js?v=19"></script>
-  <script src="app.js?v=19"></script>
+  <script src="data.js?v=20"></script>
+  <script src="credits.js?v=20"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>
