@@ -59,7 +59,7 @@ function nettoyer(s) {
     grille: 25, terrain: J.terrain, objets: J.objets,
     climat: ["string", "number"].includes(typeof s.climat) ? s.climat : "par",
     planches: s.planches.filter((p) => p && typeof p === "object").map((p) => ({
-      id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols * k, 120), rows: ent(p.rows * k, 40), serre: !!p.serre, ...(p.rond ? { rond: true, rows: ent(p.cols * k, 40), cols: ent(p.cols * k, 40) } : {}), ...J.place(p), ...(p.abri ? { abri: true } : {}), ...(p.note ? { note: String(p.note).slice(0, 1000) } : {}), ...(Object.hasOwn(EXPOS, p.expo) ? { expo: p.expo } : {}), ...(nettoyerSol(p.sol) ? { sol: nettoyerSol(p.sol) } : {}),
+      id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols * k, 120), rows: ent(p.rows * k, 40), serre: !!p.serre, ...(p.rond ? { rond: true, rows: ent(p.cols * k, 40), cols: ent(p.cols * k, 40) } : {}), ...J.place(p), ...(p.bac && !p.rond ? { bac: true } : {}), ...((p.bac || p.rond) && profBac(p.prof) ? { prof: profBac(p.prof) } : {}), ...(p.abri ? { abri: true } : {}), ...(p.note ? { note: String(p.note).slice(0, 1000) } : {}), ...(Object.hasOwn(EXPOS, p.expo) ? { expo: p.expo } : {}), ...(nettoyerSol(p.sol) ? { sol: nettoyerSol(p.sol) } : {}),
       // v1 : une case était un objet { p: culture }
       cases: Object.fromEntries(Object.entries(p.cases || {}).map(([k, v]) => [k, v && typeof v === "object" ? v.p : v]).filter(([k, v]) => /^\d+,\d+$/.test(k) && connue(v))),
     })),
@@ -448,7 +448,7 @@ function rendreJardin() {
       const k = r + "," + c, d = D[k];
       cells += hors(p, r, c) ? "<div></div>" : `<div class="case" data-p="${p.id}" data-k="${k}" ${d ? `title="${esc(d.nom)}"` : ""}>${d ? d.html : ""}</div>`;
     }
-    return `<article class="planche${p.serre ? " serre" : ""}${p.rond ? " circulaire" : ""}" data-id="${p.id}" style="--case:${tailleCase(p)}px">
+    return `<article class="planche${p.serre ? " serre" : ""}${p.rond ? " circulaire" : ""}${estBac(p) ? "" : " ausol"}" data-id="${p.id}" style="--case:${tailleCase(p)}px">
       <header>
         <input class="nom" value="${esc(p.nom)}" data-a="nom" aria-label="Nom">
         <span class="taille"><input type="number" min="0.5" max="30" step="0.5" value="${p.cols / PAS}" data-a="l" aria-label="${p.rond ? "Diamètre" : "Longueur"} en mètres">${p.rond ? "" : "×"}<input ${p.rond ? "hidden" : ""} type="number" min="0.5" max="10" step="0.5" value="${p.rows / PAS}" data-a="w" aria-label="Largeur en mètres">m</span>
@@ -502,11 +502,11 @@ function rendreRecoltes(B) {
 }
 
 /* ---------- Jardin entier (jardin.js) et planche ouverte ---------- */
-const nouvellePlanche = (rond) => (rond ? { id: uid(), nom: nomLibre("Bac"), cols: 4, rows: 4, rond: true, cases: {} } : { id: uid(), nom: nomLibre("Planche"), cols: 16, rows: 4, cases: {} });
+const nouvellePlanche = (rond, bac) => (rond ? { id: uid(), nom: nomLibre("Bac"), cols: 4, rows: 4, rond: true, cases: {} } : bac ? { id: uid(), nom: nomLibre("Bac"), cols: 8, rows: 4, bac: true, cases: {} } : { id: uid(), nom: nomLibre("Planche"), cols: 16, rows: 4, cases: {} });
 const journal = creerJournal({ $, etat: () => S, esc, plants, nbPlants, isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), kgTxt: (g) => kgTxt(g), nomEl: (o) => jardin.nomDe(o), memo, rendre, demander: (t) => demander(t) });
-const sol = creerSol({ $, esc, casesValides, isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), memo, rendre, info: (t) => info(t), ouvrirDlg: (d) => ouvrirDlg(d) });
+const sol = creerSol({ $, esc, casesValides, nomLibre: (m) => nomLibre(m), isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), memo, rendre, info: (t) => info(t), ouvrirDlg: (d) => ouvrirDlg(d) });
 const jardin = creerJardin({ etat: () => S, culture: (id) => CULTURE[id], plants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin, noter: (el) => ouvrirNote({ el }), ouvrirSol: (p) => sol.ouvrir(p), manque: (p) => sol.manque(p),
-  nouvellePlanche: (rond) => nouvellePlanche(rond) });
+  nouvellePlanche: (rond, bac) => nouvellePlanche(rond, bac) });
 if (location.hostname === "localhost") window.__J = jardin; // essais
 function ouvrirPlanche(p) { ouverte = p.id; choix = ""; pris.clear(); rendre(); scrollTo(0, 0); majFondu(); }
 function versJardin() { ouverte = null; essais = {}; pris.clear(); rendre(); scrollTo(0, 0); }
@@ -661,7 +661,7 @@ J.addEventListener("change", (e) => {
   const a = e.target.dataset.a;
   memo();
   if (a === "serre") p.serre = e.target.checked;
-  if (a === "nom") p.nom = e.target.value.trim() || "Planche";
+  if (a === "nom") p.nom = e.target.value.trim() || (estBac(p) ? "Bac" : "Planche");
   if (a === "l") p.cols = Math.max(1, Math.min(120, Math.round(e.target.value * PAS) || 1));
   if (p.rond) p.cols = p.rows = Math.max(2, Math.min(40, p.cols));
   if (a === "w") p.rows = Math.max(1, Math.min(40, Math.round(e.target.value * PAS) || 1));

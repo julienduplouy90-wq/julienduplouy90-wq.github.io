@@ -8,7 +8,7 @@ function nettoyerJournal(l) {
 function creerJournal({ $, etat, esc, plants, nbPlants, isoJour, jourTxt, kgTxt, nomEl, memo, rendre, demander }) {
   let S = null, avant = null, brut = "", tout = false;
   const nomC = (id) => { const c = CULTURE[id]; return c ? (c.court || c.nom.split(" (")[0]).toLowerCase() + (c.variete ? " " + c.variete : "") : "?"; };
-  const m = (c) => String(Math.round(c) / 100).replace(".", ","), taille = (p) => (p.cols ? (p.rond ? `Ø ${m(p.cols * 25)} m` : `${m(p.cols * 25)} × ${m(p.rows * 25)} m`) : `${m(p.l)} × ${m(p.w)} m`);
+  const m = (c) => String(Math.round(c) / 100).replace(".", ","), taille = (p) => (p.cols ? (p.rond ? `Ø ${m(p.cols * 25)} m` : `${m(p.cols * 25)} × ${m(p.rows * 25)} m`) + (p.prof ? `, ${p.prof} cm de profondeur` : "") : `${m(p.l)} × ${m(p.w)} m`);
   const compte = (p) => { const n = {}; for (const t of plants(p)) n[t.id] = (n[t.id] || 0) + nbPlants(CULTURE[t.id], t.w * t.h); return n; };
   const liste = (n) => Object.entries(n).map(([id, x]) => `${nomC(id)} × ${x}`).join(", ");
   const photo = (s) => JSON.stringify([s.planches, s.objets, s.terrain, s.recoltes, s.notes, s.faits]);
@@ -40,13 +40,15 @@ function creerJournal({ $, etat, esc, plants, nbPlants, isoJour, jourTxt, kgTxt,
         if (!a) { const c = b.cols ? liste(compte(b)) : ""; dire(`Ajouté : ${n}, ${taille(b)}${c ? ` (${c})` : ""}`); listes([], b.sol?.apports, (x) => dApport(b, x), plus, moins); }
         else if (JSON.stringify(a) !== JSON.stringify(b)) {
           if (nomEl(a) !== n) dire(`${nomEl(a)} s'appelle maintenant ${n}`, "nom" + b.id);
-          if (taille(a) !== taille(b)) dire(`${n} : ${taille(b)}`, "taille" + b.id);
+          if (taille({ ...a, prof: 0 }) !== taille({ ...b, prof: 0 })) dire(`${n} : ${taille({ ...b, prof: 0 })}`, "taille" + b.id);
           else if (Number.isFinite(a.x) && (Math.abs(a.x - b.x) > 1 || Math.abs(a.y - b.y) > 1 || (a.rot || 0) !== (b.rot || 0))) dire(`Déplacé : ${n}`, "place" + b.id);
           if (b.cols && JSON.stringify(a.cases) !== JSON.stringify(b.cases)) {
             const x = compte(a), y = compte(b), pl = {}, mo = {};
             for (const id of new Set([...Object.keys(x), ...Object.keys(y)])) { const e = (y[id] || 0) - (x[id] || 0); if (e > 0) pl[id] = e; else if (e < 0) mo[id] = -e; }
             const l = [Object.keys(mo).length && "enlevé " + liste(mo), Object.keys(pl).length && "ajouté au plan " + liste(pl)].filter(Boolean); if (l.length) dire(`${n} : ${l.join(" ; ")}`);
           }
+          if (b.cols && estBac(a) !== estBac(b)) dire(estBac(b) ? `${n} : maintenant un bac` : `${n} : maintenant à même le sol`, "genre" + b.id);
+          if (a.prof !== b.prof && b.prof) dire(`${n} : ${b.prof} cm de profondeur`, "prof" + b.id);
           if (a.expo !== b.expo && b.expo) dire(`${n} : ${EXPOS[b.expo].toLowerCase()}`, "expo" + b.id);
           const sol = (p) => JSON.stringify([p.sol?.type, p.sol?.couches]); if (sol(a) !== sol(b) && b.sol?.type) dire(`${n} : ${SOLS[b.sol.type].toLowerCase()}${b.sol.type === "lasagne" && b.sol.couches.length ? ` (${b.sol.couches.map((x) => MATIERES[x.m][0].toLowerCase()).join(", ")})` : ""}`, "sol" + b.id);
           listes(a.sol?.apports, b.sol?.apports, (x) => dApport(b, x), plus, moins);

@@ -8,6 +8,8 @@ const EXPOS = { soleil: "Plein soleil", matin: "Soleil le matin", aprem: "Soleil
 const PLEIN_SOLEIL = new Set(["tomate", "aubergine", "poivron", "courgette", "concombre", "courge", "melon", "mais"]);
 const OMBRE_LEGERE = new Set(["laitue", "chicoree", "roquette", "epinard", "mache", "blette"]);
 const manqueSoleil = (expo, id) => { const b = CULTURE[id]?.idb || id; return expo === "ombre" ? !OMBRE_LEGERE.has(b) : (expo === "matin" || expo === "aprem") && PLEIN_SOLEIL.has(b); };
+// Une planche est à même le sol ; un bac a des bords et une profondeur (p.prof, en cm). Un bac rond (p.rond) est toujours un bac.
+const estBac = (p) => !!(p.rond || p.bac), profBac = (v) => { v = Math.round(+v); return v > 0 ? Math.max(5, Math.min(200, v)) : 0; };
 const MATIERES = {
   carton: ["Carton", "#b08a5a"], bois: ["Bois", "#6d4a2c"], broyat: ["Broyat", "#a67c4e"], herbe: ["Herbe", "#7fa548"], feuilles: ["Feuilles mortes", "#b9742f"], paille: ["Paille", "#dcc06a"],
   fumier: ["Fumier", "#5b4630"], compost: ["Compost", "#3d2c1e"], terre: ["Terre", "#7a5638"], terreau: ["Terreau", "#4b382a"],
@@ -25,7 +27,7 @@ function nettoyerSol(s) {
   };
   return net.type || net.couches.length || net.apports.length ? net : null;
 }
-function creerSol({ $, esc, isoJour, jourTxt, memo, rendre, info, ouvrirDlg, casesValides }) {
+function creerSol({ $, esc, isoJour, jourTxt, memo, rendre, info, ouvrirDlg, casesValides, nomLibre }) {
   let p = null, b = null; // planche ouverte, brouillon (rien n'est gardé sans « Garder »)
   const nomM = (m) => MATIERES[m][0], annee = (d) => (d.slice(0, 4) === isoJour().slice(0, 4) ? "" : " " + d.slice(0, 4));
   // Les légumes d'une planche qui manqueront de soleil : « Tomate, Melon »
@@ -33,6 +35,8 @@ function creerSol({ $, esc, isoJour, jourTxt, memo, rendre, info, ouvrirDlg, cas
   const phrase = (l) => (l.length ? `Pas assez de soleil pour : ${l.slice(0, 4).join(", ")}${l.length > 4 ? ` et ${l.length - 4} autre${l.length > 5 ? "s" : ""}` : ""}.` : "");
   function dessiner() {
     const m = phrase(enManque(p, b.expo)); $("#solManque").hidden = !m; $("#solManque").textContent = m;
+    $("#solTitreGenre").hidden = $("#solGenre").hidden = !!p.rond; $("#solProfBloc").hidden = !b.bac;
+    $("#solGenre").innerHTML = [["", "Planche au sol"], ["1", "Bac avec des bords"]].map(([k, t]) => `<button type="button" class="puce-sol" data-genre="${k}" aria-pressed="${!!k === b.bac}">${t}</button>`).join("");
     $("#solTypes").innerHTML = Object.entries(SOLS).map(([k, t]) => `<button type="button" class="puce-sol" data-type="${k}" aria-pressed="${b.type === k}">${t}</button>`).join("");
     $("#solExpo").innerHTML = Object.entries(EXPOS).map(([k, t]) => `<button type="button" class="puce-sol" data-expo="${k}" aria-pressed="${b.expo === k}">${t}</button>`).join("");
     const L = b.type === "lasagne"; $("#solCouches").hidden = !L;
@@ -45,10 +49,11 @@ function creerSol({ $, esc, isoJour, jourTxt, memo, rendre, info, ouvrirDlg, cas
   $("#solQuoi").onchange = () => { $("#solAjout").disabled = !$("#solQuoi").value; };
   $("#solAjout").onclick = () => { lireApport(); dessiner(); };
   $("#solDlg form").addEventListener("submit", (e) => e.preventDefault());
-  $("#solDlg").addEventListener("input", (e) => { const i = e.target.dataset.e; if (i !== undefined) b.couches[i].e = Math.max(0, Math.min(200, Math.round(+e.target.value || 0))); });
+  $("#solDlg").addEventListener("input", (e) => { if (e.target.id === "solProf") b.prof = e.target.value; const i = e.target.dataset.e; if (i !== undefined) b.couches[i].e = Math.max(0, Math.min(200, Math.round(+e.target.value || 0))); });
   $("#solDlg").addEventListener("click", (e) => {
     const d = e.target.closest("button")?.dataset; if (!d) return;
-    if (d.type) b.type = b.type === d.type ? "" : d.type;
+    if (d.genre !== undefined) b.bac = !!d.genre;
+    else if (d.type) b.type = b.type === d.type ? "" : d.type;
     else if (d.expo) b.expo = b.expo === d.expo ? "" : d.expo;
     else if (d.couche) b.couches.push({ m: d.couche });
     else if (d.monte) { const i = +d.monte; [b.couches[i], b.couches[i + 1]] = [b.couches[i + 1], b.couches[i]]; }
@@ -60,19 +65,26 @@ function creerSol({ $, esc, isoJour, jourTxt, memo, rendre, info, ouvrirDlg, cas
   $("#solFermer").onclick = () => $("#solDlg").close();
   $("#solOk").onclick = () => {
     lireApport(); // choisi mais pas encore ajouté : on ne le perd pas
-    const net = nettoyerSol(b); $("#solDlg").close();
-    if (JSON.stringify(net) === JSON.stringify(nettoyerSol(p.sol)) && (p.expo || "") === (b.expo || "")) return;
-    memo(); if (net) p.sol = net; else delete p.sol; if (b.expo) p.expo = b.expo; else delete p.expo;
+    const net = nettoyerSol(b), prof = b.bac ? profBac(b.prof) : 0, genre = estBac(p) !== b.bac; $("#solDlg").close();
+    if (!genre && prof === (p.prof || 0) && JSON.stringify(net) === JSON.stringify(nettoyerSol(p.sol)) && (p.expo || "") === (b.expo || "")) return;
+    memo();
+    if (genre) { // « Planche 3 » devient « Bac 1 » ; un nom choisi reste
+      const auto = /^(planche|bac) \d+$/i.test(p.nom.trim()); if (auto) p.nom = nomLibre(b.bac ? "Bac" : "Planche");
+      if (b.bac) p.bac = true; else delete p.bac;
+    }
+    if (prof) p.prof = prof; else delete p.prof;
+    if (net) p.sol = net; else delete p.sol; if (b.expo) p.expo = b.expo; else delete p.expo;
     rendre(); info("Gardé ✔");
   };
   return {
     manque: (q) => phrase(enManque(q)),
     ouvrir(q) {
-      p = q; b = { type: "", couches: [], apports: [], ...JSON.parse(JSON.stringify(q.sol || {})), expo: q.expo || "" };
+      p = q; b = { type: "", couches: [], apports: [], ...JSON.parse(JSON.stringify(q.sol || {})), expo: q.expo || "", bac: estBac(q), prof: q.prof || "" };
+      $("#solProf").value = b.prof;
       $("#solTitre").textContent = q.nom; $("#solDate").value = $("#solDate").max = isoJour(); $("#solQuoi").value = ""; $("#solQte").value = ""; $("#solAjout").disabled = true;
       dessiner(); ouvrirDlg("#solDlg");
     },
     // « Lasagne, compost le 12 mars »
-    resume(q) { const s = q.sol, d = s?.apports.reduce((a, x) => (!a || x.d >= a.d ? x : a), null); return s || q.expo ? [EXPOS[q.expo], s?.type && SOLS[s.type], d && `${nomM(d.m).toLowerCase()} le ${jourTxt(d.d)}${annee(d.d)}`].filter(Boolean).join(", ") : ""; },
+    resume(q) { const s = q.sol, d = s?.apports.reduce((a, x) => (!a || x.d >= a.d ? x : a), null); return s || q.expo || q.prof ? [q.prof && `${q.prof} cm de profondeur`, EXPOS[q.expo], s?.type && SOLS[s.type], d && `${nomM(d.m).toLowerCase()} le ${jourTxt(d.d)}${annee(d.d)}`].filter(Boolean).join(", ") : ""; },
   };
 }

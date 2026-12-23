@@ -767,3 +767,7 @@ button { touch-action: manipulation; } /* deux touchers rapides sur + ou − : p
 }
 @media (max-width: 340px) { .ligne { grid-template-columns: 102px 1fr; } }
 @media (max-width: 340px) { #carnet .journal li { gap: 6px; } #carnet .journal .qui { flex: 1 1 auto; } #carnet .journal .quand { font-size: 12px; flex: 0 1 auto; min-width: 0; text-align: right; } }
+/* Planche à même le sol : de la terre, sans planches de bois autour ; bac : bords en bois et profondeur */
+.planche.ausol .bac { padding: 5px; background: #7a5a41; border-radius: 14px; } .planche.ausol:not(.serre) .bac { box-shadow: none; }
+.sol-prof { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 15px; } .sol-prof[hidden] { display: none; } .sol-prof input { width: 78px; min-height: 40px; border: 1px solid var(--ligne); border-radius: 10px; background: var(--fond); text-align: center; font-size: 16px; } .sol-prof em { font-style: normal; color: var(--gris); }
+@media (max-width: 375px) { .mesures:has(.prof) { flex-wrap: wrap; } .mesures:has(.prof) label { flex: 1 0 28%; } .mesures:has(.prof) button { flex: 1 0 40%; } }
