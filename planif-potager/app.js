@@ -24,7 +24,7 @@ let ouverte = null; // planche ouverte depuis le jardin
 let peint = false;
 
 function exemple() {
-  const s = { climat: "par", grille: 25, exemple: true, planches: [], terrain: { l: 1400, w: 1150 } };
+  const s = { pid: Date.now(), climat: "par", grille: 25, exemple: true, planches: [], terrain: { l: 1400, w: 1150 } };
   // Chaque bloc : culture, première colonne, première ligne, longueur, largeur (en carrés de 25 cm).
   const P = (nom, cols, blocs) => {
     const p = { id: uid(), nom, cols, rows: 4, cases: {} };
@@ -57,7 +57,7 @@ function nettoyer(s) {
   const J = nettoyerJardin(s);
   const cases = (l) => Object.fromEntries(Object.entries(l || {}).map(([k, v]) => [k, v && typeof v === "object" ? v.p : v]).filter(([k, v]) => /^\d+,\d+$/.test(k) && connue(v)));
   const net = {
-    ...(s.an > 2000 && s.an < 2200 ? { an: Math.round(s.an) } : {}), grille: 25, terrain: J.terrain, objets: J.objets, ...(typeof s.nord === "number" && Number.isFinite(s.nord) ? { nord: ((Math.round(s.nord) % 360) + 360) % 360 } : {}), ...(Number.isFinite(+s.sens) && Math.round(s.sens) % 360 ? { sens: Math.round(s.sens) % 360 } : {}),
+    ...(s.an > 2000 && s.an < 2200 ? { an: Math.round(s.an) } : {}), pid: s.pid > 0 ? Math.round(s.pid) : Date.now(), ...(s.titre ? { titre: String(s.titre).slice(0, 30) } : {}), grille: 25, terrain: J.terrain, objets: J.objets, ...(typeof s.nord === "number" && Number.isFinite(s.nord) ? { nord: ((Math.round(s.nord) % 360) + 360) % 360 } : {}), ...(Number.isFinite(+s.sens) && Math.round(s.sens) % 360 ? { sens: Math.round(s.sens) % 360 } : {}),
     ...(nettoyerEau(s.eau) ? { eau: nettoyerEau(s.eau) } : {}), climat: ["string", "number"].includes(typeof s.climat) ? s.climat : "par",
     planches: s.planches.filter((p) => p && typeof p === "object").map((p) => ({
       id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols * k, 120), rows: ent(p.rows * k, 40), serre: !!p.serre, ...(p.rond ? { rond: true, rows: ent(p.cols * k, 40), cols: ent(p.cols * k, 40) } : {}), ...J.place(p), ...(p.bac && !p.rond ? { bac: true } : {}), ...((p.bac || p.rond) && p.pieds ? { pieds: true } : {}), ...((p.bac || p.rond) && profBac(p.prof) ? { prof: profBac(p.prof) } : {}), ...(p.abri ? { abri: true } : {}), ...(nettoyerProtec(p.protec).length ? { protec: nettoyerProtec(p.protec) } : {}), ...(p.note ? { note: String(p.note).slice(0, 1000) } : {}), ...(Object.hasOwn(EXPOS, p.expo) ? { expo: p.expo } : {}), ...(nettoyerSol(p.sol) ? { sol: nettoyerSol(p.sol) } : {}),
@@ -105,7 +105,7 @@ function sauver() {
   try { localStorage.setItem(CLE, JSON.stringify(S)); }
   catch { if (!alerteStockage) { alerteStockage = true; setTimeout(() => info("Attention : ce navigateur n'enregistre pas votre potager (navigation privée ?)."), 300); } }
 }
-const planVide = () => ({ climat: S.climat, grille: 25, recoltes: S.recoltes || [], notes: S.notes || [], ...(S.journal && !S.exemple ? { journal: S.journal } : {}), faits: {}, terrain: null, objets: [], planches: [{ id: uid(), nom: "Planche 1", cols: 16, rows: 4, cases: {} }] });
+const planVide = () => ({ pid: S.pid, ...(S.titre ? { titre: S.titre } : {}), climat: S.climat, grille: 25, recoltes: S.recoltes || [], notes: S.notes || [], ...(S.journal && !S.exemple ? { journal: S.journal } : {}), faits: {}, terrain: null, objets: [], planches: [{ id: uid(), nom: "Planche 1", cols: 16, rows: 4, cases: {} }] });
 
 /* ---------- Climats de France ----------
    dP : décalage du printemps (dernières gelées), dA : décalage de l'automne (premières gelées), en mois
@@ -304,7 +304,7 @@ function rendre() {
   sauver();
   const B = bilan(), K = conflits();
   $("#zoneNom").textContent = zone().nom.replace(/ \(.*\)/, "") + " ▾";
-  $("#annee").textContent = anPlan();
+  $("#annee").textContent = anPlan(); $("#potTitre").textContent = potagers.nomDe(S); { const n = potagers.nombre(); $("#plusPotagersD").textContent = n > 1 ? `Vous en avez ${n} : passer de l'un à l'autre` : "En ajouter un deuxième, sans toucher au premier"; }
   $("#bandeau").innerHTML = `
     <div><b>${fmt(B.kg)}<small> kg</small></b><span>de légumes attendus</span></div>
     <div><b>${fmt(B.eur)}<small> €</small></b><span>au prix du marché</span></div>
@@ -572,9 +572,12 @@ function gestes(planches, m) {
 }
 const eau = creerEau({ $, etat: () => S, culture: (id) => CULTURE[id], casesValides, enTerre: (id, serre, m) => pousse(CULTURE[id], serre, m) > 0, chaud: () => !!zone().ete, memo, rendre, ouvrirDlg, MOIS_LONG, versPlan: () => $('.onglet[data-v="plan"]').click() });
 $("#plusEau").onclick = eau.ouvrir;
-const suite = creerSuite({ gestes, MOIS_LONG, avecEtat: (n, f) => { const v = S; try { S = n; return f(); } finally { S = v; } }, $, esc, ico, fmt, etat: () => S, poserEtat: (n) => { S = n; }, planVide, rangeur, jardin, casesValides, plants, nbPlants, hors, bilan, anPlan, abri, uid, nomLibre, memo, rendre, sauver, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, isoJour: () => isoJour(), allerPlan: () => { essais = {}; ouverte = null; $('.onglet[data-v="plan"]').click(); } });
+const potagers = creerPotagers({ $, esc, etat: () => S, nettoyer, surface, planVide, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, composer: () => suite.ouvrirFaire(true), versPlan: () => { $('.onglet[data-v="plan"]').click(); jardin.demanderTaille(); },
+  montrer(s, meme) { S = s; if (!meme) { histo.length = 0; refaits = []; refaitsAvant = []; essais = {}; ouverte = null; jardin.abandonner(); majAnnuler(); } rendre(); if (!meme && S.terrain) jardin.toutVoir(); } });
+$("#potNom").onclick = $("#plusPotagers").onclick = potagers.ouvrir;
+const suite = creerSuite({ potagers, gestes, MOIS_LONG, avecEtat: (n, f) => { const v = S; try { S = n; return f(); } finally { S = v; } }, $, esc, ico, fmt, etat: () => S, poserEtat: (n) => { S = n; }, planVide, rangeur, jardin, casesValides, plants, nbPlants, hors, bilan, anPlan, abri, uid, nomLibre, memo, rendre, sauver, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, isoJour: () => isoJour(), allerPlan: () => { essais = {}; ouverte = null; $('.onglet[data-v="plan"]').click(); } });
 const dossier = creerDossier({ $, etat: () => S, avecPlanches: (l, f) => { const v = S; try { S = { ...v, planches: l }; return f(); } finally { S = v; } }, jardin, bilan, cal, poids, periode, plants, nbPlants, casesValides, surface, resumeSol: (p) => sol.resume(p), zone, anPlan, fmt, info: (t) => info(t), ouvrirDlg, isoJour: () => isoJour(), mobile, MOIS, MOIS_LONG, actions: () => ACTIONS });
-$("#plusFaire").onclick = suite.ouvrirFaire; $("#plusSuite").onclick = suite.ouvrirSuite; $("#plusDossier").onclick = dossier.ouvrir;
+$("#plusFaire").onclick = () => suite.ouvrirFaire(); $("#plusSuite").onclick = suite.ouvrirSuite; $("#plusDossier").onclick = dossier.ouvrir;
 if (location.hostname === "localhost") { window.__J = jardin; window.__R = { R: rangeur, plants, conflits, S: () => S }; } // essais
 function ouvrirPlanche(p) { ouverte = p.id; choix = ""; pris.clear(); rendre(); scrollTo(0, 0); majFondu(); }
 function versJardin() { ouverte = null; essais = {}; pris.clear(); rendre(); scrollTo(0, 0); }
@@ -1127,7 +1130,7 @@ $("#inImport").onchange = async (e) => {
     const s = JSON.parse(await f.text());
     const net = nettoyer(s);
     if (!net) throw new Error();
-    memo();
+    memo(); net.pid = S.pid; if (!net.titre && S.titre) net.titre = S.titre; // il prend la place du potager affiché
     S = net;
     rendre(); $("#reglages").close(); info("Potager chargé ✔");
   } catch { info("Ce fichier n'est pas une sauvegarde de potager."); }

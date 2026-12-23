@@ -87,3 +87,11 @@ Règles dans `eau.js`.
 - Réserve de 3 semaines et coefficient de 0,8 pour un toit en pente : [Région Bretagne, fiche 11](https://www.bretagne.bzh/app/uploads/sites/7/2021/10/FichePratique_11_REP_BD.pdf) (lu à travers le résumé de recherche).
 - Choix de l'app, sans source précise : milieu de la fourchette, ou le haut sous serre et dans les climats à été chaud ; chou, brocoli et roquette rangés avec le chou-fleur et le radis ; mâche et capucine peu exigeantes ; les légumes absents de la liste, les petits fruits et la vigne comptés comme moyens ; arbres et haies installés non comptés.
 - Taille des plants mois par mois (`pousse` dans `app.js`) : dessin indicatif, de la plantation à la première récolte du calendrier.
+
+## Façons de cultiver
+
+Règles dans `suite.js` (`TECHNIQUES`). Pages lues à travers le résumé de recherche.
+
+- Lasagne de 30 à 70 cm d'épaisseur : [Husqvarna](https://www.husqvarna.com/fr/apprendre-et-decouvrir/potagers-en-lasagnes/) ; 40 cm retenus. Convient aux plants repiqués, mal aux semis en place : [Truffaut](https://www.truffaut.com/cultiver-potager-permaculture.html).
+- Sans bêcher : couper l'herbe et couvrir de carton brun non plastifié : [consoGlobe](https://www.consoglobe.com/no-dig-cultiver-potager-sans-retourner-la-terre-cg). Intérêt du paillage : [DRAAF Auvergne-Rhône-Alpes](https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/FICHE_TECH_PAILLAGE_AU_POTAGER-1_cle082e1d.pdf).
+- Choix de l'app, sans source précise : ordre et épaisseur de chaque couche ; pas d'effet sur les kilos ni les dates.
