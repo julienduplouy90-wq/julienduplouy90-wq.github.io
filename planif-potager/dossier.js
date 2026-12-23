@@ -86,7 +86,7 @@ function creerDossier({ $, etat, avecPlanches, jardin, bilan, cal, poids, period
     try { const r = await fabriquer(la); if (la !== an) return; pret = r; $("#dossierPages").innerHTML = ""; $("#dossierPages").append(...r.vues); $("#dossierNb").textContent = `${r.vues.length} pages : le plan, chaque planche, le calendrier, les travaux mois par mois et la liste de graines.`; $("#dossierOk").disabled = false; }
     catch (e) { console.error(e); $("#dossierPages").innerHTML = `<p class="note">Le dossier n'a pas pu être préparé sur cet appareil.</p>`; }
   }
-  function annees() { const a = anPlan(), deux = etat().planches.some((p) => p.suiv); $("#dossierAn").hidden = !deux; $("#dossierAn").innerHTML = [a, a + 1].map((x) => `<button type="button" data-an="${x}" aria-pressed="${x === an}">Plan ${x}</button>`).join(""); }
+  function annees() { const a = anPlan(), deux = false; /* année suivante mise de côté (v43) */ $("#dossierAn").hidden = !deux; $("#dossierAn").innerHTML = [a, a + 1].map((x) => `<button type="button" data-an="${x}" aria-pressed="${x === an}">Plan ${x}</button>`).join(""); }
   $("#dossierAn").addEventListener("click", (e) => { const a = +e.target.dataset.an; if (a && a !== an) { an = a; annees(); preparer(); } });
   $("#dossierOk").onclick = async () => {
     if (!pret) return; const f = `mon-potager-${an}.pdf`;

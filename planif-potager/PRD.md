@@ -42,6 +42,9 @@ Ne pas l'ajouter, même si c'est rapide à coder :
 - **Historique du jardin** (demandé par l'utilisateur le 2026-12-23, v35) : tout ce qui change s'écrit tout seul, avec sa date, sur l'appareil. Annuler l'efface aussi ; pas de saisie à la main (les notes servent à ça).
 - **Bacs et planches** (v36, demandé le 2026-12-23) : une planche est à même le sol ; un bac a des bords, rectangulaire ou rond, et une profondeur. On passe de l'un à l'autre en un clic, « au sol », « bac » ou « bac surélevé » (v41).
 - **Options Plus** (demandées par l'utilisateur le 2026-12-23, v42), sans paiement pour l'instant : plan de l'année suivante (`ranger.js`, `suite.js`), « Fais-moi mon potager » d'après les convives, la place et les goûts (`suite.js`), dossier PDF fabriqué sur l'appareil (`dossier.js`). Rien n'est changé dans le plan avant l'accord.
+- **Points cardinaux** (demandé par l'utilisateur le 2026-12-23, v43) : on indique où est le nord du terrain ; N, E, S, O s'affichent au bord du plan et tournent avec lui. Repère seulement, sans calcul d'ensoleillement.
+- **Eau** (demandé le 2026-12-23, v43) : récupérateur rond ou carré, capacité en litres, stock conseillé selon tout ce qui est au jardin.
+- **Proposition sur jardin carré, mois par mois** (demandé le 2026-12-23, v43), avec taille des planches au choix. « Préparer l'année suivante » retiré de l'écran le même jour, à revoir.
 - **Tourner le plan** (v41) : à deux doigts, ou bouton ↻ sur ordinateur ; seule la vue tourne.
 - **Protections** (v36) : voile d'hivernage, voile de forçage, tunnel nantais, filet anti-insectes sur une planche, avec des conseils selon le légume, la saison et le climat. Données dans `protege.js`, sources dans `docs/SOURCES.md`.
 - **Historique précis** (v36) : quantité, variété, planche et nombre de pièces récoltées.

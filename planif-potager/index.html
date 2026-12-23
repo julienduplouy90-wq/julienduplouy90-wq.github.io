@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/tomate-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=42">
+  <link rel="stylesheet" href="style.css?v=43">
 </head>
 <body>
   <header class="top">
@@ -50,7 +50,8 @@
       <div class="carte plus">
         <h2>Aller plus loin</h2>
         <button type="button" id="plusFaire"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12C12 7 9 5 4 5c0 5 3 7 8 7M12 14c0-4 3-6 8-6 0 4-3 6-8 6"/></svg><span><b>Fais-moi mon potager</b><small>Un plan complet selon vos goûts et votre place</small></span></button>
-        <button type="button" id="plusSuite"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span><b id="plusSuiteT">Préparer l'année suivante</b><small id="plusSuiteD">Chaque légume change de place tout seul</small></span></button>
+        <button type="button" id="plusSuite" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span><b id="plusSuiteT">Préparer l'année suivante</b><small id="plusSuiteD">Chaque légume change de place tout seul</small></span></button>
+        <button type="button" id="plusEau"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11zM9.5 14.5A2.6 2.6 0 0 0 12 17"/></svg><span><b>Combien d'eau prévoir ?</b><small>Le stock qu'il faut pour tout votre jardin</small></span></button>
         <button type="button" id="plusDossier"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span><b>Mon dossier à imprimer</b><small>Plan, calendrier et liste de graines en PDF</small></span></button>
       </div>
       <div class="carte" id="notes"></div>
@@ -67,7 +68,8 @@
         <div class="outils-g"><button type="button" class="outil" id="btnTerrain">Terrain</button><button type="button" class="outil" id="planMetre" aria-label="Mètre" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5 16.5 3 21 7.500 7.500 21z"/><path d="m7 12.500 2 2M10 9.500l2.500 2.500M13 6.500l2 2"/></svg><span>Mètre</span></button></div>
         <button type="button" class="outil" id="planDire"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Dire</button>
         <div class="retours"><button type="button" class="outil" id="planAnnuler" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5"/><path d="M4 10h10a5.5 5.5 0 0 1 0 11h-3"/></svg>Annuler</button><button type="button" class="outil" id="planRefaire" aria-label="Refaire ce qui vient d'être annulé" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 5 5-5 5"/><path d="M20 10H10a5.5 5.5 0 0 0 0 11h3"/></svg></button></div>
-        <button type="button" class="outil" id="planDroit" aria-label="Remettre le plan droit" title="Remettre le plan droit" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 3.5 15.4 12H8.6z" fill="#d9472b"/><path d="M12 20.5 8.6 12h6.8z" fill="#9aa39a"/></svg></button>
+        <button type="button" class="outil" id="planDroit" aria-label="Remettre le plan droit" title="Remettre le plan droit" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="9" width="12" height="11" rx="1.5"/><path d="M3.5 12.5A8 8 0 0 1 11 4M8 1.8 11.2 4 9 7.2"/></svg></button>
+        <button type="button" class="outil" id="planNord" aria-label="Indiquer où est le nord" title="Où est le nord ?"><i><b>N</b></i></button>
         <div class="zooms"><button type="button" class="outil" id="planTourner" aria-label="Tourner le plan d'un quart de tour" title="Tourner le plan">↻</button><button type="button" class="outil" id="zoomMoins" aria-label="Voir plus large">−</button><button type="button" class="outil" id="zoomPlus" aria-label="Voir de plus près">＋</button><button type="button" class="outil" id="zoomTout" aria-label="Voir tout le jardin">⤢</button></div>
         <p class="avis-jardin" id="avisJardin" hidden></p>
         <div class="panneau" id="panneau"></div>
@@ -287,7 +289,27 @@
         <label>Largeur (m)<input id="terW" inputmode="decimal" autocomplete="off" placeholder="ex. 12"></label>
       </div>
       <p class="erreur" id="terErreur" role="alert" hidden>Indiquez deux nombres entre 2 et 100 mètres.</p>
+      <button type="button" class="lien" id="terNord">Indiquer où est le nord</button>
       <div class="actions fin"><button type="button" class="btn" id="terFermer">Plus tard</button><button class="btn plein" id="terOk">Valider</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="nordDlg">
+    <form method="dialog" class="dlg">
+      <h2>Où est le nord ?</h2>
+      <p>Faites glisser le <b>N</b> autour de votre terrain, ou touchez le bord du cercle.</p>
+      <div id="nordRose" tabindex="0" role="slider" aria-label="Direction du nord" aria-valuemin="0" aria-valuemax="359"><canvas id="nordPlan"></canvas><div id="nordAig"><b class="n">N</b><b class="e">E</b><b class="s">S</b><b class="o">O</b></div></div>
+      <p id="nordTxt" aria-live="polite"></p>
+      <p class="note">Pour le trouver : la boussole de votre téléphone, ou le soleil. Il se lève à l'est, il est au sud vers midi et se couche à l'ouest.</p>
+      <div class="actions fin collant"><button type="button" class="btn rouge" id="nordOter">Enlever</button><button class="btn" value="non">Annuler</button><button type="button" class="btn plein" id="nordOk">Valider</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="eauDlg">
+    <form method="dialog" class="dlg">
+      <div class="tete-dlg"><h2>Combien d'eau prévoir ?</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
+      <div id="eauCorps"></div>
+      <div class="actions fin collant"><button type="button" class="btn" id="eauPlan">Voir le plan</button><button class="btn plein" value="ok">Fermer</button></div>
     </form>
   </dialog>
 
@@ -295,7 +317,7 @@
     <form method="dialog" class="dlg">
       <div class="tete-dlg"><h2>Fais-moi mon potager</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
       <div id="faireQ"></div>
-      <div id="faireR" hidden><div id="faireAvis"></div><div id="fairePlan" class="plans-prevus"></div></div>
+      <div id="faireR" hidden><div id="faireAvis"></div><figure id="faireJardin"><div id="faireMois"><button type="button" id="faireJouer" aria-label="Faire défiler les mois">▶</button><input type="range" id="faireCurseur" min="0" max="11" step="1" aria-label="Mois de l'année"><b id="faireMoisNom"></b></div><canvas id="faireVue" role="img"></canvas><figcaption id="faireActions"></figcaption></figure><h3>Chaque planche en détail</h3><div id="fairePlan" class="plans-prevus"></div></div>
       <div class="actions fin collant"><button type="button" class="btn" id="faireRetour">Modifier</button><button type="button" class="btn" id="faireAutre">Autre idée</button><button type="button" class="btn plein" id="faireOk"></button></div>
     </form>
   </dialog>
@@ -335,18 +357,19 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=42"></script>
-  <script src="varietes.js?v=42"></script>
-  <script src="credits.js?v=42"></script>
-  <script src="jardin.js?v=42"></script>
-  <script src="voix.js?v=42"></script>
-  <script src="sol.js?v=42"></script>
-  <script src="journal.js?v=42"></script>
-  <script src="protege.js?v=42"></script>
-  <script src="poules.js?v=42"></script>
-  <script src="ranger.js?v=42"></script>
-  <script src="suite.js?v=42"></script>
-  <script src="dossier.js?v=42"></script>
-  <script src="app.js?v=42"></script>
+  <script src="data.js?v=43"></script>
+  <script src="varietes.js?v=43"></script>
+  <script src="credits.js?v=43"></script>
+  <script src="jardin.js?v=43"></script>
+  <script src="voix.js?v=43"></script>
+  <script src="sol.js?v=43"></script>
+  <script src="journal.js?v=43"></script>
+  <script src="protege.js?v=43"></script>
+  <script src="poules.js?v=43"></script>
+  <script src="eau.js?v=43"></script>
+  <script src="ranger.js?v=43"></script>
+  <script src="suite.js?v=43"></script>
+  <script src="dossier.js?v=43"></script>
+  <script src="app.js?v=43"></script>
 </body>
 </html>
