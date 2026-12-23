@@ -9,5 +9,6 @@ import { EXPL6_S, ExplPartie6 } from "./Partie6";
 import { EXPL7_S, ExplPartie7 } from "./Partie7";
 import { EXPL8_S, ExplPartie8 } from "./Partie8";
 import { EXPL9_S, ExplPartie9 } from "./Partie9";
+import { MiniExplStill } from "./Miniature";
 const C: [string, React.FC, number][] = [["Expl-1", ExplPartie1, EXPL1_S], ["Expl-2", ExplPartie2, EXPL2_S], ["Expl-3", ExplPartie3, EXPL3_S], ["Expl-4", ExplPartie4, EXPL4_S], ["Expl-5", ExplPartie5, EXPL5_S], ["Expl-6", ExplPartie6, EXPL6_S], ["Expl-7", ExplPartie7, EXPL7_S], ["Expl-8", ExplPartie8, EXPL8_S], ["Expl-9", ExplPartie9, EXPL9_S]];
-export const ExplRoot = () => <>{C.map(([id, component, s]) => <Composition key={id} id={id} component={component} durationInFrames={Math.round(s * 30)} fps={30} width={1920} height={1080} />)}</>;
+export const ExplRoot = () => <><MiniExplStill />{C.map(([id, component, s]) => <Composition key={id} id={id} component={component} durationInFrames={Math.round(s * 30)} fps={30} width={1920} height={1080} />)}</>;
