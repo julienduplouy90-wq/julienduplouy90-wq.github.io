@@ -114,3 +114,12 @@ Règles dans `quantites.js` (`DOSES`). Pages lues en entier.
 ## Démarrage en cours d'année (v49)
 
 Calcul maison, à partir des dates déjà sourcées plus haut : le délai entre plantation et première récolte est celui d'une saison normale, compté depuis le mois de démarrage. Légumes cueillis au fil des semaines (tomate, salade, haricot…) : la quantité baisse avec la durée de récolte restante. Choux, racines, poireaux… : récolte entière, plus tard. C'est une estimation, sans source propre.
+
+## Météo du potager (v57)
+
+Règles dans `meteo.js`. Seuils tirés de résumés de recherche, pages non lues en entier.
+
+- Prévisions : [MET Norway](https://api.met.no/doc/TermsOfService), licence [CC BY 4.0](https://api.met.no/doc/License) : source citée, passage par notre serveur, réponse gardée jusqu'à son expiration. Communes : [API Découpage administratif](https://geo.api.gouv.fr/decoupage-administratif/communes).
+- Trois familles face au gel (sensibles dès la première gelée ; demi-rustiques vers -2 à -4 °C ; rustiques vers -6 °C) : [Purdue Extension](https://extension.purdue.edu/county/marion/_docs/coldtemperaturetoleranceflowersvegetables.pdf). Pomme de terre rangée avec les sensibles (feuillage), les sources divergent : [HPJ](https://hpj.com/?p=66530).
+- Choix de l'app, sans source précise : alerte dès 1 °C pour les légumes d'été (il peut geler au sol quand l'air est encore positif), mâche, poireau, ail et fraisier à -12 °C, échalote à -10 °C, 2 °C gagnés sous serre ou sous voile, forte chaleur à 33 °C, serre à ouvrir à 25 °C, robinet à -2 °C.
+- Arrosage : besoins de `eau.js`, du bas de la fourchette à 18 °C au haut à 32 °C, moins la pluie prévue (1 mm = 1 L par m²), sauf sous serre.
