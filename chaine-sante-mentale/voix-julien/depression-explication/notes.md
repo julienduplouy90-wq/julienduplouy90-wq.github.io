@@ -3,7 +3,7 @@
 ## Titres possibles
 1. Dépression : pourquoi tout devient difficile
 2. La dépression n'est pas un manque de volonté (la science l'explique)
-3. Comprendre la dépression en 14 minutes
+3. Comprendre la dépression : envie, corps, pensées
 
 Miniature : une balance, une assiette d'un côté, et « Pourquoi ? ».
 
