@@ -23,7 +23,7 @@
 - 2026-12-23 (v26), demande de l'utilisateur : échelle des kilos à gauche du graphique, à la place des chiffres au-dessus des barres. Mise en ligne validée.
 - 2026-12-23 (v27), demandes de l'utilisateur : jardin entier à l'échelle (`jardin.js`, données `terrain`, `objets`, et `x`, `y`, `rot` sur les planches), et sélection puis aperçu avant tout ajout, dans le jardin comme dans les planches. Mise en ligne validée (PR n°18).
 - 2026-12-23 (v28), « le logo, je préférais la tomate » : logo tomate à la place de la pousse. « Même à un doigt ça zoome » : doigts comptés d'après l'écran (`touches`), un relâchement non signalé par l'iPhone ne déclenche plus le zoom. Mise en ligne validée.
-- 2026-12-23 (v29), demandes de l'utilisateur : téléphone couché (une ligne d'onglets, outils à gauche, plan à droite) ; bacs ronds plantables (`rond` sur une planche) ; petits fruits, vigne, fruitiers par espèce avec taille adulte et période de récolte (`ESPECES` dans `jardin.js`) ; concombre, courge, melon et haricot sur treillis (`GRIMPANTS` dans `data.js`). Fruits non comptés dans les récoltes. Mise en ligne à valider.
+- 2026-12-23 (v29), demandes de l'utilisateur : téléphone couché (une ligne d'onglets, outils à gauche, plan à droite) ; bacs ronds plantables (`rond` sur une planche) ; petits fruits, vigne, fruitiers par espèce avec taille adulte et période de récolte (`ESPECES` dans `jardin.js`) ; concombre, courge, melon et haricot sur treillis (`GRIMPANTS` dans `data.js`). Fruits non comptés dans les récoltes. Mise en ligne validée.
 
 ## Reste à faire
 
