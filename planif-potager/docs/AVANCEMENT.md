@@ -15,6 +15,7 @@
 - 2026-12-19 : option « Sous serre » par planche, demandée par l'utilisateur (dates et rendements ajustés). Bouton Annuler, recherche de légume, potager d'exemple avec « Partir d'un potager vide », fiche complète sur téléphone.
 - 2026-12-19 : V2 n°1, mode « Au jardin » : premier onglet, ouvert d'office sur téléphone. « Cette semaine » (quoi semer, planter, récolter ; un toucher dit s'il est encore temps) et carnet de récolte en deux touches (poids en gros boutons, kilos, économies, % de l'estimation). Données : `recoltes` optionnel dans la sauvegarde, gardé par « Tout effacer » et l'import.
 - 2026-12-23 : grande révision (v20), mise en ligne validée par l'utilisateur. Doigt : glisser de haut en bas fait défiler le plan sans planter. Accueil par département. Semis au chaud et en place séparés, tâches à cocher. Carnet par année, date modifiable. Hors-ligne complet dès la première visite (photos, police locale). Icône d'écran d'accueil. Sauvegardes vérifiées à la lecture. Liste de légumes moins haute sur téléphone.
+- 2026-12-23 : retour utilisateur « pas responsive sur Safari » (v21). Contrôle dans WebKit, 7 tailles d'écran : en-tête cassé sous 350 px, boutons coupés, téléphone couché et tablette mal exploités, corrigés. Mise en ligne à valider ; cause exacte chez l'utilisateur à confirmer.
 
 ## Reste à faire
 

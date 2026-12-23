@@ -254,7 +254,8 @@ $("#fiche").addEventListener("click", (e) => { if (e.target.closest("#btnFiche")
 
 // Sur téléphone, les cases rétrécissent pour qu'une planche longue tienne dans l'écran.
 const ecart = (p) => (mobile.matches && p.cols > 10 ? 1 : 3);
-const tailleCase = (p) => (mobile.matches ? Math.max(16, Math.min(36, Math.floor((innerWidth - 80 - ecart(p) * (p.cols - 1)) / p.cols))) : 42);
+const largeurPage = () => document.documentElement.clientWidth; // Safari fausse innerWidth quand on zoome
+const tailleCase = (p) => (mobile.matches ? Math.max(16, Math.min(largeurPage() > 600 ? 40 : 36, Math.floor((largeurPage() - 80 - ecart(p) * (p.cols - 1)) / p.cols))) : 42);
 function rendreJardin(K) {
   $("#jardin").innerHTML = S.planches.map((p) => {
     let cells = "", kg = 0;
