@@ -64,6 +64,7 @@ function nettoyer(s) {
       cases: Object.fromEntries(Object.entries(p.cases || {}).map(([k, v]) => [k, v && typeof v === "object" ? v.p : v]).filter(([k, v]) => /^\d+,\d+$/.test(k) && connue(v))),
     })),
     recoltes: (Array.isArray(s.recoltes) ? s.recoltes : []).filter((r) => r && Object.hasOwn(CULTURE, r.c) && !CULTURE[r.c].variete && r.g > 0 && jour.test(r.d)).map((r) => ({ id: uid(), c: r.c, g: +r.g, d: r.d, ...(r.v && nomVariete(r.v) ? { v: nomVariete(r.v) } : {}) })),
+    ...(Array.isArray(s.journal) ? { journal: nettoyerJournal(s.journal) } : {}),
     notes: (Array.isArray(s.notes) ? s.notes : []).filter((n) => n && n.t && jour.test(n.d)).map((n) => ({ id: uid(), t: String(n.t).slice(0, 1000), d: n.d })),
     faits: Object.fromEntries(Object.entries(s.faits || {}).filter(([k, v]) => jour.test(v))),
   };
@@ -102,7 +103,7 @@ function sauver() {
   try { localStorage.setItem(CLE, JSON.stringify(S)); }
   catch { if (!alerteStockage) { alerteStockage = true; setTimeout(() => info("Attention : ce navigateur n'enregistre pas votre potager (navigation privée ?)."), 300); } }
 }
-const planVide = () => ({ climat: S.climat, grille: 25, recoltes: S.recoltes || [], notes: S.notes || [], faits: {}, terrain: null, objets: [], planches: [{ id: uid(), nom: "Planche 1", cols: 16, rows: 4, cases: {} }] });
+const planVide = () => ({ climat: S.climat, grille: 25, recoltes: S.recoltes || [], notes: S.notes || [], ...(S.journal && !S.exemple ? { journal: S.journal } : {}), faits: {}, terrain: null, objets: [], planches: [{ id: uid(), nom: "Planche 1", cols: 16, rows: 4, cases: {} }] });
 
 /* ---------- Climats de France ----------
    dP : décalage du printemps (dernières gelées), dA : décalage de l'automne (premières gelées), en mois
@@ -295,6 +296,7 @@ function rendre() {
   if (ouverte && !S.planches.some((p) => p.id === ouverte)) ouverte = null;
   document.body.dataset.plan = S.terrain && !ouverte ? "jardin" : "planche";
   $("#retour").hidden = !S.terrain;
+  journal.suivre();
   sauver();
   const B = bilan(), K = conflits();
   $("#zoneNom").textContent = zone().nom.replace(/ \(.*\)/, "") + " ▾";
@@ -310,6 +312,7 @@ function rendre() {
   const max = mobile.matches ? 1 : 4;
   const avis = [K.paires.length ? K.paires.slice(0, max).map(([a, b]) => `${mot(a)} et ${mot(b)} se gênent`).join(" · ") + (K.paires.length > max ? ` · et ${K.paires.length - max} autre${K.paires.length - max > 1 ? "s" : ""}, points rouges sur le plan` : " : éloignez-les")+ "." : "",
     ...serres.filter((id, i) => serres.findIndex((x) => base(x) === base(id)) === i).map((x) => racine(x)).map((id) => `${mot(id)} à l'étroit : ${espace(CULTURE[id])}.`)].filter(Boolean);
+  for (const p of S.planches) if (!S.terrain || p.id === ouverte) { const m = sol.manque(p); if (m) avis.unshift((S.planches.length > 1 && !S.terrain ? esc(p.nom) + " : " + m[0].toLowerCase() + m.slice(1) : m)); }
   $("#alerte").hidden = !avis.length;
   $("#alerte").innerHTML = avis.map((t) => `<span class="avis">${t}</span>`).join("");
   rendreCalendrier(B); rendreRecoltes(B); rendreAuJardin(B);
@@ -500,8 +503,9 @@ function rendreRecoltes(B) {
 
 /* ---------- Jardin entier (jardin.js) et planche ouverte ---------- */
 const nouvellePlanche = (rond) => (rond ? { id: uid(), nom: nomLibre("Bac"), cols: 4, rows: 4, rond: true, cases: {} } : { id: uid(), nom: nomLibre("Planche"), cols: 16, rows: 4, cases: {} });
-const sol = creerSol({ $, esc, isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), memo, rendre, info: (t) => info(t), ouvrirDlg: (d) => ouvrirDlg(d) });
-const jardin = creerJardin({ etat: () => S, culture: (id) => CULTURE[id], plants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin, noter: (el) => ouvrirNote({ el }), ouvrirSol: (p) => sol.ouvrir(p),
+const journal = creerJournal({ $, etat: () => S, esc, plants, nbPlants, isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), kgTxt: (g) => kgTxt(g), nomEl: (o) => jardin.nomDe(o), memo, rendre, demander: (t) => demander(t) });
+const sol = creerSol({ $, esc, casesValides, isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), memo, rendre, info: (t) => info(t), ouvrirDlg: (d) => ouvrirDlg(d) });
+const jardin = creerJardin({ etat: () => S, culture: (id) => CULTURE[id], plants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin, noter: (el) => ouvrirNote({ el }), ouvrirSol: (p) => sol.ouvrir(p), manque: (p) => sol.manque(p),
   nouvellePlanche: (rond) => nouvellePlanche(rond) });
 if (location.hostname === "localhost") window.__J = jardin; // essais
 function ouvrirPlanche(p) { ouverte = p.id; choix = ""; pris.clear(); rendre(); scrollTo(0, 0); majFondu(); }
@@ -513,7 +517,7 @@ $("#retour").onclick = async () => { if (!nouveaux().length || (await demander("
    il est gardé dans `essais` et n'entre dans la planche qu'avec « Planter ». */
 let essais = {}, pris = new Set(); // essais : { id de planche : { base, cases } } ; pris : "planche|ligne,colonne"
 const vuDe = (p) => (essais[p.id] ? { ...p, cases: essais[p.id].cases } : p);
-const nouveaux = () => S.planches.flatMap((p) => (essais[p.id] ? plants(vuDe(p)).filter((t) => casesDe(t).some((k) => p.cases[k] !== t.id)) : []));
+const nouveaux = () => S.planches.flatMap((p) => (essais[p.id] ? plants(vuDe(p)).filter((t) => casesDe(t).some((k) => p.cases[k] !== t.id)).map((t) => ({ ...t, expo: p.expo })) : []));
 const plantsPris = () => S.planches.flatMap((p) => plants(p).filter((t) => pris.has(p.id + "|" + t.r + "," + t.c)).map((t) => ({ ...t, p })));
 // La planche a changé entre-temps (taille, annulation…) : son aperçu ne vaut plus.
 function menage() {
@@ -534,7 +538,7 @@ function rendreBarre() {
   b.hidden = !neuf.length && !sel.length;
   document.querySelector(".palette").classList.toggle("occupe", !b.hidden);
   b.className = neuf.length ? "barre apercu" : "barre";
-  b.innerHTML = neuf.length ? `<p><b>Aperçu :</b> ${compte(neuf)}</p><div><button type="button" class="btn" data-b="non">Annuler</button><button type="button" class="btn plein" data-b="planter">Planter</button></div>`
+  b.innerHTML = neuf.length ? `<p><b>Aperçu :</b> ${compte(neuf)}${neuf.some((t) => manqueSoleil(t.expo, t.id)) ? ' <b class="manque">Pas assez de soleil ici.</b>' : ""}</p><div><button type="button" class="btn" data-b="non">Annuler</button><button type="button" class="btn plein" data-b="planter">Planter</button></div>`
     : sel.length ? `<p><b>Choisi :</b> ${compte(sel)}</p><div><button type="button" class="btn" data-b="rien" aria-label="Ne plus sélectionner">✕</button>${new Set(sel.map((t) => t.id)).size === 1 ? '<button type="button" class="btn" data-b="fiche">Fiche</button>' : ""}${new Set(sel.map((t) => base(t.id))).size === 1 ? '<button type="button" class="btn" data-b="variete">Variété</button>' : ""}<button type="button" class="btn rouge" data-b="enlever">Enlever</button></div>` : "";
   majAnnuler();
 }
@@ -792,7 +796,7 @@ function rendreAuJardin(B) {
     : `<p class="note">${!B.lignes.length ? "Votre plan est vide : dessinez-le dans l'onglet Plan pour avoir votre liste ici." : faits.size ? "Tout est fait pour cette semaine, bravo." : "Rien à faire pour vos légumes cette semaine : paillage et repos du sol."}</p>`) +
     (faits.size ? `<div class="groupe faits"><h3>Déjà fait</h3><div class="chips">${[...faits.values()].map(([l, coul, quoi]) => puce(l, coul).replace("</button>", ` <small>${quoi === "sem" ? "semé" : "planté"} ✓</small></button>`)).join("")}</div></div>` : "") +
     (nAutres ? `<details class="saison" ${ouvert ? "open" : ""}><summary>Aussi de saison, hors de votre plan</summary>${autresHtml}</details>` : "");
-  rendreCarnet(B); rendreNotes();
+  rendreCarnet(B); rendreNotes(); journal.afficher();
 }
 for (const id of ["#semaine", "#mois"]) $(id).addEventListener("click", (e) => {
   const b = e.target.closest("[data-quand]");
@@ -1050,7 +1054,7 @@ $("#inImport").onchange = async (e) => {
   e.target.value = "";
 };
 $("#btnReset").onclick = async () => {
-  if (!(await demander("Effacer tout le plan du potager ? (le carnet de récolte et vos notes datées sont gardés)"))) return;
+  if (!(await demander("Effacer tout le plan du potager ? (le carnet de récolte, vos notes datées et l'historique sont gardés)"))) return;
   memo();
   S = planVide();
   rendre(); $("#reglages").close();
@@ -1141,7 +1145,7 @@ const allerA = (v) => document.querySelector(`.onglet[data-v="${v}"]`).click();
 rendre();
 majInstaller();
 creerVoix({ etat: () => S, ouverte: () => (document.body.dataset.vue === "plan" && ouverte) || "", $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg, nomBas, plants, casesDe, nouvellePlanche, reperes: jardin.reperes, poserPres: jardin.poserPres,
-  montrerPlanche: (p) => { allerA("plan"); if (S.terrain) { versJardin(); jardin.ouvrir(p); } } });
+  montrerPlanche: (p) => { allerA("plan"); if (S.terrain) { versJardin(); if (p) jardin.ouvrir(p); } } });
 allerA(mobile.matches ? "aujardin" : "plan"); // sur téléphone, on ouvre directement sur « Au jardin »
 if (premiereVisite) ouvrirAccueil(true);
 // L'app reste ouverte des jours sur un téléphone : on remet la date à jour au retour.

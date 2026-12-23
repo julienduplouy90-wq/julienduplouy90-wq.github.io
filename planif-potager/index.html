@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/tomate-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=34">
+  <link rel="stylesheet" href="style.css?v=35">
 </head>
 <body>
   <header class="top">
@@ -48,6 +48,7 @@
       </div>
       <div class="carte" id="carnet"></div>
       <div class="carte" id="notes"></div>
+      <div class="carte" id="journal"></div>
       <div class="carte installer" id="installer" hidden>
         <div><b>Gardez l'app sous la main</b><p class="note" id="installerTxt"></p></div>
         <div class="actions"><button class="btn plein" id="btnInstaller" hidden>Installer</button><button class="btn" id="btnPlusTard">Masquer</button></div>
@@ -220,6 +221,7 @@
       <h2 id="solTitre">Sol</h2>
       <h3>Exposition</h3>
       <div class="puces-sol" id="solExpo"></div>
+      <p class="alerte" id="solManque" role="status" hidden></p>
       <h3>De quoi est fait le sol ?</h3>
       <div class="puces-sol" id="solTypes"></div>
       <div id="solCouches" hidden></div>
@@ -235,7 +237,7 @@
       <h2>Dites-le, je m'en occupe</h2>
       <p class="note">Touchez le micro du clavier <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-label="micro"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>, puis parlez.</p>
       <div class="dit-saisie"><textarea id="ditTexte" rows="3" aria-label="Ce que vous avez fait" autocomplete="off"></textarea><button type="button" class="suppr-r" id="ditEffacer" aria-label="Effacer le texte">✕</button></div>
-      <p class="note" id="ditExemples">Par exemple :<br>« J'ai récolté 2 kilos de tomates »<br>« J'ai planté 4 courgettes dans la planche 2 »<br>« Remplace la mâche de la planche 1 par un concombre »<br>« J'ai mis du compost dans la planche 1 »<br>« Nouvelle planche de 2 m sur 1 m à côté de la maison »</p>
+      <p class="note" id="ditExemples">Par exemple :<br>« J'ai récolté 2 kilos de tomates »<br>« J'ai planté 4 courgettes dans la planche 2 »<br>« Remplace la mâche de la planche 1 par un concombre »<br>« Supprime la planche 4 »<br>« J'ai mis du compost dans la planche 1 »<br>« Nouvelle planche de 2 m sur 1 m à côté de la maison »</p>
       <div id="ditListe" aria-live="polite"></div>
       <div class="actions fin collant"><button type="button" class="btn" id="ditFermer">Annuler</button><button type="button" class="btn plein" id="ditOk" disabled>Valider</button></div>
     </form>
@@ -267,12 +269,13 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=34"></script>
-  <script src="varietes.js?v=34"></script>
-  <script src="credits.js?v=34"></script>
-  <script src="jardin.js?v=34"></script>
-  <script src="voix.js?v=34"></script>
-  <script src="sol.js?v=34"></script>
-  <script src="app.js?v=34"></script>
+  <script src="data.js?v=35"></script>
+  <script src="varietes.js?v=35"></script>
+  <script src="credits.js?v=35"></script>
+  <script src="jardin.js?v=35"></script>
+  <script src="voix.js?v=35"></script>
+  <script src="sol.js?v=35"></script>
+  <script src="journal.js?v=35"></script>
+  <script src="app.js?v=35"></script>
 </body>
 </html>

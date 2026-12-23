@@ -714,7 +714,7 @@ function creerJardin(app) {
   function rendrePanneau() {
     const o = choisi && trouver(choisi); if (choisi && !o) choisi = null;
     panneau.classList.toggle("apercu", !!attente);
-    const cle = o ? (o === attente ? "a" : "o") + o.id + JSON.stringify([long(o), larg(o), o.rot, o.aspect, o.nom, o.abri, o.note]) : "liste";
+    const cle = o ? (o === attente ? "a" : "o") + o.id + JSON.stringify([long(o), larg(o), o.rot, o.aspect, o.nom, o.abri, o.note, o.cols ? app.manque(o) : ""]) : "liste";
     if (panneau.dataset.cle === cle) return;
     const defile = panneau.querySelector(".aspects")?.scrollLeft || 0; // la liste des espèces reste où elle était
     panneau.dataset.cle = cle; panneau.classList.toggle("ouvert", !!o); panneau.classList.remove("deplie");
@@ -730,6 +730,7 @@ function creerJardin(app) {
         ${T(o).rond ? "" : `<button type="button" data-act="tourne15" aria-label="Tourner un peu">↻ 15°</button><button type="button" data-act="tourne90" aria-label="Tourner d'un quart de tour">↻ 90°</button>`}</div>`}
       ${T(o).aspects ? `<div class="aspects">${T(o).aspects.map((a) => `<button type="button" data-aspect="${a}" class="${a === o.aspect ? "sel" : ""}" aria-pressed="${a === o.aspect}"><img src="${vignette(t, a)}" alt="">${ASPECTS_JARDIN[a]}</button>`).join("")}</div>` : ""}
       ${ESPECES[o.aspect]?.re ? `<p class="mot recolte">Récolte : ${ESPECES[o.aspect].re}</p>` : ESPECES[o.aspect]?.fl ? `<p class="mot recolte">Floraison : ${ESPECES[o.aspect].fl}</p>` : ""}
+      ${o.cols && o !== attente && app.manque(o) ? `<p class="mot manque">${esc(app.manque(o))}</p>` : ""}
       <div class="actes">${o === attente ? '<button type="button" class="btn" data-act="fermer">Annuler</button><button type="button" class="btn plein" data-act="poser">Poser ici</button></div>' : `${o.cols ? '<button type="button" class="btn plein" data-act="planter">Planter</button>' : ""}<button type="button" class="btn" data-act="copier">Copier</button><button type="button" class="btn danger" data-act="supprimer">Supprimer</button></div>`}`;
     const A = panneau.querySelector(".aspects"); if (A) A.scrollLeft = defile;
   }
