@@ -104,3 +104,7 @@ Règles dans `quantites.js` (`DOSES`). Pages lues en entier.
 - Graines par gramme et doses pour 100 m² : [Semaille](https://www.semaille.com/fr/reussir-ses-semis/1702-densite-de-semis-rendement.html).
 - Les deux sources divergent (épinard, betterave) : valeur basse ou intermédiaire retenue, pour ne pas gaspiller.
 - Choix de l'app, sans source : 20 % de graines en plus pour les semis une par une (haricot, pois, fève, radis), 2 graines par godet, poquets de 3 pour courgette, concombre, courge, chicorée et capucine, dose de l'aneth, rang de la roquette.
+
+## Démarrage en cours d'année (v49)
+
+Calcul maison, à partir des dates déjà sourcées plus haut : le délai entre plantation et première récolte est celui d'une saison normale, compté depuis le mois de démarrage. Légumes cueillis au fil des semaines (tomate, salade, haricot…) : la quantité baisse avec la durée de récolte restante. Choux, racines, poireaux… : récolte entière, plus tard. C'est une estimation, sans source propre.

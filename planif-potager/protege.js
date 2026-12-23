@@ -23,12 +23,12 @@ const REGLES_PROTEC = [
   { k: "hiver", ids: ["laitue", "chicoree", "mache", "epinard", "roquette", "blette", "radis", "persil", "carotte", "feve", "pois"], t: ["hiver"], p: [[10, 12], [0, 2]], gel: true, serre: true, txt: "les nuits de gel ; soulevez-le quand il fait doux" },
 ];
 const ABEILLES = ["courgette", "courge", "melon", "concombre", "fraisier"]; // ont besoin d'être visités par les insectes
-function creerProtege({ $, esc, etat, casesValides, zone, cal, isoJour, jourTxt, posAn, moisTxt, memo, rendre, info, ouvrirDlg }) {
+function creerProtege({ $, esc, etat, casesValides, zone, cal, calAuj, avantDebut, isoJour, jourTxt, posAn, moisTxt, memo, rendre, info, ouvrirDlg }) {
   let p = null, b = [];
   const dans = (segs, x) => segs.some(([a, z]) => (a <= x && x < z) || (z > 12 && x < z - 12) || (a < 0 && x >= a + 12));
   // En terre à ce moment-là : semé ou planté, et la récolte n'est pas finie.
-  function enTerre(c, serre, x) {
-    const C = cal(c, serre), mise = [...C.sd, ...C.pla]; if (dans([...mise, ...C.rec], x)) return true;
+  function enTerre(c, serre, x, C = cal(c, serre)) {
+    const mise = [...C.sd, ...C.pla]; if (dans([...mise, ...C.rec], x)) return true;
     const age = (segs) => Math.min(12, ...segs.map(([, z]) => (((x - z) % 12) + 12) % 12)); return age(mise) < age(C.rec);
   }
   const noms = (l) => [...new Set(l.map((id) => CULTURE[id].court || CULTURE[id].nom.split(" (")[0].split(" / ")[0]))].map((n) => n.toLowerCase());
@@ -44,7 +44,7 @@ function creerProtege({ $, esc, etat, casesValides, zone, cal, isoJour, jourTxt,
       if (q.serre && !r.serre) continue;
       const l = r.ids.filter((id) => ids.includes(id)).map((id) => ({ id, segs: periodes(r, CULTURE[id], q.serre).filter(([d, f]) => { for (let y = d + 0.05; y < f; y += 0.25) if (enTerre(CULTURE[id], q.serre, ((y % 12) + 12) % 12)) return true; return false; }) })).filter((y) => y.segs.length);
       if (!l.length) continue;
-      const ici = l.filter((y) => dans(y.segs, x) && enTerre(CULTURE[y.id], q.serre, x));
+      const ici = l.filter((y) => !avantDebut() && dans(y.segs, x) && enTerre(CULTURE[y.id], q.serre, x, calAuj(CULTURE[y.id], q.serre)));
       out.push({ k: r.k, t: r.t, txt: r.txt, noms: noms((ici.length ? ici : l).map((y) => y.id)), segs: l[0].segs, oui: ici.length > 0 });
     }
     return out.sort((a, c) => c.oui - a.oui || delai(a.segs, x) - delai(c.segs, x));

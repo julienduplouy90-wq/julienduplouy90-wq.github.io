@@ -14,7 +14,7 @@ function pdfDe(pages) { // pages : [{ jpg: Uint8Array, w, h }]
   const x = n, N = pos.length; ecrire(`xref\n0 ${N}\n0000000000 65535 f \n` + pos.slice(1).map((p) => String(p).padStart(10, "0") + " 00000 n \n").join("") + `trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
   return new Blob(bouts, { type: "application/pdf" });
 }
-function creerDossier({ $, etat, avecPlanches, jardin, bilan, cal, poids, periode, plants, nbPlants, casesValides, surface, resumeSol, zone, anPlan, fmt, info, ouvrirDlg, isoJour, mobile, MOIS, MOIS_LONG, actions }) {
+function creerDossier({ demarrage, quandRec, $, etat, avecPlanches, jardin, bilan, cal, poids, periode, plants, nbPlants, casesValides, surface, resumeSol, zone, anPlan, fmt, info, ouvrirDlg, isoJour, mobile, MOIS, MOIS_LONG, actions }) {
   const W = 1240, H = 1754, M = 90, VERT = "#1f4d2b", GRIS = "#5d685e", LIGNE = "#dfe5dc", FOND = "#f3f6f0"; let an = 0;
   const police = (g, t, gras = 400) => { g.font = `${gras} ${t}px "Outfit", system-ui, sans-serif`; };
   const nom = (c) => c.nom.split(" (")[0];
@@ -35,7 +35,7 @@ function creerDossier({ $, etat, avecPlanches, jardin, bilan, cal, poids, period
     const S = etat(), P = annee === anPlan() ? S.planches : S.planches.map((p) => ({ ...p, cases: p.suiv || p.cases })), B = bilan(P), K = carnet(`Planif'Potager · Mon potager ${annee}`), pleines = P.filter((p) => casesValides(p).length);
     await Promise.all([document.fonts?.ready, jardin.photosPretes(P.flatMap((p) => Object.values(p.cases).map((id) => CULTURE[id].idb)))]);
     /* 1. Le plan */
-    K.page(); let g = K.g; police(g, 64, 700); g.fillStyle = VERT; g.fillText(`${etat().titre || "Mon potager"} ${annee}`, M, 150); K.y = 172; K.texte(`${zone().nom.replace(/ \(.*/, "")} · dernières gelées ${zone().gel}, premières gelées ${zone().gelA}`, { coul: GRIS, taille: 24 });
+    K.page(); let g = K.g; police(g, 64, 700); g.fillStyle = VERT; g.fillText(`${etat().titre || "Mon potager"} ${annee}`, M, 150); K.y = 172; K.texte(`${zone().nom.replace(/ \(.*/, "")} · dernières gelées ${zone().gel}, premières gelées ${zone().gelA}${demarrage()}`, { coul: GRIS, taille: 24 });
     const chiffres = [[`${fmt(B.kg)} kg`, "de légumes attendus"], [`${fmt(B.eur)} €`, "au prix du marché"], [`${fmt(B.surf, B.surf % 1 ? 1 : 0)} m²`, "cultivés"], [String(pleines.length), pleines.length > 1 ? "planches et bacs" : "planche ou bac"]], lc = (W - 2 * M) / 4; K.y += 22;
     g.fillStyle = VERT; g.beginPath(); g.roundRect(M, K.y, W - 2 * M, 120, 20); g.fill(); g.textAlign = "center"; chiffres.forEach(([a, b], i) => { const x = M + lc * (i + 0.5); police(g, 40, 700); g.fillStyle = "#fff"; g.fillText(a, x, K.y + 58); police(g, 20); g.fillText(b, x, K.y + 92); }); g.textAlign = "left"; K.y += 150;
     if (S.terrain) { const i = avecPlanches(P, () => jardin.image((W - 2 * M), H - K.y - 110)); g.drawImage(i, M + (W - 2 * M - i.width) / 2, K.y); }

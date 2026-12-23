@@ -57,7 +57,7 @@ function nettoyer(s) {
   const J = nettoyerJardin(s);
   const cases = (l) => Object.fromEntries(Object.entries(l || {}).map(([k, v]) => [k, v && typeof v === "object" ? v.p : v]).filter(([k, v]) => /^\d+,\d+$/.test(k) && connue(v)));
   const net = {
-    ...(s.an > 2000 && s.an < 2200 ? { an: Math.round(s.an) } : {}), pid: s.pid > 0 ? Math.round(s.pid) : Date.now(), ...(s.titre ? { titre: String(s.titre).slice(0, 30) } : {}), grille: 25, terrain: J.terrain, objets: J.objets, ...(typeof s.nord === "number" && Number.isFinite(s.nord) ? { nord: ((Math.round(s.nord) % 360) + 360) % 360 } : {}), ...(Number.isFinite(+s.sens) && Math.round(s.sens) % 360 ? { sens: Math.round(s.sens) % 360 } : {}),
+    ...(s.an > 2000 && s.an < 2200 ? { an: Math.round(s.an) } : {}), ...(/^20\d\d-(0[1-9]|1[0-2])$/.test(s.debut) ? { debut: s.debut } : {}), pid: s.pid > 0 ? Math.round(s.pid) : Date.now(), ...(s.titre ? { titre: String(s.titre).slice(0, 30) } : {}), grille: 25, terrain: J.terrain, objets: J.objets, ...(typeof s.nord === "number" && Number.isFinite(s.nord) ? { nord: ((Math.round(s.nord) % 360) + 360) % 360 } : {}), ...(Number.isFinite(+s.sens) && Math.round(s.sens) % 360 ? { sens: Math.round(s.sens) % 360 } : {}),
     ...(nettoyerEau(s.eau) ? { eau: nettoyerEau(s.eau) } : {}), climat: ["string", "number"].includes(typeof s.climat) ? s.climat : "par",
     planches: s.planches.filter((p) => p && typeof p === "object").map((p) => ({
       id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols * k, 120), rows: ent(p.rows * k, 40), serre: !!p.serre, ...(p.rond ? { rond: true, rows: ent(p.cols * k, 40), cols: ent(p.cols * k, 40) } : {}), ...J.place(p), ...(p.bac && !p.rond ? { bac: true } : {}), ...((p.bac || p.rond) && p.pieds ? { pieds: true } : {}), ...((p.bac || p.rond) && profBac(p.prof) ? { prof: profBac(p.prof) } : {}), ...(p.abri ? { abri: true } : {}), ...(nettoyerProtec(p.protec).length ? { protec: nettoyerProtec(p.protec) } : {}), ...(p.note ? { note: String(p.note).slice(0, 1000) } : {}), ...(Object.hasOwn(EXPOS, p.expo) ? { expo: p.expo } : {}), ...(nettoyerSol(p.sol) ? { sol: nettoyerSol(p.sol) } : {}),
@@ -105,7 +105,7 @@ function sauver() {
   try { localStorage.setItem(CLE, JSON.stringify(S)); }
   catch { if (!alerteStockage) { alerteStockage = true; setTimeout(() => info("Attention : ce navigateur n'enregistre pas votre potager (navigation privée ?)."), 300); } }
 }
-const planVide = () => ({ pid: S.pid, ...(S.titre ? { titre: S.titre } : {}), climat: S.climat, grille: 25, recoltes: S.recoltes || [], notes: S.notes || [], ...(S.journal && !S.exemple ? { journal: S.journal } : {}), faits: {}, terrain: null, objets: [], planches: [{ id: uid(), nom: "Planche 1", cols: 16, rows: 4, cases: {} }] });
+const planVide = () => ({ pid: S.pid, ...(S.titre ? { titre: S.titre } : {}), climat: S.climat, ...(S.debut && !S.exemple ? { debut: S.debut } : {}), grille: 25, recoltes: S.recoltes || [], notes: S.notes || [], ...(S.journal && !S.exemple ? { journal: S.journal } : {}), faits: {}, terrain: null, objets: [], planches: [{ id: uid(), nom: "Planche 1", cols: 16, rows: 4, cases: {} }] });
 
 /* ---------- Climats de France ----------
    dP : décalage du printemps (dernières gelées), dA : décalage de l'automne (premières gelées), en mois
@@ -180,7 +180,47 @@ function calSeg(c, mois, action, serre) {
 }
 const semis = (c) => [...(c.sa || []), ...(c.sd || [])];
 // sa : semis au chaud (en godets, à l'intérieur) ; sd : semis en place ; sem : les deux réunis.
-const cal = (c, serre) => ({ sa: calSeg(c, c.sa, "sa", serre), sd: calSeg(c, c.sd, "sem", serre), sem: calSeg(c, semis(c), "sem", serre), pla: calSeg(c, c.pl, "pla", serre), rec: calSeg(c, c.re, "re", serre) });
+const calPlein = (c, serre) => ({ sa: calSeg(c, c.sa, "sa", serre), sd: calSeg(c, c.sd, "sem", serre), sem: calSeg(c, semis(c), "sem", serre), pla: calSeg(c, c.pl, "pla", serre), rec: calSeg(c, c.re, "re", serre) });
+/* ---------- Démarrage du potager ----------
+   S.debut = "AAAA-MM" ; absent : le potager existe depuis longtemps. La première année, on ne sème, ne plante et ne récolte
+   que ce qui est possible depuis ce mois-là. Les années suivantes, tout redevient normal. */
+const avantDebut = () => !!S.debut && isoJour().slice(0, 7) < S.debut;
+// Position du démarrage par rapport au 1er janvier de l'année `an`, en mois (négatif : une année d'avant).
+const posDebut = (an) => { const [y, m] = S.debut.split("-").map(Number); return (y - an) * 12 + m - 1; };
+const debutLong = (d) => { const [y, m] = d.split("-").map(Number); return `${MOIS_LONG[m - 1]} ${y}`; };
+// Recolle les morceaux : ceux qui se touchent, et celui qui passe le Nouvel An (il finit alors après 12).
+function recolle(segs, tour) {
+  const s = segs.map((x) => [...x]).sort((a, b) => a[0] - b[0]);
+  for (let i = 1; i < s.length; i++) if (s[i][0] <= s[i - 1][1] + 0.01) { s[i - 1][1] = Math.max(s[i - 1][1], s[i][1]); s.splice(i--, 1); }
+  if (tour && s.length > 1 && s[0][0] <= 0.01 && s[s.length - 1][1] >= 11.99) { const d = s.shift(); s[s.length - 1][1] = 12 + d[1]; }
+  return s;
+}
+const couper = (segs, a, b) => segs.map(([x, y]) => [Math.max(x, a), Math.min(y, b)]).filter(([x, y]) => y - x > 0.15);
+function cal(c, serre, an = anPlan()) {
+  const C = calPlein(c, serre), x0 = S.debut ? posDebut(an) : -99; if (x0 <= -12) return C;
+  const mises = [...recolle(C.pla, true), ...recolle(C.sd, true)], R = recolle(C.rec, true), rec = [];
+  // Première récolte possible après chaque plantation faite depuis le démarrage : même délai qu'en saison normale.
+  const pretes = mises.flatMap(([p, q]) => { const t = R.flatMap(([a]) => [a, a + 12, a + 24]).filter((a) => a >= p + 0.7); return t.length ? [-12, 0].filter((k) => q + k > x0 + 0.15).map((k) => Math.max(p + k, x0) + Math.min(...t) - p) : []; });
+  for (const [a, b] of R) for (const k of [-12, 0]) { const t = pretes.filter((x) => x < b + k - 0.2); if (t.length) rec.push([Math.max(a + k, Math.min(...t)), b + k]); else if (!AU_FIL.has(c.idb)) for (const x of pretes) if (x >= a + k && x <= b + k + 1) { rec.push([x, x + 0.7]); break; } } // planté tard : récolté un peu après la saison
+  const sa = couper(C.sa, avantDebut() ? x0 - 3 : x0, 12), sd = couper(C.sd, x0, 12);
+  return { sa, sd, sem: recolle([...sa, ...sd]), pla: couper(C.pla, x0, 12), rec: couper(recolle(rec), 0, 12) };
+}
+const calAuj = (c, serre) => cal(c, serre, auj().getFullYear());
+// Cueillis au fil des semaines : une saison raccourcie donne moins. Les autres (choux, racines…) donnent leur récolte entière, plus tard.
+const AU_FIL = new Set(["tomate", "aubergine", "poivron", "courgette", "concombre", "melon", "haricot", "basilic", "fraisier", "laitue", "epinard", "radis", "roquette", "persil", "blette", "aneth"]);
+function part(c, serre) {
+  if (!S.debut || posDebut(anPlan()) <= -12) return 1;
+  const n = (l) => l.reduce((a, [x, y]) => a + y - x, 0), t = n(calPlein(c, serre).rec), v = n(cal(c, serre).rec); return !t ? 1 : AU_FIL.has(c.idb) ? Math.min(1, v / t) : v ? 1 : 0;
+}
+// Démarré trop tard pour ce légume cette année : plus rien à semer, à planter ni à récolter.
+const tropTard = (c, serre) => { if (!S.debut) return false; const C = cal(c, serre); return !C.sd.length && !C.pla.length && !C.rec.length; };
+function optionsDebut(v) {
+  const d = new Date(), L = []; for (let i = -12; i <= 12; i++) { const x = new Date(d.getFullYear(), d.getMonth() + i, 1); L.push(`${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`); }
+  if (v && !L.includes(v)) { L.push(v); L.sort(); }
+  return `<option value="">Il y a plus d'un an</option>` + L.map((m) => { const t = debutLong(m); return `<option value="${m}"${m === v ? " selected" : ""}>${t[0].toUpperCase() + t.slice(1)}</option>`; }).join("");
+}
+const ceMois = () => isoJour().slice(0, 7);
+const demarrage = { optionsDebut, ceMois, debutLong, tropTard, posDebut, part }; // pour les autres fichiers
 function poids(segs) {
   const w = new Array(12).fill(0);
   for (const [a, b] of segs) for (let i = 0; i < 12; i++) w[i] += Math.max(0, Math.min(b, i + 1) - Math.max(a, i));
@@ -263,7 +303,7 @@ function bilan(planches = S.planches) {
     for (const t of plants(p)) { const x = par[racine(t.id) + (p.serre ? "|s" : "")], n = nbPlants(CULTURE[t.id], t.w * t.h), v = CULTURE[t.id].variete || ""; x.plants += n; x.vars[v] = (x.vars[v] || 0) + n; }
   }
   const lignes = Object.values(par).map((x) => {
-    const surf = x.n * CASE_M2, kg = surf * rendement(x.c, x.serre);
+    const surf = x.n * CASE_M2, kg = surf * rendement(x.c, x.serre) * part(x.c, x.serre);
     return { c: x.c, serre: x.serre, surf, plants: x.plants, vars: x.vars, kg, eur: kg * x.c.prix };
   }).sort((a, b) => b.kg - a.kg);
   const mois = Array.from({ length: 12 }, () => []);
@@ -292,7 +332,7 @@ function conflits(planches = S.planches) {
 }
 
 // L'année du plan : celle qu'on a choisie, sinon l'année en cours, ou la suivante à partir de septembre.
-function anPlan() { const d = new Date(), a = d.getFullYear(); return S.an >= a ? S.an : d.getMonth() >= 8 ? a + 1 : a; }
+function anPlan() { const d = new Date(), a = d.getFullYear(), n = S.an >= a ? S.an : d.getMonth() >= 8 ? a + 1 : a; if (!S.debut) return n; const [y, m] = S.debut.split("-").map(Number); return Math.max(n, m >= 9 ? y + 1 : y); }
 /* ---------- Rendu ---------- */
 const m2 = (n) => n.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
 function rendre() {
@@ -345,7 +385,7 @@ const nomC = (c) => esc(c.nom.split(" (")[0]);
 // Petite fiche, à côté du plan sur ordinateur.
 function ficheHTML(c) {
   const noms = (ids) => ids.filter((i) => CULTURE[i]).map((i) => `<span title="${esc(CULTURE[i].nom)}">${ico(CULTURE[i])}</span>`).join("") || "—";
-  const C = cal(c), Cs = cal(c, true);
+  const C = calPlein(c), Cs = calPlein(c, true);
   const ligne = (t, segs) => (segs.length ? `<div><dt>${t}</dt><dd>${periode(segs)}</dd></div>` : "");
   return `
     <h3><i style="--c:${c.c}">${ico(c)}</i>${esc(c.nom)}</h3>
@@ -377,7 +417,7 @@ function ouvrirFiche(id = choix) {
   ouvrirDlg("#ficheDlg");
 }
 function rendreGrandeFiche() {
-  const c = CULTURE[ficheId], C = cal(c, ficheSerre);
+  const c = CULTURE[ficheId], C = calPlein(c, ficheSerre);
   const etapes = ACTIONS.map(([k, coul, , verbe]) => (!C[k].length ? "" : `<li class="${coul}${etat(C[k]).oui ? " moment" : ""}">
       <div class="quoi"><b>${verbe}</b><span>${periodeCourte(C[k])}</span></div>
       <div class="annee">${C[k].map(([a, b]) => `<i style="left:${(a / 12) * 100}%;width:${((b - a) / 12) * 100}%"></i>`).join("")}<u style="left:${(posAn() / 12) * 100}%"></u></div></li>`)).join("");
@@ -446,7 +486,7 @@ function rendreJardin() {
   const planches = S.terrain ? S.planches.filter((p) => p.id === ouverte) : S.planches, K = conflits(planches.map(vuDe));
   rendreBarre();
   $("#jardin").innerHTML = planches.map((q) => {
-    const p = vuDe(q), kg = casesValides(q).reduce((a, [, id]) => a + CASE_M2 * rendement(CULTURE[id], p.serre), 0);
+    const p = vuDe(q), kg = casesValides(q).reduce((a, [, id]) => a + CASE_M2 * rendement(CULTURE[id], p.serre) * part(CULTURE[id], p.serre), 0);
     const D = dessin(p, K);
     let cells = "";
     for (let r = 0; r < p.rows; r++) for (let c = 0; c < p.cols; c++) {
@@ -468,26 +508,30 @@ function rendreJardin() {
 
 let moisVu = new Date().getMonth();
 function rendreCalendrier(B) {
-  const tot = {}; for (const l of B.lignes) (tot[l.c.idb + (l.c.treillis ? "-v" : "")] ||= { c: l.c, n: 0 }).n += l.plants;
-  $("#prevoir").hidden = !B.lignes.length; $("#prevoirListe").innerHTML = Object.values(tot).sort((x, y) => x.c.nom.localeCompare(y.c.nom)).map(({ c, n }) => `<li><span class="mini">${ico(c)}</span><b>${nomC(c)}</b><span>${aPrevoir(c, n)}</span></li>`).join("");
+  const an = anPlan(), tard = B.lignes.filter((l) => tropTard(l.c, l.serre)), nomsTard = [...new Set(tard.map((l) => nomC(l.c).toLowerCase()))];
+  const tot = {}; for (const l of B.lignes) if (!tard.includes(l)) (tot[l.c.idb + (l.c.treillis ? "-v" : "")] ||= { c: l.c, n: 0 }).n += l.plants;
+  $("#prevoir").hidden = !Object.keys(tot).length; $("#prevoirListe").innerHTML = Object.values(tot).sort((x, y) => x.c.nom.localeCompare(y.c.nom)).map(({ c, n }) => `<li><span class="mini">${ico(c)}</span><b>${nomC(c)}</b><span>${aPrevoir(c, n)}</span></li>`).join("");
   const m = moisVu;
-  $("#titreMois").textContent = (m === new Date().getMonth() ? "Ce mois-ci, en " : "En ") + MOIS_LONG[m];
+  $("#titreMois").textContent = (m === new Date().getMonth() && (!S.debut || an === new Date().getFullYear()) ? "Ce mois-ci, en " : "En ") + MOIS_LONG[m] + (S.debut ? " " + an : "");
   const t = [];
   for (const l of B.lignes) {
     const C = cal(l.c, l.serre);
     for (const [k, coul, titre] of ACTIONS) if (poids(C[k])[m] > 0.1) t.push([k, coul, titre, l]);
   }
-  $("#mois").innerHTML = t.length ? ACTIONS.map(([k, coul, titre]) => { const x = t.filter((y) => y[0] === k); return x.length ? `<div class="groupe"><h3>${titre}</h3><div class="chips">${x.map((y) => puce(y[3], coul, k)).join("")}</div></div>` : ""; }).join("") : `<p class="note">${B.lignes.length ? "Rien à faire pour vos cultures ce mois-là." : "Placez des légumes sur le plan pour voir quoi faire."}</p>`;
+  $("#mois").innerHTML = t.length ? ACTIONS.map(([k, coul, titre]) => { const x = t.filter((y) => y[0] === k); return x.length ? `<div class="groupe"><h3>${titre}</h3><div class="chips">${x.map((y) => puce(y[3], coul, k)).join("")}</div></div>` : ""; }).join("") : `<p class="note">${B.lignes.length ? (S.debut && m < posDebut(an) ? `Votre potager démarre en ${debutLong(S.debut)}.` : "Rien à faire pour vos cultures ce mois-là.") : "Placez des légumes sur le plan pour voir quoi faire."}</p>`;
   const now = new Date(), pos = ((now.getMonth() + (now.getDate() - 1) / 31) / 12) * 100;
   const bar = (k, segs) => segs.map(([a, b]) => `<i class="${k}" style="left:${(a / 12) * 100}%;width:${((b - a) / 12) * 100}%"></i>`).join("");
   const lignes = [...B.lignes].sort((a, b) => a.c.nom.localeCompare(b.c.nom) || a.serre - b.serre);
   $(".legende").hidden = !B.lignes.length;
   $("#frise").innerHTML = (B.lignes.length ? `<div class="ligne tete"><span></span><div class="axe">${MOIS.map((x) => `<em><span class="l">${x}</span><span class="c">${x[0]}</span></em>`).join("")}</div></div>` : "") +
     (lignes.length ? lignes.map((l) => { const C = cal(l.c, l.serre); return `<div class="ligne"><span><i style="--c:${l.c.c}">${ico(l.c)}</i><span>${nomL(l)}</span></span><div class="axe">${bar("sem", C.sem)}${bar("pla", C.pla)}${bar("rec", C.rec)}<b style="left:${pos}%"></b></div></div>`; }).join("")
-      : '<p class="note">Placez des légumes sur le plan pour voir leur calendrier.</p>');
+      : '<p class="note">Placez des légumes sur le plan pour voir leur calendrier.</p>') +
+    (nomsTard.length ? `<p class="note">Potager démarré en ${debutLong(S.debut)} : trop tard en ${an} pour ${nomsTard.join(", ")}. Ce sera pour ${an + 1}.</p>` : "");
 }
 
 let recVue = "venir";
+// Quand récolter ; la première année, peut-être rien avant l'an prochain.
+const quandRec = (l) => { const r = cal(l.c, l.serre).rec; return r.length || !l.c.rdt || !S.debut ? periode(r) : tropTard(l.c, l.serre) ? `trop tard pour ${anPlan()}` : `première récolte en ${anPlan() + 1}`; };
 // Barres par mois : [[{ kg, c (couleur), info }]]. Échelle à gauche : 2 à 5 graduations rondes, la dernière dépasse la plus haute barre.
 function tracerGraph(mois, cur) {
   const tot = mois.map((x) => x.reduce((a, y) => a + y.kg, 0)), max = Math.max(...tot) || 1;
@@ -506,9 +550,9 @@ function rendreRecoltes(B) {
   const max = Math.max(...tot) || 1;
   // Les meilleurs mois : un seul, ou plusieurs qui se suivent. Sinon on ne dit rien.
   const top = tot.flatMap((t, i) => (t >= max * 0.95 ? [i] : [])), suite = top[top.length - 1] - top[0] === top.length - 1;
-  const quand = !suite || !B.kg ? "" : top.length === 1 ? `, surtout en ${MOIS_LONG[top[0]]}` : `, surtout de ${MOIS_LONG[top[0]]} à ${MOIS_LONG[top[top.length - 1]]}`;
+  const quand = !suite || !B.kg ? "" : top.length === 1 ? `, surtout en ${MOIS_LONG[top[0]]}` : `, surtout de ${MOIS_LONG[top[0]]} à ${MOIS_LONG[top[top.length - 1]]}`, premiere = S.debut && posDebut(anPlan()) > 0 ? ` Première année : compté depuis le démarrage, en ${debutLong(S.debut)}.` : "";
   const forts = tot.filter((x) => x >= max * 0.15).length;
-  $("#resume").innerHTML = B.kg ? `Environ <b>${fmt(B.kg / Math.max(1, forts * 4.3), 1)} kg par semaine</b> pendant ${forts} mois${quand.replace(/de (?=[ao])/, "d'")}.` : "Placez des légumes sur le plan pour estimer vos récoltes.";
+  $("#resume").innerHTML = B.kg ? `Environ <b>${fmt(B.kg / Math.max(1, forts * 4.3), 1)} kg par semaine</b> pendant ${forts} mois${quand.replace(/de (?=[ao])/, "d'")}.${premiere}` : B.lignes.length && premiere ? `Pas de récolte en ${anPlan()} : ce potager démarre en ${debutLong(S.debut)}.` : "Placez des légumes sur le plan pour estimer vos récoltes.";
   $("#graph").hidden = $("#graphTitre").hidden = !B.kg; // potager vide : pas de grand cadre blanc
   tracerGraph(B.mois.map((m) => m.sort((a, b) => b.kg - a.kg).map((x) => ({ kg: x.kg, c: x.l.c.c, info: `${x.l.c.e} ${esc(x.l.c.nom)}${x.l.serre ? " (serre)" : ""} : ${fmt(x.kg, 1)} kg` }))), new Date().getMonth());
   const an = String(new Date().getFullYear()), reel = {};
@@ -517,7 +561,7 @@ function rendreRecoltes(B) {
   $("#liste").innerHTML = B.lignes.map((l) => {
     const r = !vus.has(l.c.idb) && reel[l.c.idb]; vus.add(l.c.idb); // récolte réelle affichée une fois par légume
     const vs = Object.entries(l.vars).sort((a, b) => !a[0] - !b[0] || b[1] - a[1]), n = vs.reduce((a, [, x]) => a + x, 0) || 1;
-    return `<li><i style="--c:${l.c.c}">${ico(l.c)}</i><div><b>${nomL(l)}</b><small>${fmt(l.plants)} plant${l.plants > 1 ? "s" : ""} · ${periode(cal(l.c, l.serre).rec)}${abri(l.c, l.serre) ? " · sous abri conseillé" : ""}</small>${r ? `<small class="reel">déjà récolté : ${fmt(r, 1)} kg</small>` : ""}</div><strong>${fmt(l.kg, 1)} kg</strong>${vs.some(([v]) => v) ? lignesVar(vs.map(([v, x]) => [v, `${fmt(x)} plant${x > 1 ? "s" : ""}`, fmt((l.kg * x) / n, 1) + " kg"])) : ""}</li>`;
+    return `<li><i style="--c:${l.c.c}">${ico(l.c)}</i><div><b>${nomL(l)}</b><small>${fmt(l.plants)} plant${l.plants > 1 ? "s" : ""} · ${quandRec(l)}${abri(l.c, l.serre) ? " · sous abri conseillé" : ""}</small>${r ? `<small class="reel">déjà récolté : ${fmt(r, 1)} kg</small>` : ""}</div><strong>${fmt(l.kg, 1)} kg</strong>${vs.some(([v]) => v) ? lignesVar(vs.map(([v, x]) => [v, `${fmt(x)} plant${x > 1 ? "s" : ""}`, fmt((l.kg * x) / n, 1) + " kg"])) : ""}</li>`;
   }).join("");
 }
 // Ce qui a vraiment été cueilli, par légume puis par variété.
@@ -545,23 +589,24 @@ $("#recAnnees").addEventListener("click", (e) => { const b = e.target.closest("[
 
 /* ---------- Jardin entier (jardin.js) et planche ouverte ---------- */
 const nouvellePlanche = (rond, bac) => (rond ? { id: uid(), nom: nomLibre("Bac"), cols: 4, rows: 4, rond: true, cases: {} } : bac ? { id: uid(), nom: nomLibre("Bac"), cols: 8, rows: 4, bac: true, cases: {} } : { id: uid(), nom: nomLibre("Planche"), cols: 16, rows: 4, cases: {} });
-const protege = creerProtege({ $, esc, etat: () => S, casesValides, zone, cal, isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), posAn: () => posAn(), moisTxt: (x) => MOIS_LONG[((Math.floor(x + 0.05) % 12) + 12) % 12], memo, rendre, info: (t) => info(t), ouvrirDlg: (d) => ouvrirDlg(d) });
+const protege = creerProtege({ $, esc, etat: () => S, casesValides, zone, cal: calPlein, calAuj: (c, s) => calAuj(c, s), avantDebut: () => avantDebut(), isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), posAn: () => posAn(), moisTxt: (x) => MOIS_LONG[((Math.floor(x + 0.05) % 12) + 12) % 12], memo, rendre, info: (t) => info(t), ouvrirDlg: (d) => ouvrirDlg(d) });
 const poules = creerPoules({ $, ouvrirDlg: (d) => ouvrirDlg(d) });
 const journal = creerJournal({ $, etat: () => S, esc, plants, nbPlants, isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), kgTxt: (g) => kgTxt(g), nomEl: (o) => jardin.nomDe(o), memo, rendre, demander: (t) => demander(t) });
 const sol = creerSol({ $, esc, etat: () => S, casesValides, nomLibre: (m) => nomLibre(m), isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), memo, rendre, info: (t) => info(t), ouvrirDlg: (d) => ouvrirDlg(d) });
-const jardin = creerJardin({ etat: () => S, culture: (id) => CULTURE[id], plants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin, noter: (el) => ouvrirNote({ el }), ouvrirSol: (p) => sol.ouvrir(p), genre: (p, g) => sol.genre(p, g), autresGenre: (p) => sol.autresGenre(p), manque: (p) => sol.manque(p), proteger: (p) => protege.ouvrir(p), poules: (o) => poules.conseils(o), eau: () => eau.ouvrir(), pousse: (id, serre, m) => pousse(CULTURE[id], serre, m), aProteger: (p) => protege.signal(p),
+const jardin = creerJardin({ ...demarrage, etat: () => S, culture: (id) => CULTURE[id], plants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin, noter: (el) => ouvrirNote({ el }), ouvrirSol: (p) => sol.ouvrir(p), genre: (p, g) => sol.genre(p, g), autresGenre: (p) => sol.autresGenre(p), manque: (p) => sol.manque(p), proteger: (p) => protege.ouvrir(p), poules: (o) => poules.conseils(o), eau: () => eau.ouvrir(), pousse: (id, serre, m) => pousse(CULTURE[id], serre, m), aProteger: (p) => protege.signal(p),
   sauver: () => sauver(), nouvellePlanche: (rond, bac) => nouvellePlanche(rond, bac) });
 const rangeur = creerRangeur({ hors, forme, plants, ennemis, amis, ETE });
 /* Ce qui est en terre au mois m (0 = janvier) : 0 si rien, sinon la taille du plant, de 0,35 (jeune) à 1 (récolte). */
 const memoPousse = new Map();
 function pousse(c, serre, m) {
-  if (c.idb === "fraisier") return 1;
-  const cle = c.idb + !!serre + S.climat; if (!memoPousse.has(cle)) {
-    const C = cal(c, serre), oui = (l) => poids(l).map((x) => x > 0.2), P = oui([...C.pla, ...C.sd]), R = c.re.length ? oui(C.rec) : [8, 9].reduce((a, i) => ((a[i] = true), a), new Array(12).fill(false));
-    memoPousse.set(cle, P.map((_, i) => {
-      if (R[i]) return 1; let d = 0; while (d < 12 && !P[(i - d + 12) % 12]) { if (d && R[(i - d + 12) % 12]) return 0; d++; } if (d === 12) return 0; // récolté depuis, rien de replanté
-      while (d < 11 && P[(i - d + 11) % 12] && !R[(i - d + 11) % 12]) d++;
-      let n = 1; while (n < 12 && !R[(i + n) % 12]) n++; return Math.max(0.35, Math.min(1, 0.35 + (0.65 * d) / (d + n)));
+  const an = anPlan(); if (c.idb === "fraisier") return S.debut && m < posDebut(an) ? 0 : 1;
+  const cle = [c.idb, !!serre, S.climat, S.debut, S.debut && an].join("|"); if (!memoPousse.has(cle)) {
+    // Trois années de suite : celle d'avant et celle d'après comptent aussi (poireau, ail…).
+    const T = [an - 1, an, an + 1].map((y) => cal(c, serre, y)), oui = (l) => poids(l).map((x) => x > 0.2), P = T.flatMap((C) => oui([...C.pla, ...C.sd])), R = T.flatMap((C) => (c.re.length ? oui(C.rec) : MOIS.map((_, i) => (i === 8 || i === 9) && C.sd.length > 0)));
+    memoPousse.set(cle, MOIS.map((_, m) => {
+      const i = m + 12; if (R[i]) return 1; let d = 0; while (d < 12 && !P[i - d]) { if (d && R[i - d]) return 0; d++; } if (d === 12) return 0; // récolté depuis, rien de replanté
+      while (d < 11 && P[i - d - 1] && !R[i - d - 1]) d++;
+      let n = 1; while (n < 12 && !R[i + n]) n++; return Math.max(0.35, Math.min(1, 0.35 + (0.65 * d) / (d + n)));
     }));
   }
   return memoPousse.get(cle)[m];
@@ -575,10 +620,12 @@ function gestes(planches, m) {
 const eau = creerEau({ $, etat: () => S, culture: (id) => CULTURE[id], casesValides, enTerre: (id, serre, m) => pousse(CULTURE[id], serre, m) > 0, chaud: () => !!zone().ete, memo, rendre, ouvrirDlg, MOIS_LONG, versPlan: () => $('.onglet[data-v="plan"]').click() });
 $("#plusEau").onclick = eau.ouvrir;
 function montrerPotager(s, meme) { S = s; if (!meme) { histo.length = 0; refaits = []; refaitsAvant = []; essais = {}; ouverte = null; jardin.abandonner(); majAnnuler(); } if (!meme) $("#toast").hidden = true; rendre(); if (!meme) jardin.recadrer(); }
-const potagers = creerPotagers({ repartir() { const n = exemple(); n.climat = S.climat; montrerPotager(n); allerA("plan"); ouvrirAccueil(true); }, montrer: montrerPotager, $, esc, etat: () => S, nettoyer, surface, planVide, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, composer: () => suite.ouvrirFaire(true), versPlan: () => { $('.onglet[data-v="plan"]').click(); jardin.demanderTaille(); }, });
+const potagers = creerPotagers({ ...demarrage, repartir() { const n = exemple(); n.climat = S.climat; montrerPotager(n); allerA("plan"); ouvrirAccueil(true); }, montrer: montrerPotager, $, esc, etat: () => S, nettoyer, surface, planVide, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, composer: () => suite.ouvrirFaire(true), versPlan: () => { $('.onglet[data-v="plan"]').click(); jardin.demanderTaille(); }, });
+$("#potDebut").addEventListener("change", (e) => { memo(); poserDebut(e.target.value); rendre(); potagers.redessiner(); info(S.debut ? `Dates recalées : démarrage en ${debutLong(S.debut)}` : "Dates recalées sur une année entière"); });
+function poserDebut(v) { if (v) S.debut = v; else delete S.debut; }
 $("#potNom").onclick = $("#potRond").onclick = $("#plusPotagers").onclick = potagers.ouvrir;
-const suite = creerSuite({ potagers, gestes, MOIS_LONG, avecEtat: (n, f) => { const v = S; try { S = n; return f(); } finally { S = v; } }, $, esc, ico, fmt, etat: () => S, poserEtat: (n) => { S = n; }, planVide, rangeur, jardin, casesValides, plants, nbPlants, hors, bilan, anPlan, abri, uid, nomLibre, memo, rendre, sauver, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, isoJour: () => isoJour(), allerPlan: () => { essais = {}; ouverte = null; $('.onglet[data-v="plan"]').click(); } });
-const dossier = creerDossier({ $, etat: () => S, avecPlanches: (l, f) => { const v = S; try { S = { ...v, planches: l }; return f(); } finally { S = v; } }, jardin, bilan, cal, poids, periode, plants, nbPlants, casesValides, surface, resumeSol: (p) => sol.resume(p), zone, anPlan, fmt, info: (t) => info(t), ouvrirDlg, isoJour: () => isoJour(), mobile, MOIS, MOIS_LONG, actions: () => ACTIONS });
+const suite = creerSuite({ ...demarrage, potagers, gestes, MOIS_LONG, avecEtat: (n, f) => { const v = S; try { S = n; return f(); } finally { S = v; } }, $, esc, ico, fmt, etat: () => S, poserEtat: (n) => { S = n; }, planVide, rangeur, jardin, casesValides, plants, nbPlants, hors, bilan, anPlan, abri, uid, nomLibre, memo, rendre, sauver, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, isoJour: () => isoJour(), allerPlan: () => { essais = {}; ouverte = null; $('.onglet[data-v="plan"]').click(); } });
+const dossier = creerDossier({ demarrage: () => (S.debut ? ` · démarré en ${debutLong(S.debut)}` : ""), quandRec: (l) => quandRec(l), $, etat: () => S, avecPlanches: (l, f) => { const v = S; try { S = { ...v, planches: l }; return f(); } finally { S = v; } }, jardin, bilan, cal, poids, periode, plants, nbPlants, casesValides, surface, resumeSol: (p) => sol.resume(p), zone, anPlan, fmt, info: (t) => info(t), ouvrirDlg, isoJour: () => isoJour(), mobile, MOIS, MOIS_LONG, actions: () => ACTIONS });
 $("#plusFaire").onclick = () => suite.ouvrirFaire(); $("#plusSuite").onclick = suite.ouvrirSuite; $("#plusDossier").onclick = dossier.ouvrir;
 if (location.hostname === "localhost") { window.__J = jardin; window.__R = { R: rangeur, plants, conflits, S: () => S }; } // essais
 function ouvrirPlanche(p) { ouverte = p.id; choix = ""; pris.clear(); rendre(); scrollTo(0, 0); majFondu(); }
@@ -855,20 +902,20 @@ function rendreAuJardin(B) {
   const d = auj();
   $("#titreSemaine").textContent = `Cette semaine · ${jourTxt(isoJour(d))}`;
   const dansPlan = new Set(B.lignes.map((l) => l.c.idb));
-  let html = "", autresHtml = "", nAutres = 0;
+  let html = "", autresHtml = "", nAutres = 0; const avant = avantDebut();
   const faits = new Map();
   for (const [k, coul, titre, , quoi] of ACTIONS) {
-    const saison = B.lignes.filter((l) => cetteSemaine(cal(l.c, l.serre)[k]));
+    const saison = B.lignes.filter((l) => cetteSemaine(calAuj(l.c, l.serre)[k]));
     const miens = saison.filter((l) => !faitLe(l, quoi));
     for (const l of saison) if (faitLe(l, quoi)) faits.set(cleL(l) + quoi, [l, coul, quoi]);
-    const autres = k === "rec" ? [] : CULTURES.filter((c) => !dansPlan.has(c.idb) && cetteSemaine(cal(c)[k])).map((c) => ({ c, serre: false }));
+    const autres = k === "rec" ? [] : CULTURES.filter((c) => !dansPlan.has(c.idb) && cetteSemaine(calAuj(c)[k])).map((c) => ({ c, serre: false }));
     const aide = AIDE_ACTION[k] ? `<p class="aussi">${AIDE_ACTION[k]}</p>` : "";
     if (miens.length) html += `<div class="groupe"><h3>${titre}</h3>${aide}<div class="chips">${miens.map((l) => puce(l, coul, k)).join("")}</div></div>`;
     if (autres.length) { nAutres += autres.length; autresHtml += `<div class="groupe"><h3>${titre}</h3><div class="chips autres">${autres.map((l) => puce(l, coul)).join("")}</div></div>`; }
   }
   for (const [titre, l] of protege.semaine()) html += `<div class="groupe"><h3>${titre}</h3><ul class="pro-liste">${l.map(([p, t]) => `<li><button type="button" data-protege="${p.id}"><b>${esc(p.nom)}</b> ${esc(t)}</button></li>`).join("")}</ul></div>`;
   const ouvert = $("#semaine details")?.open ?? !B.lignes.length;
-  $("#semaine").innerHTML = (html ? html + `<p class="note">Touchez un légume pour voir comment faire, jusqu'à quand, ou cocher ce qui est fait.</p>`
+  $("#semaine").innerHTML = (avant && B.lignes.length ? `<p class="note">Votre potager démarre en ${debutLong(S.debut)}.${html ? "" : " Rien à faire d'ici là pour vos légumes."}</p>` : "") + (avant && B.lignes.length && !html ? "" : html ? html + `<p class="note">Touchez un légume pour voir comment faire, jusqu'à quand, ou cocher ce qui est fait.</p>`
     : `<p class="note">${!B.lignes.length ? "Votre plan est vide : dessinez-le dans l'onglet Plan pour avoir votre liste ici." : faits.size ? "Tout est fait pour cette semaine, bravo." : "Rien à faire pour vos légumes cette semaine : paillage et repos du sol."}</p>`) +
     (faits.size ? `<div class="groupe faits"><h3>Déjà fait</h3><div class="chips">${[...faits.values()].map(([l, coul, quoi]) => puce(l, coul).replace("</button>", ` <small>${quoi === "sem" ? "semé" : "planté"} ✓</small></button>`)).join("")}</div></div>` : "") +
     (nAutres ? `<details class="saison" ${ouvert ? "open" : ""}><summary>Aussi de saison, hors de votre plan</summary>${autresHtml}</details>` : "");
@@ -889,13 +936,21 @@ function ouvrirQuand(c, serre) {
   $("#quandDlg").returnValue = "";
   ouvrirDlg("#quandDlg");
 }
+// Encore temps ? En tenant compte du démarrage : cette année d'abord, sinon la première année où ce sera possible.
+function etatDe(c, serre, k) {
+  if (!S.debut) return etat(calPlein(c, serre)[k]);
+  const an = auj().getFullYear(), C = cal(c, serre, an)[k], e = etat(C), p = posAn(); if (e?.oui) return e;
+  if (C.some(([a]) => a > p)) return etat(C.filter(([a]) => a > p));
+  for (let n = 1; n < 4; n++) { const s = cal(c, serre, an + n)[k]; if (s.length) return { oui: false, txt: `à partir de ${debutTxt(Math.min(...s.map(([a]) => a)))} ${an + n}` }; }
+  return null;
+}
 function rendreQuand() {
-  const l = quandL, { c, serre } = l, C = cal(c, serre);
+  const l = quandL, { c, serre } = l;
   const L = bilan().lignes.filter((x) => cleL(x) === cleL(l)), auPlan = L.length > 0, nb = L.reduce((a, x) => a + x.plants, 0) || Math.max(1, Math.round(c.dens)), modele = L.length === 1 ? L[0].c : c;
   const ou = S.planches.map((p) => [p, !!p.serre === !!serre ? plants(p).filter((t) => base(t.id) === c.idb).reduce((a, t) => a + nbPlants(CULTURE[t.id], t.w * t.h), 0) : 0]).filter((x) => x[1]);
   const vus = new Set();
   const lignes = ACTIONS.map(([k, , , verbe, quoi]) => {
-    const e = etat(C[k]);
+    const e = etatDe(c, serre, k);
     if (!e) return "";
     const fait = faitLe(l, quoi);
     if (fait && vus.has(quoi)) return "";
@@ -936,7 +991,7 @@ function etapeRecolte(e) { $("#etapeLegume").hidden = e !== "legume"; $("#etapeP
 function rendreChoixLegumes() {
   const q = sansAccent($("#chercheRecolte").value.trim());
   const rang = {}; // au plan et de saison, puis au plan, puis le reste
-  for (const l of bilan().lignes) rang[l.c.idb] = Math.max(rang[l.c.idb] || 1, cetteSemaine(cal(l.c, l.serre).rec) ? 2 : 1);
+  for (const l of bilan().lignes) rang[l.c.idb] = Math.max(rang[l.c.idb] || 1, cetteSemaine(calAuj(l.c, l.serre).rec) ? 2 : 1);
   const liste = CULTURES.filter((c) => c.rdt && (!q || sansAccent(c.nom).includes(q))).sort((a, b) => (rang[b.id] || 0) - (rang[a.id] || 0));
   $("#choixLegumes").innerHTML = liste.map((c) => `<button type="button" class="pas" data-id="${c.id}" style="--c:${c.c}"><i>${ico(c)}</i><span>${esc(c.nom.split(" (")[0])}</span></button>`).join("") || `<p class="vide">Aucun légume ne correspond.</p>`;
 }

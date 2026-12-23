@@ -45,6 +45,7 @@ Ne pas l'ajouter, même si c'est rapide à coder :
 - **Points cardinaux** (demandé par l'utilisateur le 2026-12-23, v43) : on indique où est le nord du terrain ; une petite boussole discrète l'indique et tourne avec le plan (v45 : plus de lettres au bord). Repère seulement, sans calcul d'ensoleillement.
 - **Quantités à semer et à planter** (demandé le 2026-12-23, v48) : déduites du plan, avec distances et graines par trou.
 - **Plusieurs potagers** (demandé le 2026-12-23, v44) : créer, renommer, supprimer, passer de l'un à l'autre ; chacun son plan, son carnet, ses notes. Sur l'appareil seulement.
+- **Démarrage du potager** (demandé le 2026-12-23, v49) : un mois de démarrage par potager ; dates, quantités, récoltes et proposition en tiennent compte la première année.
 - **Fais-moi mon potager, questions en plus** (demandé le 2026-12-23, v44) : formes et tailles de bacs mélangées, façon de cultiver, treillis, aménagements.
 - **Eau** (demandé le 2026-12-23, v43) : récupérateur rond ou carré, capacité en litres, stock conseillé selon tout ce qui est au jardin.
 - **Proposition sur jardin carré, mois par mois** (demandé le 2026-12-23, v43), avec taille des planches au choix. « Préparer l'année suivante » retiré de l'écran le même jour, à revoir.
