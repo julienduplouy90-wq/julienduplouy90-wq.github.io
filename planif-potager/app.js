@@ -344,7 +344,7 @@ function rendre() {
   sauver();
   const B = bilan(), K = conflits();
   $("#zoneNom").textContent = zone().nom.replace(/ \(.*\)/, "") + " ▾";
-  $("#annee").textContent = anPlan(); $("#potTitre").textContent = potagers.nomDe(S); { const n = potagers.montrerBarre(); $("#plusPotagersD").textContent = n > 1 ? `Vous en avez ${n} : passer de l'un à l'autre` : "En ajouter un deuxième, sans toucher au premier"; }
+  $("#annee").textContent = anPlan(); $("#potTitre").textContent = potagers.nomDe(S); { const n = potagers.majNom(); $("#plusPotagersD").textContent = n > 1 ? `Vous en avez ${n} : passer de l'un à l'autre` : "En ajouter un deuxième, sans toucher au premier"; }
   $("#bandeau").innerHTML = `
     <div><b>${fmt(B.kg)}<small> kg</small></b><span>de légumes attendus</span></div>
     <div><b>${fmt(B.eur)}<small> €</small></b><span>au prix du marché</span></div>
@@ -623,7 +623,7 @@ function montrerPotager(s, meme) { S = s; if (!meme) { histo.length = 0; refaits
 const potagers = creerPotagers({ ...demarrage, repartir() { const n = exemple(); n.climat = S.climat; montrerPotager(n); allerA("plan"); ouvrirAccueil(true); }, montrer: montrerPotager, $, esc, etat: () => S, nettoyer, surface, planVide, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, composer: () => suite.ouvrirFaire(true), versPlan: () => { $('.onglet[data-v="plan"]').click(); jardin.demanderTaille(); }, });
 $("#potDebut").addEventListener("change", (e) => { memo(); poserDebut(e.target.value); rendre(); potagers.redessiner(); info(S.debut ? `Dates recalées : démarrage en ${debutLong(S.debut)}` : "Dates recalées sur une année entière"); });
 function poserDebut(v) { if (v) S.debut = v; else delete S.debut; }
-$("#potNom").onclick = $("#potRond").onclick = $("#plusPotagers").onclick = potagers.ouvrir;
+$("#plusPotagers").onclick = potagers.ouvrir;
 const suite = creerSuite({ ...demarrage, potagers, gestes, MOIS_LONG, avecEtat: (n, f) => { const v = S; try { S = n; return f(); } finally { S = v; } }, $, esc, ico, fmt, etat: () => S, poserEtat: (n) => { S = n; }, planVide, rangeur, jardin, casesValides, plants, nbPlants, hors, bilan, anPlan, abri, uid, nomLibre, memo, rendre, sauver, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, isoJour: () => isoJour(), allerPlan: () => { essais = {}; ouverte = null; $('.onglet[data-v="plan"]').click(); } });
 const dossier = creerDossier({ demarrage: () => (S.debut ? ` · démarré en ${debutLong(S.debut)}` : ""), quandRec: (l) => quandRec(l), $, etat: () => S, avecPlanches: (l, f) => { const v = S; try { S = { ...v, planches: l }; return f(); } finally { S = v; } }, jardin, bilan, cal, poids, periode, plants, nbPlants, casesValides, surface, resumeSol: (p) => sol.resume(p), zone, anPlan, fmt, info: (t) => info(t), ouvrirDlg, isoJour: () => isoJour(), mobile, MOIS, MOIS_LONG, actions: () => ACTIONS });
 $("#plusFaire").onclick = () => suite.ouvrirFaire(); $("#plusSuite").onclick = suite.ouvrirSuite; $("#plusDossier").onclick = dossier.ouvrir;
