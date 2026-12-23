@@ -1060,7 +1060,7 @@ function creerJardin(app) {
   $("#terFermer").onclick = () => $("#terrainDlg").close();
 
   function avis() {
-    const P = passages(); $("#avisJardin").hidden = !P.length;
+    const P = passages(); $("#avisJardin").hidden = !P.length || !choisi; // pendant qu'on place un élément ; sinon, c'est dans « À vérifier »
     if (P.length) $("#avisJardin").textContent = P.length === 1 ? `Passage de ${mt(P[0][2])} entre ${P[0][0].nom} et ${P[0][1].nom} : trop étroit pour circuler` : `${P.length} passages de moins de ${PASSAGE_MIN} cm : trop étroits pour circuler`;
   }
   function rendre() {
@@ -1077,5 +1077,5 @@ function creerJardin(app) {
     dessinerBientot();
   }
   document.fonts?.ready.then(dessinerBientot);
-  return { vignette, poserObjet: (o) => placeLogique(o, true), image, photosPretes, placer: placerTout, dessinPlanche: (p) => imagePlanche({ ...p, id: "v", rot: 0 }), poserPres, reperes, nomDe: (o) => o.nom || espece(o) || T(o).nom, ouvrir: (o) => { if (trouver(o.id)) choisir(o); }, rendre, preparer, toutVoir, recadrer() { vue = null; dessinerBientot(); }, demanderTaille: () => { ouvrirTerrain(true); app.ouvrirDlg("#terrainDlg"); }, enAttente: () => !!attente, abandonner: () => { if (!attente) return false; choisir(null); return true; }, essais: { choisir, ecran, tous, passages, vue: () => vue, choisi: () => choisi, dessiner, placer } };
+  return { passages, vignette, poserObjet: (o) => placeLogique(o, true), image, photosPretes, placer: placerTout, dessinPlanche: (p) => imagePlanche({ ...p, id: "v", rot: 0 }), poserPres, reperes, nomDe: (o) => o.nom || espece(o) || T(o).nom, ouvrir: (o) => { if (trouver(o.id)) choisir(o); }, rendre, preparer, toutVoir, recadrer() { vue = null; dessinerBientot(); }, demanderTaille: () => { ouvrirTerrain(true); app.ouvrirDlg("#terrainDlg"); }, enAttente: () => !!attente, abandonner: () => { if (!attente) return false; choisir(null); return true; }, essais: { choisir, ecran, tous, passages, vue: () => vue, choisi: () => choisi, dessiner, placer } };
 }

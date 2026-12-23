@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/tomate-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=53">
+  <link rel="stylesheet" href="style.css?v=54">
 </head>
 <body>
   <header class="top">
@@ -51,6 +51,7 @@
         <h2 id="titreSemaine">Cette semaine</h2>
         <div id="semaine"></div>
       </div>
+      <div class="carte" id="verifs" hidden></div>
       <div class="carte" id="carnet"></div>
       <div class="carte plus">
         <h2>Aller plus loin</h2>
@@ -100,7 +101,7 @@
           </ol>
           <button class="btn plein" id="btnAide">Compris</button>
         </div>
-        <p class="alerte" id="alerte" hidden></p>
+        <section class="verifs" id="alerte" hidden></section>
         <div class="jardin" id="jardin"></div>
       </div>
     </section>
@@ -222,6 +223,8 @@
       <button type="button" class="btn" id="recolteFermer">Annuler</button>
     </form>
   </dialog>
+
+  <div class="gain-doigt" id="gainDoigt" aria-hidden="true"></div>
 
   <dialog id="assoDlg">
     <form class="dlg" novalidate>
@@ -391,21 +394,21 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=53"></script>
-  <script src="varietes.js?v=53"></script>
-  <script src="credits.js?v=53"></script>
-  <script src="jardin.js?v=53"></script>
-  <script src="voix.js?v=53"></script>
-  <script src="sol.js?v=53"></script>
-  <script src="journal.js?v=53"></script>
-  <script src="protege.js?v=53"></script>
-  <script src="poules.js?v=53"></script>
-  <script src="eau.js?v=53"></script>
-  <script src="potagers.js?v=53"></script>
-  <script src="quantites.js?v=53"></script>
-  <script src="ranger.js?v=53"></script>
-  <script src="suite.js?v=53"></script>
-  <script src="dossier.js?v=53"></script>
-  <script src="app.js?v=53"></script>
+  <script src="data.js?v=54"></script>
+  <script src="varietes.js?v=54"></script>
+  <script src="credits.js?v=54"></script>
+  <script src="jardin.js?v=54"></script>
+  <script src="voix.js?v=54"></script>
+  <script src="sol.js?v=54"></script>
+  <script src="journal.js?v=54"></script>
+  <script src="protege.js?v=54"></script>
+  <script src="poules.js?v=54"></script>
+  <script src="eau.js?v=54"></script>
+  <script src="potagers.js?v=54"></script>
+  <script src="quantites.js?v=54"></script>
+  <script src="ranger.js?v=54"></script>
+  <script src="suite.js?v=54"></script>
+  <script src="dossier.js?v=54"></script>
+  <script src="app.js?v=54"></script>
 </body>
 </html>

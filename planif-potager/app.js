@@ -287,7 +287,7 @@ function plants(p, bloc) {
       t = [[w, h], ...essais].find(([i, j]) => libre(id, r, c, i, j));
     }
     for (let i = r; i < r + t[1]; i++) for (let j = c; j < c + t[0]; j++) vus.add(i + "," + j);
-    out.push({ id, r, c, w: t[0], h: t[1], etroit: !!cu.place && (t[0] * t[1] < A * 0.6 || (A > 2 && Math.min(...t) < 2 && Math.min(p.rows, p.cols) > 1)) });
+    out.push({ id, r, c, w: t[0], h: t[1], etroit: A > 2 && (t[0] * t[1] < A * 0.6 || (Math.min(...t) < 2 && Math.min(p.rows, p.cols) > 1)) });
   }
   return out;
 }
@@ -357,6 +357,32 @@ function conflits(planches = S.planches) {
 function anPlan() { const d = new Date(), a = d.getFullYear(), n = S.an >= a ? S.an : d.getMonth() >= 8 ? a + 1 : a; if (!S.debut) return n; const [y, m] = S.debut.split("-").map(Number); return Math.max(n, m >= 9 ? y + 1 : y); }
 /* ---------- Rendu ---------- */
 const m2 = (n) => n.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
+/* ---------- À vérifier ----------
+   Tout ce qui cloche, dit partout de la même façon : où, quoi, que faire. Dans une planche : seulement ce qui la concerne.
+   Pour tout le potager : la carte « À vérifier » de « Au jardin ». */
+function verifsDe(p) {
+  const bas = (id) => nomBas(CULTURE[racine(id)]), maj = (t) => t[0].toUpperCase() + t.slice(1), L = [], m = sol.manque(p);
+  if (m) L.push({ p, i: "☀️", t: m, q: "Choisissez une place plus ensoleillée, ou changez l'exposition dans « Sol et soleil »." });
+  const vus = new Set();
+  for (const [a, b] of conflits([p]).paires) { const k = [base(a), base(b)].sort().join(); if (vus.has(k)) continue; vus.add(k); L.push({ p, i: ico(CULTURE[a]), t: `${maj(bas(a))} et ${bas(b)} se gênent.`, q: "Éloignez-les : ils sont marqués d'un point rouge." }); }
+  for (const id of new Set(plants(p).filter((t) => t.etroit).map((t) => racine(t.id)))) L.push({ p, i: ico(CULTURE[id]), t: `${maj(bas(id))} à l'étroit.`, q: `${espace(CULTURE[id])}. Enlevez le plant entouré de pointillés orange, ou agrandissez.` });
+  return L;
+}
+function rendreVerifs() {
+  const ligne = (x, lieu, voir) => `<li><i>${x.i}</i><div>${lieu ? `<small>${esc(lieu)}</small>` : ""}<b>${x.t}</b><span>${x.q}</span></div>${voir ? `<button type="button" class="btn" data-voir="${x.p ? x.p.id : ""}" aria-label="Voir : ${esc(lieu)}">Voir</button>` : ""}</li>`;
+  const tout = S.planches.flatMap(verifsDe), ici = S.terrain ? tout.filter((x) => x.p.id === ouverte) : tout, seule = S.terrain || S.planches.length < 2, bloc = $("#alerte");
+  bloc.hidden = !ici.length;
+  bloc.innerHTML = ici.length ? `<h3>À vérifier${S.terrain ? ` dans ${esc(ici[0].p.nom)}` : ""}</h3><ul>${ici.map((x) => ligne(x, seule ? "" : x.p.nom)).join("")}</ul>` : "";
+  const P = S.terrain ? jardin.passages() : [], l = S.exemple ? [] : [...tout, ...P.map(([a, b, d]) => ({ i: "↔️", lieu: "Plan du jardin", t: `Passage étroit entre ${esc(a.nom)} et ${esc(b.nom)} : ${Math.round(d)} cm.`, q: "Écartez-les un peu pour pouvoir circuler." }))];
+  $("#verifs").hidden = !l.length;
+  $("#verifs").innerHTML = l.length ? `<h2>À vérifier</h2><ul class="verifs">${l.map((x) => ligne(x, x.lieu || x.p.nom, true)).join("")}</ul>` : "";
+}
+$("#verifs").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-voir]"); if (!b) return;
+  const p = S.planches.find((x) => x.id === b.dataset.voir); $('.onglet[data-v="plan"]').click();
+  if (!S.terrain) return void document.querySelector(`#jardin [data-id="${b.dataset.voir}"]`)?.scrollIntoView({ block: "center" });
+  if (p) ouvrirPlanche(p); else versJardin();
+});
 function rendre() {
   jardin.preparer(); // place les nouvelles planches, met à jour celles qui sont sous une serre
   if (ouverte && !S.planches.some((p) => p.id === ouverte)) ouverte = null;
@@ -375,14 +401,7 @@ function rendre() {
   $("#exemple").hidden = !S.exemple;
   if (!cpt || cpt.pid !== S.pid) cpt = { pid: S.pid, kg: B.kg, eur: B.eur }; // un autre potager : pas de défilement
   rendrePastilles(); rendreFiche(); rendreJardin(); jardin.rendre();
-  const mot = (id) => `<span class="mini">${ico(CULTURE[id])}</span>${esc(CULTURE[id].nom)}`;
-  const serres = [...new Set(S.planches.flatMap((p) => plants(p).filter((t) => t.etroit).map((t) => t.id)))];
-  const max = mobile.matches ? 1 : 4;
-  const avis = [K.paires.length ? K.paires.slice(0, max).map(([a, b]) => `${mot(a)} et ${mot(b)} se gênent`).join(" · ") + (K.paires.length > max ? ` · et ${K.paires.length - max} autre${K.paires.length - max > 1 ? "s" : ""}, points rouges sur le plan` : " : éloignez-les")+ "." : "",
-    ...serres.filter((id, i) => serres.findIndex((x) => base(x) === base(id)) === i).map((x) => racine(x)).map((id) => `${mot(id)} à l'étroit : ${espace(CULTURE[id])}.`)].filter(Boolean);
-  for (const p of S.planches) if (!S.terrain || p.id === ouverte) { const m = sol.manque(p); if (m) avis.unshift((S.planches.length > 1 && !S.terrain ? esc(p.nom) + " : " + m[0].toLowerCase() + m.slice(1) : m)); }
-  $("#alerte").hidden = !avis.length;
-  $("#alerte").innerHTML = avis.map((t) => `<span class="avis">${t}</span>`).join("");
+  rendreVerifs();
   rendreCalendrier(B); rendreRecoltes(B); rendreAuJardin(B);
   $("#plusSuiteT").textContent = `${suite.pret() ? "Mon plan" : "Préparer l'année"} ${anPlan() + 1}`; $("#plusSuiteD").textContent = suite.pret() ? "Il est prêt : le revoir, ou le commencer" : "Chaque légume change de place tout seul";
 }
@@ -703,8 +722,18 @@ function avancer() {
 }
 // Ce que l'aperçu ajoute : « + 4,5 kg · 18 € »
 function gain() { const a = bilan(), b = bilan(S.planches.map(vuDe)), k = b.kg - a.kg; return k > 0.04 ? `<span class="gain">+ ${fmt(k, 1)} kg · ${fmt(b.eur - a.eur)} €</span>` : ""; }
+// Au-dessus du doigt pendant le geste ; s'efface toute seule une fois le doigt levé.
+let gainFin = 0;
+function gainAuDoigt() {
+  const e = $("#gainDoigt"), t = gain().replace(/<[^>]+>/g, ""); clearTimeout(gainFin);
+  if (!t || !trait) return void e.classList.remove("la");
+  if (e.textContent !== t) { e.textContent = t; if (!calme.matches) e.animate?.([{ scale: 1.14 }, { scale: 1 }], 200); }
+  const l = e.offsetWidth / 2 + 8, y = trait.y - 74;
+  e.style.left = Math.max(l, Math.min(largeurPage() - l, trait.x)) + "px"; e.style.top = (y < 8 ? trait.y + 44 : y) + "px"; e.classList.add("la");
+  if (!peint) gainFin = setTimeout(() => e.classList.remove("la"), 1100);
+}
 let direct = 0; // pendant le geste : une mise à jour par image
-const enDirect = () => { direct ||= requestAnimationFrame(() => { direct = 0; if (peint) { rendreBarre(); compter(); } }); };
+const enDirect = () => { direct ||= requestAnimationFrame(() => { direct = 0; if (peint) { rendreBarre(); compter(); gainAuDoigt(); } }); };
 function rendreBarre() {
   const neuf = nouveaux(), sel = plantsPris(), b = $("#barre");
   b.hidden = !neuf.length && !sel.length;
@@ -717,6 +746,7 @@ function rendreBarre() {
 $("#barre").addEventListener("click", (e) => {
   const a = e.target.closest("button")?.dataset.b;
   if (!a) return;
+  $("#gainDoigt").classList.remove("la");
   if (a === "planter") { const E = essais, n = compte(nouveaux()); memo(); for (const p of S.planches) if (E[p.id]) { p.cases = E[p.id].cases; p.sous = E[p.id].sous; } essais = {}; info(`Planté : ${n} ✔`); return rendre(); }
   if (a === "enlever") { const l = plantsPris(); memo(); for (const t of l) for (const k of casesDe(t)) { delete t.p.cases[k]; if (t.p.sous) delete t.p.sous[k]; } pris.clear(); return rendre(); }
   if (a === "associer") { const l = plantsPris(); return ouvrirAsso(l[0].id, l.map((t) => casesDe(t).map((k) => sousDe(t.p)[k]).find(Boolean)).find(Boolean) || "", true, (id) => {
@@ -846,12 +876,12 @@ J.addEventListener("pointermove", (e) => {
   const a = trait || { x: e.clientX, y: e.clientY }, n = Math.min(60, Math.max(1, Math.ceil(Math.hypot(e.clientX - a.x, e.clientY - a.y) / 6)));
   let avant = null;
   for (let i = 1; i <= n; i++) { const el = document.elementFromPoint(a.x + ((e.clientX - a.x) * i) / n, a.y + ((e.clientY - a.y) * i) / n)?.closest(".case"); if (el && el !== avant) poser(el); avant = el; }
-  trait = { x: e.clientX, y: e.clientY };
+  trait = { x: e.clientX, y: e.clientY }; enDirect();
 });
 const fin = () => {
   if (!peint) return;
   peint = false;
-  rendreJardin();
+  rendreJardin(); gainAuDoigt();
 };
 addEventListener("pointerup", () => { if (geste && !peint) commencer(geste.el); geste = null; fin(); });
 addEventListener("pointercancel", () => { geste = null; fin(); });
