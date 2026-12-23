@@ -1,0 +1,1441 @@
+{
+ "duration": 88.572,
+ "sentences": [
+  {
+   "text": "On range la dépression dans les maladies de la tête.",
+   "start": 0.07,
+   "end": 2.2,
+   "words": [
+    {
+     "word": "On",
+     "start": 0.07,
+     "end": 0.16
+    },
+    {
+     "word": "range",
+     "start": 0.16,
+     "end": 0.34
+    },
+    {
+     "word": "la",
+     "start": 0.34,
+     "end": 0.48
+    },
+    {
+     "word": "dépression",
+     "start": 0.48,
+     "end": 0.9
+    },
+    {
+     "word": "dans",
+     "start": 0.9,
+     "end": 1.12
+    },
+    {
+     "word": "les",
+     "start": 1.12,
+     "end": 1.26
+    },
+    {
+     "word": "maladies",
+     "start": 1.26,
+     "end": 1.66
+    },
+    {
+     "word": "de",
+     "start": 1.66,
+     "end": 1.76
+    },
+    {
+     "word": "la",
+     "start": 1.76,
+     "end": 1.9
+    },
+    {
+     "word": "tête",
+     "start": 1.9,
+     "end": 2.2
+    }
+   ]
+  },
+  {
+   "text": "Pourtant, relis la liste des signes : le sommeil, l'appétit, la fatigue, le ralentissement.",
+   "start": 2.98,
+   "end": 7.66,
+   "words": [
+    {
+     "word": "Pourtant",
+     "start": 2.98,
+     "end": 3.3
+    },
+    {
+     "word": "relis",
+     "start": 3.73,
+     "end": 3.98
+    },
+    {
+     "word": "la",
+     "start": 3.98,
+     "end": 4.08
+    },
+    {
+     "word": "liste",
+     "start": 4.08,
+     "end": 4.36
+    },
+    {
+     "word": "des",
+     "start": 4.36,
+     "end": 4.5
+    },
+    {
+     "word": "signes",
+     "start": 4.5,
+     "end": 4.86
+    },
+    {
+     "word": "le",
+     "start": 5.1,
+     "end": 5.16
+    },
+    {
+     "word": "sommeil",
+     "start": 5.16,
+     "end": 5.54
+    },
+    {
+     "word": "l'appétit",
+     "start": 5.66,
+     "end": 6.18
+    },
+    {
+     "word": "la",
+     "start": 6.38,
+     "end": 6.44
+    },
+    {
+     "word": "fatigue",
+     "start": 6.44,
+     "end": 6.82
+    },
+    {
+     "word": "le",
+     "start": 6.98,
+     "end": 7.1
+    },
+    {
+     "word": "ralentissement",
+     "start": 7.1,
+     "end": 7.66
+    }
+   ]
+  },
+  {
+   "text": "Presque la moitié se passe dans le corps.",
+   "start": 8.31,
+   "end": 9.82,
+   "words": [
+    {
+     "word": "Presque",
+     "start": 8.31,
+     "end": 8.5
+    },
+    {
+     "word": "la",
+     "start": 8.5,
+     "end": 8.61
+    },
+    {
+     "word": "moitié",
+     "start": 8.61,
+     "end": 8.86
+    },
+    {
+     "word": "se",
+     "start": 8.86,
+     "end": 9.02
+    },
+    {
+     "word": "passe",
+     "start": 9.02,
+     "end": 9.24
+    },
+    {
+     "word": "dans",
+     "start": 9.24,
+     "end": 9.42
+    },
+    {
+     "word": "le",
+     "start": 9.42,
+     "end": 9.53
+    },
+    {
+     "word": "corps",
+     "start": 9.53,
+     "end": 9.82
+    }
+   ]
+  },
+  {
+   "text": "Commençons par le sommeil.",
+   "start": 10.91,
+   "end": 11.88,
+   "words": [
+    {
+     "word": "Commençons",
+     "start": 10.91,
+     "end": 11.24
+    },
+    {
+     "word": "par",
+     "start": 11.24,
+     "end": 11.4
+    },
+    {
+     "word": "le",
+     "start": 11.4,
+     "end": 11.52
+    },
+    {
+     "word": "sommeil",
+     "start": 11.52,
+     "end": 11.88
+    }
+   ]
+  },
+  {
+   "text": "Il peut se dérégler dans les deux sens.",
+   "start": 12.32,
+   "end": 14.38,
+   "words": [
+    {
+     "word": "Il",
+     "start": 12.32,
+     "end": 12.58
+    },
+    {
+     "word": "peut",
+     "start": 12.58,
+     "end": 12.7
+    },
+    {
+     "word": "se",
+     "start": 12.7,
+     "end": 12.84
+    },
+    {
+     "word": "dérégler",
+     "start": 12.84,
+     "end": 13.34
+    },
+    {
+     "word": "dans",
+     "start": 13.34,
+     "end": 13.56
+    },
+    {
+     "word": "les",
+     "start": 13.56,
+     "end": 13.76
+    },
+    {
+     "word": "deux",
+     "start": 13.76,
+     "end": 14.04
+    },
+    {
+     "word": "sens",
+     "start": 14.04,
+     "end": 14.38
+    }
+   ]
+  },
+  {
+   "text": "Certains se réveillent à quatre heures du matin, sans pouvoir se rendormir.",
+   "start": 14.76,
+   "end": 17.98,
+   "words": [
+    {
+     "word": "Certains",
+     "start": 14.76,
+     "end": 15.1
+    },
+    {
+     "word": "se",
+     "start": 15.1,
+     "end": 15.24
+    },
+    {
+     "word": "réveillent",
+     "start": 15.24,
+     "end": 15.52
+    },
+    {
+     "word": "à",
+     "start": 15.52,
+     "end": 15.64
+    },
+    {
+     "word": "quatre",
+     "start": 15.64,
+     "end": 15.79
+    },
+    {
+     "word": "heures",
+     "start": 15.79,
+     "end": 15.94
+    },
+    {
+     "word": "du",
+     "start": 15.94,
+     "end": 16.04
+    },
+    {
+     "word": "matin",
+     "start": 16.04,
+     "end": 16.34
+    },
+    {
+     "word": "sans",
+     "start": 16.34,
+     "end": 16.92
+    },
+    {
+     "word": "pouvoir",
+     "start": 16.92,
+     "end": 17.22
+    },
+    {
+     "word": "se",
+     "start": 17.22,
+     "end": 17.46
+    },
+    {
+     "word": "rendormir",
+     "start": 17.46,
+     "end": 17.98
+    }
+   ]
+  },
+  {
+   "text": "D'autres dorment dix heures, et se lèvent épuisés.",
+   "start": 18.39,
+   "end": 21.52,
+   "words": [
+    {
+     "word": "D'autres",
+     "start": 18.39,
+     "end": 18.72
+    },
+    {
+     "word": "dorment",
+     "start": 18.72,
+     "end": 19.2
+    },
+    {
+     "word": "dix",
+     "start": 19.2,
+     "end": 19.49
+    },
+    {
+     "word": "heures",
+     "start": 19.49,
+     "end": 19.78
+    },
+    {
+     "word": "et",
+     "start": 19.78,
+     "end": 20.26
+    },
+    {
+     "word": "se",
+     "start": 20.26,
+     "end": 20.39
+    },
+    {
+     "word": "lèvent",
+     "start": 20.39,
+     "end": 20.66
+    },
+    {
+     "word": "épuisés",
+     "start": 20.66,
+     "end": 21.52
+    }
+   ]
+  },
+  {
+   "text": "Et le lien va dans les deux directions.",
+   "start": 22.51,
+   "end": 24.12,
+   "words": [
+    {
+     "word": "Et",
+     "start": 22.51,
+     "end": 22.56
+    },
+    {
+     "word": "le",
+     "start": 22.56,
+     "end": 22.68
+    },
+    {
+     "word": "lien",
+     "start": 22.68,
+     "end": 22.86
+    },
+    {
+     "word": "va",
+     "start": 22.86,
+     "end": 23.12
+    },
+    {
+     "word": "dans",
+     "start": 23.12,
+     "end": 23.28
+    },
+    {
+     "word": "les",
+     "start": 23.28,
+     "end": 23.46
+    },
+    {
+     "word": "deux",
+     "start": 23.46,
+     "end": 23.7
+    },
+    {
+     "word": "directions",
+     "start": 23.7,
+     "end": 24.12
+    }
+   ]
+  },
+  {
+   "text": "La dépression abîme le sommeil, mais un mauvais sommeil qui dure est aussi associé à plus de dépressions ensuite.",
+   "start": 24.52,
+   "end": 30.4,
+   "words": [
+    {
+     "word": "La",
+     "start": 24.52,
+     "end": 24.6
+    },
+    {
+     "word": "dépression",
+     "start": 24.6,
+     "end": 25.06
+    },
+    {
+     "word": "abîme",
+     "start": 25.06,
+     "end": 25.54
+    },
+    {
+     "word": "le",
+     "start": 25.54,
+     "end": 25.64
+    },
+    {
+     "word": "sommeil",
+     "start": 25.64,
+     "end": 26.06
+    },
+    {
+     "word": "mais",
+     "start": 26.06,
+     "end": 26.44
+    },
+    {
+     "word": "un",
+     "start": 26.44,
+     "end": 26.62
+    },
+    {
+     "word": "mauvais",
+     "start": 26.62,
+     "end": 26.84
+    },
+    {
+     "word": "sommeil",
+     "start": 26.84,
+     "end": 27.16
+    },
+    {
+     "word": "qui",
+     "start": 27.16,
+     "end": 27.34
+    },
+    {
+     "word": "dure",
+     "start": 27.34,
+     "end": 27.62
+    },
+    {
+     "word": "est",
+     "start": 27.62,
+     "end": 27.84
+    },
+    {
+     "word": "aussi",
+     "start": 27.84,
+     "end": 28.12
+    },
+    {
+     "word": "associé",
+     "start": 28.12,
+     "end": 28.7
+    },
+    {
+     "word": "à",
+     "start": 28.7,
+     "end": 29.2
+    },
+    {
+     "word": "plus",
+     "start": 29.2,
+     "end": 29.42
+    },
+    {
+     "word": "de",
+     "start": 29.42,
+     "end": 29.56
+    },
+    {
+     "word": "dépressions",
+     "start": 29.56,
+     "end": 30.0
+    },
+    {
+     "word": "ensuite",
+     "start": 30.0,
+     "end": 30.4
+    }
+   ]
+  },
+  {
+   "text": "En suivant des gens pendant des années, on trouve un risque à peu près doublé chez ceux qui souffrent d'insomnie.",
+   "start": 31.13,
+   "end": 36.54,
+   "words": [
+    {
+     "word": "En",
+     "start": 31.13,
+     "end": 31.2
+    },
+    {
+     "word": "suivant",
+     "start": 31.2,
+     "end": 31.52
+    },
+    {
+     "word": "des",
+     "start": 31.52,
+     "end": 31.68
+    },
+    {
+     "word": "gens",
+     "start": 31.68,
+     "end": 31.9
+    },
+    {
+     "word": "pendant",
+     "start": 32.38,
+     "end": 32.52
+    },
+    {
+     "word": "des",
+     "start": 32.52,
+     "end": 32.74
+    },
+    {
+     "word": "années",
+     "start": 32.74,
+     "end": 32.98
+    },
+    {
+     "word": "on",
+     "start": 33.11,
+     "end": 33.22
+    },
+    {
+     "word": "trouve",
+     "start": 33.22,
+     "end": 33.44
+    },
+    {
+     "word": "un",
+     "start": 33.44,
+     "end": 33.6
+    },
+    {
+     "word": "risque",
+     "start": 33.6,
+     "end": 33.9
+    },
+    {
+     "word": "à",
+     "start": 33.9,
+     "end": 34.2
+    },
+    {
+     "word": "peu",
+     "start": 34.2,
+     "end": 34.32
+    },
+    {
+     "word": "près",
+     "start": 34.32,
+     "end": 34.46
+    },
+    {
+     "word": "doublé",
+     "start": 34.46,
+     "end": 34.97
+    },
+    {
+     "word": "chez",
+     "start": 34.97,
+     "end": 35.24
+    },
+    {
+     "word": "ceux",
+     "start": 35.24,
+     "end": 35.5
+    },
+    {
+     "word": "qui",
+     "start": 35.5,
+     "end": 35.68
+    },
+    {
+     "word": "souffrent",
+     "start": 35.68,
+     "end": 36.04
+    },
+    {
+     "word": "d'insomnie",
+     "start": 36.04,
+     "end": 36.54
+    }
+   ]
+  },
+  {
+   "text": "Un sommeil qui se dégrade pendant des semaines, ça mérite donc d'être pris au sérieux.",
+   "start": 37.2,
+   "end": 42.38,
+   "words": [
+    {
+     "word": "Un",
+     "start": 37.2,
+     "end": 37.54
+    },
+    {
+     "word": "sommeil",
+     "start": 37.54,
+     "end": 37.79
+    },
+    {
+     "word": "qui",
+     "start": 37.79,
+     "end": 37.94
+    },
+    {
+     "word": "se",
+     "start": 37.94,
+     "end": 38.11
+    },
+    {
+     "word": "dégrade",
+     "start": 38.11,
+     "end": 38.58
+    },
+    {
+     "word": "pendant",
+     "start": 38.58,
+     "end": 38.88
+    },
+    {
+     "word": "des",
+     "start": 38.88,
+     "end": 39.14
+    },
+    {
+     "word": "semaines",
+     "start": 39.14,
+     "end": 39.58
+    },
+    {
+     "word": "ça",
+     "start": 40.0,
+     "end": 40.15
+    },
+    {
+     "word": "mérite",
+     "start": 40.15,
+     "end": 40.64
+    },
+    {
+     "word": "donc",
+     "start": 40.64,
+     "end": 40.96
+    },
+    {
+     "word": "d'être",
+     "start": 40.96,
+     "end": 41.38
+    },
+    {
+     "word": "pris",
+     "start": 41.38,
+     "end": 41.74
+    },
+    {
+     "word": "au",
+     "start": 41.74,
+     "end": 42.02
+    },
+    {
+     "word": "sérieux",
+     "start": 42.02,
+     "end": 42.38
+    }
+   ]
+  },
+  {
+   "text": "La fatigue, maintenant.",
+   "start": 43.46,
+   "end": 44.72,
+   "words": [
+    {
+     "word": "La",
+     "start": 43.46,
+     "end": 43.7
+    },
+    {
+     "word": "fatigue",
+     "start": 43.7,
+     "end": 44.14
+    },
+    {
+     "word": "maintenant",
+     "start": 44.14,
+     "end": 44.72
+    }
+   ]
+  },
+  {
+   "text": "Elle est particulière, parce que le repos ne la répare pas.",
+   "start": 45.11,
+   "end": 47.98,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 45.11,
+     "end": 45.5
+    },
+    {
+     "word": "est",
+     "start": 45.5,
+     "end": 45.62
+    },
+    {
+     "word": "particulière",
+     "start": 45.62,
+     "end": 46.3
+    },
+    {
+     "word": "parce",
+     "start": 46.3,
+     "end": 46.68
+    },
+    {
+     "word": "que",
+     "start": 46.68,
+     "end": 46.8
+    },
+    {
+     "word": "le",
+     "start": 46.8,
+     "end": 46.9
+    },
+    {
+     "word": "repos",
+     "start": 46.9,
+     "end": 47.2
+    },
+    {
+     "word": "ne",
+     "start": 47.2,
+     "end": 47.32
+    },
+    {
+     "word": "la",
+     "start": 47.32,
+     "end": 47.44
+    },
+    {
+     "word": "répare",
+     "start": 47.44,
+     "end": 47.8
+    },
+    {
+     "word": "pas",
+     "start": 47.8,
+     "end": 47.98
+    }
+   ]
+  },
+  {
+   "text": "Après une randonnée, tu dors, et ça va mieux.",
+   "start": 48.61,
+   "end": 50.8,
+   "words": [
+    {
+     "word": "Après",
+     "start": 48.61,
+     "end": 48.84
+    },
+    {
+     "word": "une",
+     "start": 48.84,
+     "end": 49.04
+    },
+    {
+     "word": "randonnée",
+     "start": 49.04,
+     "end": 49.5
+    },
+    {
+     "word": "tu",
+     "start": 49.74,
+     "end": 49.82
+    },
+    {
+     "word": "dors",
+     "start": 49.82,
+     "end": 50.12
+    },
+    {
+     "word": "et",
+     "start": 50.12,
+     "end": 50.38
+    },
+    {
+     "word": "ça",
+     "start": 50.38,
+     "end": 50.5
+    },
+    {
+     "word": "va",
+     "start": 50.5,
+     "end": 50.62
+    },
+    {
+     "word": "mieux",
+     "start": 50.62,
+     "end": 50.8
+    }
+   ]
+  },
+  {
+   "text": "Là, tu dors, et rien ne change.",
+   "start": 51.34,
+   "end": 53.0,
+   "words": [
+    {
+     "word": "Là",
+     "start": 51.34,
+     "end": 51.5
+    },
+    {
+     "word": "tu",
+     "start": 51.66,
+     "end": 51.74
+    },
+    {
+     "word": "dors",
+     "start": 51.74,
+     "end": 52.14
+    },
+    {
+     "word": "et",
+     "start": 52.14,
+     "end": 52.38
+    },
+    {
+     "word": "rien",
+     "start": 52.38,
+     "end": 52.6
+    },
+    {
+     "word": "ne",
+     "start": 52.6,
+     "end": 52.72
+    },
+    {
+     "word": "change",
+     "start": 52.72,
+     "end": 53.0
+    }
+   ]
+  },
+  {
+   "text": "C'est pour ça que le conseil « repose-toi » tombe souvent à côté.",
+   "start": 53.63,
+   "end": 56.54,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 53.63,
+     "end": 53.76
+    },
+    {
+     "word": "pour",
+     "start": 53.76,
+     "end": 53.88
+    },
+    {
+     "word": "ça",
+     "start": 53.88,
+     "end": 53.92
+    },
+    {
+     "word": "que",
+     "start": 53.92,
+     "end": 54.06
+    },
+    {
+     "word": "le",
+     "start": 54.06,
+     "end": 54.18
+    },
+    {
+     "word": "conseil",
+     "start": 54.18,
+     "end": 54.52
+    },
+    {
+     "word": "repose-toi",
+     "start": 54.72,
+     "end": 55.32
+    },
+    {
+     "word": "tombe",
+     "start": 55.54,
+     "end": 55.92
+    },
+    {
+     "word": "souvent",
+     "start": 55.92,
+     "end": 56.2
+    },
+    {
+     "word": "à",
+     "start": 56.2,
+     "end": 56.34
+    },
+    {
+     "word": "côté",
+     "start": 56.34,
+     "end": 56.54
+    }
+   ]
+  },
+  {
+   "text": "Et puis, le ralentissement.",
+   "start": 57.72,
+   "end": 59.24,
+   "words": [
+    {
+     "word": "Et",
+     "start": 57.72,
+     "end": 58.12
+    },
+    {
+     "word": "puis",
+     "start": 58.12,
+     "end": 58.28
+    },
+    {
+     "word": "le",
+     "start": 58.44,
+     "end": 58.68
+    },
+    {
+     "word": "ralentissement",
+     "start": 58.68,
+     "end": 59.24
+    }
+   ]
+  },
+  {
+   "text": "Chez certaines personnes, il se voit : elles marchent plus lentement, parlent plus lentement, mettent du temps à répondre.",
+   "start": 59.63,
+   "end": 65.66,
+   "words": [
+    {
+     "word": "Chez",
+     "start": 59.63,
+     "end": 59.76
+    },
+    {
+     "word": "certaines",
+     "start": 59.76,
+     "end": 60.04
+    },
+    {
+     "word": "personnes",
+     "start": 60.04,
+     "end": 60.48
+    },
+    {
+     "word": "il",
+     "start": 60.62,
+     "end": 60.8
+    },
+    {
+     "word": "se",
+     "start": 60.8,
+     "end": 60.98
+    },
+    {
+     "word": "voit",
+     "start": 60.98,
+     "end": 61.2
+    },
+    {
+     "word": "elles",
+     "start": 61.73,
+     "end": 61.82
+    },
+    {
+     "word": "marchent",
+     "start": 61.82,
+     "end": 62.2
+    },
+    {
+     "word": "plus",
+     "start": 62.2,
+     "end": 62.32
+    },
+    {
+     "word": "lentement",
+     "start": 62.32,
+     "end": 62.72
+    },
+    {
+     "word": "parlent",
+     "start": 63.47,
+     "end": 63.7
+    },
+    {
+     "word": "plus",
+     "start": 63.7,
+     "end": 63.9
+    },
+    {
+     "word": "lentement",
+     "start": 63.9,
+     "end": 64.44
+    },
+    {
+     "word": "mettent",
+     "start": 64.73,
+     "end": 64.95
+    },
+    {
+     "word": "du",
+     "start": 64.95,
+     "end": 65.09
+    },
+    {
+     "word": "temps",
+     "start": 65.09,
+     "end": 65.26
+    },
+    {
+     "word": "à",
+     "start": 65.26,
+     "end": 65.36
+    },
+    {
+     "word": "répondre",
+     "start": 65.36,
+     "end": 65.66
+    }
+   ]
+  },
+  {
+   "text": "Chez d'autres, c'est l'inverse, elles n'arrivent pas à rester en place.",
+   "start": 66.04,
+   "end": 69.5,
+   "words": [
+    {
+     "word": "Chez",
+     "start": 66.04,
+     "end": 66.23
+    },
+    {
+     "word": "d'autres",
+     "start": 66.23,
+     "end": 66.5
+    },
+    {
+     "word": "c'est",
+     "start": 67.16,
+     "end": 67.31
+    },
+    {
+     "word": "l'inverse",
+     "start": 67.31,
+     "end": 67.76
+    },
+    {
+     "word": "elles",
+     "start": 68.08,
+     "end": 68.18
+    },
+    {
+     "word": "n'arrivent",
+     "start": 68.18,
+     "end": 68.5
+    },
+    {
+     "word": "pas",
+     "start": 68.5,
+     "end": 68.7
+    },
+    {
+     "word": "à",
+     "start": 68.7,
+     "end": 68.88
+    },
+    {
+     "word": "rester",
+     "start": 68.88,
+     "end": 69.09
+    },
+    {
+     "word": "en",
+     "start": 69.09,
+     "end": 69.22
+    },
+    {
+     "word": "place",
+     "start": 69.22,
+     "end": 69.5
+    }
+   ]
+  },
+  {
+   "text": "Beaucoup de gens consultent d'abord pour ça.",
+   "start": 70.15,
+   "end": 71.72,
+   "words": [
+    {
+     "word": "Beaucoup",
+     "start": 70.15,
+     "end": 70.34
+    },
+    {
+     "word": "de",
+     "start": 70.34,
+     "end": 70.48
+    },
+    {
+     "word": "gens",
+     "start": 70.48,
+     "end": 70.59
+    },
+    {
+     "word": "consultent",
+     "start": 70.59,
+     "end": 71.08
+    },
+    {
+     "word": "d'abord",
+     "start": 71.08,
+     "end": 71.36
+    },
+    {
+     "word": "pour",
+     "start": 71.36,
+     "end": 71.54
+    },
+    {
+     "word": "ça",
+     "start": 71.54,
+     "end": 71.72
+    }
+   ]
+  },
+  {
+   "text": "Pour la fatigue, pour le sommeil.",
+   "start": 72.31,
+   "end": 73.72,
+   "words": [
+    {
+     "word": "Pour",
+     "start": 72.31,
+     "end": 72.36
+    },
+    {
+     "word": "la",
+     "start": 72.36,
+     "end": 72.45
+    },
+    {
+     "word": "fatigue",
+     "start": 72.45,
+     "end": 72.86
+    },
+    {
+     "word": "pour",
+     "start": 73.19,
+     "end": 73.26
+    },
+    {
+     "word": "le",
+     "start": 73.26,
+     "end": 73.36
+    },
+    {
+     "word": "sommeil",
+     "start": 73.36,
+     "end": 73.72
+    }
+   ]
+  },
+  {
+   "text": "Et ils ont raison d'en parler au médecin, qui peut aussi vérifier qu'il n'y a pas une autre cause, comme un problème de thyroïde.",
+   "start": 74.33,
+   "end": 79.8,
+   "words": [
+    {
+     "word": "Et",
+     "start": 74.33,
+     "end": 74.4
+    },
+    {
+     "word": "ils",
+     "start": 74.4,
+     "end": 74.56
+    },
+    {
+     "word": "ont",
+     "start": 74.56,
+     "end": 74.64
+    },
+    {
+     "word": "raison",
+     "start": 74.64,
+     "end": 74.9
+    },
+    {
+     "word": "d'en",
+     "start": 74.9,
+     "end": 75.06
+    },
+    {
+     "word": "parler",
+     "start": 75.06,
+     "end": 75.26
+    },
+    {
+     "word": "au",
+     "start": 75.26,
+     "end": 75.34
+    },
+    {
+     "word": "médecin",
+     "start": 75.34,
+     "end": 75.64
+    },
+    {
+     "word": "qui",
+     "start": 75.64,
+     "end": 75.81
+    },
+    {
+     "word": "peut",
+     "start": 75.81,
+     "end": 76.0
+    },
+    {
+     "word": "aussi",
+     "start": 76.0,
+     "end": 76.28
+    },
+    {
+     "word": "vérifier",
+     "start": 76.28,
+     "end": 76.7
+    },
+    {
+     "word": "qu'il",
+     "start": 76.7,
+     "end": 76.9
+    },
+    {
+     "word": "n'y",
+     "start": 76.9,
+     "end": 77.04
+    },
+    {
+     "word": "a",
+     "start": 77.04,
+     "end": 77.08
+    },
+    {
+     "word": "pas",
+     "start": 77.08,
+     "end": 77.22
+    },
+    {
+     "word": "une",
+     "start": 77.22,
+     "end": 77.44
+    },
+    {
+     "word": "autre",
+     "start": 77.44,
+     "end": 77.59
+    },
+    {
+     "word": "cause",
+     "start": 77.59,
+     "end": 78.04
+    },
+    {
+     "word": "comme",
+     "start": 78.04,
+     "end": 78.68
+    },
+    {
+     "word": "un",
+     "start": 78.68,
+     "end": 78.86
+    },
+    {
+     "word": "problème",
+     "start": 78.86,
+     "end": 79.14
+    },
+    {
+     "word": "de",
+     "start": 79.14,
+     "end": 79.3
+    },
+    {
+     "word": "thyroïde",
+     "start": 79.3,
+     "end": 79.8
+    }
+   ]
+  },
+  {
+   "text": "Il reste une partie plus difficile à repérer, parce qu'elle change l'outil avec lequel on se regarde : la pensée.",
+   "start": 81.06,
+   "end": 88.4,
+   "words": [
+    {
+     "word": "Il",
+     "start": 81.06,
+     "end": 81.38
+    },
+    {
+     "word": "reste",
+     "start": 81.38,
+     "end": 81.68
+    },
+    {
+     "word": "une",
+     "start": 81.68,
+     "end": 81.92
+    },
+    {
+     "word": "partie",
+     "start": 81.92,
+     "end": 82.18
+    },
+    {
+     "word": "plus",
+     "start": 82.18,
+     "end": 82.5
+    },
+    {
+     "word": "difficile",
+     "start": 82.5,
+     "end": 82.9
+    },
+    {
+     "word": "à",
+     "start": 82.9,
+     "end": 83.04
+    },
+    {
+     "word": "repérer",
+     "start": 83.04,
+     "end": 83.44
+    },
+    {
+     "word": "parce",
+     "start": 83.44,
+     "end": 84.04
+    },
+    {
+     "word": "qu'elle",
+     "start": 84.04,
+     "end": 84.36
+    },
+    {
+     "word": "change",
+     "start": 84.36,
+     "end": 84.76
+    },
+    {
+     "word": "l'outil",
+     "start": 84.76,
+     "end": 85.38
+    },
+    {
+     "word": "avec",
+     "start": 85.38,
+     "end": 86.06
+    },
+    {
+     "word": "lequel",
+     "start": 86.06,
+     "end": 86.44
+    },
+    {
+     "word": "on",
+     "start": 86.44,
+     "end": 86.64
+    },
+    {
+     "word": "se",
+     "start": 86.64,
+     "end": 86.86
+    },
+    {
+     "word": "regarde",
+     "start": 86.86,
+     "end": 87.5
+    },
+    {
+     "word": "la",
+     "start": 87.93,
+     "end": 88.02
+    },
+    {
+     "word": "pensée",
+     "start": 88.02,
+     "end": 88.4
+    }
+   ]
+  }
+ ]
+}

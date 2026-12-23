@@ -1,0 +1,2270 @@
+{
+ "duration": 144.682,
+ "sentences": [
+  {
+   "text": "Reprenons notre cercle.",
+   "start": 0.06,
+   "end": 1.14,
+   "words": [
+    {
+     "word": "Reprenons",
+     "start": 0.06,
+     "end": 0.42
+    },
+    {
+     "word": "notre",
+     "start": 0.42,
+     "end": 0.66
+    },
+    {
+     "word": "cercle",
+     "start": 0.66,
+     "end": 1.14
+    }
+   ]
+  },
+  {
+   "text": "Chaque traitement essaie de l'ouvrir quelque part.",
+   "start": 1.8,
+   "end": 4.68,
+   "words": [
+    {
+     "word": "Chaque",
+     "start": 1.8,
+     "end": 2.36
+    },
+    {
+     "word": "traitement",
+     "start": 2.36,
+     "end": 2.92
+    },
+    {
+     "word": "essaie",
+     "start": 2.92,
+     "end": 3.48
+    },
+    {
+     "word": "de",
+     "start": 3.48,
+     "end": 3.68
+    },
+    {
+     "word": "l'ouvrir",
+     "start": 3.68,
+     "end": 4.08
+    },
+    {
+     "word": "quelque",
+     "start": 4.08,
+     "end": 4.32
+    },
+    {
+     "word": "part",
+     "start": 4.32,
+     "end": 4.68
+    }
+   ]
+  },
+  {
+   "text": "La psychothérapie, d'abord.",
+   "start": 5.15,
+   "end": 6.24,
+   "words": [
+    {
+     "word": "La",
+     "start": 5.15,
+     "end": 5.22
+    },
+    {
+     "word": "psychothérapie",
+     "start": 5.22,
+     "end": 5.92
+    },
+    {
+     "word": "d'abord",
+     "start": 5.92,
+     "end": 6.24
+    }
+   ]
+  },
+  {
+   "text": "Il en existe plusieurs formes.",
+   "start": 6.84,
+   "end": 8.04,
+   "words": [
+    {
+     "word": "Il",
+     "start": 6.84,
+     "end": 6.92
+    },
+    {
+     "word": "en",
+     "start": 6.92,
+     "end": 7.02
+    },
+    {
+     "word": "existe",
+     "start": 7.02,
+     "end": 7.34
+    },
+    {
+     "word": "plusieurs",
+     "start": 7.34,
+     "end": 7.7
+    },
+    {
+     "word": "formes",
+     "start": 7.7,
+     "end": 8.04
+    }
+   ]
+  },
+  {
+   "text": "Les thérapies cognitives et comportementales, par exemple, travaillent sur les pensées et les habitudes.",
+   "start": 8.61,
+   "end": 13.04,
+   "words": [
+    {
+     "word": "Les",
+     "start": 8.61,
+     "end": 8.74
+    },
+    {
+     "word": "thérapies",
+     "start": 8.74,
+     "end": 9.16
+    },
+    {
+     "word": "cognitives",
+     "start": 9.16,
+     "end": 9.53
+    },
+    {
+     "word": "et",
+     "start": 9.53,
+     "end": 9.64
+    },
+    {
+     "word": "comportementales",
+     "start": 9.64,
+     "end": 10.38
+    },
+    {
+     "word": "par",
+     "start": 10.46,
+     "end": 10.56
+    },
+    {
+     "word": "exemple",
+     "start": 10.56,
+     "end": 10.96
+    },
+    {
+     "word": "travaillent",
+     "start": 11.19,
+     "end": 11.52
+    },
+    {
+     "word": "sur",
+     "start": 11.52,
+     "end": 11.64
+    },
+    {
+     "word": "les",
+     "start": 11.64,
+     "end": 11.78
+    },
+    {
+     "word": "pensées",
+     "start": 11.78,
+     "end": 12.16
+    },
+    {
+     "word": "et",
+     "start": 12.16,
+     "end": 12.38
+    },
+    {
+     "word": "les",
+     "start": 12.38,
+     "end": 12.56
+    },
+    {
+     "word": "habitudes",
+     "start": 12.56,
+     "end": 13.04
+    }
+   ]
+  },
+  {
+   "text": "Souviens-toi du « je suis nul » qui paraît évident.",
+   "start": 13.59,
+   "end": 16.6,
+   "words": [
+    {
+     "word": "Souviens-toi",
+     "start": 13.59,
+     "end": 14.1
+    },
+    {
+     "word": "du",
+     "start": 14.1,
+     "end": 14.4
+    },
+    {
+     "word": "je",
+     "start": 14.64,
+     "end": 14.72
+    },
+    {
+     "word": "suis",
+     "start": 14.72,
+     "end": 14.94
+    },
+    {
+     "word": "nul",
+     "start": 14.94,
+     "end": 15.14
+    },
+    {
+     "word": "qui",
+     "start": 15.65,
+     "end": 15.74
+    },
+    {
+     "word": "paraît",
+     "start": 15.74,
+     "end": 16.04
+    },
+    {
+     "word": "évident",
+     "start": 16.04,
+     "end": 16.6
+    }
+   ]
+  },
+  {
+   "text": "On apprend à le remarquer, puis à le vérifier, au lieu de le croire sur parole.",
+   "start": 17.41,
+   "end": 21.36,
+   "words": [
+    {
+     "word": "On",
+     "start": 17.41,
+     "end": 17.5
+    },
+    {
+     "word": "apprend",
+     "start": 17.5,
+     "end": 17.88
+    },
+    {
+     "word": "à",
+     "start": 17.88,
+     "end": 18.07
+    },
+    {
+     "word": "le",
+     "start": 18.07,
+     "end": 18.18
+    },
+    {
+     "word": "remarquer",
+     "start": 18.18,
+     "end": 18.66
+    },
+    {
+     "word": "puis",
+     "start": 18.84,
+     "end": 19.04
+    },
+    {
+     "word": "à",
+     "start": 19.04,
+     "end": 19.26
+    },
+    {
+     "word": "le",
+     "start": 19.26,
+     "end": 19.39
+    },
+    {
+     "word": "vérifier",
+     "start": 19.39,
+     "end": 19.94
+    },
+    {
+     "word": "au",
+     "start": 19.94,
+     "end": 20.32
+    },
+    {
+     "word": "lieu",
+     "start": 20.32,
+     "end": 20.44
+    },
+    {
+     "word": "de",
+     "start": 20.44,
+     "end": 20.56
+    },
+    {
+     "word": "le",
+     "start": 20.56,
+     "end": 20.66
+    },
+    {
+     "word": "croire",
+     "start": 20.66,
+     "end": 20.88
+    },
+    {
+     "word": "sur",
+     "start": 20.88,
+     "end": 21.06
+    },
+    {
+     "word": "parole",
+     "start": 21.06,
+     "end": 21.36
+    }
+   ]
+  },
+  {
+   "text": "Une autre approche s'attaque directement à la balance.",
+   "start": 22.69,
+   "end": 24.86,
+   "words": [
+    {
+     "word": "Une",
+     "start": 22.69,
+     "end": 22.88
+    },
+    {
+     "word": "autre",
+     "start": 22.88,
+     "end": 23.04
+    },
+    {
+     "word": "approche",
+     "start": 23.04,
+     "end": 23.38
+    },
+    {
+     "word": "s'attaque",
+     "start": 23.38,
+     "end": 23.8
+    },
+    {
+     "word": "directement",
+     "start": 23.8,
+     "end": 24.24
+    },
+    {
+     "word": "à",
+     "start": 24.24,
+     "end": 24.38
+    },
+    {
+     "word": "la",
+     "start": 24.38,
+     "end": 24.46
+    },
+    {
+     "word": "balance",
+     "start": 24.46,
+     "end": 24.86
+    }
+   ]
+  },
+  {
+   "text": "Elle s'appelle l'activation comportementale.",
+   "start": 25.25,
+   "end": 27.0,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 25.25,
+     "end": 25.34
+    },
+    {
+     "word": "s'appelle",
+     "start": 25.34,
+     "end": 25.68
+    },
+    {
+     "word": "l'activation",
+     "start": 25.68,
+     "end": 26.22
+    },
+    {
+     "word": "comportementale",
+     "start": 26.22,
+     "end": 27.0
+    }
+   ]
+  },
+  {
+   "text": "Son idée va contre l'intuition.",
+   "start": 27.33,
+   "end": 29.02,
+   "words": [
+    {
+     "word": "Son",
+     "start": 27.33,
+     "end": 27.68
+    },
+    {
+     "word": "idée",
+     "start": 27.68,
+     "end": 27.96
+    },
+    {
+     "word": "va",
+     "start": 27.96,
+     "end": 28.14
+    },
+    {
+     "word": "contre",
+     "start": 28.14,
+     "end": 28.48
+    },
+    {
+     "word": "l'intuition",
+     "start": 28.48,
+     "end": 29.02
+    }
+   ]
+  },
+  {
+   "text": "D'habitude, on attend d'avoir envie pour agir, mais dans la dépression, l'envie peut se faire attendre très longtemps.",
+   "start": 29.71,
+   "end": 35.82,
+   "words": [
+    {
+     "word": "D'habitude",
+     "start": 29.71,
+     "end": 30.06
+    },
+    {
+     "word": "on",
+     "start": 30.46,
+     "end": 30.58
+    },
+    {
+     "word": "attend",
+     "start": 30.58,
+     "end": 30.9
+    },
+    {
+     "word": "d'avoir",
+     "start": 30.9,
+     "end": 31.68
+    },
+    {
+     "word": "envie",
+     "start": 31.68,
+     "end": 32.02
+    },
+    {
+     "word": "pour",
+     "start": 32.02,
+     "end": 32.22
+    },
+    {
+     "word": "agir",
+     "start": 32.22,
+     "end": 32.58
+    },
+    {
+     "word": "mais",
+     "start": 33.01,
+     "end": 33.06
+    },
+    {
+     "word": "dans",
+     "start": 33.06,
+     "end": 33.15
+    },
+    {
+     "word": "la",
+     "start": 33.15,
+     "end": 33.28
+    },
+    {
+     "word": "dépression",
+     "start": 33.28,
+     "end": 33.7
+    },
+    {
+     "word": "l'envie",
+     "start": 33.94,
+     "end": 34.22
+    },
+    {
+     "word": "peut",
+     "start": 34.22,
+     "end": 34.5
+    },
+    {
+     "word": "se",
+     "start": 34.5,
+     "end": 34.65
+    },
+    {
+     "word": "faire",
+     "start": 34.65,
+     "end": 34.9
+    },
+    {
+     "word": "attendre",
+     "start": 34.9,
+     "end": 35.32
+    },
+    {
+     "word": "très",
+     "start": 35.32,
+     "end": 35.54
+    },
+    {
+     "word": "longtemps",
+     "start": 35.54,
+     "end": 35.82
+    }
+   ]
+  },
+  {
+   "text": "Alors on commence par l'action, en tout petit, et on laisse à l'envie le temps de revenir.",
+   "start": 36.39,
+   "end": 40.94,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 36.39,
+     "end": 36.58
+    },
+    {
+     "word": "on",
+     "start": 36.6,
+     "end": 36.76
+    },
+    {
+     "word": "commence",
+     "start": 36.76,
+     "end": 37.02
+    },
+    {
+     "word": "par",
+     "start": 37.02,
+     "end": 37.2
+    },
+    {
+     "word": "l'action",
+     "start": 37.2,
+     "end": 37.58
+    },
+    {
+     "word": "en",
+     "start": 38.12,
+     "end": 38.22
+    },
+    {
+     "word": "tout",
+     "start": 38.22,
+     "end": 38.36
+    },
+    {
+     "word": "petit",
+     "start": 38.36,
+     "end": 38.7
+    },
+    {
+     "word": "et",
+     "start": 38.94,
+     "end": 39.26
+    },
+    {
+     "word": "on",
+     "start": 39.26,
+     "end": 39.36
+    },
+    {
+     "word": "laisse",
+     "start": 39.36,
+     "end": 39.64
+    },
+    {
+     "word": "à",
+     "start": 39.64,
+     "end": 39.84
+    },
+    {
+     "word": "l'envie",
+     "start": 39.84,
+     "end": 40.1
+    },
+    {
+     "word": "le",
+     "start": 40.1,
+     "end": 40.29
+    },
+    {
+     "word": "temps",
+     "start": 40.29,
+     "end": 40.46
+    },
+    {
+     "word": "de",
+     "start": 40.46,
+     "end": 40.58
+    },
+    {
+     "word": "revenir",
+     "start": 40.58,
+     "end": 40.94
+    }
+   ]
+  },
+  {
+   "text": "Et quand je dis petit, c'est vraiment petit.",
+   "start": 41.8,
+   "end": 44.2,
+   "words": [
+    {
+     "word": "Et",
+     "start": 41.8,
+     "end": 42.24
+    },
+    {
+     "word": "quand",
+     "start": 42.24,
+     "end": 42.38
+    },
+    {
+     "word": "je",
+     "start": 42.38,
+     "end": 42.5
+    },
+    {
+     "word": "dis",
+     "start": 42.5,
+     "end": 42.66
+    },
+    {
+     "word": "petit",
+     "start": 42.66,
+     "end": 43.04
+    },
+    {
+     "word": "c'est",
+     "start": 43.3,
+     "end": 43.5
+    },
+    {
+     "word": "vraiment",
+     "start": 43.5,
+     "end": 43.74
+    },
+    {
+     "word": "petit",
+     "start": 43.74,
+     "end": 44.2
+    }
+   ]
+  },
+  {
+   "text": "Pas reprendre le sport.",
+   "start": 44.68,
+   "end": 45.74,
+   "words": [
+    {
+     "word": "Pas",
+     "start": 44.68,
+     "end": 44.78
+    },
+    {
+     "word": "reprendre",
+     "start": 44.78,
+     "end": 45.22
+    },
+    {
+     "word": "le",
+     "start": 45.22,
+     "end": 45.46
+    },
+    {
+     "word": "sport",
+     "start": 45.46,
+     "end": 45.74
+    }
+   ]
+  },
+  {
+   "text": "Plutôt mettre ses chaussures, et faire le tour du pâté de maisons.",
+   "start": 46.21,
+   "end": 49.04,
+   "words": [
+    {
+     "word": "Plutôt",
+     "start": 46.21,
+     "end": 46.4
+    },
+    {
+     "word": "mettre",
+     "start": 46.4,
+     "end": 47.0
+    },
+    {
+     "word": "ses",
+     "start": 47.0,
+     "end": 47.24
+    },
+    {
+     "word": "chaussures",
+     "start": 47.24,
+     "end": 47.78
+    },
+    {
+     "word": "et",
+     "start": 47.78,
+     "end": 47.94
+    },
+    {
+     "word": "faire",
+     "start": 47.94,
+     "end": 48.1
+    },
+    {
+     "word": "le",
+     "start": 48.1,
+     "end": 48.24
+    },
+    {
+     "word": "tour",
+     "start": 48.24,
+     "end": 48.38
+    },
+    {
+     "word": "du",
+     "start": 48.38,
+     "end": 48.52
+    },
+    {
+     "word": "pâté",
+     "start": 48.52,
+     "end": 48.72
+    },
+    {
+     "word": "de",
+     "start": 48.72,
+     "end": 48.82
+    },
+    {
+     "word": "maisons",
+     "start": 48.82,
+     "end": 49.04
+    }
+   ]
+  },
+  {
+   "text": "Le mieux est de le choisir avec un professionnel, qui aide à trouver la bonne taille.",
+   "start": 49.66,
+   "end": 53.82,
+   "words": [
+    {
+     "word": "Le",
+     "start": 49.66,
+     "end": 49.76
+    },
+    {
+     "word": "mieux",
+     "start": 49.76,
+     "end": 49.96
+    },
+    {
+     "word": "est",
+     "start": 49.96,
+     "end": 50.2
+    },
+    {
+     "word": "de",
+     "start": 50.2,
+     "end": 50.32
+    },
+    {
+     "word": "le",
+     "start": 50.32,
+     "end": 50.48
+    },
+    {
+     "word": "choisir",
+     "start": 50.48,
+     "end": 51.0
+    },
+    {
+     "word": "avec",
+     "start": 51.0,
+     "end": 51.32
+    },
+    {
+     "word": "un",
+     "start": 51.32,
+     "end": 51.46
+    },
+    {
+     "word": "professionnel",
+     "start": 51.46,
+     "end": 52.18
+    },
+    {
+     "word": "qui",
+     "start": 52.18,
+     "end": 52.46
+    },
+    {
+     "word": "aide",
+     "start": 52.46,
+     "end": 52.72
+    },
+    {
+     "word": "à",
+     "start": 52.72,
+     "end": 52.82
+    },
+    {
+     "word": "trouver",
+     "start": 52.82,
+     "end": 53.12
+    },
+    {
+     "word": "la",
+     "start": 53.12,
+     "end": 53.36
+    },
+    {
+     "word": "bonne",
+     "start": 53.36,
+     "end": 53.54
+    },
+    {
+     "word": "taille",
+     "start": 53.54,
+     "end": 53.82
+    }
+   ]
+  },
+  {
+   "text": "Les études n'ont pas trouvé de différence d'efficacité entre cette méthode et les thérapies cognitives et comportementales.",
+   "start": 54.55,
+   "end": 60.5,
+   "words": [
+    {
+     "word": "Les",
+     "start": 54.55,
+     "end": 54.66
+    },
+    {
+     "word": "études",
+     "start": 54.66,
+     "end": 54.88
+    },
+    {
+     "word": "n'ont",
+     "start": 54.88,
+     "end": 55.0
+    },
+    {
+     "word": "pas",
+     "start": 55.0,
+     "end": 55.12
+    },
+    {
+     "word": "trouvé",
+     "start": 55.12,
+     "end": 55.44
+    },
+    {
+     "word": "de",
+     "start": 55.44,
+     "end": 55.62
+    },
+    {
+     "word": "différence",
+     "start": 55.62,
+     "end": 56.06
+    },
+    {
+     "word": "d'efficacité",
+     "start": 56.06,
+     "end": 56.9
+    },
+    {
+     "word": "entre",
+     "start": 56.9,
+     "end": 57.22
+    },
+    {
+     "word": "cette",
+     "start": 57.28,
+     "end": 57.62
+    },
+    {
+     "word": "méthode",
+     "start": 57.65,
+     "end": 58.06
+    },
+    {
+     "word": "et",
+     "start": 58.06,
+     "end": 58.24
+    },
+    {
+     "word": "les",
+     "start": 58.24,
+     "end": 58.4
+    },
+    {
+     "word": "thérapies",
+     "start": 58.4,
+     "end": 58.84
+    },
+    {
+     "word": "cognitives",
+     "start": 58.84,
+     "end": 59.5
+    },
+    {
+     "word": "et",
+     "start": 59.5,
+     "end": 59.72
+    },
+    {
+     "word": "comportementales",
+     "start": 59.72,
+     "end": 60.5
+    }
+   ]
+  },
+  {
+   "text": "Les antidépresseurs, ensuite.",
+   "start": 61.24,
+   "end": 62.58,
+   "words": [
+    {
+     "word": "Les",
+     "start": 61.24,
+     "end": 61.32
+    },
+    {
+     "word": "antidépresseurs",
+     "start": 61.32,
+     "end": 62.08
+    },
+    {
+     "word": "ensuite",
+     "start": 62.28,
+     "end": 62.58
+    }
+   ]
+  },
+  {
+   "text": "Une très grande analyse, publiée en 2018, a comparé vingt et un médicaments.",
+   "start": 63.05,
+   "end": 66.72,
+   "words": [
+    {
+     "word": "Une",
+     "start": 63.05,
+     "end": 63.3
+    },
+    {
+     "word": "très",
+     "start": 63.3,
+     "end": 63.44
+    },
+    {
+     "word": "grande",
+     "start": 63.44,
+     "end": 63.64
+    },
+    {
+     "word": "analyse",
+     "start": 63.64,
+     "end": 64.04
+    },
+    {
+     "word": "publiée",
+     "start": 64.04,
+     "end": 64.44
+    },
+    {
+     "word": "en",
+     "start": 64.44,
+     "end": 64.52
+    },
+    {
+     "word": "2018",
+     "start": 64.52,
+     "end": 65.08
+    },
+    {
+     "word": "a",
+     "start": 65.08,
+     "end": 65.28
+    },
+    {
+     "word": "comparé",
+     "start": 65.28,
+     "end": 65.72
+    },
+    {
+     "word": "vingt",
+     "start": 65.72,
+     "end": 65.84
+    },
+    {
+     "word": "et",
+     "start": 65.84,
+     "end": 65.97
+    },
+    {
+     "word": "un",
+     "start": 65.97,
+     "end": 66.09
+    },
+    {
+     "word": "médicaments",
+     "start": 66.09,
+     "end": 66.72
+    }
+   ]
+  },
+  {
+   "text": "Tous faisaient mieux que le placebo, avec un bénéfice en moyenne modeste.",
+   "start": 67.34,
+   "end": 71.4,
+   "words": [
+    {
+     "word": "Tous",
+     "start": 67.34,
+     "end": 67.58
+    },
+    {
+     "word": "faisaient",
+     "start": 67.58,
+     "end": 68.09
+    },
+    {
+     "word": "mieux",
+     "start": 68.09,
+     "end": 68.31
+    },
+    {
+     "word": "que",
+     "start": 68.31,
+     "end": 68.56
+    },
+    {
+     "word": "le",
+     "start": 68.56,
+     "end": 68.72
+    },
+    {
+     "word": "placebo",
+     "start": 68.72,
+     "end": 69.08
+    },
+    {
+     "word": "avec",
+     "start": 69.08,
+     "end": 69.48
+    },
+    {
+     "word": "un",
+     "start": 69.48,
+     "end": 69.72
+    },
+    {
+     "word": "bénéfice",
+     "start": 69.72,
+     "end": 70.31
+    },
+    {
+     "word": "en",
+     "start": 70.31,
+     "end": 70.5
+    },
+    {
+     "word": "moyenne",
+     "start": 70.5,
+     "end": 70.84
+    },
+    {
+     "word": "modeste",
+     "start": 70.84,
+     "end": 71.4
+    }
+   ]
+  },
+  {
+   "text": "En moyenne : certains sont très aidés, d'autres peu, et il faut parfois en essayer plusieurs.",
+   "start": 72.07,
+   "end": 78.18,
+   "words": [
+    {
+     "word": "En",
+     "start": 72.07,
+     "end": 72.14
+    },
+    {
+     "word": "moyenne",
+     "start": 72.14,
+     "end": 72.6
+    },
+    {
+     "word": "certains",
+     "start": 73.16,
+     "end": 73.42
+    },
+    {
+     "word": "sont",
+     "start": 73.42,
+     "end": 73.73
+    },
+    {
+     "word": "très",
+     "start": 73.73,
+     "end": 74.04
+    },
+    {
+     "word": "aidés",
+     "start": 74.04,
+     "end": 74.46
+    },
+    {
+     "word": "d'autres",
+     "start": 74.95,
+     "end": 75.22
+    },
+    {
+     "word": "peu",
+     "start": 75.22,
+     "end": 75.56
+    },
+    {
+     "word": "et",
+     "start": 76.21,
+     "end": 76.26
+    },
+    {
+     "word": "il",
+     "start": 76.26,
+     "end": 76.4
+    },
+    {
+     "word": "faut",
+     "start": 76.4,
+     "end": 76.56
+    },
+    {
+     "word": "parfois",
+     "start": 76.56,
+     "end": 76.98
+    },
+    {
+     "word": "en",
+     "start": 76.98,
+     "end": 77.42
+    },
+    {
+     "word": "essayer",
+     "start": 77.42,
+     "end": 77.78
+    },
+    {
+     "word": "plusieurs",
+     "start": 77.78,
+     "end": 78.18
+    }
+   ]
+  },
+  {
+   "text": "Ils sont surtout recommandés quand la dépression est modérée ou sévère.",
+   "start": 78.84,
+   "end": 82.22,
+   "words": [
+    {
+     "word": "Ils",
+     "start": 78.84,
+     "end": 78.94
+    },
+    {
+     "word": "sont",
+     "start": 78.94,
+     "end": 79.14
+    },
+    {
+     "word": "surtout",
+     "start": 79.14,
+     "end": 79.45
+    },
+    {
+     "word": "recommandés",
+     "start": 79.45,
+     "end": 80.09
+    },
+    {
+     "word": "quand",
+     "start": 80.09,
+     "end": 80.28
+    },
+    {
+     "word": "la",
+     "start": 80.28,
+     "end": 80.44
+    },
+    {
+     "word": "dépression",
+     "start": 80.44,
+     "end": 80.9
+    },
+    {
+     "word": "est",
+     "start": 80.9,
+     "end": 81.14
+    },
+    {
+     "word": "modérée",
+     "start": 81.14,
+     "end": 81.59
+    },
+    {
+     "word": "ou",
+     "start": 81.59,
+     "end": 81.84
+    },
+    {
+     "word": "sévère",
+     "start": 81.84,
+     "end": 82.22
+    }
+   ]
+  },
+  {
+   "text": "Trois choses à savoir.",
+   "start": 83.18,
+   "end": 84.1,
+   "words": [
+    {
+     "word": "Trois",
+     "start": 83.18,
+     "end": 83.48
+    },
+    {
+     "word": "choses",
+     "start": 83.48,
+     "end": 83.66
+    },
+    {
+     "word": "à",
+     "start": 83.66,
+     "end": 83.76
+    },
+    {
+     "word": "savoir",
+     "start": 83.76,
+     "end": 84.1
+    }
+   ]
+  },
+  {
+   "text": "Ils mettent en général plusieurs semaines à agir.",
+   "start": 84.43,
+   "end": 86.56,
+   "words": [
+    {
+     "word": "Ils",
+     "start": 84.43,
+     "end": 84.82
+    },
+    {
+     "word": "mettent",
+     "start": 84.82,
+     "end": 85.06
+    },
+    {
+     "word": "en",
+     "start": 85.06,
+     "end": 85.14
+    },
+    {
+     "word": "général",
+     "start": 85.14,
+     "end": 85.42
+    },
+    {
+     "word": "plusieurs",
+     "start": 85.42,
+     "end": 85.74
+    },
+    {
+     "word": "semaines",
+     "start": 85.74,
+     "end": 86.1
+    },
+    {
+     "word": "à",
+     "start": 86.1,
+     "end": 86.22
+    },
+    {
+     "word": "agir",
+     "start": 86.22,
+     "end": 86.56
+    }
+   ]
+  },
+  {
+   "text": "On les poursuit souvent six mois à un an après être allé mieux, pour éviter la rechute.",
+   "start": 86.56,
+   "end": 92.06,
+   "words": [
+    {
+     "word": "On",
+     "start": 86.56,
+     "end": 87.12
+    },
+    {
+     "word": "les",
+     "start": 87.12,
+     "end": 87.24
+    },
+    {
+     "word": "poursuit",
+     "start": 87.24,
+     "end": 87.62
+    },
+    {
+     "word": "souvent",
+     "start": 87.62,
+     "end": 87.98
+    },
+    {
+     "word": "six",
+     "start": 87.98,
+     "end": 88.28
+    },
+    {
+     "word": "mois",
+     "start": 88.28,
+     "end": 88.56
+    },
+    {
+     "word": "à",
+     "start": 88.56,
+     "end": 88.78
+    },
+    {
+     "word": "un",
+     "start": 88.78,
+     "end": 89.0
+    },
+    {
+     "word": "an",
+     "start": 89.0,
+     "end": 89.22
+    },
+    {
+     "word": "après",
+     "start": 89.22,
+     "end": 89.66
+    },
+    {
+     "word": "être",
+     "start": 89.66,
+     "end": 90.14
+    },
+    {
+     "word": "allé",
+     "start": 90.14,
+     "end": 90.58
+    },
+    {
+     "word": "mieux",
+     "start": 90.58,
+     "end": 90.8
+    },
+    {
+     "word": "pour",
+     "start": 90.8,
+     "end": 91.22
+    },
+    {
+     "word": "éviter",
+     "start": 91.22,
+     "end": 91.54
+    },
+    {
+     "word": "la",
+     "start": 91.54,
+     "end": 91.66
+    },
+    {
+     "word": "rechute",
+     "start": 91.66,
+     "end": 92.06
+    }
+   ]
+  },
+  {
+   "text": "Et on ne les arrête pas seul, ni d'un coup.",
+   "start": 92.07,
+   "end": 94.62,
+   "words": [
+    {
+     "word": "Et",
+     "start": 92.07,
+     "end": 92.68
+    },
+    {
+     "word": "on",
+     "start": 92.68,
+     "end": 92.8
+    },
+    {
+     "word": "ne",
+     "start": 92.8,
+     "end": 92.92
+    },
+    {
+     "word": "les",
+     "start": 92.92,
+     "end": 93.06
+    },
+    {
+     "word": "arrête",
+     "start": 93.06,
+     "end": 93.32
+    },
+    {
+     "word": "pas",
+     "start": 93.32,
+     "end": 93.46
+    },
+    {
+     "word": "seul",
+     "start": 93.46,
+     "end": 93.78
+    },
+    {
+     "word": "ni",
+     "start": 93.78,
+     "end": 94.24
+    },
+    {
+     "word": "d'un",
+     "start": 94.24,
+     "end": 94.46
+    },
+    {
+     "word": "coup",
+     "start": 94.46,
+     "end": 94.62
+    }
+   ]
+  },
+  {
+   "text": "Ça se fait progressivement, avec le médecin.",
+   "start": 95.18,
+   "end": 97.04,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 95.18,
+     "end": 95.24
+    },
+    {
+     "word": "se",
+     "start": 95.24,
+     "end": 95.4
+    },
+    {
+     "word": "fait",
+     "start": 95.4,
+     "end": 95.52
+    },
+    {
+     "word": "progressivement",
+     "start": 95.52,
+     "end": 96.22
+    },
+    {
+     "word": "avec",
+     "start": 96.22,
+     "end": 96.58
+    },
+    {
+     "word": "le",
+     "start": 96.58,
+     "end": 96.74
+    },
+    {
+     "word": "médecin",
+     "start": 96.74,
+     "end": 97.04
+    }
+   ]
+  },
+  {
+   "text": "L'activité physique, enfin.",
+   "start": 98.13,
+   "end": 99.66,
+   "words": [
+    {
+     "word": "L'activité",
+     "start": 98.13,
+     "end": 98.58
+    },
+    {
+     "word": "physique",
+     "start": 98.58,
+     "end": 99.06
+    },
+    {
+     "word": "enfin",
+     "start": 99.44,
+     "end": 99.66
+    }
+   ]
+  },
+  {
+   "text": "La marche, le yoga, la musculation montrent des effets intéressants, même si la qualité des études reste à améliorer.",
+   "start": 100.32,
+   "end": 105.92,
+   "words": [
+    {
+     "word": "La",
+     "start": 100.32,
+     "end": 100.4
+    },
+    {
+     "word": "marche",
+     "start": 100.4,
+     "end": 100.7
+    },
+    {
+     "word": "le",
+     "start": 100.78,
+     "end": 100.86
+    },
+    {
+     "word": "yoga",
+     "start": 100.86,
+     "end": 101.1
+    },
+    {
+     "word": "la",
+     "start": 101.18,
+     "end": 101.26
+    },
+    {
+     "word": "musculation",
+     "start": 101.26,
+     "end": 101.86
+    },
+    {
+     "word": "montrent",
+     "start": 101.86,
+     "end": 102.38
+    },
+    {
+     "word": "des",
+     "start": 102.38,
+     "end": 102.58
+    },
+    {
+     "word": "effets",
+     "start": 102.58,
+     "end": 102.84
+    },
+    {
+     "word": "intéressants",
+     "start": 102.84,
+     "end": 103.54
+    },
+    {
+     "word": "même",
+     "start": 103.54,
+     "end": 103.92
+    },
+    {
+     "word": "si",
+     "start": 103.92,
+     "end": 104.06
+    },
+    {
+     "word": "la",
+     "start": 104.06,
+     "end": 104.18
+    },
+    {
+     "word": "qualité",
+     "start": 104.18,
+     "end": 104.52
+    },
+    {
+     "word": "des",
+     "start": 104.52,
+     "end": 104.76
+    },
+    {
+     "word": "études",
+     "start": 104.76,
+     "end": 105.1
+    },
+    {
+     "word": "reste",
+     "start": 105.1,
+     "end": 105.4
+    },
+    {
+     "word": "à",
+     "start": 105.4,
+     "end": 105.66
+    },
+    {
+     "word": "améliorer",
+     "start": 105.66,
+     "end": 105.92
+    }
+   ]
+  },
+  {
+   "text": "C'est un vrai soutien.",
+   "start": 106.51,
+   "end": 107.66,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 106.51,
+     "end": 106.68
+    },
+    {
+     "word": "un",
+     "start": 106.68,
+     "end": 106.8
+    },
+    {
+     "word": "vrai",
+     "start": 106.8,
+     "end": 107.02
+    },
+    {
+     "word": "soutien",
+     "start": 107.02,
+     "end": 107.66
+    }
+   ]
+  },
+  {
+   "text": "Mais entendre « va courir » quand se lever est déjà difficile, ça n'aide personne.",
+   "start": 108.24,
+   "end": 112.24,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 108.24,
+     "end": 108.36
+    },
+    {
+     "word": "entendre",
+     "start": 108.36,
+     "end": 108.96
+    },
+    {
+     "word": "va",
+     "start": 108.96,
+     "end": 109.18
+    },
+    {
+     "word": "courir",
+     "start": 109.18,
+     "end": 109.7
+    },
+    {
+     "word": "quand",
+     "start": 109.7,
+     "end": 110.06
+    },
+    {
+     "word": "se",
+     "start": 110.06,
+     "end": 110.3
+    },
+    {
+     "word": "lever",
+     "start": 110.3,
+     "end": 110.56
+    },
+    {
+     "word": "est",
+     "start": 110.56,
+     "end": 110.76
+    },
+    {
+     "word": "déjà",
+     "start": 110.76,
+     "end": 110.96
+    },
+    {
+     "word": "difficile",
+     "start": 110.96,
+     "end": 111.4
+    },
+    {
+     "word": "ça",
+     "start": 111.64,
+     "end": 111.68
+    },
+    {
+     "word": "n'aide",
+     "start": 111.68,
+     "end": 111.84
+    },
+    {
+     "word": "personne",
+     "start": 111.84,
+     "end": 112.24
+    }
+   ]
+  },
+  {
+   "text": "Alors ça s'adapte, et ça ne remplace pas les soins quand ils sont nécessaires.",
+   "start": 112.88,
+   "end": 116.56,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 112.88,
+     "end": 113.06
+    },
+    {
+     "word": "ça",
+     "start": 113.06,
+     "end": 113.24
+    },
+    {
+     "word": "s'adapte",
+     "start": 113.24,
+     "end": 113.74
+    },
+    {
+     "word": "et",
+     "start": 113.74,
+     "end": 113.92
+    },
+    {
+     "word": "ça",
+     "start": 113.92,
+     "end": 114.02
+    },
+    {
+     "word": "ne",
+     "start": 114.02,
+     "end": 114.14
+    },
+    {
+     "word": "remplace",
+     "start": 114.14,
+     "end": 114.5
+    },
+    {
+     "word": "pas",
+     "start": 114.5,
+     "end": 114.64
+    },
+    {
+     "word": "les",
+     "start": 114.64,
+     "end": 114.8
+    },
+    {
+     "word": "soins",
+     "start": 114.8,
+     "end": 115.12
+    },
+    {
+     "word": "quand",
+     "start": 115.12,
+     "end": 115.38
+    },
+    {
+     "word": "ils",
+     "start": 115.38,
+     "end": 115.52
+    },
+    {
+     "word": "sont",
+     "start": 115.52,
+     "end": 115.88
+    },
+    {
+     "word": "nécessaires",
+     "start": 115.88,
+     "end": 116.56
+    }
+   ]
+  },
+  {
+   "text": "Est-ce qu'on guérit ?",
+   "start": 117.96,
+   "end": 118.58,
+   "words": [
+    {
+     "word": "Est-ce",
+     "start": 117.96,
+     "end": 118.14
+    },
+    {
+     "word": "qu'on",
+     "start": 118.14,
+     "end": 118.26
+    },
+    {
+     "word": "guérit",
+     "start": 118.26,
+     "end": 118.58
+    }
+   ]
+  },
+  {
+   "text": "Beaucoup de gens vont mieux, oui.",
+   "start": 119.27,
+   "end": 120.94,
+   "words": [
+    {
+     "word": "Beaucoup",
+     "start": 119.27,
+     "end": 119.5
+    },
+    {
+     "word": "de",
+     "start": 119.5,
+     "end": 119.64
+    },
+    {
+     "word": "gens",
+     "start": 119.64,
+     "end": 119.8
+    },
+    {
+     "word": "vont",
+     "start": 119.8,
+     "end": 120.0
+    },
+    {
+     "word": "mieux",
+     "start": 120.0,
+     "end": 120.28
+    },
+    {
+     "word": "oui",
+     "start": 120.81,
+     "end": 120.94
+    }
+   ]
+  },
+  {
+   "text": "Mais l'amélioration est rarement une ligne droite.",
+   "start": 121.5,
+   "end": 123.28,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 121.5,
+     "end": 121.56
+    },
+    {
+     "word": "l'amélioration",
+     "start": 121.56,
+     "end": 122.24
+    },
+    {
+     "word": "est",
+     "start": 122.24,
+     "end": 122.42
+    },
+    {
+     "word": "rarement",
+     "start": 122.42,
+     "end": 122.74
+    },
+    {
+     "word": "une",
+     "start": 122.74,
+     "end": 122.88
+    },
+    {
+     "word": "ligne",
+     "start": 122.88,
+     "end": 123.04
+    },
+    {
+     "word": "droite",
+     "start": 123.04,
+     "end": 123.28
+    }
+   ]
+  },
+  {
+   "text": "Il y a de bonnes semaines, puis une mauvaise, et une mauvaise semaine n'efface pas le chemin parcouru.",
+   "start": 123.54,
+   "end": 130.16,
+   "words": [
+    {
+     "word": "Il",
+     "start": 123.54,
+     "end": 123.68
+    },
+    {
+     "word": "y",
+     "start": 123.68,
+     "end": 123.8
+    },
+    {
+     "word": "a",
+     "start": 123.8,
+     "end": 123.94
+    },
+    {
+     "word": "de",
+     "start": 123.94,
+     "end": 125.02
+    },
+    {
+     "word": "bonnes",
+     "start": 125.02,
+     "end": 125.3
+    },
+    {
+     "word": "semaines",
+     "start": 125.3,
+     "end": 125.68
+    },
+    {
+     "word": "puis",
+     "start": 125.84,
+     "end": 126.04
+    },
+    {
+     "word": "une",
+     "start": 126.04,
+     "end": 126.42
+    },
+    {
+     "word": "mauvaise",
+     "start": 126.42,
+     "end": 126.92
+    },
+    {
+     "word": "et",
+     "start": 127.3,
+     "end": 127.36
+    },
+    {
+     "word": "une",
+     "start": 127.36,
+     "end": 127.5
+    },
+    {
+     "word": "mauvaise",
+     "start": 127.5,
+     "end": 127.84
+    },
+    {
+     "word": "semaine",
+     "start": 127.84,
+     "end": 128.3
+    },
+    {
+     "word": "n'efface",
+     "start": 128.3,
+     "end": 128.84
+    },
+    {
+     "word": "pas",
+     "start": 128.84,
+     "end": 129.18
+    },
+    {
+     "word": "le",
+     "start": 129.18,
+     "end": 129.46
+    },
+    {
+     "word": "chemin",
+     "start": 129.46,
+     "end": 129.69
+    },
+    {
+     "word": "parcouru",
+     "start": 129.69,
+     "end": 130.16
+    }
+   ]
+  },
+  {
+   "text": "Il faut aussi savoir que la dépression peut revenir.",
+   "start": 131.04,
+   "end": 133.26,
+   "words": [
+    {
+     "word": "Il",
+     "start": 131.04,
+     "end": 131.13
+    },
+    {
+     "word": "faut",
+     "start": 131.13,
+     "end": 131.28
+    },
+    {
+     "word": "aussi",
+     "start": 131.28,
+     "end": 131.62
+    },
+    {
+     "word": "savoir",
+     "start": 131.62,
+     "end": 131.96
+    },
+    {
+     "word": "que",
+     "start": 131.96,
+     "end": 132.13
+    },
+    {
+     "word": "la",
+     "start": 132.13,
+     "end": 132.26
+    },
+    {
+     "word": "dépression",
+     "start": 132.26,
+     "end": 132.68
+    },
+    {
+     "word": "peut",
+     "start": 132.68,
+     "end": 132.91
+    },
+    {
+     "word": "revenir",
+     "start": 132.91,
+     "end": 133.26
+    }
+   ]
+  },
+  {
+   "text": "Après un premier épisode, on estime que c'est le cas pour environ une personne sur deux.",
+   "start": 133.71,
+   "end": 137.66,
+   "words": [
+    {
+     "word": "Après",
+     "start": 133.71,
+     "end": 133.88
+    },
+    {
+     "word": "un",
+     "start": 133.88,
+     "end": 134.02
+    },
+    {
+     "word": "premier",
+     "start": 134.02,
+     "end": 134.26
+    },
+    {
+     "word": "épisode",
+     "start": 134.26,
+     "end": 134.66
+    },
+    {
+     "word": "on",
+     "start": 134.97,
+     "end": 135.04
+    },
+    {
+     "word": "estime",
+     "start": 135.04,
+     "end": 135.32
+    },
+    {
+     "word": "que",
+     "start": 135.32,
+     "end": 135.44
+    },
+    {
+     "word": "c'est",
+     "start": 135.44,
+     "end": 135.62
+    },
+    {
+     "word": "le",
+     "start": 135.62,
+     "end": 135.74
+    },
+    {
+     "word": "cas",
+     "start": 135.74,
+     "end": 135.96
+    },
+    {
+     "word": "pour",
+     "start": 135.96,
+     "end": 136.26
+    },
+    {
+     "word": "environ",
+     "start": 136.26,
+     "end": 136.66
+    },
+    {
+     "word": "une",
+     "start": 136.66,
+     "end": 137.0
+    },
+    {
+     "word": "personne",
+     "start": 137.0,
+     "end": 137.3
+    },
+    {
+     "word": "sur",
+     "start": 137.3,
+     "end": 137.52
+    },
+    {
+     "word": "deux",
+     "start": 137.52,
+     "end": 137.66
+    }
+   ]
+  },
+  {
+   "text": "Le savoir, ça sert à quelque chose.",
+   "start": 138.31,
+   "end": 140.06,
+   "words": [
+    {
+     "word": "Le",
+     "start": 138.31,
+     "end": 138.4
+    },
+    {
+     "word": "savoir",
+     "start": 138.4,
+     "end": 138.82
+    },
+    {
+     "word": "ça",
+     "start": 138.86,
+     "end": 139.22
+    },
+    {
+     "word": "sert",
+     "start": 139.22,
+     "end": 139.46
+    },
+    {
+     "word": "à",
+     "start": 139.46,
+     "end": 139.56
+    },
+    {
+     "word": "quelque",
+     "start": 139.56,
+     "end": 139.76
+    },
+    {
+     "word": "chose",
+     "start": 139.76,
+     "end": 140.06
+    }
+   ]
+  },
+  {
+   "text": "Quand on connaît ses premiers signes, on peut demander de l'aide plus tôt.",
+   "start": 140.06,
+   "end": 144.54,
+   "words": [
+    {
+     "word": "Quand",
+     "start": 140.06,
+     "end": 140.58
+    },
+    {
+     "word": "on",
+     "start": 140.58,
+     "end": 140.72
+    },
+    {
+     "word": "connaît",
+     "start": 140.72,
+     "end": 141.06
+    },
+    {
+     "word": "ses",
+     "start": 141.06,
+     "end": 141.24
+    },
+    {
+     "word": "premiers",
+     "start": 141.24,
+     "end": 141.68
+    },
+    {
+     "word": "signes",
+     "start": 141.68,
+     "end": 142.18
+    },
+    {
+     "word": "on",
+     "start": 142.33,
+     "end": 142.76
+    },
+    {
+     "word": "peut",
+     "start": 142.76,
+     "end": 143.0
+    },
+    {
+     "word": "demander",
+     "start": 143.0,
+     "end": 143.6
+    },
+    {
+     "word": "de",
+     "start": 143.6,
+     "end": 143.84
+    },
+    {
+     "word": "l'aide",
+     "start": 143.84,
+     "end": 144.08
+    },
+    {
+     "word": "plus",
+     "start": 144.08,
+     "end": 144.44
+    },
+    {
+     "word": "tôt",
+     "start": 144.44,
+     "end": 144.54
+    }
+   ]
+  }
+ ]
+}

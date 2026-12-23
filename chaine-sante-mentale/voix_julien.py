@@ -57,7 +57,7 @@ def caler(wav16, texte):
             else: W.append([w.strip(), z.start, z.end])
     W = [w for w in W if norm(w[0])]
     db = energie(wav16, 16000); D = len(wav16) / 16000
-    mots = [(k, re.sub(r"[.,?!…:;«»]", "", w)) for k, s in enumerate(texte) for w in s.split() if norm(w)]
+    mots = [(k, w.strip(".,?!…:;«»")) for k, s in enumerate(texte) for w in s.split() if norm(w)]
     A, B = [norm(w) for _, w in mots], [norm(w[0]) for w in W]
     T = [None] * len(mots)
     for tag, i0, i1, j0, j1 in difflib.SequenceMatcher(None, A, B, autojunk=False).get_opcodes():

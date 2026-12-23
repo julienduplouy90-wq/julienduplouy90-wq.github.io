@@ -329,8 +329,8 @@
    "À ce stade, on pourrait se dire que c'est bien une question de volonté.",
    "Mais il y a un deuxième résultat.",
    "Les chercheurs ont compté combien de tâches étaient menées jusqu'au bout.",
-   "Dans le groupe sans dépression, 99,5 %.",
-   "Dans le groupe en dépression, 99,4 %.",
+   "Dans le groupe sans dépression, 99,5%.",
+   "Dans le groupe en dépression, 99,4%.",
    "Aucune différence.",
    "Une fois la tâche commencée, elles la terminent, comme tout le monde.",
    "La différence se joue donc avant l'action, au moment de choisir.",
@@ -631,7 +631,7 @@
    "Tu évites un effort.",
    "Mais en annulant, tu perds aussi ce que la sortie pouvait t'apporter.",
    "Une conversation, un peu de lumière, un fou rire.",
-   "La semaine contient un peu moins de bonnes choses.",
+   "Ta semaine contient un peu moins de bonnes choses.",
    "Avec moins de bonnes choses, l'humeur baisse.",
    "Avec une humeur plus basse, l'énergie baisse aussi, alors tu annules la sortie suivante.",
    "Et à chaque tour, la culpabilité ajoute son commentaire.",
@@ -813,6 +813,11 @@
    ],
    [
     998,
+    1004.25,
+    0.45
+   ],
+   [
+    1005.42,
     1011.15,
     0.7
    ],
@@ -958,8 +963,8 @@
     0.4
    ],
    [
-    1180.05,
-    1183.2,
+    1183.5,
+    1187.4,
     0
    ]
   ],

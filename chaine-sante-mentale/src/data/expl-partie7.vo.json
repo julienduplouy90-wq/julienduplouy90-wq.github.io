@@ -1,0 +1,1350 @@
+{
+ "duration": 81.6,
+ "sentences": [
+  {
+   "text": "J'ai un toit, un travail, une famille, je n'ai aucune raison d'être en dépression.",
+   "start": 0.07,
+   "end": 4.1,
+   "words": [
+    {
+     "word": "J'ai",
+     "start": 0.07,
+     "end": 0.32
+    },
+    {
+     "word": "un",
+     "start": 0.32,
+     "end": 0.44
+    },
+    {
+     "word": "toit",
+     "start": 0.44,
+     "end": 0.68
+    },
+    {
+     "word": "un",
+     "start": 0.82,
+     "end": 0.94
+    },
+    {
+     "word": "travail",
+     "start": 0.94,
+     "end": 1.28
+    },
+    {
+     "word": "une",
+     "start": 1.56,
+     "end": 1.68
+    },
+    {
+     "word": "famille",
+     "start": 1.68,
+     "end": 2.02
+    },
+    {
+     "word": "je",
+     "start": 2.34,
+     "end": 2.58
+    },
+    {
+     "word": "n'ai",
+     "start": 2.58,
+     "end": 2.78
+    },
+    {
+     "word": "aucune",
+     "start": 2.78,
+     "end": 3.12
+    },
+    {
+     "word": "raison",
+     "start": 3.12,
+     "end": 3.38
+    },
+    {
+     "word": "d'être",
+     "start": 3.38,
+     "end": 3.58
+    },
+    {
+     "word": "en",
+     "start": 3.58,
+     "end": 3.68
+    },
+    {
+     "word": "dépression",
+     "start": 3.68,
+     "end": 4.1
+    }
+   ]
+  },
+  {
+   "text": "Cette phrase suppose qu'il faut une bonne raison.",
+   "start": 4.66,
+   "end": 7.28,
+   "words": [
+    {
+     "word": "Cette",
+     "start": 4.66,
+     "end": 5.12
+    },
+    {
+     "word": "phrase",
+     "start": 5.12,
+     "end": 5.46
+    },
+    {
+     "word": "suppose",
+     "start": 5.46,
+     "end": 5.98
+    },
+    {
+     "word": "qu'il",
+     "start": 5.98,
+     "end": 6.28
+    },
+    {
+     "word": "faut",
+     "start": 6.28,
+     "end": 6.46
+    },
+    {
+     "word": "une",
+     "start": 6.46,
+     "end": 6.74
+    },
+    {
+     "word": "bonne",
+     "start": 6.74,
+     "end": 6.98
+    },
+    {
+     "word": "raison",
+     "start": 6.98,
+     "end": 7.28
+    }
+   ]
+  },
+  {
+   "text": "Or, la dépression n'a presque jamais une cause unique.",
+   "start": 7.79,
+   "end": 10.28,
+   "words": [
+    {
+     "word": "Or",
+     "start": 7.79,
+     "end": 7.94
+    },
+    {
+     "word": "la",
+     "start": 8.02,
+     "end": 8.1
+    },
+    {
+     "word": "dépression",
+     "start": 8.1,
+     "end": 8.5
+    },
+    {
+     "word": "n'a",
+     "start": 8.5,
+     "end": 8.76
+    },
+    {
+     "word": "presque",
+     "start": 8.76,
+     "end": 8.94
+    },
+    {
+     "word": "jamais",
+     "start": 8.94,
+     "end": 9.27
+    },
+    {
+     "word": "une",
+     "start": 9.27,
+     "end": 9.58
+    },
+    {
+     "word": "cause",
+     "start": 9.58,
+     "end": 9.84
+    },
+    {
+     "word": "unique",
+     "start": 9.84,
+     "end": 10.28
+    }
+   ]
+  },
+  {
+   "text": "Il y a une part génétique.",
+   "start": 11.03,
+   "end": 12.4,
+   "words": [
+    {
+     "word": "Il",
+     "start": 11.03,
+     "end": 11.12
+    },
+    {
+     "word": "y",
+     "start": 11.12,
+     "end": 11.24
+    },
+    {
+     "word": "a",
+     "start": 11.24,
+     "end": 11.27
+    },
+    {
+     "word": "une",
+     "start": 11.27,
+     "end": 11.34
+    },
+    {
+     "word": "part",
+     "start": 11.34,
+     "end": 11.56
+    },
+    {
+     "word": "génétique",
+     "start": 11.56,
+     "end": 12.4
+    }
+   ]
+  },
+  {
+   "text": "En comparant les jumeaux, on estime que les gènes expliquent un peu plus d'un tiers des différences de risque entre les gens.",
+   "start": 12.65,
+   "end": 18.94,
+   "words": [
+    {
+     "word": "En",
+     "start": 12.65,
+     "end": 12.74
+    },
+    {
+     "word": "comparant",
+     "start": 12.74,
+     "end": 13.18
+    },
+    {
+     "word": "les",
+     "start": 13.18,
+     "end": 13.34
+    },
+    {
+     "word": "jumeaux",
+     "start": 13.34,
+     "end": 13.68
+    },
+    {
+     "word": "on",
+     "start": 13.8,
+     "end": 13.96
+    },
+    {
+     "word": "estime",
+     "start": 13.96,
+     "end": 14.34
+    },
+    {
+     "word": "que",
+     "start": 14.34,
+     "end": 14.48
+    },
+    {
+     "word": "les",
+     "start": 14.48,
+     "end": 14.64
+    },
+    {
+     "word": "gènes",
+     "start": 14.64,
+     "end": 14.9
+    },
+    {
+     "word": "expliquent",
+     "start": 14.9,
+     "end": 15.52
+    },
+    {
+     "word": "un",
+     "start": 15.65,
+     "end": 15.8
+    },
+    {
+     "word": "peu",
+     "start": 15.8,
+     "end": 15.98
+    },
+    {
+     "word": "plus",
+     "start": 15.98,
+     "end": 16.22
+    },
+    {
+     "word": "d'un",
+     "start": 16.22,
+     "end": 16.64
+    },
+    {
+     "word": "tiers",
+     "start": 16.64,
+     "end": 16.92
+    },
+    {
+     "word": "des",
+     "start": 16.92,
+     "end": 17.3
+    },
+    {
+     "word": "différences",
+     "start": 17.3,
+     "end": 17.88
+    },
+    {
+     "word": "de",
+     "start": 17.88,
+     "end": 18.02
+    },
+    {
+     "word": "risque",
+     "start": 18.02,
+     "end": 18.3
+    },
+    {
+     "word": "entre",
+     "start": 18.3,
+     "end": 18.6
+    },
+    {
+     "word": "les",
+     "start": 18.6,
+     "end": 18.8
+    },
+    {
+     "word": "gens",
+     "start": 18.8,
+     "end": 18.94
+    }
+   ]
+  },
+  {
+   "text": "Attention, ça ne veut pas dire que c'est écrit d'avance.",
+   "start": 19.57,
+   "end": 21.98,
+   "words": [
+    {
+     "word": "Attention",
+     "start": 19.57,
+     "end": 19.88
+    },
+    {
+     "word": "ça",
+     "start": 20.2,
+     "end": 20.28
+    },
+    {
+     "word": "ne",
+     "start": 20.28,
+     "end": 20.36
+    },
+    {
+     "word": "veut",
+     "start": 20.36,
+     "end": 20.46
+    },
+    {
+     "word": "pas",
+     "start": 20.46,
+     "end": 20.6
+    },
+    {
+     "word": "dire",
+     "start": 20.6,
+     "end": 20.76
+    },
+    {
+     "word": "que",
+     "start": 20.76,
+     "end": 20.92
+    },
+    {
+     "word": "c'est",
+     "start": 20.92,
+     "end": 21.18
+    },
+    {
+     "word": "écrit",
+     "start": 21.18,
+     "end": 21.5
+    },
+    {
+     "word": "d'avance",
+     "start": 21.5,
+     "end": 21.98
+    }
+   ]
+  },
+  {
+   "text": "Il n'existe pas un gène de la dépression.",
+   "start": 22.39,
+   "end": 24.34,
+   "words": [
+    {
+     "word": "Il",
+     "start": 22.39,
+     "end": 22.44
+    },
+    {
+     "word": "n'existe",
+     "start": 22.44,
+     "end": 22.8
+    },
+    {
+     "word": "pas",
+     "start": 22.8,
+     "end": 23.02
+    },
+    {
+     "word": "un",
+     "start": 23.02,
+     "end": 23.24
+    },
+    {
+     "word": "gène",
+     "start": 23.24,
+     "end": 23.5
+    },
+    {
+     "word": "de",
+     "start": 23.5,
+     "end": 23.76
+    },
+    {
+     "word": "la",
+     "start": 23.76,
+     "end": 23.88
+    },
+    {
+     "word": "dépression",
+     "start": 23.88,
+     "end": 24.34
+    }
+   ]
+  },
+  {
+   "text": "On hérite d'une vulnérabilité plus ou moins grande, et c'est tout.",
+   "start": 24.97,
+   "end": 28.38,
+   "words": [
+    {
+     "word": "On",
+     "start": 24.97,
+     "end": 25.06
+    },
+    {
+     "word": "hérite",
+     "start": 25.06,
+     "end": 25.46
+    },
+    {
+     "word": "d'une",
+     "start": 25.46,
+     "end": 25.74
+    },
+    {
+     "word": "vulnérabilité",
+     "start": 25.74,
+     "end": 26.68
+    },
+    {
+     "word": "plus",
+     "start": 26.68,
+     "end": 27.02
+    },
+    {
+     "word": "ou",
+     "start": 27.02,
+     "end": 27.16
+    },
+    {
+     "word": "moins",
+     "start": 27.16,
+     "end": 27.3
+    },
+    {
+     "word": "grande",
+     "start": 27.3,
+     "end": 27.64
+    },
+    {
+     "word": "et",
+     "start": 28.04,
+     "end": 28.1
+    },
+    {
+     "word": "c'est",
+     "start": 28.1,
+     "end": 28.26
+    },
+    {
+     "word": "tout",
+     "start": 28.26,
+     "end": 28.38
+    }
+   ]
+  },
+  {
+   "text": "Il y a ce qu'on traverse : un deuil, une séparation, le chômage, un stress qui dure, des violences, une enfance difficile.",
+   "start": 29.3,
+   "end": 36.12,
+   "words": [
+    {
+     "word": "Il",
+     "start": 29.3,
+     "end": 29.36
+    },
+    {
+     "word": "y",
+     "start": 29.36,
+     "end": 29.42
+    },
+    {
+     "word": "a",
+     "start": 29.42,
+     "end": 29.45
+    },
+    {
+     "word": "ce",
+     "start": 29.45,
+     "end": 29.52
+    },
+    {
+     "word": "qu'on",
+     "start": 29.52,
+     "end": 29.64
+    },
+    {
+     "word": "traverse",
+     "start": 29.64,
+     "end": 30.14
+    },
+    {
+     "word": "un",
+     "start": 30.56,
+     "end": 30.64
+    },
+    {
+     "word": "deuil",
+     "start": 30.64,
+     "end": 31.02
+    },
+    {
+     "word": "une",
+     "start": 31.18,
+     "end": 31.3
+    },
+    {
+     "word": "séparation",
+     "start": 31.3,
+     "end": 31.88
+    },
+    {
+     "word": "le",
+     "start": 32.08,
+     "end": 32.2
+    },
+    {
+     "word": "chômage",
+     "start": 32.2,
+     "end": 32.76
+    },
+    {
+     "word": "un",
+     "start": 32.84,
+     "end": 32.96
+    },
+    {
+     "word": "stress",
+     "start": 32.96,
+     "end": 33.29
+    },
+    {
+     "word": "qui",
+     "start": 33.29,
+     "end": 33.54
+    },
+    {
+     "word": "dure",
+     "start": 33.54,
+     "end": 33.84
+    },
+    {
+     "word": "des",
+     "start": 34.45,
+     "end": 34.56
+    },
+    {
+     "word": "violences",
+     "start": 34.56,
+     "end": 35.12
+    },
+    {
+     "word": "une",
+     "start": 35.3,
+     "end": 35.42
+    },
+    {
+     "word": "enfance",
+     "start": 35.42,
+     "end": 35.68
+    },
+    {
+     "word": "difficile",
+     "start": 35.68,
+     "end": 36.12
+    }
+   ]
+  },
+  {
+   "text": "Et il y a l'état du corps : le manque de sommeil, l'alcool, certaines maladies, certains médicaments, et la période après une naissance.",
+   "start": 37.01,
+   "end": 43.88,
+   "words": [
+    {
+     "word": "Et",
+     "start": 37.01,
+     "end": 37.11
+    },
+    {
+     "word": "il",
+     "start": 37.11,
+     "end": 37.22
+    },
+    {
+     "word": "y",
+     "start": 37.22,
+     "end": 37.29
+    },
+    {
+     "word": "a",
+     "start": 37.29,
+     "end": 37.32
+    },
+    {
+     "word": "l'état",
+     "start": 37.32,
+     "end": 37.61
+    },
+    {
+     "word": "du",
+     "start": 37.61,
+     "end": 37.78
+    },
+    {
+     "word": "corps",
+     "start": 37.78,
+     "end": 38.02
+    },
+    {
+     "word": "le",
+     "start": 38.44,
+     "end": 38.5
+    },
+    {
+     "word": "manque",
+     "start": 38.5,
+     "end": 38.64
+    },
+    {
+     "word": "de",
+     "start": 38.64,
+     "end": 38.74
+    },
+    {
+     "word": "sommeil",
+     "start": 38.74,
+     "end": 39.14
+    },
+    {
+     "word": "l'alcool",
+     "start": 39.26,
+     "end": 39.62
+    },
+    {
+     "word": "certaines",
+     "start": 39.84,
+     "end": 40.11
+    },
+    {
+     "word": "maladies",
+     "start": 40.11,
+     "end": 40.66
+    },
+    {
+     "word": "certains",
+     "start": 41.04,
+     "end": 41.32
+    },
+    {
+     "word": "médicaments",
+     "start": 41.32,
+     "end": 42.04
+    },
+    {
+     "word": "et",
+     "start": 42.04,
+     "end": 42.42
+    },
+    {
+     "word": "la",
+     "start": 42.42,
+     "end": 42.68
+    },
+    {
+     "word": "période",
+     "start": 42.68,
+     "end": 43.08
+    },
+    {
+     "word": "après",
+     "start": 43.08,
+     "end": 43.38
+    },
+    {
+     "word": "une",
+     "start": 43.38,
+     "end": 43.5
+    },
+    {
+     "word": "naissance",
+     "start": 43.5,
+     "end": 43.88
+    }
+   ]
+  },
+  {
+   "text": "Tout cela se combine, et le mélange est différent pour chacun.",
+   "start": 44.86,
+   "end": 47.94,
+   "words": [
+    {
+     "word": "Tout",
+     "start": 44.86,
+     "end": 45.0
+    },
+    {
+     "word": "cela",
+     "start": 45.0,
+     "end": 45.24
+    },
+    {
+     "word": "se",
+     "start": 45.24,
+     "end": 45.46
+    },
+    {
+     "word": "combine",
+     "start": 45.46,
+     "end": 45.84
+    },
+    {
+     "word": "et",
+     "start": 45.84,
+     "end": 46.36
+    },
+    {
+     "word": "le",
+     "start": 46.36,
+     "end": 46.48
+    },
+    {
+     "word": "mélange",
+     "start": 46.48,
+     "end": 46.92
+    },
+    {
+     "word": "est",
+     "start": 46.92,
+     "end": 47.14
+    },
+    {
+     "word": "différent",
+     "start": 47.14,
+     "end": 47.54
+    },
+    {
+     "word": "pour",
+     "start": 47.54,
+     "end": 47.76
+    },
+    {
+     "word": "chacun",
+     "start": 47.76,
+     "end": 47.94
+    }
+   ]
+  },
+  {
+   "text": "C'est pour cela que deux personnes peuvent vivre la même épreuve, et qu'une seule tombe malade.",
+   "start": 48.35,
+   "end": 52.04,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 48.35,
+     "end": 48.48
+    },
+    {
+     "word": "pour",
+     "start": 48.48,
+     "end": 48.58
+    },
+    {
+     "word": "cela",
+     "start": 48.58,
+     "end": 48.76
+    },
+    {
+     "word": "que",
+     "start": 48.76,
+     "end": 48.94
+    },
+    {
+     "word": "deux",
+     "start": 48.94,
+     "end": 49.1
+    },
+    {
+     "word": "personnes",
+     "start": 49.1,
+     "end": 49.48
+    },
+    {
+     "word": "peuvent",
+     "start": 49.48,
+     "end": 49.72
+    },
+    {
+     "word": "vivre",
+     "start": 49.72,
+     "end": 50.0
+    },
+    {
+     "word": "la",
+     "start": 50.0,
+     "end": 50.18
+    },
+    {
+     "word": "même",
+     "start": 50.18,
+     "end": 50.42
+    },
+    {
+     "word": "épreuve",
+     "start": 50.42,
+     "end": 50.84
+    },
+    {
+     "word": "et",
+     "start": 50.84,
+     "end": 51.04
+    },
+    {
+     "word": "qu'une",
+     "start": 51.04,
+     "end": 51.28
+    },
+    {
+     "word": "seule",
+     "start": 51.28,
+     "end": 51.5
+    },
+    {
+     "word": "tombe",
+     "start": 51.5,
+     "end": 51.7
+    },
+    {
+     "word": "malade",
+     "start": 51.7,
+     "end": 52.04
+    }
+   ]
+  },
+  {
+   "text": "Et la fameuse sérotonine ?",
+   "start": 53.17,
+   "end": 54.84,
+   "words": [
+    {
+     "word": "Et",
+     "start": 53.17,
+     "end": 53.3
+    },
+    {
+     "word": "la",
+     "start": 53.3,
+     "end": 53.54
+    },
+    {
+     "word": "fameuse",
+     "start": 53.54,
+     "end": 53.9
+    },
+    {
+     "word": "sérotonine",
+     "start": 53.9,
+     "end": 54.84
+    }
+   ]
+  },
+  {
+   "text": "On a longtemps résumé la dépression à un manque de sérotonine dans le cerveau.",
+   "start": 55.59,
+   "end": 58.7,
+   "words": [
+    {
+     "word": "On",
+     "start": 55.59,
+     "end": 55.66
+    },
+    {
+     "word": "a",
+     "start": 55.66,
+     "end": 55.76
+    },
+    {
+     "word": "longtemps",
+     "start": 55.76,
+     "end": 56.0
+    },
+    {
+     "word": "résumé",
+     "start": 56.0,
+     "end": 56.44
+    },
+    {
+     "word": "la",
+     "start": 56.44,
+     "end": 56.56
+    },
+    {
+     "word": "dépression",
+     "start": 56.56,
+     "end": 56.98
+    },
+    {
+     "word": "à",
+     "start": 56.98,
+     "end": 57.12
+    },
+    {
+     "word": "un",
+     "start": 57.12,
+     "end": 57.2
+    },
+    {
+     "word": "manque",
+     "start": 57.2,
+     "end": 57.36
+    },
+    {
+     "word": "de",
+     "start": 57.36,
+     "end": 57.5
+    },
+    {
+     "word": "sérotonine",
+     "start": 57.5,
+     "end": 58.04
+    },
+    {
+     "word": "dans",
+     "start": 58.04,
+     "end": 58.16
+    },
+    {
+     "word": "le",
+     "start": 58.16,
+     "end": 58.28
+    },
+    {
+     "word": "cerveau",
+     "start": 58.28,
+     "end": 58.7
+    }
+   ]
+  },
+  {
+   "text": "Aujourd'hui, cette explication est jugée beaucoup trop simple.",
+   "start": 59.03,
+   "end": 61.42,
+   "words": [
+    {
+     "word": "Aujourd'hui",
+     "start": 59.03,
+     "end": 59.4
+    },
+    {
+     "word": "cette",
+     "start": 59.52,
+     "end": 59.62
+    },
+    {
+     "word": "explication",
+     "start": 59.62,
+     "end": 60.12
+    },
+    {
+     "word": "est",
+     "start": 60.12,
+     "end": 60.3
+    },
+    {
+     "word": "jugée",
+     "start": 60.3,
+     "end": 60.62
+    },
+    {
+     "word": "beaucoup",
+     "start": 60.62,
+     "end": 60.84
+    },
+    {
+     "word": "trop",
+     "start": 60.84,
+     "end": 61.04
+    },
+    {
+     "word": "simple",
+     "start": 61.04,
+     "end": 61.42
+    }
+   ]
+  },
+  {
+   "text": "Et une grande revue d'études parue en 2022 n'a pas trouvé de preuve solide pour la soutenir.",
+   "start": 61.87,
+   "end": 68.38,
+   "words": [
+    {
+     "word": "Et",
+     "start": 61.87,
+     "end": 62.08
+    },
+    {
+     "word": "une",
+     "start": 62.08,
+     "end": 62.76
+    },
+    {
+     "word": "grande",
+     "start": 62.76,
+     "end": 63.06
+    },
+    {
+     "word": "revue",
+     "start": 63.06,
+     "end": 63.62
+    },
+    {
+     "word": "d'études",
+     "start": 63.62,
+     "end": 64.2
+    },
+    {
+     "word": "parue",
+     "start": 64.2,
+     "end": 64.58
+    },
+    {
+     "word": "en",
+     "start": 64.58,
+     "end": 64.76
+    },
+    {
+     "word": "2022",
+     "start": 64.76,
+     "end": 65.36
+    },
+    {
+     "word": "n'a",
+     "start": 65.36,
+     "end": 65.76
+    },
+    {
+     "word": "pas",
+     "start": 65.76,
+     "end": 65.9
+    },
+    {
+     "word": "trouvé",
+     "start": 65.9,
+     "end": 66.28
+    },
+    {
+     "word": "de",
+     "start": 66.28,
+     "end": 66.92
+    },
+    {
+     "word": "preuve",
+     "start": 66.92,
+     "end": 67.27
+    },
+    {
+     "word": "solide",
+     "start": 67.27,
+     "end": 67.62
+    },
+    {
+     "word": "pour",
+     "start": 67.62,
+     "end": 67.86
+    },
+    {
+     "word": "la",
+     "start": 67.86,
+     "end": 67.98
+    },
+    {
+     "word": "soutenir",
+     "start": 67.98,
+     "end": 68.38
+    }
+   ]
+  },
+  {
+   "text": "Mais attention à la conclusion.",
+   "start": 68.79,
+   "end": 70.14,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 68.79,
+     "end": 68.88
+    },
+    {
+     "word": "attention",
+     "start": 68.88,
+     "end": 69.3
+    },
+    {
+     "word": "à",
+     "start": 69.3,
+     "end": 69.62
+    },
+    {
+     "word": "la",
+     "start": 69.62,
+     "end": 69.73
+    },
+    {
+     "word": "conclusion",
+     "start": 69.73,
+     "end": 70.14
+    }
+   ]
+  },
+  {
+   "text": "Ça ne veut pas dire que les antidépresseurs ne servent à rien.",
+   "start": 70.86,
+   "end": 73.16,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 70.86,
+     "end": 70.94
+    },
+    {
+     "word": "ne",
+     "start": 70.94,
+     "end": 71.04
+    },
+    {
+     "word": "veut",
+     "start": 71.04,
+     "end": 71.12
+    },
+    {
+     "word": "pas",
+     "start": 71.12,
+     "end": 71.23
+    },
+    {
+     "word": "dire",
+     "start": 71.23,
+     "end": 71.38
+    },
+    {
+     "word": "que",
+     "start": 71.38,
+     "end": 71.5
+    },
+    {
+     "word": "les",
+     "start": 71.5,
+     "end": 71.66
+    },
+    {
+     "word": "antidépresseurs",
+     "start": 71.66,
+     "end": 72.38
+    },
+    {
+     "word": "ne",
+     "start": 72.38,
+     "end": 72.56
+    },
+    {
+     "word": "servent",
+     "start": 72.56,
+     "end": 72.94
+    },
+    {
+     "word": "à",
+     "start": 72.94,
+     "end": 73.0
+    },
+    {
+     "word": "rien",
+     "start": 73.0,
+     "end": 73.16
+    }
+   ]
+  },
+  {
+   "text": "L'efficacité d'un traitement se vérifie en le testant, même quand on ne comprend pas complètement comment il agit.",
+   "start": 73.66,
+   "end": 78.94,
+   "words": [
+    {
+     "word": "L'efficacité",
+     "start": 73.66,
+     "end": 74.2
+    },
+    {
+     "word": "d'un",
+     "start": 74.2,
+     "end": 74.36
+    },
+    {
+     "word": "traitement",
+     "start": 74.36,
+     "end": 74.66
+    },
+    {
+     "word": "se",
+     "start": 74.66,
+     "end": 74.84
+    },
+    {
+     "word": "vérifie",
+     "start": 74.84,
+     "end": 75.26
+    },
+    {
+     "word": "en",
+     "start": 75.26,
+     "end": 75.42
+    },
+    {
+     "word": "le",
+     "start": 75.42,
+     "end": 75.58
+    },
+    {
+     "word": "testant",
+     "start": 75.58,
+     "end": 76.08
+    },
+    {
+     "word": "même",
+     "start": 76.28,
+     "end": 76.68
+    },
+    {
+     "word": "quand",
+     "start": 76.68,
+     "end": 76.84
+    },
+    {
+     "word": "on",
+     "start": 76.84,
+     "end": 76.98
+    },
+    {
+     "word": "ne",
+     "start": 76.98,
+     "end": 77.09
+    },
+    {
+     "word": "comprend",
+     "start": 77.09,
+     "end": 77.34
+    },
+    {
+     "word": "pas",
+     "start": 77.34,
+     "end": 77.56
+    },
+    {
+     "word": "complètement",
+     "start": 77.56,
+     "end": 78.04
+    },
+    {
+     "word": "comment",
+     "start": 78.04,
+     "end": 78.42
+    },
+    {
+     "word": "il",
+     "start": 78.42,
+     "end": 78.64
+    },
+    {
+     "word": "agit",
+     "start": 78.64,
+     "end": 78.94
+    }
+   ]
+  },
+  {
+   "text": "Et justement, ces tests existent.",
+   "start": 79.41,
+   "end": 81.46,
+   "words": [
+    {
+     "word": "Et",
+     "start": 79.41,
+     "end": 79.48
+    },
+    {
+     "word": "justement",
+     "start": 79.48,
+     "end": 79.84
+    },
+    {
+     "word": "ces",
+     "start": 80.41,
+     "end": 80.54
+    },
+    {
+     "word": "tests",
+     "start": 80.54,
+     "end": 80.81
+    },
+    {
+     "word": "existent",
+     "start": 80.81,
+     "end": 81.46
+    }
+   ]
+  }
+ ]
+}

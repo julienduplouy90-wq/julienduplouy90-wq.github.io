@@ -1,0 +1,1613 @@
+{
+ "duration": 103.35,
+ "sentences": [
+  {
+   "text": "Premier effet, la concentration et la mémoire.",
+   "start": 0.06,
+   "end": 2.82,
+   "words": [
+    {
+     "word": "Premier",
+     "start": 0.06,
+     "end": 0.26
+    },
+    {
+     "word": "effet",
+     "start": 0.26,
+     "end": 0.54
+    },
+    {
+     "word": "la",
+     "start": 1.05,
+     "end": 1.3
+    },
+    {
+     "word": "concentration",
+     "start": 1.3,
+     "end": 1.92
+    },
+    {
+     "word": "et",
+     "start": 1.92,
+     "end": 2.25
+    },
+    {
+     "word": "la",
+     "start": 2.25,
+     "end": 2.4
+    },
+    {
+     "word": "mémoire",
+     "start": 2.4,
+     "end": 2.82
+    }
+   ]
+  },
+  {
+   "text": "Relire trois fois le même paragraphe, oublier un rendez-vous, rester bloqué devant deux paquets de pâtes.",
+   "start": 3.3,
+   "end": 8.64,
+   "words": [
+    {
+     "word": "Relire",
+     "start": 3.3,
+     "end": 3.58
+    },
+    {
+     "word": "trois",
+     "start": 3.58,
+     "end": 3.8
+    },
+    {
+     "word": "fois",
+     "start": 3.8,
+     "end": 3.98
+    },
+    {
+     "word": "le",
+     "start": 3.98,
+     "end": 4.12
+    },
+    {
+     "word": "même",
+     "start": 4.12,
+     "end": 4.28
+    },
+    {
+     "word": "paragraphe",
+     "start": 4.28,
+     "end": 4.94
+    },
+    {
+     "word": "oublier",
+     "start": 5.33,
+     "end": 5.62
+    },
+    {
+     "word": "un",
+     "start": 5.62,
+     "end": 5.76
+    },
+    {
+     "word": "rendez-vous",
+     "start": 5.76,
+     "end": 6.2
+    },
+    {
+     "word": "rester",
+     "start": 6.69,
+     "end": 6.88
+    },
+    {
+     "word": "bloqué",
+     "start": 6.88,
+     "end": 7.28
+    },
+    {
+     "word": "devant",
+     "start": 7.28,
+     "end": 7.64
+    },
+    {
+     "word": "deux",
+     "start": 7.64,
+     "end": 7.86
+    },
+    {
+     "word": "paquets",
+     "start": 7.86,
+     "end": 8.18
+    },
+    {
+     "word": "de",
+     "start": 8.18,
+     "end": 8.3
+    },
+    {
+     "word": "pâtes",
+     "start": 8.3,
+     "end": 8.64
+    }
+   ]
+  },
+  {
+   "text": "Beaucoup de gens se disent alors qu'ils deviennent bêtes.",
+   "start": 9.27,
+   "end": 11.58,
+   "words": [
+    {
+     "word": "Beaucoup",
+     "start": 9.27,
+     "end": 9.5
+    },
+    {
+     "word": "de",
+     "start": 9.5,
+     "end": 9.66
+    },
+    {
+     "word": "gens",
+     "start": 9.66,
+     "end": 9.86
+    },
+    {
+     "word": "se",
+     "start": 9.86,
+     "end": 10.06
+    },
+    {
+     "word": "disent",
+     "start": 10.06,
+     "end": 10.34
+    },
+    {
+     "word": "alors",
+     "start": 10.34,
+     "end": 10.74
+    },
+    {
+     "word": "qu'ils",
+     "start": 10.74,
+     "end": 10.96
+    },
+    {
+     "word": "deviennent",
+     "start": 10.96,
+     "end": 11.26
+    },
+    {
+     "word": "bêtes",
+     "start": 11.26,
+     "end": 11.58
+    }
+   ]
+  },
+  {
+   "text": "En réalité, ces difficultés sont bien connues, et on les mesure dans des tests d'attention et de mémoire, et elles font partie de la maladie.",
+   "start": 12.34,
+   "end": 19.98,
+   "words": [
+    {
+     "word": "En",
+     "start": 12.34,
+     "end": 12.4
+    },
+    {
+     "word": "réalité",
+     "start": 12.4,
+     "end": 12.76
+    },
+    {
+     "word": "ces",
+     "start": 13.06,
+     "end": 13.12
+    },
+    {
+     "word": "difficultés",
+     "start": 13.12,
+     "end": 13.68
+    },
+    {
+     "word": "sont",
+     "start": 13.68,
+     "end": 13.88
+    },
+    {
+     "word": "bien",
+     "start": 13.88,
+     "end": 14.1
+    },
+    {
+     "word": "connues",
+     "start": 14.1,
+     "end": 14.52
+    },
+    {
+     "word": "et",
+     "start": 14.52,
+     "end": 14.8
+    },
+    {
+     "word": "on",
+     "start": 14.8,
+     "end": 14.96
+    },
+    {
+     "word": "les",
+     "start": 14.96,
+     "end": 15.08
+    },
+    {
+     "word": "mesure",
+     "start": 15.08,
+     "end": 15.52
+    },
+    {
+     "word": "dans",
+     "start": 15.52,
+     "end": 16.2
+    },
+    {
+     "word": "des",
+     "start": 16.2,
+     "end": 16.36
+    },
+    {
+     "word": "tests",
+     "start": 16.36,
+     "end": 16.7
+    },
+    {
+     "word": "d'attention",
+     "start": 16.7,
+     "end": 17.39
+    },
+    {
+     "word": "et",
+     "start": 17.39,
+     "end": 17.57
+    },
+    {
+     "word": "de",
+     "start": 17.57,
+     "end": 17.7
+    },
+    {
+     "word": "mémoire",
+     "start": 17.7,
+     "end": 18.12
+    },
+    {
+     "word": "et",
+     "start": 18.12,
+     "end": 18.52
+    },
+    {
+     "word": "elles",
+     "start": 18.52,
+     "end": 18.64
+    },
+    {
+     "word": "font",
+     "start": 18.64,
+     "end": 18.82
+    },
+    {
+     "word": "partie",
+     "start": 18.82,
+     "end": 19.2
+    },
+    {
+     "word": "de",
+     "start": 19.2,
+     "end": 19.36
+    },
+    {
+     "word": "la",
+     "start": 19.36,
+     "end": 19.48
+    },
+    {
+     "word": "maladie",
+     "start": 19.48,
+     "end": 19.98
+    }
+   ]
+  },
+  {
+   "text": "Deuxième effet, plus surprenant : les souvenirs deviennent flous.",
+   "start": 21.07,
+   "end": 24.76,
+   "words": [
+    {
+     "word": "Deuxième",
+     "start": 21.07,
+     "end": 21.42
+    },
+    {
+     "word": "effet",
+     "start": 21.42,
+     "end": 21.66
+    },
+    {
+     "word": "plus",
+     "start": 22.25,
+     "end": 22.36
+    },
+    {
+     "word": "surprenant",
+     "start": 22.36,
+     "end": 22.88
+    },
+    {
+     "word": "les",
+     "start": 23.24,
+     "end": 23.66
+    },
+    {
+     "word": "souvenirs",
+     "start": 23.66,
+     "end": 24.14
+    },
+    {
+     "word": "deviennent",
+     "start": 24.14,
+     "end": 24.44
+    },
+    {
+     "word": "flous",
+     "start": 24.44,
+     "end": 24.76
+    }
+   ]
+  },
+  {
+   "text": "Si je te demande un bon souvenir, tu vas peut-être me répondre :",
+   "start": 25.56,
+   "end": 28.46,
+   "words": [
+    {
+     "word": "Si",
+     "start": 25.56,
+     "end": 25.64
+    },
+    {
+     "word": "je",
+     "start": 25.64,
+     "end": 25.78
+    },
+    {
+     "word": "te",
+     "start": 25.78,
+     "end": 25.92
+    },
+    {
+     "word": "demande",
+     "start": 25.92,
+     "end": 26.18
+    },
+    {
+     "word": "un",
+     "start": 26.18,
+     "end": 26.36
+    },
+    {
+     "word": "bon",
+     "start": 26.36,
+     "end": 26.52
+    },
+    {
+     "word": "souvenir",
+     "start": 26.52,
+     "end": 26.9
+    },
+    {
+     "word": "tu",
+     "start": 27.24,
+     "end": 27.3
+    },
+    {
+     "word": "vas",
+     "start": 27.3,
+     "end": 27.48
+    },
+    {
+     "word": "peut-être",
+     "start": 27.48,
+     "end": 27.9
+    },
+    {
+     "word": "me",
+     "start": 27.9,
+     "end": 28.08
+    },
+    {
+     "word": "répondre",
+     "start": 28.08,
+     "end": 28.46
+    }
+   ]
+  },
+  {
+   "text": "le soir où on s'est perdus en rentrant de chez Karim, et où on a mangé des frites sur le parking.",
+   "start": 28.46,
+   "end": 33.98,
+   "words": [
+    {
+     "word": "le",
+     "start": 28.46,
+     "end": 28.96
+    },
+    {
+     "word": "soir",
+     "start": 28.96,
+     "end": 29.18
+    },
+    {
+     "word": "où",
+     "start": 29.18,
+     "end": 29.48
+    },
+    {
+     "word": "on",
+     "start": 29.48,
+     "end": 29.74
+    },
+    {
+     "word": "s'est",
+     "start": 29.74,
+     "end": 29.94
+    },
+    {
+     "word": "perdus",
+     "start": 29.94,
+     "end": 30.3
+    },
+    {
+     "word": "en",
+     "start": 30.3,
+     "end": 30.76
+    },
+    {
+     "word": "rentrant",
+     "start": 30.76,
+     "end": 31.04
+    },
+    {
+     "word": "de",
+     "start": 31.04,
+     "end": 31.16
+    },
+    {
+     "word": "chez",
+     "start": 31.16,
+     "end": 31.3
+    },
+    {
+     "word": "Karim",
+     "start": 31.3,
+     "end": 31.8
+    },
+    {
+     "word": "et",
+     "start": 31.8,
+     "end": 32.38
+    },
+    {
+     "word": "où",
+     "start": 32.38,
+     "end": 32.61
+    },
+    {
+     "word": "on",
+     "start": 32.61,
+     "end": 32.76
+    },
+    {
+     "word": "a",
+     "start": 32.76,
+     "end": 32.86
+    },
+    {
+     "word": "mangé",
+     "start": 32.86,
+     "end": 33.1
+    },
+    {
+     "word": "des",
+     "start": 33.1,
+     "end": 33.22
+    },
+    {
+     "word": "frites",
+     "start": 33.22,
+     "end": 33.46
+    },
+    {
+     "word": "sur",
+     "start": 33.46,
+     "end": 33.61
+    },
+    {
+     "word": "le",
+     "start": 33.61,
+     "end": 33.72
+    },
+    {
+     "word": "parking",
+     "start": 33.72,
+     "end": 33.98
+    }
+   ]
+  },
+  {
+   "text": "C'est précis.",
+   "start": 34.56,
+   "end": 35.06,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 34.56,
+     "end": 34.72
+    },
+    {
+     "word": "précis",
+     "start": 34.72,
+     "end": 35.06
+    }
+   ]
+  },
+  {
+   "text": "Il y a un lieu, un moment, une odeur.",
+   "start": 35.74,
+   "end": 38.06,
+   "words": [
+    {
+     "word": "Il",
+     "start": 35.74,
+     "end": 35.84
+    },
+    {
+     "word": "y",
+     "start": 35.84,
+     "end": 35.96
+    },
+    {
+     "word": "a",
+     "start": 35.96,
+     "end": 36.0
+    },
+    {
+     "word": "un",
+     "start": 36.0,
+     "end": 36.1
+    },
+    {
+     "word": "lieu",
+     "start": 36.1,
+     "end": 36.36
+    },
+    {
+     "word": "un",
+     "start": 36.74,
+     "end": 36.82
+    },
+    {
+     "word": "moment",
+     "start": 36.82,
+     "end": 37.12
+    },
+    {
+     "word": "une",
+     "start": 37.63,
+     "end": 37.74
+    },
+    {
+     "word": "odeur",
+     "start": 37.74,
+     "end": 38.06
+    }
+   ]
+  },
+  {
+   "text": "Dans la dépression, les réponses sont souvent plus générales.",
+   "start": 39.05,
+   "end": 42.76,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 39.05,
+     "end": 39.1
+    },
+    {
+     "word": "la",
+     "start": 39.1,
+     "end": 39.24
+    },
+    {
+     "word": "dépression",
+     "start": 39.24,
+     "end": 39.72
+    },
+    {
+     "word": "les",
+     "start": 40.34,
+     "end": 40.44
+    },
+    {
+     "word": "réponses",
+     "start": 40.44,
+     "end": 40.79
+    },
+    {
+     "word": "sont",
+     "start": 40.79,
+     "end": 40.96
+    },
+    {
+     "word": "souvent",
+     "start": 40.96,
+     "end": 41.36
+    },
+    {
+     "word": "plus",
+     "start": 41.36,
+     "end": 41.88
+    },
+    {
+     "word": "générales",
+     "start": 41.88,
+     "end": 42.76
+    }
+   ]
+  },
+  {
+   "text": "Les soirées avec mes amis.",
+   "start": 43.25,
+   "end": 44.4,
+   "words": [
+    {
+     "word": "Les",
+     "start": 43.25,
+     "end": 43.34
+    },
+    {
+     "word": "soirées",
+     "start": 43.34,
+     "end": 43.66
+    },
+    {
+     "word": "avec",
+     "start": 43.66,
+     "end": 43.9
+    },
+    {
+     "word": "mes",
+     "start": 43.9,
+     "end": 44.18
+    },
+    {
+     "word": "amis",
+     "start": 44.18,
+     "end": 44.4
+    }
+   ]
+  },
+  {
+   "text": "Le souvenir est rangé quelque part, mais on a seulement l'étiquette de la boîte.",
+   "start": 45.26,
+   "end": 48.72,
+   "words": [
+    {
+     "word": "Le",
+     "start": 45.26,
+     "end": 45.46
+    },
+    {
+     "word": "souvenir",
+     "start": 45.46,
+     "end": 45.74
+    },
+    {
+     "word": "est",
+     "start": 45.74,
+     "end": 45.86
+    },
+    {
+     "word": "rangé",
+     "start": 45.86,
+     "end": 46.12
+    },
+    {
+     "word": "quelque",
+     "start": 46.12,
+     "end": 46.3
+    },
+    {
+     "word": "part",
+     "start": 46.3,
+     "end": 46.6
+    },
+    {
+     "word": "mais",
+     "start": 46.95,
+     "end": 47.02
+    },
+    {
+     "word": "on",
+     "start": 47.02,
+     "end": 47.14
+    },
+    {
+     "word": "a",
+     "start": 47.14,
+     "end": 47.3
+    },
+    {
+     "word": "seulement",
+     "start": 47.3,
+     "end": 47.72
+    },
+    {
+     "word": "l'étiquette",
+     "start": 47.72,
+     "end": 48.2
+    },
+    {
+     "word": "de",
+     "start": 48.2,
+     "end": 48.32
+    },
+    {
+     "word": "la",
+     "start": 48.32,
+     "end": 48.4
+    },
+    {
+     "word": "boîte",
+     "start": 48.4,
+     "end": 48.72
+    }
+   ]
+  },
+  {
+   "text": "Et on comprend ce que ça peut changer.",
+   "start": 49.63,
+   "end": 51.08,
+   "words": [
+    {
+     "word": "Et",
+     "start": 49.63,
+     "end": 49.68
+    },
+    {
+     "word": "on",
+     "start": 49.68,
+     "end": 49.78
+    },
+    {
+     "word": "comprend",
+     "start": 49.78,
+     "end": 50.08
+    },
+    {
+     "word": "ce",
+     "start": 50.08,
+     "end": 50.36
+    },
+    {
+     "word": "que",
+     "start": 50.36,
+     "end": 50.48
+    },
+    {
+     "word": "ça",
+     "start": 50.48,
+     "end": 50.6
+    },
+    {
+     "word": "peut",
+     "start": 50.6,
+     "end": 50.78
+    },
+    {
+     "word": "changer",
+     "start": 50.78,
+     "end": 51.08
+    }
+   ]
+  },
+  {
+   "text": "Quand quelqu'un te propose de sortir, il est plus difficile d'en avoir envie si aucun bon moment précis ne te revient.",
+   "start": 51.79,
+   "end": 58.42,
+   "words": [
+    {
+     "word": "Quand",
+     "start": 51.79,
+     "end": 51.86
+    },
+    {
+     "word": "quelqu'un",
+     "start": 51.86,
+     "end": 52.28
+    },
+    {
+     "word": "te",
+     "start": 52.28,
+     "end": 52.54
+    },
+    {
+     "word": "propose",
+     "start": 52.54,
+     "end": 52.88
+    },
+    {
+     "word": "de",
+     "start": 52.88,
+     "end": 53.02
+    },
+    {
+     "word": "sortir",
+     "start": 53.02,
+     "end": 53.36
+    },
+    {
+     "word": "il",
+     "start": 53.36,
+     "end": 53.86
+    },
+    {
+     "word": "est",
+     "start": 53.86,
+     "end": 54.0
+    },
+    {
+     "word": "plus",
+     "start": 54.0,
+     "end": 54.26
+    },
+    {
+     "word": "difficile",
+     "start": 54.26,
+     "end": 54.76
+    },
+    {
+     "word": "d'en",
+     "start": 54.76,
+     "end": 54.98
+    },
+    {
+     "word": "avoir",
+     "start": 54.98,
+     "end": 55.18
+    },
+    {
+     "word": "envie",
+     "start": 55.18,
+     "end": 55.64
+    },
+    {
+     "word": "si",
+     "start": 55.64,
+     "end": 56.04
+    },
+    {
+     "word": "aucun",
+     "start": 56.04,
+     "end": 56.56
+    },
+    {
+     "word": "bon",
+     "start": 56.56,
+     "end": 57.04
+    },
+    {
+     "word": "moment",
+     "start": 57.04,
+     "end": 57.36
+    },
+    {
+     "word": "précis",
+     "start": 57.36,
+     "end": 57.76
+    },
+    {
+     "word": "ne",
+     "start": 57.76,
+     "end": 58.0
+    },
+    {
+     "word": "te",
+     "start": 58.0,
+     "end": 58.1
+    },
+    {
+     "word": "revient",
+     "start": 58.1,
+     "end": 58.42
+    }
+   ]
+  },
+  {
+   "text": "Troisième effet, le jugement sur soi.",
+   "start": 59.51,
+   "end": 61.34,
+   "words": [
+    {
+     "word": "Troisième",
+     "start": 59.51,
+     "end": 59.74
+    },
+    {
+     "word": "effet",
+     "start": 59.74,
+     "end": 59.98
+    },
+    {
+     "word": "le",
+     "start": 60.5,
+     "end": 60.56
+    },
+    {
+     "word": "jugement",
+     "start": 60.56,
+     "end": 60.88
+    },
+    {
+     "word": "sur",
+     "start": 60.88,
+     "end": 61.12
+    },
+    {
+     "word": "soi",
+     "start": 61.12,
+     "end": 61.34
+    }
+   ]
+  },
+  {
+   "text": "Je suis nul, je dérange, ça ne changera jamais.",
+   "start": 61.86,
+   "end": 64.88,
+   "words": [
+    {
+     "word": "Je",
+     "start": 61.86,
+     "end": 61.92
+    },
+    {
+     "word": "suis",
+     "start": 61.92,
+     "end": 62.12
+    },
+    {
+     "word": "nul",
+     "start": 62.12,
+     "end": 62.32
+    },
+    {
+     "word": "je",
+     "start": 62.86,
+     "end": 62.94
+    },
+    {
+     "word": "dérange",
+     "start": 62.94,
+     "end": 63.4
+    },
+    {
+     "word": "ça",
+     "start": 63.93,
+     "end": 64.04
+    },
+    {
+     "word": "ne",
+     "start": 64.04,
+     "end": 64.14
+    },
+    {
+     "word": "changera",
+     "start": 64.14,
+     "end": 64.48
+    },
+    {
+     "word": "jamais",
+     "start": 64.48,
+     "end": 64.88
+    }
+   ]
+  },
+  {
+   "text": "La culpabilité et la dévalorisation sont des signes de la maladie, au même titre que l'insomnie.",
+   "start": 65.72,
+   "end": 70.92,
+   "words": [
+    {
+     "word": "La",
+     "start": 65.72,
+     "end": 65.8
+    },
+    {
+     "word": "culpabilité",
+     "start": 65.8,
+     "end": 66.48
+    },
+    {
+     "word": "et",
+     "start": 66.48,
+     "end": 66.64
+    },
+    {
+     "word": "la",
+     "start": 66.64,
+     "end": 66.8
+    },
+    {
+     "word": "dévalorisation",
+     "start": 66.8,
+     "end": 67.58
+    },
+    {
+     "word": "sont",
+     "start": 67.58,
+     "end": 68.31
+    },
+    {
+     "word": "des",
+     "start": 68.31,
+     "end": 68.48
+    },
+    {
+     "word": "signes",
+     "start": 68.48,
+     "end": 68.8
+    },
+    {
+     "word": "de",
+     "start": 68.8,
+     "end": 68.92
+    },
+    {
+     "word": "la",
+     "start": 68.92,
+     "end": 69.02
+    },
+    {
+     "word": "maladie",
+     "start": 69.02,
+     "end": 69.52
+    },
+    {
+     "word": "au",
+     "start": 69.52,
+     "end": 69.8
+    },
+    {
+     "word": "même",
+     "start": 69.8,
+     "end": 69.94
+    },
+    {
+     "word": "titre",
+     "start": 69.94,
+     "end": 70.22
+    },
+    {
+     "word": "que",
+     "start": 70.22,
+     "end": 70.44
+    },
+    {
+     "word": "l'insomnie",
+     "start": 70.44,
+     "end": 70.92
+    }
+   ]
+  },
+  {
+   "text": "Et le piège, c'est qu'elles n'ont pas l'air de signes.",
+   "start": 71.83,
+   "end": 74.28,
+   "words": [
+    {
+     "word": "Et",
+     "start": 71.83,
+     "end": 71.9
+    },
+    {
+     "word": "le",
+     "start": 71.9,
+     "end": 72.02
+    },
+    {
+     "word": "piège",
+     "start": 72.02,
+     "end": 72.38
+    },
+    {
+     "word": "c'est",
+     "start": 72.5,
+     "end": 72.72
+    },
+    {
+     "word": "qu'elles",
+     "start": 72.72,
+     "end": 72.92
+    },
+    {
+     "word": "n'ont",
+     "start": 72.92,
+     "end": 73.09
+    },
+    {
+     "word": "pas",
+     "start": 73.09,
+     "end": 73.42
+    },
+    {
+     "word": "l'air",
+     "start": 73.42,
+     "end": 73.68
+    },
+    {
+     "word": "de",
+     "start": 73.68,
+     "end": 73.9
+    },
+    {
+     "word": "signes",
+     "start": 73.9,
+     "end": 74.28
+    }
+   ]
+  },
+  {
+   "text": "Quand tu as de la fièvre, tu sens que quelque chose cloche.",
+   "start": 74.91,
+   "end": 77.14,
+   "words": [
+    {
+     "word": "Quand",
+     "start": 74.91,
+     "end": 74.98
+    },
+    {
+     "word": "tu",
+     "start": 74.98,
+     "end": 75.09
+    },
+    {
+     "word": "as",
+     "start": 75.09,
+     "end": 75.16
+    },
+    {
+     "word": "de",
+     "start": 75.16,
+     "end": 75.23
+    },
+    {
+     "word": "la",
+     "start": 75.23,
+     "end": 75.31
+    },
+    {
+     "word": "fièvre",
+     "start": 75.31,
+     "end": 75.64
+    },
+    {
+     "word": "tu",
+     "start": 75.84,
+     "end": 75.92
+    },
+    {
+     "word": "sens",
+     "start": 75.92,
+     "end": 76.18
+    },
+    {
+     "word": "que",
+     "start": 76.18,
+     "end": 76.31
+    },
+    {
+     "word": "quelque",
+     "start": 76.31,
+     "end": 76.56
+    },
+    {
+     "word": "chose",
+     "start": 76.56,
+     "end": 76.78
+    },
+    {
+     "word": "cloche",
+     "start": 76.78,
+     "end": 77.14
+    }
+   ]
+  },
+  {
+   "text": "Quand tu penses « je suis nul », tu n'as pas l'impression d'avoir un symptôme, tu as l'impression d'être lucide.",
+   "start": 77.8,
+   "end": 82.98,
+   "words": [
+    {
+     "word": "Quand",
+     "start": 77.8,
+     "end": 77.9
+    },
+    {
+     "word": "tu",
+     "start": 77.9,
+     "end": 78.04
+    },
+    {
+     "word": "penses",
+     "start": 78.04,
+     "end": 78.42
+    },
+    {
+     "word": "je",
+     "start": 78.62,
+     "end": 78.72
+    },
+    {
+     "word": "suis",
+     "start": 78.72,
+     "end": 78.95
+    },
+    {
+     "word": "nul",
+     "start": 78.95,
+     "end": 79.16
+    },
+    {
+     "word": "tu",
+     "start": 79.54,
+     "end": 79.59
+    },
+    {
+     "word": "n'as",
+     "start": 79.59,
+     "end": 79.72
+    },
+    {
+     "word": "pas",
+     "start": 79.72,
+     "end": 79.84
+    },
+    {
+     "word": "l'impression",
+     "start": 79.84,
+     "end": 80.18
+    },
+    {
+     "word": "d'avoir",
+     "start": 80.18,
+     "end": 80.44
+    },
+    {
+     "word": "un",
+     "start": 80.44,
+     "end": 80.56
+    },
+    {
+     "word": "symptôme",
+     "start": 80.56,
+     "end": 80.98
+    },
+    {
+     "word": "tu",
+     "start": 81.21,
+     "end": 81.26
+    },
+    {
+     "word": "as",
+     "start": 81.26,
+     "end": 81.31
+    },
+    {
+     "word": "l'impression",
+     "start": 81.31,
+     "end": 81.72
+    },
+    {
+     "word": "d'être",
+     "start": 81.72,
+     "end": 82.2
+    },
+    {
+     "word": "lucide",
+     "start": 82.2,
+     "end": 82.98
+    }
+   ]
+  },
+  {
+   "text": "C'est peut-être la chose la plus utile à retenir dans cette vidéo.",
+   "start": 85.22,
+   "end": 88.68,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 85.22,
+     "end": 85.36
+    },
+    {
+     "word": "peut-être",
+     "start": 85.36,
+     "end": 85.8
+    },
+    {
+     "word": "la",
+     "start": 85.8,
+     "end": 86.06
+    },
+    {
+     "word": "chose",
+     "start": 86.06,
+     "end": 86.3
+    },
+    {
+     "word": "la",
+     "start": 86.3,
+     "end": 86.46
+    },
+    {
+     "word": "plus",
+     "start": 86.46,
+     "end": 86.7
+    },
+    {
+     "word": "utile",
+     "start": 86.7,
+     "end": 87.34
+    },
+    {
+     "word": "à",
+     "start": 87.34,
+     "end": 87.56
+    },
+    {
+     "word": "retenir",
+     "start": 87.56,
+     "end": 88.06
+    },
+    {
+     "word": "dans",
+     "start": 88.06,
+     "end": 88.16
+    },
+    {
+     "word": "cette",
+     "start": 88.16,
+     "end": 88.34
+    },
+    {
+     "word": "vidéo",
+     "start": 88.34,
+     "end": 88.68
+    }
+   ]
+  },
+  {
+   "text": "Dans la dépression, une pensée peut sembler parfaitement vraie, et être un symptôme.",
+   "start": 89.26,
+   "end": 93.42,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 89.26,
+     "end": 89.32
+    },
+    {
+     "word": "la",
+     "start": 89.32,
+     "end": 89.44
+    },
+    {
+     "word": "dépression",
+     "start": 89.44,
+     "end": 89.94
+    },
+    {
+     "word": "une",
+     "start": 90.16,
+     "end": 90.26
+    },
+    {
+     "word": "pensée",
+     "start": 90.26,
+     "end": 90.66
+    },
+    {
+     "word": "peut",
+     "start": 90.66,
+     "end": 90.96
+    },
+    {
+     "word": "sembler",
+     "start": 90.96,
+     "end": 91.32
+    },
+    {
+     "word": "parfaitement",
+     "start": 91.32,
+     "end": 91.82
+    },
+    {
+     "word": "vraie",
+     "start": 91.82,
+     "end": 92.1
+    },
+    {
+     "word": "et",
+     "start": 92.1,
+     "end": 92.48
+    },
+    {
+     "word": "être",
+     "start": 92.48,
+     "end": 92.7
+    },
+    {
+     "word": "un",
+     "start": 92.7,
+     "end": 92.94
+    },
+    {
+     "word": "symptôme",
+     "start": 92.94,
+     "end": 93.42
+    }
+   ]
+  },
+  {
+   "text": "Maintenant, on a toutes les pièces : l'envie, le corps, les pensées.",
+   "start": 94.63,
+   "end": 98.68,
+   "words": [
+    {
+     "word": "Maintenant",
+     "start": 94.63,
+     "end": 94.94
+    },
+    {
+     "word": "on",
+     "start": 95.12,
+     "end": 95.32
+    },
+    {
+     "word": "a",
+     "start": 95.32,
+     "end": 95.46
+    },
+    {
+     "word": "toutes",
+     "start": 95.46,
+     "end": 95.7
+    },
+    {
+     "word": "les",
+     "start": 95.7,
+     "end": 95.86
+    },
+    {
+     "word": "pièces",
+     "start": 95.86,
+     "end": 96.22
+    },
+    {
+     "word": "l'envie",
+     "start": 96.55,
+     "end": 96.9
+    },
+    {
+     "word": "le",
+     "start": 97.3,
+     "end": 97.38
+    },
+    {
+     "word": "corps",
+     "start": 97.38,
+     "end": 97.7
+    },
+    {
+     "word": "les",
+     "start": 98.19,
+     "end": 98.3
+    },
+    {
+     "word": "pensées",
+     "start": 98.3,
+     "end": 98.68
+    }
+   ]
+  },
+  {
+   "text": "Et quand on les assemble, on comprend pourquoi ça ne passe pas toujours tout seul.",
+   "start": 99.28,
+   "end": 103.18,
+   "words": [
+    {
+     "word": "Et",
+     "start": 99.28,
+     "end": 99.34
+    },
+    {
+     "word": "quand",
+     "start": 99.34,
+     "end": 99.48
+    },
+    {
+     "word": "on",
+     "start": 99.48,
+     "end": 99.62
+    },
+    {
+     "word": "les",
+     "start": 99.62,
+     "end": 99.76
+    },
+    {
+     "word": "assemble",
+     "start": 99.76,
+     "end": 100.16
+    },
+    {
+     "word": "on",
+     "start": 100.4,
+     "end": 100.76
+    },
+    {
+     "word": "comprend",
+     "start": 100.76,
+     "end": 101.1
+    },
+    {
+     "word": "pourquoi",
+     "start": 101.1,
+     "end": 101.48
+    },
+    {
+     "word": "ça",
+     "start": 101.48,
+     "end": 101.66
+    },
+    {
+     "word": "ne",
+     "start": 101.66,
+     "end": 101.78
+    },
+    {
+     "word": "passe",
+     "start": 101.78,
+     "end": 102.04
+    },
+    {
+     "word": "pas",
+     "start": 102.04,
+     "end": 102.28
+    },
+    {
+     "word": "toujours",
+     "start": 102.28,
+     "end": 102.76
+    },
+    {
+     "word": "tout",
+     "start": 102.76,
+     "end": 102.98
+    },
+    {
+     "word": "seul",
+     "start": 102.98,
+     "end": 103.18
+    }
+   ]
+  }
+ ]
+}

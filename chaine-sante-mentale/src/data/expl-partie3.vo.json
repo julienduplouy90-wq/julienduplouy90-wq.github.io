@@ -1,0 +1,2383 @@
+{
+ "duration": 151.232,
+ "sentences": [
+  {
+   "text": "Voici l'expérience.",
+   "start": 0.02,
+   "end": 1.08,
+   "words": [
+    {
+     "word": "Voici",
+     "start": 0.02,
+     "end": 0.54
+    },
+    {
+     "word": "l'expérience",
+     "start": 0.54,
+     "end": 1.08
+    }
+   ]
+  },
+  {
+   "text": "Elle est toute simple.",
+   "start": 1.66,
+   "end": 2.7,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 1.66,
+     "end": 1.78
+    },
+    {
+     "word": "est",
+     "start": 1.78,
+     "end": 1.94
+    },
+    {
+     "word": "toute",
+     "start": 1.94,
+     "end": 2.31
+    },
+    {
+     "word": "simple",
+     "start": 2.31,
+     "end": 2.7
+    }
+   ]
+  },
+  {
+   "text": "On te propose deux tâches.",
+   "start": 3.24,
+   "end": 4.42,
+   "words": [
+    {
+     "word": "On",
+     "start": 3.24,
+     "end": 3.32
+    },
+    {
+     "word": "te",
+     "start": 3.32,
+     "end": 3.44
+    },
+    {
+     "word": "propose",
+     "start": 3.44,
+     "end": 3.8
+    },
+    {
+     "word": "deux",
+     "start": 3.8,
+     "end": 4.05
+    },
+    {
+     "word": "tâches",
+     "start": 4.05,
+     "end": 4.42
+    }
+   ]
+  },
+  {
+   "text": "La facile : appuyer trente fois sur un bouton, avec l'index, en sept secondes.",
+   "start": 4.89,
+   "end": 9.22,
+   "words": [
+    {
+     "word": "La",
+     "start": 4.89,
+     "end": 4.98
+    },
+    {
+     "word": "facile",
+     "start": 4.98,
+     "end": 5.38
+    },
+    {
+     "word": "appuyer",
+     "start": 5.78,
+     "end": 6.2
+    },
+    {
+     "word": "trente",
+     "start": 6.2,
+     "end": 6.52
+    },
+    {
+     "word": "fois",
+     "start": 6.52,
+     "end": 6.72
+    },
+    {
+     "word": "sur",
+     "start": 6.72,
+     "end": 6.92
+    },
+    {
+     "word": "un",
+     "start": 6.92,
+     "end": 7.02
+    },
+    {
+     "word": "bouton",
+     "start": 7.02,
+     "end": 7.34
+    },
+    {
+     "word": "avec",
+     "start": 7.34,
+     "end": 7.78
+    },
+    {
+     "word": "l'index",
+     "start": 7.78,
+     "end": 8.27
+    },
+    {
+     "word": "en",
+     "start": 8.27,
+     "end": 8.64
+    },
+    {
+     "word": "sept",
+     "start": 8.64,
+     "end": 8.82
+    },
+    {
+     "word": "secondes",
+     "start": 8.82,
+     "end": 9.22
+    }
+   ]
+  },
+  {
+   "text": "Tu peux gagner un dollar.",
+   "start": 9.75,
+   "end": 10.84,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 9.75,
+     "end": 9.8
+    },
+    {
+     "word": "peux",
+     "start": 9.8,
+     "end": 9.96
+    },
+    {
+     "word": "gagner",
+     "start": 9.96,
+     "end": 10.22
+    },
+    {
+     "word": "un",
+     "start": 10.22,
+     "end": 10.52
+    },
+    {
+     "word": "dollar",
+     "start": 10.52,
+     "end": 10.84
+    }
+   ]
+  },
+  {
+   "text": "La difficile : appuyer cent fois en vingt et une secondes, avec le petit doigt de la main la moins habile.",
+   "start": 11.5,
+   "end": 17.68,
+   "words": [
+    {
+     "word": "La",
+     "start": 11.5,
+     "end": 11.58
+    },
+    {
+     "word": "difficile",
+     "start": 11.58,
+     "end": 11.98
+    },
+    {
+     "word": "appuyer",
+     "start": 12.28,
+     "end": 12.78
+    },
+    {
+     "word": "cent",
+     "start": 12.78,
+     "end": 13.04
+    },
+    {
+     "word": "fois",
+     "start": 13.04,
+     "end": 13.32
+    },
+    {
+     "word": "en",
+     "start": 13.32,
+     "end": 13.88
+    },
+    {
+     "word": "vingt",
+     "start": 13.88,
+     "end": 13.97
+    },
+    {
+     "word": "et",
+     "start": 13.97,
+     "end": 14.06
+    },
+    {
+     "word": "une",
+     "start": 14.06,
+     "end": 14.16
+    },
+    {
+     "word": "secondes",
+     "start": 14.16,
+     "end": 14.88
+    },
+    {
+     "word": "avec",
+     "start": 14.88,
+     "end": 15.38
+    },
+    {
+     "word": "le",
+     "start": 15.38,
+     "end": 15.58
+    },
+    {
+     "word": "petit",
+     "start": 15.58,
+     "end": 15.86
+    },
+    {
+     "word": "doigt",
+     "start": 15.86,
+     "end": 16.16
+    },
+    {
+     "word": "de",
+     "start": 16.16,
+     "end": 16.34
+    },
+    {
+     "word": "la",
+     "start": 16.34,
+     "end": 16.46
+    },
+    {
+     "word": "main",
+     "start": 16.46,
+     "end": 16.68
+    },
+    {
+     "word": "la",
+     "start": 16.68,
+     "end": 17.1
+    },
+    {
+     "word": "moins",
+     "start": 17.1,
+     "end": 17.32
+    },
+    {
+     "word": "habile",
+     "start": 17.32,
+     "end": 17.68
+    }
+   ]
+  },
+  {
+   "text": "Là, tu peux gagner jusqu'à quatre dollars trente.",
+   "start": 18.36,
+   "end": 21.08,
+   "words": [
+    {
+     "word": "Là",
+     "start": 18.36,
+     "end": 18.52
+    },
+    {
+     "word": "tu",
+     "start": 18.86,
+     "end": 18.94
+    },
+    {
+     "word": "peux",
+     "start": 18.94,
+     "end": 19.1
+    },
+    {
+     "word": "gagner",
+     "start": 19.1,
+     "end": 19.39
+    },
+    {
+     "word": "jusqu'à",
+     "start": 19.39,
+     "end": 20.1
+    },
+    {
+     "word": "quatre",
+     "start": 20.1,
+     "end": 20.96
+    },
+    {
+     "word": "dollars",
+     "start": 20.96,
+     "end": 20.99
+    },
+    {
+     "word": "trente",
+     "start": 20.99,
+     "end": 21.08
+    }
+   ]
+  },
+  {
+   "text": "À chaque essai, tu choisis.",
+   "start": 21.9,
+   "end": 23.42,
+   "words": [
+    {
+     "word": "À",
+     "start": 21.9,
+     "end": 22.0
+    },
+    {
+     "word": "chaque",
+     "start": 22.0,
+     "end": 22.26
+    },
+    {
+     "word": "essai",
+     "start": 22.26,
+     "end": 22.58
+    },
+    {
+     "word": "tu",
+     "start": 22.76,
+     "end": 23.08
+    },
+    {
+     "word": "choisis",
+     "start": 23.08,
+     "end": 23.42
+    }
+   ]
+  },
+  {
+   "text": "En 2012, des chercheurs américains ont proposé ce choix à des personnes en dépression, et à un groupe de comparaison.",
+   "start": 23.87,
+   "end": 30.64,
+   "words": [
+    {
+     "word": "En",
+     "start": 23.87,
+     "end": 24.24
+    },
+    {
+     "word": "2012",
+     "start": 24.24,
+     "end": 24.68
+    },
+    {
+     "word": "des",
+     "start": 25.04,
+     "end": 25.14
+    },
+    {
+     "word": "chercheurs",
+     "start": 25.14,
+     "end": 25.58
+    },
+    {
+     "word": "américains",
+     "start": 25.58,
+     "end": 26.24
+    },
+    {
+     "word": "ont",
+     "start": 26.24,
+     "end": 26.44
+    },
+    {
+     "word": "proposé",
+     "start": 26.44,
+     "end": 26.9
+    },
+    {
+     "word": "ce",
+     "start": 26.9,
+     "end": 27.06
+    },
+    {
+     "word": "choix",
+     "start": 27.06,
+     "end": 27.3
+    },
+    {
+     "word": "à",
+     "start": 27.3,
+     "end": 27.48
+    },
+    {
+     "word": "des",
+     "start": 27.48,
+     "end": 27.6
+    },
+    {
+     "word": "personnes",
+     "start": 27.6,
+     "end": 27.92
+    },
+    {
+     "word": "en",
+     "start": 27.92,
+     "end": 28.1
+    },
+    {
+     "word": "dépression",
+     "start": 28.1,
+     "end": 28.64
+    },
+    {
+     "word": "et",
+     "start": 29.05,
+     "end": 29.4
+    },
+    {
+     "word": "à",
+     "start": 29.4,
+     "end": 29.43
+    },
+    {
+     "word": "un",
+     "start": 29.43,
+     "end": 29.52
+    },
+    {
+     "word": "groupe",
+     "start": 29.52,
+     "end": 29.82
+    },
+    {
+     "word": "de",
+     "start": 29.82,
+     "end": 30.12
+    },
+    {
+     "word": "comparaison",
+     "start": 30.12,
+     "end": 30.64
+    }
+   ]
+  },
+  {
+   "text": "Premier résultat : les personnes en dépression choisissent nettement moins souvent la tâche difficile.",
+   "start": 31.38,
+   "end": 36.28,
+   "words": [
+    {
+     "word": "Premier",
+     "start": 31.38,
+     "end": 31.6
+    },
+    {
+     "word": "résultat",
+     "start": 31.6,
+     "end": 32.16
+    },
+    {
+     "word": "les",
+     "start": 32.32,
+     "end": 32.52
+    },
+    {
+     "word": "personnes",
+     "start": 32.52,
+     "end": 32.86
+    },
+    {
+     "word": "en",
+     "start": 32.86,
+     "end": 33.04
+    },
+    {
+     "word": "dépression",
+     "start": 33.04,
+     "end": 33.47
+    },
+    {
+     "word": "choisissent",
+     "start": 33.47,
+     "end": 33.94
+    },
+    {
+     "word": "nettement",
+     "start": 33.94,
+     "end": 34.26
+    },
+    {
+     "word": "moins",
+     "start": 34.26,
+     "end": 34.54
+    },
+    {
+     "word": "souvent",
+     "start": 34.72,
+     "end": 35.14
+    },
+    {
+     "word": "la",
+     "start": 35.14,
+     "end": 35.46
+    },
+    {
+     "word": "tâche",
+     "start": 35.46,
+     "end": 35.7
+    },
+    {
+     "word": "difficile",
+     "start": 35.9,
+     "end": 36.28
+    }
+   ]
+  },
+  {
+   "text": "À ce stade, on pourrait se dire que c'est bien une question de volonté.",
+   "start": 37.18,
+   "end": 40.32,
+   "words": [
+    {
+     "word": "À",
+     "start": 37.18,
+     "end": 37.26
+    },
+    {
+     "word": "ce",
+     "start": 37.26,
+     "end": 37.42
+    },
+    {
+     "word": "stade",
+     "start": 37.42,
+     "end": 37.74
+    },
+    {
+     "word": "on",
+     "start": 37.88,
+     "end": 38.0
+    },
+    {
+     "word": "pourrait",
+     "start": 38.0,
+     "end": 38.24
+    },
+    {
+     "word": "se",
+     "start": 38.24,
+     "end": 38.4
+    },
+    {
+     "word": "dire",
+     "start": 38.4,
+     "end": 38.68
+    },
+    {
+     "word": "que",
+     "start": 38.68,
+     "end": 38.88
+    },
+    {
+     "word": "c'est",
+     "start": 38.88,
+     "end": 39.1
+    },
+    {
+     "word": "bien",
+     "start": 39.1,
+     "end": 39.38
+    },
+    {
+     "word": "une",
+     "start": 39.38,
+     "end": 39.58
+    },
+    {
+     "word": "question",
+     "start": 39.58,
+     "end": 39.79
+    },
+    {
+     "word": "de",
+     "start": 39.79,
+     "end": 39.92
+    },
+    {
+     "word": "volonté",
+     "start": 39.92,
+     "end": 40.32
+    }
+   ]
+  },
+  {
+   "text": "Mais il y a un deuxième résultat.",
+   "start": 41.07,
+   "end": 42.58,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 41.07,
+     "end": 41.14
+    },
+    {
+     "word": "il",
+     "start": 41.14,
+     "end": 41.3
+    },
+    {
+     "word": "y",
+     "start": 41.3,
+     "end": 41.38
+    },
+    {
+     "word": "a",
+     "start": 41.38,
+     "end": 41.46
+    },
+    {
+     "word": "un",
+     "start": 41.46,
+     "end": 41.68
+    },
+    {
+     "word": "deuxième",
+     "start": 41.68,
+     "end": 41.92
+    },
+    {
+     "word": "résultat",
+     "start": 41.92,
+     "end": 42.58
+    }
+   ]
+  },
+  {
+   "text": "Les chercheurs ont compté combien de tâches étaient menées jusqu'au bout.",
+   "start": 43.24,
+   "end": 46.34,
+   "words": [
+    {
+     "word": "Les",
+     "start": 43.24,
+     "end": 43.3
+    },
+    {
+     "word": "chercheurs",
+     "start": 43.3,
+     "end": 43.64
+    },
+    {
+     "word": "ont",
+     "start": 43.64,
+     "end": 43.78
+    },
+    {
+     "word": "compté",
+     "start": 43.78,
+     "end": 44.14
+    },
+    {
+     "word": "combien",
+     "start": 44.14,
+     "end": 44.44
+    },
+    {
+     "word": "de",
+     "start": 44.44,
+     "end": 44.66
+    },
+    {
+     "word": "tâches",
+     "start": 44.66,
+     "end": 45.08
+    },
+    {
+     "word": "étaient",
+     "start": 45.08,
+     "end": 45.5
+    },
+    {
+     "word": "menées",
+     "start": 45.5,
+     "end": 45.86
+    },
+    {
+     "word": "jusqu'au",
+     "start": 45.86,
+     "end": 46.22
+    },
+    {
+     "word": "bout",
+     "start": 46.22,
+     "end": 46.34
+    }
+   ]
+  },
+  {
+   "text": "Dans le groupe sans dépression, 99,5 %.",
+   "start": 46.97,
+   "end": 49.84,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 46.97,
+     "end": 47.04
+    },
+    {
+     "word": "le",
+     "start": 47.04,
+     "end": 47.18
+    },
+    {
+     "word": "groupe",
+     "start": 47.18,
+     "end": 47.42
+    },
+    {
+     "word": "sans",
+     "start": 47.42,
+     "end": 47.62
+    },
+    {
+     "word": "dépression",
+     "start": 47.62,
+     "end": 48.08
+    },
+    {
+     "word": "995",
+     "start": 48.28,
+     "end": 49.84
+    }
+   ]
+  },
+  {
+   "text": "Dans le groupe en dépression, 99,4 %.",
+   "start": 49.84,
+   "end": 53.76,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 49.84,
+     "end": 50.7
+    },
+    {
+     "word": "le",
+     "start": 50.7,
+     "end": 50.82
+    },
+    {
+     "word": "groupe",
+     "start": 50.82,
+     "end": 51.04
+    },
+    {
+     "word": "en",
+     "start": 51.04,
+     "end": 51.32
+    },
+    {
+     "word": "dépression",
+     "start": 51.32,
+     "end": 51.78
+    },
+    {
+     "word": "994",
+     "start": 52.08,
+     "end": 53.76
+    }
+   ]
+  },
+  {
+   "text": "Aucune différence.",
+   "start": 55.81,
+   "end": 56.42,
+   "words": [
+    {
+     "word": "Aucune",
+     "start": 55.81,
+     "end": 56.04
+    },
+    {
+     "word": "différence",
+     "start": 56.04,
+     "end": 56.42
+    }
+   ]
+  },
+  {
+   "text": "Une fois la tâche commencée, elles la terminent, comme tout le monde.",
+   "start": 57.16,
+   "end": 60.3,
+   "words": [
+    {
+     "word": "Une",
+     "start": 57.16,
+     "end": 57.26
+    },
+    {
+     "word": "fois",
+     "start": 57.26,
+     "end": 57.4
+    },
+    {
+     "word": "la",
+     "start": 57.4,
+     "end": 57.54
+    },
+    {
+     "word": "tâche",
+     "start": 57.54,
+     "end": 57.74
+    },
+    {
+     "word": "commencée",
+     "start": 57.74,
+     "end": 58.26
+    },
+    {
+     "word": "elles",
+     "start": 58.78,
+     "end": 58.84
+    },
+    {
+     "word": "la",
+     "start": 58.84,
+     "end": 58.98
+    },
+    {
+     "word": "terminent",
+     "start": 58.98,
+     "end": 59.42
+    },
+    {
+     "word": "comme",
+     "start": 59.81,
+     "end": 59.92
+    },
+    {
+     "word": "tout",
+     "start": 59.92,
+     "end": 60.04
+    },
+    {
+     "word": "le",
+     "start": 60.04,
+     "end": 60.14
+    },
+    {
+     "word": "monde",
+     "start": 60.14,
+     "end": 60.3
+    }
+   ]
+  },
+  {
+   "text": "La différence se joue donc avant l'action, au moment de choisir.",
+   "start": 61.12,
+   "end": 64.26,
+   "words": [
+    {
+     "word": "La",
+     "start": 61.12,
+     "end": 61.2
+    },
+    {
+     "word": "différence",
+     "start": 61.2,
+     "end": 61.56
+    },
+    {
+     "word": "se",
+     "start": 61.56,
+     "end": 61.82
+    },
+    {
+     "word": "joue",
+     "start": 61.82,
+     "end": 61.98
+    },
+    {
+     "word": "donc",
+     "start": 61.98,
+     "end": 62.24
+    },
+    {
+     "word": "avant",
+     "start": 62.24,
+     "end": 62.62
+    },
+    {
+     "word": "l'action",
+     "start": 62.62,
+     "end": 62.96
+    },
+    {
+     "word": "au",
+     "start": 63.38,
+     "end": 63.46
+    },
+    {
+     "word": "moment",
+     "start": 63.46,
+     "end": 63.7
+    },
+    {
+     "word": "de",
+     "start": 63.7,
+     "end": 63.84
+    },
+    {
+     "word": "choisir",
+     "start": 63.84,
+     "end": 64.26
+    }
+   ]
+  },
+  {
+   "text": "Pour comprendre, imagine une balance.",
+   "start": 65.37,
+   "end": 67.08,
+   "words": [
+    {
+     "word": "Pour",
+     "start": 65.37,
+     "end": 65.45
+    },
+    {
+     "word": "comprendre",
+     "start": 65.45,
+     "end": 65.9
+    },
+    {
+     "word": "imagine",
+     "start": 66.22,
+     "end": 66.52
+    },
+    {
+     "word": "une",
+     "start": 66.52,
+     "end": 66.7
+    },
+    {
+     "word": "balance",
+     "start": 66.7,
+     "end": 67.08
+    }
+   ]
+  },
+  {
+   "text": "Avant chaque action, ton cerveau compare deux choses, ce que ça va coûter et ce que ça va rapporter.",
+   "start": 67.45,
+   "end": 72.96,
+   "words": [
+    {
+     "word": "Avant",
+     "start": 67.45,
+     "end": 67.62
+    },
+    {
+     "word": "chaque",
+     "start": 67.62,
+     "end": 67.88
+    },
+    {
+     "word": "action",
+     "start": 67.88,
+     "end": 68.26
+    },
+    {
+     "word": "ton",
+     "start": 68.66,
+     "end": 68.76
+    },
+    {
+     "word": "cerveau",
+     "start": 68.76,
+     "end": 69.09
+    },
+    {
+     "word": "compare",
+     "start": 69.09,
+     "end": 69.45
+    },
+    {
+     "word": "deux",
+     "start": 69.45,
+     "end": 69.68
+    },
+    {
+     "word": "choses",
+     "start": 69.68,
+     "end": 70.04
+    },
+    {
+     "word": "ce",
+     "start": 70.4,
+     "end": 70.48
+    },
+    {
+     "word": "que",
+     "start": 70.48,
+     "end": 70.59
+    },
+    {
+     "word": "ça",
+     "start": 70.59,
+     "end": 70.7
+    },
+    {
+     "word": "va",
+     "start": 70.7,
+     "end": 70.84
+    },
+    {
+     "word": "coûter",
+     "start": 70.84,
+     "end": 71.31
+    },
+    {
+     "word": "et",
+     "start": 71.31,
+     "end": 71.88
+    },
+    {
+     "word": "ce",
+     "start": 71.88,
+     "end": 71.98
+    },
+    {
+     "word": "que",
+     "start": 71.98,
+     "end": 72.06
+    },
+    {
+     "word": "ça",
+     "start": 72.06,
+     "end": 72.16
+    },
+    {
+     "word": "va",
+     "start": 72.16,
+     "end": 72.31
+    },
+    {
+     "word": "rapporter",
+     "start": 72.31,
+     "end": 72.96
+    }
+   ]
+  },
+  {
+   "text": "Tu as soif, le verre d'eau est à trois mètres, ça vaut le coup, tu te lèves.",
+   "start": 73.61,
+   "end": 77.3,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 73.61,
+     "end": 73.66
+    },
+    {
+     "word": "as",
+     "start": 73.66,
+     "end": 73.81
+    },
+    {
+     "word": "soif",
+     "start": 73.81,
+     "end": 74.22
+    },
+    {
+     "word": "le",
+     "start": 74.52,
+     "end": 74.62
+    },
+    {
+     "word": "verre",
+     "start": 74.62,
+     "end": 74.86
+    },
+    {
+     "word": "d'eau",
+     "start": 74.86,
+     "end": 74.98
+    },
+    {
+     "word": "est",
+     "start": 74.98,
+     "end": 75.16
+    },
+    {
+     "word": "à",
+     "start": 75.16,
+     "end": 75.23
+    },
+    {
+     "word": "trois",
+     "start": 75.23,
+     "end": 75.42
+    },
+    {
+     "word": "mètres",
+     "start": 75.42,
+     "end": 75.78
+    },
+    {
+     "word": "ça",
+     "start": 76.08,
+     "end": 76.18
+    },
+    {
+     "word": "vaut",
+     "start": 76.18,
+     "end": 76.34
+    },
+    {
+     "word": "le",
+     "start": 76.34,
+     "end": 76.45
+    },
+    {
+     "word": "coup",
+     "start": 76.45,
+     "end": 76.6
+    },
+    {
+     "word": "tu",
+     "start": 76.9,
+     "end": 76.95
+    },
+    {
+     "word": "te",
+     "start": 76.95,
+     "end": 77.08
+    },
+    {
+     "word": "lèves",
+     "start": 77.08,
+     "end": 77.3
+    }
+   ]
+  },
+  {
+   "text": "Tout ça se fait en un instant, sans que tu y penses.",
+   "start": 77.76,
+   "end": 80.2,
+   "words": [
+    {
+     "word": "Tout",
+     "start": 77.76,
+     "end": 77.84
+    },
+    {
+     "word": "ça",
+     "start": 77.84,
+     "end": 78.02
+    },
+    {
+     "word": "se",
+     "start": 78.02,
+     "end": 78.28
+    },
+    {
+     "word": "fait",
+     "start": 78.28,
+     "end": 78.42
+    },
+    {
+     "word": "en",
+     "start": 78.42,
+     "end": 78.56
+    },
+    {
+     "word": "un",
+     "start": 78.56,
+     "end": 78.7
+    },
+    {
+     "word": "instant",
+     "start": 78.7,
+     "end": 79.02
+    },
+    {
+     "word": "sans",
+     "start": 79.36,
+     "end": 79.52
+    },
+    {
+     "word": "que",
+     "start": 79.52,
+     "end": 79.64
+    },
+    {
+     "word": "tu",
+     "start": 79.64,
+     "end": 79.72
+    },
+    {
+     "word": "y",
+     "start": 79.72,
+     "end": 79.86
+    },
+    {
+     "word": "penses",
+     "start": 79.86,
+     "end": 80.2
+    }
+   ]
+  },
+  {
+   "text": "Dans la dépression, tout se passe comme si cette balance était faussée.",
+   "start": 80.73,
+   "end": 84.08,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 80.73,
+     "end": 80.78
+    },
+    {
+     "word": "la",
+     "start": 80.78,
+     "end": 80.9
+    },
+    {
+     "word": "dépression",
+     "start": 80.9,
+     "end": 81.36
+    },
+    {
+     "word": "tout",
+     "start": 81.7,
+     "end": 81.76
+    },
+    {
+     "word": "se",
+     "start": 81.76,
+     "end": 81.92
+    },
+    {
+     "word": "passe",
+     "start": 81.92,
+     "end": 82.16
+    },
+    {
+     "word": "comme",
+     "start": 82.16,
+     "end": 82.36
+    },
+    {
+     "word": "si",
+     "start": 82.36,
+     "end": 82.6
+    },
+    {
+     "word": "cette",
+     "start": 82.6,
+     "end": 83.18
+    },
+    {
+     "word": "balance",
+     "start": 83.18,
+     "end": 83.5
+    },
+    {
+     "word": "était",
+     "start": 83.5,
+     "end": 83.7
+    },
+    {
+     "word": "faussée",
+     "start": 83.7,
+     "end": 84.08
+    }
+   ]
+  },
+  {
+   "text": "L'effort paraît plus lourd.",
+   "start": 84.08,
+   "end": 85.68,
+   "words": [
+    {
+     "word": "L'effort",
+     "start": 84.08,
+     "end": 85.0
+    },
+    {
+     "word": "paraît",
+     "start": 85.0,
+     "end": 85.24
+    },
+    {
+     "word": "plus",
+     "start": 85.24,
+     "end": 85.4
+    },
+    {
+     "word": "lourd",
+     "start": 85.4,
+     "end": 85.68
+    }
+   ]
+  },
+  {
+   "text": "La récompense paraît plus légère, ou trop incertaine.",
+   "start": 86.22,
+   "end": 89.4,
+   "words": [
+    {
+     "word": "La",
+     "start": 86.22,
+     "end": 86.34
+    },
+    {
+     "word": "récompense",
+     "start": 86.34,
+     "end": 86.9
+    },
+    {
+     "word": "paraît",
+     "start": 86.9,
+     "end": 87.2
+    },
+    {
+     "word": "plus",
+     "start": 87.2,
+     "end": 87.4
+    },
+    {
+     "word": "légère",
+     "start": 87.4,
+     "end": 87.84
+    },
+    {
+     "word": "ou",
+     "start": 87.84,
+     "end": 88.34
+    },
+    {
+     "word": "trop",
+     "start": 88.34,
+     "end": 88.72
+    },
+    {
+     "word": "incertaine",
+     "start": 88.72,
+     "end": 89.4
+    }
+   ]
+  },
+  {
+   "text": "Prends une douche.",
+   "start": 90.27,
+   "end": 90.84,
+   "words": [
+    {
+     "word": "Prends",
+     "start": 90.27,
+     "end": 90.42
+    },
+    {
+     "word": "une",
+     "start": 90.42,
+     "end": 90.52
+    },
+    {
+     "word": "douche",
+     "start": 90.52,
+     "end": 90.84
+    }
+   ]
+  },
+  {
+   "text": "En temps normal, c'est une seule action.",
+   "start": 90.98,
+   "end": 92.88,
+   "words": [
+    {
+     "word": "En",
+     "start": 90.98,
+     "end": 91.14
+    },
+    {
+     "word": "temps",
+     "start": 91.14,
+     "end": 91.26
+    },
+    {
+     "word": "normal",
+     "start": 91.26,
+     "end": 91.66
+    },
+    {
+     "word": "c'est",
+     "start": 91.92,
+     "end": 92.22
+    },
+    {
+     "word": "une",
+     "start": 92.22,
+     "end": 92.34
+    },
+    {
+     "word": "seule",
+     "start": 92.34,
+     "end": 92.62
+    },
+    {
+     "word": "action",
+     "start": 92.62,
+     "end": 92.88
+    }
+   ]
+  },
+  {
+   "text": "Avec une balance faussée, chaque étape se paye : se lever, se déshabiller, avoir froid, se laver les cheveux, se sécher, s'habiller.",
+   "start": 93.44,
+   "end": 100.68,
+   "words": [
+    {
+     "word": "Avec",
+     "start": 93.44,
+     "end": 93.64
+    },
+    {
+     "word": "une",
+     "start": 93.64,
+     "end": 93.86
+    },
+    {
+     "word": "balance",
+     "start": 93.86,
+     "end": 94.16
+    },
+    {
+     "word": "faussée",
+     "start": 94.16,
+     "end": 94.6
+    },
+    {
+     "word": "chaque",
+     "start": 94.9,
+     "end": 95.1
+    },
+    {
+     "word": "étape",
+     "start": 95.1,
+     "end": 95.42
+    },
+    {
+     "word": "se",
+     "start": 95.42,
+     "end": 95.58
+    },
+    {
+     "word": "paye",
+     "start": 95.58,
+     "end": 95.94
+    },
+    {
+     "word": "se",
+     "start": 96.35,
+     "end": 96.44
+    },
+    {
+     "word": "lever",
+     "start": 96.44,
+     "end": 96.76
+    },
+    {
+     "word": "se",
+     "start": 96.94,
+     "end": 97.02
+    },
+    {
+     "word": "déshabiller",
+     "start": 97.02,
+     "end": 97.56
+    },
+    {
+     "word": "avoir",
+     "start": 97.76,
+     "end": 98.0
+    },
+    {
+     "word": "froid",
+     "start": 98.0,
+     "end": 98.3
+    },
+    {
+     "word": "se",
+     "start": 98.5,
+     "end": 98.6
+    },
+    {
+     "word": "laver",
+     "start": 98.6,
+     "end": 98.84
+    },
+    {
+     "word": "les",
+     "start": 98.84,
+     "end": 98.96
+    },
+    {
+     "word": "cheveux",
+     "start": 98.96,
+     "end": 99.26
+    },
+    {
+     "word": "se",
+     "start": 99.36,
+     "end": 99.48
+    },
+    {
+     "word": "sécher",
+     "start": 99.48,
+     "end": 99.88
+    },
+    {
+     "word": "s'habiller",
+     "start": 100.25,
+     "end": 100.68
+    }
+   ]
+  },
+  {
+   "text": "Et au bout, on ne s'attend même pas à se sentir mieux.",
+   "start": 101.55,
+   "end": 103.7,
+   "words": [
+    {
+     "word": "Et",
+     "start": 101.55,
+     "end": 101.6
+    },
+    {
+     "word": "au",
+     "start": 101.6,
+     "end": 101.72
+    },
+    {
+     "word": "bout",
+     "start": 101.72,
+     "end": 101.84
+    },
+    {
+     "word": "on",
+     "start": 101.92,
+     "end": 101.98
+    },
+    {
+     "word": "ne",
+     "start": 101.98,
+     "end": 102.04
+    },
+    {
+     "word": "s'attend",
+     "start": 102.04,
+     "end": 102.24
+    },
+    {
+     "word": "même",
+     "start": 102.24,
+     "end": 102.44
+    },
+    {
+     "word": "pas",
+     "start": 102.44,
+     "end": 102.68
+    },
+    {
+     "word": "à",
+     "start": 102.68,
+     "end": 103.04
+    },
+    {
+     "word": "se",
+     "start": 103.04,
+     "end": 103.2
+    },
+    {
+     "word": "sentir",
+     "start": 103.2,
+     "end": 103.44
+    },
+    {
+     "word": "mieux",
+     "start": 103.44,
+     "end": 103.7
+    }
+   ]
+  },
+  {
+   "text": "Et le travail, alors ?",
+   "start": 104.54,
+   "end": 105.28,
+   "words": [
+    {
+     "word": "Et",
+     "start": 104.54,
+     "end": 104.6
+    },
+    {
+     "word": "le",
+     "start": 104.6,
+     "end": 104.72
+    },
+    {
+     "word": "travail",
+     "start": 104.72,
+     "end": 105.04
+    },
+    {
+     "word": "alors",
+     "start": 105.04,
+     "end": 105.28
+    }
+   ]
+  },
+  {
+   "text": "Pourquoi on y va quand même ?",
+   "start": 105.89,
+   "end": 106.7,
+   "words": [
+    {
+     "word": "Pourquoi",
+     "start": 105.89,
+     "end": 106.04
+    },
+    {
+     "word": "on",
+     "start": 106.04,
+     "end": 106.16
+    },
+    {
+     "word": "y",
+     "start": 106.16,
+     "end": 106.26
+    },
+    {
+     "word": "va",
+     "start": 106.26,
+     "end": 106.36
+    },
+    {
+     "word": "quand",
+     "start": 106.36,
+     "end": 106.54
+    },
+    {
+     "word": "même",
+     "start": 106.54,
+     "end": 106.7
+    }
+   ]
+  },
+  {
+   "text": "Sans doute parce que le travail vient avec des horaires, des collègues, un salaire, des conséquences immédiates si on n'y va pas.",
+   "start": 107.37,
+   "end": 113.94,
+   "words": [
+    {
+     "word": "Sans",
+     "start": 107.37,
+     "end": 107.58
+    },
+    {
+     "word": "doute",
+     "start": 107.58,
+     "end": 107.82
+    },
+    {
+     "word": "parce",
+     "start": 107.82,
+     "end": 108.2
+    },
+    {
+     "word": "que",
+     "start": 108.2,
+     "end": 108.38
+    },
+    {
+     "word": "le",
+     "start": 108.38,
+     "end": 108.54
+    },
+    {
+     "word": "travail",
+     "start": 108.54,
+     "end": 108.98
+    },
+    {
+     "word": "vient",
+     "start": 108.98,
+     "end": 109.42
+    },
+    {
+     "word": "avec",
+     "start": 109.42,
+     "end": 109.72
+    },
+    {
+     "word": "des",
+     "start": 109.72,
+     "end": 109.92
+    },
+    {
+     "word": "horaires",
+     "start": 109.92,
+     "end": 110.32
+    },
+    {
+     "word": "des",
+     "start": 110.57,
+     "end": 110.68
+    },
+    {
+     "word": "collègues",
+     "start": 110.68,
+     "end": 111.08
+    },
+    {
+     "word": "un",
+     "start": 111.44,
+     "end": 111.52
+    },
+    {
+     "word": "salaire",
+     "start": 111.52,
+     "end": 111.96
+    },
+    {
+     "word": "des",
+     "start": 112.28,
+     "end": 112.36
+    },
+    {
+     "word": "conséquences",
+     "start": 112.36,
+     "end": 112.86
+    },
+    {
+     "word": "immédiates",
+     "start": 112.86,
+     "end": 113.34
+    },
+    {
+     "word": "si",
+     "start": 113.34,
+     "end": 113.5
+    },
+    {
+     "word": "on",
+     "start": 113.5,
+     "end": 113.58
+    },
+    {
+     "word": "n'y",
+     "start": 113.58,
+     "end": 113.7
+    },
+    {
+     "word": "va",
+     "start": 113.7,
+     "end": 113.78
+    },
+    {
+     "word": "pas",
+     "start": 113.78,
+     "end": 113.94
+    }
+   ]
+  },
+  {
+   "text": "Tout ça ajoute du poids du bon côté de la balance.",
+   "start": 114.6,
+   "end": 116.68,
+   "words": [
+    {
+     "word": "Tout",
+     "start": 114.6,
+     "end": 114.68
+    },
+    {
+     "word": "ça",
+     "start": 114.68,
+     "end": 114.86
+    },
+    {
+     "word": "ajoute",
+     "start": 114.86,
+     "end": 115.2
+    },
+    {
+     "word": "du",
+     "start": 115.2,
+     "end": 115.34
+    },
+    {
+     "word": "poids",
+     "start": 115.34,
+     "end": 115.56
+    },
+    {
+     "word": "du",
+     "start": 115.56,
+     "end": 115.74
+    },
+    {
+     "word": "bon",
+     "start": 115.74,
+     "end": 115.94
+    },
+    {
+     "word": "côté",
+     "start": 115.94,
+     "end": 116.18
+    },
+    {
+     "word": "de",
+     "start": 116.18,
+     "end": 116.26
+    },
+    {
+     "word": "la",
+     "start": 116.26,
+     "end": 116.34
+    },
+    {
+     "word": "balance",
+     "start": 116.34,
+     "end": 116.68
+    }
+   ]
+  },
+  {
+   "text": "L'assiette, elle, n'a personne pour la défendre.",
+   "start": 117.36,
+   "end": 120.16,
+   "words": [
+    {
+     "word": "L'assiette",
+     "start": 117.36,
+     "end": 117.84
+    },
+    {
+     "word": "elle",
+     "start": 117.92,
+     "end": 118.5
+    },
+    {
+     "word": "n'a",
+     "start": 118.68,
+     "end": 119.12
+    },
+    {
+     "word": "personne",
+     "start": 119.12,
+     "end": 119.46
+    },
+    {
+     "word": "pour",
+     "start": 119.46,
+     "end": 119.64
+    },
+    {
+     "word": "la",
+     "start": 119.64,
+     "end": 119.76
+    },
+    {
+     "word": "défendre",
+     "start": 119.76,
+     "end": 120.16
+    }
+   ]
+  },
+  {
+   "text": "Voilà notre première réponse.",
+   "start": 121.72,
+   "end": 123.68,
+   "words": [
+    {
+     "word": "Voilà",
+     "start": 121.72,
+     "end": 122.32
+    },
+    {
+     "word": "notre",
+     "start": 122.34,
+     "end": 122.92
+    },
+    {
+     "word": "première",
+     "start": 122.92,
+     "end": 123.26
+    },
+    {
+     "word": "réponse",
+     "start": 123.26,
+     "end": 123.68
+    }
+   ]
+  },
+  {
+   "text": "On peut tenir toute la journée au bureau, et caler le soir devant un évier.",
+   "start": 124.02,
+   "end": 127.58,
+   "words": [
+    {
+     "word": "On",
+     "start": 124.02,
+     "end": 124.1
+    },
+    {
+     "word": "peut",
+     "start": 124.1,
+     "end": 124.22
+    },
+    {
+     "word": "tenir",
+     "start": 124.22,
+     "end": 124.5
+    },
+    {
+     "word": "toute",
+     "start": 124.5,
+     "end": 124.84
+    },
+    {
+     "word": "la",
+     "start": 124.84,
+     "end": 124.96
+    },
+    {
+     "word": "journée",
+     "start": 124.96,
+     "end": 125.22
+    },
+    {
+     "word": "au",
+     "start": 125.22,
+     "end": 125.46
+    },
+    {
+     "word": "bureau",
+     "start": 125.46,
+     "end": 125.8
+    },
+    {
+     "word": "et",
+     "start": 125.8,
+     "end": 126.34
+    },
+    {
+     "word": "caler",
+     "start": 126.34,
+     "end": 126.62
+    },
+    {
+     "word": "le",
+     "start": 126.62,
+     "end": 126.72
+    },
+    {
+     "word": "soir",
+     "start": 126.72,
+     "end": 126.92
+    },
+    {
+     "word": "devant",
+     "start": 126.92,
+     "end": 127.12
+    },
+    {
+     "word": "un",
+     "start": 127.12,
+     "end": 127.28
+    },
+    {
+     "word": "évier",
+     "start": 127.28,
+     "end": 127.58
+    }
+   ]
+  },
+  {
+   "text": "Les deux peuvent être vrais chez la même personne.",
+   "start": 128.3,
+   "end": 130.38,
+   "words": [
+    {
+     "word": "Les",
+     "start": 128.3,
+     "end": 128.4
+    },
+    {
+     "word": "deux",
+     "start": 128.4,
+     "end": 128.54
+    },
+    {
+     "word": "peuvent",
+     "start": 128.54,
+     "end": 128.84
+    },
+    {
+     "word": "être",
+     "start": 128.84,
+     "end": 129.06
+    },
+    {
+     "word": "vrais",
+     "start": 129.06,
+     "end": 129.41
+    },
+    {
+     "word": "chez",
+     "start": 129.41,
+     "end": 129.69
+    },
+    {
+     "word": "la",
+     "start": 129.69,
+     "end": 129.82
+    },
+    {
+     "word": "même",
+     "start": 129.82,
+     "end": 129.97
+    },
+    {
+     "word": "personne",
+     "start": 129.97,
+     "end": 130.38
+    }
+   ]
+  },
+  {
+   "text": "Je précise deux choses, par honnêteté.",
+   "start": 131.31,
+   "end": 133.1,
+   "words": [
+    {
+     "word": "Je",
+     "start": 131.31,
+     "end": 131.36
+    },
+    {
+     "word": "précise",
+     "start": 131.36,
+     "end": 131.72
+    },
+    {
+     "word": "deux",
+     "start": 131.72,
+     "end": 131.86
+    },
+    {
+     "word": "choses",
+     "start": 131.86,
+     "end": 132.18
+    },
+    {
+     "word": "par",
+     "start": 132.18,
+     "end": 132.66
+    },
+    {
+     "word": "honnêteté",
+     "start": 132.66,
+     "end": 133.1
+    }
+   ]
+  },
+  {
+   "text": "Cette étude était petite, trente-cinq personnes.",
+   "start": 133.61,
+   "end": 136.08,
+   "words": [
+    {
+     "word": "Cette",
+     "start": 133.61,
+     "end": 133.76
+    },
+    {
+     "word": "étude",
+     "start": 133.76,
+     "end": 134.06
+    },
+    {
+     "word": "était",
+     "start": 134.06,
+     "end": 134.36
+    },
+    {
+     "word": "petite",
+     "start": 134.36,
+     "end": 134.86
+    },
+    {
+     "word": "trente-cinq",
+     "start": 135.31,
+     "end": 135.52
+    },
+    {
+     "word": "personnes",
+     "start": 135.52,
+     "end": 136.08
+    }
+   ]
+  },
+  {
+   "text": "D'autres équipes ont obtenu depuis des résultats qui vont souvent dans le même sens.",
+   "start": 136.61,
+   "end": 141.12,
+   "words": [
+    {
+     "word": "D'autres",
+     "start": 136.61,
+     "end": 136.84
+    },
+    {
+     "word": "équipes",
+     "start": 136.84,
+     "end": 137.36
+    },
+    {
+     "word": "ont",
+     "start": 137.36,
+     "end": 137.88
+    },
+    {
+     "word": "obtenu",
+     "start": 137.88,
+     "end": 138.44
+    },
+    {
+     "word": "depuis",
+     "start": 138.44,
+     "end": 138.91
+    },
+    {
+     "word": "des",
+     "start": 138.91,
+     "end": 139.16
+    },
+    {
+     "word": "résultats",
+     "start": 139.16,
+     "end": 139.58
+    },
+    {
+     "word": "qui",
+     "start": 139.58,
+     "end": 139.72
+    },
+    {
+     "word": "vont",
+     "start": 139.72,
+     "end": 139.9
+    },
+    {
+     "word": "souvent",
+     "start": 139.9,
+     "end": 140.26
+    },
+    {
+     "word": "dans",
+     "start": 140.26,
+     "end": 140.44
+    },
+    {
+     "word": "le",
+     "start": 140.44,
+     "end": 140.58
+    },
+    {
+     "word": "même",
+     "start": 140.58,
+     "end": 140.74
+    },
+    {
+     "word": "sens",
+     "start": 140.74,
+     "end": 141.12
+    }
+   ]
+  },
+  {
+   "text": "Et la balance est une image.",
+   "start": 141.7,
+   "end": 142.88,
+   "words": [
+    {
+     "word": "Et",
+     "start": 141.7,
+     "end": 141.76
+    },
+    {
+     "word": "la",
+     "start": 141.76,
+     "end": 141.88
+    },
+    {
+     "word": "balance",
+     "start": 141.88,
+     "end": 142.18
+    },
+    {
+     "word": "est",
+     "start": 142.18,
+     "end": 142.38
+    },
+    {
+     "word": "une",
+     "start": 142.38,
+     "end": 142.54
+    },
+    {
+     "word": "image",
+     "start": 142.54,
+     "end": 142.88
+    }
+   ]
+  },
+  {
+   "text": "Les scientifiques discutent encore du mécanisme exact.",
+   "start": 143.57,
+   "end": 146.0,
+   "words": [
+    {
+     "word": "Les",
+     "start": 143.57,
+     "end": 143.63
+    },
+    {
+     "word": "scientifiques",
+     "start": 143.63,
+     "end": 144.13
+    },
+    {
+     "word": "discutent",
+     "start": 144.13,
+     "end": 144.6
+    },
+    {
+     "word": "encore",
+     "start": 144.67,
+     "end": 144.9
+    },
+    {
+     "word": "du",
+     "start": 144.9,
+     "end": 145.06
+    },
+    {
+     "word": "mécanisme",
+     "start": 145.06,
+     "end": 145.58
+    },
+    {
+     "word": "exact",
+     "start": 145.58,
+     "end": 146.0
+    }
+   ]
+  },
+  {
+   "text": "Mais l'envie n'est qu'une partie du problème.",
+   "start": 147.27,
+   "end": 149.02,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 147.27,
+     "end": 147.36
+    },
+    {
+     "word": "l'envie",
+     "start": 147.36,
+     "end": 147.72
+    },
+    {
+     "word": "n'est",
+     "start": 147.72,
+     "end": 148.04
+    },
+    {
+     "word": "qu'une",
+     "start": 148.04,
+     "end": 148.24
+    },
+    {
+     "word": "partie",
+     "start": 148.24,
+     "end": 148.52
+    },
+    {
+     "word": "du",
+     "start": 148.52,
+     "end": 148.66
+    },
+    {
+     "word": "problème",
+     "start": 148.66,
+     "end": 149.02
+    }
+   ]
+  },
+  {
+   "text": "La dépression touche aussi le corps.",
+   "start": 149.27,
+   "end": 151.06,
+   "words": [
+    {
+     "word": "La",
+     "start": 149.27,
+     "end": 149.36
+    },
+    {
+     "word": "dépression",
+     "start": 149.36,
+     "end": 149.76
+    },
+    {
+     "word": "touche",
+     "start": 149.76,
+     "end": 150.06
+    },
+    {
+     "word": "aussi",
+     "start": 150.06,
+     "end": 150.28
+    },
+    {
+     "word": "le",
+     "start": 150.28,
+     "end": 150.74
+    },
+    {
+     "word": "corps",
+     "start": 150.74,
+     "end": 151.06
+    }
+   ]
+  }
+ ]
+}

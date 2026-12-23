@@ -1,0 +1,1821 @@
+{
+ "duration": 105.126,
+ "sentences": [
+  {
+   "text": "En France, à peu près un adulte sur six a connu un épisode dépressif en un an.",
+   "start": 0.06,
+   "end": 4.68,
+   "words": [
+    {
+     "word": "En",
+     "start": 0.06,
+     "end": 0.16
+    },
+    {
+     "word": "France",
+     "start": 0.16,
+     "end": 0.5
+    },
+    {
+     "word": "à",
+     "start": 0.68,
+     "end": 0.74
+    },
+    {
+     "word": "peu",
+     "start": 0.74,
+     "end": 0.88
+    },
+    {
+     "word": "près",
+     "start": 0.88,
+     "end": 1.1
+    },
+    {
+     "word": "un",
+     "start": 1.1,
+     "end": 1.42
+    },
+    {
+     "word": "adulte",
+     "start": 1.42,
+     "end": 1.8
+    },
+    {
+     "word": "sur",
+     "start": 1.8,
+     "end": 1.98
+    },
+    {
+     "word": "six",
+     "start": 1.98,
+     "end": 2.14
+    },
+    {
+     "word": "a",
+     "start": 2.14,
+     "end": 2.31
+    },
+    {
+     "word": "connu",
+     "start": 2.31,
+     "end": 2.62
+    },
+    {
+     "word": "un",
+     "start": 2.62,
+     "end": 2.86
+    },
+    {
+     "word": "épisode",
+     "start": 2.86,
+     "end": 3.24
+    },
+    {
+     "word": "dépressif",
+     "start": 3.24,
+     "end": 3.86
+    },
+    {
+     "word": "en",
+     "start": 3.86,
+     "end": 4.36
+    },
+    {
+     "word": "un",
+     "start": 4.36,
+     "end": 4.5
+    },
+    {
+     "word": "an",
+     "start": 4.5,
+     "end": 4.68
+    }
+   ]
+  },
+  {
+   "text": "Et plus de la moitié d'entre eux n'ont consulté aucun professionnel de santé.",
+   "start": 4.68,
+   "end": 9.32,
+   "words": [
+    {
+     "word": "Et",
+     "start": 4.68,
+     "end": 5.4
+    },
+    {
+     "word": "plus",
+     "start": 5.4,
+     "end": 5.74
+    },
+    {
+     "word": "de",
+     "start": 5.74,
+     "end": 5.86
+    },
+    {
+     "word": "la",
+     "start": 5.86,
+     "end": 5.98
+    },
+    {
+     "word": "moitié",
+     "start": 5.98,
+     "end": 6.24
+    },
+    {
+     "word": "d'entre",
+     "start": 6.24,
+     "end": 6.52
+    },
+    {
+     "word": "eux",
+     "start": 6.52,
+     "end": 6.74
+    },
+    {
+     "word": "n'ont",
+     "start": 6.74,
+     "end": 7.58
+    },
+    {
+     "word": "consulté",
+     "start": 7.58,
+     "end": 8.1
+    },
+    {
+     "word": "aucun",
+     "start": 8.1,
+     "end": 8.42
+    },
+    {
+     "word": "professionnel",
+     "start": 8.42,
+     "end": 8.96
+    },
+    {
+     "word": "de",
+     "start": 8.96,
+     "end": 9.11
+    },
+    {
+     "word": "santé",
+     "start": 9.11,
+     "end": 9.32
+    }
+   ]
+  },
+  {
+   "text": "Si tu te reconnais dans cette vidéo, elle ne suffit pas pour poser un diagnostic.",
+   "start": 11.41,
+   "end": 14.92,
+   "words": [
+    {
+     "word": "Si",
+     "start": 11.41,
+     "end": 11.5
+    },
+    {
+     "word": "tu",
+     "start": 11.5,
+     "end": 11.62
+    },
+    {
+     "word": "te",
+     "start": 11.62,
+     "end": 11.74
+    },
+    {
+     "word": "reconnais",
+     "start": 11.74,
+     "end": 12.08
+    },
+    {
+     "word": "dans",
+     "start": 12.08,
+     "end": 12.18
+    },
+    {
+     "word": "cette",
+     "start": 12.18,
+     "end": 12.36
+    },
+    {
+     "word": "vidéo",
+     "start": 12.36,
+     "end": 12.7
+    },
+    {
+     "word": "elle",
+     "start": 13.1,
+     "end": 13.18
+    },
+    {
+     "word": "ne",
+     "start": 13.18,
+     "end": 13.42
+    },
+    {
+     "word": "suffit",
+     "start": 13.42,
+     "end": 13.78
+    },
+    {
+     "word": "pas",
+     "start": 13.78,
+     "end": 13.94
+    },
+    {
+     "word": "pour",
+     "start": 13.94,
+     "end": 14.12
+    },
+    {
+     "word": "poser",
+     "start": 14.12,
+     "end": 14.38
+    },
+    {
+     "word": "un",
+     "start": 14.38,
+     "end": 14.48
+    },
+    {
+     "word": "diagnostic",
+     "start": 14.48,
+     "end": 14.92
+    }
+   ]
+  },
+  {
+   "text": "Mais elle peut t'aider à commencer la conversation.",
+   "start": 16.55,
+   "end": 18.72,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 16.55,
+     "end": 16.62
+    },
+    {
+     "word": "elle",
+     "start": 16.62,
+     "end": 16.89
+    },
+    {
+     "word": "peut",
+     "start": 16.89,
+     "end": 17.1
+    },
+    {
+     "word": "t'aider",
+     "start": 17.1,
+     "end": 17.48
+    },
+    {
+     "word": "à",
+     "start": 17.48,
+     "end": 17.7
+    },
+    {
+     "word": "commencer",
+     "start": 17.7,
+     "end": 18.05
+    },
+    {
+     "word": "la",
+     "start": 18.05,
+     "end": 18.23
+    },
+    {
+     "word": "conversation",
+     "start": 18.23,
+     "end": 18.72
+    }
+   ]
+  },
+  {
+   "text": "Tu peux voir ton médecin traitant, et lui dire simplement :",
+   "start": 19.44,
+   "end": 22.08,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 19.44,
+     "end": 19.52
+    },
+    {
+     "word": "peux",
+     "start": 19.52,
+     "end": 19.7
+    },
+    {
+     "word": "voir",
+     "start": 19.7,
+     "end": 19.98
+    },
+    {
+     "word": "ton",
+     "start": 19.98,
+     "end": 20.12
+    },
+    {
+     "word": "médecin",
+     "start": 20.12,
+     "end": 20.44
+    },
+    {
+     "word": "traitant",
+     "start": 20.44,
+     "end": 20.9
+    },
+    {
+     "word": "et",
+     "start": 20.9,
+     "end": 21.18
+    },
+    {
+     "word": "lui",
+     "start": 21.18,
+     "end": 21.34
+    },
+    {
+     "word": "dire",
+     "start": 21.34,
+     "end": 21.58
+    },
+    {
+     "word": "simplement",
+     "start": 21.58,
+     "end": 22.08
+    }
+   ]
+  },
+  {
+   "text": "depuis telle date, je dors mal, je n'ai plus envie de rien, et ça pèse sur mon quotidien.",
+   "start": 22.61,
+   "end": 26.52,
+   "words": [
+    {
+     "word": "depuis",
+     "start": 22.61,
+     "end": 22.84
+    },
+    {
+     "word": "telle",
+     "start": 22.84,
+     "end": 23.04
+    },
+    {
+     "word": "date",
+     "start": 23.04,
+     "end": 23.32
+    },
+    {
+     "word": "je",
+     "start": 23.38,
+     "end": 23.54
+    },
+    {
+     "word": "dors",
+     "start": 23.54,
+     "end": 23.74
+    },
+    {
+     "word": "mal",
+     "start": 23.74,
+     "end": 23.96
+    },
+    {
+     "word": "je",
+     "start": 24.22,
+     "end": 24.3
+    },
+    {
+     "word": "n'ai",
+     "start": 24.3,
+     "end": 24.44
+    },
+    {
+     "word": "plus",
+     "start": 24.44,
+     "end": 24.6
+    },
+    {
+     "word": "envie",
+     "start": 24.6,
+     "end": 24.78
+    },
+    {
+     "word": "de",
+     "start": 24.78,
+     "end": 24.94
+    },
+    {
+     "word": "rien",
+     "start": 24.94,
+     "end": 25.18
+    },
+    {
+     "word": "et",
+     "start": 25.18,
+     "end": 25.42
+    },
+    {
+     "word": "ça",
+     "start": 25.42,
+     "end": 25.58
+    },
+    {
+     "word": "pèse",
+     "start": 25.58,
+     "end": 25.76
+    },
+    {
+     "word": "sur",
+     "start": 25.76,
+     "end": 25.9
+    },
+    {
+     "word": "mon",
+     "start": 25.9,
+     "end": 26.02
+    },
+    {
+     "word": "quotidien",
+     "start": 26.02,
+     "end": 26.52
+    }
+   ]
+  },
+  {
+   "text": "Des faits, une durée, une conséquence.",
+   "start": 27.08,
+   "end": 29.52,
+   "words": [
+    {
+     "word": "Des",
+     "start": 27.08,
+     "end": 27.2
+    },
+    {
+     "word": "faits",
+     "start": 27.2,
+     "end": 27.54
+    },
+    {
+     "word": "une",
+     "start": 27.91,
+     "end": 28.02
+    },
+    {
+     "word": "durée",
+     "start": 28.02,
+     "end": 28.42
+    },
+    {
+     "word": "une",
+     "start": 28.87,
+     "end": 28.96
+    },
+    {
+     "word": "conséquence",
+     "start": 28.96,
+     "end": 29.52
+    }
+   ]
+  },
+  {
+   "text": "Il existe aussi un dispositif qui s'appelle Mon soutien psy.",
+   "start": 30.59,
+   "end": 33.38,
+   "words": [
+    {
+     "word": "Il",
+     "start": 30.59,
+     "end": 30.66
+    },
+    {
+     "word": "existe",
+     "start": 30.66,
+     "end": 30.92
+    },
+    {
+     "word": "aussi",
+     "start": 30.92,
+     "end": 31.16
+    },
+    {
+     "word": "un",
+     "start": 31.16,
+     "end": 31.38
+    },
+    {
+     "word": "dispositif",
+     "start": 31.38,
+     "end": 32.1
+    },
+    {
+     "word": "qui",
+     "start": 32.1,
+     "end": 32.22
+    },
+    {
+     "word": "s'appelle",
+     "start": 32.22,
+     "end": 32.58
+    },
+    {
+     "word": "Mon",
+     "start": 32.58,
+     "end": 32.79
+    },
+    {
+     "word": "soutien",
+     "start": 32.79,
+     "end": 33.14
+    },
+    {
+     "word": "psy",
+     "start": 33.14,
+     "end": 33.38
+    }
+   ]
+  },
+  {
+   "text": "Jusqu'à douze séances par an chez un psychologue partenaire, remboursées en grande partie, et sans passer d'abord par un médecin.",
+   "start": 33.78,
+   "end": 39.82,
+   "words": [
+    {
+     "word": "Jusqu'à",
+     "start": 33.78,
+     "end": 34.02
+    },
+    {
+     "word": "douze",
+     "start": 34.02,
+     "end": 34.24
+    },
+    {
+     "word": "séances",
+     "start": 34.24,
+     "end": 34.7
+    },
+    {
+     "word": "par",
+     "start": 34.7,
+     "end": 34.97
+    },
+    {
+     "word": "an",
+     "start": 34.97,
+     "end": 35.26
+    },
+    {
+     "word": "chez",
+     "start": 35.26,
+     "end": 35.54
+    },
+    {
+     "word": "un",
+     "start": 35.54,
+     "end": 35.72
+    },
+    {
+     "word": "psychologue",
+     "start": 35.72,
+     "end": 36.18
+    },
+    {
+     "word": "partenaire",
+     "start": 36.18,
+     "end": 36.78
+    },
+    {
+     "word": "remboursées",
+     "start": 36.78,
+     "end": 37.36
+    },
+    {
+     "word": "en",
+     "start": 37.36,
+     "end": 37.5
+    },
+    {
+     "word": "grande",
+     "start": 37.5,
+     "end": 37.7
+    },
+    {
+     "word": "partie",
+     "start": 37.7,
+     "end": 38.1
+    },
+    {
+     "word": "et",
+     "start": 38.1,
+     "end": 38.6
+    },
+    {
+     "word": "sans",
+     "start": 38.6,
+     "end": 38.74
+    },
+    {
+     "word": "passer",
+     "start": 38.74,
+     "end": 39.0
+    },
+    {
+     "word": "d'abord",
+     "start": 39.0,
+     "end": 39.26
+    },
+    {
+     "word": "par",
+     "start": 39.26,
+     "end": 39.42
+    },
+    {
+     "word": "un",
+     "start": 39.42,
+     "end": 39.54
+    },
+    {
+     "word": "médecin",
+     "start": 39.54,
+     "end": 39.82
+    }
+   ]
+  },
+  {
+   "text": "Il est prévu pour les difficultés légères à modérées.",
+   "start": 40.18,
+   "end": 42.7,
+   "words": [
+    {
+     "word": "Il",
+     "start": 40.18,
+     "end": 40.26
+    },
+    {
+     "word": "est",
+     "start": 40.26,
+     "end": 40.36
+    },
+    {
+     "word": "prévu",
+     "start": 40.36,
+     "end": 40.64
+    },
+    {
+     "word": "pour",
+     "start": 40.64,
+     "end": 40.98
+    },
+    {
+     "word": "les",
+     "start": 40.98,
+     "end": 41.12
+    },
+    {
+     "word": "difficultés",
+     "start": 41.12,
+     "end": 41.6
+    },
+    {
+     "word": "légères",
+     "start": 41.6,
+     "end": 42.08
+    },
+    {
+     "word": "à",
+     "start": 42.08,
+     "end": 42.34
+    },
+    {
+     "word": "modérées",
+     "start": 42.34,
+     "end": 42.7
+    }
+   ]
+  },
+  {
+   "text": "Et si tu penses à quelqu'un, on peut réutiliser tout ce qu'on vient de voir.",
+   "start": 43.84,
+   "end": 47.84,
+   "words": [
+    {
+     "word": "Et",
+     "start": 43.84,
+     "end": 43.96
+    },
+    {
+     "word": "si",
+     "start": 43.96,
+     "end": 44.1
+    },
+    {
+     "word": "tu",
+     "start": 44.1,
+     "end": 44.24
+    },
+    {
+     "word": "penses",
+     "start": 44.24,
+     "end": 44.62
+    },
+    {
+     "word": "à",
+     "start": 44.62,
+     "end": 44.72
+    },
+    {
+     "word": "quelqu'un",
+     "start": 44.72,
+     "end": 45.12
+    },
+    {
+     "word": "on",
+     "start": 45.44,
+     "end": 45.5
+    },
+    {
+     "word": "peut",
+     "start": 45.5,
+     "end": 45.64
+    },
+    {
+     "word": "réutiliser",
+     "start": 45.64,
+     "end": 46.32
+    },
+    {
+     "word": "tout",
+     "start": 46.32,
+     "end": 46.94
+    },
+    {
+     "word": "ce",
+     "start": 46.94,
+     "end": 47.08
+    },
+    {
+     "word": "qu'on",
+     "start": 47.27,
+     "end": 47.34
+    },
+    {
+     "word": "vient",
+     "start": 47.34,
+     "end": 47.48
+    },
+    {
+     "word": "de",
+     "start": 47.48,
+     "end": 47.58
+    },
+    {
+     "word": "voir",
+     "start": 47.58,
+     "end": 47.84
+    }
+   ]
+  },
+  {
+   "text": "« Secoue-toi. »",
+   "start": 48.29,
+   "end": 48.76,
+   "words": [
+    {
+     "word": "Secoue-toi",
+     "start": 48.29,
+     "end": 48.76
+    }
+   ]
+  },
+  {
+   "text": "Ça s'adresse à la volonté, et on a vu que le problème se situe ailleurs.",
+   "start": 49.24,
+   "end": 52.56,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 49.24,
+     "end": 49.4
+    },
+    {
+     "word": "s'adresse",
+     "start": 49.4,
+     "end": 49.76
+    },
+    {
+     "word": "à",
+     "start": 49.76,
+     "end": 49.86
+    },
+    {
+     "word": "la",
+     "start": 49.86,
+     "end": 49.96
+    },
+    {
+     "word": "volonté",
+     "start": 49.96,
+     "end": 50.46
+    },
+    {
+     "word": "et",
+     "start": 50.46,
+     "end": 50.7
+    },
+    {
+     "word": "on",
+     "start": 50.7,
+     "end": 50.82
+    },
+    {
+     "word": "a",
+     "start": 50.82,
+     "end": 50.96
+    },
+    {
+     "word": "vu",
+     "start": 50.96,
+     "end": 51.06
+    },
+    {
+     "word": "que",
+     "start": 51.06,
+     "end": 51.2
+    },
+    {
+     "word": "le",
+     "start": 51.2,
+     "end": 51.32
+    },
+    {
+     "word": "problème",
+     "start": 51.32,
+     "end": 51.62
+    },
+    {
+     "word": "se",
+     "start": 51.62,
+     "end": 51.8
+    },
+    {
+     "word": "situe",
+     "start": 51.8,
+     "end": 52.1
+    },
+    {
+     "word": "ailleurs",
+     "start": 52.1,
+     "end": 52.56
+    }
+   ]
+  },
+  {
+   "text": "« Appelle-moi si tu as besoin », c'est gentil, mais ça lui laisse tout l'effort.",
+   "start": 53.36,
+   "end": 56.7,
+   "words": [
+    {
+     "word": "Appelle-moi",
+     "start": 53.36,
+     "end": 53.7
+    },
+    {
+     "word": "si",
+     "start": 53.7,
+     "end": 53.86
+    },
+    {
+     "word": "tu",
+     "start": 53.86,
+     "end": 53.96
+    },
+    {
+     "word": "as",
+     "start": 53.96,
+     "end": 54.06
+    },
+    {
+     "word": "besoin",
+     "start": 54.06,
+     "end": 54.4
+    },
+    {
+     "word": "c'est",
+     "start": 54.72,
+     "end": 54.88
+    },
+    {
+     "word": "gentil",
+     "start": 54.88,
+     "end": 55.3
+    },
+    {
+     "word": "mais",
+     "start": 55.3,
+     "end": 55.5
+    },
+    {
+     "word": "ça",
+     "start": 55.5,
+     "end": 55.64
+    },
+    {
+     "word": "lui",
+     "start": 55.64,
+     "end": 55.78
+    },
+    {
+     "word": "laisse",
+     "start": 55.78,
+     "end": 56.0
+    },
+    {
+     "word": "tout",
+     "start": 56.0,
+     "end": 56.22
+    },
+    {
+     "word": "l'effort",
+     "start": 56.22,
+     "end": 56.7
+    }
+   ]
+  },
+  {
+   "text": "Une aide concrète allège la balance.",
+   "start": 57.5,
+   "end": 59.18,
+   "words": [
+    {
+     "word": "Une",
+     "start": 57.5,
+     "end": 57.6
+    },
+    {
+     "word": "aide",
+     "start": 57.6,
+     "end": 57.74
+    },
+    {
+     "word": "concrète",
+     "start": 57.74,
+     "end": 58.26
+    },
+    {
+     "word": "allège",
+     "start": 58.26,
+     "end": 58.66
+    },
+    {
+     "word": "la",
+     "start": 58.66,
+     "end": 58.78
+    },
+    {
+     "word": "balance",
+     "start": 58.78,
+     "end": 59.18
+    }
+   ]
+  },
+  {
+   "text": "Je passe jeudi, j'apporte à manger.",
+   "start": 59.84,
+   "end": 61.42,
+   "words": [
+    {
+     "word": "Je",
+     "start": 59.84,
+     "end": 59.92
+    },
+    {
+     "word": "passe",
+     "start": 59.92,
+     "end": 60.08
+    },
+    {
+     "word": "jeudi",
+     "start": 60.08,
+     "end": 60.44
+    },
+    {
+     "word": "j'apporte",
+     "start": 60.64,
+     "end": 61.08
+    },
+    {
+     "word": "à",
+     "start": 61.08,
+     "end": 61.18
+    },
+    {
+     "word": "manger",
+     "start": 61.18,
+     "end": 61.42
+    }
+   ]
+  },
+  {
+   "text": "On cherche un rendez-vous ensemble ?",
+   "start": 61.83,
+   "end": 62.88,
+   "words": [
+    {
+     "word": "On",
+     "start": 61.83,
+     "end": 61.9
+    },
+    {
+     "word": "cherche",
+     "start": 61.9,
+     "end": 62.14
+    },
+    {
+     "word": "un",
+     "start": 62.14,
+     "end": 62.28
+    },
+    {
+     "word": "rendez-vous",
+     "start": 62.28,
+     "end": 62.6
+    },
+    {
+     "word": "ensemble",
+     "start": 62.6,
+     "end": 62.88
+    }
+   ]
+  },
+  {
+   "text": "Et si des idées de mort sont là, les tiennes ou celles d'un proche, on n'attend pas.",
+   "start": 64.18,
+   "end": 68.08,
+   "words": [
+    {
+     "word": "Et",
+     "start": 64.18,
+     "end": 64.21
+    },
+    {
+     "word": "si",
+     "start": 64.21,
+     "end": 64.31
+    },
+    {
+     "word": "des",
+     "start": 64.31,
+     "end": 64.48
+    },
+    {
+     "word": "idées",
+     "start": 64.48,
+     "end": 64.66
+    },
+    {
+     "word": "de",
+     "start": 64.66,
+     "end": 64.81
+    },
+    {
+     "word": "mort",
+     "start": 64.81,
+     "end": 64.98
+    },
+    {
+     "word": "sont",
+     "start": 64.98,
+     "end": 65.14
+    },
+    {
+     "word": "là",
+     "start": 65.14,
+     "end": 65.32
+    },
+    {
+     "word": "les",
+     "start": 65.5,
+     "end": 65.66
+    },
+    {
+     "word": "tiennes",
+     "start": 65.66,
+     "end": 66.04
+    },
+    {
+     "word": "ou",
+     "start": 66.04,
+     "end": 66.44
+    },
+    {
+     "word": "celles",
+     "start": 66.44,
+     "end": 66.66
+    },
+    {
+     "word": "d'un",
+     "start": 66.66,
+     "end": 66.88
+    },
+    {
+     "word": "proche",
+     "start": 66.88,
+     "end": 67.2
+    },
+    {
+     "word": "on",
+     "start": 67.54,
+     "end": 67.62
+    },
+    {
+     "word": "n'attend",
+     "start": 67.62,
+     "end": 67.84
+    },
+    {
+     "word": "pas",
+     "start": 67.84,
+     "end": 68.08
+    }
+   ]
+  },
+  {
+   "text": "Le 3114 est gratuit, jour et nuit, et des professionnels y répondent.",
+   "start": 68.43,
+   "end": 72.64,
+   "words": [
+    {
+     "word": "Le",
+     "start": 68.43,
+     "end": 68.54
+    },
+    {
+     "word": "3114",
+     "start": 68.54,
+     "end": 69.28
+    },
+    {
+     "word": "est",
+     "start": 69.28,
+     "end": 69.45
+    },
+    {
+     "word": "gratuit",
+     "start": 69.45,
+     "end": 69.78
+    },
+    {
+     "word": "jour",
+     "start": 69.95,
+     "end": 70.18
+    },
+    {
+     "word": "et",
+     "start": 70.18,
+     "end": 70.34
+    },
+    {
+     "word": "nuit",
+     "start": 70.34,
+     "end": 70.56
+    },
+    {
+     "word": "et",
+     "start": 71.05,
+     "end": 71.12
+    },
+    {
+     "word": "des",
+     "start": 71.12,
+     "end": 71.23
+    },
+    {
+     "word": "professionnels",
+     "start": 71.23,
+     "end": 71.9
+    },
+    {
+     "word": "y",
+     "start": 71.9,
+     "end": 72.26
+    },
+    {
+     "word": "répondent",
+     "start": 72.26,
+     "end": 72.64
+    }
+   ]
+  },
+  {
+   "text": "En cas de danger immédiat, c'est le 15.",
+   "start": 73.2,
+   "end": 74.98,
+   "words": [
+    {
+     "word": "En",
+     "start": 73.2,
+     "end": 73.26
+    },
+    {
+     "word": "cas",
+     "start": 73.26,
+     "end": 73.38
+    },
+    {
+     "word": "de",
+     "start": 73.38,
+     "end": 73.52
+    },
+    {
+     "word": "danger",
+     "start": 73.52,
+     "end": 73.76
+    },
+    {
+     "word": "immédiat",
+     "start": 73.76,
+     "end": 74.22
+    },
+    {
+     "word": "c'est",
+     "start": 74.43,
+     "end": 74.66
+    },
+    {
+     "word": "le",
+     "start": 74.66,
+     "end": 74.76
+    },
+    {
+     "word": "15",
+     "start": 74.76,
+     "end": 74.98
+    }
+   ]
+  },
+  {
+   "text": "Revenons à notre question.",
+   "start": 76.5,
+   "end": 77.48,
+   "words": [
+    {
+     "word": "Revenons",
+     "start": 76.5,
+     "end": 76.88
+    },
+    {
+     "word": "à",
+     "start": 76.88,
+     "end": 76.95
+    },
+    {
+     "word": "notre",
+     "start": 76.95,
+     "end": 77.14
+    },
+    {
+     "word": "question",
+     "start": 77.14,
+     "end": 77.48
+    }
+   ]
+  },
+  {
+   "text": "Pourquoi une personne en dépression peut-elle aller travailler, et ne pas réussir à laver une assiette ?",
+   "start": 77.96,
+   "end": 82.44,
+   "words": [
+    {
+     "word": "Pourquoi",
+     "start": 77.96,
+     "end": 78.4
+    },
+    {
+     "word": "une",
+     "start": 78.4,
+     "end": 78.7
+    },
+    {
+     "word": "personne",
+     "start": 78.7,
+     "end": 79.08
+    },
+    {
+     "word": "en",
+     "start": 79.08,
+     "end": 79.26
+    },
+    {
+     "word": "dépression",
+     "start": 79.26,
+     "end": 79.66
+    },
+    {
+     "word": "peut-elle",
+     "start": 79.66,
+     "end": 80.02
+    },
+    {
+     "word": "aller",
+     "start": 80.02,
+     "end": 80.18
+    },
+    {
+     "word": "travailler",
+     "start": 80.18,
+     "end": 80.58
+    },
+    {
+     "word": "et",
+     "start": 80.58,
+     "end": 80.84
+    },
+    {
+     "word": "ne",
+     "start": 80.84,
+     "end": 80.94
+    },
+    {
+     "word": "pas",
+     "start": 80.94,
+     "end": 81.09
+    },
+    {
+     "word": "réussir",
+     "start": 81.09,
+     "end": 81.52
+    },
+    {
+     "word": "à",
+     "start": 81.52,
+     "end": 81.64
+    },
+    {
+     "word": "laver",
+     "start": 81.64,
+     "end": 81.88
+    },
+    {
+     "word": "une",
+     "start": 81.88,
+     "end": 82.02
+    },
+    {
+     "word": "assiette",
+     "start": 82.02,
+     "end": 82.44
+    }
+   ]
+  },
+  {
+   "text": "Parce que l'effort lui paraît plus lourd, et la récompense plus lointaine.",
+   "start": 83.13,
+   "end": 86.38,
+   "words": [
+    {
+     "word": "Parce",
+     "start": 83.13,
+     "end": 83.22
+    },
+    {
+     "word": "que",
+     "start": 83.22,
+     "end": 83.3
+    },
+    {
+     "word": "l'effort",
+     "start": 83.3,
+     "end": 83.58
+    },
+    {
+     "word": "lui",
+     "start": 83.58,
+     "end": 83.72
+    },
+    {
+     "word": "paraît",
+     "start": 83.72,
+     "end": 83.98
+    },
+    {
+     "word": "plus",
+     "start": 83.98,
+     "end": 84.22
+    },
+    {
+     "word": "lourd",
+     "start": 84.22,
+     "end": 84.52
+    },
+    {
+     "word": "et",
+     "start": 84.52,
+     "end": 84.68
+    },
+    {
+     "word": "la",
+     "start": 84.68,
+     "end": 84.8
+    },
+    {
+     "word": "récompense",
+     "start": 84.8,
+     "end": 85.34
+    },
+    {
+     "word": "plus",
+     "start": 85.34,
+     "end": 85.7
+    },
+    {
+     "word": "lointaine",
+     "start": 85.7,
+     "end": 86.38
+    }
+   ]
+  },
+  {
+   "text": "Parce que son sommeil ne la répare plus.",
+   "start": 86.38,
+   "end": 88.8,
+   "words": [
+    {
+     "word": "Parce",
+     "start": 86.38,
+     "end": 87.06
+    },
+    {
+     "word": "que",
+     "start": 87.06,
+     "end": 87.16
+    },
+    {
+     "word": "son",
+     "start": 87.16,
+     "end": 87.3
+    },
+    {
+     "word": "sommeil",
+     "start": 87.3,
+     "end": 87.7
+    },
+    {
+     "word": "ne",
+     "start": 87.7,
+     "end": 87.88
+    },
+    {
+     "word": "la",
+     "start": 87.88,
+     "end": 88.1
+    },
+    {
+     "word": "répare",
+     "start": 88.1,
+     "end": 88.56
+    },
+    {
+     "word": "plus",
+     "start": 88.68,
+     "end": 88.8
+    }
+   ]
+  },
+  {
+   "text": "Parce que ses pensées lui répètent qu'elle n'y arrivera pas.",
+   "start": 89.51,
+   "end": 91.94,
+   "words": [
+    {
+     "word": "Parce",
+     "start": 89.51,
+     "end": 89.6
+    },
+    {
+     "word": "que",
+     "start": 89.6,
+     "end": 89.72
+    },
+    {
+     "word": "ses",
+     "start": 89.72,
+     "end": 89.84
+    },
+    {
+     "word": "pensées",
+     "start": 89.84,
+     "end": 90.22
+    },
+    {
+     "word": "lui",
+     "start": 90.22,
+     "end": 90.42
+    },
+    {
+     "word": "répètent",
+     "start": 90.42,
+     "end": 90.96
+    },
+    {
+     "word": "qu'elle",
+     "start": 90.96,
+     "end": 91.22
+    },
+    {
+     "word": "n'y",
+     "start": 91.22,
+     "end": 91.42
+    },
+    {
+     "word": "arrivera",
+     "start": 91.42,
+     "end": 91.74
+    },
+    {
+     "word": "pas",
+     "start": 91.74,
+     "end": 91.94
+    }
+   ]
+  },
+  {
+   "text": "Et parce que tout cela tourne en rond, jusqu'à ce que quelque chose ouvre le cercle.",
+   "start": 91.94,
+   "end": 96.62,
+   "words": [
+    {
+     "word": "Et",
+     "start": 91.94,
+     "end": 92.6
+    },
+    {
+     "word": "parce",
+     "start": 92.6,
+     "end": 92.76
+    },
+    {
+     "word": "que",
+     "start": 92.76,
+     "end": 92.86
+    },
+    {
+     "word": "tout",
+     "start": 92.86,
+     "end": 92.98
+    },
+    {
+     "word": "cela",
+     "start": 92.98,
+     "end": 93.18
+    },
+    {
+     "word": "tourne",
+     "start": 93.18,
+     "end": 93.58
+    },
+    {
+     "word": "en",
+     "start": 93.58,
+     "end": 93.68
+    },
+    {
+     "word": "rond",
+     "start": 93.68,
+     "end": 93.84
+    },
+    {
+     "word": "jusqu'à",
+     "start": 93.84,
+     "end": 94.28
+    },
+    {
+     "word": "ce",
+     "start": 94.28,
+     "end": 94.36
+    },
+    {
+     "word": "que",
+     "start": 94.36,
+     "end": 94.46
+    },
+    {
+     "word": "quelque",
+     "start": 94.46,
+     "end": 94.72
+    },
+    {
+     "word": "chose",
+     "start": 94.72,
+     "end": 95.1
+    },
+    {
+     "word": "ouvre",
+     "start": 95.1,
+     "end": 95.82
+    },
+    {
+     "word": "le",
+     "start": 96.17,
+     "end": 96.24
+    },
+    {
+     "word": "cercle",
+     "start": 96.24,
+     "end": 96.62
+    }
+   ]
+  },
+  {
+   "text": "Alors la prochaine fois que tu verras une assiette dans un évier, chez toi ou chez quelqu'un d'autre,",
+   "start": 97.68,
+   "end": 101.62,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 97.68,
+     "end": 97.78
+    },
+    {
+     "word": "la",
+     "start": 97.78,
+     "end": 97.94
+    },
+    {
+     "word": "prochaine",
+     "start": 97.94,
+     "end": 98.2
+    },
+    {
+     "word": "fois",
+     "start": 98.2,
+     "end": 98.34
+    },
+    {
+     "word": "que",
+     "start": 98.34,
+     "end": 98.48
+    },
+    {
+     "word": "tu",
+     "start": 98.48,
+     "end": 98.58
+    },
+    {
+     "word": "verras",
+     "start": 98.58,
+     "end": 98.82
+    },
+    {
+     "word": "une",
+     "start": 98.82,
+     "end": 98.92
+    },
+    {
+     "word": "assiette",
+     "start": 98.92,
+     "end": 99.18
+    },
+    {
+     "word": "dans",
+     "start": 99.18,
+     "end": 99.28
+    },
+    {
+     "word": "un",
+     "start": 99.28,
+     "end": 99.44
+    },
+    {
+     "word": "évier",
+     "start": 99.44,
+     "end": 99.82
+    },
+    {
+     "word": "chez",
+     "start": 99.82,
+     "end": 100.36
+    },
+    {
+     "word": "toi",
+     "start": 100.36,
+     "end": 100.6
+    },
+    {
+     "word": "ou",
+     "start": 100.6,
+     "end": 100.92
+    },
+    {
+     "word": "chez",
+     "start": 100.92,
+     "end": 101.04
+    },
+    {
+     "word": "quelqu'un",
+     "start": 101.04,
+     "end": 101.34
+    },
+    {
+     "word": "d'autre",
+     "start": 101.34,
+     "end": 101.62
+    }
+   ]
+  },
+  {
+   "text": "tu sauras qu'elle ne dit rien de la volonté de la personne qui l'a laissée là.",
+   "start": 101.62,
+   "end": 104.96,
+   "words": [
+    {
+     "word": "tu",
+     "start": 101.62,
+     "end": 102.28
+    },
+    {
+     "word": "sauras",
+     "start": 102.28,
+     "end": 102.48
+    },
+    {
+     "word": "qu'elle",
+     "start": 102.48,
+     "end": 102.68
+    },
+    {
+     "word": "ne",
+     "start": 102.68,
+     "end": 102.76
+    },
+    {
+     "word": "dit",
+     "start": 102.76,
+     "end": 102.88
+    },
+    {
+     "word": "rien",
+     "start": 102.88,
+     "end": 103.06
+    },
+    {
+     "word": "de",
+     "start": 103.06,
+     "end": 103.18
+    },
+    {
+     "word": "la",
+     "start": 103.18,
+     "end": 103.3
+    },
+    {
+     "word": "volonté",
+     "start": 103.3,
+     "end": 103.68
+    },
+    {
+     "word": "de",
+     "start": 103.68,
+     "end": 103.78
+    },
+    {
+     "word": "la",
+     "start": 103.78,
+     "end": 103.88
+    },
+    {
+     "word": "personne",
+     "start": 103.88,
+     "end": 104.2
+    },
+    {
+     "word": "qui",
+     "start": 104.2,
+     "end": 104.38
+    },
+    {
+     "word": "l'a",
+     "start": 104.38,
+     "end": 104.52
+    },
+    {
+     "word": "laissée",
+     "start": 104.52,
+     "end": 104.84
+    },
+    {
+     "word": "là",
+     "start": 104.84,
+     "end": 104.96
+    }
+   ]
+  }
+ ]
+}
