@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/tomate-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=56">
+  <link rel="stylesheet" href="style.css?v=57">
 </head>
 <body>
   <header class="top">
@@ -47,6 +47,7 @@
     <section class="vue" id="v-aujardin">
       <button class="btn plein gros" id="btnRecolte">＋ J'ai récolté</button>
       <button class="btn gros dire" id="btnDire"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg> Dire ce que j'ai fait</button>
+      <div class="carte meteo" id="meteo" hidden></div>
       <div class="carte">
         <h2 id="titreSemaine">Cette semaine</h2>
         <div id="semaine"></div>
@@ -226,6 +227,15 @@
   </dialog>
 
   <div class="gain-doigt" id="gainDoigt" aria-hidden="true"></div>
+
+  <dialog id="lieuDlg">
+    <form method="dialog" class="dlg">
+      <div class="tete-dlg"><h2>Ma commune</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
+      <input type="search" id="lieuQ" aria-label="Nom ou code postal de la commune" placeholder="Exemple : Dijon ou 21000" autocomplete="off" maxlength="60">
+      <p class="note" id="lieuAide" role="status"></p>
+      <ul id="lieuListe"></ul>
+    </form>
+  </dialog>
 
   <dialog id="compDlg">
     <form class="dlg" novalidate>
@@ -416,22 +426,23 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=56"></script>
-  <script src="varietes.js?v=56"></script>
-  <script src="credits.js?v=56"></script>
-  <script src="jardin.js?v=56"></script>
-  <script src="voix.js?v=56"></script>
-  <script src="sol.js?v=56"></script>
-  <script src="journal.js?v=56"></script>
-  <script src="protege.js?v=56"></script>
-  <script src="poules.js?v=56"></script>
-  <script src="eau.js?v=56"></script>
-  <script src="potagers.js?v=56"></script>
-  <script src="quantites.js?v=56"></script>
-  <script src="ranger.js?v=56"></script>
-  <script src="suite.js?v=56"></script>
-  <script src="dossier.js?v=56"></script>
-  <script src="complete.js?v=56"></script>
-  <script src="app.js?v=56"></script>
+  <script src="data.js?v=57"></script>
+  <script src="varietes.js?v=57"></script>
+  <script src="credits.js?v=57"></script>
+  <script src="jardin.js?v=57"></script>
+  <script src="voix.js?v=57"></script>
+  <script src="sol.js?v=57"></script>
+  <script src="journal.js?v=57"></script>
+  <script src="protege.js?v=57"></script>
+  <script src="poules.js?v=57"></script>
+  <script src="eau.js?v=57"></script>
+  <script src="potagers.js?v=57"></script>
+  <script src="quantites.js?v=57"></script>
+  <script src="ranger.js?v=57"></script>
+  <script src="suite.js?v=57"></script>
+  <script src="dossier.js?v=57"></script>
+  <script src="meteo.js?v=57"></script>
+  <script src="complete.js?v=57"></script>
+  <script src="app.js?v=57"></script>
 </body>
 </html>

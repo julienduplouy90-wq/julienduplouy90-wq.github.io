@@ -63,7 +63,7 @@ function nettoyer(s) {
   const cases = (l) => Object.fromEntries(Object.entries(l || {}).map(([k, v]) => [k, v && typeof v === "object" ? v.p : v]).filter(([k, v]) => /^\d+,\d+$/.test(k) && connue(v)));
   const net = {
     ...(s.an > 2000 && s.an < 2200 ? { an: Math.round(s.an) } : {}), ...(/^20\d\d-(0[1-9]|1[0-2])$/.test(s.debut) ? { debut: s.debut } : {}), pid: s.pid > 0 ? Math.round(s.pid) : Date.now(), ...(s.titre ? { titre: String(s.titre).slice(0, 30) } : {}), grille: 25, terrain: J.terrain, objets: J.objets, ...(typeof s.nord === "number" && Number.isFinite(s.nord) ? { nord: ((Math.round(s.nord) % 360) + 360) % 360 } : {}), ...(Number.isFinite(+s.sens) && Math.round(s.sens) % 360 ? { sens: Math.round(s.sens) % 360 } : {}),
-    ...(nettoyerEau(s.eau) ? { eau: nettoyerEau(s.eau) } : {}), climat: ["string", "number"].includes(typeof s.climat) ? s.climat : "par",
+    ...(nettoyerEau(s.eau) ? { eau: nettoyerEau(s.eau) } : {}), ...(nettoyerLieu(s.lieu) ? { lieu: nettoyerLieu(s.lieu) } : {}), climat: ["string", "number"].includes(typeof s.climat) ? s.climat : "par",
     planches: s.planches.filter((p) => p && typeof p === "object").map((p) => ({
       id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols * k, 120), rows: ent(p.rows * k, 40), serre: !!p.serre, ...(p.rond ? { rond: true, rows: ent(p.cols * k, 40), cols: ent(p.cols * k, 40) } : {}), ...J.place(p), ...(p.bac && !p.rond ? { bac: true } : {}), ...((p.bac || p.rond) && p.pieds ? { pieds: true } : {}), ...((p.bac || p.rond) && profBac(p.prof) ? { prof: profBac(p.prof) } : {}), ...(p.abri ? { abri: true } : {}), ...(nettoyerProtec(p.protec).length ? { protec: nettoyerProtec(p.protec) } : {}), ...(p.note ? { note: String(p.note).slice(0, 1000) } : {}), ...(Object.hasOwn(EXPOS, p.expo) ? { expo: p.expo } : {}), ...(nettoyerSol(p.sol) ? { sol: nettoyerSol(p.sol) } : {}),
       // v1 : une case était un objet { p: culture }
@@ -674,6 +674,7 @@ function gestes(planches, m) {
 }
 const eau = creerEau({ $, etat: () => S, culture: (id) => CULTURE[id], casesValides, enTerre: (id, serre, m) => pousse(CULTURE[id], serre, m) > 0, chaud: () => !!zone().ete, memo, rendre, ouvrirDlg, MOIS_LONG, versPlan: () => $('.onglet[data-v="plan"]').click() });
 $("#plusEau").onclick = eau.ouvrir;
+const meteo = creerMeteo({ $, esc, etat: () => S, culture: (id) => CULTURE[id], casesValides, enTerre: (id, serre, m) => pousse(CULTURE[id], serre, m) > 0, nomBas: (c) => nomBas(c), memo, rendre, ouvrirDlg, ouvrirPlanche: (p) => { $('.onglet[data-v="plan"]').click(); if (S.terrain) ouvrirPlanche(p); else document.querySelector(`#jardin [data-id="${p.id}"]`)?.scrollIntoView({ block: "center" }); } });
 creerComplete({ $, ouvrirDlg, isoJour: () => isoJour() });
 function montrerPotager(s, meme) { S = s; if (!meme) { histo.length = 0; refaits = []; refaitsAvant = []; essais = {}; ouverte = null; jardin.abandonner(); majAnnuler(); } if (!meme) $("#toast").hidden = true; rendre(); if (!meme) jardin.recadrer(); }
 const potagers = creerPotagers({ ...demarrage, repartir() { const n = exemple(); n.climat = S.climat; montrerPotager(n); allerA("plan"); ouvrirAccueil(true); }, montrer: montrerPotager, $, esc, etat: () => S, nettoyer, surface, planVide, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, composer: () => suite.ouvrirFaire(true), versPlan: () => { $('.onglet[data-v="plan"]').click(); jardin.demanderTaille(); }, });
@@ -1030,6 +1031,7 @@ function faitLe(l, quoi) {
   return jours <= (FRAIS.has(l.c.idb) ? 21 : 120) ? d : null;
 }
 function rendreAuJardin(B) {
+  meteo.dessiner();
   const d = auj();
   $("#titreSemaine").textContent = `Cette semaine · ${jourTxt(isoJour(d))}`;
   const dansPlan = new Set(B.lignes.map((l) => l.c.idb));

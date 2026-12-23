@@ -52,6 +52,11 @@
 - **Version 54** : le gain en kilos et en euros s'affiche au-dessus du doigt pendant qu'on plante, puis s'efface ; il est aussi plus gros dans l'aperçu. Les avertissements sont regroupés : « À vérifier » dans la planche concernée seulement, et une carte « À vérifier » pour tout le potager dans « Au jardin ». Les anciens fraisiers, maïs, blettes et chicorées ne sont plus dits « à l'étroit » (erreur de la v52). Mise en ligne validée le 2026-12-23.
 - **Version 55** : bouton « Version complète, 29 €/an » (annoncée « bientôt ») dans « Au jardin », avec liste d'attente. But : savoir si des gens cliquent avant de coder comptes et paiement ; bilan après 30 vidéos. `attente.php` compte visites et clics sans identifiant, et garde les e-mails hors de `public_html`. L'utilisateur lève ainsi la règle « aucune mention de prix » pour ce bouton. Mise en ligne validée le 2026-12-23.
 - **Version 56** : retour utilisateur « le compte ne se déclenche qu'au deuxième légume » : une case de mâche (40 g) était arrondie à zéro. Sous 1 kg, l'estimation s'affiche en grammes, et sous 1 € en centimes. La fenêtre « Version complète » annonce aussi les alertes météo, le plan partagé, l'année suivante et le bilan en image. Mise en ligne validée le 2026-12-23.
+- **Version 57** : première fonction de la version complète, la météo du potager (`meteo.js`, `meteo.php`) : commune, 7 jours, gel, chaleur, serre, robinet et litres à arroser, planche par planche ; deux exemples (gel tardif, canicule). Invisible du public : s'ouvre avec `?complete=1`, se referme avec `?complete=0`. Mise en ligne à valider.
+
+## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
+
+Une fonction à la fois, de la plus utile à la moins utile : 1. météo du potager (v57) ; 2. sauvegarde en ligne et compte ; 3. rappel de la semaine, avec l'alerte gel envoyée ; 4. plan partagé en famille ; 5. bilan de l'année en image ; 6. année suivante refaite.
 
 ## Reste à faire
 
