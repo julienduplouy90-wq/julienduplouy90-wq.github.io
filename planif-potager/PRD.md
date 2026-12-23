@@ -24,7 +24,7 @@ Ne pas l'ajouter, même si c'est rapide à coder :
 - météo en temps réel, notifications et rappels ;
 - journal des récoltes réelles, photos de son propre jardin ;
 - partage social, commentaires, marketplace de graines ;
-- ajout de variétés précises (on reste au niveau « tomate », « carotte ») ;
+- ajout de variétés précises (on reste au niveau « tomate », « carotte », « pommier » ; la variété exacte se note dans le nom de l'élément) ;
 - application native iOS ou Android.
 
 ## V2 — une fois la V1 en ligne et utilisée
@@ -37,7 +37,7 @@ Ne pas l'ajouter, même si c'est rapide à coder :
 2. Rotation sur plusieurs années (alerte si la même famille revient sur la même planche).
 3. Impression ou export image du plan.
 4. Cultures personnalisées (nom, photo, dates, rendement).
-- **Jardin à l'échelle** (choisi par l'utilisateur le 2026-12-23) : plan du terrain vu du dessus, maison, allées, arbres, serre et planches à leurs vraies mesures. Conception : `docs/JARDIN-A-L-ECHELLE.md`. Construit (v27).
+- **Jardin à l'échelle** (choisi par l'utilisateur le 2026-12-23) : plan du terrain vu du dessus, maison, allées, arbres, serre et planches à leurs vraies mesures. Conception : `docs/JARDIN-A-L-ECHELLE.md`. Construit (v27). Complété (v29) par les bacs ronds, les petits fruits, la vigne, les fruitiers et les légumes sur treillis.
 
 ## Stack
 

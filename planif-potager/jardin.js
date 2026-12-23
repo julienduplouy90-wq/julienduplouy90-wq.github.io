@@ -4,9 +4,12 @@
    `app` donne accès au reste de l'application (données, annuler, dessin des plants). */
 const TYPES_JARDIN = {
   planche: { nom: "Planche", l: 400, w: 100, rang: 3 },
+  bac: { nom: "Bac rond", l: 100, w: 100, rang: 3, rond: true },
   allee: { nom: "Allée", l: 500, w: 100, rang: 1, aspects: ["beton", "dalles", "gravier", "bois", "terre", "herbe"] },
   maison: { nom: "Maison", l: 1000, w: 700, rang: 6, aspects: ["tuile", "ardoise", "brun", "plat"] },
-  arbre: { nom: "Arbre", l: 400, w: 400, rang: 8, rond: true, aspects: ["fruitier", "feuillu", "sapin"] },
+  arbre: { nom: "Arbre", l: 400, w: 400, rang: 8, rond: true, aspects: ["pommier", "poirier", "cerisier", "prunier", "pecher", "abricotier", "figuier", "cognassier", "noyer", "noisetier", "amandier", "olivier", "kaki", "fruitier", "feuillu", "sapin"] },
+  petitfruit: { nom: "Petits fruits", l: 200, w: 60, rang: 5, aspects: ["framboisier", "groseillier", "maquereau", "cassissier", "myrtillier", "murier"] },
+  vigne: { nom: "Vigne", l: 300, w: 60, rang: 5, aspects: ["noir", "blanc", "kiwi"] },
   serre: { nom: "Serre", l: 600, w: 300, rang: 2 },
   terrasse: { nom: "Terrasse", l: 400, w: 300, rang: 0, aspects: ["dalles", "beton", "bois", "gravier"] },
   haie: { nom: "Haie", l: 500, w: 80, rang: 7 },
@@ -16,7 +19,35 @@ const TYPES_JARDIN = {
   eau: { nom: "Récup. d'eau", l: 80, w: 80, rang: 4, rond: true },
   autre: { nom: "Autre", l: 200, w: 200, rang: 4 },
 };
-const ASPECTS_JARDIN = { beton: "Béton", dalles: "Dalles", gravier: "Gravier", bois: "Bois", terre: "Terre", herbe: "Herbe rase", tuile: "Tuiles", ardoise: "Ardoise", brun: "Brun", plat: "Toit plat", fruitier: "Fruitier", feuillu: "Feuillu", sapin: "Sapin" };
+const ASPECTS_JARDIN = { beton: "Béton", dalles: "Dalles", gravier: "Gravier", bois: "Bois", terre: "Terre", herbe: "Herbe rase", tuile: "Tuiles", ardoise: "Ardoise", brun: "Brun", plat: "Toit plat", fruitier: "Autre fruitier", pommier: "Pommier", poirier: "Poirier", cerisier: "Cerisier", prunier: "Prunier", pecher: "Pêcher", abricotier: "Abricotier", figuier: "Figuier", cognassier: "Cognassier", noyer: "Noyer", noisetier: "Noisetier", amandier: "Amandier", olivier: "Olivier", kaki: "Kaki", framboisier: "Framboisier", groseillier: "Groseillier", maquereau: "Groseille maquereau", cassissier: "Cassissier", myrtillier: "Myrtillier", murier: "Mûrier (ronce)", noir: "Raisin noir", blanc: "Raisin blanc", kiwi: "Kiwi", feuillu: "Feuillu", sapin: "Sapin" };
+// Par espèce : taille adulte courante en cm (diamètre, ou longueur × largeur), mois de récolte, feuillage du sombre au clair, couleur, grosseur et nombre de fruits.
+const VERT = ["#3f6b2c", "#4f8036", "#629542", "#79aa52", "#93bf68"], SOMBRE = ["#2c5528", "#386730", "#477b3a", "#5a9048", "#73a75a"], GRIS = ["#56694f", "#6a7d61", "#809276", "#99a98d", "#b4c1a6"], CLAIR = ["#4c7a2c", "#639338", "#7cab48", "#97c05d", "#b2d37a"];
+const ESPECES = {
+  fruitier: { d: 400, tons: VERT, f: "#b93226", g: 7, n: 30 },
+  pommier: { d: 500, re: "août à octobre", tons: VERT, f: "#c8372b", g: 9, n: 34 },
+  poirier: { d: 450, re: "juillet à octobre", tons: SOMBRE, f: "#d3c04a", g: 9, n: 30 },
+  cerisier: { d: 500, re: "mai à juillet", tons: SOMBRE, f: "#a3122b", g: 5.5, n: 70 },
+  prunier: { d: 450, re: "juillet à septembre", tons: VERT, f: "#6a3b7f", g: 7, n: 45 },
+  pecher: { d: 400, re: "juin à septembre", tons: CLAIR, f: "#f0905a", g: 9, n: 28 },
+  abricotier: { d: 450, re: "juin à août", tons: VERT, f: "#f2a031", g: 8, n: 34 },
+  figuier: { d: 400, re: "juillet à octobre", tons: SOMBRE, f: "#54315c", g: 8, n: 22 },
+  cognassier: { d: 400, re: "septembre à octobre", tons: CLAIR, f: "#e8c832", g: 11, n: 20 },
+  noyer: { d: 1000, re: "septembre à octobre", tons: SOMBRE, f: "#8fae4e", g: 5, n: 40 },
+  noisetier: { d: 400, re: "août à septembre", tons: CLAIR, f: "#b98a4c", g: 5, n: 40 },
+  amandier: { d: 450, re: "août à septembre", tons: GRIS, f: "#b5b26a", g: 6, n: 30 },
+  olivier: { d: 350, re: "octobre à décembre", tons: GRIS, f: "#3c3a3f", g: 4.5, n: 50 },
+  kaki: { d: 450, re: "octobre à novembre", tons: VERT, f: "#ee7426", g: 10, n: 26 },
+  feuillu: { d: 500, tons: SOMBRE }, sapin: { d: 400 },
+  framboisier: { l: 200, w: 60, re: "juin à octobre selon la variété", tons: CLAIR, f: "#d5345a", g: 4.5 },
+  groseillier: { l: 130, w: 130, re: "juin à juillet", tons: VERT, f: "#d8202a", g: 3.6 },
+  maquereau: { l: 120, w: 120, re: "juin à juillet", tons: VERT, f: "#c3cf6e", g: 5 },
+  cassissier: { l: 150, w: 150, re: "juin à août", tons: SOMBRE, f: "#2b2030", g: 4 },
+  myrtillier: { l: 120, w: 120, re: "juillet à septembre", tons: SOMBRE, f: "#4a5fa5", g: 4 },
+  murier: { l: 300, w: 80, re: "juillet à septembre", tons: SOMBRE, f: "#2a1830", g: 5 },
+  noir: { l: 300, w: 60, re: "août à octobre", tons: VERT, f: "#4a2a5e", g: 4 },
+  blanc: { l: 300, w: 60, re: "août à octobre", tons: CLAIR, f: "#dbd97a", g: 4 },
+  kiwi: { l: 400, w: 100, re: "octobre à novembre", tons: SOMBRE, f: "#8a6b41", g: 6 },
+};
 const PASSAGE_MIN = 50; // en dessous, on ne circule plus entre deux planches
 
 // Remet d'équerre ce qui vient d'un fichier ou du navigateur.
@@ -25,10 +56,10 @@ function nettoyerJardin(s) {
   const t = s.terrain && typeof s.terrain === "object" ? { l: n(s.terrain.l, 200, 10000, 1000), w: n(s.terrain.w, 200, 10000, 1000) } : null;
   const place = (o) => (t && Number.isFinite(o.x) && Number.isFinite(o.y) ? { x: n(o.x, 0, t.l, 0), y: n(o.y, 0, t.w, 0), rot: ((n(o.rot, -3600, 3600, 0) % 360) + 360) % 360 } : null);
   const objets = !t || !Array.isArray(s.objets) ? [] : s.objets.slice(0, 200).flatMap((o) => {
-    const T = o && Object.hasOwn(TYPES_JARDIN, o.type) && o.type !== "planche" && TYPES_JARDIN[o.type], p = T && place(o);
+    const T = o && Object.hasOwn(TYPES_JARDIN, o.type) && !["planche", "bac"].includes(o.type) && TYPES_JARDIN[o.type], p = T && place(o);
     if (!p) return [];
     const l = n(o.l, 10, 10000, T.l);
-    return [{ id: Math.random().toString(36).slice(2, 9), type: o.type, ...p, l, w: T.rond ? l : n(o.w, 5, 10000, T.w), aspect: T.aspects ? (T.aspects.includes(o.aspect) ? o.aspect : T.aspects[0]) : undefined, nom: o.nom ? String(o.nom).slice(0, 40) : undefined }];
+    return [{ id: Math.random().toString(36).slice(2, 9), type: o.type, ...p, l, w: T.rond ? l : n(o.w, 5, 10000, T.w), aspect: T.aspects ? (T.aspects.includes(o.aspect) ? o.aspect : o.type === "arbre" ? "fruitier" : T.aspects[0]) : undefined, nom: o.nom ? String(o.nom).slice(0, 40) : undefined }];
   });
   return { terrain: t, objets, place };
 }
@@ -37,10 +68,10 @@ function creerJardin(app) {
   const $ = (s) => document.querySelector(s);
   const boite = $("#carte"), toile = $("#toile"), ctx = toile.getContext("2d"), panneau = $("#panneau");
   const S = () => app.etat();
-  let vue = null, choisi = null, attente = null, LW = 0, LH = 0, dpr = 1, guides = [], prevu = 0;
+  let vue = null, choisi = null, attente = null, LW = 0, LH = 0, dpr = 1, guides = [], prevu = 0, cote = null;
 
   /* ---------- Géométrie ---------- */
-  const type = (o) => (o.cols ? "planche" : o.type);
+  const type = (o) => (o.cols ? (o.rond ? "bac" : "planche") : o.type);
   const T = (o) => TYPES_JARDIN[type(o)];
   const long = (o) => (o.cols ? o.cols * 25 : o.l), larg = (o) => (o.cols ? o.rows * 25 : o.w);
   // `attente` : l'élément choisi mais pas encore posé. Il est montré en aperçu et n'entre dans le jardin qu'avec « Poser ici ».
@@ -60,6 +91,14 @@ function creerJardin(app) {
   const cadre = (o) => { const c = coins(o), xs = c.map((p) => p[0]), ys = c.map((p) => p[1]); return { x1: Math.min(...xs), x2: Math.max(...xs), y1: Math.min(...ys), y2: Math.max(...ys) }; };
   // Plus courte distance entre deux rectangles, même tournés : [distance, point, point].
   function distance(a, b) {
+    if (a.rond || b.rond) { // cercle : depuis son centre, moins le rayon
+      const [c, o] = a.rond ? [a, b] : [b, a], R = long(c) / 2;
+      let q = [o.x, o.y], R2 = 0;
+      if (o.rond) R2 = long(o) / 2;
+      else { const [u, v] = versLocal(o, c.x, c.y); q = versMonde(o, Math.max(-long(o) / 2, Math.min(long(o) / 2, u)), Math.max(-larg(o) / 2, Math.min(larg(o) / 2, v))); }
+      const dx = q[0] - c.x, dy = q[1] - c.y, D = Math.hypot(dx, dy) || 1, d = D - R - R2;
+      return d <= 0 ? [0] : [d, [c.x + (dx / D) * R, c.y + (dy / D) * R], [q[0] - (dx / D) * R2, q[1] - (dy / D) * R2]];
+    }
     if (coins(a).some((p) => contient(b, ...p)) || coins(b).some((p) => contient(a, ...p)) || contient(a, b.x, b.y)) return [0];
     let m = [Infinity];
     for (const [u, v] of [[coins(a), coins(b)], [coins(b), coins(a)]]) for (const p of u) for (let i = 0; i < 4; i++) {
@@ -203,7 +242,7 @@ function creerJardin(app) {
       }
       return c;
     }
-    const tons = o.aspect === "fruitier" ? ["#3f6b2c", "#4f8036", "#629542", "#79aa52", "#93bf68"] : ["#2c5528", "#386730", "#477b3a", "#5a9048", "#73a75a"];
+    const E = ESPECES[o.aspect] || ESPECES.feuillu, tons = E.tons;
     for (let k = 0; k < 5; k++) for (let i = 0; i < 90 - k * 8; i++) {
       const a = r() * 6.283, d = Math.sqrt(r()) * R * (0.86 - k * 0.09), t = (R * (0.15 - k * 0.018)) * (0.7 + r() * 0.6);
       const x = Math.cos(a) * d - k * 9, y = Math.sin(a) * d - k * 11;
@@ -211,26 +250,32 @@ function creerJardin(app) {
       g.beginPath(); for (let j = 0; j < 9; j++) { const b = (j / 9) * 6.283, z = t * (0.8 + r() * 0.35); g.lineTo(x + Math.cos(b) * z, y + Math.sin(b) * z); } g.closePath(); g.fill();
     }
     g.globalAlpha = 1;
-    if (o.aspect === "fruitier") for (let i = 0; i < 30; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * R * 0.8, x = Math.cos(a) * d, y = Math.sin(a) * d; g.fillStyle = "#b93226"; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); g.fillStyle = "rgba(255,190,160,.8)"; g.beginPath(); g.arc(x - 2, y - 2.5, 2.2, 0, 7); g.fill(); }
+    if (E.f) for (let i = 0; i < E.n; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * R * 0.8, x = Math.cos(a) * d, y = Math.sin(a) * d; g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.arc(x + 1.5, y + 2, E.g, 0, 7); g.fill(); g.fillStyle = E.f; g.beginPath(); g.arc(x, y, E.g, 0, 7); g.fill(); g.fillStyle = "rgba(255,255,255,.5)"; g.beginPath(); g.arc(x - E.g * 0.3, y - E.g * 0.35, E.g * 0.3, 0, 7); g.fill(); }
     return c;
   });
   const images = {};
   function photo(id) {
-    if (!images[id]) { const i = (images[id] = new Image()); i.onload = () => { for (const k of cache.keys()) if (k[0] === "p") cache.delete(k); dessinerBientot(); }; i.src = `img/${id}.webp`; }
+    if (!images[id]) { const i = (images[id] = new Image()); i.onload = () => { for (const k of cache.keys()) if (k[0] === "p" && k[1] !== "~" || k[0] === "v") cache.delete(k); dessinerBientot(); }; i.src = `img/${id}.webp`; }
     return images[id].complete && images[id].naturalWidth ? images[id] : null;
   }
   // Une planche avec ses légumes, chacun à sa taille ; gardée en image tant que son contenu ne change pas.
   const BORD = 20;
   function imagePlanche(p) {
-    const cle = "p" + p.cols + "x" + p.rows + JSON.stringify(p.cases);
+    const cle = "p" + (p.rond ? "o" : "") + p.cols + "x" + p.rows + JSON.stringify(p.cases);
     if (!cache.has(cle) && cache.size > 160) for (const k of cache.keys()) if (k[0] === "p") cache.delete(k);
     return memoire(cle, () => {
       const l = long(p), w = larg(p), e = Math.min(2.4, 1800 / (Math.max(l, w) + 2 * BORD)), [c, g] = feuille((l + 2 * BORD) * e, (w + 2 * BORD) * e);
       g.scale(e, e); g.translate(BORD, BORD);
+      if (p.rond) {
+        const R = l / 2, disque = (q, c) => { g.fillStyle = c; g.beginPath(); g.arc(R, R, q, 0, 7); g.fill(); };
+        disque(R + 4, "#8a5d3b"); disque(R + 2, "#b98558"); disque(R, M.terre());
+        g.strokeStyle = "rgba(0,0,0,.25)"; g.lineWidth = 3; g.beginPath(); g.arc(R + 1, R + 1.5, R - 2, 2.6, 5.4); g.stroke();
+      } else {
       g.fillStyle = "#8a5d3b"; g.fillRect(-4, -4, l + 8, w + 8); g.fillStyle = "#b98558"; g.fillRect(-4, -4, l + 8, 2.5); g.fillRect(-4, -4, 2.5, w + 8);
       g.fillStyle = M.terre(); g.fillRect(0, 0, l, w); g.fillStyle = "rgba(0,0,0,.22)"; g.fillRect(0, 0, l, 4); g.fillRect(0, 0, 4, w);
+      }
       for (const t of app.plants(p)) {
-        const cu = app.culture(t.id), n = Math.min(25, app.nbPlants(cu, t.w * t.h)), L = t.w * 25, H = t.h * 25, im = photo(t.id);
+        const cu = app.culture(t.id), n = Math.min(25, app.nbPlants(cu, t.w * t.h)), L = t.w * 25, H = t.h * 25, im = photo(cu.idb);
         const gx = Math.max(1, Math.min(n, Math.round(Math.sqrt((n * L) / H) + 0.2))), gy = Math.ceil(n / gx), z = Math.min(L / gx, H / gy) * (n === 1 ? 1.12 : 1.22);
         for (let i = 0; i < n; i++) {
           const li = Math.floor(i / gx), nl = li === gy - 1 ? n - gx * li : gx, x = t.c * 25 + (((i % gx) + 0.5) * L) / nl, y = t.r * 25 + ((li + 0.5) * H) / gy;
@@ -238,12 +283,47 @@ function creerJardin(app) {
           if (im) g.drawImage(im, x - z / 2, y - z / 2, z, z);
           else { g.fillStyle = cu.c; g.beginPath(); g.arc(x, y, z * 0.35, 0, 7); g.fill(); }
         }
+        if (cu.base) { // treillis : piquets et fils le long du rang
+          const y = t.r * 25 + H * 0.5, x = t.c * 25; g.strokeStyle = "rgba(245,235,210,.9)"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + L, y); for (let q = 6; q < L; q += 12) { g.moveTo(x + q, y - 4); g.lineTo(x + q, y + 4); } g.stroke();
+          g.fillStyle = "#c79a63"; for (const q of [x + 1, x + L - 1]) { g.beginPath(); g.arc(q, y, 3, 0, 7); g.fill(); }
+        }
       }
       return c;
     });
   }
+  // Petits fruits et vigne : touffes de feuilles et fruits, gardées en image.
+  function massif(o) {
+    const l = o.l, w = o.w, B = 16;
+    const c = memoire("p~" + o.aspect + l + "x" + w + (graine(o.id) % 5), () => {
+      const e = Math.min(2.2, 1600 / (Math.max(l, w) + 2 * B)), [c, g] = feuille((l + 2 * B) * e, (w + 2 * B) * e), E = ESPECES[o.aspect] || ESPECES.groseillier, r = hasard(graine(o.aspect + (graine(o.id) % 5)));
+      g.scale(e, e); g.translate(B + l / 2, B + w / 2);
+      const buisson = Math.max(l, w) < Math.min(l, w) * 1.4, vigne = o.type === "vigne", t0 = Math.min(18, Math.min(l, w) * 0.2);
+      const point = (m) => { for (;;) { const x = (r() - 0.5) * l * m, y = (r() - 0.5) * w * m; if (!buisson || Math.hypot(x / l, y / w) < 0.5 * m) return [x, y]; } };
+      const N = Math.min(2600, Math.round((l * w) / 55));
+      for (const [dx, dy, coul] of [[7, 9, "rgba(22,38,18,.28)"], [0, 0, null]]) for (let k = 0; k < (coul ? 1 : 5); k++) for (let i = 0; i < N / (coul ? 3 : 5); i++) {
+        const [x, y] = point(0.92 - k * 0.07), t = t0 * (0.5 - k * 0.055) * (0.7 + r() * 0.6);
+        g.fillStyle = coul || E.tons[Math.max(0, Math.min(4, k + (r() > 0.75 ? 1 : 0) - (r() > 0.8 ? 1 : 0)))];
+        g.beginPath(); for (let j = 0; j < 7; j++) { const b = (j / 7) * 6.283, z = t * (0.75 + r() * 0.45); g.lineTo(x + dx - k + Math.cos(b) * z, y + dy - k * 1.3 + Math.sin(b) * z); } g.closePath(); g.fill();
+      }
+      const grain = (x, y, q) => { g.fillStyle = E.f; g.beginPath(); g.arc(x, y, q, 0, 7); g.fill(); g.fillStyle = "rgba(255,255,255,.45)"; g.beginPath(); g.arc(x - q * 0.3, y - q * 0.35, q * 0.3, 0, 7); g.fill(); };
+      for (let i = 0; i < Math.min(500, (l * w) / (vigne ? 1500 : 330)); i++) {
+        const [x, y] = point(0.82);
+        if (vigne && o.aspect !== "kiwi") for (const [a, b] of [[-4, 0], [0, 0], [4, 0], [-2, 4], [2, 4], [0, 8]]) grain(x + a, y + b, E.g * 0.75); // grappe
+        else grain(x, y, E.g);
+      }
+      return c;
+    });
+    return [c, -l / 2 - B, -w / 2 - B, l + 2 * B, w + 2 * B];
+  }
   const PEINDRE = {
     allee: sol, terrasse: sol, maison: toit, cabanon: toit,
+    bac(g, o) { ombre(g, o, 12, true); const i = imagePlanche(o); g.drawImage(i, -long(o) / 2 - BORD, -long(o) / 2 - BORD, long(o) + 2 * BORD, long(o) + 2 * BORD); },
+    petitfruit(g, o) { g.drawImage(...massif(o)); },
+    vigne(g, o) {
+      g.drawImage(...massif(o)); // piquets et fil par-dessus le feuillage
+      const l = o.l, n = Math.max(1, Math.round(l / 150)); g.strokeStyle = "rgba(240,240,235,.75)"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(-l / 2, 0); g.lineTo(l / 2, 0); g.stroke();
+      for (let i = 0; i <= n; i++) { const x = -l / 2 + 4 + ((l - 8) * i) / n; g.fillStyle = "rgba(0,0,0,.3)"; g.beginPath(); g.arc(x + 2, 3, 5, 0, 7); g.fill(); g.fillStyle = "#b08a5c"; g.beginPath(); g.arc(x, 0, 5, 0, 7); g.fill(); }
+    },
     planche(g, o) { ombre(g, o, 9); const i = imagePlanche(o); g.drawImage(i, -long(o) / 2 - BORD, -larg(o) / 2 - BORD, long(o) + 2 * BORD, larg(o) + 2 * BORD); },
     serre(g, o) { ombre(g, o, 16); g.fillStyle = M.chemin(); g.fillRect(-o.l / 2, -o.w / 2, o.l, o.w); g.fillStyle = "rgba(235,240,225,.35)"; g.fillRect(-o.l / 2, -o.w / 2, o.l, o.w); },
     vitres(g, o) {
@@ -273,8 +353,8 @@ function creerJardin(app) {
   const peindre = (g, o, quoi) => { g.save(); g.translate(o.x, o.y); g.rotate(rad(o)); PEINDRE[quoi](g, o); g.restore(); };
 
   /* ---------- Vue ---------- */
-  const grand = matchMedia("(min-width: 821px)"); // panneau à gauche sur grand écran, en bas sinon
-  const visible = () => (grand.matches ? { haut: 14, bas: 14, gauche: 330 } : { haut: 52, bas: panneau.offsetHeight + 8, gauche: 0 }); // zone non couverte
+  const grand = matchMedia("(min-width: 821px), (max-height: 500px) and (orientation: landscape)"); // panneau à gauche sur grand écran ou téléphone couché, en bas sinon
+  const visible = () => (grand.matches ? { haut: 12, bas: 12, gauche: panneau.offsetLeft + panneau.offsetWidth + 10 } : { haut: 52, bas: panneau.offsetHeight + 8, gauche: 0 }); // zone non couverte
   const ecran = (x, y) => [(x - vue.x) * vue.k + LW / 2, (y - vue.y) * vue.k + LH / 2];
   const monde = (px, py) => [(px - LW / 2) / vue.k + vue.x, (py - LH / 2) / vue.k + vue.y];
   const zoomTout = () => { const t = S().terrain, v = visible(); return Math.min((LW - v.gauche - 16) / t.l, (LH - v.haut - v.bas) / t.w); };
@@ -285,6 +365,8 @@ function creerJardin(app) {
   }
   const borner = () => { const t = S().terrain; vue.x = Math.max(0, Math.min(t.l, vue.x)); vue.y = Math.max(0, Math.min(t.w, vue.y)); };
   // Si l'élément choisi passe sous le panneau, on le ramène à l'écran.
+  const NEUTRES = new Set(["fruitier", "feuillu", "sapin"]);
+  const espece = (o) => (ESPECES[o.aspect] && !NEUTRES.has(o.aspect) ? ASPECTS_JARDIN[o.aspect].replace(/ \(.*/, "") : "");
   function montrer(o) {
     const c = cadre(o), v = visible(), [x1, y1] = ecran(c.x1, c.y1), [x2, y2] = ecran(c.x2, c.y2), h = LH - v.bas;
     if (x2 < v.gauche + 40 || x1 > LW - 40) vue.x = o.x - v.gauche / 2 / vue.k;
@@ -338,10 +420,10 @@ function creerJardin(app) {
     // Noms, quand il y a la place
     ctx.font = '600 11.5px "Outfit", system-ui, sans-serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
     for (const o of liste) {
-      if (o === sel || !(o.nom || o.type === "autre")) continue;
-      const n = o.nom || T(o).nom, c = cadre(o); if ((c.x2 - c.x1) * vue.k < ctx.measureText(n).width + 4) continue;
-      const pl = type(o) === "planche", [x, y] = ecran(o.x, pl ? c.y2 : o.y), yy = pl ? y + 9 : y;
-      if (pl && liste.some((q) => { if (q === o || type(q) !== "planche") return false; const b = cadre(q); return b.x1 < c.x2 && b.x2 > c.x1 && b.y1 >= c.y2 - 1 && (b.y1 - c.y2) * vue.k < 15; })) continue; // pas la place
+      if (o === sel || !(o.nom || espece(o) || o.type === "autre")) continue;
+      const n = o.nom || espece(o) || T(o).nom, c = cadre(o); if ((c.x2 - c.x1) * vue.k < ctx.measureText(n).width + 4) continue;
+      const pl = !!o.cols, [x, y] = ecran(o.x, pl ? c.y2 : o.y), yy = pl ? y + 9 : y;
+      if (pl && liste.some((q) => { if (q === o || !q.cols) return false; const b = cadre(q); return b.x1 < c.x2 && b.x2 > c.x1 && b.y1 >= c.y2 - 1 && (b.y1 - c.y2) * vue.k < 15; })) continue; // pas la place
       ctx.strokeStyle = "rgba(30,50,20,.75)"; ctx.lineWidth = 3; ctx.strokeText(n, x, yy); ctx.fillStyle = "#fff"; ctx.fillText(n, x, yy);
     }
     for (const [a, b] of guides) trait(a, b, "#ffd84d", 1.5);
@@ -463,6 +545,7 @@ function creerJardin(app) {
     dansTerrain(o);
   }
   function donnerTaille(o, l, w) {
+    if (o.rond) { o.cols = o.rows = Math.max(2, Math.min(40, Math.round(l / 25))); return; }
     if (o.cols) { o.cols = Math.max(1, Math.min(120, Math.round(l / 25))); o.rows = Math.max(1, Math.min(40, Math.round(w / 25))); return; }
     const R = (v, min) => Math.max(min, Math.min(10000, Math.round(v)));
     o.l = R(l, 10); o.w = T(o).rond ? o.l : R(w, 5);
@@ -479,7 +562,9 @@ function creerJardin(app) {
   function vignette(t, aspect) {
     return memoire("v" + t + aspect, () => {
       const [c, g] = feuille(120), D = TYPES_JARDIN[t], o = { id: "v", type: t, x: 0, y: 0, rot: 0, l: D.l, w: D.w, aspect: aspect || D.aspects?.[0] };
-      if (["allee", "haie", "cloture"].includes(t)) { o.l = 200; o.w = t === "cloture" ? 12 : 90; }
+      if (["allee", "haie", "cloture", "vigne"].includes(t)) { o.l = 200; o.w = t === "cloture" ? 12 : 90; }
+      if (t === "petitfruit" || t === "vigne") { const E = ESPECES[o.aspect]; o.l = t === "vigne" ? 170 : 110; o.w = t === "vigne" ? 70 : E.l > E.w ? 65 : 110; }
+      if (t === "bac") { o.cols = o.rows = 4; o.rond = true; o.cases = {}; for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o.cases[r + "," + k] = "laitue"; }
       if (t === "serre") { o.l = 260; o.w = 190; }
       if (t === "terrasse") { o.l = 220; o.w = 180; }
       if (t === "planche") { o.cols = 8; o.rows = 5; o.cases = {}; for (let r = 0; r < 4; r++) for (let k = 0; k < 8; k++) o.cases[r + "," + k] = "laitue"; }
@@ -493,6 +578,7 @@ function creerJardin(app) {
     panneau.classList.toggle("apercu", !!attente);
     const cle = o ? (o === attente ? "a" : "o") + o.id + JSON.stringify([long(o), larg(o), o.rot, o.aspect, o.nom, o.abri]) : "liste";
     if (panneau.dataset.cle === cle) return;
+    const defile = panneau.querySelector(".aspects")?.scrollLeft || 0; // la liste des espèces reste où elle était
     panneau.dataset.cle = cle; panneau.classList.toggle("ouvert", !!o);
     if (!o) {
       panneau.innerHTML = `<p class="mot">Touchez un élément pour le régler, ou choisissez-en un à ajouter.</p><div class="ajouts">${Object.entries(TYPES_JARDIN).map(([t, D]) => `<button type="button" data-ajout="${t}"><img src="${vignette(t)}" alt=""><span>${D.nom}</span></button>`).join("")}</div>`;
@@ -501,12 +587,15 @@ function creerJardin(app) {
     const t = type(o), v = (n) => +(n / 100).toFixed(2), pas = o.cols ? 0.25 : 0.1;
     const champ = (q, n, txt) => `<label><span>${txt}</span><input type="number" inputmode="decimal" data-champ="${q}" min="0.05" max="100" step="any" value="${v(n)}" aria-label="${txt} en mètres"></label>`;
     panneau.innerHTML = `${o === attente ? '<p class="mot"><b>Aperçu :</b> glissez-le à sa place, puis « Poser ici ».</p>' : ""}
-      <div class="ligne-nom"><input class="nom" data-champ="nom" value="${esc(o.nom || "")}" placeholder="${T(o).nom}" maxlength="40" aria-label="Nom"><button type="button" class="fermer" data-act="fermer" aria-label="Fermer">✕</button></div>
+      <div class="ligne-nom"><input class="nom" data-champ="nom" value="${esc(o.nom || "")}" placeholder="${ESPECES[o.aspect]?.re ? espece(o) + " : quelle variété ?" : T(o).nom}" maxlength="40" aria-label="Nom"><button type="button" class="fermer" data-act="fermer" aria-label="Fermer">✕</button></div>
       <div class="mesures">${T(o).rond ? champ("l", long(o), t === "arbre" ? "Largeur" : "Diamètre") : champ("l", long(o), "Longueur") + champ("w", larg(o), t === "cloture" ? "Épaisseur" : "Largeur")}<em>m</em>
         ${T(o).rond ? "" : `<button type="button" data-act="tourne15" aria-label="Tourner un peu">↻ 15°</button><button type="button" data-act="tourne90" aria-label="Tourner d'un quart de tour">↻ 90°</button>`}</div>
       ${T(o).aspects ? `<div class="aspects">${T(o).aspects.map((a) => `<button type="button" data-aspect="${a}" class="${a === o.aspect ? "sel" : ""}" aria-pressed="${a === o.aspect}"><img src="${vignette(t, a)}" alt="">${ASPECTS_JARDIN[a]}</button>`).join("")}</div>` : ""}
-      <div class="actes">${o === attente ? '<button type="button" class="btn" data-act="fermer">Annuler</button><button type="button" class="btn plein" data-act="poser">Poser ici</button></div>' : `${t === "planche" ? '<button type="button" class="btn plein" data-act="planter">Planter</button>' : ""}<button type="button" class="btn" data-act="copier">Copier</button><button type="button" class="btn danger" data-act="supprimer">Supprimer</button></div>`}`;
+      ${ESPECES[o.aspect]?.re ? `<p class="mot recolte">Récolte : ${ESPECES[o.aspect].re}</p>` : ""}
+      <div class="actes">${o === attente ? '<button type="button" class="btn" data-act="fermer">Annuler</button><button type="button" class="btn plein" data-act="poser">Poser ici</button></div>' : `${o.cols ? '<button type="button" class="btn plein" data-act="planter">Planter</button>' : ""}<button type="button" class="btn" data-act="copier">Copier</button><button type="button" class="btn danger" data-act="supprimer">Supprimer</button></div>`}`;
+    const A = panneau.querySelector(".aspects"); if (A) A.scrollLeft = defile;
   }
+  const tailleAdulte = (o) => { const E = ESPECES[o.aspect]; if (E) { o.l = Math.min(E.d || E.l, S().terrain.l); o.w = E.d ? o.l : Math.min(E.w, S().terrain.w); } };
   function choisir(o) { if (attente && o !== attente) { attente = null; app.majAnnuler(); avis(); } choisi = o ? o.id : null; rendrePanneau(); if (o) montrer(o); dessinerBientot(); }
   async function supprimer(o) {
     if (o.cols && Object.keys(o.cases).length && !(await app.demander(`Supprimer « ${o.nom} » et ses légumes ?`))) return;
@@ -529,12 +618,12 @@ function creerJardin(app) {
     if (b.dataset.ajout) {
       const t = b.dataset.ajout, D = TYPES_JARDIN[t]; if ((s.objets || []).length >= 200) return app.info("200 éléments au maximum.");
       let o;
-      if (t === "planche") { o = app.nouvellePlanche(); placer(o); }
-      else { o = { id: app.uid(), type: t, rot: 0, l: Math.min(D.l, s.terrain.l), w: Math.min(D.w, s.terrain.w), aspect: D.aspects?.[0] }; if (D.rond) o.w = o.l; auCentre(o); }
+      if (t === "planche" || t === "bac") { o = app.nouvellePlanche(t === "bac"); placer(o); }
+      else { o = { id: app.uid(), type: t, rot: 0, l: Math.min(D.l, s.terrain.l), w: Math.min(D.w, s.terrain.w), aspect: D.aspects?.[0] }; if (D.rond) o.w = o.l; tailleAdulte(o); auCentre(o); }
       essayer(o); return;
     }
     const o = choisi && trouver(choisi); if (!o) return;
-    if (b.dataset.aspect) { changer(o); o.aspect = b.dataset.aspect; fini(o); return; }
+    if (b.dataset.aspect) { changer(o); o.aspect = b.dataset.aspect; if (o === attente) tailleAdulte(o); fini(o); return; }
     const a = b.dataset.act;
     if (a === "fermer") choisir(null);
     if (a === "poser") poser();
@@ -542,7 +631,7 @@ function creerJardin(app) {
     if (a === "supprimer") supprimer(o);
     if (a === "tourne15" || a === "tourne90") { changer(o); o.rot = ((o.rot || 0) + (a === "tourne90" ? 90 : 15)) % 360; fini(o); }
     if (a === "copier") {
-      const n = JSON.parse(JSON.stringify(o)); n.id = app.uid(); if (o.cols) n.nom = "Planche " + (s.planches.length + 1);
+      const n = JSON.parse(JSON.stringify(o)); n.id = app.uid(); if (o.cols) n.nom = app.nouvellePlanche(o.rond).nom;
       if (o.cols) { delete n.abri; placer(n); } else { n.x += 60; n.y += 60; dansTerrain(n); }
       essayer(n);
     }
@@ -585,8 +674,8 @@ function creerJardin(app) {
     rendrePanneau();
     avis();
     // La carte occupe tout ce qui reste de l'écran. Clavier ouvert : on n'y touche pas.
-    if (!panneau.contains(document.activeElement) || !document.activeElement.matches("input")) boite.style.height = Math.max(330, innerHeight - boite.getBoundingClientRect().top - scrollY - (innerWidth > 820 ? 24 : 0)) + "px";
-    const l = LW; mesurer(); if (l !== LW) vue = null; // écran tourné : on recadre
+    if (!panneau.contains(document.activeElement) || !document.activeElement.matches("input")) boite.style.height = Math.max(innerHeight < 500 ? 170 : 330, innerHeight - boite.getBoundingClientRect().top - scrollY - (innerWidth > 820 && innerHeight > 500 ? 24 : 0)) + "px";
+    const l = LW, k = grand.matches; mesurer(); if (l !== LW || k !== cote) vue = null; cote = k; // écran tourné : on recadre
     dessinerBientot();
   }
   document.fonts?.ready.then(dessinerBientot);

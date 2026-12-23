@@ -1,7 +1,7 @@
 /* Hors-ligne : tout est gardé dès la première visite (photos comprises).
    Page : réseau d'abord, mais 3 s au plus (réseau faible au jardin). Le reste : cache d'abord.
    V doit être égal au ?v= de index.html. */
-const V = "28";
+const V = "29";
 const CACHE = "planif-potager-v" + V;
 importScripts("data.js?v=" + V);
 const FICHIERS = ["./", "style.css?v=" + V, "data.js?v=" + V, "credits.js?v=" + V, "jardin.js?v=" + V, "app.js?v=" + V, "icon.svg", "manifest.webmanifest", "polices/outfit.woff2"];
