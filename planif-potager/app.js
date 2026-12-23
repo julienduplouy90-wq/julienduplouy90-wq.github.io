@@ -225,30 +225,57 @@ function rendrePastilles() {
 
 function rendreFiche() {
   const c = CULTURE[choix];
-  $("#fiche").innerHTML = c ? ficheHTML(c) + `<button type="button" class="voir" id="btnFiche" aria-label="Fiche complète : ${esc(c.nom)}"><span class="court"><b>${esc(c.nom.split(" (")[0])}</b>${c.re.length ? " · récolte " + periode(cal(c).rec) : ""}</span><span>Fiche ›</span></button>` : `<p class="note">Glissez sur les cases pour les vider.</p>`;
+  $("#fiche").innerHTML = c ? ficheHTML(c) + `<button type="button" class="voir" id="btnFiche" aria-label="Fiche complète : ${esc(c.nom)}"><span class="court"><b>${esc(c.nom.split(" (")[0])}</b>${c.re.length ? " · récolte " + periode(cal(c).rec) : ""}</span><span>Voir la fiche ›</span></button>` : `<p class="note">Glissez sur les cases pour les vider.</p>`;
 }
-// complet : amis et ennemis avec leur nom (fiche ouverte en grand sur téléphone).
-function ficheHTML(c, complet) {
-  const noms = (ids) => ids.filter((i) => CULTURE[i]).map((i) => complet
-    ? `<span class="nomme"><span>${ico(CULTURE[i])}</span>${esc(CULTURE[i].nom)}</span>`
-    : `<span title="${esc(CULTURE[i].nom)}">${ico(CULTURE[i])}</span>`).join("") || "—";
-  const parCase = c.dens * CASE_M2;
-  const C = cal(c);
+const nomC = (c) => esc(c.nom.split(" (")[0]);
+// Petite fiche, à côté du plan sur ordinateur.
+function ficheHTML(c) {
+  const noms = (ids) => ids.filter((i) => CULTURE[i]).map((i) => `<span title="${esc(CULTURE[i].nom)}">${ico(CULTURE[i])}</span>`).join("") || "—";
+  const C = cal(c), Cs = cal(c, true);
   const ligne = (t, segs) => (segs.length ? `<div><dt>${t}</dt><dd>${periode(segs)}</dd></div>` : "");
   return `
     <h3><i style="--c:${c.c}">${ico(c)}</i>${esc(c.nom)}</h3>
     <dl>
-      ${ligne("Au chaud", C.sa)}${ligne("En place", C.sd)}${ligne("Plantation", C.pla)}${ligne("Récolte", C.rec)}${abri(c) ? `<div class="abri"><dt>Conseil</dt><dd>sous serre ou tunnel dans votre climat</dd></div>` : ""}<div class="ligne-serre"><dt>En serre</dt><dd>${(() => { const Cs = cal(c, true); return [Cs.sem.length ? "semis " + periode(Cs.sem) : "", Cs.pla.length ? "plantation " + periode(Cs.pla) : "", Cs.rec.length ? "récolte " + periode(Cs.rec) : ""].filter(Boolean).join(" · "); })()}</dd></div>
-      <div><dt>Par case</dt><dd>${parCase >= 1 ? fmt(parCase, parCase < 3 ? 1 : 0) + " plant" + (parCase >= 2 ? "s" : "") : "1 plant pour " + fmt(1 / parCase, 0) + " cases"}</dd></div>
-      <div><dt>Amis</dt><dd class="emo">${noms(c.amis)}</dd></div>
-      <div><dt>Ennemis</dt><dd class="emo">${noms(c.ennemis)}</dd></div>
+      ${ligne("Semer au chaud", C.sa)}${ligne("Semer en place", C.sd)}${ligne("Planter", C.pla)}${ligne("Récolter", C.rec)}${abri(c) ? `<div class="abri"><dt>Conseil</dt><dd>sous serre ou tunnel dans votre climat</dd></div>` : ""}<div class="ligne-serre"><dt>Sous serre</dt><dd>${[Cs.sem.length ? "semis " + periode(Cs.sem) : "", Cs.pla.length ? "plantation " + periode(Cs.pla) : "", Cs.rec.length ? "récolte " + periode(Cs.rec) : ""].filter(Boolean).join(" · ")}</dd></div>
+      <div><dt>Espace</dt><dd>${espace(c)}</dd></div>
+      <div><dt>Bien à côté de</dt><dd class="emo">${noms(c.amis)}</dd></div>
+      <div><dt>À éloigner de</dt><dd class="emo">${noms(c.ennemis)}</dd></div>
     </dl>`;
 }
+function espace(c) {
+  const n = c.dens * CASE_M2;
+  if (n < 0.75) return `1 plant pour ${Math.round(1 / n)} cases`;
+  const k = Math.round(n);
+  return k > 1 ? `${k} plants par case` : "1 plant par case";
+}
+// Grande fiche : des phrases, et ce qu'on peut faire maintenant mis en avant.
 function ouvrirFiche() {
   const c = CULTURE[choix];
   if (!c) return;
-  $("#ficheTout").innerHTML = ficheHTML(c, true);
-  $("#ficheDlg").showModal();
+  const etapes = (serre) => { const C = cal(c, serre); return ACTIONS.map(([k, coul, , verbe]) => {
+    if (!C[k].length) return "";
+    const oui = etat(C[k]).oui;
+    return `<li class="${coul}"><b>${verbe}</b>${AIDE_ACTION[k] ? `<small>${AIDE_ACTION[k]}</small>` : ""}<span>${periode(C[k])}</span>${oui ? "<em>C'est le moment</em>" : ""}</li>`;
+  }).join(""); };
+  const voisins = (ids) => ids.filter((i) => CULTURE[i]).map((i) => `<span class="voisin"><span class="mini">${ico(CULTURE[i])}</span>${nomC(CULTURE[i])}</span>`).join("");
+  const bloc = (titre, aide, ids, k) => (ids.some((i) => CULTURE[i]) ? `<section class="bloc ${k}"><h3>${titre}</h3><p>${aide}</p><div class="voisins">${voisins(ids)}</div></section>` : "");
+  $("#ficheTout").innerHTML = `
+    <div class="fiche-tete"><i style="--c:${c.c}">${ico(c)}</i><h2>${esc(c.nom)}</h2><button class="rond" value="ok" aria-label="Fermer la fiche">✕</button></div>
+    <section class="bloc"><h3>Quand ?</h3><ul class="etapes">${etapes(false)}</ul>
+      ${abri(c) ? `<p class="abri-note">Dans votre climat, mieux vaut une serre ou un tunnel.</p>` : ""}
+      <details><summary>Et sous serre ?</summary><ul class="etapes">${etapes(true)}</ul></details></section>
+    <section class="bloc"><h3>Quelle place ?</h3><p><b>${espace(c)}</b>. Une case fait 50 × 50 cm.</p></section>
+    ${bloc("À planter à côté", "Ils s'entendent bien.", c.amis, "bon")}
+    ${bloc("À ne pas mettre à côté", "Ils se gênent.", c.ennemis, "mauvais")}`;
+  ouvrirDlg("#ficheDlg");
+}
+// Safari place le curseur sur le premier bouton et fait défiler la fenêtre jusqu'à lui : on repart du haut.
+function ouvrirDlg(id) {
+  const d = $(id);
+  d.tabIndex = -1;
+  d.showModal();
+  d.focus({ preventScroll: true });
+  d.scrollTop = 0;
 }
 $("#fiche").addEventListener("click", (e) => { if (e.target.closest("#btnFiche")) ouvrirFiche(); });
 
@@ -515,7 +542,7 @@ function ouvrirQuand(c, serre) {
   rendreQuand();
   $("#quandRecolte").hidden = !c.rdt;
   $("#quandDlg").returnValue = "";
-  $("#quandDlg").showModal();
+  ouvrirDlg("#quandDlg");
 }
 function rendreQuand() {
   const l = quandL, { c, serre } = l, C = cal(c, serre);
@@ -554,7 +581,7 @@ function ouvrirRecolte(id) {
   $("#dateRecolte").value = $("#dateRecolte").max = isoJour();
   rendreChoixLegumes();
   id ? choisirRecolte(id) : etapeRecolte("legume");
-  $("#recolteDlg").showModal();
+  ouvrirDlg("#recolteDlg");
 }
 function etapeRecolte(e) { $("#etapeLegume").hidden = e !== "legume"; $("#etapePoids").hidden = e !== "poids"; }
 function rendreChoixLegumes() {
@@ -653,7 +680,7 @@ const aideZone = () => {
   $("#zoneAide").innerHTML = `${esc(z.ou)}.<ul>${lignes.map((l) => `<li>${l}</li>`).join("")}</ul>`;
 };
 $("#credits").innerHTML = CREDITS.map((c) => `<li><img src="img/${c.id}.webp" alt=""><span><b>${esc(CULTURE[c.id].nom)}</b> : <a href="${esc(c.lien)}" target="_blank" rel="noopener">${esc(c.auteur)}</a>, ${esc(c.licence)}</span></li>`).join("");
-$("#btnReglages").onclick = () => { $("#inClimat").value = zone().id; aideZone(); $("#reglages").showModal(); };
+$("#btnReglages").onclick = () => { $("#inClimat").value = zone().id; aideZone(); ouvrirDlg("#reglages"); };
 $("#inClimat").onchange = (e) => { memo(); S.climat = e.target.value; aideZone(); rendre(); };
 $("#btnExport").onclick = async () => {
   const nom = `mon-potager-${isoJour()}.json`, txt = JSON.stringify(S);
@@ -739,7 +766,7 @@ function ouvrirAccueil(debut) {
   $("#accueilTitre").textContent = debut ? "Bienvenue au potager" : "Mon climat";
   $("#accueilDebut").hidden = !debut; $("#accueilOk").hidden = debut;
   majTrouve();
-  $("#accueil").showModal();
+  ouvrirDlg("#accueil");
 }
 $("#accueilDebut").addEventListener("click", (e) => {
   const b = e.target.closest("[data-debut]");
