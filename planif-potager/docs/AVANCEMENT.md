@@ -46,6 +46,7 @@
 - **Version 48** : quantités à semer et à planter (`quantites.js`) dans « Cette semaine », le calendrier, la fenêtre de chaque légume (avec distances et poquets), « Fais-moi mon potager », le dossier ; liste « Graines et plants à prévoir » dans le calendrier. Mise en ligne validée le 2026-12-23.
 - **Version 49** : chaque potager a son mois de démarrage (demandé à la création, modifiable dans « Mes potagers »). La première année, semis, plantations, récoltes, kilos, dessin du jardin, quantités, « Fais-moi mon potager » et dossier partent de ce mois ; ce qui est trop tard est signalé. Sans date, rien ne change. Corrigé : le bouton « Choisir » qui remplissait la liste des légumes sur téléphone (conflit de style avec la carte « Aller plus loin »). Mise en ligne validée le 2026-12-23.
 - **Version 50** : la barre des potagers sous le menu (v46), jugée trop grosse, est remplacée par un petit menu qui s'ouvre en touchant le nom du potager en haut. Mise en ligne validée le 2026-12-23.
+- **Version 51** : sur téléphone, la bulle du graphique des récoltes ne reste plus collée à l'écran. Toucher un mois montre le total et les légumes de ce mois ; la bulle se ferme en défilant ou en touchant ailleurs. Mise en ligne validée le 2026-12-23.
 
 ## Reste à faire
 
