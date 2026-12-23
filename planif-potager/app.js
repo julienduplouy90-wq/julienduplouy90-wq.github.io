@@ -9,6 +9,10 @@ const MOIS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juill
 const CLE = "planif-potager-v2";
 const $ = (s) => document.querySelector(s);
 const fmt = (n, d = 0) => n.toLocaleString("fr-FR", { maximumFractionDigits: d, minimumFractionDigits: d });
+// Une estimation, lisible même toute petite : une seule case de mâche donne 40 g et 70 centimes.
+const kgEst = (k) => (k > 0.0005 && k < 0.995 ? fmt(Math.max(5, Math.round(k * 200) * 5)) + " g" : fmt(k, k ? 1 : 0) + " kg");
+const eurEst = (e) => fmt(e, e > 0.004 && e < 0.995 ? 2 : 0);
+const kgBandeau = (k) => (k > 0.004 && k < 0.995 ? fmt(k, 2) : k < 9.95 ? (Math.round(k * 10) / 10).toLocaleString("fr-FR") : fmt(k));
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const uid = () => Math.random().toString(36).slice(2, 9);
 // Photos détourées (img/<id>.webp) ; les autres cultures gardent leur emoji.
@@ -395,8 +399,8 @@ function rendre() {
   $("#zoneNom").textContent = zone().nom.replace(/ \(.*\)/, "") + " ▾";
   $("#annee").textContent = anPlan(); $("#potTitre").textContent = potagers.nomDe(S); { const n = potagers.majNom(); $("#plusPotagersD").textContent = n > 1 ? `Vous en avez ${n} : passer de l'un à l'autre` : "En ajouter un deuxième, sans toucher au premier"; }
   $("#bandeau").innerHTML = `
-    <div><b><i id="cptKg">${fmt(B.kg)}</i><small> kg</small></b><span>de légumes estimés</span></div>
-    <div><b><i id="cptEur">${fmt(B.eur)}</i><small> €</small></b><span>au prix du bio au marché</span></div>
+    <div><b><i id="cptKg">${kgBandeau(B.kg)}</i><small> kg</small></b><span>de légumes estimés</span></div>
+    <div><b><i id="cptEur">${eurEst(B.eur)}</i><small> €</small></b><span>au prix du bio au marché</span></div>
     <div><b>${m2(B.surf)}<small> m²</small></b><span>cultivés sur ${m2(B.total)}&nbsp;m²</span></div>`;
   $("#exemple").hidden = !S.exemple;
   if (!cpt || cpt.pid !== S.pid) cpt = { pid: S.pid, kg: B.kg, eur: B.eur }; // un autre potager : pas de défilement
@@ -551,7 +555,7 @@ function rendreJardin() {
       </header>
       ${boutonsGenre(p)}
       <div class="bac"><div class="grille" style="grid-template-columns:repeat(${p.cols},var(--case))">${cells}</div></div>
-      <footer><span class="kg-p">≈ ${fmt(kgDe(p), 1)} kg</span><button type="button" class="btn-sol" data-a="sol">Sol et soleil</button><button type="button" class="btn-sol btn-pro${protege.signal(q) ? " signal" : ""}" data-a="proteger">Protéger</button><label class="interrupteur"><input type="checkbox" data-a="serre" ${p.serre ? "checked" : ""}><span>Sous serre</span></label></footer>${sol.resume(q) ? `<p class="sol-resume">${esc(sol.resume(q))}</p>` : ""}${protege.resume(q) ? `<p class="sol-resume">${esc(protege.resume(q))}</p>` : ""}
+      <footer><span class="kg-p">≈ ${kgEst(kgDe(p))}</span><button type="button" class="btn-sol" data-a="sol">Sol et soleil</button><button type="button" class="btn-sol btn-pro${protege.signal(q) ? " signal" : ""}" data-a="proteger">Protéger</button><label class="interrupteur"><input type="checkbox" data-a="serre" ${p.serre ? "checked" : ""}><span>Sous serre</span></label></footer>${sol.resume(q) ? `<p class="sol-resume">${esc(sol.resume(q))}</p>` : ""}${protege.resume(q) ? `<p class="sol-resume">${esc(protege.resume(q))}</p>` : ""}
     </article>`;
   }).join("") + (S.terrain ? "" : `<button class="ajout" id="ajout"><span>＋</span>Ajouter une planche</button>`);
   compter();
@@ -603,16 +607,16 @@ function rendreRecoltes(B) {
   const top = tot.flatMap((t, i) => (t >= max * 0.95 ? [i] : [])), suite = top[top.length - 1] - top[0] === top.length - 1;
   const quand = !suite || !B.kg ? "" : top.length === 1 ? `, surtout en ${MOIS_LONG[top[0]]}` : `, surtout de ${MOIS_LONG[top[0]]} à ${MOIS_LONG[top[top.length - 1]]}`, premiere = S.debut && posDebut(anPlan()) > 0 ? ` Première année : compté depuis le démarrage, en ${debutLong(S.debut)}.` : "";
   const forts = tot.filter((x) => x >= max * 0.15).length;
-  $("#resume").innerHTML = B.kg ? `Environ <b>${fmt(B.kg / Math.max(1, forts * 4.3), 1)} kg par semaine</b> pendant ${forts} mois${quand.replace(/de (?=[ao])/, "d'")}.${premiere}` : B.lignes.length && premiere ? `Pas de récolte en ${anPlan()} : ce potager démarre en ${debutLong(S.debut)}.` : "Placez des légumes sur le plan pour estimer vos récoltes.";
+  $("#resume").innerHTML = B.kg ? `Environ <b>${kgEst(B.kg / Math.max(1, forts * 4.3))} par semaine</b> pendant ${forts} mois${quand.replace(/de (?=[ao])/, "d'")}.${premiere}` : B.lignes.length && premiere ? `Pas de récolte en ${anPlan()} : ce potager démarre en ${debutLong(S.debut)}.` : "Placez des légumes sur le plan pour estimer vos récoltes.";
   $("#graph").hidden = $("#graphTitre").hidden = !B.kg; // potager vide : pas de grand cadre blanc
-  tracerGraph(B.mois.map((m) => m.sort((a, b) => b.kg - a.kg).map((x) => ({ kg: x.kg, c: x.l.c.c, info: `${x.l.c.e} ${esc(x.l.c.nom)}${x.l.serre ? " (serre)" : ""} : ${fmt(x.kg, 1)} kg` }))), new Date().getMonth());
+  tracerGraph(B.mois.map((m) => m.sort((a, b) => b.kg - a.kg).map((x) => ({ kg: x.kg, c: x.l.c.c, info: `${x.l.c.e} ${esc(x.l.c.nom)}${x.l.serre ? " (serre)" : ""} : ${kgEst(x.kg)}` }))), new Date().getMonth());
   const an = String(new Date().getFullYear()), reel = {};
   for (const r of S.recoltes || []) if (r.d.startsWith(an)) reel[r.c] = (reel[r.c] || 0) + r.g / 1000;
   const vus = new Set();
   $("#liste").innerHTML = B.lignes.map((l) => {
     const r = !vus.has(l.c.idb) && reel[l.c.idb]; vus.add(l.c.idb); // récolte réelle affichée une fois par légume
     const vs = Object.entries(l.vars).sort((a, b) => !a[0] - !b[0] || b[1] - a[1]), n = vs.reduce((a, [, x]) => a + x, 0) || 1;
-    return `<li><i style="--c:${l.c.c}">${ico(l.c)}</i><div><b>${nomL(l)}</b><small>${fmt(l.plants)} plant${l.plants > 1 ? "s" : ""} · ${quandRec(l)}${abri(l.c, l.serre) ? " · sous abri conseillé" : ""}</small>${r ? `<small class="reel">déjà récolté : ${fmt(r, 1)} kg</small>` : ""}</div><strong>${fmt(l.kg, 1)} kg</strong>${vs.some(([v]) => v) ? lignesVar(vs.map(([v, x]) => [v, `${fmt(x)} plant${x > 1 ? "s" : ""}`, fmt((l.kg * x) / n, 1) + " kg"])) : ""}</li>`;
+    return `<li><i style="--c:${l.c.c}">${ico(l.c)}</i><div><b>${nomL(l)}</b><small>${fmt(l.plants)} plant${l.plants > 1 ? "s" : ""} · ${quandRec(l)}${abri(l.c, l.serre) ? " · sous abri conseillé" : ""}</small>${r ? `<small class="reel">déjà récolté : ${kgEst(r)}</small>` : ""}</div><strong>${kgEst(l.kg)}</strong>${vs.some(([v]) => v) ? lignesVar(vs.map(([v, x]) => [v, `${fmt(x)} plant${x > 1 ? "s" : ""}`, kgEst((l.kg * x) / n)])) : ""}</li>`;
   }).join("");
 }
 // Ce qui a vraiment été cueilli, par légume puis par variété.
@@ -631,7 +635,7 @@ function rendreFaites(B) {
   const det = (n, fois) => `${fois} cueillette${fois > 1 ? "s" : ""}${n ? ` · ${n} pièce${n > 1 ? "s" : ""}` : ""}`;
   $("#liste").innerHTML = L.map((x) => {
     const vs = rangV(x), n = vs.reduce((a, [, v]) => a + v.n, 0);
-    return `<li><i style="--c:${x.c.c}">${ico(x.c)}</i><div><b>${esc(x.c.nom)}</b><small>${det(n, x.l.length)}${prevu[x.c.idb] ? ` · ${fmt(prevu[x.c.idb], 1)} kg prévus` : ""}</small></div><strong>${kgTxt(x.g)}</strong>${vs.some(([v]) => v) ? lignesVar(vs.map(([v, y]) => [v, det(y.n, y.fois), kgTxt(y.g)])) : ""}
+    return `<li><i style="--c:${x.c.c}">${ico(x.c)}</i><div><b>${esc(x.c.nom)}</b><small>${det(n, x.l.length)}${prevu[x.c.idb] ? ` · ${kgEst(prevu[x.c.idb])} prévus` : ""}</small></div><strong>${kgTxt(x.g)}</strong>${vs.some(([v]) => v) ? lignesVar(vs.map(([v, y]) => [v, det(y.n, y.fois), kgTxt(y.g)])) : ""}
       <details class="dates"><summary>Voir les dates</summary>${x.l.map((r) => `<p><span>${jourTxt(r.d)}${r.v ? ` · ${esc(r.v)}` : ""}</span><b>${kgTxt(r.g)}</b></p>`).join("")}</details></li>`;
   }).join("");
 }
@@ -712,17 +716,17 @@ let cpt = null, cptImage = 0, cptBut = null;
 const calme = matchMedia("(prefers-reduced-motion: reduce)");
 function compter() {
   const B = bilan(S.planches.map(vuDe)); cptBut = { kg: B.kg, eur: B.eur }; cpt ||= { pid: S.pid, ...cptBut };
-  for (const a of document.querySelectorAll("#jardin .planche")) { const p = S.planches.find((x) => x.id === a.dataset.id), e = a.querySelector(".kg-p"); if (p && e) e.textContent = `≈ ${fmt(kgDe(vuDe(p)), 1)} kg`; }
+  for (const a of document.querySelectorAll("#jardin .planche")) { const p = S.planches.find((x) => x.id === a.dataset.id), e = a.querySelector(".kg-p"); if (p && e) e.textContent = `≈ ${kgEst(kgDe(vuDe(p)))}`; }
   if (!cptImage) avancer();
 }
 function avancer() {
   cptImage = 0; let loin = false;
   for (const k of ["kg", "eur"]) { const e = cptBut[k] - cpt[k]; if (calme.matches || Math.abs(e) < 0.5) cpt[k] = cptBut[k]; else { cpt[k] += e * 0.22; loin = true; } }
-  if ($("#cptKg")) { $("#cptKg").textContent = fmt(cpt.kg); $("#cptEur").textContent = fmt(cpt.eur); }
+  if ($("#cptKg")) { $("#cptKg").textContent = kgBandeau(cpt.kg); $("#cptEur").textContent = eurEst(cpt.eur); }
   if (loin) cptImage = requestAnimationFrame(avancer);
 }
 // Ce que l'aperçu ajoute : « + 4,5 kg · 18 € »
-function gain() { const a = bilan(), b = bilan(S.planches.map(vuDe)), k = b.kg - a.kg; return k > 0.04 ? `<span class="gain">+ ${fmt(k, 1)} kg · ${fmt(b.eur - a.eur)} €</span>` : ""; }
+function gain() { const a = bilan(), b = bilan(S.planches.map(vuDe)), k = b.kg - a.kg; return k > 0.0005 ? `<span class="gain">+ ${kgEst(k)} · ${eurEst(b.eur - a.eur)} €</span>` : ""; }
 // Au-dessus du doigt pendant le geste ; s'efface toute seule une fois le doigt levé.
 let gainFin = 0;
 function gainAuDoigt() {
