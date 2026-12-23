@@ -588,16 +588,13 @@ function creerJardin(app) {
   }
   function boussole() { const b = $("#planDroit"); b.hidden = Math.abs(ang) < 0.01;
     const n = $("#planNord"), su = nordSu(); n.classList.toggle("inconnu", !su); n.style.setProperty("--a", (su ? S().nord + (ang * 180) / Math.PI : 0) + "deg"); n.setAttribute("aria-label", su ? "Changer la direction du nord" : "Indiquer où est le nord"); }
-  /* Points cardinaux. S.nord : direction du nord sur le plan droit, en degrés (0 = haut, 90 = droite). */
+  /* Le nord. S.nord : direction du nord sur le plan droit, en degrés (0 = haut, 90 = droite). */
   const nordSu = () => Number.isFinite(S().nord), CARDINAUX = ["nord", "nord-est", "est", "sud-est", "sud", "sud-ouest", "ouest", "nord-ouest"];
-  function pointsCardinaux(t) { // N, E, S, O au bord du terrain
-    if (!nordSu()) return;
-    ["N", "E", "S", "O"].forEach((l, i) => {
-      const a = ((S().nord + i * 90) * Math.PI) / 180, dx = Math.sin(a), dy = -Math.cos(a), d = Math.min(t.l / 2 / Math.max(1e-6, Math.abs(dx)), t.w / 2 / Math.max(1e-6, Math.abs(dy))), m = 15 / vue.k, X = t.l / 2 + dx * d, Y = t.w / 2 + dy * d;
-      const [x, y] = ecran(Math.max(m, Math.min(t.l - m, X)), Math.max(m, Math.min(t.w - m, Y)));
-      ctx.fillStyle = "rgba(20,35,15,.3)"; ctx.beginPath(); ctx.arc(x + 0.5, y + 1.5, 11, 0, 7); ctx.fill(); ctx.fillStyle = i ? "#fff" : "#d9472b"; ctx.beginPath(); ctx.arc(x, y, 10.5, 0, 7); ctx.fill();
-      ctx.font = '700 13px "Outfit", system-ui, sans-serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = i ? "#1f4d2b" : "#fff"; ctx.fillText(l, x, y + 0.5);
-    });
+  function petiteBoussole() { // sur le dossier imprimé ; à l'écran, c'est le bouton #planNord
+    if (!nordSu()) return; const a = (S().nord * Math.PI) / 180 + ang, R = 13, x = LW - 27, y = 27;
+    ctx.save(); ctx.translate(x, y); ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.beginPath(); ctx.arc(0, 0, R + 5, 0, 7); ctx.fill(); ctx.rotate(a);
+    for (const [c, q] of [["#d9472b", -1], ["#9aa79a", 1]]) { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(0, q * R); ctx.lineTo(4, 0); ctx.lineTo(-4, 0); ctx.fill(); }
+    ctx.translate(0, -R + 1); ctx.rotate(-a); ctx.font = '700 9px "Outfit", system-ui, sans-serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = 3; ctx.strokeStyle = "#fff"; ctx.strokeText("N", 0, 0); ctx.fillStyle = "#b3341c"; ctx.fillText("N", 0, 0); ctx.restore();
   }
   let nordE = 0; // pendant le réglage : le nord tel qu'on le voit à l'écran, en degrés
   function reglerNord(v) { nordE = ((Math.round(v) % 360) + 360) % 360; $("#nordAig").style.setProperty("--a", nordE + "deg"); const h = CARDINAUX[Math.round(((360 - nordE) % 360) / 45) % 8]; $("#nordTxt").innerHTML = `<span>Le haut de votre plan regarde vers <span class="insec">${/^[eo]/.test(h) ? "l'" : "le "}${h}.</span></span>`; const r = $("#nordRose"); r.setAttribute("aria-valuenow", nordE); r.setAttribute("aria-valuetext", $("#nordTxt").textContent); }
@@ -699,8 +696,7 @@ function creerJardin(app) {
       if (!T(sel).point) { const [hx, hy] = poignee(sel); ctx.fillStyle = "#fff"; ctx.strokeStyle = "#1f4d2b"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(hx, hy, 9, 0, 7); ctx.fill(); ctx.stroke(); }
       const yh = Math.min(...P.map((p) => p[1])), [xc, yc] = ecran(sel.x, sel.y); pastille(T(sel).point ? T(sel).nom : `${mesures(sel)} · ${m2(surface(sel))}`, xc, yh - 16 > 60 ? yh - 16 : yc, "#1f4d2b", "#fff");
     }
-    pointsCardinaux(t);
-    if (papier) return echelle();
+    if (papier) { petiteBoussole(); return echelle(); }
     for (const [, , d, a, b] of passages()) { trait(a, b, "#d9472b", 3); if (vue.k > 0.18) { const [x, y] = ecran((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pastille(mt(d), x, y, "#d9472b", "#fff"); } }
     dessinerMetre(); echelle();
   }
