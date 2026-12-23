@@ -1,0 +1,627 @@
+{
+ "duration": 34.19,
+ "sentences": [
+  {
+   "text": "« Schizophrène, donc dangereux » : c'est l'une des idées reçues les plus répandues.",
+   "start": 0.0,
+   "end": 3.876,
+   "words": [
+    {
+     "word": "Schizophrène",
+     "start": 0.04,
+     "end": 0.743
+    },
+    {
+     "word": "donc",
+     "start": 0.921,
+     "end": 1.133
+    },
+    {
+     "word": "dangereux",
+     "start": 1.145,
+     "end": 1.624
+    },
+    {
+     "word": "c'est",
+     "start": 1.915,
+     "end": 2.06
+    },
+    {
+     "word": "l'une",
+     "start": 2.071,
+     "end": 2.272
+    },
+    {
+     "word": "des",
+     "start": 2.283,
+     "end": 2.383
+    },
+    {
+     "word": "idées",
+     "start": 2.395,
+     "end": 2.662
+    },
+    {
+     "word": "reçues",
+     "start": 2.674,
+     "end": 2.964
+    },
+    {
+     "word": "les",
+     "start": 2.975,
+     "end": 3.053
+    },
+    {
+     "word": "plus",
+     "start": 3.064,
+     "end": 3.198
+    },
+    {
+     "word": "répandues",
+     "start": 3.209,
+     "end": 3.756
+    }
+   ]
+  },
+  {
+   "text": "En réalité, la grande majorité des personnes concernées ne sont pas violentes.",
+   "start": 4.096,
+   "end": 7.727,
+   "words": [
+    {
+     "word": "En",
+     "start": 4.136,
+     "end": 4.247
+    },
+    {
+     "word": "réalité",
+     "start": 4.258,
+     "end": 4.761
+    },
+    {
+     "word": "la",
+     "start": 5.062,
+     "end": 5.174
+    },
+    {
+     "word": "grande",
+     "start": 5.185,
+     "end": 5.408
+    },
+    {
+     "word": "majorité",
+     "start": 5.419,
+     "end": 5.843
+    },
+    {
+     "word": "des",
+     "start": 5.854,
+     "end": 5.944
+    },
+    {
+     "word": "personnes",
+     "start": 5.955,
+     "end": 6.267
+    },
+    {
+     "word": "concernées",
+     "start": 6.278,
+     "end": 6.725
+    },
+    {
+     "word": "ne",
+     "start": 6.736,
+     "end": 6.837
+    },
+    {
+     "word": "sont",
+     "start": 6.848,
+     "end": 6.97
+    },
+    {
+     "word": "pas",
+     "start": 6.982,
+     "end": 7.093
+    },
+    {
+     "word": "violentes",
+     "start": 7.104,
+     "end": 7.607
+    }
+   ]
+  },
+  {
+   "text": "Elles sont même plus souvent victimes de violences que les autres.",
+   "start": 7.947,
+   "end": 10.595,
+   "words": [
+    {
+     "word": "Elles",
+     "start": 7.987,
+     "end": 8.121
+    },
+    {
+     "word": "sont",
+     "start": 8.132,
+     "end": 8.288
+    },
+    {
+     "word": "même",
+     "start": 8.299,
+     "end": 8.478
+    },
+    {
+     "word": "plus",
+     "start": 8.489,
+     "end": 8.645
+    },
+    {
+     "word": "souvent",
+     "start": 8.656,
+     "end": 8.946
+    },
+    {
+     "word": "victimes",
+     "start": 8.958,
+     "end": 9.337
+    },
+    {
+     "word": "de",
+     "start": 9.348,
+     "end": 9.438
+    },
+    {
+     "word": "violences",
+     "start": 9.449,
+     "end": 9.839
+    },
+    {
+     "word": "que",
+     "start": 9.85,
+     "end": 9.951
+    },
+    {
+     "word": "les",
+     "start": 9.962,
+     "end": 10.051
+    },
+    {
+     "word": "autres",
+     "start": 10.063,
+     "end": 10.475
+    }
+   ]
+  },
+  {
+   "text": "Les films et les faits divers donnent une image faussée.",
+   "start": 10.815,
+   "end": 13.14,
+   "words": [
+    {
+     "word": "Les",
+     "start": 10.855,
+     "end": 11.011
+    },
+    {
+     "word": "films",
+     "start": 11.022,
+     "end": 11.346
+    },
+    {
+     "word": "et",
+     "start": 11.357,
+     "end": 11.402
+    },
+    {
+     "word": "les",
+     "start": 11.413,
+     "end": 11.513
+    },
+    {
+     "word": "faits",
+     "start": 11.524,
+     "end": 11.658
+    },
+    {
+     "word": "divers",
+     "start": 11.669,
+     "end": 12.004
+    },
+    {
+     "word": "donnent",
+     "start": 12.015,
+     "end": 12.205
+    },
+    {
+     "word": "une",
+     "start": 12.216,
+     "end": 12.306
+    },
+    {
+     "word": "image",
+     "start": 12.317,
+     "end": 12.562
+    },
+    {
+     "word": "faussée",
+     "start": 12.573,
+     "end": 13.02
+    }
+   ]
+  },
+  {
+   "text": "Résultat : la peur, et l'isolement des personnes malades.",
+   "start": 13.36,
+   "end": 16.333,
+   "words": [
+    {
+     "word": "Résultat",
+     "start": 13.4,
+     "end": 13.947
+    },
+    {
+     "word": "la",
+     "start": 14.126,
+     "end": 14.249
+    },
+    {
+     "word": "peur",
+     "start": 14.26,
+     "end": 14.606
+    },
+    {
+     "word": "et",
+     "start": 14.829,
+     "end": 14.851
+    },
+    {
+     "word": "l'isolement",
+     "start": 14.862,
+     "end": 15.298
+    },
+    {
+     "word": "des",
+     "start": 15.309,
+     "end": 15.398
+    },
+    {
+     "word": "personnes",
+     "start": 15.409,
+     "end": 15.744
+    },
+    {
+     "word": "malades",
+     "start": 15.755,
+     "end": 16.213
+    }
+   ]
+  },
+  {
+   "text": "Cette peur empêche aussi beaucoup de gens de consulter.",
+   "start": 16.553,
+   "end": 18.911,
+   "words": [
+    {
+     "word": "Cette",
+     "start": 16.593,
+     "end": 16.838
+    },
+    {
+     "word": "peur",
+     "start": 16.849,
+     "end": 16.994
+    },
+    {
+     "word": "empêche",
+     "start": 17.006,
+     "end": 17.307
+    },
+    {
+     "word": "aussi",
+     "start": 17.318,
+     "end": 17.508
+    },
+    {
+     "word": "beaucoup",
+     "start": 17.519,
+     "end": 17.787
+    },
+    {
+     "word": "de",
+     "start": 17.798,
+     "end": 17.91
+    },
+    {
+     "word": "gens",
+     "start": 17.921,
+     "end": 18.066
+    },
+    {
+     "word": "de",
+     "start": 18.077,
+     "end": 18.166
+    },
+    {
+     "word": "consulter",
+     "start": 18.177,
+     "end": 18.791
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : avoir peur, au lieu de tendre la main.",
+   "start": 19.131,
+   "end": 21.813,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 19.171,
+     "end": 19.338
+    },
+    {
+     "word": "le",
+     "start": 19.349,
+     "end": 19.45
+    },
+    {
+     "word": "piège",
+     "start": 19.461,
+     "end": 19.84
+    },
+    {
+     "word": "avoir",
+     "start": 19.974,
+     "end": 20.242
+    },
+    {
+     "word": "peur",
+     "start": 20.253,
+     "end": 20.588
+    },
+    {
+     "word": "au",
+     "start": 20.755,
+     "end": 20.789
+    },
+    {
+     "word": "lieu",
+     "start": 20.8,
+     "end": 20.945
+    },
+    {
+     "word": "de",
+     "start": 20.956,
+     "end": 21.068
+    },
+    {
+     "word": "tendre",
+     "start": 21.079,
+     "end": 21.347
+    },
+    {
+     "word": "la",
+     "start": 21.358,
+     "end": 21.447
+    },
+    {
+     "word": "main",
+     "start": 21.459,
+     "end": 21.693
+    }
+   ]
+  },
+  {
+   "text": "Avec un traitement et un suivi, beaucoup vivent, travaillent, ont des projets.",
+   "start": 22.033,
+   "end": 25.887,
+   "words": [
+    {
+     "word": "Avec",
+     "start": 22.073,
+     "end": 22.329
+    },
+    {
+     "word": "un",
+     "start": 22.34,
+     "end": 22.407
+    },
+    {
+     "word": "traitement",
+     "start": 22.419,
+     "end": 22.876
+    },
+    {
+     "word": "et",
+     "start": 22.887,
+     "end": 22.977
+    },
+    {
+     "word": "un",
+     "start": 22.988,
+     "end": 23.055
+    },
+    {
+     "word": "suivi",
+     "start": 23.066,
+     "end": 23.468
+    },
+    {
+     "word": "beaucoup",
+     "start": 23.724,
+     "end": 23.992
+    },
+    {
+     "word": "vivent",
+     "start": 24.003,
+     "end": 24.338
+    },
+    {
+     "word": "travaillent",
+     "start": 24.528,
+     "end": 25.053
+    },
+    {
+     "word": "ont",
+     "start": 25.209,
+     "end": 25.242
+    },
+    {
+     "word": "des",
+     "start": 25.253,
+     "end": 25.343
+    },
+    {
+     "word": "projets",
+     "start": 25.354,
+     "end": 25.767
+    }
+   ]
+  },
+  {
+   "text": "Changer les mots, c'est déjà changer le regard.",
+   "start": 26.107,
+   "end": 28.409,
+   "words": [
+    {
+     "word": "Changer",
+     "start": 26.147,
+     "end": 26.481
+    },
+    {
+     "word": "les",
+     "start": 26.493,
+     "end": 26.593
+    },
+    {
+     "word": "mots",
+     "start": 26.604,
+     "end": 26.794
+    },
+    {
+     "word": "c'est",
+     "start": 27.028,
+     "end": 27.162
+    },
+    {
+     "word": "déjà",
+     "start": 27.173,
+     "end": 27.408
+    },
+    {
+     "word": "changer",
+     "start": 27.419,
+     "end": 27.687
+    },
+    {
+     "word": "le",
+     "start": 27.698,
+     "end": 27.798
+    },
+    {
+     "word": "regard",
+     "start": 27.81,
+     "end": 28.289
+    }
+   ]
+  },
+  {
+   "text": "On dit « une personne qui vit avec une schizophrénie », pas « un schizo ».",
+   "start": 28.629,
+   "end": 32.237,
+   "words": [
+    {
+     "word": "On",
+     "start": 28.669,
+     "end": 28.803
+    },
+    {
+     "word": "dit",
+     "start": 28.814,
+     "end": 29.048
+    },
+    {
+     "word": "une",
+     "start": 29.238,
+     "end": 29.349
+    },
+    {
+     "word": "personne",
+     "start": 29.361,
+     "end": 29.774
+    },
+    {
+     "word": "qui",
+     "start": 29.785,
+     "end": 29.919
+    },
+    {
+     "word": "vit",
+     "start": 29.93,
+     "end": 30.108
+    },
+    {
+     "word": "avec",
+     "start": 30.12,
+     "end": 30.332
+    },
+    {
+     "word": "une",
+     "start": 30.343,
+     "end": 30.432
+    },
+    {
+     "word": "schizophrénie",
+     "start": 30.443,
+     "end": 31.113
+    },
+    {
+     "word": "pas",
+     "start": 31.325,
+     "end": 31.459
+    },
+    {
+     "word": "un",
+     "start": 31.615,
+     "end": 31.671
+    },
+    {
+     "word": "schizo",
+     "start": 31.682,
+     "end": 32.117
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu le pensais aussi ?",
+   "start": 32.457,
+   "end": 34.19,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 32.497,
+     "end": 32.932
+    },
+    {
+     "word": "tu",
+     "start": 33.133,
+     "end": 33.244
+    },
+    {
+     "word": "le",
+     "start": 33.256,
+     "end": 33.356
+    },
+    {
+     "word": "pensais",
+     "start": 33.367,
+     "end": 33.68
+    },
+    {
+     "word": "aussi",
+     "start": 33.691,
+     "end": 34.07
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,659 @@
+{
+ "duration": 37.605,
+ "sentences": [
+  {
+   "text": "Entendre des voix, ce n'est pas « imaginer des choses ».",
+   "start": 0.0,
+   "end": 2.626,
+   "words": [
+    {
+     "word": "Entendre",
+     "start": 0.04,
+     "end": 0.486
+    },
+    {
+     "word": "des",
+     "start": 0.497,
+     "end": 0.598
+    },
+    {
+     "word": "voix",
+     "start": 0.609,
+     "end": 0.843
+    },
+    {
+     "word": "ce",
+     "start": 1.1,
+     "end": 1.212
+    },
+    {
+     "word": "n'est",
+     "start": 1.223,
+     "end": 1.334
+    },
+    {
+     "word": "pas",
+     "start": 1.345,
+     "end": 1.457
+    },
+    {
+     "word": "imaginer",
+     "start": 1.58,
+     "end": 1.948
+    },
+    {
+     "word": "des",
+     "start": 1.959,
+     "end": 2.071
+    },
+    {
+     "word": "choses",
+     "start": 2.082,
+     "end": 2.506
+    }
+   ]
+  },
+  {
+   "text": "Pour la personne, cette voix est aussi réelle que la mienne.",
+   "start": 2.846,
+   "end": 5.818,
+   "words": [
+    {
+     "word": "Pour",
+     "start": 2.886,
+     "end": 3.008
+    },
+    {
+     "word": "la",
+     "start": 3.02,
+     "end": 3.12
+    },
+    {
+     "word": "personne",
+     "start": 3.131,
+     "end": 3.667
+    },
+    {
+     "word": "cette",
+     "start": 3.912,
+     "end": 4.136
+    },
+    {
+     "word": "voix",
+     "start": 4.147,
+     "end": 4.359
+    },
+    {
+     "word": "est",
+     "start": 4.37,
+     "end": 4.437
+    },
+    {
+     "word": "aussi",
+     "start": 4.448,
+     "end": 4.761
+    },
+    {
+     "word": "réelle",
+     "start": 4.772,
+     "end": 5.084
+    },
+    {
+     "word": "que",
+     "start": 5.095,
+     "end": 5.174
+    },
+    {
+     "word": "la",
+     "start": 5.185,
+     "end": 5.274
+    },
+    {
+     "word": "mienne",
+     "start": 5.285,
+     "end": 5.698
+    }
+   ]
+  },
+  {
+   "text": "Son cerveau la traite comme un vrai son.",
+   "start": 6.038,
+   "end": 7.883,
+   "words": [
+    {
+     "word": "Son",
+     "start": 6.078,
+     "end": 6.256
+    },
+    {
+     "word": "cerveau",
+     "start": 6.267,
+     "end": 6.535
+    },
+    {
+     "word": "la",
+     "start": 6.546,
+     "end": 6.658
+    },
+    {
+     "word": "traite",
+     "start": 6.669,
+     "end": 7.015
+    },
+    {
+     "word": "comme",
+     "start": 7.026,
+     "end": 7.205
+    },
+    {
+     "word": "un",
+     "start": 7.216,
+     "end": 7.272
+    },
+    {
+     "word": "vrai",
+     "start": 7.283,
+     "end": 7.473
+    },
+    {
+     "word": "son",
+     "start": 7.484,
+     "end": 7.763
+    }
+   ]
+  },
+  {
+   "text": "Elle peut commenter, critiquer, donner des ordres.",
+   "start": 8.103,
+   "end": 10.863,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 8.143,
+     "end": 8.31
+    },
+    {
+     "word": "peut",
+     "start": 8.321,
+     "end": 8.455
+    },
+    {
+     "word": "commenter",
+     "start": 8.466,
+     "end": 9.024
+    },
+    {
+     "word": "critiquer",
+     "start": 9.281,
+     "end": 9.806
+    },
+    {
+     "word": "donner",
+     "start": 9.962,
+     "end": 10.185
+    },
+    {
+     "word": "des",
+     "start": 10.196,
+     "end": 10.308
+    },
+    {
+     "word": "ordres",
+     "start": 10.319,
+     "end": 10.743
+    }
+   ]
+  },
+  {
+   "text": "Le jour, la nuit, en pleine conversation.",
+   "start": 11.083,
+   "end": 13.586,
+   "words": [
+    {
+     "word": "Le",
+     "start": 11.123,
+     "end": 11.323
+    },
+    {
+     "word": "jour",
+     "start": 11.335,
+     "end": 11.647
+    },
+    {
+     "word": "la",
+     "start": 11.815,
+     "end": 11.926
+    },
+    {
+     "word": "nuit",
+     "start": 11.937,
+     "end": 12.216
+    },
+    {
+     "word": "en",
+     "start": 12.417,
+     "end": 12.473
+    },
+    {
+     "word": "pleine",
+     "start": 12.484,
+     "end": 12.73
+    },
+    {
+     "word": "conversation",
+     "start": 12.741,
+     "end": 13.466
+    }
+   ]
+  },
+  {
+   "text": "Ça concerne environ sept personnes sur dix qui vivent avec une schizophrénie.",
+   "start": 13.806,
+   "end": 17.347,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 13.846,
+     "end": 14.002
+    },
+    {
+     "word": "concerne",
+     "start": 14.013,
+     "end": 14.448
+    },
+    {
+     "word": "environ",
+     "start": 14.46,
+     "end": 14.772
+    },
+    {
+     "word": "sept",
+     "start": 14.783,
+     "end": 14.973
+    },
+    {
+     "word": "personnes",
+     "start": 14.984,
+     "end": 15.352
+    },
+    {
+     "word": "sur",
+     "start": 15.364,
+     "end": 15.542
+    },
+    {
+     "word": "dix",
+     "start": 15.553,
+     "end": 15.776
+    },
+    {
+     "word": "qui",
+     "start": 15.788,
+     "end": 15.922
+    },
+    {
+     "word": "vivent",
+     "start": 15.933,
+     "end": 16.178
+    },
+    {
+     "word": "avec",
+     "start": 16.189,
+     "end": 16.379
+    },
+    {
+     "word": "une",
+     "start": 16.39,
+     "end": 16.48
+    },
+    {
+     "word": "schizophrénie",
+     "start": 16.491,
+     "end": 17.227
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège, c'est de lui dire : « c'est dans ta tête, ignore-les ».",
+   "start": 17.567,
+   "end": 20.919,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 17.607,
+     "end": 17.785
+    },
+    {
+     "word": "le",
+     "start": 17.796,
+     "end": 17.908
+    },
+    {
+     "word": "piège",
+     "start": 17.919,
+     "end": 18.299
+    },
+    {
+     "word": "c'est",
+     "start": 18.511,
+     "end": 18.645
+    },
+    {
+     "word": "de",
+     "start": 18.656,
+     "end": 18.756
+    },
+    {
+     "word": "lui",
+     "start": 18.767,
+     "end": 18.912
+    },
+    {
+     "word": "dire",
+     "start": 18.924,
+     "end": 19.203
+    },
+    {
+     "word": "c'est",
+     "start": 19.415,
+     "end": 19.56
+    },
+    {
+     "word": "dans",
+     "start": 19.571,
+     "end": 19.694
+    },
+    {
+     "word": "ta",
+     "start": 19.705,
+     "end": 19.828
+    },
+    {
+     "word": "tête",
+     "start": 19.839,
+     "end": 20.14
+    },
+    {
+     "word": "ignore-les",
+     "start": 20.285,
+     "end": 20.799
+    }
+   ]
+  },
+  {
+   "text": "Comme si on pouvait éteindre un son qu'on entend vraiment.",
+   "start": 21.139,
+   "end": 23.508,
+   "words": [
+    {
+     "word": "Comme",
+     "start": 21.179,
+     "end": 21.379
+    },
+    {
+     "word": "si",
+     "start": 21.391,
+     "end": 21.547
+    },
+    {
+     "word": "on",
+     "start": 21.558,
+     "end": 21.625
+    },
+    {
+     "word": "pouvait",
+     "start": 21.636,
+     "end": 21.882
+    },
+    {
+     "word": "éteindre",
+     "start": 21.893,
+     "end": 22.306
+    },
+    {
+     "word": "un",
+     "start": 22.317,
+     "end": 22.395
+    },
+    {
+     "word": "son",
+     "start": 22.406,
+     "end": 22.574
+    },
+    {
+     "word": "qu'on",
+     "start": 22.585,
+     "end": 22.708
+    },
+    {
+     "word": "entend",
+     "start": 22.719,
+     "end": 22.976
+    },
+    {
+     "word": "vraiment",
+     "start": 22.987,
+     "end": 23.388
+    }
+   ]
+  },
+  {
+   "text": "Ce qui aide : écouter, sans juger, sans se moquer.",
+   "start": 23.728,
+   "end": 26.845,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 23.768,
+     "end": 23.957
+    },
+    {
+     "word": "qui",
+     "start": 23.969,
+     "end": 24.158
+    },
+    {
+     "word": "aide",
+     "start": 24.169,
+     "end": 24.426
+    },
+    {
+     "word": "écouter",
+     "start": 24.594,
+     "end": 25.051
+    },
+    {
+     "word": "sans",
+     "start": 25.219,
+     "end": 25.397
+    },
+    {
+     "word": "juger",
+     "start": 25.408,
+     "end": 25.788
+    },
+    {
+     "word": "sans",
+     "start": 25.989,
+     "end": 26.134
+    },
+    {
+     "word": "se",
+     "start": 26.145,
+     "end": 26.279
+    },
+    {
+     "word": "moquer",
+     "start": 26.29,
+     "end": 26.725
+    }
+   ]
+  },
+  {
+   "text": "Et ça s'accompagne : traitement, thérapie, groupes d'entendeurs de voix.",
+   "start": 27.065,
+   "end": 30.774,
+   "words": [
+    {
+     "word": "Et",
+     "start": 27.105,
+     "end": 27.172
+    },
+    {
+     "word": "ça",
+     "start": 27.183,
+     "end": 27.317
+    },
+    {
+     "word": "s'accompagne",
+     "start": 27.329,
+     "end": 27.954
+    },
+    {
+     "word": "traitement",
+     "start": 28.11,
+     "end": 28.579
+    },
+    {
+     "word": "thérapie",
+     "start": 28.768,
+     "end": 29.282
+    },
+    {
+     "word": "groupes",
+     "start": 29.594,
+     "end": 29.829
+    },
+    {
+     "word": "d'entendeurs",
+     "start": 29.84,
+     "end": 30.275
+    },
+    {
+     "word": "de",
+     "start": 30.286,
+     "end": 30.387
+    },
+    {
+     "word": "voix",
+     "start": 30.398,
+     "end": 30.654
+    }
+   ]
+  },
+  {
+   "text": "Beaucoup apprennent à baisser le volume, et à reprendre le contrôle.",
+   "start": 30.994,
+   "end": 34.134,
+   "words": [
+    {
+     "word": "Beaucoup",
+     "start": 31.034,
+     "end": 31.458
+    },
+    {
+     "word": "apprennent",
+     "start": 31.47,
+     "end": 31.793
+    },
+    {
+     "word": "à",
+     "start": 31.804,
+     "end": 31.871
+    },
+    {
+     "word": "baisser",
+     "start": 31.883,
+     "end": 32.117
+    },
+    {
+     "word": "le",
+     "start": 32.128,
+     "end": 32.195
+    },
+    {
+     "word": "volume",
+     "start": 32.206,
+     "end": 32.574
+    },
+    {
+     "word": "et",
+     "start": 32.876,
+     "end": 32.932
+    },
+    {
+     "word": "à",
+     "start": 32.943,
+     "end": 32.987
+    },
+    {
+     "word": "reprendre",
+     "start": 32.999,
+     "end": 33.389
+    },
+    {
+     "word": "le",
+     "start": 33.4,
+     "end": 33.467
+    },
+    {
+     "word": "contrôle",
+     "start": 33.479,
+     "end": 34.014
+    }
+   ]
+  },
+  {
+   "text": "Alors… toi aussi, tu pensais que c'était de l'imagination ?",
+   "start": 34.354,
+   "end": 37.605,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 34.394,
+     "end": 34.829
+    },
+    {
+     "word": "toi",
+     "start": 35.019,
+     "end": 35.208
+    },
+    {
+     "word": "aussi",
+     "start": 35.22,
+     "end": 35.577
+    },
+    {
+     "word": "tu",
+     "start": 35.867,
+     "end": 35.99
+    },
+    {
+     "word": "pensais",
+     "start": 36.001,
+     "end": 36.313
+    },
+    {
+     "word": "que",
+     "start": 36.324,
+     "end": 36.447
+    },
+    {
+     "word": "c'était",
+     "start": 36.458,
+     "end": 36.693
+    },
+    {
+     "word": "de",
+     "start": 36.704,
+     "end": 36.793
+    },
+    {
+     "word": "l'imagination",
+     "start": 36.804,
+     "end": 37.485
+    }
+   ]
+  }
+ ]
+}

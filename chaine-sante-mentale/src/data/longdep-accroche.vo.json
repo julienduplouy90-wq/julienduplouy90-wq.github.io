@@ -1,0 +1,371 @@
+{
+ "duration": 24.876,
+ "sentences": [
+  {
+   "text": "Il est quinze heures. Et Plume est assis dans le noir.",
+   "start": 0.0,
+   "end": 3.271,
+   "words": [
+    {
+     "word": "Il",
+     "start": 0.04,
+     "end": 0.196
+    },
+    {
+     "word": "est",
+     "start": 0.208,
+     "end": 0.256
+    },
+    {
+     "word": "quinze",
+     "start": 0.268,
+     "end": 0.569
+    },
+    {
+     "word": "heures",
+     "start": 0.581,
+     "end": 0.881
+    },
+    {
+     "word": "Et",
+     "start": 1.709,
+     "end": 1.793
+    },
+    {
+     "word": "Plume",
+     "start": 1.805,
+     "end": 2.081
+    },
+    {
+     "word": "est",
+     "start": 2.093,
+     "end": 2.142
+    },
+    {
+     "word": "assis",
+     "start": 2.154,
+     "end": 2.418
+    },
+    {
+     "word": "dans",
+     "start": 2.43,
+     "end": 2.538
+    },
+    {
+     "word": "le",
+     "start": 2.55,
+     "end": 2.622
+    },
+    {
+     "word": "noir",
+     "start": 2.634,
+     "end": 3.151
+    }
+   ]
+  },
+  {
+   "text": "Son téléphone vibre. C'est Sam, un ami.",
+   "start": 3.771,
+   "end": 7.27,
+   "words": [
+    {
+     "word": "Son",
+     "start": 3.811,
+     "end": 3.967
+    },
+    {
+     "word": "téléphone",
+     "start": 3.979,
+     "end": 4.436
+    },
+    {
+     "word": "vibre",
+     "start": 4.448,
+     "end": 4.881
+    },
+    {
+     "word": "C'est",
+     "start": 5.707,
+     "end": 5.936
+    },
+    {
+     "word": "Sam",
+     "start": 5.948,
+     "end": 6.332
+    },
+    {
+     "word": "un",
+     "start": 6.609,
+     "end": 6.657
+    },
+    {
+     "word": "ami",
+     "start": 6.669,
+     "end": 7.15
+    }
+   ]
+  },
+  {
+   "text": "Deux mots : « Ça va ? »",
+   "start": 7.62,
+   "end": 8.97,
+   "words": [
+    {
+     "word": "Deux",
+     "start": 7.66,
+     "end": 7.924
+    },
+    {
+     "word": "mots",
+     "start": 7.936,
+     "end": 8.189
+    },
+    {
+     "word": "Ça",
+     "start": 8.405,
+     "end": 8.574
+    },
+    {
+     "word": "va",
+     "start": 8.586,
+     "end": 8.85
+    }
+   ]
+  },
+  {
+   "text": "Il suffirait de répondre « oui ». Il l'a déjà fait cent fois.",
+   "start": 9.57,
+   "end": 13.682,
+   "words": [
+    {
+     "word": "Il",
+     "start": 9.61,
+     "end": 9.79
+    },
+    {
+     "word": "suffirait",
+     "start": 9.802,
+     "end": 10.259
+    },
+    {
+     "word": "de",
+     "start": 10.271,
+     "end": 10.379
+    },
+    {
+     "word": "répondre",
+     "start": 10.391,
+     "end": 10.956
+    },
+    {
+     "word": "oui",
+     "start": 11.125,
+     "end": 11.461
+    },
+    {
+     "word": "Il",
+     "start": 12.3,
+     "end": 12.445
+    },
+    {
+     "word": "l'a",
+     "start": 12.457,
+     "end": 12.577
+    },
+    {
+     "word": "déjà",
+     "start": 12.589,
+     "end": 12.877
+    },
+    {
+     "word": "fait",
+     "start": 12.889,
+     "end": 13.034
+    },
+    {
+     "word": "cent",
+     "start": 13.046,
+     "end": 13.202
+    },
+    {
+     "word": "fois",
+     "start": 13.214,
+     "end": 13.562
+    }
+   ]
+  },
+  {
+   "text": "Mais aujourd'hui, ses doigts ne bougent pas.",
+   "start": 14.032,
+   "end": 16.139,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 14.072,
+     "end": 14.264
+    },
+    {
+     "word": "aujourd'hui",
+     "start": 14.276,
+     "end": 14.793
+    },
+    {
+     "word": "ses",
+     "start": 15.106,
+     "end": 15.262
+    },
+    {
+     "word": "doigts",
+     "start": 15.274,
+     "end": 15.454
+    },
+    {
+     "word": "ne",
+     "start": 15.466,
+     "end": 15.562
+    },
+    {
+     "word": "bougent",
+     "start": 15.575,
+     "end": 15.779
+    },
+    {
+     "word": "pas",
+     "start": 15.791,
+     "end": 16.019
+    }
+   ]
+  },
+  {
+   "text": "Personne autour de lui ne s'est rendu compte de rien.",
+   "start": 17.439,
+   "end": 19.883,
+   "words": [
+    {
+     "word": "Personne",
+     "start": 17.479,
+     "end": 17.9
+    },
+    {
+     "word": "autour",
+     "start": 17.912,
+     "end": 18.188
+    },
+    {
+     "word": "de",
+     "start": 18.2,
+     "end": 18.296
+    },
+    {
+     "word": "lui",
+     "start": 18.308,
+     "end": 18.453
+    },
+    {
+     "word": "ne",
+     "start": 18.465,
+     "end": 18.573
+    },
+    {
+     "word": "s'est",
+     "start": 18.585,
+     "end": 18.717
+    },
+    {
+     "word": "rendu",
+     "start": 18.729,
+     "end": 18.993
+    },
+    {
+     "word": "compte",
+     "start": 19.006,
+     "end": 19.282
+    },
+    {
+     "word": "de",
+     "start": 19.294,
+     "end": 19.414
+    },
+    {
+     "word": "rien",
+     "start": 19.426,
+     "end": 19.763
+    }
+   ]
+  },
+  {
+   "text": "Lui non plus.",
+   "start": 20.383,
+   "end": 21.168,
+   "words": [
+    {
+     "word": "Lui",
+     "start": 20.423,
+     "end": 20.615
+    },
+    {
+     "word": "non",
+     "start": 20.627,
+     "end": 20.772
+    },
+    {
+     "word": "plus",
+     "start": 20.784,
+     "end": 21.048
+    }
+   ]
+  },
+  {
+   "text": "Pour comprendre, il faut revenir huit mois en arrière.",
+   "start": 22.168,
+   "end": 24.876,
+   "words": [
+    {
+     "word": "Pour",
+     "start": 22.208,
+     "end": 22.4
+    },
+    {
+     "word": "comprendre",
+     "start": 22.412,
+     "end": 23.001
+    },
+    {
+     "word": "il",
+     "start": 23.206,
+     "end": 23.302
+    },
+    {
+     "word": "faut",
+     "start": 23.314,
+     "end": 23.458
+    },
+    {
+     "word": "revenir",
+     "start": 23.47,
+     "end": 23.855
+    },
+    {
+     "word": "huit",
+     "start": 23.867,
+     "end": 23.987
+    },
+    {
+     "word": "mois",
+     "start": 23.999,
+     "end": 24.155
+    },
+    {
+     "word": "en",
+     "start": 24.167,
+     "end": 24.227
+    },
+    {
+     "word": "arrière",
+     "start": 24.239,
+     "end": 24.756
+    }
+   ]
+  }
+ ]
+}

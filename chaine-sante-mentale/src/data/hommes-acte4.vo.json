@@ -1,0 +1,777 @@
+{
+ "duration": 53.114,
+ "sentences": [
+  {
+   "text": "Un an plus tard. Un matin comme les autres.",
+   "start": 0.0,
+   "end": 3.102,
+   "words": [
+    {
+     "word": "Un",
+     "start": 0.04,
+     "end": 0.136
+    },
+    {
+     "word": "an",
+     "start": 0.148,
+     "end": 0.256
+    },
+    {
+     "word": "plus",
+     "start": 0.268,
+     "end": 0.449
+    },
+    {
+     "word": "tard",
+     "start": 0.461,
+     "end": 0.869
+    },
+    {
+     "word": "Un",
+     "start": 1.696,
+     "end": 1.816
+    },
+    {
+     "word": "matin",
+     "start": 1.828,
+     "end": 2.189
+    },
+    {
+     "word": "comme",
+     "start": 2.201,
+     "end": 2.393
+    },
+    {
+     "word": "les",
+     "start": 2.405,
+     "end": 2.501
+    },
+    {
+     "word": "autres",
+     "start": 2.513,
+     "end": 2.982
+    }
+   ]
+  },
+  {
+   "text": "Lou renverse son verre de lait.",
+   "start": 3.302,
+   "end": 4.928,
+   "words": [
+    {
+     "word": "Lou",
+     "start": 3.342,
+     "end": 3.546
+    },
+    {
+     "word": "renverse",
+     "start": 3.558,
+     "end": 4.087
+    },
+    {
+     "word": "son",
+     "start": 4.099,
+     "end": 4.256
+    },
+    {
+     "word": "verre",
+     "start": 4.268,
+     "end": 4.448
+    },
+    {
+     "word": "de",
+     "start": 4.46,
+     "end": 4.58
+    },
+    {
+     "word": "lait",
+     "start": 4.592,
+     "end": 4.808
+    }
+   ]
+  },
+  {
+   "text": "Tom regarde la flaque. Et il rit. « Bon. Éponge ! »",
+   "start": 6.328,
+   "end": 11.69,
+   "words": [
+    {
+     "word": "Tom",
+     "start": 6.368,
+     "end": 6.596
+    },
+    {
+     "word": "regarde",
+     "start": 6.608,
+     "end": 7.029
+    },
+    {
+     "word": "la",
+     "start": 7.041,
+     "end": 7.149
+    },
+    {
+     "word": "flaque",
+     "start": 7.161,
+     "end": 7.618
+    },
+    {
+     "word": "Et",
+     "start": 8.446,
+     "end": 8.519
+    },
+    {
+     "word": "il",
+     "start": 8.531,
+     "end": 8.663
+    },
+    {
+     "word": "rit",
+     "start": 8.675,
+     "end": 9.023
+    },
+    {
+     "word": "Bon",
+     "start": 9.865,
+     "end": 10.153
+    },
+    {
+     "word": "Éponge",
+     "start": 10.969,
+     "end": 11.57
+    }
+   ]
+  },
+  {
+   "text": "Il n'est pas « guéri pour toujours ». Il a encore des jours difficiles.",
+   "start": 12.09,
+   "end": 16.299,
+   "words": [
+    {
+     "word": "Il",
+     "start": 12.13,
+     "end": 12.274
+    },
+    {
+     "word": "n'est",
+     "start": 12.286,
+     "end": 12.431
+    },
+    {
+     "word": "pas",
+     "start": 12.443,
+     "end": 12.647
+    },
+    {
+     "word": "guéri",
+     "start": 12.815,
+     "end": 13.152
+    },
+    {
+     "word": "pour",
+     "start": 13.164,
+     "end": 13.344
+    },
+    {
+     "word": "toujours",
+     "start": 13.356,
+     "end": 13.861
+    },
+    {
+     "word": "Il",
+     "start": 14.688,
+     "end": 14.832
+    },
+    {
+     "word": "a",
+     "start": 14.844,
+     "end": 14.893
+    },
+    {
+     "word": "encore",
+     "start": 14.905,
+     "end": 15.169
+    },
+    {
+     "word": "des",
+     "start": 15.181,
+     "end": 15.277
+    },
+    {
+     "word": "jours",
+     "start": 15.289,
+     "end": 15.457
+    },
+    {
+     "word": "difficiles",
+     "start": 15.47,
+     "end": 16.179
+    }
+   ]
+  },
+  {
+   "text": "Mais maintenant, il sait lire sa jauge. Quand elle monte, il le dit.",
+   "start": 16.599,
+   "end": 21.06,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 16.639,
+     "end": 16.831
+    },
+    {
+     "word": "maintenant",
+     "start": 16.843,
+     "end": 17.324
+    },
+    {
+     "word": "il",
+     "start": 17.685,
+     "end": 17.781
+    },
+    {
+     "word": "sait",
+     "start": 17.793,
+     "end": 17.925
+    },
+    {
+     "word": "lire",
+     "start": 17.937,
+     "end": 18.105
+    },
+    {
+     "word": "sa",
+     "start": 18.117,
+     "end": 18.25
+    },
+    {
+     "word": "jauge",
+     "start": 18.262,
+     "end": 18.682
+    },
+    {
+     "word": "Quand",
+     "start": 19.522,
+     "end": 19.666
+    },
+    {
+     "word": "elle",
+     "start": 19.678,
+     "end": 19.882
+    },
+    {
+     "word": "monte",
+     "start": 19.894,
+     "end": 20.219
+    },
+    {
+     "word": "il",
+     "start": 20.387,
+     "end": 20.507
+    },
+    {
+     "word": "le",
+     "start": 20.519,
+     "end": 20.652
+    },
+    {
+     "word": "dit",
+     "start": 20.664,
+     "end": 20.94
+    }
+   ]
+  },
+  {
+   "text": "Il voit sa psy une fois par mois. Il fait du vélo le dimanche. Il a appelé son père.",
+   "start": 21.36,
+   "end": 27.408,
+   "words": [
+    {
+     "word": "Il",
+     "start": 21.4,
+     "end": 21.58
+    },
+    {
+     "word": "voit",
+     "start": 21.592,
+     "end": 21.761
+    },
+    {
+     "word": "sa",
+     "start": 21.773,
+     "end": 21.917
+    },
+    {
+     "word": "psy",
+     "start": 21.929,
+     "end": 22.157
+    },
+    {
+     "word": "une",
+     "start": 22.169,
+     "end": 22.265
+    },
+    {
+     "word": "fois",
+     "start": 22.278,
+     "end": 22.47
+    },
+    {
+     "word": "par",
+     "start": 22.482,
+     "end": 22.686
+    },
+    {
+     "word": "mois",
+     "start": 22.698,
+     "end": 23.035
+    },
+    {
+     "word": "Il",
+     "start": 23.875,
+     "end": 24.019
+    },
+    {
+     "word": "fait",
+     "start": 24.031,
+     "end": 24.176
+    },
+    {
+     "word": "du",
+     "start": 24.188,
+     "end": 24.308
+    },
+    {
+     "word": "vélo",
+     "start": 24.32,
+     "end": 24.584
+    },
+    {
+     "word": "le",
+     "start": 24.596,
+     "end": 24.668
+    },
+    {
+     "word": "dimanche",
+     "start": 24.68,
+     "end": 25.209
+    },
+    {
+     "word": "Il",
+     "start": 26.05,
+     "end": 26.242
+    },
+    {
+     "word": "a",
+     "start": 26.254,
+     "end": 26.326
+    },
+    {
+     "word": "appelé",
+     "start": 26.338,
+     "end": 26.626
+    },
+    {
+     "word": "son",
+     "start": 26.639,
+     "end": 26.795
+    },
+    {
+     "word": "père",
+     "start": 26.807,
+     "end": 27.288
+    }
+   ]
+  },
+  {
+   "text": "Et il a raconté son histoire à un collègue, au chantier. Qui lui a répondu, tout bas : « Moi aussi. »",
+   "start": 27.708,
+   "end": 33.888,
+   "words": [
+    {
+     "word": "Et",
+     "start": 27.748,
+     "end": 27.868
+    },
+    {
+     "word": "il",
+     "start": 27.88,
+     "end": 27.988
+    },
+    {
+     "word": "a",
+     "start": 28.0,
+     "end": 28.049
+    },
+    {
+     "word": "raconté",
+     "start": 28.061,
+     "end": 28.481
+    },
+    {
+     "word": "son",
+     "start": 28.493,
+     "end": 28.613
+    },
+    {
+     "word": "histoire",
+     "start": 28.626,
+     "end": 29.118
+    },
+    {
+     "word": "à",
+     "start": 29.13,
+     "end": 29.178
+    },
+    {
+     "word": "un",
+     "start": 29.19,
+     "end": 29.263
+    },
+    {
+     "word": "collègue",
+     "start": 29.275,
+     "end": 29.695
+    },
+    {
+     "word": "au",
+     "start": 29.899,
+     "end": 29.936
+    },
+    {
+     "word": "chantier",
+     "start": 29.948,
+     "end": 30.5
+    },
+    {
+     "word": "Qui",
+     "start": 31.328,
+     "end": 31.472
+    },
+    {
+     "word": "lui",
+     "start": 31.484,
+     "end": 31.604
+    },
+    {
+     "word": "a",
+     "start": 31.616,
+     "end": 31.652
+    },
+    {
+     "word": "répondu",
+     "start": 31.664,
+     "end": 32.193
+    },
+    {
+     "word": "tout",
+     "start": 32.518,
+     "end": 32.662
+    },
+    {
+     "word": "bas",
+     "start": 32.674,
+     "end": 32.89
+    },
+    {
+     "word": "Moi",
+     "start": 33.191,
+     "end": 33.335
+    },
+    {
+     "word": "aussi",
+     "start": 33.347,
+     "end": 33.768
+    }
+   ]
+  },
+  {
+   "text": "Parce qu'un homme qui parle, souvent, ça en fait parler un autre.",
+   "start": 34.288,
+   "end": 37.861,
+   "words": [
+    {
+     "word": "Parce",
+     "start": 34.328,
+     "end": 34.568
+    },
+    {
+     "word": "qu'un",
+     "start": 34.58,
+     "end": 34.713
+    },
+    {
+     "word": "homme",
+     "start": 34.725,
+     "end": 34.953
+    },
+    {
+     "word": "qui",
+     "start": 34.965,
+     "end": 35.097
+    },
+    {
+     "word": "parle",
+     "start": 35.109,
+     "end": 35.506
+    },
+    {
+     "word": "souvent",
+     "start": 35.746,
+     "end": 36.143
+    },
+    {
+     "word": "ça",
+     "start": 36.383,
+     "end": 36.528
+    },
+    {
+     "word": "en",
+     "start": 36.54,
+     "end": 36.6
+    },
+    {
+     "word": "fait",
+     "start": 36.612,
+     "end": 36.852
+    },
+    {
+     "word": "parler",
+     "start": 36.864,
+     "end": 37.153
+    },
+    {
+     "word": "un",
+     "start": 37.165,
+     "end": 37.249
+    },
+    {
+     "word": "autre",
+     "start": 37.261,
+     "end": 37.741
+    }
+   ]
+  },
+  {
+   "text": "Sur le frigo, il y a un nouveau dessin.",
+   "start": 38.261,
+   "end": 40.524,
+   "words": [
+    {
+     "word": "Sur",
+     "start": 38.301,
+     "end": 38.505
+    },
+    {
+     "word": "le",
+     "start": 38.517,
+     "end": 38.626
+    },
+    {
+     "word": "frigo",
+     "start": 38.638,
+     "end": 39.082
+    },
+    {
+     "word": "il",
+     "start": 39.347,
+     "end": 39.443
+    },
+    {
+     "word": "y",
+     "start": 39.455,
+     "end": 39.527
+    },
+    {
+     "word": "a",
+     "start": 39.539,
+     "end": 39.575
+    },
+    {
+     "word": "un",
+     "start": 39.587,
+     "end": 39.647
+    },
+    {
+     "word": "nouveau",
+     "start": 39.659,
+     "end": 39.924
+    },
+    {
+     "word": "dessin",
+     "start": 39.936,
+     "end": 40.404
+    }
+   ]
+  },
+  {
+   "text": "Papa. Avec un petit soleil au-dessus de la tête. Et un vrai sourire.",
+   "start": 40.824,
+   "end": 46.187,
+   "words": [
+    {
+     "word": "Papa",
+     "start": 40.864,
+     "end": 41.321
+    },
+    {
+     "word": "Avec",
+     "start": 42.149,
+     "end": 42.39
+    },
+    {
+     "word": "un",
+     "start": 42.402,
+     "end": 42.486
+    },
+    {
+     "word": "petit",
+     "start": 42.498,
+     "end": 42.774
+    },
+    {
+     "word": "soleil",
+     "start": 42.786,
+     "end": 43.159
+    },
+    {
+     "word": "au-dessus",
+     "start": 43.171,
+     "end": 43.495
+    },
+    {
+     "word": "de",
+     "start": 43.507,
+     "end": 43.591
+    },
+    {
+     "word": "la",
+     "start": 43.603,
+     "end": 43.712
+    },
+    {
+     "word": "tête",
+     "start": 43.724,
+     "end": 44.156
+    },
+    {
+     "word": "Et",
+     "start": 44.998,
+     "end": 45.13
+    },
+    {
+     "word": "un",
+     "start": 45.142,
+     "end": 45.226
+    },
+    {
+     "word": "vrai",
+     "start": 45.238,
+     "end": 45.454
+    },
+    {
+     "word": "sourire",
+     "start": 45.466,
+     "end": 46.067
+    }
+   ]
+  },
+  {
+   "text": "Le nuage noir est encore dans un coin de la feuille. Petit. Mais Lou a dessiné un parapluie.",
+   "start": 46.587,
+   "end": 53.114,
+   "words": [
+    {
+     "word": "Le",
+     "start": 46.627,
+     "end": 46.747
+    },
+    {
+     "word": "nuage",
+     "start": 46.759,
+     "end": 47.06
+    },
+    {
+     "word": "noir",
+     "start": 47.072,
+     "end": 47.432
+    },
+    {
+     "word": "est",
+     "start": 47.444,
+     "end": 47.492
+    },
+    {
+     "word": "encore",
+     "start": 47.504,
+     "end": 47.889
+    },
+    {
+     "word": "dans",
+     "start": 47.901,
+     "end": 48.009
+    },
+    {
+     "word": "un",
+     "start": 48.021,
+     "end": 48.177
+    },
+    {
+     "word": "coin",
+     "start": 48.19,
+     "end": 48.382
+    },
+    {
+     "word": "de",
+     "start": 48.394,
+     "end": 48.478
+    },
+    {
+     "word": "la",
+     "start": 48.49,
+     "end": 48.598
+    },
+    {
+     "word": "feuille",
+     "start": 48.61,
+     "end": 49.031
+    },
+    {
+     "word": "Petit",
+     "start": 49.857,
+     "end": 50.386
+    },
+    {
+     "word": "Mais",
+     "start": 51.216,
+     "end": 51.468
+    },
+    {
+     "word": "Lou",
+     "start": 51.48,
+     "end": 51.624
+    },
+    {
+     "word": "a",
+     "start": 51.636,
+     "end": 51.708
+    },
+    {
+     "word": "dessiné",
+     "start": 51.72,
+     "end": 52.153
+    },
+    {
+     "word": "un",
+     "start": 52.165,
+     "end": 52.237
+    },
+    {
+     "word": "parapluie",
+     "start": 52.249,
+     "end": 52.994
+    }
+   ]
+  }
+ ]
+}

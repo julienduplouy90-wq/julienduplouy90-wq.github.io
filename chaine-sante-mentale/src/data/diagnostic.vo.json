@@ -1,0 +1,617 @@
+{
+ "duration": 34.396,
+ "sentences": [
+  {
+   "text": "Le trouble bipolaire met souvent des années à être diagnostiqué.",
+   "start": 0.0,
+   "end": 3.195,
+   "words": [
+    {
+     "word": "Le",
+     "start": 0.04,
+     "end": 0.229
+    },
+    {
+     "word": "trouble",
+     "start": 0.241,
+     "end": 0.531
+    },
+    {
+     "word": "bipolaire",
+     "start": 0.542,
+     "end": 1.055
+    },
+    {
+     "word": "met",
+     "start": 1.066,
+     "end": 1.189
+    },
+    {
+     "word": "souvent",
+     "start": 1.2,
+     "end": 1.502
+    },
+    {
+     "word": "des",
+     "start": 1.513,
+     "end": 1.613
+    },
+    {
+     "word": "années",
+     "start": 1.624,
+     "end": 2.004
+    },
+    {
+     "word": "à",
+     "start": 2.015,
+     "end": 2.093
+    },
+    {
+     "word": "être",
+     "start": 2.104,
+     "end": 2.294
+    },
+    {
+     "word": "diagnostiqué",
+     "start": 2.305,
+     "end": 3.075
+    }
+   ]
+  },
+  {
+   "text": "En moyenne, près de dix ans.",
+   "start": 3.415,
+   "end": 5.148,
+   "words": [
+    {
+     "word": "En",
+     "start": 3.455,
+     "end": 3.589
+    },
+    {
+     "word": "moyenne",
+     "start": 3.6,
+     "end": 4.091
+    },
+    {
+     "word": "près",
+     "start": 4.325,
+     "end": 4.481
+    },
+    {
+     "word": "de",
+     "start": 4.493,
+     "end": 4.615
+    },
+    {
+     "word": "dix",
+     "start": 4.626,
+     "end": 4.76
+    },
+    {
+     "word": "ans",
+     "start": 4.772,
+     "end": 5.028
+    }
+   ]
+  },
+  {
+   "text": "Pourquoi ? Parce qu'il commence souvent par une dépression.",
+   "start": 5.368,
+   "end": 8.658,
+   "words": [
+    {
+     "word": "Pourquoi",
+     "start": 5.408,
+     "end": 5.943
+    },
+    {
+     "word": "Parce",
+     "start": 6.708,
+     "end": 6.875
+    },
+    {
+     "word": "qu'il",
+     "start": 6.887,
+     "end": 7.043
+    },
+    {
+     "word": "commence",
+     "start": 7.054,
+     "end": 7.434
+    },
+    {
+     "word": "souvent",
+     "start": 7.445,
+     "end": 7.746
+    },
+    {
+     "word": "par",
+     "start": 7.757,
+     "end": 7.891
+    },
+    {
+     "word": "une",
+     "start": 7.902,
+     "end": 7.98
+    },
+    {
+     "word": "dépression",
+     "start": 7.992,
+     "end": 8.538
+    }
+   ]
+  },
+  {
+   "text": "On soigne la dépression… sans voir l'autre versant.",
+   "start": 8.878,
+   "end": 11.381,
+   "words": [
+    {
+     "word": "On",
+     "start": 8.918,
+     "end": 9.007
+    },
+    {
+     "word": "soigne",
+     "start": 9.018,
+     "end": 9.364
+    },
+    {
+     "word": "la",
+     "start": 9.375,
+     "end": 9.465
+    },
+    {
+     "word": "dépression",
+     "start": 9.476,
+     "end": 10.045
+    },
+    {
+     "word": "sans",
+     "start": 10.257,
+     "end": 10.413
+    },
+    {
+     "word": "voir",
+     "start": 10.424,
+     "end": 10.625
+    },
+    {
+     "word": "l'autre",
+     "start": 10.636,
+     "end": 10.882
+    },
+    {
+     "word": "versant",
+     "start": 10.893,
+     "end": 11.261
+    }
+   ]
+  },
+  {
+   "text": "Les phases d'excitation légères passent pour de la bonne forme.",
+   "start": 11.601,
+   "end": 14.551,
+   "words": [
+    {
+     "word": "Les",
+     "start": 11.641,
+     "end": 11.808
+    },
+    {
+     "word": "phases",
+     "start": 11.819,
+     "end": 12.076
+    },
+    {
+     "word": "d'excitation",
+     "start": 12.087,
+     "end": 12.701
+    },
+    {
+     "word": "légères",
+     "start": 12.712,
+     "end": 13.147
+    },
+    {
+     "word": "passent",
+     "start": 13.159,
+     "end": 13.46
+    },
+    {
+     "word": "pour",
+     "start": 13.471,
+     "end": 13.616
+    },
+    {
+     "word": "de",
+     "start": 13.627,
+     "end": 13.705
+    },
+    {
+     "word": "la",
+     "start": 13.717,
+     "end": 13.795
+    },
+    {
+     "word": "bonne",
+     "start": 13.806,
+     "end": 13.984
+    },
+    {
+     "word": "forme",
+     "start": 13.996,
+     "end": 14.431
+    }
+   ]
+  },
+  {
+   "text": "Et on consulte rarement quand on se sent bien.",
+   "start": 14.771,
+   "end": 16.851,
+   "words": [
+    {
+     "word": "Et",
+     "start": 14.811,
+     "end": 14.901
+    },
+    {
+     "word": "on",
+     "start": 14.912,
+     "end": 15.001
+    },
+    {
+     "word": "consulte",
+     "start": 15.012,
+     "end": 15.47
+    },
+    {
+     "word": "rarement",
+     "start": 15.481,
+     "end": 15.872
+    },
+    {
+     "word": "quand",
+     "start": 15.883,
+     "end": 16.005
+    },
+    {
+     "word": "on",
+     "start": 16.017,
+     "end": 16.139
+    },
+    {
+     "word": "se",
+     "start": 16.151,
+     "end": 16.273
+    },
+    {
+     "word": "sent",
+     "start": 16.285,
+     "end": 16.441
+    },
+    {
+     "word": "bien",
+     "start": 16.452,
+     "end": 16.731
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : soigner seulement la dépression, sans traitement de fond adapté.",
+   "start": 17.071,
+   "end": 21.103,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 17.111,
+     "end": 17.278
+    },
+    {
+     "word": "le",
+     "start": 17.289,
+     "end": 17.401
+    },
+    {
+     "word": "piège",
+     "start": 17.412,
+     "end": 17.791
+    },
+    {
+     "word": "soigner",
+     "start": 18.015,
+     "end": 18.383
+    },
+    {
+     "word": "seulement",
+     "start": 18.394,
+     "end": 18.707
+    },
+    {
+     "word": "la",
+     "start": 18.718,
+     "end": 18.796
+    },
+    {
+     "word": "dépression",
+     "start": 18.807,
+     "end": 19.332
+    },
+    {
+     "word": "sans",
+     "start": 19.622,
+     "end": 19.778
+    },
+    {
+     "word": "traitement",
+     "start": 19.789,
+     "end": 20.135
+    },
+    {
+     "word": "de",
+     "start": 20.146,
+     "end": 20.247
+    },
+    {
+     "word": "fond",
+     "start": 20.258,
+     "end": 20.392
+    },
+    {
+     "word": "adapté",
+     "start": 20.403,
+     "end": 20.983
+    }
+   ]
+  },
+  {
+   "text": "Parler à ton médecin des moments où tu étais « trop en forme », ça compte.",
+   "start": 21.323,
+   "end": 24.987,
+   "words": [
+    {
+     "word": "Parler",
+     "start": 21.363,
+     "end": 21.664
+    },
+    {
+     "word": "à",
+     "start": 21.675,
+     "end": 21.742
+    },
+    {
+     "word": "ton",
+     "start": 21.753,
+     "end": 21.898
+    },
+    {
+     "word": "médecin",
+     "start": 21.909,
+     "end": 22.267
+    },
+    {
+     "word": "des",
+     "start": 22.278,
+     "end": 22.389
+    },
+    {
+     "word": "moments",
+     "start": 22.401,
+     "end": 22.724
+    },
+    {
+     "word": "où",
+     "start": 22.735,
+     "end": 22.814
+    },
+    {
+     "word": "tu",
+     "start": 22.825,
+     "end": 22.97
+    },
+    {
+     "word": "étais",
+     "start": 22.981,
+     "end": 23.271
+    },
+    {
+     "word": "trop",
+     "start": 23.427,
+     "end": 23.595
+    },
+    {
+     "word": "en",
+     "start": 23.606,
+     "end": 23.695
+    },
+    {
+     "word": "forme",
+     "start": 23.706,
+     "end": 24.075
+    },
+    {
+     "word": "ça",
+     "start": 24.354,
+     "end": 24.499
+    },
+    {
+     "word": "compte",
+     "start": 24.51,
+     "end": 24.867
+    }
+   ]
+  },
+  {
+   "text": "Il peut t'orienter vers un psychiatre, ou un centre expert.",
+   "start": 25.207,
+   "end": 28.146,
+   "words": [
+    {
+     "word": "Il",
+     "start": 25.247,
+     "end": 25.425
+    },
+    {
+     "word": "peut",
+     "start": 25.436,
+     "end": 25.559
+    },
+    {
+     "word": "t'orienter",
+     "start": 25.57,
+     "end": 26.039
+    },
+    {
+     "word": "vers",
+     "start": 26.05,
+     "end": 26.206
+    },
+    {
+     "word": "un",
+     "start": 26.218,
+     "end": 26.273
+    },
+    {
+     "word": "psychiatre",
+     "start": 26.285,
+     "end": 26.82
+    },
+    {
+     "word": "ou",
+     "start": 27.055,
+     "end": 27.122
+    },
+    {
+     "word": "un",
+     "start": 27.133,
+     "end": 27.222
+    },
+    {
+     "word": "centre",
+     "start": 27.233,
+     "end": 27.468
+    },
+    {
+     "word": "expert",
+     "start": 27.479,
+     "end": 28.026
+    }
+   ]
+  },
+  {
+   "text": "Plus le diagnostic est posé tôt, mieux on peut stabiliser l'humeur.",
+   "start": 28.366,
+   "end": 31.818,
+   "words": [
+    {
+     "word": "Plus",
+     "start": 28.406,
+     "end": 28.64
+    },
+    {
+     "word": "le",
+     "start": 28.651,
+     "end": 28.763
+    },
+    {
+     "word": "diagnostic",
+     "start": 28.774,
+     "end": 29.388
+    },
+    {
+     "word": "est",
+     "start": 29.399,
+     "end": 29.455
+    },
+    {
+     "word": "posé",
+     "start": 29.466,
+     "end": 29.745
+    },
+    {
+     "word": "tôt",
+     "start": 29.756,
+     "end": 29.968
+    },
+    {
+     "word": "mieux",
+     "start": 30.281,
+     "end": 30.437
+    },
+    {
+     "word": "on",
+     "start": 30.448,
+     "end": 30.56
+    },
+    {
+     "word": "peut",
+     "start": 30.571,
+     "end": 30.694
+    },
+    {
+     "word": "stabiliser",
+     "start": 30.705,
+     "end": 31.229
+    },
+    {
+     "word": "l'humeur",
+     "start": 31.24,
+     "end": 31.698
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu savais que ça prenait autant de temps ?",
+   "start": 32.038,
+   "end": 34.396,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 32.078,
+     "end": 32.502
+    },
+    {
+     "word": "tu",
+     "start": 32.77,
+     "end": 32.881
+    },
+    {
+     "word": "savais",
+     "start": 32.892,
+     "end": 33.16
+    },
+    {
+     "word": "que",
+     "start": 33.171,
+     "end": 33.283
+    },
+    {
+     "word": "ça",
+     "start": 33.294,
+     "end": 33.417
+    },
+    {
+     "word": "prenait",
+     "start": 33.428,
+     "end": 33.696
+    },
+    {
+     "word": "autant",
+     "start": 33.707,
+     "end": 33.908
+    },
+    {
+     "word": "de",
+     "start": 33.919,
+     "end": 34.031
+    },
+    {
+     "word": "temps",
+     "start": 34.042,
+     "end": 34.276
+    }
+   ]
+  }
+ ]
+}

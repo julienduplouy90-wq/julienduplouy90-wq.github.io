@@ -1,0 +1,13 @@
+A: En sept semaines, personne ne lui a posé cette question.
+B: Tout le monde parlait du bébé. Personne ne parlait d'elle.
+[oncle] Il fait ses nuits ?
+[mere] Il pèse combien ?
+[voisine] Il a tes yeux !
+Clara a répondu à des centaines de questions. Aucune ne parlait d'elle.
+Pourtant, elle ne dormait plus, même quand son bébé dormait. Elle avait peur tout le temps. Elle ne ressentait plus de joie.
+Un jour, une sage-femme pose son stylo. Et elle lui demande… | 0.8
+[anne] Et vous, comment vous allez ? | 0.6
+Clara a pleuré. Pour la première fois, elle a pu tout dire.
+C'était une dépression post-partum. Elle a été soignée.
+Depuis 2022, chaque maman a droit à un entretien, entre la quatrième et la huitième semaine. Pour qu'on lui pose cette question-là.
+Alors avant de demander s'il fait ses nuits…

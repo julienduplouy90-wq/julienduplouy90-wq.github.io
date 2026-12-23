@@ -1,0 +1,692 @@
+{
+ "duration": 39.855,
+ "sentences": [
+  {
+   "text": "Le cannabis, ce n'est pas « juste une plante qui détend ».",
+   "start": 0.0,
+   "end": 3.173,
+   "words": [
+    {
+     "word": "Le",
+     "start": 0.04,
+     "end": 0.24
+    },
+    {
+     "word": "cannabis",
+     "start": 0.252,
+     "end": 0.854
+    },
+    {
+     "word": "ce",
+     "start": 1.022,
+     "end": 1.156
+    },
+    {
+     "word": "n'est",
+     "start": 1.167,
+     "end": 1.29
+    },
+    {
+     "word": "pas",
+     "start": 1.301,
+     "end": 1.491
+    },
+    {
+     "word": "juste",
+     "start": 1.77,
+     "end": 2.037
+    },
+    {
+     "word": "une",
+     "start": 2.049,
+     "end": 2.171
+    },
+    {
+     "word": "plante",
+     "start": 2.182,
+     "end": 2.517
+    },
+    {
+     "word": "qui",
+     "start": 2.528,
+     "end": 2.651
+    },
+    {
+     "word": "détend",
+     "start": 2.662,
+     "end": 3.053
+    }
+   ]
+  },
+  {
+   "text": "Chez certaines personnes, il peut déclencher ou aggraver une psychose.",
+   "start": 3.393,
+   "end": 6.812,
+   "words": [
+    {
+     "word": "Chez",
+     "start": 3.433,
+     "end": 3.622
+    },
+    {
+     "word": "certaines",
+     "start": 3.634,
+     "end": 3.957
+    },
+    {
+     "word": "personnes",
+     "start": 3.968,
+     "end": 4.415
+    },
+    {
+     "word": "il",
+     "start": 4.738,
+     "end": 4.828
+    },
+    {
+     "word": "peut",
+     "start": 4.839,
+     "end": 4.962
+    },
+    {
+     "word": "déclencher",
+     "start": 4.973,
+     "end": 5.553
+    },
+    {
+     "word": "ou",
+     "start": 5.564,
+     "end": 5.665
+    },
+    {
+     "word": "aggraver",
+     "start": 5.676,
+     "end": 6.011
+    },
+    {
+     "word": "une",
+     "start": 6.022,
+     "end": 6.111
+    },
+    {
+     "word": "psychose",
+     "start": 6.122,
+     "end": 6.692
+    }
+   ]
+  },
+  {
+   "text": "Le risque monte quand on commence jeune, à l'adolescence.",
+   "start": 7.032,
+   "end": 9.959,
+   "words": [
+    {
+     "word": "Le",
+     "start": 7.072,
+     "end": 7.239
+    },
+    {
+     "word": "risque",
+     "start": 7.25,
+     "end": 7.518
+    },
+    {
+     "word": "monte",
+     "start": 7.529,
+     "end": 7.831
+    },
+    {
+     "word": "quand",
+     "start": 7.842,
+     "end": 7.976
+    },
+    {
+     "word": "on",
+     "start": 7.987,
+     "end": 8.121
+    },
+    {
+     "word": "commence",
+     "start": 8.132,
+     "end": 8.478
+    },
+    {
+     "word": "jeune",
+     "start": 8.489,
+     "end": 8.802
+    },
+    {
+     "word": "à",
+     "start": 9.014,
+     "end": 9.047
+    },
+    {
+     "word": "l'adolescence",
+     "start": 9.058,
+     "end": 9.839
+    }
+   ]
+  },
+  {
+   "text": "Il monte encore avec une consommation quotidienne.",
+   "start": 10.179,
+   "end": 12.448,
+   "words": [
+    {
+     "word": "Il",
+     "start": 10.219,
+     "end": 10.386
+    },
+    {
+     "word": "monte",
+     "start": 10.397,
+     "end": 10.598
+    },
+    {
+     "word": "encore",
+     "start": 10.609,
+     "end": 10.899
+    },
+    {
+     "word": "avec",
+     "start": 10.911,
+     "end": 11.1
+    },
+    {
+     "word": "une",
+     "start": 11.112,
+     "end": 11.201
+    },
+    {
+     "word": "consommation",
+     "start": 11.212,
+     "end": 11.681
+    },
+    {
+     "word": "quotidienne",
+     "start": 11.692,
+     "end": 12.328
+    }
+   ]
+  },
+  {
+   "text": "Et avec le cannabis très fort, très chargé en THC.",
+   "start": 12.668,
+   "end": 15.607,
+   "words": [
+    {
+     "word": "Et",
+     "start": 12.708,
+     "end": 12.786
+    },
+    {
+     "word": "avec",
+     "start": 12.798,
+     "end": 13.032
+    },
+    {
+     "word": "le",
+     "start": 13.043,
+     "end": 13.144
+    },
+    {
+     "word": "cannabis",
+     "start": 13.155,
+     "end": 13.579
+    },
+    {
+     "word": "très",
+     "start": 13.59,
+     "end": 13.769
+    },
+    {
+     "word": "fort",
+     "start": 13.78,
+     "end": 14.137
+    },
+    {
+     "word": "très",
+     "start": 14.282,
+     "end": 14.449
+    },
+    {
+     "word": "chargé",
+     "start": 14.461,
+     "end": 14.795
+    },
+    {
+     "word": "en",
+     "start": 14.807,
+     "end": 14.896
+    },
+    {
+     "word": "THC",
+     "start": 14.907,
+     "end": 15.487
+    }
+   ]
+  },
+  {
+   "text": "Le cerveau est en construction jusqu'à vingt-cinq ans environ.",
+   "start": 15.827,
+   "end": 18.676,
+   "words": [
+    {
+     "word": "Le",
+     "start": 15.867,
+     "end": 16.079
+    },
+    {
+     "word": "cerveau",
+     "start": 16.09,
+     "end": 16.481
+    },
+    {
+     "word": "est",
+     "start": 16.492,
+     "end": 16.559
+    },
+    {
+     "word": "en",
+     "start": 16.57,
+     "end": 16.704
+    },
+    {
+     "word": "construction",
+     "start": 16.715,
+     "end": 17.284
+    },
+    {
+     "word": "jusqu'à",
+     "start": 17.295,
+     "end": 17.608
+    },
+    {
+     "word": "vingt-cinq",
+     "start": 17.619,
+     "end": 18.009
+    },
+    {
+     "word": "ans",
+     "start": 18.021,
+     "end": 18.088
+    },
+    {
+     "word": "environ",
+     "start": 18.099,
+     "end": 18.556
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : « mon pote fume tous les jours, et il va bien ».",
+   "start": 18.896,
+   "end": 22.069,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 18.936,
+     "end": 19.114
+    },
+    {
+     "word": "le",
+     "start": 19.125,
+     "end": 19.237
+    },
+    {
+     "word": "piège",
+     "start": 19.248,
+     "end": 19.661
+    },
+    {
+     "word": "mon",
+     "start": 19.907,
+     "end": 20.029
+    },
+    {
+     "word": "pote",
+     "start": 20.041,
+     "end": 20.308
+    },
+    {
+     "word": "fume",
+     "start": 20.32,
+     "end": 20.554
+    },
+    {
+     "word": "tous",
+     "start": 20.565,
+     "end": 20.666
+    },
+    {
+     "word": "les",
+     "start": 20.677,
+     "end": 20.777
+    },
+    {
+     "word": "jours",
+     "start": 20.788,
+     "end": 21.101
+    },
+    {
+     "word": "et",
+     "start": 21.391,
+     "end": 21.424
+    },
+    {
+     "word": "il",
+     "start": 21.436,
+     "end": 21.525
+    },
+    {
+     "word": "va",
+     "start": 21.536,
+     "end": 21.648
+    },
+    {
+     "word": "bien",
+     "start": 21.659,
+     "end": 21.949
+    }
+   ]
+  },
+  {
+   "text": "On n'a pas tous la même fragilité, et on ne sait pas d'avance qui l'est.",
+   "start": 22.289,
+   "end": 25.339,
+   "words": [
+    {
+     "word": "On",
+     "start": 22.329,
+     "end": 22.396
+    },
+    {
+     "word": "n'a",
+     "start": 22.407,
+     "end": 22.518
+    },
+    {
+     "word": "pas",
+     "start": 22.53,
+     "end": 22.652
+    },
+    {
+     "word": "tous",
+     "start": 22.663,
+     "end": 22.875
+    },
+    {
+     "word": "la",
+     "start": 22.887,
+     "end": 22.976
+    },
+    {
+     "word": "même",
+     "start": 22.987,
+     "end": 23.143
+    },
+    {
+     "word": "fragilité",
+     "start": 23.155,
+     "end": 23.735
+    },
+    {
+     "word": "et",
+     "start": 24.059,
+     "end": 24.125
+    },
+    {
+     "word": "on",
+     "start": 24.137,
+     "end": 24.192
+    },
+    {
+     "word": "ne",
+     "start": 24.204,
+     "end": 24.282
+    },
+    {
+     "word": "sait",
+     "start": 24.293,
+     "end": 24.405
+    },
+    {
+     "word": "pas",
+     "start": 24.416,
+     "end": 24.527
+    },
+    {
+     "word": "d'avance",
+     "start": 24.538,
+     "end": 24.851
+    },
+    {
+     "word": "qui",
+     "start": 24.862,
+     "end": 24.985
+    },
+    {
+     "word": "l'est",
+     "start": 24.996,
+     "end": 25.219
+    }
+   ]
+  },
+  {
+   "text": "Le risque est plus grand si un proche de ta famille vit avec une psychose.",
+   "start": 25.559,
+   "end": 28.654,
+   "words": [
+    {
+     "word": "Le",
+     "start": 25.599,
+     "end": 25.766
+    },
+    {
+     "word": "risque",
+     "start": 25.777,
+     "end": 26.034
+    },
+    {
+     "word": "est",
+     "start": 26.045,
+     "end": 26.09
+    },
+    {
+     "word": "plus",
+     "start": 26.101,
+     "end": 26.235
+    },
+    {
+     "word": "grand",
+     "start": 26.246,
+     "end": 26.425
+    },
+    {
+     "word": "si",
+     "start": 26.436,
+     "end": 26.592
+    },
+    {
+     "word": "un",
+     "start": 26.603,
+     "end": 26.67
+    },
+    {
+     "word": "proche",
+     "start": 26.681,
+     "end": 26.949
+    },
+    {
+     "word": "de",
+     "start": 26.96,
+     "end": 27.038
+    },
+    {
+     "word": "ta",
+     "start": 27.05,
+     "end": 27.161
+    },
+    {
+     "word": "famille",
+     "start": 27.172,
+     "end": 27.496
+    },
+    {
+     "word": "vit",
+     "start": 27.507,
+     "end": 27.675
+    },
+    {
+     "word": "avec",
+     "start": 27.686,
+     "end": 27.875
+    },
+    {
+     "word": "une",
+     "start": 27.887,
+     "end": 27.976
+    },
+    {
+     "word": "psychose",
+     "start": 27.987,
+     "end": 28.534
+    }
+   ]
+  },
+  {
+   "text": "Tu veux réduire ou arrêter ? Drogues Info Service : zéro huit cents, vingt-trois, treize, treize. Gratuit et anonyme.",
+   "start": 28.874,
+   "end": 37.388,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 28.914,
+     "end": 29.081
+    },
+    {
+     "word": "veux",
+     "start": 29.092,
+     "end": 29.215
+    },
+    {
+     "word": "réduire",
+     "start": 29.226,
+     "end": 29.583
+    },
+    {
+     "word": "ou",
+     "start": 29.594,
+     "end": 29.673
+    },
+    {
+     "word": "arrêter",
+     "start": 29.684,
+     "end": 30.175
+    },
+    {
+     "word": "Drogues",
+     "start": 30.94,
+     "end": 31.241
+    },
+    {
+     "word": "Info",
+     "start": 31.252,
+     "end": 31.52
+    },
+    {
+     "word": "Service",
+     "start": 31.531,
+     "end": 32.078
+    },
+    {
+     "word": "zéro",
+     "start": 32.312,
+     "end": 32.647
+    },
+    {
+     "word": "huit",
+     "start": 32.658,
+     "end": 32.826
+    },
+    {
+     "word": "cents",
+     "start": 32.837,
+     "end": 33.272
+    },
+    {
+     "word": "vingt-trois",
+     "start": 33.495,
+     "end": 33.953
+    },
+    {
+     "word": "treize",
+     "start": 34.154,
+     "end": 34.623
+    },
+    {
+     "word": "treize",
+     "start": 34.757,
+     "end": 35.214
+    },
+    {
+     "word": "Gratuit",
+     "start": 35.995,
+     "end": 36.553
+    },
+    {
+     "word": "et",
+     "start": 36.565,
+     "end": 36.676
+    },
+    {
+     "word": "anonyme",
+     "start": 36.687,
+     "end": 37.268
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu pensais que c'était sans risque ?",
+   "start": 37.608,
+   "end": 39.855,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 37.648,
+     "end": 38.094
+    },
+    {
+     "word": "tu",
+     "start": 38.351,
+     "end": 38.473
+    },
+    {
+     "word": "pensais",
+     "start": 38.485,
+     "end": 38.82
+    },
+    {
+     "word": "que",
+     "start": 38.831,
+     "end": 38.953
+    },
+    {
+     "word": "c'était",
+     "start": 38.965,
+     "end": 39.199
+    },
+    {
+     "word": "sans",
+     "start": 39.21,
+     "end": 39.366
+    },
+    {
+     "word": "risque",
+     "start": 39.378,
+     "end": 39.735
+    }
+   ]
+  }
+ ]
+}

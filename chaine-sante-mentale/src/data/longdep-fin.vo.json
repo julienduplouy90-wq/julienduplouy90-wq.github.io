@@ -1,0 +1,420 @@
+{
+ "duration": 26.681,
+ "sentences": [
+  {
+   "text": "Si tu t'es reconnu dans Plume, ce n'est pas un hasard, et ce n'est pas une faiblesse.",
+   "start": 0.0,
+   "end": 4.198,
+   "words": [
+    {
+     "word": "Si",
+     "start": 0.04,
+     "end": 0.196
+    },
+    {
+     "word": "tu",
+     "start": 0.208,
+     "end": 0.353
+    },
+    {
+     "word": "t'es",
+     "start": 0.365,
+     "end": 0.485
+    },
+    {
+     "word": "reconnu",
+     "start": 0.497,
+     "end": 0.905
+    },
+    {
+     "word": "dans",
+     "start": 0.917,
+     "end": 1.05
+    },
+    {
+     "word": "Plume",
+     "start": 1.062,
+     "end": 1.41
+    },
+    {
+     "word": "ce",
+     "start": 1.675,
+     "end": 1.771
+    },
+    {
+     "word": "n'est",
+     "start": 1.783,
+     "end": 1.891
+    },
+    {
+     "word": "pas",
+     "start": 1.903,
+     "end": 2.011
+    },
+    {
+     "word": "un",
+     "start": 2.023,
+     "end": 2.179
+    },
+    {
+     "word": "hasard",
+     "start": 2.192,
+     "end": 2.576
+    },
+    {
+     "word": "et",
+     "start": 2.925,
+     "end": 2.961
+    },
+    {
+     "word": "ce",
+     "start": 2.973,
+     "end": 3.069
+    },
+    {
+     "word": "n'est",
+     "start": 3.081,
+     "end": 3.189
+    },
+    {
+     "word": "pas",
+     "start": 3.201,
+     "end": 3.321
+    },
+    {
+     "word": "une",
+     "start": 3.333,
+     "end": 3.478
+    },
+    {
+     "word": "faiblesse",
+     "start": 3.49,
+     "end": 4.078
+    }
+   ]
+  },
+  {
+   "text": "Cette vidéo informe, elle ne pose pas de diagnostic. Parles-en à un médecin, ou à quelqu'un de confiance.",
+   "start": 4.798,
+   "end": 11.326,
+   "words": [
+    {
+     "word": "Cette",
+     "start": 4.838,
+     "end": 5.115
+    },
+    {
+     "word": "vidéo",
+     "start": 5.127,
+     "end": 5.475
+    },
+    {
+     "word": "informe",
+     "start": 5.487,
+     "end": 6.016
+    },
+    {
+     "word": "elle",
+     "start": 6.316,
+     "end": 6.389
+    },
+    {
+     "word": "ne",
+     "start": 6.401,
+     "end": 6.509
+    },
+    {
+     "word": "pose",
+     "start": 6.521,
+     "end": 6.737
+    },
+    {
+     "word": "pas",
+     "start": 6.749,
+     "end": 6.881
+    },
+    {
+     "word": "de",
+     "start": 6.893,
+     "end": 7.014
+    },
+    {
+     "word": "diagnostic",
+     "start": 7.026,
+     "end": 7.783
+    },
+    {
+     "word": "Parles-en",
+     "start": 8.61,
+     "end": 9.067
+    },
+    {
+     "word": "à",
+     "start": 9.079,
+     "end": 9.151
+    },
+    {
+     "word": "un",
+     "start": 9.163,
+     "end": 9.211
+    },
+    {
+     "word": "médecin",
+     "start": 9.223,
+     "end": 9.704
+    },
+    {
+     "word": "ou",
+     "start": 9.98,
+     "end": 10.052
+    },
+    {
+     "word": "à",
+     "start": 10.064,
+     "end": 10.137
+    },
+    {
+     "word": "quelqu'un",
+     "start": 10.149,
+     "end": 10.485
+    },
+    {
+     "word": "de",
+     "start": 10.497,
+     "end": 10.581
+    },
+    {
+     "word": "confiance",
+     "start": 10.593,
+     "end": 11.206
+    }
+   ]
+  },
+  {
+   "text": "Et si c'est trop lourd aujourd'hui : le 3114, gratuit, jour et nuit.",
+   "start": 11.676,
+   "end": 16.415,
+   "words": [
+    {
+     "word": "Et",
+     "start": 11.716,
+     "end": 11.812
+    },
+    {
+     "word": "si",
+     "start": 11.824,
+     "end": 12.004
+    },
+    {
+     "word": "c'est",
+     "start": 12.017,
+     "end": 12.161
+    },
+    {
+     "word": "trop",
+     "start": 12.173,
+     "end": 12.377
+    },
+    {
+     "word": "lourd",
+     "start": 12.389,
+     "end": 12.581
+    },
+    {
+     "word": "aujourd'hui",
+     "start": 12.593,
+     "end": 13.086
+    },
+    {
+     "word": "le",
+     "start": 13.375,
+     "end": 13.459
+    },
+    {
+     "word": "3114",
+     "start": 13.471,
+     "end": 14.553
+    },
+    {
+     "word": "gratuit",
+     "start": 14.841,
+     "end": 15.346
+    },
+    {
+     "word": "jour",
+     "start": 15.574,
+     "end": 15.815
+    },
+    {
+     "word": "et",
+     "start": 15.827,
+     "end": 15.875
+    },
+    {
+     "word": "nuit",
+     "start": 15.887,
+     "end": 16.295
+    }
+   ]
+  },
+  {
+   "text": "Dis-moi en commentaire : quelle phrase t'a vraiment aidé, un jour où ça n'allait pas ?",
+   "start": 16.915,
+   "end": 21.113,
+   "words": [
+    {
+     "word": "Dis-moi",
+     "start": 16.955,
+     "end": 17.34
+    },
+    {
+     "word": "en",
+     "start": 17.352,
+     "end": 17.436
+    },
+    {
+     "word": "commentaire",
+     "start": 17.448,
+     "end": 18.097
+    },
+    {
+     "word": "quelle",
+     "start": 18.385,
+     "end": 18.566
+    },
+    {
+     "word": "phrase",
+     "start": 18.578,
+     "end": 18.878
+    },
+    {
+     "word": "t'a",
+     "start": 18.89,
+     "end": 19.022
+    },
+    {
+     "word": "vraiment",
+     "start": 19.034,
+     "end": 19.371
+    },
+    {
+     "word": "aidé",
+     "start": 19.383,
+     "end": 19.659
+    },
+    {
+     "word": "un",
+     "start": 20.032,
+     "end": 20.128
+    },
+    {
+     "word": "jour",
+     "start": 20.14,
+     "end": 20.369
+    },
+    {
+     "word": "où",
+     "start": 20.381,
+     "end": 20.429
+    },
+    {
+     "word": "ça",
+     "start": 20.441,
+     "end": 20.561
+    },
+    {
+     "word": "n'allait",
+     "start": 20.573,
+     "end": 20.777
+    },
+    {
+     "word": "pas",
+     "start": 20.789,
+     "end": 20.993
+    }
+   ]
+  },
+  {
+   "text": "Et si quelqu'un t'est venu en tête pendant cette vidéo, écris-lui. Et demande deux fois.",
+   "start": 21.463,
+   "end": 26.681,
+   "words": [
+    {
+     "word": "Et",
+     "start": 21.503,
+     "end": 21.575
+    },
+    {
+     "word": "si",
+     "start": 21.587,
+     "end": 21.767
+    },
+    {
+     "word": "quelqu'un",
+     "start": 21.78,
+     "end": 22.212
+    },
+    {
+     "word": "t'est",
+     "start": 22.224,
+     "end": 22.356
+    },
+    {
+     "word": "venu",
+     "start": 22.368,
+     "end": 22.669
+    },
+    {
+     "word": "en",
+     "start": 22.681,
+     "end": 22.765
+    },
+    {
+     "word": "tête",
+     "start": 22.777,
+     "end": 23.017
+    },
+    {
+     "word": "pendant",
+     "start": 23.029,
+     "end": 23.282
+    },
+    {
+     "word": "cette",
+     "start": 23.294,
+     "end": 23.498
+    },
+    {
+     "word": "vidéo",
+     "start": 23.51,
+     "end": 23.943
+    },
+    {
+     "word": "écris-lui",
+     "start": 24.111,
+     "end": 24.712
+    },
+    {
+     "word": "Et",
+     "start": 25.552,
+     "end": 25.624
+    },
+    {
+     "word": "demande",
+     "start": 25.636,
+     "end": 26.02
+    },
+    {
+     "word": "deux",
+     "start": 26.032,
+     "end": 26.165
+    },
+    {
+     "word": "fois",
+     "start": 26.177,
+     "end": 26.561
+    }
+   ]
+  }
+ ]
+}

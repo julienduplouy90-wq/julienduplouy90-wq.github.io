@@ -1,0 +1,632 @@
+{
+ "duration": 34.214,
+ "sentences": [
+  {
+   "text": "Aller voir un psy, ce n'est pas « être fou ».",
+   "start": 0.0,
+   "end": 2.169,
+   "words": [
+    {
+     "word": "Aller",
+     "start": 0.04,
+     "end": 0.229
+    },
+    {
+     "word": "voir",
+     "start": 0.241,
+     "end": 0.43
+    },
+    {
+     "word": "un",
+     "start": 0.441,
+     "end": 0.508
+    },
+    {
+     "word": "psy",
+     "start": 0.52,
+     "end": 0.799
+    },
+    {
+     "word": "ce",
+     "start": 1.055,
+     "end": 1.178
+    },
+    {
+     "word": "n'est",
+     "start": 1.189,
+     "end": 1.301
+    },
+    {
+     "word": "pas",
+     "start": 1.312,
+     "end": 1.457
+    },
+    {
+     "word": "être",
+     "start": 1.569,
+     "end": 1.781
+    },
+    {
+     "word": "fou",
+     "start": 1.792,
+     "end": 2.049
+    }
+   ]
+  },
+  {
+   "text": "Pour la dépression, la psychothérapie fait partie des traitements recommandés.",
+   "start": 2.389,
+   "end": 5.975,
+   "words": [
+    {
+     "word": "Pour",
+     "start": 2.429,
+     "end": 2.563
+    },
+    {
+     "word": "la",
+     "start": 2.574,
+     "end": 2.663
+    },
+    {
+     "word": "dépression",
+     "start": 2.674,
+     "end": 3.221
+    },
+    {
+     "word": "la",
+     "start": 3.467,
+     "end": 3.578
+    },
+    {
+     "word": "psychothérapie",
+     "start": 3.589,
+     "end": 4.27
+    },
+    {
+     "word": "fait",
+     "start": 4.281,
+     "end": 4.393
+    },
+    {
+     "word": "partie",
+     "start": 4.404,
+     "end": 4.694
+    },
+    {
+     "word": "des",
+     "start": 4.705,
+     "end": 4.806
+    },
+    {
+     "word": "traitements",
+     "start": 4.817,
+     "end": 5.174
+    },
+    {
+     "word": "recommandés",
+     "start": 5.185,
+     "end": 5.855
+    }
+   ]
+  },
+  {
+   "text": "Le psychologue t'aide à comprendre et à changer ce qui te fait souffrir.",
+   "start": 6.195,
+   "end": 9.424,
+   "words": [
+    {
+     "word": "Le",
+     "start": 6.235,
+     "end": 6.391
+    },
+    {
+     "word": "psychologue",
+     "start": 6.402,
+     "end": 6.949
+    },
+    {
+     "word": "t'aide",
+     "start": 6.96,
+     "end": 7.194
+    },
+    {
+     "word": "à",
+     "start": 7.206,
+     "end": 7.261
+    },
+    {
+     "word": "comprendre",
+     "start": 7.273,
+     "end": 7.786
+    },
+    {
+     "word": "et",
+     "start": 7.797,
+     "end": 7.853
+    },
+    {
+     "word": "à",
+     "start": 7.864,
+     "end": 7.909
+    },
+    {
+     "word": "changer",
+     "start": 7.92,
+     "end": 8.244
+    },
+    {
+     "word": "ce",
+     "start": 8.255,
+     "end": 8.389
+    },
+    {
+     "word": "qui",
+     "start": 8.4,
+     "end": 8.511
+    },
+    {
+     "word": "te",
+     "start": 8.523,
+     "end": 8.623
+    },
+    {
+     "word": "fait",
+     "start": 8.634,
+     "end": 8.746
+    },
+    {
+     "word": "souffrir",
+     "start": 8.757,
+     "end": 9.304
+    }
+   ]
+  },
+  {
+   "text": "Le psychiatre, lui, est médecin : il peut aussi prescrire un traitement.",
+   "start": 9.644,
+   "end": 13.297,
+   "words": [
+    {
+     "word": "Le",
+     "start": 9.684,
+     "end": 9.829
+    },
+    {
+     "word": "psychiatre",
+     "start": 9.84,
+     "end": 10.387
+    },
+    {
+     "word": "lui",
+     "start": 10.599,
+     "end": 10.822
+    },
+    {
+     "word": "est",
+     "start": 10.989,
+     "end": 11.034
+    },
+    {
+     "word": "médecin",
+     "start": 11.045,
+     "end": 11.481
+    },
+    {
+     "word": "il",
+     "start": 11.681,
+     "end": 11.771
+    },
+    {
+     "word": "peut",
+     "start": 11.782,
+     "end": 11.916
+    },
+    {
+     "word": "aussi",
+     "start": 11.927,
+     "end": 12.184
+    },
+    {
+     "word": "prescrire",
+     "start": 12.195,
+     "end": 12.641
+    },
+    {
+     "word": "un",
+     "start": 12.652,
+     "end": 12.697
+    },
+    {
+     "word": "traitement",
+     "start": 12.708,
+     "end": 13.177
+    }
+   ]
+  },
+  {
+   "text": "Les thérapies cognitives et comportementales ont fait leurs preuves.",
+   "start": 13.517,
+   "end": 16.489,
+   "words": [
+    {
+     "word": "Les",
+     "start": 13.557,
+     "end": 13.724
+    },
+    {
+     "word": "thérapies",
+     "start": 13.735,
+     "end": 14.126
+    },
+    {
+     "word": "cognitives",
+     "start": 14.137,
+     "end": 14.729
+    },
+    {
+     "word": "et",
+     "start": 14.74,
+     "end": 14.784
+    },
+    {
+     "word": "comportementales",
+     "start": 14.795,
+     "end": 15.61
+    },
+    {
+     "word": "ont",
+     "start": 15.621,
+     "end": 15.666
+    },
+    {
+     "word": "fait",
+     "start": 15.677,
+     "end": 15.789
+    },
+    {
+     "word": "leurs",
+     "start": 15.8,
+     "end": 15.945
+    },
+    {
+     "word": "preuves",
+     "start": 15.956,
+     "end": 16.369
+    }
+   ]
+  },
+  {
+   "text": "Il faut souvent plusieurs séances avant de sentir un changement.",
+   "start": 16.709,
+   "end": 19.525,
+   "words": [
+    {
+     "word": "Il",
+     "start": 16.749,
+     "end": 16.905
+    },
+    {
+     "word": "faut",
+     "start": 16.916,
+     "end": 17.061
+    },
+    {
+     "word": "souvent",
+     "start": 17.072,
+     "end": 17.362
+    },
+    {
+     "word": "plusieurs",
+     "start": 17.374,
+     "end": 17.72
+    },
+    {
+     "word": "séances",
+     "start": 17.731,
+     "end": 18.188
+    },
+    {
+     "word": "avant",
+     "start": 18.2,
+     "end": 18.378
+    },
+    {
+     "word": "de",
+     "start": 18.389,
+     "end": 18.501
+    },
+    {
+     "word": "sentir",
+     "start": 18.512,
+     "end": 18.858
+    },
+    {
+     "word": "un",
+     "start": 18.869,
+     "end": 18.925
+    },
+    {
+     "word": "changement",
+     "start": 18.936,
+     "end": 19.405
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : abandonner si le premier psy ne te convient pas.",
+   "start": 19.745,
+   "end": 22.818,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 19.785,
+     "end": 19.952
+    },
+    {
+     "word": "le",
+     "start": 19.963,
+     "end": 20.075
+    },
+    {
+     "word": "piège",
+     "start": 20.086,
+     "end": 20.465
+    },
+    {
+     "word": "abandonner",
+     "start": 20.644,
+     "end": 21.102
+    },
+    {
+     "word": "si",
+     "start": 21.113,
+     "end": 21.247
+    },
+    {
+     "word": "le",
+     "start": 21.258,
+     "end": 21.347
+    },
+    {
+     "word": "premier",
+     "start": 21.358,
+     "end": 21.704
+    },
+    {
+     "word": "psy",
+     "start": 21.715,
+     "end": 21.939
+    },
+    {
+     "word": "ne",
+     "start": 21.95,
+     "end": 22.039
+    },
+    {
+     "word": "te",
+     "start": 22.05,
+     "end": 22.151
+    },
+    {
+     "word": "convient",
+     "start": 22.162,
+     "end": 22.474
+    },
+    {
+     "word": "pas",
+     "start": 22.486,
+     "end": 22.698
+    }
+   ]
+  },
+  {
+   "text": "Le lien avec ton thérapeute compte : tu as le droit d'en changer.",
+   "start": 23.038,
+   "end": 26.222,
+   "words": [
+    {
+     "word": "Le",
+     "start": 23.078,
+     "end": 23.278
+    },
+    {
+     "word": "lien",
+     "start": 23.29,
+     "end": 23.502
+    },
+    {
+     "word": "avec",
+     "start": 23.513,
+     "end": 23.736
+    },
+    {
+     "word": "ton",
+     "start": 23.747,
+     "end": 23.892
+    },
+    {
+     "word": "thérapeute",
+     "start": 23.904,
+     "end": 24.439
+    },
+    {
+     "word": "compte",
+     "start": 24.45,
+     "end": 24.808
+    },
+    {
+     "word": "tu",
+     "start": 25.064,
+     "end": 25.187
+    },
+    {
+     "word": "as",
+     "start": 25.198,
+     "end": 25.232
+    },
+    {
+     "word": "le",
+     "start": 25.243,
+     "end": 25.343
+    },
+    {
+     "word": "droit",
+     "start": 25.354,
+     "end": 25.511
+    },
+    {
+     "word": "d'en",
+     "start": 25.522,
+     "end": 25.645
+    },
+    {
+     "word": "changer",
+     "start": 25.656,
+     "end": 26.102
+    }
+   ]
+  },
+  {
+   "text": "Avec Mon soutien psy, jusqu'à douze séances par an sont prises en charge.",
+   "start": 26.442,
+   "end": 29.905,
+   "words": [
+    {
+     "word": "Avec",
+     "start": 26.482,
+     "end": 26.749
+    },
+    {
+     "word": "Mon",
+     "start": 26.761,
+     "end": 26.883
+    },
+    {
+     "word": "soutien",
+     "start": 26.895,
+     "end": 27.241
+    },
+    {
+     "word": "psy",
+     "start": 27.252,
+     "end": 27.531
+    },
+    {
+     "word": "jusqu'à",
+     "start": 27.854,
+     "end": 28.145
+    },
+    {
+     "word": "douze",
+     "start": 28.156,
+     "end": 28.368
+    },
+    {
+     "word": "séances",
+     "start": 28.379,
+     "end": 28.714
+    },
+    {
+     "word": "par",
+     "start": 28.725,
+     "end": 28.87
+    },
+    {
+     "word": "an",
+     "start": 28.881,
+     "end": 28.937
+    },
+    {
+     "word": "sont",
+     "start": 28.948,
+     "end": 29.082
+    },
+    {
+     "word": "prises",
+     "start": 29.093,
+     "end": 29.305
+    },
+    {
+     "word": "en",
+     "start": 29.316,
+     "end": 29.372
+    },
+    {
+     "word": "charge",
+     "start": 29.383,
+     "end": 29.785
+    }
+   ]
+  },
+  {
+   "text": "Ton médecin peut aussi t'orienter.",
+   "start": 30.125,
+   "end": 31.825,
+   "words": [
+    {
+     "word": "Ton",
+     "start": 30.165,
+     "end": 30.299
+    },
+    {
+     "word": "médecin",
+     "start": 30.31,
+     "end": 30.7
+    },
+    {
+     "word": "peut",
+     "start": 30.711,
+     "end": 30.823
+    },
+    {
+     "word": "aussi",
+     "start": 30.834,
+     "end": 31.069
+    },
+    {
+     "word": "t'orienter",
+     "start": 31.08,
+     "end": 31.705
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu as déjà osé consulter ?",
+   "start": 32.045,
+   "end": 34.214,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 32.085,
+     "end": 32.509
+    },
+    {
+     "word": "tu",
+     "start": 32.721,
+     "end": 32.844
+    },
+    {
+     "word": "as",
+     "start": 32.855,
+     "end": 32.922
+    },
+    {
+     "word": "déjà",
+     "start": 32.933,
+     "end": 33.223
+    },
+    {
+     "word": "osé",
+     "start": 33.234,
+     "end": 33.469
+    },
+    {
+     "word": "consulter",
+     "start": 33.48,
+     "end": 34.094
+    }
+   ]
+  }
+ ]
+}

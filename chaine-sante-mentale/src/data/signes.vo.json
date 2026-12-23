@@ -1,0 +1,627 @@
+{
+ "duration": 33.018,
+ "sentences": [
+  {
+   "text": "La schizophrénie ne commence presque jamais du jour au lendemain.",
+   "start": 0.0,
+   "end": 2.905,
+   "words": [
+    {
+     "word": "La",
+     "start": 0.04,
+     "end": 0.185
+    },
+    {
+     "word": "schizophrénie",
+     "start": 0.196,
+     "end": 0.832
+    },
+    {
+     "word": "ne",
+     "start": 0.843,
+     "end": 0.944
+    },
+    {
+     "word": "commence",
+     "start": 0.955,
+     "end": 1.301
+    },
+    {
+     "word": "presque",
+     "start": 1.312,
+     "end": 1.647
+    },
+    {
+     "word": "jamais",
+     "start": 1.658,
+     "end": 1.926
+    },
+    {
+     "word": "du",
+     "start": 1.937,
+     "end": 2.049
+    },
+    {
+     "word": "jour",
+     "start": 2.06,
+     "end": 2.272
+    },
+    {
+     "word": "au",
+     "start": 2.283,
+     "end": 2.328
+    },
+    {
+     "word": "lendemain",
+     "start": 2.339,
+     "end": 2.785
+    }
+   ]
+  },
+  {
+   "text": "Souvent, des signes discrets apparaissent des mois avant.",
+   "start": 3.125,
+   "end": 5.863,
+   "words": [
+    {
+     "word": "Souvent",
+     "start": 3.165,
+     "end": 3.611
+    },
+    {
+     "word": "des",
+     "start": 3.845,
+     "end": 3.968
+    },
+    {
+     "word": "signes",
+     "start": 3.979,
+     "end": 4.27
+    },
+    {
+     "word": "discrets",
+     "start": 4.281,
+     "end": 4.671
+    },
+    {
+     "word": "apparaissent",
+     "start": 4.683,
+     "end": 5.084
+    },
+    {
+     "word": "des",
+     "start": 5.095,
+     "end": 5.207
+    },
+    {
+     "word": "mois",
+     "start": 5.218,
+     "end": 5.397
+    },
+    {
+     "word": "avant",
+     "start": 5.408,
+     "end": 5.743
+    }
+   ]
+  },
+  {
+   "text": "On s'isole, on voit de moins en moins ses amis.",
+   "start": 6.083,
+   "end": 8.497,
+   "words": [
+    {
+     "word": "On",
+     "start": 6.123,
+     "end": 6.245
+    },
+    {
+     "word": "s'isole",
+     "start": 6.257,
+     "end": 6.703
+    },
+    {
+     "word": "on",
+     "start": 6.971,
+     "end": 7.004
+    },
+    {
+     "word": "voit",
+     "start": 7.016,
+     "end": 7.194
+    },
+    {
+     "word": "de",
+     "start": 7.205,
+     "end": 7.317
+    },
+    {
+     "word": "moins",
+     "start": 7.328,
+     "end": 7.507
+    },
+    {
+     "word": "en",
+     "start": 7.518,
+     "end": 7.629
+    },
+    {
+     "word": "moins",
+     "start": 7.641,
+     "end": 7.808
+    },
+    {
+     "word": "ses",
+     "start": 7.819,
+     "end": 7.931
+    },
+    {
+     "word": "amis",
+     "start": 7.942,
+     "end": 8.377
+    }
+   ]
+  },
+  {
+   "text": "Les notes ou le travail baissent, sans raison claire.",
+   "start": 8.717,
+   "end": 11.31,
+   "words": [
+    {
+     "word": "Les",
+     "start": 8.757,
+     "end": 8.924
+    },
+    {
+     "word": "notes",
+     "start": 8.935,
+     "end": 9.192
+    },
+    {
+     "word": "ou",
+     "start": 9.203,
+     "end": 9.259
+    },
+    {
+     "word": "le",
+     "start": 9.27,
+     "end": 9.348
+    },
+    {
+     "word": "travail",
+     "start": 9.359,
+     "end": 9.728
+    },
+    {
+     "word": "baissent",
+     "start": 9.739,
+     "end": 10.074
+    },
+    {
+     "word": "sans",
+     "start": 10.263,
+     "end": 10.42
+    },
+    {
+     "word": "raison",
+     "start": 10.431,
+     "end": 10.721
+    },
+    {
+     "word": "claire",
+     "start": 10.732,
+     "end": 11.19
+    }
+   ]
+  },
+  {
+   "text": "Le sommeil se dérègle complètement.",
+   "start": 11.53,
+   "end": 13.33,
+   "words": [
+    {
+     "word": "Le",
+     "start": 11.57,
+     "end": 11.704
+    },
+    {
+     "word": "sommeil",
+     "start": 11.715,
+     "end": 12.072
+    },
+    {
+     "word": "se",
+     "start": 12.083,
+     "end": 12.195
+    },
+    {
+     "word": "dérègle",
+     "start": 12.206,
+     "end": 12.619
+    },
+    {
+     "word": "complètement",
+     "start": 12.63,
+     "end": 13.21
+    }
+   ]
+  },
+  {
+   "text": "On devient méfiant, comme si quelque chose avait changé autour de soi.",
+   "start": 13.55,
+   "end": 16.801,
+   "words": [
+    {
+     "word": "On",
+     "start": 13.59,
+     "end": 13.712
+    },
+    {
+     "word": "devient",
+     "start": 13.724,
+     "end": 13.991
+    },
+    {
+     "word": "méfiant",
+     "start": 14.003,
+     "end": 14.427
+    },
+    {
+     "word": "comme",
+     "start": 14.661,
+     "end": 14.817
+    },
+    {
+     "word": "si",
+     "start": 14.828,
+     "end": 14.951
+    },
+    {
+     "word": "quelque",
+     "start": 14.962,
+     "end": 15.208
+    },
+    {
+     "word": "chose",
+     "start": 15.219,
+     "end": 15.476
+    },
+    {
+     "word": "avait",
+     "start": 15.487,
+     "end": 15.666
+    },
+    {
+     "word": "changé",
+     "start": 15.677,
+     "end": 15.989
+    },
+    {
+     "word": "autour",
+     "start": 16.0,
+     "end": 16.246
+    },
+    {
+     "word": "de",
+     "start": 16.257,
+     "end": 16.369
+    },
+    {
+     "word": "soi",
+     "start": 16.38,
+     "end": 16.681
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : chez un ado, on met tout ça sur le dos de « la crise ».",
+   "start": 17.021,
+   "end": 20.964,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 17.061,
+     "end": 17.25
+    },
+    {
+     "word": "le",
+     "start": 17.262,
+     "end": 17.373
+    },
+    {
+     "word": "piège",
+     "start": 17.384,
+     "end": 17.786
+    },
+    {
+     "word": "chez",
+     "start": 17.965,
+     "end": 18.121
+    },
+    {
+     "word": "un",
+     "start": 18.132,
+     "end": 18.266
+    },
+    {
+     "word": "ado",
+     "start": 18.277,
+     "end": 18.623
+    },
+    {
+     "word": "on",
+     "start": 18.924,
+     "end": 18.958
+    },
+    {
+     "word": "met",
+     "start": 18.969,
+     "end": 19.092
+    },
+    {
+     "word": "tout",
+     "start": 19.103,
+     "end": 19.248
+    },
+    {
+     "word": "ça",
+     "start": 19.259,
+     "end": 19.404
+    },
+    {
+     "word": "sur",
+     "start": 19.416,
+     "end": 19.594
+    },
+    {
+     "word": "le",
+     "start": 19.605,
+     "end": 19.728
+    },
+    {
+     "word": "dos",
+     "start": 19.739,
+     "end": 19.918
+    },
+    {
+     "word": "de",
+     "start": 19.929,
+     "end": 20.108
+    },
+    {
+     "word": "la",
+     "start": 20.264,
+     "end": 20.353
+    },
+    {
+     "word": "crise",
+     "start": 20.364,
+     "end": 20.844
+    }
+   ]
+  },
+  {
+   "text": "Un seul signe ne veut rien dire : c'est quand ils s'accumulent et durent qu'il faut en parler.",
+   "start": 21.184,
+   "end": 25.261,
+   "words": [
+    {
+     "word": "Un",
+     "start": 21.224,
+     "end": 21.358
+    },
+    {
+     "word": "seul",
+     "start": 21.369,
+     "end": 21.592
+    },
+    {
+     "word": "signe",
+     "start": 21.603,
+     "end": 21.938
+    },
+    {
+     "word": "ne",
+     "start": 21.949,
+     "end": 22.061
+    },
+    {
+     "word": "veut",
+     "start": 22.072,
+     "end": 22.172
+    },
+    {
+     "word": "rien",
+     "start": 22.183,
+     "end": 22.373
+    },
+    {
+     "word": "dire",
+     "start": 22.384,
+     "end": 22.675
+    },
+    {
+     "word": "c'est",
+     "start": 23.009,
+     "end": 23.143
+    },
+    {
+     "word": "quand",
+     "start": 23.154,
+     "end": 23.288
+    },
+    {
+     "word": "ils",
+     "start": 23.3,
+     "end": 23.489
+    },
+    {
+     "word": "s'accumulent",
+     "start": 23.5,
+     "end": 23.958
+    },
+    {
+     "word": "et",
+     "start": 23.969,
+     "end": 24.025
+    },
+    {
+     "word": "durent",
+     "start": 24.036,
+     "end": 24.237
+    },
+    {
+     "word": "qu'il",
+     "start": 24.248,
+     "end": 24.427
+    },
+    {
+     "word": "faut",
+     "start": 24.438,
+     "end": 24.616
+    },
+    {
+     "word": "en",
+     "start": 24.628,
+     "end": 24.706
+    },
+    {
+     "word": "parler",
+     "start": 24.717,
+     "end": 25.141
+    }
+   ]
+  },
+  {
+   "text": "Plus on consulte tôt, plus le traitement aide.",
+   "start": 25.481,
+   "end": 27.962,
+   "words": [
+    {
+     "word": "Plus",
+     "start": 25.521,
+     "end": 25.699
+    },
+    {
+     "word": "on",
+     "start": 25.71,
+     "end": 25.833
+    },
+    {
+     "word": "consulte",
+     "start": 25.844,
+     "end": 26.313
+    },
+    {
+     "word": "tôt",
+     "start": 26.324,
+     "end": 26.536
+    },
+    {
+     "word": "plus",
+     "start": 26.815,
+     "end": 27.016
+    },
+    {
+     "word": "le",
+     "start": 27.027,
+     "end": 27.128
+    },
+    {
+     "word": "traitement",
+     "start": 27.139,
+     "end": 27.541
+    },
+    {
+     "word": "aide",
+     "start": 27.552,
+     "end": 27.842
+    }
+   ]
+  },
+  {
+   "text": "Un médecin généraliste peut être la première porte.",
+   "start": 28.182,
+   "end": 30.641,
+   "words": [
+    {
+     "word": "Un",
+     "start": 28.222,
+     "end": 28.333
+    },
+    {
+     "word": "médecin",
+     "start": 28.344,
+     "end": 28.646
+    },
+    {
+     "word": "généraliste",
+     "start": 28.657,
+     "end": 29.271
+    },
+    {
+     "word": "peut",
+     "start": 29.282,
+     "end": 29.405
+    },
+    {
+     "word": "être",
+     "start": 29.416,
+     "end": 29.661
+    },
+    {
+     "word": "la",
+     "start": 29.673,
+     "end": 29.751
+    },
+    {
+     "word": "première",
+     "start": 29.762,
+     "end": 30.085
+    },
+    {
+     "word": "porte",
+     "start": 30.097,
+     "end": 30.521
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu connaissais ces premiers signes ?",
+   "start": 30.861,
+   "end": 33.018,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 30.901,
+     "end": 31.336
+    },
+    {
+     "word": "tu",
+     "start": 31.548,
+     "end": 31.66
+    },
+    {
+     "word": "connaissais",
+     "start": 31.671,
+     "end": 32.05
+    },
+    {
+     "word": "ces",
+     "start": 32.061,
+     "end": 32.173
+    },
+    {
+     "word": "premiers",
+     "start": 32.184,
+     "end": 32.474
+    },
+    {
+     "word": "signes",
+     "start": 32.485,
+     "end": 32.898
+    }
+   ]
+  }
+ ]
+}

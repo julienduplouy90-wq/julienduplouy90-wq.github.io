@@ -1,0 +1,587 @@
+{
+ "duration": 31.669,
+ "sentences": [
+  {
+   "text": "Burn-out ou dépression : on les confond souvent.",
+   "start": 0.0,
+   "end": 2.459,
+   "words": [
+    {
+     "word": "Burn-out",
+     "start": 0.04,
+     "end": 0.642
+    },
+    {
+     "word": "ou",
+     "start": 0.654,
+     "end": 0.709
+    },
+    {
+     "word": "dépression",
+     "start": 0.72,
+     "end": 1.301
+    },
+    {
+     "word": "on",
+     "start": 1.479,
+     "end": 1.524
+    },
+    {
+     "word": "les",
+     "start": 1.535,
+     "end": 1.624
+    },
+    {
+     "word": "confond",
+     "start": 1.636,
+     "end": 1.937
+    },
+    {
+     "word": "souvent",
+     "start": 1.948,
+     "end": 2.339
+    }
+   ]
+  },
+  {
+   "text": "Le burn-out, c'est un épuisement lié au travail.",
+   "start": 2.679,
+   "end": 5.216,
+   "words": [
+    {
+     "word": "Le",
+     "start": 2.719,
+     "end": 2.886
+    },
+    {
+     "word": "burn-out",
+     "start": 2.897,
+     "end": 3.422
+    },
+    {
+     "word": "c'est",
+     "start": 3.623,
+     "end": 3.745
+    },
+    {
+     "word": "un",
+     "start": 3.757,
+     "end": 3.879
+    },
+    {
+     "word": "épuisement",
+     "start": 3.89,
+     "end": 4.348
+    },
+    {
+     "word": "lié",
+     "start": 4.359,
+     "end": 4.515
+    },
+    {
+     "word": "au",
+     "start": 4.527,
+     "end": 4.571
+    },
+    {
+     "word": "travail",
+     "start": 4.582,
+     "end": 5.096
+    }
+   ]
+  },
+  {
+   "text": "On se vide, on devient cynique, on se sent moins efficace.",
+   "start": 5.436,
+   "end": 8.564,
+   "words": [
+    {
+     "word": "On",
+     "start": 5.476,
+     "end": 5.598
+    },
+    {
+     "word": "se",
+     "start": 5.61,
+     "end": 5.755
+    },
+    {
+     "word": "vide",
+     "start": 5.766,
+     "end": 6.056
+    },
+    {
+     "word": "on",
+     "start": 6.235,
+     "end": 6.29
+    },
+    {
+     "word": "devient",
+     "start": 6.302,
+     "end": 6.581
+    },
+    {
+     "word": "cynique",
+     "start": 6.592,
+     "end": 6.971
+    },
+    {
+     "word": "on",
+     "start": 7.317,
+     "end": 7.373
+    },
+    {
+     "word": "se",
+     "start": 7.384,
+     "end": 7.507
+    },
+    {
+     "word": "sent",
+     "start": 7.518,
+     "end": 7.663
+    },
+    {
+     "word": "moins",
+     "start": 7.674,
+     "end": 7.808
+    },
+    {
+     "word": "efficace",
+     "start": 7.819,
+     "end": 8.444
+    }
+   ]
+  },
+  {
+   "text": "La dépression, elle, touche tous les domaines de la vie.",
+   "start": 8.784,
+   "end": 11.667,
+   "words": [
+    {
+     "word": "La",
+     "start": 8.824,
+     "end": 9.002
+    },
+    {
+     "word": "dépression",
+     "start": 9.013,
+     "end": 9.638
+    },
+    {
+     "word": "elle",
+     "start": 9.85,
+     "end": 10.051
+    },
+    {
+     "word": "touche",
+     "start": 10.319,
+     "end": 10.509
+    },
+    {
+     "word": "tous",
+     "start": 10.52,
+     "end": 10.632
+    },
+    {
+     "word": "les",
+     "start": 10.643,
+     "end": 10.743
+    },
+    {
+     "word": "domaines",
+     "start": 10.754,
+     "end": 11.056
+    },
+    {
+     "word": "de",
+     "start": 11.067,
+     "end": 11.156
+    },
+    {
+     "word": "la",
+     "start": 11.167,
+     "end": 11.257
+    },
+    {
+     "word": "vie",
+     "start": 11.268,
+     "end": 11.547
+    }
+   ]
+  },
+  {
+   "text": "Plus de plaisir, même le week-end, même en vacances.",
+   "start": 11.887,
+   "end": 15.138,
+   "words": [
+    {
+     "word": "Plus",
+     "start": 11.927,
+     "end": 12.161
+    },
+    {
+     "word": "de",
+     "start": 12.172,
+     "end": 12.284
+    },
+    {
+     "word": "plaisir",
+     "start": 12.295,
+     "end": 12.875
+    },
+    {
+     "word": "même",
+     "start": 13.121,
+     "end": 13.311
+    },
+    {
+     "word": "le",
+     "start": 13.322,
+     "end": 13.4
+    },
+    {
+     "word": "week-end",
+     "start": 13.411,
+     "end": 13.913
+    },
+    {
+     "word": "même",
+     "start": 14.192,
+     "end": 14.349
+    },
+    {
+     "word": "en",
+     "start": 14.36,
+     "end": 14.415
+    },
+    {
+     "word": "vacances",
+     "start": 14.427,
+     "end": 15.018
+    }
+   ]
+  },
+  {
+   "text": "Et un burn-out qui dure peut mener à une dépression.",
+   "start": 15.358,
+   "end": 17.706,
+   "words": [
+    {
+     "word": "Et",
+     "start": 15.398,
+     "end": 15.521
+    },
+    {
+     "word": "un",
+     "start": 15.532,
+     "end": 15.61
+    },
+    {
+     "word": "burn-out",
+     "start": 15.622,
+     "end": 16.135
+    },
+    {
+     "word": "qui",
+     "start": 16.146,
+     "end": 16.28
+    },
+    {
+     "word": "dure",
+     "start": 16.291,
+     "end": 16.47
+    },
+    {
+     "word": "peut",
+     "start": 16.481,
+     "end": 16.604
+    },
+    {
+     "word": "mener",
+     "start": 16.615,
+     "end": 16.872
+    },
+    {
+     "word": "à",
+     "start": 16.883,
+     "end": 16.938
+    },
+    {
+     "word": "une",
+     "start": 16.95,
+     "end": 17.039
+    },
+    {
+     "word": "dépression",
+     "start": 17.05,
+     "end": 17.586
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : se dire « quelques jours de repos et ça ira ».",
+   "start": 17.926,
+   "end": 21.199,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 17.966,
+     "end": 18.133
+    },
+    {
+     "word": "le",
+     "start": 18.144,
+     "end": 18.256
+    },
+    {
+     "word": "piège",
+     "start": 18.267,
+     "end": 18.658
+    },
+    {
+     "word": "se",
+     "start": 18.914,
+     "end": 19.071
+    },
+    {
+     "word": "dire",
+     "start": 19.082,
+     "end": 19.383
+    },
+    {
+     "word": "quelques",
+     "start": 19.629,
+     "end": 19.885
+    },
+    {
+     "word": "jours",
+     "start": 19.896,
+     "end": 20.086
+    },
+    {
+     "word": "de",
+     "start": 20.097,
+     "end": 20.198
+    },
+    {
+     "word": "repos",
+     "start": 20.209,
+     "end": 20.521
+    },
+    {
+     "word": "et",
+     "start": 20.533,
+     "end": 20.577
+    },
+    {
+     "word": "ça",
+     "start": 20.588,
+     "end": 20.745
+    },
+    {
+     "word": "ira",
+     "start": 20.756,
+     "end": 21.079
+    }
+   ]
+  },
+  {
+   "text": "Si ça dure plus de deux semaines, il faut en parler.",
+   "start": 21.419,
+   "end": 24.067,
+   "words": [
+    {
+     "word": "Si",
+     "start": 21.459,
+     "end": 21.659
+    },
+    {
+     "word": "ça",
+     "start": 21.671,
+     "end": 21.805
+    },
+    {
+     "word": "dure",
+     "start": 21.816,
+     "end": 22.006
+    },
+    {
+     "word": "plus",
+     "start": 22.017,
+     "end": 22.184
+    },
+    {
+     "word": "de",
+     "start": 22.195,
+     "end": 22.318
+    },
+    {
+     "word": "deux",
+     "start": 22.329,
+     "end": 22.452
+    },
+    {
+     "word": "semaines",
+     "start": 22.463,
+     "end": 22.831
+    },
+    {
+     "word": "il",
+     "start": 23.11,
+     "end": 23.233
+    },
+    {
+     "word": "faut",
+     "start": 23.244,
+     "end": 23.445
+    },
+    {
+     "word": "en",
+     "start": 23.456,
+     "end": 23.535
+    },
+    {
+     "word": "parler",
+     "start": 23.546,
+     "end": 23.947
+    }
+   ]
+  },
+  {
+   "text": "Ton médecin peut faire le point, et t'arrêter si besoin.",
+   "start": 24.287,
+   "end": 27.014,
+   "words": [
+    {
+     "word": "Ton",
+     "start": 24.327,
+     "end": 24.461
+    },
+    {
+     "word": "médecin",
+     "start": 24.472,
+     "end": 24.829
+    },
+    {
+     "word": "peut",
+     "start": 24.84,
+     "end": 24.94
+    },
+    {
+     "word": "faire",
+     "start": 24.952,
+     "end": 25.141
+    },
+    {
+     "word": "le",
+     "start": 25.153,
+     "end": 25.253
+    },
+    {
+     "word": "point",
+     "start": 25.264,
+     "end": 25.532
+    },
+    {
+     "word": "et",
+     "start": 25.811,
+     "end": 25.845
+    },
+    {
+     "word": "t'arrêter",
+     "start": 25.856,
+     "end": 26.269
+    },
+    {
+     "word": "si",
+     "start": 26.28,
+     "end": 26.436
+    },
+    {
+     "word": "besoin",
+     "start": 26.447,
+     "end": 26.894
+    }
+   ]
+  },
+  {
+   "text": "La médecine du travail peut aussi t'aider.",
+   "start": 27.234,
+   "end": 29.347,
+   "words": [
+    {
+     "word": "La",
+     "start": 27.274,
+     "end": 27.452
+    },
+    {
+     "word": "médecine",
+     "start": 27.463,
+     "end": 27.91
+    },
+    {
+     "word": "du",
+     "start": 27.921,
+     "end": 28.021
+    },
+    {
+     "word": "travail",
+     "start": 28.033,
+     "end": 28.39
+    },
+    {
+     "word": "peut",
+     "start": 28.401,
+     "end": 28.535
+    },
+    {
+     "word": "aussi",
+     "start": 28.546,
+     "end": 28.814
+    },
+    {
+     "word": "t'aider",
+     "start": 28.825,
+     "end": 29.227
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu savais faire la différence ?",
+   "start": 29.567,
+   "end": 31.669,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 29.607,
+     "end": 30.031
+    },
+    {
+     "word": "tu",
+     "start": 30.287,
+     "end": 30.399
+    },
+    {
+     "word": "savais",
+     "start": 30.41,
+     "end": 30.656
+    },
+    {
+     "word": "faire",
+     "start": 30.667,
+     "end": 30.845
+    },
+    {
+     "word": "la",
+     "start": 30.857,
+     "end": 30.935
+    },
+    {
+     "word": "différence",
+     "start": 30.946,
+     "end": 31.549
+    }
+   ]
+  }
+ ]
+}

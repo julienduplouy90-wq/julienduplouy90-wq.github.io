@@ -1,0 +1,647 @@
+{
+ "duration": 34.428,
+ "sentences": [
+  {
+   "text": "Une idée délirante, ce n'est pas un mensonge ni un caprice.",
+   "start": 0.0,
+   "end": 3.006,
+   "words": [
+    {
+     "word": "Une",
+     "start": 0.04,
+     "end": 0.185
+    },
+    {
+     "word": "idée",
+     "start": 0.196,
+     "end": 0.397
+    },
+    {
+     "word": "délirante",
+     "start": 0.408,
+     "end": 0.944
+    },
+    {
+     "word": "ce",
+     "start": 1.2,
+     "end": 1.312
+    },
+    {
+     "word": "n'est",
+     "start": 1.323,
+     "end": 1.424
+    },
+    {
+     "word": "pas",
+     "start": 1.435,
+     "end": 1.546
+    },
+    {
+     "word": "un",
+     "start": 1.558,
+     "end": 1.68
+    },
+    {
+     "word": "mensonge",
+     "start": 1.691,
+     "end": 2.127
+    },
+    {
+     "word": "ni",
+     "start": 2.138,
+     "end": 2.272
+    },
+    {
+     "word": "un",
+     "start": 2.283,
+     "end": 2.339
+    },
+    {
+     "word": "caprice",
+     "start": 2.35,
+     "end": 2.886
+    }
+   ]
+  },
+  {
+   "text": "C'est une conviction totale, qui résiste à toutes les preuves.",
+   "start": 3.226,
+   "end": 6.154,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 3.266,
+     "end": 3.389
+    },
+    {
+     "word": "une",
+     "start": 3.4,
+     "end": 3.579
+    },
+    {
+     "word": "conviction",
+     "start": 3.59,
+     "end": 4.025
+    },
+    {
+     "word": "totale",
+     "start": 4.036,
+     "end": 4.461
+    },
+    {
+     "word": "qui",
+     "start": 4.717,
+     "end": 4.851
+    },
+    {
+     "word": "résiste",
+     "start": 4.862,
+     "end": 5.264
+    },
+    {
+     "word": "à",
+     "start": 5.275,
+     "end": 5.32
+    },
+    {
+     "word": "toutes",
+     "start": 5.331,
+     "end": 5.521
+    },
+    {
+     "word": "les",
+     "start": 5.532,
+     "end": 5.61
+    },
+    {
+     "word": "preuves",
+     "start": 5.621,
+     "end": 6.034
+    }
+   ]
+  },
+  {
+   "text": "Être sûr d'être surveillé, suivi, écouté.",
+   "start": 6.374,
+   "end": 9.145,
+   "words": [
+    {
+     "word": "Être",
+     "start": 6.414,
+     "end": 6.648
+    },
+    {
+     "word": "sûr",
+     "start": 6.659,
+     "end": 6.827
+    },
+    {
+     "word": "d'être",
+     "start": 6.838,
+     "end": 7.094
+    },
+    {
+     "word": "surveillé",
+     "start": 7.106,
+     "end": 7.619
+    },
+    {
+     "word": "suivi",
+     "start": 7.842,
+     "end": 8.255
+    },
+    {
+     "word": "écouté",
+     "start": 8.534,
+     "end": 9.025
+    }
+   ]
+  },
+  {
+   "text": "Ou que la télé envoie des messages rien que pour soi.",
+   "start": 9.365,
+   "end": 11.635,
+   "words": [
+    {
+     "word": "Ou",
+     "start": 9.405,
+     "end": 9.472
+    },
+    {
+     "word": "que",
+     "start": 9.483,
+     "end": 9.584
+    },
+    {
+     "word": "la",
+     "start": 9.595,
+     "end": 9.707
+    },
+    {
+     "word": "télé",
+     "start": 9.718,
+     "end": 9.941
+    },
+    {
+     "word": "envoie",
+     "start": 9.952,
+     "end": 10.175
+    },
+    {
+     "word": "des",
+     "start": 10.187,
+     "end": 10.287
+    },
+    {
+     "word": "messages",
+     "start": 10.298,
+     "end": 10.678
+    },
+    {
+     "word": "rien",
+     "start": 10.689,
+     "end": 10.89
+    },
+    {
+     "word": "que",
+     "start": 10.901,
+     "end": 11.001
+    },
+    {
+     "word": "pour",
+     "start": 11.012,
+     "end": 11.191
+    },
+    {
+     "word": "soi",
+     "start": 11.202,
+     "end": 11.515
+    }
+   ]
+  },
+  {
+   "text": "Pour la personne, c'est aussi évident que deux et deux font quatre.",
+   "start": 11.855,
+   "end": 14.928,
+   "words": [
+    {
+     "word": "Pour",
+     "start": 11.895,
+     "end": 12.017
+    },
+    {
+     "word": "la",
+     "start": 12.029,
+     "end": 12.129
+    },
+    {
+     "word": "personne",
+     "start": 12.14,
+     "end": 12.654
+    },
+    {
+     "word": "c'est",
+     "start": 12.877,
+     "end": 13.033
+    },
+    {
+     "word": "aussi",
+     "start": 13.044,
+     "end": 13.312
+    },
+    {
+     "word": "évident",
+     "start": 13.323,
+     "end": 13.703
+    },
+    {
+     "word": "que",
+     "start": 13.714,
+     "end": 13.881
+    },
+    {
+     "word": "deux",
+     "start": 13.892,
+     "end": 14.037
+    },
+    {
+     "word": "et",
+     "start": 14.049,
+     "end": 14.116
+    },
+    {
+     "word": "deux",
+     "start": 14.127,
+     "end": 14.238
+    },
+    {
+     "word": "font",
+     "start": 14.25,
+     "end": 14.406
+    },
+    {
+     "word": "quatre",
+     "start": 14.417,
+     "end": 14.808
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : vouloir la convaincre à tout prix qu'elle a tort.",
+   "start": 15.148,
+   "end": 18.232,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 15.188,
+     "end": 15.366
+    },
+    {
+     "word": "le",
+     "start": 15.377,
+     "end": 15.489
+    },
+    {
+     "word": "piège",
+     "start": 15.5,
+     "end": 15.902
+    },
+    {
+     "word": "vouloir",
+     "start": 16.192,
+     "end": 16.493
+    },
+    {
+     "word": "la",
+     "start": 16.505,
+     "end": 16.594
+    },
+    {
+     "word": "convaincre",
+     "start": 16.605,
+     "end": 17.074
+    },
+    {
+     "word": "à",
+     "start": 17.085,
+     "end": 17.141
+    },
+    {
+     "word": "tout",
+     "start": 17.152,
+     "end": 17.297
+    },
+    {
+     "word": "prix",
+     "start": 17.308,
+     "end": 17.498
+    },
+    {
+     "word": "qu'elle",
+     "start": 17.509,
+     "end": 17.665
+    },
+    {
+     "word": "a",
+     "start": 17.676,
+     "end": 17.732
+    },
+    {
+     "word": "tort",
+     "start": 17.743,
+     "end": 18.112
+    }
+   ]
+  },
+  {
+   "text": "Plus on argumente, plus elle se sent seule et incomprise.",
+   "start": 18.452,
+   "end": 21.413,
+   "words": [
+    {
+     "word": "Plus",
+     "start": 18.492,
+     "end": 18.681
+    },
+    {
+     "word": "on",
+     "start": 18.693,
+     "end": 18.826
+    },
+    {
+     "word": "argumente",
+     "start": 18.838,
+     "end": 19.463
+    },
+    {
+     "word": "plus",
+     "start": 19.663,
+     "end": 19.842
+    },
+    {
+     "word": "elle",
+     "start": 19.853,
+     "end": 20.021
+    },
+    {
+     "word": "se",
+     "start": 20.032,
+     "end": 20.166
+    },
+    {
+     "word": "sent",
+     "start": 20.177,
+     "end": 20.333
+    },
+    {
+     "word": "seule",
+     "start": 20.344,
+     "end": 20.612
+    },
+    {
+     "word": "et",
+     "start": 20.623,
+     "end": 20.679
+    },
+    {
+     "word": "incomprise",
+     "start": 20.69,
+     "end": 21.293
+    }
+   ]
+  },
+  {
+   "text": "Ce qui aide : ne pas débattre, mais écouter ce qu'elle ressent.",
+   "start": 21.633,
+   "end": 24.616,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 21.673,
+     "end": 21.851
+    },
+    {
+     "word": "qui",
+     "start": 21.862,
+     "end": 22.052
+    },
+    {
+     "word": "aide",
+     "start": 22.063,
+     "end": 22.286
+    },
+    {
+     "word": "ne",
+     "start": 22.465,
+     "end": 22.577
+    },
+    {
+     "word": "pas",
+     "start": 22.588,
+     "end": 22.699
+    },
+    {
+     "word": "débattre",
+     "start": 22.711,
+     "end": 23.157
+    },
+    {
+     "word": "mais",
+     "start": 23.436,
+     "end": 23.514
+    },
+    {
+     "word": "écouter",
+     "start": 23.525,
+     "end": 23.849
+    },
+    {
+     "word": "ce",
+     "start": 23.86,
+     "end": 23.949
+    },
+    {
+     "word": "qu'elle",
+     "start": 23.961,
+     "end": 24.117
+    },
+    {
+     "word": "ressent",
+     "start": 24.128,
+     "end": 24.496
+    }
+   ]
+  },
+  {
+   "text": "Dire « ça a l'air de te faire peur », plutôt que « c'est faux ».",
+   "start": 24.836,
+   "end": 28.266,
+   "words": [
+    {
+     "word": "Dire",
+     "start": 24.876,
+     "end": 25.255
+    },
+    {
+     "word": "ça",
+     "start": 25.556,
+     "end": 25.713
+    },
+    {
+     "word": "a",
+     "start": 25.724,
+     "end": 25.78
+    },
+    {
+     "word": "l'air",
+     "start": 25.791,
+     "end": 25.992
+    },
+    {
+     "word": "de",
+     "start": 26.003,
+     "end": 26.115
+    },
+    {
+     "word": "te",
+     "start": 26.126,
+     "end": 26.237
+    },
+    {
+     "word": "faire",
+     "start": 26.248,
+     "end": 26.46
+    },
+    {
+     "word": "peur",
+     "start": 26.472,
+     "end": 26.829
+    },
+    {
+     "word": "plutôt",
+     "start": 27.041,
+     "end": 27.309
+    },
+    {
+     "word": "que",
+     "start": 27.32,
+     "end": 27.51
+    },
+    {
+     "word": "c'est",
+     "start": 27.688,
+     "end": 27.844
+    },
+    {
+     "word": "faux",
+     "start": 27.856,
+     "end": 28.146
+    }
+   ]
+  },
+  {
+   "text": "Avec un traitement et un suivi, ces idées peuvent s'apaiser.",
+   "start": 28.486,
+   "end": 31.37,
+   "words": [
+    {
+     "word": "Avec",
+     "start": 28.526,
+     "end": 28.75
+    },
+    {
+     "word": "un",
+     "start": 28.761,
+     "end": 28.828
+    },
+    {
+     "word": "traitement",
+     "start": 28.839,
+     "end": 29.296
+    },
+    {
+     "word": "et",
+     "start": 29.308,
+     "end": 29.386
+    },
+    {
+     "word": "un",
+     "start": 29.397,
+     "end": 29.453
+    },
+    {
+     "word": "suivi",
+     "start": 29.464,
+     "end": 29.854
+    },
+    {
+     "word": "ces",
+     "start": 30.122,
+     "end": 30.279
+    },
+    {
+     "word": "idées",
+     "start": 30.29,
+     "end": 30.546
+    },
+    {
+     "word": "peuvent",
+     "start": 30.558,
+     "end": 30.725
+    },
+    {
+     "word": "s'apaiser",
+     "start": 30.736,
+     "end": 31.25
+    }
+   ]
+  },
+  {
+   "text": "Alors… toi, tu aurais essayé de la convaincre ?",
+   "start": 31.59,
+   "end": 34.428,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 31.63,
+     "end": 32.02
+    },
+    {
+     "word": "toi",
+     "start": 32.232,
+     "end": 32.489
+    },
+    {
+     "word": "tu",
+     "start": 32.768,
+     "end": 32.902
+    },
+    {
+     "word": "aurais",
+     "start": 32.913,
+     "end": 33.114
+    },
+    {
+     "word": "essayé",
+     "start": 33.125,
+     "end": 33.516
+    },
+    {
+     "word": "de",
+     "start": 33.527,
+     "end": 33.605
+    },
+    {
+     "word": "la",
+     "start": 33.616,
+     "end": 33.706
+    },
+    {
+     "word": "convaincre",
+     "start": 33.717,
+     "end": 34.308
+    }
+   ]
+  }
+ ]
+}

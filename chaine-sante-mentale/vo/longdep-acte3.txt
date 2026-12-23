@@ -1,0 +1,33 @@
+Parce que d'habitude, Sam reçoit toujours la même réponse, en moins d'une minute : « Super, et toi ? » | 0.35
+Ce jour-là, rien. Le lendemain, rien. | 0.5
+Alors Sam vient sonner à la porte. | 0.5
+« Ça va ? » « Oui, oui. Juste fatigué. » | 0.35
+Sam aurait pu repartir. Mais il s'assoit, et il pose la question une deuxième fois. | 0.6
+« Et vraiment… ça va ? » | 2.2
+« Non. » | 1.6
+Un seul mot. Et c'est la première fois, en huit mois, que Plume le dit. | 0.35
+Sam ne fait pas la morale. Il dit juste : « Je suis là. On appelle un médecin ensemble ? » | 0.35
+Si tu penses à quelqu'un, là, maintenant, retiens ça : demande deux fois. | 0.7
+Quelques jours plus tard, Plume est dans la salle d'attente. Il a failli annuler quatre fois. | 0.35
+Il se croit seul. Pourtant, la dépression touche près d'une personne sur cinq au cours de sa vie. | 0.35
+Le médecin l'écoute. Il l'interroge sur son sommeil, son énergie, ses envies, et vérifie que la fatigue n'a pas une autre cause. | 0.35
+Et il met un nom dessus : un épisode dépressif. | 0.6
+Plume pleure. Pas de peur, de soulagement. Ça a un nom. Et ça se soigne. | 1.1
+Comment ? Ça dépend de chacun, et ça se décide avec ton médecin. | 0.35
+La psychothérapie fait partie des traitements recommandés. Elle aide à repérer les pensées qui enferment, et à sortir du cercle. | 0.35
+Quand la dépression est plus forte, le médecin peut proposer un antidépresseur. | 0.35
+Il agit souvent au bout de deux à quatre semaines, on le garde plusieurs mois après l'amélioration, et on ne l'arrête jamais seul, d'un coup. | 0.35
+Pour Plume, ce sera d'abord un psychologue. Et il existe une aide que beaucoup de gens ne connaissent pas : Mon soutien psy. | 0.35
+Jusqu'à douze séances par an, à cinquante euros, remboursées à soixante pour cent, et le reste par la plupart des mutuelles. | 0.35
+Tu peux même prendre rendez-vous directement, sans passer par un médecin. | 0.35
+C'est prévu pour les formes légères à modérées. Si c'est plus sévère, on t'oriente vers un psychiatre. | 0.35
+Et de sa première séance, Plume ressort avec une mission ridicule : marcher cinq minutes. | 0.35
+Il n'en a aucune envie. Et c'est ça, le secret : dans la dépression, l'envie vient souvent après l'action, pas avant. | 0.35
+Alors il marche jusqu'à la boulangerie. Puis jusqu'au parc. Il se lève à heure fixe. Il rappelle sa sœur. | 0.35
+Cinq pour cent. Douze pour cent. Vingt pour cent. | 0.5
+Et en janvier, tout s'effondre. | 1.0
+Trois jours au lit. La petite voix revient : « Tu vois ? Ça ne marche pas. » | 0.35
+C'est le dernier piège : croire qu'une mauvaise semaine efface tout. | 0.35
+Aller mieux, ce n'est pas une ligne droite. Ça monte, ça redescend, et ça remonte. | 0.35
+Une rechute peut arriver, même longtemps après. Ce n'est pas un échec, et ça se soigne aussi. | 0.35
+Et cette fois, Plume n'attend pas huit mois. Il en parle au bout de trois jours. | 0.6

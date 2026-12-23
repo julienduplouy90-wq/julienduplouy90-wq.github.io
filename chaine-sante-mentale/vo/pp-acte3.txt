@@ -1,0 +1,27 @@
+Le repas de famille. | 0.2
+[oncle] Il fait ses nuits ?
+[mere] Il pèse combien ?
+[voisine] Il a tes yeux ! | 0.2
+Toutes les questions sont pour le bébé. Et puis, du bout de la table :
+[collegue] Tu dois être tellement heureuse ! | 0.5
+Clara se lève. Elle va dans la salle de bains. Elle ferme la porte. | 1.5
+Malik la trouve assise par terre, contre la machine à laver. Comme à trois heures du matin, la première fois.
+Il ne sait pas quoi dire. Alors il dit la seule chose qui lui vient.
+[malik] Tu n'es pas obligée de faire semblant avec moi. | 0.6
+Et Clara lui tend le carnet. | 0.4
+Malik lit la marge. Il comprend que ce n'est pas que de la fatigue. Le lendemain, ils appellent la sage-femme. | 0.3
+Depuis 2022, en France, chaque mère se voit proposer un entretien, entre la quatrième et la huitième semaine après la naissance. Il sert justement à repérer ça.
+Il est pris en charge. Mais beaucoup de parents ne savent même pas qu'il existe. | 0.3
+Dans la salle d'attente, Clara a préparé ses réponses. Il fait presque ses nuits. Il pèse cinq kilos deux. Tout va bien. | 0.3
+Anne, la sage-femme, pèse Noé. Puis elle pose son stylo. Elle regarde Clara.
+Et elle lui pose la question que personne ne lui avait posée en sept semaines. | 1.0
+[anne] Et vous, Clara… comment vous allez ? | 0.8
+Pas le bébé. Elle. | 0.5
+Et Clara pleure. Pas comme au troisième jour. Comme quand on peut enfin poser quelque chose de lourd. | 0.4
+Anne lui pose quelques questions. Sur son sommeil, son plaisir, ses peurs. Sans la juger.
+[anne] Ce que vous vivez porte un nom. Et ça se soigne. | 0.5
+Clara est orientée vers une psychologue. Selon les cas, un médecin peut aussi proposer un traitement, compatible avec l'allaitement si besoin.
+À la maison, ils changent l'organisation. Malik prend les nuits du week-end. La mère de Clara vient deux après-midi par semaine. | 0.3
+Ce n'est pas magique. Il y a des jours avec, et des jours sans. Mais le nuage, petit à petit, s'éclaircit. | 0.4
+Et un matin, Noé sourit. Et Clara sent quelque chose. | 0.5
+Elle sourit aussi. Un vrai sourire. | 0.6

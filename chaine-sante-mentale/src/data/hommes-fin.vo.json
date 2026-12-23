@@ -1,0 +1,480 @@
+{
+ "duration": 31.267,
+ "sentences": [
+  {
+   "text": "Si tu t'es reconnu dans Tom, la colère, la fuite, l'alcool, ou le corps qui parle : ce n'est pas un défaut de caractère.",
+   "start": 0.0,
+   "end": 6.783,
+   "words": [
+    {
+     "word": "Si",
+     "start": 0.04,
+     "end": 0.22
+    },
+    {
+     "word": "tu",
+     "start": 0.232,
+     "end": 0.377
+    },
+    {
+     "word": "t'es",
+     "start": 0.389,
+     "end": 0.509
+    },
+    {
+     "word": "reconnu",
+     "start": 0.521,
+     "end": 0.905
+    },
+    {
+     "word": "dans",
+     "start": 0.918,
+     "end": 1.074
+    },
+    {
+     "word": "Tom",
+     "start": 1.086,
+     "end": 1.458
+    },
+    {
+     "word": "la",
+     "start": 1.663,
+     "end": 1.783
+    },
+    {
+     "word": "colère",
+     "start": 1.795,
+     "end": 2.252
+    },
+    {
+     "word": "la",
+     "start": 2.48,
+     "end": 2.576
+    },
+    {
+     "word": "fuite",
+     "start": 2.588,
+     "end": 2.985
+    },
+    {
+     "word": "l'alcool",
+     "start": 3.129,
+     "end": 3.658
+    },
+    {
+     "word": "ou",
+     "start": 3.802,
+     "end": 3.862
+    },
+    {
+     "word": "le",
+     "start": 3.874,
+     "end": 3.982
+    },
+    {
+     "word": "corps",
+     "start": 3.994,
+     "end": 4.223
+    },
+    {
+     "word": "qui",
+     "start": 4.235,
+     "end": 4.379
+    },
+    {
+     "word": "parle",
+     "start": 4.391,
+     "end": 4.764
+    },
+    {
+     "word": "ce",
+     "start": 5.112,
+     "end": 5.232
+    },
+    {
+     "word": "n'est",
+     "start": 5.244,
+     "end": 5.353
+    },
+    {
+     "word": "pas",
+     "start": 5.365,
+     "end": 5.497
+    },
+    {
+     "word": "un",
+     "start": 5.509,
+     "end": 5.629
+    },
+    {
+     "word": "défaut",
+     "start": 5.641,
+     "end": 5.905
+    },
+    {
+     "word": "de",
+     "start": 5.918,
+     "end": 5.99
+    },
+    {
+     "word": "caractère",
+     "start": 6.002,
+     "end": 6.663
+    }
+   ]
+  },
+  {
+   "text": "Parles-en à ton médecin traitant. Dis-lui la vraie raison, pas seulement le dos.",
+   "start": 7.083,
+   "end": 11.665,
+   "words": [
+    {
+     "word": "Parles-en",
+     "start": 7.123,
+     "end": 7.508
+    },
+    {
+     "word": "à",
+     "start": 7.52,
+     "end": 7.592
+    },
+    {
+     "word": "ton",
+     "start": 7.604,
+     "end": 7.748
+    },
+    {
+     "word": "médecin",
+     "start": 7.76,
+     "end": 8.049
+    },
+    {
+     "word": "traitant",
+     "start": 8.061,
+     "end": 8.505
+    },
+    {
+     "word": "Dis-lui",
+     "start": 9.334,
+     "end": 9.694
+    },
+    {
+     "word": "la",
+     "start": 9.706,
+     "end": 9.826
+    },
+    {
+     "word": "vraie",
+     "start": 9.838,
+     "end": 10.031
+    },
+    {
+     "word": "raison",
+     "start": 10.043,
+     "end": 10.415
+    },
+    {
+     "word": "pas",
+     "start": 10.728,
+     "end": 10.848
+    },
+    {
+     "word": "seulement",
+     "start": 10.86,
+     "end": 11.185
+    },
+    {
+     "word": "le",
+     "start": 11.197,
+     "end": 11.293
+    },
+    {
+     "word": "dos",
+     "start": 11.305,
+     "end": 11.545
+    }
+   ]
+  },
+  {
+   "text": "Si c'est trop lourd, le trente-et-un quatorze répond, gratuitement, vingt-quatre heures sur vingt-quatre.",
+   "start": 11.965,
+   "end": 17.077,
+   "words": [
+    {
+     "word": "Si",
+     "start": 12.005,
+     "end": 12.197
+    },
+    {
+     "word": "c'est",
+     "start": 12.209,
+     "end": 12.33
+    },
+    {
+     "word": "trop",
+     "start": 12.342,
+     "end": 12.534
+    },
+    {
+     "word": "lourd",
+     "start": 12.546,
+     "end": 12.87
+    },
+    {
+     "word": "le",
+     "start": 13.075,
+     "end": 13.171
+    },
+    {
+     "word": "trente-et-un",
+     "start": 13.183,
+     "end": 13.568
+    },
+    {
+     "word": "quatorze",
+     "start": 13.58,
+     "end": 14.0
+    },
+    {
+     "word": "répond",
+     "start": 14.012,
+     "end": 14.385
+    },
+    {
+     "word": "gratuitement",
+     "start": 14.733,
+     "end": 15.37
+    },
+    {
+     "word": "vingt-quatre",
+     "start": 15.659,
+     "end": 16.092
+    },
+    {
+     "word": "heures",
+     "start": 16.104,
+     "end": 16.212
+    },
+    {
+     "word": "sur",
+     "start": 16.224,
+     "end": 16.392
+    },
+    {
+     "word": "vingt-quatre",
+     "start": 16.404,
+     "end": 16.957
+    }
+   ]
+  },
+  {
+   "text": "Et si tu penses à quelqu'un, ne lui demande pas « ça va ? ». Demande : « Comment tu vas, vraiment ? » Et attends la réponse.",
+   "start": 17.377,
+   "end": 25.409,
+   "words": [
+    {
+     "word": "Et",
+     "start": 17.417,
+     "end": 17.549
+    },
+    {
+     "word": "si",
+     "start": 17.561,
+     "end": 17.73
+    },
+    {
+     "word": "tu",
+     "start": 17.742,
+     "end": 17.886
+    },
+    {
+     "word": "penses",
+     "start": 17.898,
+     "end": 18.21
+    },
+    {
+     "word": "à",
+     "start": 18.222,
+     "end": 18.282
+    },
+    {
+     "word": "quelqu'un",
+     "start": 18.295,
+     "end": 18.787
+    },
+    {
+     "word": "ne",
+     "start": 19.076,
+     "end": 19.172
+    },
+    {
+     "word": "lui",
+     "start": 19.184,
+     "end": 19.316
+    },
+    {
+     "word": "demande",
+     "start": 19.328,
+     "end": 19.677
+    },
+    {
+     "word": "pas",
+     "start": 19.689,
+     "end": 19.881
+    },
+    {
+     "word": "ça",
+     "start": 20.061,
+     "end": 20.218
+    },
+    {
+     "word": "va",
+     "start": 20.23,
+     "end": 20.482
+    },
+    {
+     "word": "Demande",
+     "start": 21.309,
+     "end": 21.874
+    },
+    {
+     "word": "Comment",
+     "start": 22.103,
+     "end": 22.367
+    },
+    {
+     "word": "tu",
+     "start": 22.379,
+     "end": 22.547
+    },
+    {
+     "word": "vas",
+     "start": 22.559,
+     "end": 22.776
+    },
+    {
+     "word": "vraiment",
+     "start": 23.016,
+     "end": 23.461
+    },
+    {
+     "word": "Et",
+     "start": 24.291,
+     "end": 24.375
+    },
+    {
+     "word": "attends",
+     "start": 24.387,
+     "end": 24.604
+    },
+    {
+     "word": "la",
+     "start": 24.616,
+     "end": 24.712
+    },
+    {
+     "word": "réponse",
+     "start": 24.724,
+     "end": 25.289
+    }
+   ]
+  },
+  {
+   "text": "Envoie cette vidéo à un homme que tu aimes. Ça peut être le premier « non » de sa vie.",
+   "start": 25.809,
+   "end": 31.267,
+   "words": [
+    {
+     "word": "Envoie",
+     "start": 25.849,
+     "end": 26.161
+    },
+    {
+     "word": "cette",
+     "start": 26.173,
+     "end": 26.377
+    },
+    {
+     "word": "vidéo",
+     "start": 26.389,
+     "end": 26.858
+    },
+    {
+     "word": "à",
+     "start": 26.87,
+     "end": 26.99
+    },
+    {
+     "word": "un",
+     "start": 27.002,
+     "end": 27.099
+    },
+    {
+     "word": "homme",
+     "start": 27.111,
+     "end": 27.351
+    },
+    {
+     "word": "que",
+     "start": 27.363,
+     "end": 27.471
+    },
+    {
+     "word": "tu",
+     "start": 27.483,
+     "end": 27.639
+    },
+    {
+     "word": "aimes",
+     "start": 27.651,
+     "end": 27.952
+    },
+    {
+     "word": "Ça",
+     "start": 28.779,
+     "end": 28.935
+    },
+    {
+     "word": "peut",
+     "start": 28.947,
+     "end": 29.079
+    },
+    {
+     "word": "être",
+     "start": 29.091,
+     "end": 29.368
+    },
+    {
+     "word": "le",
+     "start": 29.38,
+     "end": 29.488
+    },
+    {
+     "word": "premier",
+     "start": 29.5,
+     "end": 29.933
+    },
+    {
+     "word": "non",
+     "start": 30.113,
+     "end": 30.353
+    },
+    {
+     "word": "de",
+     "start": 30.534,
+     "end": 30.642
+    },
+    {
+     "word": "sa",
+     "start": 30.654,
+     "end": 30.798
+    },
+    {
+     "word": "vie",
+     "start": 30.81,
+     "end": 31.147
+    }
+   ]
+  }
+ ]
+}

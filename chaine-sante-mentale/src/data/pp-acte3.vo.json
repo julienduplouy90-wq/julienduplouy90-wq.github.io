@@ -1,0 +1,1936 @@
+{
+ "duration": 130.974,
+ "sentences": [
+  {
+   "who": null,
+   "text": "Le repas de famille.",
+   "start": 0.0,
+   "end": 1.23,
+   "words": [
+    {
+     "word": "Le",
+     "start": 0.04,
+     "end": 0.208
+    },
+    {
+     "word": "repas",
+     "start": 0.22,
+     "end": 0.497
+    },
+    {
+     "word": "de",
+     "start": 0.509,
+     "end": 0.617
+    },
+    {
+     "word": "famille",
+     "start": 0.629,
+     "end": 1.11
+    }
+   ]
+  },
+  {
+   "who": "oncle",
+   "text": "Il fait ses nuits ?",
+   "start": 1.43,
+   "end": 2.407,
+   "words": [
+    {
+     "word": "Il",
+     "start": 1.47,
+     "end": 1.65
+    },
+    {
+     "word": "fait",
+     "start": 1.662,
+     "end": 1.819
+    },
+    {
+     "word": "ses",
+     "start": 1.831,
+     "end": 1.963
+    },
+    {
+     "word": "nuits",
+     "start": 1.975,
+     "end": 2.287
+    }
+   ]
+  },
+  {
+   "who": "mere",
+   "text": "Il pèse combien ?",
+   "start": 2.627,
+   "end": 3.584,
+   "words": [
+    {
+     "word": "Il",
+     "start": 2.667,
+     "end": 2.79
+    },
+    {
+     "word": "pèse",
+     "start": 2.863,
+     "end": 3.059
+    },
+    {
+     "word": "combien",
+     "start": 3.108,
+     "end": 3.464
+    }
+   ]
+  },
+  {
+   "who": "voisine",
+   "text": "Il a tes yeux !",
+   "start": 3.804,
+   "end": 4.672,
+   "words": [
+    {
+     "word": "Il",
+     "start": 3.844,
+     "end": 4.033
+    },
+    {
+     "word": "a",
+     "start": 4.045,
+     "end": 4.104
+    },
+    {
+     "word": "tes",
+     "start": 4.115,
+     "end": 4.257
+    },
+    {
+     "word": "yeux",
+     "start": 4.269,
+     "end": 4.552
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Toutes les questions sont pour le bébé. Et puis, du bout de la table :",
+   "start": 4.872,
+   "end": 9.177,
+   "words": [
+    {
+     "word": "Toutes",
+     "start": 4.912,
+     "end": 5.14
+    },
+    {
+     "word": "les",
+     "start": 5.152,
+     "end": 5.249
+    },
+    {
+     "word": "questions",
+     "start": 5.261,
+     "end": 5.645
+    },
+    {
+     "word": "sont",
+     "start": 5.657,
+     "end": 5.814
+    },
+    {
+     "word": "pour",
+     "start": 5.826,
+     "end": 5.97
+    },
+    {
+     "word": "le",
+     "start": 5.982,
+     "end": 6.09
+    },
+    {
+     "word": "bébé",
+     "start": 6.102,
+     "end": 6.487
+    },
+    {
+     "word": "Et",
+     "start": 7.314,
+     "end": 7.422
+    },
+    {
+     "word": "puis",
+     "start": 7.434,
+     "end": 7.771
+    },
+    {
+     "word": "du",
+     "start": 8.047,
+     "end": 8.155
+    },
+    {
+     "word": "bout",
+     "start": 8.167,
+     "end": 8.312
+    },
+    {
+     "word": "de",
+     "start": 8.324,
+     "end": 8.432
+    },
+    {
+     "word": "la",
+     "start": 8.444,
+     "end": 8.564
+    },
+    {
+     "word": "table",
+     "start": 8.576,
+     "end": 9.057
+    }
+   ]
+  },
+  {
+   "who": "collegue",
+   "text": "Tu dois être tellement heureuse !",
+   "start": 9.397,
+   "end": 10.999,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 9.437,
+     "end": 9.593
+    },
+    {
+     "word": "dois",
+     "start": 9.605,
+     "end": 9.81
+    },
+    {
+     "word": "être",
+     "start": 9.822,
+     "end": 10.05
+    },
+    {
+     "word": "tellement",
+     "start": 10.062,
+     "end": 10.387
+    },
+    {
+     "word": "heureuse",
+     "start": 10.399,
+     "end": 10.879
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Clara se lève. Elle va dans la salle de bains. Elle ferme la porte.",
+   "start": 11.499,
+   "end": 16.442,
+   "words": [
+    {
+     "word": "Clara",
+     "start": 11.539,
+     "end": 11.9
+    },
+    {
+     "word": "se",
+     "start": 11.912,
+     "end": 12.056
+    },
+    {
+     "word": "lève",
+     "start": 12.068,
+     "end": 12.453
+    },
+    {
+     "word": "Elle",
+     "start": 13.292,
+     "end": 13.46
+    },
+    {
+     "word": "va",
+     "start": 13.472,
+     "end": 13.629
+    },
+    {
+     "word": "dans",
+     "start": 13.641,
+     "end": 13.773
+    },
+    {
+     "word": "la",
+     "start": 13.785,
+     "end": 13.893
+    },
+    {
+     "word": "salle",
+     "start": 13.905,
+     "end": 14.145
+    },
+    {
+     "word": "de",
+     "start": 14.157,
+     "end": 14.302
+    },
+    {
+     "word": "bains",
+     "start": 14.314,
+     "end": 14.554
+    },
+    {
+     "word": "Elle",
+     "start": 15.384,
+     "end": 15.468
+    },
+    {
+     "word": "ferme",
+     "start": 15.48,
+     "end": 15.733
+    },
+    {
+     "word": "la",
+     "start": 15.745,
+     "end": 15.841
+    },
+    {
+     "word": "porte",
+     "start": 15.853,
+     "end": 16.322
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Malik la trouve assise par terre, contre la machine à laver. Comme à trois heures du matin, la première fois.",
+   "start": 17.942,
+   "end": 24.362,
+   "words": [
+    {
+     "word": "Malik",
+     "start": 17.982,
+     "end": 18.379
+    },
+    {
+     "word": "la",
+     "start": 18.391,
+     "end": 18.511
+    },
+    {
+     "word": "trouve",
+     "start": 18.523,
+     "end": 18.763
+    },
+    {
+     "word": "assise",
+     "start": 18.775,
+     "end": 19.1
+    },
+    {
+     "word": "par",
+     "start": 19.112,
+     "end": 19.316
+    },
+    {
+     "word": "terre",
+     "start": 19.328,
+     "end": 19.689
+    },
+    {
+     "word": "contre",
+     "start": 20.001,
+     "end": 20.254
+    },
+    {
+     "word": "la",
+     "start": 20.266,
+     "end": 20.374
+    },
+    {
+     "word": "machine",
+     "start": 20.386,
+     "end": 20.734
+    },
+    {
+     "word": "à",
+     "start": 20.746,
+     "end": 20.783
+    },
+    {
+     "word": "laver",
+     "start": 20.795,
+     "end": 21.179
+    },
+    {
+     "word": "Comme",
+     "start": 22.007,
+     "end": 22.187
+    },
+    {
+     "word": "à",
+     "start": 22.199,
+     "end": 22.259
+    },
+    {
+     "word": "trois",
+     "start": 22.271,
+     "end": 22.463
+    },
+    {
+     "word": "heures",
+     "start": 22.475,
+     "end": 22.644
+    },
+    {
+     "word": "du",
+     "start": 22.656,
+     "end": 22.764
+    },
+    {
+     "word": "matin",
+     "start": 22.776,
+     "end": 23.172
+    },
+    {
+     "word": "la",
+     "start": 23.449,
+     "end": 23.533
+    },
+    {
+     "word": "première",
+     "start": 23.545,
+     "end": 23.894
+    },
+    {
+     "word": "fois",
+     "start": 23.906,
+     "end": 24.242
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Il ne sait pas quoi dire. Alors il dit la seule chose qui lui vient.",
+   "start": 24.582,
+   "end": 28.586,
+   "words": [
+    {
+     "word": "Il",
+     "start": 24.622,
+     "end": 24.754
+    },
+    {
+     "word": "ne",
+     "start": 24.766,
+     "end": 24.874
+    },
+    {
+     "word": "sait",
+     "start": 24.886,
+     "end": 25.007
+    },
+    {
+     "word": "pas",
+     "start": 25.019,
+     "end": 25.139
+    },
+    {
+     "word": "quoi",
+     "start": 25.151,
+     "end": 25.331
+    },
+    {
+     "word": "dire",
+     "start": 25.343,
+     "end": 25.752
+    },
+    {
+     "word": "Alors",
+     "start": 26.591,
+     "end": 26.928
+    },
+    {
+     "word": "il",
+     "start": 26.94,
+     "end": 27.072
+    },
+    {
+     "word": "dit",
+     "start": 27.084,
+     "end": 27.228
+    },
+    {
+     "word": "la",
+     "start": 27.24,
+     "end": 27.361
+    },
+    {
+     "word": "seule",
+     "start": 27.373,
+     "end": 27.565
+    },
+    {
+     "word": "chose",
+     "start": 27.577,
+     "end": 27.853
+    },
+    {
+     "word": "qui",
+     "start": 27.865,
+     "end": 27.998
+    },
+    {
+     "word": "lui",
+     "start": 28.01,
+     "end": 28.154
+    },
+    {
+     "word": "vient",
+     "start": 28.166,
+     "end": 28.466
+    }
+   ]
+  },
+  {
+   "who": "malik",
+   "text": "Tu n'es pas obligée de faire semblant avec moi.",
+   "start": 28.806,
+   "end": 31.241,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 28.846,
+     "end": 28.996
+    },
+    {
+     "word": "n'es",
+     "start": 29.009,
+     "end": 29.134
+    },
+    {
+     "word": "pas",
+     "start": 29.146,
+     "end": 29.296
+    },
+    {
+     "word": "obligée",
+     "start": 29.308,
+     "end": 29.758
+    },
+    {
+     "word": "de",
+     "start": 29.771,
+     "end": 29.896
+    },
+    {
+     "word": "faire",
+     "start": 29.909,
+     "end": 30.109
+    },
+    {
+     "word": "semblant",
+     "start": 30.121,
+     "end": 30.484
+    },
+    {
+     "word": "avec",
+     "start": 30.496,
+     "end": 30.708
+    },
+    {
+     "word": "moi",
+     "start": 30.721,
+     "end": 31.121
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Et Clara lui tend le carnet.",
+   "start": 31.841,
+   "end": 33.311,
+   "words": [
+    {
+     "word": "Et",
+     "start": 31.881,
+     "end": 31.989
+    },
+    {
+     "word": "Clara",
+     "start": 32.001,
+     "end": 32.338
+    },
+    {
+     "word": "lui",
+     "start": 32.35,
+     "end": 32.518
+    },
+    {
+     "word": "tend",
+     "start": 32.53,
+     "end": 32.662
+    },
+    {
+     "word": "le",
+     "start": 32.674,
+     "end": 32.758
+    },
+    {
+     "word": "carnet",
+     "start": 32.771,
+     "end": 33.191
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Malik lit la marge. Il comprend que ce n'est pas que de la fatigue. Le lendemain, ils appellent la sage-femme.",
+   "start": 33.711,
+   "end": 40.864,
+   "words": [
+    {
+     "word": "Malik",
+     "start": 33.751,
+     "end": 34.148
+    },
+    {
+     "word": "lit",
+     "start": 34.16,
+     "end": 34.316
+    },
+    {
+     "word": "la",
+     "start": 34.328,
+     "end": 34.436
+    },
+    {
+     "word": "marge",
+     "start": 34.448,
+     "end": 34.893
+    },
+    {
+     "word": "Il",
+     "start": 35.72,
+     "end": 35.889
+    },
+    {
+     "word": "comprend",
+     "start": 35.901,
+     "end": 36.297
+    },
+    {
+     "word": "que",
+     "start": 36.309,
+     "end": 36.417
+    },
+    {
+     "word": "ce",
+     "start": 36.429,
+     "end": 36.502
+    },
+    {
+     "word": "n'est",
+     "start": 36.514,
+     "end": 36.634
+    },
+    {
+     "word": "pas",
+     "start": 36.646,
+     "end": 36.778
+    },
+    {
+     "word": "que",
+     "start": 36.79,
+     "end": 36.922
+    },
+    {
+     "word": "de",
+     "start": 36.934,
+     "end": 37.018
+    },
+    {
+     "word": "la",
+     "start": 37.03,
+     "end": 37.127
+    },
+    {
+     "word": "fatigue",
+     "start": 37.139,
+     "end": 37.679
+    },
+    {
+     "word": "Le",
+     "start": 38.521,
+     "end": 38.725
+    },
+    {
+     "word": "lendemain",
+     "start": 38.737,
+     "end": 39.242
+    },
+    {
+     "word": "ils",
+     "start": 39.53,
+     "end": 39.627
+    },
+    {
+     "word": "appellent",
+     "start": 39.639,
+     "end": 39.975
+    },
+    {
+     "word": "la",
+     "start": 39.987,
+     "end": 40.083
+    },
+    {
+     "word": "sage-femme",
+     "start": 40.095,
+     "end": 40.744
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Depuis 2022, en France, chaque mère se voit proposer un entretien, entre la quatrième et la huitième semaine après la naissance. Il sert justement à repérer ça.",
+   "start": 41.164,
+   "end": 50.793,
+   "words": [
+    {
+     "word": "Depuis",
+     "start": 41.204,
+     "end": 41.553
+    },
+    {
+     "word": "2022",
+     "start": 41.565,
+     "end": 42.262
+    },
+    {
+     "word": "en",
+     "start": 42.55,
+     "end": 42.61
+    },
+    {
+     "word": "France",
+     "start": 42.622,
+     "end": 43.091
+    },
+    {
+     "word": "chaque",
+     "start": 43.331,
+     "end": 43.572
+    },
+    {
+     "word": "mère",
+     "start": 43.584,
+     "end": 43.86
+    },
+    {
+     "word": "se",
+     "start": 43.872,
+     "end": 43.992
+    },
+    {
+     "word": "voit",
+     "start": 44.005,
+     "end": 44.137
+    },
+    {
+     "word": "proposer",
+     "start": 44.149,
+     "end": 44.557
+    },
+    {
+     "word": "un",
+     "start": 44.569,
+     "end": 44.629
+    },
+    {
+     "word": "entretien",
+     "start": 44.642,
+     "end": 45.206
+    },
+    {
+     "word": "entre",
+     "start": 45.531,
+     "end": 45.747
+    },
+    {
+     "word": "la",
+     "start": 45.759,
+     "end": 45.855
+    },
+    {
+     "word": "quatrième",
+     "start": 45.868,
+     "end": 46.384
+    },
+    {
+     "word": "et",
+     "start": 46.396,
+     "end": 46.432
+    },
+    {
+     "word": "la",
+     "start": 46.444,
+     "end": 46.553
+    },
+    {
+     "word": "huitième",
+     "start": 46.565,
+     "end": 46.913
+    },
+    {
+     "word": "semaine",
+     "start": 46.925,
+     "end": 47.274
+    },
+    {
+     "word": "après",
+     "start": 47.286,
+     "end": 47.478
+    },
+    {
+     "word": "la",
+     "start": 47.49,
+     "end": 47.562
+    },
+    {
+     "word": "naissance",
+     "start": 47.574,
+     "end": 48.187
+    },
+    {
+     "word": "Il",
+     "start": 49.026,
+     "end": 49.146
+    },
+    {
+     "word": "sert",
+     "start": 49.158,
+     "end": 49.375
+    },
+    {
+     "word": "justement",
+     "start": 49.387,
+     "end": 49.88
+    },
+    {
+     "word": "à",
+     "start": 49.892,
+     "end": 49.952
+    },
+    {
+     "word": "repérer",
+     "start": 49.964,
+     "end": 50.348
+    },
+    {
+     "word": "ça",
+     "start": 50.36,
+     "end": 50.673
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Il est pris en charge. Mais beaucoup de parents ne savent même pas qu'il existe.",
+   "start": 51.013,
+   "end": 55.438,
+   "words": [
+    {
+     "word": "Il",
+     "start": 51.053,
+     "end": 51.233
+    },
+    {
+     "word": "est",
+     "start": 51.245,
+     "end": 51.293
+    },
+    {
+     "word": "pris",
+     "start": 51.305,
+     "end": 51.534
+    },
+    {
+     "word": "en",
+     "start": 51.546,
+     "end": 51.63
+    },
+    {
+     "word": "charge",
+     "start": 51.642,
+     "end": 52.075
+    },
+    {
+     "word": "Mais",
+     "start": 52.914,
+     "end": 53.13
+    },
+    {
+     "word": "beaucoup",
+     "start": 53.143,
+     "end": 53.407
+    },
+    {
+     "word": "de",
+     "start": 53.419,
+     "end": 53.527
+    },
+    {
+     "word": "parents",
+     "start": 53.539,
+     "end": 53.852
+    },
+    {
+     "word": "ne",
+     "start": 53.864,
+     "end": 53.984
+    },
+    {
+     "word": "savent",
+     "start": 53.996,
+     "end": 54.2
+    },
+    {
+     "word": "même",
+     "start": 54.212,
+     "end": 54.404
+    },
+    {
+     "word": "pas",
+     "start": 54.417,
+     "end": 54.537
+    },
+    {
+     "word": "qu'il",
+     "start": 54.549,
+     "end": 54.717
+    },
+    {
+     "word": "existe",
+     "start": 54.729,
+     "end": 55.318
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Dans la salle d'attente, Clara a préparé ses réponses. Il fait presque ses nuits. Il pèse cinq kilos deux. Tout va bien.",
+   "start": 55.738,
+   "end": 64.586,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 55.778,
+     "end": 56.006
+    },
+    {
+     "word": "la",
+     "start": 56.018,
+     "end": 56.139
+    },
+    {
+     "word": "salle",
+     "start": 56.151,
+     "end": 56.403
+    },
+    {
+     "word": "d'attente",
+     "start": 56.415,
+     "end": 56.98
+    },
+    {
+     "word": "Clara",
+     "start": 57.256,
+     "end": 57.677
+    },
+    {
+     "word": "a",
+     "start": 57.689,
+     "end": 57.761
+    },
+    {
+     "word": "préparé",
+     "start": 57.773,
+     "end": 58.23
+    },
+    {
+     "word": "ses",
+     "start": 58.242,
+     "end": 58.362
+    },
+    {
+     "word": "réponses",
+     "start": 58.374,
+     "end": 58.939
+    },
+    {
+     "word": "Il",
+     "start": 59.768,
+     "end": 59.9
+    },
+    {
+     "word": "fait",
+     "start": 59.912,
+     "end": 60.056
+    },
+    {
+     "word": "presque",
+     "start": 60.068,
+     "end": 60.356
+    },
+    {
+     "word": "ses",
+     "start": 60.368,
+     "end": 60.489
+    },
+    {
+     "word": "nuits",
+     "start": 60.501,
+     "end": 60.861
+    },
+    {
+     "word": "Il",
+     "start": 61.702,
+     "end": 61.894
+    },
+    {
+     "word": "pèse",
+     "start": 61.906,
+     "end": 62.23
+    },
+    {
+     "word": "cinq",
+     "start": 62.242,
+     "end": 62.531
+    },
+    {
+     "word": "kilos",
+     "start": 62.543,
+     "end": 62.807
+    },
+    {
+     "word": "deux",
+     "start": 62.819,
+     "end": 63.048
+    },
+    {
+     "word": "Tout",
+     "start": 63.877,
+     "end": 64.009
+    },
+    {
+     "word": "va",
+     "start": 64.021,
+     "end": 64.142
+    },
+    {
+     "word": "bien",
+     "start": 64.154,
+     "end": 64.466
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Anne, la sage-femme, pèse Noé. Puis elle pose son stylo. Elle regarde Clara.",
+   "start": 64.886,
+   "end": 71.426,
+   "words": [
+    {
+     "word": "Anne",
+     "start": 64.926,
+     "end": 65.287
+    },
+    {
+     "word": "la",
+     "start": 65.539,
+     "end": 65.659
+    },
+    {
+     "word": "sage-femme",
+     "start": 65.671,
+     "end": 66.296
+    },
+    {
+     "word": "pèse",
+     "start": 66.609,
+     "end": 66.861
+    },
+    {
+     "word": "Noé",
+     "start": 66.873,
+     "end": 67.282
+    },
+    {
+     "word": "Puis",
+     "start": 68.12,
+     "end": 68.313
+    },
+    {
+     "word": "elle",
+     "start": 68.325,
+     "end": 68.493
+    },
+    {
+     "word": "pose",
+     "start": 68.505,
+     "end": 68.805
+    },
+    {
+     "word": "son",
+     "start": 68.817,
+     "end": 68.986
+    },
+    {
+     "word": "stylo",
+     "start": 68.998,
+     "end": 69.466
+    },
+    {
+     "word": "Elle",
+     "start": 70.297,
+     "end": 70.405
+    },
+    {
+     "word": "regarde",
+     "start": 70.417,
+     "end": 70.838
+    },
+    {
+     "word": "Clara",
+     "start": 70.85,
+     "end": 71.306
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Et elle lui pose la question que personne ne lui avait posée en sept semaines.",
+   "start": 71.646,
+   "end": 74.727,
+   "words": [
+    {
+     "word": "Et",
+     "start": 71.686,
+     "end": 71.818
+    },
+    {
+     "word": "elle",
+     "start": 71.83,
+     "end": 71.926
+    },
+    {
+     "word": "lui",
+     "start": 71.938,
+     "end": 72.071
+    },
+    {
+     "word": "pose",
+     "start": 72.083,
+     "end": 72.275
+    },
+    {
+     "word": "la",
+     "start": 72.287,
+     "end": 72.383
+    },
+    {
+     "word": "question",
+     "start": 72.395,
+     "end": 72.744
+    },
+    {
+     "word": "que",
+     "start": 72.756,
+     "end": 72.864
+    },
+    {
+     "word": "personne",
+     "start": 72.876,
+     "end": 73.237
+    },
+    {
+     "word": "ne",
+     "start": 73.249,
+     "end": 73.333
+    },
+    {
+     "word": "lui",
+     "start": 73.345,
+     "end": 73.453
+    },
+    {
+     "word": "avait",
+     "start": 73.465,
+     "end": 73.621
+    },
+    {
+     "word": "posée",
+     "start": 73.633,
+     "end": 73.91
+    },
+    {
+     "word": "en",
+     "start": 73.922,
+     "end": 73.982
+    },
+    {
+     "word": "sept",
+     "start": 73.994,
+     "end": 74.186
+    },
+    {
+     "word": "semaines",
+     "start": 74.198,
+     "end": 74.607
+    }
+   ]
+  },
+  {
+   "who": "anne",
+   "text": "Et vous, Clara… comment vous allez ?",
+   "start": 75.727,
+   "end": 78.068,
+   "words": [
+    {
+     "word": "Et",
+     "start": 75.767,
+     "end": 75.971
+    },
+    {
+     "word": "vous",
+     "start": 75.971,
+     "end": 76.29
+    },
+    {
+     "word": "Clara",
+     "start": 76.456,
+     "end": 76.902
+    },
+    {
+     "word": "comment",
+     "start": 77.094,
+     "end": 77.349
+    },
+    {
+     "word": "vous",
+     "start": 77.349,
+     "end": 77.438
+    },
+    {
+     "word": "allez",
+     "start": 77.438,
+     "end": 77.948
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Pas le bébé. Elle.",
+   "start": 78.868,
+   "end": 80.95,
+   "words": [
+    {
+     "word": "Pas",
+     "start": 78.908,
+     "end": 79.052
+    },
+    {
+     "word": "le",
+     "start": 79.064,
+     "end": 79.172
+    },
+    {
+     "word": "bébé",
+     "start": 79.184,
+     "end": 79.593
+    },
+    {
+     "word": "Elle",
+     "start": 80.434,
+     "end": 80.83
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Et Clara pleure. Pas comme au troisième jour. Comme quand on peut enfin poser quelque chose de lourd.",
+   "start": 81.45,
+   "end": 87.737,
+   "words": [
+    {
+     "word": "Et",
+     "start": 81.49,
+     "end": 81.538
+    },
+    {
+     "word": "Clara",
+     "start": 81.55,
+     "end": 81.851
+    },
+    {
+     "word": "pleure",
+     "start": 81.863,
+     "end": 82.379
+    },
+    {
+     "word": "Pas",
+     "start": 83.218,
+     "end": 83.362
+    },
+    {
+     "word": "comme",
+     "start": 83.374,
+     "end": 83.566
+    },
+    {
+     "word": "au",
+     "start": 83.579,
+     "end": 83.639
+    },
+    {
+     "word": "troisième",
+     "start": 83.651,
+     "end": 84.047
+    },
+    {
+     "word": "jour",
+     "start": 84.059,
+     "end": 84.432
+    },
+    {
+     "word": "Comme",
+     "start": 85.261,
+     "end": 85.466
+    },
+    {
+     "word": "quand",
+     "start": 85.478,
+     "end": 85.622
+    },
+    {
+     "word": "on",
+     "start": 85.634,
+     "end": 85.79
+    },
+    {
+     "word": "peut",
+     "start": 85.802,
+     "end": 85.922
+    },
+    {
+     "word": "enfin",
+     "start": 85.934,
+     "end": 86.187
+    },
+    {
+     "word": "poser",
+     "start": 86.199,
+     "end": 86.499
+    },
+    {
+     "word": "quelque",
+     "start": 86.511,
+     "end": 86.788
+    },
+    {
+     "word": "chose",
+     "start": 86.8,
+     "end": 87.016
+    },
+    {
+     "word": "de",
+     "start": 87.028,
+     "end": 87.136
+    },
+    {
+     "word": "lourd",
+     "start": 87.148,
+     "end": 87.617
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Anne lui pose quelques questions. Sur son sommeil, son plaisir, ses peurs. Sans la juger.",
+   "start": 88.137,
+   "end": 94.76,
+   "words": [
+    {
+     "word": "Anne",
+     "start": 88.177,
+     "end": 88.309
+    },
+    {
+     "word": "lui",
+     "start": 88.321,
+     "end": 88.453
+    },
+    {
+     "word": "pose",
+     "start": 88.466,
+     "end": 88.73
+    },
+    {
+     "word": "quelques",
+     "start": 88.742,
+     "end": 89.018
+    },
+    {
+     "word": "questions",
+     "start": 89.03,
+     "end": 89.475
+    },
+    {
+     "word": "Sur",
+     "start": 90.314,
+     "end": 90.554
+    },
+    {
+     "word": "son",
+     "start": 90.566,
+     "end": 90.722
+    },
+    {
+     "word": "sommeil",
+     "start": 90.734,
+     "end": 91.227
+    },
+    {
+     "word": "son",
+     "start": 91.383,
+     "end": 91.564
+    },
+    {
+     "word": "plaisir",
+     "start": 91.576,
+     "end": 92.152
+    },
+    {
+     "word": "ses",
+     "start": 92.345,
+     "end": 92.525
+    },
+    {
+     "word": "peurs",
+     "start": 92.537,
+     "end": 92.994
+    },
+    {
+     "word": "Sans",
+     "start": 93.835,
+     "end": 94.04
+    },
+    {
+     "word": "la",
+     "start": 94.052,
+     "end": 94.16
+    },
+    {
+     "word": "juger",
+     "start": 94.172,
+     "end": 94.64
+    }
+   ]
+  },
+  {
+   "who": "anne",
+   "text": "Ce que vous vivez porte un nom. Et ça se soigne.",
+   "start": 94.98,
+   "end": 98.636,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 95.02,
+     "end": 95.275
+    },
+    {
+     "word": "que",
+     "start": 95.275,
+     "end": 95.403
+    },
+    {
+     "word": "vous",
+     "start": 95.403,
+     "end": 95.517
+    },
+    {
+     "word": "vivez",
+     "start": 95.517,
+     "end": 95.798
+    },
+    {
+     "word": "porte",
+     "start": 95.798,
+     "end": 96.066
+    },
+    {
+     "word": "un",
+     "start": 96.066,
+     "end": 96.142
+    },
+    {
+     "word": "nom",
+     "start": 96.142,
+     "end": 96.474
+    },
+    {
+     "word": "Et",
+     "start": 97.33,
+     "end": 97.521
+    },
+    {
+     "word": "ça",
+     "start": 97.521,
+     "end": 97.687
+    },
+    {
+     "word": "se",
+     "start": 97.687,
+     "end": 97.853
+    },
+    {
+     "word": "soigne",
+     "start": 97.853,
+     "end": 98.516
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Clara est orientée vers une psychologue. Selon les cas, un médecin peut aussi proposer un traitement, compatible avec l'allaitement si besoin.",
+   "start": 99.136,
+   "end": 107.311,
+   "words": [
+    {
+     "word": "Clara",
+     "start": 99.176,
+     "end": 99.585
+    },
+    {
+     "word": "est",
+     "start": 99.597,
+     "end": 99.657
+    },
+    {
+     "word": "orientée",
+     "start": 99.669,
+     "end": 100.21
+    },
+    {
+     "word": "vers",
+     "start": 100.222,
+     "end": 100.366
+    },
+    {
+     "word": "une",
+     "start": 100.378,
+     "end": 100.474
+    },
+    {
+     "word": "psychologue",
+     "start": 100.486,
+     "end": 101.135
+    },
+    {
+     "word": "Selon",
+     "start": 101.975,
+     "end": 102.323
+    },
+    {
+     "word": "les",
+     "start": 102.335,
+     "end": 102.467
+    },
+    {
+     "word": "cas",
+     "start": 102.479,
+     "end": 102.72
+    },
+    {
+     "word": "un",
+     "start": 103.068,
+     "end": 103.128
+    },
+    {
+     "word": "médecin",
+     "start": 103.14,
+     "end": 103.537
+    },
+    {
+     "word": "peut",
+     "start": 103.549,
+     "end": 103.693
+    },
+    {
+     "word": "aussi",
+     "start": 103.705,
+     "end": 103.994
+    },
+    {
+     "word": "proposer",
+     "start": 104.006,
+     "end": 104.439
+    },
+    {
+     "word": "un",
+     "start": 104.451,
+     "end": 104.511
+    },
+    {
+     "word": "traitement",
+     "start": 104.523,
+     "end": 105.003
+    },
+    {
+     "word": "compatible",
+     "start": 105.328,
+     "end": 105.869
+    },
+    {
+     "word": "avec",
+     "start": 105.881,
+     "end": 106.097
+    },
+    {
+     "word": "l'allaitement",
+     "start": 106.109,
+     "end": 106.554
+    },
+    {
+     "word": "si",
+     "start": 106.566,
+     "end": 106.734
+    },
+    {
+     "word": "besoin",
+     "start": 106.746,
+     "end": 107.191
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "À la maison, ils changent l'organisation. Malik prend les nuits du week-end. La mère de Clara vient deux après-midi par semaine.",
+   "start": 107.531,
+   "end": 115.718,
+   "words": [
+    {
+     "word": "À",
+     "start": 107.571,
+     "end": 107.667
+    },
+    {
+     "word": "la",
+     "start": 107.679,
+     "end": 107.787
+    },
+    {
+     "word": "maison",
+     "start": 107.799,
+     "end": 108.184
+    },
+    {
+     "word": "ils",
+     "start": 108.436,
+     "end": 108.557
+    },
+    {
+     "word": "changent",
+     "start": 108.569,
+     "end": 108.845
+    },
+    {
+     "word": "l'organisation",
+     "start": 108.857,
+     "end": 109.686
+    },
+    {
+     "word": "Malik",
+     "start": 110.515,
+     "end": 110.911
+    },
+    {
+     "word": "prend",
+     "start": 110.923,
+     "end": 111.116
+    },
+    {
+     "word": "les",
+     "start": 111.128,
+     "end": 111.236
+    },
+    {
+     "word": "nuits",
+     "start": 111.248,
+     "end": 111.416
+    },
+    {
+     "word": "du",
+     "start": 111.428,
+     "end": 111.524
+    },
+    {
+     "word": "week-end",
+     "start": 111.536,
+     "end": 112.149
+    },
+    {
+     "word": "La",
+     "start": 112.99,
+     "end": 113.23
+    },
+    {
+     "word": "mère",
+     "start": 113.242,
+     "end": 113.471
+    },
+    {
+     "word": "de",
+     "start": 113.483,
+     "end": 113.603
+    },
+    {
+     "word": "Clara",
+     "start": 113.615,
+     "end": 113.975
+    },
+    {
+     "word": "vient",
+     "start": 113.987,
+     "end": 114.18
+    },
+    {
+     "word": "deux",
+     "start": 114.192,
+     "end": 114.312
+    },
+    {
+     "word": "après-midi",
+     "start": 114.324,
+     "end": 114.913
+    },
+    {
+     "word": "par",
+     "start": 114.925,
+     "end": 115.117
+    },
+    {
+     "word": "semaine",
+     "start": 115.129,
+     "end": 115.598
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Ce n'est pas magique. Il y a des jours avec, et des jours sans. Mais le nuage, petit à petit, s'éclaircit.",
+   "start": 116.018,
+   "end": 123.364,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 116.058,
+     "end": 116.238
+    },
+    {
+     "word": "n'est",
+     "start": 116.25,
+     "end": 116.371
+    },
+    {
+     "word": "pas",
+     "start": 116.383,
+     "end": 116.515
+    },
+    {
+     "word": "magique",
+     "start": 116.527,
+     "end": 117.032
+    },
+    {
+     "word": "Il",
+     "start": 117.859,
+     "end": 118.027
+    },
+    {
+     "word": "y",
+     "start": 118.039,
+     "end": 118.111
+    },
+    {
+     "word": "a",
+     "start": 118.123,
+     "end": 118.172
+    },
+    {
+     "word": "des",
+     "start": 118.184,
+     "end": 118.316
+    },
+    {
+     "word": "jours",
+     "start": 118.328,
+     "end": 118.532
+    },
+    {
+     "word": "avec",
+     "start": 118.544,
+     "end": 118.869
+    },
+    {
+     "word": "et",
+     "start": 119.037,
+     "end": 119.073
+    },
+    {
+     "word": "des",
+     "start": 119.085,
+     "end": 119.205
+    },
+    {
+     "word": "jours",
+     "start": 119.217,
+     "end": 119.422
+    },
+    {
+     "word": "sans",
+     "start": 119.434,
+     "end": 119.674
+    },
+    {
+     "word": "Mais",
+     "start": 120.503,
+     "end": 120.708
+    },
+    {
+     "word": "le",
+     "start": 120.72,
+     "end": 120.828
+    },
+    {
+     "word": "nuage",
+     "start": 120.84,
+     "end": 121.321
+    },
+    {
+     "word": "petit",
+     "start": 121.513,
+     "end": 121.729
+    },
+    {
+     "word": "à",
+     "start": 121.741,
+     "end": 121.849
+    },
+    {
+     "word": "petit",
+     "start": 121.861,
+     "end": 122.258
+    },
+    {
+     "word": "s'éclaircit",
+     "start": 122.534,
+     "end": 123.244
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Et un matin, Noé sourit. Et Clara sent quelque chose.",
+   "start": 123.764,
+   "end": 127.66,
+   "words": [
+    {
+     "word": "Et",
+     "start": 123.804,
+     "end": 123.924
+    },
+    {
+     "word": "un",
+     "start": 123.936,
+     "end": 124.02
+    },
+    {
+     "word": "matin",
+     "start": 124.032,
+     "end": 124.453
+    },
+    {
+     "word": "Noé",
+     "start": 124.742,
+     "end": 124.97
+    },
+    {
+     "word": "sourit",
+     "start": 124.982,
+     "end": 125.463
+    },
+    {
+     "word": "Et",
+     "start": 126.302,
+     "end": 126.374
+    },
+    {
+     "word": "Clara",
+     "start": 126.386,
+     "end": 126.699
+    },
+    {
+     "word": "sent",
+     "start": 126.711,
+     "end": 126.843
+    },
+    {
+     "word": "quelque",
+     "start": 126.855,
+     "end": 127.095
+    },
+    {
+     "word": "chose",
+     "start": 127.107,
+     "end": 127.54
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Elle sourit aussi. Un vrai sourire.",
+   "start": 128.16,
+   "end": 130.974,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 128.2,
+     "end": 128.356
+    },
+    {
+     "word": "sourit",
+     "start": 128.368,
+     "end": 128.717
+    },
+    {
+     "word": "aussi",
+     "start": 128.729,
+     "end": 129.114
+    },
+    {
+     "word": "Un",
+     "start": 129.941,
+     "end": 130.049
+    },
+    {
+     "word": "vrai",
+     "start": 130.061,
+     "end": 130.253
+    },
+    {
+     "word": "sourire",
+     "start": 130.265,
+     "end": 130.854
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,682 @@
+{
+ "duration": 37.351,
+ "sentences": [
+  {
+   "text": "La dépression, ce n'est pas « dans ta tête »… enfin si : dans ton cerveau.",
+   "start": 0.0,
+   "end": 3.843,
+   "words": [
+    {
+     "word": "La",
+     "start": 0.04,
+     "end": 0.218
+    },
+    {
+     "word": "dépression",
+     "start": 0.229,
+     "end": 0.799
+    },
+    {
+     "word": "ce",
+     "start": 0.977,
+     "end": 1.089
+    },
+    {
+     "word": "n'est",
+     "start": 1.1,
+     "end": 1.223
+    },
+    {
+     "word": "pas",
+     "start": 1.234,
+     "end": 1.401
+    },
+    {
+     "word": "dans",
+     "start": 1.546,
+     "end": 1.68
+    },
+    {
+     "word": "ta",
+     "start": 1.691,
+     "end": 1.825
+    },
+    {
+     "word": "tête",
+     "start": 1.836,
+     "end": 2.127
+    },
+    {
+     "word": "enfin",
+     "start": 2.272,
+     "end": 2.54
+    },
+    {
+     "word": "si",
+     "start": 2.551,
+     "end": 2.841
+    },
+    {
+     "word": "dans",
+     "start": 3.008,
+     "end": 3.131
+    },
+    {
+     "word": "ton",
+     "start": 3.142,
+     "end": 3.265
+    },
+    {
+     "word": "cerveau",
+     "start": 3.276,
+     "end": 3.723
+    }
+   ]
+  },
+  {
+   "text": "Le circuit du plaisir répond moins : ce que tu aimais ne fait plus rien.",
+   "start": 4.063,
+   "end": 7.448,
+   "words": [
+    {
+     "word": "Le",
+     "start": 4.103,
+     "end": 4.281
+    },
+    {
+     "word": "circuit",
+     "start": 4.292,
+     "end": 4.627
+    },
+    {
+     "word": "du",
+     "start": 4.638,
+     "end": 4.75
+    },
+    {
+     "word": "plaisir",
+     "start": 4.761,
+     "end": 5.163
+    },
+    {
+     "word": "répond",
+     "start": 5.174,
+     "end": 5.442
+    },
+    {
+     "word": "moins",
+     "start": 5.453,
+     "end": 5.676
+    },
+    {
+     "word": "ce",
+     "start": 5.978,
+     "end": 6.112
+    },
+    {
+     "word": "que",
+     "start": 6.123,
+     "end": 6.245
+    },
+    {
+     "word": "tu",
+     "start": 6.257,
+     "end": 6.402
+    },
+    {
+     "word": "aimais",
+     "start": 6.413,
+     "end": 6.603
+    },
+    {
+     "word": "ne",
+     "start": 6.614,
+     "end": 6.714
+    },
+    {
+     "word": "fait",
+     "start": 6.725,
+     "end": 6.837
+    },
+    {
+     "word": "plus",
+     "start": 6.848,
+     "end": 6.982
+    },
+    {
+     "word": "rien",
+     "start": 6.993,
+     "end": 7.328
+    }
+   ]
+  },
+  {
+   "text": "Le stress chronique garde le corps en alerte, jour et nuit.",
+   "start": 7.668,
+   "end": 10.663,
+   "words": [
+    {
+     "word": "Le",
+     "start": 7.708,
+     "end": 7.831
+    },
+    {
+     "word": "stress",
+     "start": 7.842,
+     "end": 8.121
+    },
+    {
+     "word": "chronique",
+     "start": 8.132,
+     "end": 8.478
+    },
+    {
+     "word": "garde",
+     "start": 8.49,
+     "end": 8.757
+    },
+    {
+     "word": "le",
+     "start": 8.769,
+     "end": 8.88
+    },
+    {
+     "word": "corps",
+     "start": 8.891,
+     "end": 9.103
+    },
+    {
+     "word": "en",
+     "start": 9.115,
+     "end": 9.159
+    },
+    {
+     "word": "alerte",
+     "start": 9.17,
+     "end": 9.572
+    },
+    {
+     "word": "jour",
+     "start": 9.874,
+     "end": 10.108
+    },
+    {
+     "word": "et",
+     "start": 10.119,
+     "end": 10.164
+    },
+    {
+     "word": "nuit",
+     "start": 10.175,
+     "end": 10.543
+    }
+   ]
+  },
+  {
+   "text": "Le sommeil, l'appétit, la mémoire se dérèglent.",
+   "start": 10.883,
+   "end": 13.744,
+   "words": [
+    {
+     "word": "Le",
+     "start": 10.923,
+     "end": 11.101
+    },
+    {
+     "word": "sommeil",
+     "start": 11.112,
+     "end": 11.592
+    },
+    {
+     "word": "l'appétit",
+     "start": 11.782,
+     "end": 12.295
+    },
+    {
+     "word": "la",
+     "start": 12.519,
+     "end": 12.608
+    },
+    {
+     "word": "mémoire",
+     "start": 12.619,
+     "end": 12.932
+    },
+    {
+     "word": "se",
+     "start": 12.943,
+     "end": 13.054
+    },
+    {
+     "word": "dérèglent",
+     "start": 13.065,
+     "end": 13.624
+    }
+   ]
+  },
+  {
+   "text": "Et le cerveau voit tout en plus sombre : il retient surtout le négatif.",
+   "start": 13.964,
+   "end": 17.494,
+   "words": [
+    {
+     "word": "Et",
+     "start": 14.004,
+     "end": 14.104
+    },
+    {
+     "word": "le",
+     "start": 14.115,
+     "end": 14.227
+    },
+    {
+     "word": "cerveau",
+     "start": 14.238,
+     "end": 14.629
+    },
+    {
+     "word": "voit",
+     "start": 14.64,
+     "end": 14.785
+    },
+    {
+     "word": "tout",
+     "start": 14.796,
+     "end": 14.919
+    },
+    {
+     "word": "en",
+     "start": 14.93,
+     "end": 15.064
+    },
+    {
+     "word": "plus",
+     "start": 15.075,
+     "end": 15.254
+    },
+    {
+     "word": "sombre",
+     "start": 15.265,
+     "end": 15.644
+    },
+    {
+     "word": "il",
+     "start": 16.001,
+     "end": 16.091
+    },
+    {
+     "word": "retient",
+     "start": 16.102,
+     "end": 16.414
+    },
+    {
+     "word": "surtout",
+     "start": 16.426,
+     "end": 16.716
+    },
+    {
+     "word": "le",
+     "start": 16.727,
+     "end": 16.805
+    },
+    {
+     "word": "négatif",
+     "start": 16.816,
+     "end": 17.374
+    }
+   ]
+  },
+  {
+   "text": "Ce n'est pas un défaut de caractère : c'est un organe qui souffre.",
+   "start": 17.714,
+   "end": 20.798,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 17.754,
+     "end": 17.877
+    },
+    {
+     "word": "n'est",
+     "start": 17.888,
+     "end": 18.0
+    },
+    {
+     "word": "pas",
+     "start": 18.011,
+     "end": 18.123
+    },
+    {
+     "word": "un",
+     "start": 18.134,
+     "end": 18.257
+    },
+    {
+     "word": "défaut",
+     "start": 18.268,
+     "end": 18.524
+    },
+    {
+     "word": "de",
+     "start": 18.536,
+     "end": 18.603
+    },
+    {
+     "word": "caractère",
+     "start": 18.614,
+     "end": 19.161
+    },
+    {
+     "word": "c'est",
+     "start": 19.395,
+     "end": 19.507
+    },
+    {
+     "word": "un",
+     "start": 19.518,
+     "end": 19.64
+    },
+    {
+     "word": "organe",
+     "start": 19.652,
+     "end": 20.053
+    },
+    {
+     "word": "qui",
+     "start": 20.065,
+     "end": 20.198
+    },
+    {
+     "word": "souffre",
+     "start": 20.21,
+     "end": 20.678
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège, c'est de croire que c'est définitif.",
+   "start": 21.018,
+   "end": 23.633,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 21.058,
+     "end": 21.214
+    },
+    {
+     "word": "le",
+     "start": 21.225,
+     "end": 21.337
+    },
+    {
+     "word": "piège",
+     "start": 21.348,
+     "end": 21.716
+    },
+    {
+     "word": "c'est",
+     "start": 21.939,
+     "end": 22.062
+    },
+    {
+     "word": "de",
+     "start": 22.073,
+     "end": 22.185
+    },
+    {
+     "word": "croire",
+     "start": 22.196,
+     "end": 22.542
+    },
+    {
+     "word": "que",
+     "start": 22.553,
+     "end": 22.676
+    },
+    {
+     "word": "c'est",
+     "start": 22.687,
+     "end": 22.799
+    },
+    {
+     "word": "définitif",
+     "start": 22.81,
+     "end": 23.513
+    }
+   ]
+  },
+  {
+   "text": "Le cerveau est plastique : il peut se réparer et créer de nouvelles connexions.",
+   "start": 23.853,
+   "end": 27.495,
+   "words": [
+    {
+     "word": "Le",
+     "start": 23.893,
+     "end": 24.082
+    },
+    {
+     "word": "cerveau",
+     "start": 24.094,
+     "end": 24.406
+    },
+    {
+     "word": "est",
+     "start": 24.417,
+     "end": 24.473
+    },
+    {
+     "word": "plastique",
+     "start": 24.484,
+     "end": 24.998
+    },
+    {
+     "word": "il",
+     "start": 25.277,
+     "end": 25.355
+    },
+    {
+     "word": "peut",
+     "start": 25.366,
+     "end": 25.489
+    },
+    {
+     "word": "se",
+     "start": 25.5,
+     "end": 25.623
+    },
+    {
+     "word": "réparer",
+     "start": 25.634,
+     "end": 26.136
+    },
+    {
+     "word": "et",
+     "start": 26.147,
+     "end": 26.214
+    },
+    {
+     "word": "créer",
+     "start": 26.225,
+     "end": 26.471
+    },
+    {
+     "word": "de",
+     "start": 26.482,
+     "end": 26.571
+    },
+    {
+     "word": "nouvelles",
+     "start": 26.582,
+     "end": 26.817
+    },
+    {
+     "word": "connexions",
+     "start": 26.828,
+     "end": 27.375
+    }
+   ]
+  },
+  {
+   "text": "La psychothérapie, l'activité physique, parfois un traitement, l'aident à le faire.",
+   "start": 27.715,
+   "end": 32.127,
+   "words": [
+    {
+     "word": "La",
+     "start": 27.755,
+     "end": 27.911
+    },
+    {
+     "word": "psychothérapie",
+     "start": 27.922,
+     "end": 28.714
+    },
+    {
+     "word": "l'activité",
+     "start": 28.949,
+     "end": 29.529
+    },
+    {
+     "word": "physique",
+     "start": 29.54,
+     "end": 29.976
+    },
+    {
+     "word": "parfois",
+     "start": 30.143,
+     "end": 30.444
+    },
+    {
+     "word": "un",
+     "start": 30.456,
+     "end": 30.545
+    },
+    {
+     "word": "traitement",
+     "start": 30.556,
+     "end": 30.98
+    },
+    {
+     "word": "l'aident",
+     "start": 31.248,
+     "end": 31.438
+    },
+    {
+     "word": "à",
+     "start": 31.449,
+     "end": 31.482
+    },
+    {
+     "word": "le",
+     "start": 31.493,
+     "end": 31.594
+    },
+    {
+     "word": "faire",
+     "start": 31.605,
+     "end": 32.007
+    }
+   ]
+  },
+  {
+   "text": "Ça prend du temps, mais ça se soigne.",
+   "start": 32.347,
+   "end": 34.393,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 32.387,
+     "end": 32.599
+    },
+    {
+     "word": "prend",
+     "start": 32.61,
+     "end": 32.777
+    },
+    {
+     "word": "du",
+     "start": 32.788,
+     "end": 32.922
+    },
+    {
+     "word": "temps",
+     "start": 32.933,
+     "end": 33.157
+    },
+    {
+     "word": "mais",
+     "start": 33.447,
+     "end": 33.536
+    },
+    {
+     "word": "ça",
+     "start": 33.547,
+     "end": 33.692
+    },
+    {
+     "word": "se",
+     "start": 33.704,
+     "end": 33.826
+    },
+    {
+     "word": "soigne",
+     "start": 33.838,
+     "end": 34.273
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu savais que ton cerveau pouvait se réparer ?",
+   "start": 34.613,
+   "end": 37.351,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 34.653,
+     "end": 35.077
+    },
+    {
+     "word": "tu",
+     "start": 35.333,
+     "end": 35.445
+    },
+    {
+     "word": "savais",
+     "start": 35.456,
+     "end": 35.713
+    },
+    {
+     "word": "que",
+     "start": 35.724,
+     "end": 35.847
+    },
+    {
+     "word": "ton",
+     "start": 35.858,
+     "end": 35.992
+    },
+    {
+     "word": "cerveau",
+     "start": 36.003,
+     "end": 36.349
+    },
+    {
+     "word": "pouvait",
+     "start": 36.36,
+     "end": 36.617
+    },
+    {
+     "word": "se",
+     "start": 36.628,
+     "end": 36.751
+    },
+    {
+     "word": "réparer",
+     "start": 36.762,
+     "end": 37.231
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+Il est quinze heures. Et Plume est assis dans le noir. | 0.5
+Son téléphone vibre. C'est Sam, un ami. | 0.35
+Deux mots : « Ça va ? » | 0.6
+Il suffirait de répondre « oui ». Il l'a déjà fait cent fois. | 0.35
+Mais aujourd'hui, ses doigts ne bougent pas. | 1.3
+Personne autour de lui ne s'est rendu compte de rien. | 0.5
+Lui non plus. | 1.0
+Pour comprendre, il faut revenir huit mois en arrière. | 0.6

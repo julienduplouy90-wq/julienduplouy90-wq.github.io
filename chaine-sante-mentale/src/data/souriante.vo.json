@@ -1,0 +1,577 @@
+{
+ "duration": 30.776,
+ "sentences": [
+  {
+   "text": "On peut être en dépression… et sourire toute la journée.",
+   "start": 0.0,
+   "end": 2.593,
+   "words": [
+    {
+     "word": "On",
+     "start": 0.04,
+     "end": 0.129
+    },
+    {
+     "word": "peut",
+     "start": 0.14,
+     "end": 0.252
+    },
+    {
+     "word": "être",
+     "start": 0.263,
+     "end": 0.509
+    },
+    {
+     "word": "en",
+     "start": 0.52,
+     "end": 0.565
+    },
+    {
+     "word": "dépression",
+     "start": 0.576,
+     "end": 1.123
+    },
+    {
+     "word": "et",
+     "start": 1.357,
+     "end": 1.402
+    },
+    {
+     "word": "sourire",
+     "start": 1.413,
+     "end": 1.792
+    },
+    {
+     "word": "toute",
+     "start": 1.803,
+     "end": 1.96
+    },
+    {
+     "word": "la",
+     "start": 1.971,
+     "end": 2.06
+    },
+    {
+     "word": "journée",
+     "start": 2.071,
+     "end": 2.473
+    }
+   ]
+  },
+  {
+   "text": "Au travail, avec les amis, tout a l'air normal.",
+   "start": 2.813,
+   "end": 5.629,
+   "words": [
+    {
+     "word": "Au",
+     "start": 2.853,
+     "end": 2.931
+    },
+    {
+     "word": "travail",
+     "start": 2.942,
+     "end": 3.422
+    },
+    {
+     "word": "avec",
+     "start": 3.612,
+     "end": 3.835
+    },
+    {
+     "word": "les",
+     "start": 3.846,
+     "end": 3.935
+    },
+    {
+     "word": "amis",
+     "start": 3.946,
+     "end": 4.292
+    },
+    {
+     "word": "tout",
+     "start": 4.56,
+     "end": 4.661
+    },
+    {
+     "word": "a",
+     "start": 4.672,
+     "end": 4.795
+    },
+    {
+     "word": "l'air",
+     "start": 4.806,
+     "end": 4.973
+    },
+    {
+     "word": "normal",
+     "start": 4.984,
+     "end": 5.509
+    }
+   ]
+  },
+  {
+   "text": "On répond « ça va », par réflexe.",
+   "start": 5.849,
+   "end": 7.984,
+   "words": [
+    {
+     "word": "On",
+     "start": 5.889,
+     "end": 6.0
+    },
+    {
+     "word": "répond",
+     "start": 6.011,
+     "end": 6.424
+    },
+    {
+     "word": "ça",
+     "start": 6.547,
+     "end": 6.703
+    },
+    {
+     "word": "va",
+     "start": 6.715,
+     "end": 6.938
+    },
+    {
+     "word": "par",
+     "start": 7.094,
+     "end": 7.25
+    },
+    {
+     "word": "réflexe",
+     "start": 7.261,
+     "end": 7.864
+    }
+   ]
+  },
+  {
+   "text": "Mais à l'intérieur, on est épuisé de faire semblant.",
+   "start": 8.204,
+   "end": 10.83,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 8.244,
+     "end": 8.444
+    },
+    {
+     "word": "à",
+     "start": 8.456,
+     "end": 8.523
+    },
+    {
+     "word": "l'intérieur",
+     "start": 8.534,
+     "end": 9.181
+    },
+    {
+     "word": "on",
+     "start": 9.404,
+     "end": 9.438
+    },
+    {
+     "word": "est",
+     "start": 9.449,
+     "end": 9.561
+    },
+    {
+     "word": "épuisé",
+     "start": 9.572,
+     "end": 9.985
+    },
+    {
+     "word": "de",
+     "start": 9.996,
+     "end": 10.096
+    },
+    {
+     "word": "faire",
+     "start": 10.107,
+     "end": 10.286
+    },
+    {
+     "word": "semblant",
+     "start": 10.297,
+     "end": 10.71
+    }
+   ]
+  },
+  {
+   "text": "Et le soir, seul, tout s'effondre.",
+   "start": 11.05,
+   "end": 13.442,
+   "words": [
+    {
+     "word": "Et",
+     "start": 11.09,
+     "end": 11.168
+    },
+    {
+     "word": "le",
+     "start": 11.179,
+     "end": 11.291
+    },
+    {
+     "word": "soir",
+     "start": 11.302,
+     "end": 11.703
+    },
+    {
+     "word": "seul",
+     "start": 11.916,
+     "end": 12.34
+    },
+    {
+     "word": "tout",
+     "start": 12.596,
+     "end": 12.708
+    },
+    {
+     "word": "s'effondre",
+     "start": 12.719,
+     "end": 13.322
+    }
+   ]
+  },
+  {
+   "text": "On l'appelle parfois la dépression souriante.",
+   "start": 13.662,
+   "end": 15.753,
+   "words": [
+    {
+     "word": "On",
+     "start": 13.702,
+     "end": 13.758
+    },
+    {
+     "word": "l'appelle",
+     "start": 13.769,
+     "end": 14.126
+    },
+    {
+     "word": "parfois",
+     "start": 14.138,
+     "end": 14.484
+    },
+    {
+     "word": "la",
+     "start": 14.495,
+     "end": 14.595
+    },
+    {
+     "word": "dépression",
+     "start": 14.606,
+     "end": 15.042
+    },
+    {
+     "word": "souriante",
+     "start": 15.053,
+     "end": 15.633
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : « il a l'air bien, donc il va bien ».",
+   "start": 15.973,
+   "end": 18.543,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 16.013,
+     "end": 16.191
+    },
+    {
+     "word": "le",
+     "start": 16.202,
+     "end": 16.314
+    },
+    {
+     "word": "piège",
+     "start": 16.325,
+     "end": 16.716
+    },
+    {
+     "word": "il",
+     "start": 16.906,
+     "end": 16.995
+    },
+    {
+     "word": "a",
+     "start": 17.006,
+     "end": 17.051
+    },
+    {
+     "word": "l'air",
+     "start": 17.062,
+     "end": 17.252
+    },
+    {
+     "word": "bien",
+     "start": 17.263,
+     "end": 17.508
+    },
+    {
+     "word": "donc",
+     "start": 17.709,
+     "end": 17.921
+    },
+    {
+     "word": "il",
+     "start": 17.932,
+     "end": 18.022
+    },
+    {
+     "word": "va",
+     "start": 18.033,
+     "end": 18.133
+    },
+    {
+     "word": "bien",
+     "start": 18.144,
+     "end": 18.423
+    }
+   ]
+  },
+  {
+   "text": "Ce masque demande une énergie énorme.",
+   "start": 18.763,
+   "end": 20.731,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 18.803,
+     "end": 19.003
+    },
+    {
+     "word": "masque",
+     "start": 19.015,
+     "end": 19.305
+    },
+    {
+     "word": "demande",
+     "start": 19.316,
+     "end": 19.651
+    },
+    {
+     "word": "une",
+     "start": 19.662,
+     "end": 19.774
+    },
+    {
+     "word": "énergie",
+     "start": 19.785,
+     "end": 20.131
+    },
+    {
+     "word": "énorme",
+     "start": 20.142,
+     "end": 20.611
+    }
+   ]
+  },
+  {
+   "text": "Demander deux fois « et vraiment, ça va ? », ça peut tout changer.",
+   "start": 20.951,
+   "end": 24.347,
+   "words": [
+    {
+     "word": "Demander",
+     "start": 20.991,
+     "end": 21.471
+    },
+    {
+     "word": "deux",
+     "start": 21.482,
+     "end": 21.616
+    },
+    {
+     "word": "fois",
+     "start": 21.627,
+     "end": 21.939
+    },
+    {
+     "word": "et",
+     "start": 22.14,
+     "end": 22.185
+    },
+    {
+     "word": "vraiment",
+     "start": 22.196,
+     "end": 22.587
+    },
+    {
+     "word": "ça",
+     "start": 22.832,
+     "end": 22.977
+    },
+    {
+     "word": "va",
+     "start": 22.988,
+     "end": 23.212
+    },
+    {
+     "word": "ça",
+     "start": 23.357,
+     "end": 23.502
+    },
+    {
+     "word": "peut",
+     "start": 23.513,
+     "end": 23.636
+    },
+    {
+     "word": "tout",
+     "start": 23.647,
+     "end": 23.77
+    },
+    {
+     "word": "changer",
+     "start": 23.781,
+     "end": 24.227
+    }
+   ]
+  },
+  {
+   "text": "Et si c'est toi, en parler à un médecin, c'est déjà enlever un peu le masque.",
+   "start": 24.567,
+   "end": 28.175,
+   "words": [
+    {
+     "word": "Et",
+     "start": 24.607,
+     "end": 24.752
+    },
+    {
+     "word": "si",
+     "start": 24.763,
+     "end": 24.908
+    },
+    {
+     "word": "c'est",
+     "start": 24.919,
+     "end": 25.053
+    },
+    {
+     "word": "toi",
+     "start": 25.064,
+     "end": 25.332
+    },
+    {
+     "word": "en",
+     "start": 25.5,
+     "end": 25.566
+    },
+    {
+     "word": "parler",
+     "start": 25.578,
+     "end": 25.89
+    },
+    {
+     "word": "à",
+     "start": 25.901,
+     "end": 25.991
+    },
+    {
+     "word": "un",
+     "start": 26.002,
+     "end": 26.058
+    },
+    {
+     "word": "médecin",
+     "start": 26.069,
+     "end": 26.47
+    },
+    {
+     "word": "c'est",
+     "start": 26.683,
+     "end": 26.839
+    },
+    {
+     "word": "déjà",
+     "start": 26.85,
+     "end": 27.084
+    },
+    {
+     "word": "enlever",
+     "start": 27.095,
+     "end": 27.341
+    },
+    {
+     "word": "un",
+     "start": 27.352,
+     "end": 27.43
+    },
+    {
+     "word": "peu",
+     "start": 27.441,
+     "end": 27.542
+    },
+    {
+     "word": "le",
+     "start": 27.553,
+     "end": 27.631
+    },
+    {
+     "word": "masque",
+     "start": 27.642,
+     "end": 28.055
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu connais quelqu'un qui sourit tout le temps ?",
+   "start": 28.395,
+   "end": 30.776,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 28.435,
+     "end": 28.848
+    },
+    {
+     "word": "tu",
+     "start": 29.082,
+     "end": 29.194
+    },
+    {
+     "word": "connais",
+     "start": 29.205,
+     "end": 29.45
+    },
+    {
+     "word": "quelqu'un",
+     "start": 29.461,
+     "end": 29.83
+    },
+    {
+     "word": "qui",
+     "start": 29.841,
+     "end": 29.964
+    },
+    {
+     "word": "sourit",
+     "start": 29.975,
+     "end": 30.209
+    },
+    {
+     "word": "tout",
+     "start": 30.22,
+     "end": 30.332
+    },
+    {
+     "word": "le",
+     "start": 30.343,
+     "end": 30.421
+    },
+    {
+     "word": "temps",
+     "start": 30.432,
+     "end": 30.656
+    }
+   ]
+  }
+ ]
+}

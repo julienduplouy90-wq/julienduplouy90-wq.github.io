@@ -1,0 +1,652 @@
+{
+ "duration": 34.114,
+ "sentences": [
+  {
+   "text": "« Je suis un peu bipolaire » : on l'entend souvent pour parler de sautes d'humeur.",
+   "start": 0.0,
+   "end": 3.408,
+   "words": [
+    {
+     "word": "Je",
+     "start": 0.04,
+     "end": 0.174
+    },
+    {
+     "word": "suis",
+     "start": 0.185,
+     "end": 0.342
+    },
+    {
+     "word": "un",
+     "start": 0.353,
+     "end": 0.42
+    },
+    {
+     "word": "peu",
+     "start": 0.431,
+     "end": 0.554
+    },
+    {
+     "word": "bipolaire",
+     "start": 0.565,
+     "end": 1.067
+    },
+    {
+     "word": "on",
+     "start": 1.402,
+     "end": 1.458
+    },
+    {
+     "word": "l'entend",
+     "start": 1.469,
+     "end": 1.781
+    },
+    {
+     "word": "souvent",
+     "start": 1.793,
+     "end": 2.116
+    },
+    {
+     "word": "pour",
+     "start": 2.127,
+     "end": 2.284
+    },
+    {
+     "word": "parler",
+     "start": 2.295,
+     "end": 2.551
+    },
+    {
+     "word": "de",
+     "start": 2.563,
+     "end": 2.652
+    },
+    {
+     "word": "sautes",
+     "start": 2.663,
+     "end": 2.842
+    },
+    {
+     "word": "d'humeur",
+     "start": 2.853,
+     "end": 3.288
+    }
+   ]
+  },
+  {
+   "text": "Mais le trouble bipolaire, ce n'est pas changer d'humeur dans la journée.",
+   "start": 3.628,
+   "end": 6.723,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 3.668,
+     "end": 3.857
+    },
+    {
+     "word": "le",
+     "start": 3.869,
+     "end": 3.98
+    },
+    {
+     "word": "trouble",
+     "start": 3.991,
+     "end": 4.281
+    },
+    {
+     "word": "bipolaire",
+     "start": 4.293,
+     "end": 4.795
+    },
+    {
+     "word": "ce",
+     "start": 5.04,
+     "end": 5.13
+    },
+    {
+     "word": "n'est",
+     "start": 5.141,
+     "end": 5.241
+    },
+    {
+     "word": "pas",
+     "start": 5.252,
+     "end": 5.375
+    },
+    {
+     "word": "changer",
+     "start": 5.386,
+     "end": 5.677
+    },
+    {
+     "word": "d'humeur",
+     "start": 5.688,
+     "end": 5.989
+    },
+    {
+     "word": "dans",
+     "start": 6.0,
+     "end": 6.101
+    },
+    {
+     "word": "la",
+     "start": 6.112,
+     "end": 6.19
+    },
+    {
+     "word": "journée",
+     "start": 6.201,
+     "end": 6.603
+    }
+   ]
+  },
+  {
+   "text": "Ce sont de vrais épisodes : la dépression d'un côté, l'excitation de l'autre.",
+   "start": 6.943,
+   "end": 10.942,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 6.983,
+     "end": 7.195
+    },
+    {
+     "word": "sont",
+     "start": 7.206,
+     "end": 7.362
+    },
+    {
+     "word": "de",
+     "start": 7.373,
+     "end": 7.485
+    },
+    {
+     "word": "vrais",
+     "start": 7.496,
+     "end": 7.652
+    },
+    {
+     "word": "épisodes",
+     "start": 7.663,
+     "end": 8.233
+    },
+    {
+     "word": "la",
+     "start": 8.467,
+     "end": 8.579
+    },
+    {
+     "word": "dépression",
+     "start": 8.59,
+     "end": 9.036
+    },
+    {
+     "word": "d'un",
+     "start": 9.047,
+     "end": 9.159
+    },
+    {
+     "word": "côté",
+     "start": 9.17,
+     "end": 9.527
+    },
+    {
+     "word": "l'excitation",
+     "start": 9.795,
+     "end": 10.309
+    },
+    {
+     "word": "de",
+     "start": 10.32,
+     "end": 10.409
+    },
+    {
+     "word": "l'autre",
+     "start": 10.42,
+     "end": 10.822
+    }
+   ]
+  },
+  {
+   "text": "Ils durent des jours, des semaines, parfois plus.",
+   "start": 11.162,
+   "end": 13.866,
+   "words": [
+    {
+     "word": "Ils",
+     "start": 11.202,
+     "end": 11.391
+    },
+    {
+     "word": "durent",
+     "start": 11.403,
+     "end": 11.57
+    },
+    {
+     "word": "des",
+     "start": 11.581,
+     "end": 11.704
+    },
+    {
+     "word": "jours",
+     "start": 11.715,
+     "end": 12.028
+    },
+    {
+     "word": "des",
+     "start": 12.228,
+     "end": 12.351
+    },
+    {
+     "word": "semaines",
+     "start": 12.362,
+     "end": 12.82
+    },
+    {
+     "word": "parfois",
+     "start": 12.998,
+     "end": 13.311
+    },
+    {
+     "word": "plus",
+     "start": 13.322,
+     "end": 13.746
+    }
+   ]
+  },
+  {
+   "text": "Entre deux épisodes, on peut aller tout à fait bien.",
+   "start": 14.086,
+   "end": 16.422,
+   "words": [
+    {
+     "word": "Entre",
+     "start": 14.126,
+     "end": 14.36
+    },
+    {
+     "word": "deux",
+     "start": 14.371,
+     "end": 14.483
+    },
+    {
+     "word": "épisodes",
+     "start": 14.494,
+     "end": 15.007
+    },
+    {
+     "word": "on",
+     "start": 15.275,
+     "end": 15.32
+    },
+    {
+     "word": "peut",
+     "start": 15.331,
+     "end": 15.443
+    },
+    {
+     "word": "aller",
+     "start": 15.454,
+     "end": 15.655
+    },
+    {
+     "word": "tout",
+     "start": 15.666,
+     "end": 15.766
+    },
+    {
+     "word": "à",
+     "start": 15.777,
+     "end": 15.878
+    },
+    {
+     "word": "fait",
+     "start": 15.889,
+     "end": 16.012
+    },
+    {
+     "word": "bien",
+     "start": 16.023,
+     "end": 16.302
+    }
+   ]
+  },
+  {
+   "text": "Ça touche environ une à deux personnes sur cent.",
+   "start": 16.642,
+   "end": 18.755,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 16.682,
+     "end": 16.849
+    },
+    {
+     "word": "touche",
+     "start": 16.86,
+     "end": 17.106
+    },
+    {
+     "word": "environ",
+     "start": 17.117,
+     "end": 17.485
+    },
+    {
+     "word": "une",
+     "start": 17.496,
+     "end": 17.641
+    },
+    {
+     "word": "à",
+     "start": 17.653,
+     "end": 17.72
+    },
+    {
+     "word": "deux",
+     "start": 17.731,
+     "end": 17.853
+    },
+    {
+     "word": "personnes",
+     "start": 17.865,
+     "end": 18.233
+    },
+    {
+     "word": "sur",
+     "start": 18.244,
+     "end": 18.412
+    },
+    {
+     "word": "cent",
+     "start": 18.423,
+     "end": 18.635
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : utiliser le mot à la légère, ça rend la maladie invisible.",
+   "start": 18.975,
+   "end": 23.007,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 19.015,
+     "end": 19.204
+    },
+    {
+     "word": "le",
+     "start": 19.216,
+     "end": 19.327
+    },
+    {
+     "word": "piège",
+     "start": 19.338,
+     "end": 19.729
+    },
+    {
+     "word": "utiliser",
+     "start": 19.941,
+     "end": 20.376
+    },
+    {
+     "word": "le",
+     "start": 20.387,
+     "end": 20.51
+    },
+    {
+     "word": "mot",
+     "start": 20.521,
+     "end": 20.678
+    },
+    {
+     "word": "à",
+     "start": 20.689,
+     "end": 20.722
+    },
+    {
+     "word": "la",
+     "start": 20.733,
+     "end": 20.823
+    },
+    {
+     "word": "légère",
+     "start": 20.834,
+     "end": 21.291
+    },
+    {
+     "word": "ça",
+     "start": 21.559,
+     "end": 21.704
+    },
+    {
+     "word": "rend",
+     "start": 21.716,
+     "end": 21.838
+    },
+    {
+     "word": "la",
+     "start": 21.849,
+     "end": 21.939
+    },
+    {
+     "word": "maladie",
+     "start": 21.95,
+     "end": 22.285
+    },
+    {
+     "word": "invisible",
+     "start": 22.296,
+     "end": 22.887
+    }
+   ]
+  },
+  {
+   "text": "Et ça peut empêcher quelqu'un d'oser en parler.",
+   "start": 23.227,
+   "end": 25.296,
+   "words": [
+    {
+     "word": "Et",
+     "start": 23.267,
+     "end": 23.323
+    },
+    {
+     "word": "ça",
+     "start": 23.334,
+     "end": 23.468
+    },
+    {
+     "word": "peut",
+     "start": 23.479,
+     "end": 23.591
+    },
+    {
+     "word": "empêcher",
+     "start": 23.602,
+     "end": 24.015
+    },
+    {
+     "word": "quelqu'un",
+     "start": 24.026,
+     "end": 24.372
+    },
+    {
+     "word": "d'oser",
+     "start": 24.383,
+     "end": 24.651
+    },
+    {
+     "word": "en",
+     "start": 24.662,
+     "end": 24.729
+    },
+    {
+     "word": "parler",
+     "start": 24.741,
+     "end": 25.176
+    }
+   ]
+  },
+  {
+   "text": "C'est une maladie, pas un trait de caractère.",
+   "start": 25.516,
+   "end": 27.885,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 25.556,
+     "end": 25.723
+    },
+    {
+     "word": "une",
+     "start": 25.734,
+     "end": 25.935
+    },
+    {
+     "word": "maladie",
+     "start": 25.946,
+     "end": 26.393
+    },
+    {
+     "word": "pas",
+     "start": 26.683,
+     "end": 26.783
+    },
+    {
+     "word": "un",
+     "start": 26.794,
+     "end": 26.906
+    },
+    {
+     "word": "trait",
+     "start": 26.917,
+     "end": 27.074
+    },
+    {
+     "word": "de",
+     "start": 27.085,
+     "end": 27.174
+    },
+    {
+     "word": "caractère",
+     "start": 27.185,
+     "end": 27.765
+    }
+   ]
+  },
+  {
+   "text": "Avec un traitement et un suivi, on peut vivre une vie stable.",
+   "start": 28.105,
+   "end": 31.156,
+   "words": [
+    {
+     "word": "Avec",
+     "start": 28.145,
+     "end": 28.391
+    },
+    {
+     "word": "un",
+     "start": 28.402,
+     "end": 28.469
+    },
+    {
+     "word": "traitement",
+     "start": 28.48,
+     "end": 28.938
+    },
+    {
+     "word": "et",
+     "start": 28.949,
+     "end": 29.027
+    },
+    {
+     "word": "un",
+     "start": 29.038,
+     "end": 29.094
+    },
+    {
+     "word": "suivi",
+     "start": 29.105,
+     "end": 29.496
+    },
+    {
+     "word": "on",
+     "start": 29.831,
+     "end": 29.875
+    },
+    {
+     "word": "peut",
+     "start": 29.886,
+     "end": 30.02
+    },
+    {
+     "word": "vivre",
+     "start": 30.032,
+     "end": 30.277
+    },
+    {
+     "word": "une",
+     "start": 30.288,
+     "end": 30.366
+    },
+    {
+     "word": "vie",
+     "start": 30.377,
+     "end": 30.5
+    },
+    {
+     "word": "stable",
+     "start": 30.511,
+     "end": 31.036
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu l'avais déjà dit, « je suis bipolaire » ?",
+   "start": 31.376,
+   "end": 34.114,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 31.416,
+     "end": 31.851
+    },
+    {
+     "word": "tu",
+     "start": 32.096,
+     "end": 32.197
+    },
+    {
+     "word": "l'avais",
+     "start": 32.208,
+     "end": 32.442
+    },
+    {
+     "word": "déjà",
+     "start": 32.454,
+     "end": 32.688
+    },
+    {
+     "word": "dit",
+     "start": 32.699,
+     "end": 32.878
+    },
+    {
+     "word": "je",
+     "start": 33.146,
+     "end": 33.235
+    },
+    {
+     "word": "suis",
+     "start": 33.246,
+     "end": 33.391
+    },
+    {
+     "word": "bipolaire",
+     "start": 33.402,
+     "end": 33.994
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+Voilà la différence que tout le monde devrait connaître.
+Le baby blues arrive dans les premiers jours. Et il passe, en général, en moins de deux semaines.
+La dépression post-partum, elle, s'installe. Elle dure plus de deux semaines, elle s'aggrave, ou elle arrive plus tard.
+Parfois des semaines ou des mois après la naissance. Parfois même pendant la grossesse. | 0.3
+Deux semaines. C'est le chiffre à retenir. | 0.4
+Et Clara, à ce moment-là, en est à cinq. | 0.6
+Ce jour-là, il se passe quelque chose que tous les parents attendent.
+Noé lui fait son premier vrai sourire. | 0.5
+Et Clara… ne ressent rien. | 1.2
+Ni joie. Ni émotion. Juste un grand vide. Et derrière, une vague de culpabilité. | 0.3
+[clara] Qu'est-ce qui ne va pas chez moi ? | 0.6
+C'est l'un des signes les plus fréquents, et le plus caché : ne plus ressentir de plaisir, même pour ce qu'on aime. | 0.3
+Il y en a d'autres. On les a déjà vus chez Clara, sans les nommer.
+Être épuisée, mais ne pas dormir, même quand le bébé dort.
+Une anxiété qui ne lâche pas. Vérifier, revérifier.
+Une culpabilité énorme : « je suis une mauvaise mère ».
+Pleurer souvent, ou ne plus pleurer du tout. S'isoler. Ne plus avoir envie de rien. | 0.3
+Ce ne sont pas des preuves qu'on aime mal son enfant. Ce sont des symptômes. | 0.5
+Mais pourquoi maintenant ? Pourquoi, alors que tout devait être beau ?
+Parce qu'après un accouchement, le corps et le cerveau encaissent trois chocs en même temps.
+Un : les hormones de la grossesse chutent en quelques jours.
+Deux : le manque de sommeil, nuit après nuit. Et le sommeil, c'est l'atelier qui répare l'humeur.
+Trois : la pression. Être une mère parfaite, tout de suite. Et heureuse. | 0.4
+Ce n'est la faute de personne. Et ça peut arriver à n'importe qui, même avec un bébé désiré, un couple solide, une vie qui va bien. | 0.4
+En France, près d'une mère sur six a des symptômes de dépression deux mois après la naissance. Et à un an, plus d'une sur dix en a encore.
+Les pères ne sont pas épargnés : près d'un sur dix. | 0.5
+Dans les cas les plus lourds, des idées noires peuvent venir. Si c'est ton cas, ou celui d'un proche, le trente-et-un quatorze répond, jour et nuit. C'est gratuit, et ce n'est pas réservé aux urgences. | 0.6
+Clara n'en est pas là. Mais elle ne dit plus rien à personne. Pas même à Malik.
+[malik] Ça a été, aujourd'hui ?
+[clara] Oui. Ça va. | 0.5
+Et c'est là que la phrase de trop va arriver. | 0.4

@@ -1,0 +1,391 @@
+{
+ "duration": 23.273,
+ "sentences": [
+  {
+   "text": "Tu crois le rassurer. Tu minimises ce qu'il vit.",
+   "start": 0.0,
+   "end": 3.346,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 0.04,
+     "end": 0.174
+    },
+    {
+     "word": "crois",
+     "start": 0.185,
+     "end": 0.397
+    },
+    {
+     "word": "le",
+     "start": 0.408,
+     "end": 0.497
+    },
+    {
+     "word": "rassurer",
+     "start": 0.508,
+     "end": 1.055
+    },
+    {
+     "word": "Tu",
+     "start": 1.831,
+     "end": 1.987
+    },
+    {
+     "word": "minimises",
+     "start": 1.999,
+     "end": 2.534
+    },
+    {
+     "word": "ce",
+     "start": 2.545,
+     "end": 2.691
+    },
+    {
+     "word": "qu'il",
+     "start": 2.702,
+     "end": 2.903
+    },
+    {
+     "word": "vit",
+     "start": 2.914,
+     "end": 3.226
+    }
+   ]
+  },
+  {
+   "text": "« Ça va passer », ça minimise une vraie maladie.",
+   "start": 3.466,
+   "end": 5.992,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 3.506,
+     "end": 3.662
+    },
+    {
+     "word": "va",
+     "start": 3.673,
+     "end": 3.785
+    },
+    {
+     "word": "passer",
+     "start": 3.796,
+     "end": 4.198
+    },
+    {
+     "word": "ça",
+     "start": 4.443,
+     "end": 4.611
+    },
+    {
+     "word": "minimise",
+     "start": 4.622,
+     "end": 5.102
+    },
+    {
+     "word": "une",
+     "start": 5.113,
+     "end": 5.202
+    },
+    {
+     "word": "vraie",
+     "start": 5.213,
+     "end": 5.358
+    },
+    {
+     "word": "maladie",
+     "start": 5.369,
+     "end": 5.872
+    }
+   ]
+  },
+  {
+   "text": "Deuxième phrase à éviter : « Bouge-toi, secoue-toi. »",
+   "start": 6.112,
+   "end": 8.828,
+   "words": [
+    {
+     "word": "Deuxième",
+     "start": 6.152,
+     "end": 6.487
+    },
+    {
+     "word": "phrase",
+     "start": 6.498,
+     "end": 6.822
+    },
+    {
+     "word": "à",
+     "start": 6.833,
+     "end": 6.9
+    },
+    {
+     "word": "éviter",
+     "start": 6.911,
+     "end": 7.369
+    },
+    {
+     "word": "Bouge-toi",
+     "start": 7.547,
+     "end": 8.005
+    },
+    {
+     "word": "secoue-toi",
+     "start": 8.172,
+     "end": 8.708
+    }
+   ]
+  },
+  {
+   "text": "La dépression n'est pas un manque de volonté.",
+   "start": 8.948,
+   "end": 11.195,
+   "words": [
+    {
+     "word": "La",
+     "start": 8.988,
+     "end": 9.144
+    },
+    {
+     "word": "dépression",
+     "start": 9.155,
+     "end": 9.713
+    },
+    {
+     "word": "n'est",
+     "start": 9.724,
+     "end": 9.836
+    },
+    {
+     "word": "pas",
+     "start": 9.847,
+     "end": 9.981
+    },
+    {
+     "word": "un",
+     "start": 9.992,
+     "end": 10.126
+    },
+    {
+     "word": "manque",
+     "start": 10.137,
+     "end": 10.394
+    },
+    {
+     "word": "de",
+     "start": 10.405,
+     "end": 10.505
+    },
+    {
+     "word": "volonté",
+     "start": 10.517,
+     "end": 11.075
+    }
+   ]
+  },
+  {
+   "text": "Troisième : « Arrête donc tes médicaments. » Ça, c'est avec son médecin.",
+   "start": 11.315,
+   "end": 15.666,
+   "words": [
+    {
+     "word": "Troisième",
+     "start": 11.355,
+     "end": 11.913
+    },
+    {
+     "word": "Arrête",
+     "start": 12.058,
+     "end": 12.314
+    },
+    {
+     "word": "donc",
+     "start": 12.326,
+     "end": 12.582
+    },
+    {
+     "word": "tes",
+     "start": 12.593,
+     "end": 12.716
+    },
+    {
+     "word": "médicaments",
+     "start": 12.727,
+     "end": 13.297
+    },
+    {
+     "word": "Ça",
+     "start": 14.061,
+     "end": 14.351
+    },
+    {
+     "word": "c'est",
+     "start": 14.519,
+     "end": 14.653
+    },
+    {
+     "word": "avec",
+     "start": 14.664,
+     "end": 14.943
+    },
+    {
+     "word": "son",
+     "start": 14.954,
+     "end": 15.088
+    },
+    {
+     "word": "médecin",
+     "start": 15.099,
+     "end": 15.546
+    }
+   ]
+  },
+  {
+   "text": "Dis plutôt : « Je suis là. Qu'est-ce qui t'aiderait aujourd'hui ? »",
+   "start": 15.786,
+   "end": 19.231,
+   "words": [
+    {
+     "word": "Dis",
+     "start": 15.826,
+     "end": 16.005
+    },
+    {
+     "word": "plutôt",
+     "start": 16.016,
+     "end": 16.407
+    },
+    {
+     "word": "Je",
+     "start": 16.608,
+     "end": 16.708
+    },
+    {
+     "word": "suis",
+     "start": 16.719,
+     "end": 16.875
+    },
+    {
+     "word": "là",
+     "start": 16.887,
+     "end": 17.087
+    },
+    {
+     "word": "Qu'est-ce",
+     "start": 17.85,
+     "end": 18.062
+    },
+    {
+     "word": "qui",
+     "start": 18.073,
+     "end": 18.195
+    },
+    {
+     "word": "t'aiderait",
+     "start": 18.207,
+     "end": 18.53
+    },
+    {
+     "word": "aujourd'hui",
+     "start": 18.541,
+     "end": 19.111
+    }
+   ]
+  },
+  {
+   "text": "Envoie ça à quelqu'un qui veut bien faire.",
+   "start": 19.351,
+   "end": 21.319,
+   "words": [
+    {
+     "word": "Envoie",
+     "start": 19.391,
+     "end": 19.681
+    },
+    {
+     "word": "ça",
+     "start": 19.693,
+     "end": 19.838
+    },
+    {
+     "word": "à",
+     "start": 19.849,
+     "end": 19.916
+    },
+    {
+     "word": "quelqu'un",
+     "start": 19.927,
+     "end": 20.295
+    },
+    {
+     "word": "qui",
+     "start": 20.306,
+     "end": 20.44
+    },
+    {
+     "word": "veut",
+     "start": 20.452,
+     "end": 20.552
+    },
+    {
+     "word": "bien",
+     "start": 20.563,
+     "end": 20.742
+    },
+    {
+     "word": "faire",
+     "start": 20.753,
+     "end": 21.199
+    }
+   ]
+  },
+  {
+   "text": "Et la prochaine fois que tu veux aider :",
+   "start": 21.439,
+   "end": 23.273,
+   "words": [
+    {
+     "word": "Et",
+     "start": 21.479,
+     "end": 21.568
+    },
+    {
+     "word": "la",
+     "start": 21.579,
+     "end": 21.68
+    },
+    {
+     "word": "prochaine",
+     "start": 21.691,
+     "end": 22.092
+    },
+    {
+     "word": "fois",
+     "start": 22.104,
+     "end": 22.316
+    },
+    {
+     "word": "que",
+     "start": 22.327,
+     "end": 22.461
+    },
+    {
+     "word": "tu",
+     "start": 22.472,
+     "end": 22.606
+    },
+    {
+     "word": "veux",
+     "start": 22.617,
+     "end": 22.74
+    },
+    {
+     "word": "aider",
+     "start": 22.751,
+     "end": 23.153
+    }
+   ]
+  }
+ ]
+}

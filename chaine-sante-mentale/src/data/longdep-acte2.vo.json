@@ -1,0 +1,2150 @@
+{
+ "duration": 144.085,
+ "sentences": [
+  {
+   "text": "« Je suis juste fatigué. » Le problème de cette phrase, c'est qu'elle ferme la porte.",
+   "start": 0.0,
+   "end": 4.798,
+   "words": [
+    {
+     "word": "Je",
+     "start": 0.04,
+     "end": 0.196
+    },
+    {
+     "word": "suis",
+     "start": 0.208,
+     "end": 0.389
+    },
+    {
+     "word": "juste",
+     "start": 0.401,
+     "end": 0.677
+    },
+    {
+     "word": "fatigué",
+     "start": 0.689,
+     "end": 1.242
+    },
+    {
+     "word": "Le",
+     "start": 2.081,
+     "end": 2.238
+    },
+    {
+     "word": "problème",
+     "start": 2.25,
+     "end": 2.61
+    },
+    {
+     "word": "de",
+     "start": 2.622,
+     "end": 2.706
+    },
+    {
+     "word": "cette",
+     "start": 2.718,
+     "end": 2.911
+    },
+    {
+     "word": "phrase",
+     "start": 2.923,
+     "end": 3.331
+    },
+    {
+     "word": "c'est",
+     "start": 3.548,
+     "end": 3.668
+    },
+    {
+     "word": "qu'elle",
+     "start": 3.68,
+     "end": 3.848
+    },
+    {
+     "word": "ferme",
+     "start": 3.86,
+     "end": 4.089
+    },
+    {
+     "word": "la",
+     "start": 4.101,
+     "end": 4.197
+    },
+    {
+     "word": "porte",
+     "start": 4.209,
+     "end": 4.678
+    }
+   ]
+  },
+  {
+   "text": "Sa sœur n'insiste pas. Et Plume finit par y croire.",
+   "start": 5.148,
+   "end": 8.72,
+   "words": [
+    {
+     "word": "Sa",
+     "start": 5.188,
+     "end": 5.416
+    },
+    {
+     "word": "sœur",
+     "start": 5.428,
+     "end": 5.633
+    },
+    {
+     "word": "n'insiste",
+     "start": 5.645,
+     "end": 6.126
+    },
+    {
+     "word": "pas.",
+     "start": 6.138,
+     "end": 6.366
+    },
+    {
+     "word": "Et",
+     "start": 7.193,
+     "end": 7.29
+    },
+    {
+     "word": "Plume",
+     "start": 7.302,
+     "end": 7.566
+    },
+    {
+     "word": "finit",
+     "start": 7.578,
+     "end": 7.842
+    },
+    {
+     "word": "par",
+     "start": 7.854,
+     "end": 8.023
+    },
+    {
+     "word": "y",
+     "start": 8.035,
+     "end": 8.083
+    },
+    {
+     "word": "croire",
+     "start": 8.095,
+     "end": 8.6
+    }
+   ]
+  },
+  {
+   "text": "En juillet, le brouillard arrive.",
+   "start": 9.22,
+   "end": 11.207,
+   "words": [
+    {
+     "word": "En",
+     "start": 9.26,
+     "end": 9.38
+    },
+    {
+     "word": "juillet",
+     "start": 9.392,
+     "end": 9.825
+    },
+    {
+     "word": "le",
+     "start": 10.113,
+     "end": 10.222
+    },
+    {
+     "word": "brouillard",
+     "start": 10.234,
+     "end": 10.582
+    },
+    {
+     "word": "arrive",
+     "start": 10.594,
+     "end": 11.087
+    }
+   ]
+  },
+  {
+   "text": "Il relit trois fois le même mail. Au supermarché, il reste dix minutes devant les pâtes, sans réussir à choisir.",
+   "start": 11.557,
+   "end": 18.193,
+   "words": [
+    {
+     "word": "Il",
+     "start": 11.597,
+     "end": 11.765
+    },
+    {
+     "word": "relit",
+     "start": 11.777,
+     "end": 12.03
+    },
+    {
+     "word": "trois",
+     "start": 12.042,
+     "end": 12.27
+    },
+    {
+     "word": "fois",
+     "start": 12.282,
+     "end": 12.45
+    },
+    {
+     "word": "le",
+     "start": 12.462,
+     "end": 12.559
+    },
+    {
+     "word": "même",
+     "start": 12.571,
+     "end": 12.775
+    },
+    {
+     "word": "mail",
+     "start": 12.787,
+     "end": 13.172
+    },
+    {
+     "word": "Au",
+     "start": 13.999,
+     "end": 14.083
+    },
+    {
+     "word": "supermarché",
+     "start": 14.095,
+     "end": 14.84
+    },
+    {
+     "word": "il",
+     "start": 14.997,
+     "end": 15.105
+    },
+    {
+     "word": "reste",
+     "start": 15.117,
+     "end": 15.441
+    },
+    {
+     "word": "dix",
+     "start": 15.453,
+     "end": 15.622
+    },
+    {
+     "word": "minutes",
+     "start": 15.634,
+     "end": 15.958
+    },
+    {
+     "word": "devant",
+     "start": 15.97,
+     "end": 16.174
+    },
+    {
+     "word": "les",
+     "start": 16.187,
+     "end": 16.295
+    },
+    {
+     "word": "pâtes",
+     "start": 16.307,
+     "end": 16.619
+    },
+    {
+     "word": "sans",
+     "start": 16.811,
+     "end": 16.992
+    },
+    {
+     "word": "réussir",
+     "start": 17.004,
+     "end": 17.412
+    },
+    {
+     "word": "à",
+     "start": 17.425,
+     "end": 17.461
+    },
+    {
+     "word": "choisir",
+     "start": 17.473,
+     "end": 18.073
+    }
+   ]
+  },
+  {
+   "text": "Il se dit qu'il devient bête. C'est faux : la dépression touche aussi la concentration, la mémoire et les décisions.",
+   "start": 18.543,
+   "end": 25.288,
+   "words": [
+    {
+     "word": "Il",
+     "start": 18.583,
+     "end": 18.763
+    },
+    {
+     "word": "se",
+     "start": 18.775,
+     "end": 18.932
+    },
+    {
+     "word": "dit",
+     "start": 18.944,
+     "end": 19.124
+    },
+    {
+     "word": "qu'il",
+     "start": 19.136,
+     "end": 19.316
+    },
+    {
+     "word": "devient",
+     "start": 19.328,
+     "end": 19.641
+    },
+    {
+     "word": "bête",
+     "start": 19.653,
+     "end": 20.085
+    },
+    {
+     "word": "C'est",
+     "start": 20.925,
+     "end": 21.141
+    },
+    {
+     "word": "faux",
+     "start": 21.153,
+     "end": 21.382
+    },
+    {
+     "word": "la",
+     "start": 21.622,
+     "end": 21.73
+    },
+    {
+     "word": "dépression",
+     "start": 21.742,
+     "end": 22.259
+    },
+    {
+     "word": "touche",
+     "start": 22.271,
+     "end": 22.499
+    },
+    {
+     "word": "aussi",
+     "start": 22.511,
+     "end": 22.704
+    },
+    {
+     "word": "la",
+     "start": 22.716,
+     "end": 22.8
+    },
+    {
+     "word": "concentration",
+     "start": 22.812,
+     "end": 23.557
+    },
+    {
+     "word": "la",
+     "start": 23.906,
+     "end": 23.99
+    },
+    {
+     "word": "mémoire",
+     "start": 24.002,
+     "end": 24.41
+    },
+    {
+     "word": "et",
+     "start": 24.423,
+     "end": 24.447
+    },
+    {
+     "word": "les",
+     "start": 24.459,
+     "end": 24.555
+    },
+    {
+     "word": "décisions",
+     "start": 24.567,
+     "end": 25.168
+    }
+   ]
+  },
+  {
+   "text": "En août, ses amis partent à la mer. Plume répond : « Pas cette fois. »",
+   "start": 25.638,
+   "end": 29.332,
+   "words": [
+    {
+     "word": "En",
+     "start": 25.678,
+     "end": 25.846
+    },
+    {
+     "word": "août",
+     "start": 25.858,
+     "end": 26.111
+    },
+    {
+     "word": "ses",
+     "start": 26.363,
+     "end": 26.543
+    },
+    {
+     "word": "amis",
+     "start": 26.556,
+     "end": 26.868
+    },
+    {
+     "word": "partent",
+     "start": 26.88,
+     "end": 27.144
+    },
+    {
+     "word": "à",
+     "start": 27.156,
+     "end": 27.192
+    },
+    {
+     "word": "la",
+     "start": 27.205,
+     "end": 27.313
+    },
+    {
+     "word": "mer.",
+     "start": 27.325,
+     "end": 27.589
+    },
+    {
+     "word": "Plume",
+     "start": 27.601,
+     "end": 27.83
+    },
+    {
+     "word": "répond",
+     "start": 27.842,
+     "end": 28.25
+    },
+    {
+     "word": "Pas",
+     "start": 28.551,
+     "end": 28.671
+    },
+    {
+     "word": "cette",
+     "start": 28.683,
+     "end": 28.887
+    },
+    {
+     "word": "fois",
+     "start": 28.899,
+     "end": 29.212
+    }
+   ]
+  },
+  {
+   "text": "Puis « pas cette fois » devient tous les week-ends. Et un piège se referme.",
+   "start": 29.682,
+   "end": 34.469,
+   "words": [
+    {
+     "word": "Puis",
+     "start": 29.722,
+     "end": 30.047
+    },
+    {
+     "word": "pas",
+     "start": 30.287,
+     "end": 30.407
+    },
+    {
+     "word": "cette",
+     "start": 30.419,
+     "end": 30.636
+    },
+    {
+     "word": "fois",
+     "start": 30.648,
+     "end": 30.948
+    },
+    {
+     "word": "devient",
+     "start": 31.152,
+     "end": 31.501
+    },
+    {
+     "word": "tous",
+     "start": 31.513,
+     "end": 31.645
+    },
+    {
+     "word": "les",
+     "start": 31.657,
+     "end": 31.729
+    },
+    {
+     "word": "week-ends",
+     "start": 31.741,
+     "end": 32.33
+    },
+    {
+     "word": "Et",
+     "start": 33.159,
+     "end": 33.231
+    },
+    {
+     "word": "un",
+     "start": 33.243,
+     "end": 33.327
+    },
+    {
+     "word": "piège",
+     "start": 33.339,
+     "end": 33.651
+    },
+    {
+     "word": "se",
+     "start": 33.663,
+     "end": 33.772
+    },
+    {
+     "word": "referme",
+     "start": 33.784,
+     "end": 34.349
+    }
+   ]
+  },
+  {
+   "text": "Moins il voit de monde, moins il vit de bons moments. Moins il vit de bons moments, moins il a d'énergie. Et moins il a d'énergie, moins il voit de monde.",
+   "start": 34.819,
+   "end": 43.955,
+   "words": [
+    {
+     "word": "Moins",
+     "start": 34.859,
+     "end": 35.123
+    },
+    {
+     "word": "il",
+     "start": 35.135,
+     "end": 35.244
+    },
+    {
+     "word": "voit",
+     "start": 35.256,
+     "end": 35.424
+    },
+    {
+     "word": "de",
+     "start": 35.436,
+     "end": 35.544
+    },
+    {
+     "word": "monde",
+     "start": 35.556,
+     "end": 35.869
+    },
+    {
+     "word": "moins",
+     "start": 36.181,
+     "end": 36.361
+    },
+    {
+     "word": "il",
+     "start": 36.374,
+     "end": 36.482
+    },
+    {
+     "word": "vit",
+     "start": 36.494,
+     "end": 36.638
+    },
+    {
+     "word": "de",
+     "start": 36.65,
+     "end": 36.758
+    },
+    {
+     "word": "bons",
+     "start": 36.77,
+     "end": 36.914
+    },
+    {
+     "word": "moments",
+     "start": 36.926,
+     "end": 37.311
+    },
+    {
+     "word": "Moins",
+     "start": 38.138,
+     "end": 38.391
+    },
+    {
+     "word": "il",
+     "start": 38.403,
+     "end": 38.511
+    },
+    {
+     "word": "vit",
+     "start": 38.523,
+     "end": 38.667
+    },
+    {
+     "word": "de",
+     "start": 38.679,
+     "end": 38.799
+    },
+    {
+     "word": "bons",
+     "start": 38.812,
+     "end": 38.944
+    },
+    {
+     "word": "moments",
+     "start": 38.956,
+     "end": 39.292
+    },
+    {
+     "word": "moins",
+     "start": 39.629,
+     "end": 39.797
+    },
+    {
+     "word": "il",
+     "start": 39.809,
+     "end": 39.905
+    },
+    {
+     "word": "a",
+     "start": 39.917,
+     "end": 39.965
+    },
+    {
+     "word": "d'énergie",
+     "start": 39.977,
+     "end": 40.626
+    },
+    {
+     "word": "Et",
+     "start": 41.468,
+     "end": 41.564
+    },
+    {
+     "word": "moins",
+     "start": 41.576,
+     "end": 41.78
+    },
+    {
+     "word": "il",
+     "start": 41.792,
+     "end": 41.9
+    },
+    {
+     "word": "a",
+     "start": 41.912,
+     "end": 41.961
+    },
+    {
+     "word": "d'énergie",
+     "start": 41.973,
+     "end": 42.513
+    },
+    {
+     "word": "moins",
+     "start": 42.838,
+     "end": 43.006
+    },
+    {
+     "word": "il",
+     "start": 43.018,
+     "end": 43.114
+    },
+    {
+     "word": "voit",
+     "start": 43.126,
+     "end": 43.271
+    },
+    {
+     "word": "de",
+     "start": 43.283,
+     "end": 43.379
+    },
+    {
+     "word": "monde",
+     "start": 43.391,
+     "end": 43.835
+    }
+   ]
+  },
+  {
+   "text": "De l'intérieur, on croit se reposer. En réalité, la batterie ne se recharge plus.",
+   "start": 44.455,
+   "end": 49.744,
+   "words": [
+    {
+     "word": "De",
+     "start": 44.495,
+     "end": 44.627
+    },
+    {
+     "word": "l'intérieur",
+     "start": 44.639,
+     "end": 45.312
+    },
+    {
+     "word": "on",
+     "start": 45.505,
+     "end": 45.541
+    },
+    {
+     "word": "croit",
+     "start": 45.553,
+     "end": 45.757
+    },
+    {
+     "word": "se",
+     "start": 45.769,
+     "end": 45.877
+    },
+    {
+     "word": "reposer",
+     "start": 45.889,
+     "end": 46.43
+    },
+    {
+     "word": "En",
+     "start": 47.257,
+     "end": 47.389
+    },
+    {
+     "word": "réalité",
+     "start": 47.401,
+     "end": 47.978
+    },
+    {
+     "word": "la",
+     "start": 48.254,
+     "end": 48.338
+    },
+    {
+     "word": "batterie",
+     "start": 48.35,
+     "end": 48.663
+    },
+    {
+     "word": "ne",
+     "start": 48.675,
+     "end": 48.783
+    },
+    {
+     "word": "se",
+     "start": 48.795,
+     "end": 48.915
+    },
+    {
+     "word": "recharge",
+     "start": 48.927,
+     "end": 49.324
+    },
+    {
+     "word": "plus",
+     "start": 49.336,
+     "end": 49.624
+    }
+   ]
+  },
+  {
+   "text": "En septembre, à un repas de famille, il essaie d'en parler : « J'ai pas trop le moral. »",
+   "start": 50.094,
+   "end": 54.821,
+   "words": [
+    {
+     "word": "En",
+     "start": 50.134,
+     "end": 50.302
+    },
+    {
+     "word": "septembre",
+     "start": 50.314,
+     "end": 50.903
+    },
+    {
+     "word": "à",
+     "start": 51.084,
+     "end": 51.144
+    },
+    {
+     "word": "un",
+     "start": 51.156,
+     "end": 51.24
+    },
+    {
+     "word": "repas",
+     "start": 51.252,
+     "end": 51.54
+    },
+    {
+     "word": "de",
+     "start": 51.552,
+     "end": 51.673
+    },
+    {
+     "word": "famille",
+     "start": 51.685,
+     "end": 52.129
+    },
+    {
+     "word": "il",
+     "start": 52.418,
+     "end": 52.538
+    },
+    {
+     "word": "essaie",
+     "start": 52.55,
+     "end": 52.766
+    },
+    {
+     "word": "d'en",
+     "start": 52.778,
+     "end": 52.91
+    },
+    {
+     "word": "parler",
+     "start": 52.923,
+     "end": 53.283
+    },
+    {
+     "word": "J'ai",
+     "start": 53.656,
+     "end": 53.8
+    },
+    {
+     "word": "pas",
+     "start": 53.812,
+     "end": 53.932
+    },
+    {
+     "word": "trop",
+     "start": 53.944,
+     "end": 54.088
+    },
+    {
+     "word": "le",
+     "start": 54.1,
+     "end": 54.173
+    },
+    {
+     "word": "moral",
+     "start": 54.185,
+     "end": 54.701
+    }
+   ]
+  },
+  {
+   "text": "On lui répond : « Secoue-toi ! » « Y a pire, tu sais. » « T'as tout pour être heureux. »",
+   "start": 55.171,
+   "end": 61.207,
+   "words": [
+    {
+     "word": "On",
+     "start": 55.211,
+     "end": 55.307
+    },
+    {
+     "word": "lui",
+     "start": 55.319,
+     "end": 55.463
+    },
+    {
+     "word": "répond",
+     "start": 55.475,
+     "end": 55.884
+    },
+    {
+     "word": "Secoue-toi",
+     "start": 56.076,
+     "end": 56.677
+    },
+    {
+     "word": "Y",
+     "start": 57.517,
+     "end": 57.889
+    },
+    {
+     "word": "a",
+     "start": 57.901,
+     "end": 57.974
+    },
+    {
+     "word": "pire",
+     "start": 57.986,
+     "end": 58.394
+    },
+    {
+     "word": "tu",
+     "start": 58.659,
+     "end": 58.791
+    },
+    {
+     "word": "sais",
+     "start": 58.803,
+     "end": 59.115
+    },
+    {
+     "word": "T'as",
+     "start": 59.945,
+     "end": 60.113
+    },
+    {
+     "word": "tout",
+     "start": 60.125,
+     "end": 60.293
+    },
+    {
+     "word": "pour",
+     "start": 60.305,
+     "end": 60.498
+    },
+    {
+     "word": "être",
+     "start": 60.51,
+     "end": 60.702
+    },
+    {
+     "word": "heureux",
+     "start": 60.714,
+     "end": 61.087
+    }
+   ]
+  },
+  {
+   "text": "Personne n'est méchant autour de cette table. Mais Plume, lui, entend une seule chose : « C'est ta faute. »",
+   "start": 61.557,
+   "end": 68.025,
+   "words": [
+    {
+     "word": "Personne",
+     "start": 61.597,
+     "end": 62.066
+    },
+    {
+     "word": "n'est",
+     "start": 62.078,
+     "end": 62.186
+    },
+    {
+     "word": "méchant",
+     "start": 62.198,
+     "end": 62.643
+    },
+    {
+     "word": "autour",
+     "start": 62.655,
+     "end": 62.967
+    },
+    {
+     "word": "de",
+     "start": 62.979,
+     "end": 63.075
+    },
+    {
+     "word": "cette",
+     "start": 63.087,
+     "end": 63.304
+    },
+    {
+     "word": "table",
+     "start": 63.316,
+     "end": 63.736
+    },
+    {
+     "word": "Mais",
+     "start": 64.576,
+     "end": 64.792
+    },
+    {
+     "word": "Plume",
+     "start": 64.804,
+     "end": 65.201
+    },
+    {
+     "word": "lui",
+     "start": 65.513,
+     "end": 65.766
+    },
+    {
+     "word": "entend",
+     "start": 65.982,
+     "end": 66.211
+    },
+    {
+     "word": "une",
+     "start": 66.223,
+     "end": 66.307
+    },
+    {
+     "word": "seule",
+     "start": 66.319,
+     "end": 66.511
+    },
+    {
+     "word": "chose",
+     "start": 66.523,
+     "end": 66.908
+    },
+    {
+     "word": "C'est",
+     "start": 67.124,
+     "end": 67.268
+    },
+    {
+     "word": "ta",
+     "start": 67.28,
+     "end": 67.424
+    },
+    {
+     "word": "faute",
+     "start": 67.437,
+     "end": 67.905
+    }
+   ]
+  },
+  {
+   "text": "Alors, il faut que je te montre ce qui se passe vraiment dans sa tête.",
+   "start": 69.425,
+   "end": 72.902,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 69.465,
+     "end": 69.874
+    },
+    {
+     "word": "il",
+     "start": 70.078,
+     "end": 70.186
+    },
+    {
+     "word": "faut",
+     "start": 70.198,
+     "end": 70.343
+    },
+    {
+     "word": "que",
+     "start": 70.355,
+     "end": 70.451
+    },
+    {
+     "word": "je",
+     "start": 70.463,
+     "end": 70.595
+    },
+    {
+     "word": "te",
+     "start": 70.607,
+     "end": 70.727
+    },
+    {
+     "word": "montre",
+     "start": 70.739,
+     "end": 71.052
+    },
+    {
+     "word": "ce",
+     "start": 71.064,
+     "end": 71.196
+    },
+    {
+     "word": "qui",
+     "start": 71.208,
+     "end": 71.352
+    },
+    {
+     "word": "se",
+     "start": 71.364,
+     "end": 71.496
+    },
+    {
+     "word": "passe",
+     "start": 71.508,
+     "end": 71.761
+    },
+    {
+     "word": "vraiment",
+     "start": 71.773,
+     "end": 72.097
+    },
+    {
+     "word": "dans",
+     "start": 72.109,
+     "end": 72.217
+    },
+    {
+     "word": "sa",
+     "start": 72.229,
+     "end": 72.374
+    },
+    {
+     "word": "tête",
+     "start": 72.386,
+     "end": 72.782
+    }
+   ]
+  },
+  {
+   "text": "Quand le stress dure des mois, le système d'alarme du corps se dérègle. Il peut rester allumé, même sans danger.",
+   "start": 73.252,
+   "end": 80.057,
+   "words": [
+    {
+     "word": "Quand",
+     "start": 73.292,
+     "end": 73.424
+    },
+    {
+     "word": "le",
+     "start": 73.436,
+     "end": 73.544
+    },
+    {
+     "word": "stress",
+     "start": 73.556,
+     "end": 73.869
+    },
+    {
+     "word": "dure",
+     "start": 73.881,
+     "end": 74.061
+    },
+    {
+     "word": "des",
+     "start": 74.073,
+     "end": 74.181
+    },
+    {
+     "word": "mois",
+     "start": 74.194,
+     "end": 74.434
+    },
+    {
+     "word": "le",
+     "start": 74.819,
+     "end": 74.927
+    },
+    {
+     "word": "système",
+     "start": 74.939,
+     "end": 75.335
+    },
+    {
+     "word": "d'alarme",
+     "start": 75.347,
+     "end": 75.78
+    },
+    {
+     "word": "du",
+     "start": 75.792,
+     "end": 75.9
+    },
+    {
+     "word": "corps",
+     "start": 75.912,
+     "end": 76.117
+    },
+    {
+     "word": "se",
+     "start": 76.129,
+     "end": 76.237
+    },
+    {
+     "word": "dérègle",
+     "start": 76.249,
+     "end": 76.874
+    },
+    {
+     "word": "Il",
+     "start": 77.713,
+     "end": 77.906
+    },
+    {
+     "word": "peut",
+     "start": 77.918,
+     "end": 78.05
+    },
+    {
+     "word": "rester",
+     "start": 78.062,
+     "end": 78.41
+    },
+    {
+     "word": "allumé",
+     "start": 78.422,
+     "end": 78.831
+    },
+    {
+     "word": "même",
+     "start": 79.132,
+     "end": 79.276
+    },
+    {
+     "word": "sans",
+     "start": 79.288,
+     "end": 79.444
+    },
+    {
+     "word": "danger",
+     "start": 79.456,
+     "end": 79.937
+    }
+   ]
+  },
+  {
+   "text": "Dans l'hippocampe, une zone importante pour la mémoire, les neurones s'adaptent moins bien.",
+   "start": 80.407,
+   "end": 84.966,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 80.447,
+     "end": 80.675
+    },
+    {
+     "word": "l'hippocampe",
+     "start": 80.687,
+     "end": 81.276
+    },
+    {
+     "word": "une",
+     "start": 81.601,
+     "end": 81.685
+    },
+    {
+     "word": "zone",
+     "start": 81.697,
+     "end": 81.901
+    },
+    {
+     "word": "importante",
+     "start": 81.913,
+     "end": 82.406
+    },
+    {
+     "word": "pour",
+     "start": 82.418,
+     "end": 82.55
+    },
+    {
+     "word": "la",
+     "start": 82.562,
+     "end": 82.647
+    },
+    {
+     "word": "mémoire",
+     "start": 82.659,
+     "end": 83.139
+    },
+    {
+     "word": "les",
+     "start": 83.44,
+     "end": 83.524
+    },
+    {
+     "word": "neurones",
+     "start": 83.536,
+     "end": 83.885
+    },
+    {
+     "word": "s'adaptent",
+     "start": 83.897,
+     "end": 84.353
+    },
+    {
+     "word": "moins",
+     "start": 84.365,
+     "end": 84.534
+    },
+    {
+     "word": "bien",
+     "start": 84.546,
+     "end": 84.846
+    }
+   ]
+  },
+  {
+   "text": "Et les circuits qui donnent envie de faire les choses répondent moins. On appuie sur l'interrupteur, et la lampe s'allume à peine.",
+   "start": 85.316,
+   "end": 92.025,
+   "words": [
+    {
+     "word": "Et",
+     "start": 85.356,
+     "end": 85.416
+    },
+    {
+     "word": "les",
+     "start": 85.428,
+     "end": 85.548
+    },
+    {
+     "word": "circuits",
+     "start": 85.56,
+     "end": 86.041
+    },
+    {
+     "word": "qui",
+     "start": 86.053,
+     "end": 86.173
+    },
+    {
+     "word": "donnent",
+     "start": 86.185,
+     "end": 86.378
+    },
+    {
+     "word": "envie",
+     "start": 86.39,
+     "end": 86.606
+    },
+    {
+     "word": "de",
+     "start": 86.618,
+     "end": 86.738
+    },
+    {
+     "word": "faire",
+     "start": 86.75,
+     "end": 86.943
+    },
+    {
+     "word": "les",
+     "start": 86.955,
+     "end": 87.063
+    },
+    {
+     "word": "choses",
+     "start": 87.075,
+     "end": 87.327
+    },
+    {
+     "word": "répondent",
+     "start": 87.339,
+     "end": 87.724
+    },
+    {
+     "word": "moins",
+     "start": 87.736,
+     "end": 88.036
+    },
+    {
+     "word": "On",
+     "start": 88.864,
+     "end": 88.924
+    },
+    {
+     "word": "appuie",
+     "start": 88.936,
+     "end": 89.284
+    },
+    {
+     "word": "sur",
+     "start": 89.296,
+     "end": 89.477
+    },
+    {
+     "word": "l'interrupteur",
+     "start": 89.489,
+     "end": 90.294
+    },
+    {
+     "word": "et",
+     "start": 90.546,
+     "end": 90.582
+    },
+    {
+     "word": "la",
+     "start": 90.595,
+     "end": 90.727
+    },
+    {
+     "word": "lampe",
+     "start": 90.739,
+     "end": 90.979
+    },
+    {
+     "word": "s'allume",
+     "start": 90.991,
+     "end": 91.34
+    },
+    {
+     "word": "à",
+     "start": 91.352,
+     "end": 91.412
+    },
+    {
+     "word": "peine",
+     "start": 91.424,
+     "end": 91.905
+    }
+   ]
+  },
+  {
+   "text": "Il n'y a jamais une seule cause : les gènes, le stress, l'histoire de chacun, tout se mélange. Et la recherche continue.",
+   "start": 92.375,
+   "end": 99.901,
+   "words": [
+    {
+     "word": "Il",
+     "start": 92.415,
+     "end": 92.547
+    },
+    {
+     "word": "n'y",
+     "start": 92.559,
+     "end": 92.655
+    },
+    {
+     "word": "a",
+     "start": 92.667,
+     "end": 92.704
+    },
+    {
+     "word": "jamais",
+     "start": 92.716,
+     "end": 93.016
+    },
+    {
+     "word": "une",
+     "start": 93.028,
+     "end": 93.148
+    },
+    {
+     "word": "seule",
+     "start": 93.16,
+     "end": 93.377
+    },
+    {
+     "word": "cause",
+     "start": 93.389,
+     "end": 93.785
+    },
+    {
+     "word": "les",
+     "start": 94.002,
+     "end": 94.122
+    },
+    {
+     "word": "gènes",
+     "start": 94.134,
+     "end": 94.53
+    },
+    {
+     "word": "le",
+     "start": 94.843,
+     "end": 94.963
+    },
+    {
+     "word": "stress",
+     "start": 94.975,
+     "end": 95.468
+    },
+    {
+     "word": "l'histoire",
+     "start": 95.708,
+     "end": 96.153
+    },
+    {
+     "word": "de",
+     "start": 96.165,
+     "end": 96.285
+    },
+    {
+     "word": "chacun",
+     "start": 96.297,
+     "end": 96.694
+    },
+    {
+     "word": "tout",
+     "start": 97.018,
+     "end": 97.127
+    },
+    {
+     "word": "se",
+     "start": 97.139,
+     "end": 97.271
+    },
+    {
+     "word": "mélange",
+     "start": 97.283,
+     "end": 97.788
+    },
+    {
+     "word": "Et",
+     "start": 98.627,
+     "end": 98.687
+    },
+    {
+     "word": "la",
+     "start": 98.699,
+     "end": 98.807
+    },
+    {
+     "word": "recherche",
+     "start": 98.819,
+     "end": 99.228
+    },
+    {
+     "word": "continue",
+     "start": 99.24,
+     "end": 99.781
+    }
+   ]
+  },
+  {
+   "text": "Mais ce n'est pas un manque de volonté. Dire à Plume de se secouer, c'est demander à un téléphone à deux pour cent de faire un effort.",
+   "start": 100.251,
+   "end": 107.405,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 100.291,
+     "end": 100.459
+    },
+    {
+     "word": "ce",
+     "start": 100.471,
+     "end": 100.604
+    },
+    {
+     "word": "n'est",
+     "start": 100.616,
+     "end": 100.748
+    },
+    {
+     "word": "pas",
+     "start": 100.76,
+     "end": 100.916
+    },
+    {
+     "word": "un",
+     "start": 100.928,
+     "end": 101.072
+    },
+    {
+     "word": "manque",
+     "start": 101.084,
+     "end": 101.337
+    },
+    {
+     "word": "de",
+     "start": 101.349,
+     "end": 101.469
+    },
+    {
+     "word": "volonté",
+     "start": 101.481,
+     "end": 102.082
+    },
+    {
+     "word": "Dire",
+     "start": 102.922,
+     "end": 103.187
+    },
+    {
+     "word": "à",
+     "start": 103.199,
+     "end": 103.259
+    },
+    {
+     "word": "Plume",
+     "start": 103.271,
+     "end": 103.511
+    },
+    {
+     "word": "de",
+     "start": 103.523,
+     "end": 103.619
+    },
+    {
+     "word": "se",
+     "start": 103.631,
+     "end": 103.752
+    },
+    {
+     "word": "secouer",
+     "start": 103.764,
+     "end": 104.184
+    },
+    {
+     "word": "c'est",
+     "start": 104.521,
+     "end": 104.653
+    },
+    {
+     "word": "demander",
+     "start": 104.665,
+     "end": 105.098
+    },
+    {
+     "word": "à",
+     "start": 105.11,
+     "end": 105.206
+    },
+    {
+     "word": "un",
+     "start": 105.218,
+     "end": 105.278
+    },
+    {
+     "word": "téléphone",
+     "start": 105.29,
+     "end": 105.759
+    },
+    {
+     "word": "à",
+     "start": 105.771,
+     "end": 105.819
+    },
+    {
+     "word": "deux",
+     "start": 105.831,
+     "end": 105.939
+    },
+    {
+     "word": "pour",
+     "start": 105.951,
+     "end": 106.143
+    },
+    {
+     "word": "cent",
+     "start": 106.156,
+     "end": 106.288
+    },
+    {
+     "word": "de",
+     "start": 106.3,
+     "end": 106.408
+    },
+    {
+     "word": "faire",
+     "start": 106.42,
+     "end": 106.6
+    },
+    {
+     "word": "un",
+     "start": 106.612,
+     "end": 106.66
+    },
+    {
+     "word": "effort",
+     "start": 106.672,
+     "end": 107.285
+    }
+   ]
+  },
+  {
+   "text": "En octobre, une petite voix s'installe. « Tu es nul. Tu déranges tout le monde. »",
+   "start": 108.105,
+   "end": 113.984,
+   "words": [
+    {
+     "word": "En",
+     "start": 108.145,
+     "end": 108.253
+    },
+    {
+     "word": "octobre",
+     "start": 108.265,
+     "end": 108.842
+    },
+    {
+     "word": "une",
+     "start": 109.131,
+     "end": 109.215
+    },
+    {
+     "word": "petite",
+     "start": 109.227,
+     "end": 109.515
+    },
+    {
+     "word": "voix",
+     "start": 109.527,
+     "end": 109.696
+    },
+    {
+     "word": "s'installe",
+     "start": 109.708,
+     "end": 110.345
+    },
+    {
+     "word": "Tu",
+     "start": 111.172,
+     "end": 111.34
+    },
+    {
+     "word": "es",
+     "start": 111.352,
+     "end": 111.412
+    },
+    {
+     "word": "nul",
+     "start": 111.424,
+     "end": 111.833
+    },
+    {
+     "word": "Tu",
+     "start": 112.662,
+     "end": 112.795
+    },
+    {
+     "word": "déranges",
+     "start": 112.807,
+     "end": 113.179
+    },
+    {
+     "word": "tout",
+     "start": 113.191,
+     "end": 113.336
+    },
+    {
+     "word": "le",
+     "start": 113.348,
+     "end": 113.432
+    },
+    {
+     "word": "monde",
+     "start": 113.444,
+     "end": 113.864
+    }
+   ]
+  },
+  {
+   "text": "Cette voix ment. Mais quand on est dedans, elle a exactement la même voix que nous.",
+   "start": 114.334,
+   "end": 118.939,
+   "words": [
+    {
+     "word": "Cette",
+     "start": 114.374,
+     "end": 114.663
+    },
+    {
+     "word": "voix",
+     "start": 114.675,
+     "end": 114.831
+    },
+    {
+     "word": "ment",
+     "start": 114.843,
+     "end": 115.095
+    },
+    {
+     "word": "Mais",
+     "start": 115.923,
+     "end": 116.079
+    },
+    {
+     "word": "quand",
+     "start": 116.091,
+     "end": 116.247
+    },
+    {
+     "word": "on",
+     "start": 116.259,
+     "end": 116.391
+    },
+    {
+     "word": "est",
+     "start": 116.403,
+     "end": 116.524
+    },
+    {
+     "word": "dedans",
+     "start": 116.536,
+     "end": 116.908
+    },
+    {
+     "word": "elle",
+     "start": 117.245,
+     "end": 117.341
+    },
+    {
+     "word": "a",
+     "start": 117.353,
+     "end": 117.401
+    },
+    {
+     "word": "exactement",
+     "start": 117.413,
+     "end": 117.966
+    },
+    {
+     "word": "la",
+     "start": 117.978,
+     "end": 118.062
+    },
+    {
+     "word": "même",
+     "start": 118.074,
+     "end": 118.254
+    },
+    {
+     "word": "voix",
+     "start": 118.266,
+     "end": 118.423
+    },
+    {
+     "word": "que",
+     "start": 118.435,
+     "end": 118.579
+    },
+    {
+     "word": "nous",
+     "start": 118.591,
+     "end": 118.819
+    }
+   ]
+  },
+  {
+   "text": "Parfois, des idées noires s'y ajoutent : dans ce cas, on appelle le 3114, c'est gratuit, jour et nuit.",
+   "start": 119.539,
+   "end": 126.093,
+   "words": [
+    {
+     "word": "Parfois",
+     "start": 119.579,
+     "end": 120.072
+    },
+    {
+     "word": "des",
+     "start": 120.312,
+     "end": 120.444
+    },
+    {
+     "word": "idées",
+     "start": 120.457,
+     "end": 120.733
+    },
+    {
+     "word": "noires",
+     "start": 120.745,
+     "end": 121.033
+    },
+    {
+     "word": "s'y",
+     "start": 121.045,
+     "end": 121.238
+    },
+    {
+     "word": "ajoutent",
+     "start": 121.25,
+     "end": 121.646
+    },
+    {
+     "word": "dans",
+     "start": 121.851,
+     "end": 121.983
+    },
+    {
+     "word": "ce",
+     "start": 121.995,
+     "end": 122.151
+    },
+    {
+     "word": "cas",
+     "start": 122.163,
+     "end": 122.404
+    },
+    {
+     "word": "on",
+     "start": 122.728,
+     "end": 122.764
+    },
+    {
+     "word": "appelle",
+     "start": 122.776,
+     "end": 123.101
+    },
+    {
+     "word": "le",
+     "start": 123.113,
+     "end": 123.197
+    },
+    {
+     "word": "3114",
+     "start": 123.209,
+     "end": 124.231
+    },
+    {
+     "word": "c'est",
+     "start": 124.471,
+     "end": 124.627
+    },
+    {
+     "word": "gratuit",
+     "start": 124.639,
+     "end": 125.12
+    },
+    {
+     "word": "jour",
+     "start": 125.324,
+     "end": 125.553
+    },
+    {
+     "word": "et",
+     "start": 125.565,
+     "end": 125.601
+    },
+    {
+     "word": "nuit",
+     "start": 125.613,
+     "end": 125.973
+    }
+   ]
+  },
+  {
+   "text": "Et nous voilà en novembre. Quinze heures. Les volets fermés.",
+   "start": 126.893,
+   "end": 131.377,
+   "words": [
+    {
+     "word": "Et",
+     "start": 126.933,
+     "end": 126.969
+    },
+    {
+     "word": "nous",
+     "start": 126.981,
+     "end": 127.113
+    },
+    {
+     "word": "voilà",
+     "start": 127.125,
+     "end": 127.413
+    },
+    {
+     "word": "en",
+     "start": 127.425,
+     "end": 127.497
+    },
+    {
+     "word": "novembre",
+     "start": 127.509,
+     "end": 128.086
+    },
+    {
+     "word": "Quinze",
+     "start": 128.913,
+     "end": 129.226
+    },
+    {
+     "word": "heures",
+     "start": 129.238,
+     "end": 129.538
+    },
+    {
+     "word": "Les",
+     "start": 130.368,
+     "end": 130.512
+    },
+    {
+     "word": "volets",
+     "start": 130.524,
+     "end": 130.776
+    },
+    {
+     "word": "fermés",
+     "start": 130.788,
+     "end": 131.257
+    }
+   ]
+  },
+  {
+   "text": "Le téléphone vibre. « Ça va ? »",
+   "start": 131.727,
+   "end": 134.275,
+   "words": [
+    {
+     "word": "Le",
+     "start": 131.767,
+     "end": 131.875
+    },
+    {
+     "word": "téléphone",
+     "start": 131.887,
+     "end": 132.331
+    },
+    {
+     "word": "vibre",
+     "start": 132.343,
+     "end": 132.8
+    },
+    {
+     "word": "Ça",
+     "start": 133.638,
+     "end": 133.867
+    },
+    {
+     "word": "va",
+     "start": 133.879,
+     "end": 134.155
+    }
+   ]
+  },
+  {
+   "text": "Cette fois, Plume ne répond pas. Il retourne le téléphone, et il ferme les yeux.",
+   "start": 135.075,
+   "end": 140.257,
+   "words": [
+    {
+     "word": "Cette",
+     "start": 135.115,
+     "end": 135.379
+    },
+    {
+     "word": "fois",
+     "start": 135.391,
+     "end": 135.644
+    },
+    {
+     "word": "Plume",
+     "start": 135.98,
+     "end": 136.185
+    },
+    {
+     "word": "ne",
+     "start": 136.197,
+     "end": 136.305
+    },
+    {
+     "word": "répond",
+     "start": 136.317,
+     "end": 136.581
+    },
+    {
+     "word": "pas.",
+     "start": 136.593,
+     "end": 136.834
+    },
+    {
+     "word": "Il",
+     "start": 137.661,
+     "end": 137.805
+    },
+    {
+     "word": "retourne",
+     "start": 137.817,
+     "end": 138.226
+    },
+    {
+     "word": "le",
+     "start": 138.238,
+     "end": 138.334
+    },
+    {
+     "word": "téléphone",
+     "start": 138.346,
+     "end": 138.947
+    },
+    {
+     "word": "et",
+     "start": 139.308,
+     "end": 139.344
+    },
+    {
+     "word": "il",
+     "start": 139.356,
+     "end": 139.476
+    },
+    {
+     "word": "ferme",
+     "start": 139.488,
+     "end": 139.753
+    },
+    {
+     "word": "les",
+     "start": 139.765,
+     "end": 139.873
+    },
+    {
+     "word": "yeux",
+     "start": 139.885,
+     "end": 140.137
+    }
+   ]
+  },
+  {
+   "text": "Ce qu'il ne sait pas, c'est que ce silence va tout changer.",
+   "start": 141.257,
+   "end": 144.085,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 141.297,
+     "end": 141.465
+    },
+    {
+     "word": "qu'il",
+     "start": 141.477,
+     "end": 141.646
+    },
+    {
+     "word": "ne",
+     "start": 141.658,
+     "end": 141.766
+    },
+    {
+     "word": "sait",
+     "start": 141.778,
+     "end": 141.922
+    },
+    {
+     "word": "pas",
+     "start": 141.934,
+     "end": 142.126
+    },
+    {
+     "word": "c'est",
+     "start": 142.427,
+     "end": 142.547
+    },
+    {
+     "word": "que",
+     "start": 142.559,
+     "end": 142.679
+    },
+    {
+     "word": "ce",
+     "start": 142.691,
+     "end": 142.799
+    },
+    {
+     "word": "silence",
+     "start": 142.812,
+     "end": 143.196
+    },
+    {
+     "word": "va",
+     "start": 143.208,
+     "end": 143.316
+    },
+    {
+     "word": "tout",
+     "start": 143.328,
+     "end": 143.461
+    },
+    {
+     "word": "changer",
+     "start": 143.473,
+     "end": 143.965
+    }
+   ]
+  }
+ ]
+}

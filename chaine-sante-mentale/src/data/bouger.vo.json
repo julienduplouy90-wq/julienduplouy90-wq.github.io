@@ -1,0 +1,582 @@
+{
+ "duration": 34.47,
+ "sentences": [
+  {
+   "text": "Bouger aide contre la dépression : c'est même recommandé.",
+   "start": 0.0,
+   "end": 2.772,
+   "words": [
+    {
+     "word": "Bouger",
+     "start": 0.04,
+     "end": 0.431
+    },
+    {
+     "word": "aide",
+     "start": 0.442,
+     "end": 0.677
+    },
+    {
+     "word": "contre",
+     "start": 0.688,
+     "end": 0.933
+    },
+    {
+     "word": "la",
+     "start": 0.944,
+     "end": 1.022
+    },
+    {
+     "word": "dépression",
+     "start": 1.034,
+     "end": 1.547
+    },
+    {
+     "word": "c'est",
+     "start": 1.726,
+     "end": 1.859
+    },
+    {
+     "word": "même",
+     "start": 1.871,
+     "end": 2.038
+    },
+    {
+     "word": "recommandé",
+     "start": 2.049,
+     "end": 2.652
+    }
+   ]
+  },
+  {
+   "text": "Pas besoin d'être sportif : une marche rapide suffit.",
+   "start": 2.992,
+   "end": 5.886,
+   "words": [
+    {
+     "word": "Pas",
+     "start": 3.032,
+     "end": 3.154
+    },
+    {
+     "word": "besoin",
+     "start": 3.166,
+     "end": 3.467
+    },
+    {
+     "word": "d'être",
+     "start": 3.478,
+     "end": 3.712
+    },
+    {
+     "word": "sportif",
+     "start": 3.724,
+     "end": 4.27
+    },
+    {
+     "word": "une",
+     "start": 4.449,
+     "end": 4.561
+    },
+    {
+     "word": "marche",
+     "start": 4.572,
+     "end": 4.851
+    },
+    {
+     "word": "rapide",
+     "start": 4.862,
+     "end": 5.241
+    },
+    {
+     "word": "suffit",
+     "start": 5.253,
+     "end": 5.766
+    }
+   ]
+  },
+  {
+   "text": "Trente minutes, plusieurs fois par semaine, c'est un bon objectif.",
+   "start": 6.106,
+   "end": 9.525,
+   "words": [
+    {
+     "word": "Trente",
+     "start": 6.146,
+     "end": 6.436
+    },
+    {
+     "word": "minutes",
+     "start": 6.447,
+     "end": 6.871
+    },
+    {
+     "word": "plusieurs",
+     "start": 7.072,
+     "end": 7.373
+    },
+    {
+     "word": "fois",
+     "start": 7.384,
+     "end": 7.552
+    },
+    {
+     "word": "par",
+     "start": 7.563,
+     "end": 7.742
+    },
+    {
+     "word": "semaine",
+     "start": 7.753,
+     "end": 8.143
+    },
+    {
+     "word": "c'est",
+     "start": 8.411,
+     "end": 8.534
+    },
+    {
+     "word": "un",
+     "start": 8.545,
+     "end": 8.679
+    },
+    {
+     "word": "bon",
+     "start": 8.69,
+     "end": 8.802
+    },
+    {
+     "word": "objectif",
+     "start": 8.813,
+     "end": 9.405
+    }
+   ]
+  },
+  {
+   "text": "L'activité physique agit sur le sommeil, le stress et l'humeur.",
+   "start": 9.745,
+   "end": 13.052,
+   "words": [
+    {
+     "word": "L'activité",
+     "start": 9.785,
+     "end": 10.421
+    },
+    {
+     "word": "physique",
+     "start": 10.432,
+     "end": 10.8
+    },
+    {
+     "word": "agit",
+     "start": 10.811,
+     "end": 11.035
+    },
+    {
+     "word": "sur",
+     "start": 11.046,
+     "end": 11.18
+    },
+    {
+     "word": "le",
+     "start": 11.191,
+     "end": 11.28
+    },
+    {
+     "word": "sommeil",
+     "start": 11.291,
+     "end": 11.727
+    },
+    {
+     "word": "le",
+     "start": 11.972,
+     "end": 12.061
+    },
+    {
+     "word": "stress",
+     "start": 12.073,
+     "end": 12.396
+    },
+    {
+     "word": "et",
+     "start": 12.407,
+     "end": 12.452
+    },
+    {
+     "word": "l'humeur",
+     "start": 12.463,
+     "end": 12.932
+    }
+   ]
+  },
+  {
+   "text": "Et chaque petit pas redonne un peu de contrôle.",
+   "start": 13.272,
+   "end": 15.24,
+   "words": [
+    {
+     "word": "Et",
+     "start": 13.312,
+     "end": 13.39
+    },
+    {
+     "word": "chaque",
+     "start": 13.402,
+     "end": 13.636
+    },
+    {
+     "word": "petit",
+     "start": 13.647,
+     "end": 13.859
+    },
+    {
+     "word": "pas",
+     "start": 13.87,
+     "end": 13.993
+    },
+    {
+     "word": "redonne",
+     "start": 14.004,
+     "end": 14.306
+    },
+    {
+     "word": "un",
+     "start": 14.317,
+     "end": 14.373
+    },
+    {
+     "word": "peu",
+     "start": 14.384,
+     "end": 14.484
+    },
+    {
+     "word": "de",
+     "start": 14.495,
+     "end": 14.562
+    },
+    {
+     "word": "contrôle",
+     "start": 14.574,
+     "end": 15.12
+    }
+   ]
+  },
+  {
+   "text": "Quand on est épuisé, on commence tout petit : cinq minutes.",
+   "start": 15.46,
+   "end": 18.454,
+   "words": [
+    {
+     "word": "Quand",
+     "start": 15.5,
+     "end": 15.622
+    },
+    {
+     "word": "on",
+     "start": 15.634,
+     "end": 15.745
+    },
+    {
+     "word": "est",
+     "start": 15.756,
+     "end": 15.846
+    },
+    {
+     "word": "épuisé",
+     "start": 15.857,
+     "end": 16.37
+    },
+    {
+     "word": "on",
+     "start": 16.582,
+     "end": 16.627
+    },
+    {
+     "word": "commence",
+     "start": 16.638,
+     "end": 16.973
+    },
+    {
+     "word": "tout",
+     "start": 16.984,
+     "end": 17.096
+    },
+    {
+     "word": "petit",
+     "start": 17.107,
+     "end": 17.475
+    },
+    {
+     "word": "cinq",
+     "start": 17.654,
+     "end": 17.866
+    },
+    {
+     "word": "minutes",
+     "start": 17.877,
+     "end": 18.334
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : attendre d'avoir envie pour commencer.",
+   "start": 18.674,
+   "end": 21.311,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 18.714,
+     "end": 18.881
+    },
+    {
+     "word": "le",
+     "start": 18.892,
+     "end": 19.004
+    },
+    {
+     "word": "piège",
+     "start": 19.015,
+     "end": 19.417
+    },
+    {
+     "word": "attendre",
+     "start": 19.618,
+     "end": 19.964
+    },
+    {
+     "word": "d'avoir",
+     "start": 19.975,
+     "end": 20.265
+    },
+    {
+     "word": "envie",
+     "start": 20.276,
+     "end": 20.488
+    },
+    {
+     "word": "pour",
+     "start": 20.499,
+     "end": 20.656
+    },
+    {
+     "word": "commencer",
+     "start": 20.667,
+     "end": 21.191
+    }
+   ]
+  },
+  {
+   "text": "Dans la dépression, l'envie vient souvent après l'action, pas avant.",
+   "start": 21.531,
+   "end": 25.028,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 21.571,
+     "end": 21.738
+    },
+    {
+     "word": "la",
+     "start": 21.749,
+     "end": 21.85
+    },
+    {
+     "word": "dépression",
+     "start": 21.861,
+     "end": 22.419
+    },
+    {
+     "word": "l'envie",
+     "start": 22.765,
+     "end": 23.033
+    },
+    {
+     "word": "vient",
+     "start": 23.044,
+     "end": 23.222
+    },
+    {
+     "word": "souvent",
+     "start": 23.234,
+     "end": 23.524
+    },
+    {
+     "word": "après",
+     "start": 23.535,
+     "end": 23.758
+    },
+    {
+     "word": "l'action",
+     "start": 23.769,
+     "end": 24.182
+    },
+    {
+     "word": "pas",
+     "start": 24.428,
+     "end": 24.528
+    },
+    {
+     "word": "avant",
+     "start": 24.539,
+     "end": 24.908
+    }
+   ]
+  },
+  {
+   "text": "À plusieurs, c'est plus facile : un ami, un club, une balade.",
+   "start": 25.248,
+   "end": 28.968,
+   "words": [
+    {
+     "word": "À",
+     "start": 25.288,
+     "end": 25.399
+    },
+    {
+     "word": "plusieurs",
+     "start": 25.41,
+     "end": 25.868
+    },
+    {
+     "word": "c'est",
+     "start": 26.035,
+     "end": 26.158
+    },
+    {
+     "word": "plus",
+     "start": 26.169,
+     "end": 26.303
+    },
+    {
+     "word": "facile",
+     "start": 26.314,
+     "end": 26.761
+    },
+    {
+     "word": "un",
+     "start": 26.962,
+     "end": 27.006
+    },
+    {
+     "word": "ami",
+     "start": 27.018,
+     "end": 27.352
+    },
+    {
+     "word": "un",
+     "start": 27.62,
+     "end": 27.676
+    },
+    {
+     "word": "club",
+     "start": 27.687,
+     "end": 28.033
+    },
+    {
+     "word": "une",
+     "start": 28.29,
+     "end": 28.368
+    },
+    {
+     "word": "balade",
+     "start": 28.379,
+     "end": 28.848
+    }
+   ]
+  },
+  {
+   "text": "Ça ne remplace pas un traitement : ça l'accompagne.",
+   "start": 29.188,
+   "end": 31.613,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 29.228,
+     "end": 29.373
+    },
+    {
+     "word": "ne",
+     "start": 29.384,
+     "end": 29.496
+    },
+    {
+     "word": "remplace",
+     "start": 29.507,
+     "end": 29.875
+    },
+    {
+     "word": "pas",
+     "start": 29.886,
+     "end": 30.009
+    },
+    {
+     "word": "un",
+     "start": 30.02,
+     "end": 30.109
+    },
+    {
+     "word": "traitement",
+     "start": 30.121,
+     "end": 30.556
+    },
+    {
+     "word": "ça",
+     "start": 30.757,
+     "end": 30.879
+    },
+    {
+     "word": "l'accompagne",
+     "start": 30.891,
+     "end": 31.493
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu as bougé combien de minutes aujourd'hui ?",
+   "start": 31.833,
+   "end": 34.47,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 31.873,
+     "end": 32.308
+    },
+    {
+     "word": "tu",
+     "start": 32.542,
+     "end": 32.665
+    },
+    {
+     "word": "as",
+     "start": 32.676,
+     "end": 32.743
+    },
+    {
+     "word": "bougé",
+     "start": 32.754,
+     "end": 33.033
+    },
+    {
+     "word": "combien",
+     "start": 33.044,
+     "end": 33.379
+    },
+    {
+     "word": "de",
+     "start": 33.391,
+     "end": 33.491
+    },
+    {
+     "word": "minutes",
+     "start": 33.502,
+     "end": 33.781
+    },
+    {
+     "word": "aujourd'hui",
+     "start": 33.792,
+     "end": 34.35
+    }
+   ]
+  }
+ ]
+}

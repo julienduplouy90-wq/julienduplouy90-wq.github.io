@@ -1,0 +1,2457 @@
+{
+ "duration": 162.186,
+ "sentences": [
+  {
+   "text": "En mars, Plume a vingt-neuf ans, un travail, des amis, et une guitare dont il joue mal, mais tous les soirs.",
+   "start": 0.0,
+   "end": 6.362,
+   "words": [
+    {
+     "word": "En",
+     "start": 0.04,
+     "end": 0.16
+    },
+    {
+     "word": "mars",
+     "start": 0.172,
+     "end": 0.617
+    },
+    {
+     "word": "Plume",
+     "start": 0.905,
+     "end": 1.11
+    },
+    {
+     "word": "a",
+     "start": 1.122,
+     "end": 1.182
+    },
+    {
+     "word": "vingt-neuf",
+     "start": 1.194,
+     "end": 1.663
+    },
+    {
+     "word": "ans",
+     "start": 1.675,
+     "end": 1.807
+    },
+    {
+     "word": "un",
+     "start": 2.131,
+     "end": 2.179
+    },
+    {
+     "word": "travail",
+     "start": 2.191,
+     "end": 2.732
+    },
+    {
+     "word": "des",
+     "start": 2.973,
+     "end": 3.093
+    },
+    {
+     "word": "amis",
+     "start": 3.105,
+     "end": 3.49
+    },
+    {
+     "word": "et",
+     "start": 3.826,
+     "end": 3.874
+    },
+    {
+     "word": "une",
+     "start": 3.886,
+     "end": 4.018
+    },
+    {
+     "word": "guitare",
+     "start": 4.03,
+     "end": 4.451
+    },
+    {
+     "word": "dont",
+     "start": 4.463,
+     "end": 4.571
+    },
+    {
+     "word": "il",
+     "start": 4.583,
+     "end": 4.728
+    },
+    {
+     "word": "joue",
+     "start": 4.74,
+     "end": 4.872
+    },
+    {
+     "word": "mal",
+     "start": 4.884,
+     "end": 5.184
+    },
+    {
+     "word": "mais",
+     "start": 5.473,
+     "end": 5.581
+    },
+    {
+     "word": "tous",
+     "start": 5.593,
+     "end": 5.713
+    },
+    {
+     "word": "les",
+     "start": 5.725,
+     "end": 5.821
+    },
+    {
+     "word": "soirs",
+     "start": 5.833,
+     "end": 6.242
+    }
+   ]
+  },
+  {
+   "text": "Sa batterie est presque pleine.",
+   "start": 6.712,
+   "end": 8.35,
+   "words": [
+    {
+     "word": "Sa",
+     "start": 6.752,
+     "end": 6.956
+    },
+    {
+     "word": "batterie",
+     "start": 6.968,
+     "end": 7.329
+    },
+    {
+     "word": "est",
+     "start": 7.341,
+     "end": 7.401
+    },
+    {
+     "word": "presque",
+     "start": 7.413,
+     "end": 7.738
+    },
+    {
+     "word": "pleine",
+     "start": 7.75,
+     "end": 8.23
+    }
+   ]
+  },
+  {
+   "text": "Et puis, un matin, il se réveille fatigué.",
+   "start": 8.7,
+   "end": 11.492,
+   "words": [
+    {
+     "word": "Et",
+     "start": 8.74,
+     "end": 8.86
+    },
+    {
+     "word": "puis",
+     "start": 8.872,
+     "end": 9.209
+    },
+    {
+     "word": "un",
+     "start": 9.485,
+     "end": 9.545
+    },
+    {
+     "word": "matin",
+     "start": 9.557,
+     "end": 9.93
+    },
+    {
+     "word": "il",
+     "start": 10.267,
+     "end": 10.363
+    },
+    {
+     "word": "se",
+     "start": 10.375,
+     "end": 10.507
+    },
+    {
+     "word": "réveille",
+     "start": 10.519,
+     "end": 10.795
+    },
+    {
+     "word": "fatigué",
+     "start": 10.807,
+     "end": 11.372
+    }
+   ]
+  },
+  {
+   "text": "Rien de grave. Il se dit : « Ça va passer. »",
+   "start": 11.842,
+   "end": 15.329,
+   "words": [
+    {
+     "word": "Rien",
+     "start": 11.882,
+     "end": 12.159
+    },
+    {
+     "word": "de",
+     "start": 12.171,
+     "end": 12.279
+    },
+    {
+     "word": "grave",
+     "start": 12.291,
+     "end": 12.772
+    },
+    {
+     "word": "Il",
+     "start": 13.611,
+     "end": 13.791
+    },
+    {
+     "word": "se",
+     "start": 13.803,
+     "end": 13.972
+    },
+    {
+     "word": "dit",
+     "start": 13.984,
+     "end": 14.2
+    },
+    {
+     "word": "Ça",
+     "start": 14.464,
+     "end": 14.609
+    },
+    {
+     "word": "va",
+     "start": 14.621,
+     "end": 14.729
+    },
+    {
+     "word": "passer",
+     "start": 14.741,
+     "end": 15.209
+    }
+   ]
+  },
+  {
+   "text": "Il se couche plus tôt. Il dort neuf heures. Et le lendemain, il est tout aussi fatigué.",
+   "start": 15.679,
+   "end": 21.665,
+   "words": [
+    {
+     "word": "Il",
+     "start": 15.719,
+     "end": 15.851
+    },
+    {
+     "word": "se",
+     "start": 15.863,
+     "end": 16.007
+    },
+    {
+     "word": "couche",
+     "start": 16.02,
+     "end": 16.236
+    },
+    {
+     "word": "plus",
+     "start": 16.248,
+     "end": 16.428
+    },
+    {
+     "word": "tôt",
+     "start": 16.44,
+     "end": 16.705
+    },
+    {
+     "word": "Il",
+     "start": 17.531,
+     "end": 17.735
+    },
+    {
+     "word": "dort",
+     "start": 17.747,
+     "end": 17.94
+    },
+    {
+     "word": "neuf",
+     "start": 17.952,
+     "end": 18.168
+    },
+    {
+     "word": "heures",
+     "start": 18.18,
+     "end": 18.517
+    },
+    {
+     "word": "Et",
+     "start": 19.346,
+     "end": 19.466
+    },
+    {
+     "word": "le",
+     "start": 19.478,
+     "end": 19.574
+    },
+    {
+     "word": "lendemain",
+     "start": 19.586,
+     "end": 20.043
+    },
+    {
+     "word": "il",
+     "start": 20.38,
+     "end": 20.488
+    },
+    {
+     "word": "est",
+     "start": 20.5,
+     "end": 20.572
+    },
+    {
+     "word": "tout",
+     "start": 20.584,
+     "end": 20.728
+    },
+    {
+     "word": "aussi",
+     "start": 20.74,
+     "end": 21.005
+    },
+    {
+     "word": "fatigué",
+     "start": 21.017,
+     "end": 21.545
+    }
+   ]
+  },
+  {
+   "text": "C'est le premier signe, et presque tout le monde passe à côté : une fatigue que le sommeil ne répare pas.",
+   "start": 22.015,
+   "end": 27.175,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 22.055,
+     "end": 22.235
+    },
+    {
+     "word": "le",
+     "start": 22.247,
+     "end": 22.344
+    },
+    {
+     "word": "premier",
+     "start": 22.356,
+     "end": 22.668
+    },
+    {
+     "word": "signe",
+     "start": 22.68,
+     "end": 23.053
+    },
+    {
+     "word": "et",
+     "start": 23.281,
+     "end": 23.329
+    },
+    {
+     "word": "presque",
+     "start": 23.341,
+     "end": 23.702
+    },
+    {
+     "word": "tout",
+     "start": 23.714,
+     "end": 23.846
+    },
+    {
+     "word": "le",
+     "start": 23.858,
+     "end": 23.93
+    },
+    {
+     "word": "monde",
+     "start": 23.942,
+     "end": 24.194
+    },
+    {
+     "word": "passe",
+     "start": 24.206,
+     "end": 24.447
+    },
+    {
+     "word": "à",
+     "start": 24.459,
+     "end": 24.519
+    },
+    {
+     "word": "côté",
+     "start": 24.531,
+     "end": 24.892
+    },
+    {
+     "word": "une",
+     "start": 25.24,
+     "end": 25.324
+    },
+    {
+     "word": "fatigue",
+     "start": 25.336,
+     "end": 25.781
+    },
+    {
+     "word": "que",
+     "start": 25.793,
+     "end": 25.889
+    },
+    {
+     "word": "le",
+     "start": 25.901,
+     "end": 25.985
+    },
+    {
+     "word": "sommeil",
+     "start": 25.997,
+     "end": 26.382
+    },
+    {
+     "word": "ne",
+     "start": 26.394,
+     "end": 26.502
+    },
+    {
+     "word": "répare",
+     "start": 26.514,
+     "end": 26.827
+    },
+    {
+     "word": "pas",
+     "start": 26.839,
+     "end": 27.055
+    }
+   ]
+  },
+  {
+   "text": "Puis le sommeil lui-même se dérègle. À quatre heures du matin, Plume a les yeux grands ouverts.",
+   "start": 27.525,
+   "end": 33.176,
+   "words": [
+    {
+     "word": "Puis",
+     "start": 27.565,
+     "end": 27.733
+    },
+    {
+     "word": "le",
+     "start": 27.745,
+     "end": 27.854
+    },
+    {
+     "word": "sommeil",
+     "start": 27.866,
+     "end": 28.25
+    },
+    {
+     "word": "lui-même",
+     "start": 28.262,
+     "end": 28.671
+    },
+    {
+     "word": "se",
+     "start": 28.683,
+     "end": 28.815
+    },
+    {
+     "word": "dérègle",
+     "start": 28.827,
+     "end": 29.464
+    },
+    {
+     "word": "À",
+     "start": 30.304,
+     "end": 30.424
+    },
+    {
+     "word": "quatre",
+     "start": 30.436,
+     "end": 30.724
+    },
+    {
+     "word": "heures",
+     "start": 30.736,
+     "end": 30.832
+    },
+    {
+     "word": "du",
+     "start": 30.844,
+     "end": 30.941
+    },
+    {
+     "word": "matin",
+     "start": 30.953,
+     "end": 31.325
+    },
+    {
+     "word": "Plume",
+     "start": 31.674,
+     "end": 31.878
+    },
+    {
+     "word": "a",
+     "start": 31.89,
+     "end": 31.938
+    },
+    {
+     "word": "les",
+     "start": 31.95,
+     "end": 32.07
+    },
+    {
+     "word": "yeux",
+     "start": 32.082,
+     "end": 32.275
+    },
+    {
+     "word": "grands",
+     "start": 32.287,
+     "end": 32.479
+    },
+    {
+     "word": "ouverts",
+     "start": 32.491,
+     "end": 33.056
+    }
+   ]
+  },
+  {
+   "text": "Il pense au travail, aux factures, et à une phrase gênante qu'il a dite il y a trois ans.",
+   "start": 33.526,
+   "end": 38.061,
+   "words": [
+    {
+     "word": "Il",
+     "start": 33.566,
+     "end": 33.782
+    },
+    {
+     "word": "pense",
+     "start": 33.794,
+     "end": 34.059
+    },
+    {
+     "word": "au",
+     "start": 34.071,
+     "end": 34.119
+    },
+    {
+     "word": "travail",
+     "start": 34.131,
+     "end": 34.648
+    },
+    {
+     "word": "aux",
+     "start": 34.792,
+     "end": 34.828
+    },
+    {
+     "word": "factures",
+     "start": 34.84,
+     "end": 35.405
+    },
+    {
+     "word": "et",
+     "start": 35.73,
+     "end": 35.79
+    },
+    {
+     "word": "à",
+     "start": 35.802,
+     "end": 35.85
+    },
+    {
+     "word": "une",
+     "start": 35.862,
+     "end": 35.97
+    },
+    {
+     "word": "phrase",
+     "start": 35.982,
+     "end": 36.27
+    },
+    {
+     "word": "gênante",
+     "start": 36.282,
+     "end": 36.715
+    },
+    {
+     "word": "qu'il",
+     "start": 36.727,
+     "end": 36.907
+    },
+    {
+     "word": "a",
+     "start": 36.919,
+     "end": 36.98
+    },
+    {
+     "word": "dite",
+     "start": 36.992,
+     "end": 37.22
+    },
+    {
+     "word": "il",
+     "start": 37.232,
+     "end": 37.328
+    },
+    {
+     "word": "y",
+     "start": 37.34,
+     "end": 37.4
+    },
+    {
+     "word": "a",
+     "start": 37.412,
+     "end": 37.46
+    },
+    {
+     "word": "trois",
+     "start": 37.472,
+     "end": 37.689
+    },
+    {
+     "word": "ans",
+     "start": 37.701,
+     "end": 37.941
+    }
+   ]
+  },
+  {
+   "text": "En avril, il y a un signe encore plus discret. La guitare.",
+   "start": 38.561,
+   "end": 42.662,
+   "words": [
+    {
+     "word": "En",
+     "start": 38.601,
+     "end": 38.721
+    },
+    {
+     "word": "avril",
+     "start": 38.733,
+     "end": 39.202
+    },
+    {
+     "word": "il",
+     "start": 39.515,
+     "end": 39.611
+    },
+    {
+     "word": "y",
+     "start": 39.623,
+     "end": 39.695
+    },
+    {
+     "word": "a",
+     "start": 39.707,
+     "end": 39.755
+    },
+    {
+     "word": "un",
+     "start": 39.767,
+     "end": 39.851
+    },
+    {
+     "word": "signe",
+     "start": 39.863,
+     "end": 40.14
+    },
+    {
+     "word": "encore",
+     "start": 40.152,
+     "end": 40.38
+    },
+    {
+     "word": "plus",
+     "start": 40.392,
+     "end": 40.512
+    },
+    {
+     "word": "discret",
+     "start": 40.524,
+     "end": 41.005
+    },
+    {
+     "word": "La",
+     "start": 41.833,
+     "end": 41.953
+    },
+    {
+     "word": "guitare",
+     "start": 41.965,
+     "end": 42.542
+    }
+   ]
+  },
+  {
+   "text": "Un soir, il la prend. Il joue trois notes. Et il ne ressent rien.",
+   "start": 43.012,
+   "end": 48.327,
+   "words": [
+    {
+     "word": "Un",
+     "start": 43.052,
+     "end": 43.22
+    },
+    {
+     "word": "soir",
+     "start": 43.232,
+     "end": 43.701
+    },
+    {
+     "word": "il",
+     "start": 44.002,
+     "end": 44.098
+    },
+    {
+     "word": "la",
+     "start": 44.11,
+     "end": 44.218
+    },
+    {
+     "word": "prend",
+     "start": 44.23,
+     "end": 44.591
+    },
+    {
+     "word": "Il",
+     "start": 45.418,
+     "end": 45.598
+    },
+    {
+     "word": "joue",
+     "start": 45.61,
+     "end": 45.754
+    },
+    {
+     "word": "trois",
+     "start": 45.766,
+     "end": 45.971
+    },
+    {
+     "word": "notes",
+     "start": 45.983,
+     "end": 46.428
+    },
+    {
+     "word": "Et",
+     "start": 47.258,
+     "end": 47.33
+    },
+    {
+     "word": "il",
+     "start": 47.342,
+     "end": 47.426
+    },
+    {
+     "word": "ne",
+     "start": 47.438,
+     "end": 47.558
+    },
+    {
+     "word": "ressent",
+     "start": 47.57,
+     "end": 47.859
+    },
+    {
+     "word": "rien",
+     "start": 47.871,
+     "end": 48.207
+    }
+   ]
+  },
+  {
+   "text": "Pas de la tristesse. Rien.",
+   "start": 48.927,
+   "end": 51.297,
+   "words": [
+    {
+     "word": "Pas",
+     "start": 48.967,
+     "end": 49.099
+    },
+    {
+     "word": "de",
+     "start": 49.111,
+     "end": 49.219
+    },
+    {
+     "word": "la",
+     "start": 49.231,
+     "end": 49.328
+    },
+    {
+     "word": "tristesse",
+     "start": 49.34,
+     "end": 49.929
+    },
+    {
+     "word": "Rien",
+     "start": 50.768,
+     "end": 51.177
+    }
+   ]
+  },
+  {
+   "text": "Il la repose contre le mur. Elle va y rester longtemps.",
+   "start": 52.697,
+   "end": 56.352,
+   "words": [
+    {
+     "word": "Il",
+     "start": 52.737,
+     "end": 52.857
+    },
+    {
+     "word": "la",
+     "start": 52.869,
+     "end": 52.989
+    },
+    {
+     "word": "repose",
+     "start": 53.001,
+     "end": 53.386
+    },
+    {
+     "word": "contre",
+     "start": 53.398,
+     "end": 53.65
+    },
+    {
+     "word": "le",
+     "start": 53.662,
+     "end": 53.771
+    },
+    {
+     "word": "mur",
+     "start": 53.783,
+     "end": 54.239
+    },
+    {
+     "word": "Elle",
+     "start": 55.066,
+     "end": 55.21
+    },
+    {
+     "word": "va",
+     "start": 55.222,
+     "end": 55.354
+    },
+    {
+     "word": "y",
+     "start": 55.366,
+     "end": 55.463
+    },
+    {
+     "word": "rester",
+     "start": 55.475,
+     "end": 55.787
+    },
+    {
+     "word": "longtemps",
+     "start": 55.799,
+     "end": 56.232
+    }
+   ]
+  },
+  {
+   "text": "Ce que Plume ne sait pas encore, c'est qu'il vient de vivre l'un des deux grands signes de la dépression.",
+   "start": 56.702,
+   "end": 61.309,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 56.742,
+     "end": 56.91
+    },
+    {
+     "word": "que",
+     "start": 56.922,
+     "end": 57.043
+    },
+    {
+     "word": "Plume",
+     "start": 57.055,
+     "end": 57.295
+    },
+    {
+     "word": "ne",
+     "start": 57.307,
+     "end": 57.403
+    },
+    {
+     "word": "sait",
+     "start": 57.415,
+     "end": 57.523
+    },
+    {
+     "word": "pas",
+     "start": 57.535,
+     "end": 57.643
+    },
+    {
+     "word": "encore",
+     "start": 57.656,
+     "end": 58.1
+    },
+    {
+     "word": "c'est",
+     "start": 58.485,
+     "end": 58.617
+    },
+    {
+     "word": "qu'il",
+     "start": 58.629,
+     "end": 58.797
+    },
+    {
+     "word": "vient",
+     "start": 58.809,
+     "end": 58.966
+    },
+    {
+     "word": "de",
+     "start": 58.978,
+     "end": 59.098
+    },
+    {
+     "word": "vivre",
+     "start": 59.11,
+     "end": 59.422
+    },
+    {
+     "word": "l'un",
+     "start": 59.434,
+     "end": 59.591
+    },
+    {
+     "word": "des",
+     "start": 59.603,
+     "end": 59.735
+    },
+    {
+     "word": "deux",
+     "start": 59.747,
+     "end": 59.879
+    },
+    {
+     "word": "grands",
+     "start": 59.891,
+     "end": 60.083
+    },
+    {
+     "word": "signes",
+     "start": 60.095,
+     "end": 60.396
+    },
+    {
+     "word": "de",
+     "start": 60.408,
+     "end": 60.48
+    },
+    {
+     "word": "la",
+     "start": 60.492,
+     "end": 60.576
+    },
+    {
+     "word": "dépression",
+     "start": 60.588,
+     "end": 61.189
+    }
+   ]
+  },
+  {
+   "text": "Le premier, tout le monde le connaît : une tristesse presque constante.",
+   "start": 61.659,
+   "end": 65.461,
+   "words": [
+    {
+     "word": "Le",
+     "start": 61.699,
+     "end": 61.891
+    },
+    {
+     "word": "premier",
+     "start": 61.903,
+     "end": 62.348
+    },
+    {
+     "word": "tout",
+     "start": 62.637,
+     "end": 62.757
+    },
+    {
+     "word": "le",
+     "start": 62.769,
+     "end": 62.853
+    },
+    {
+     "word": "monde",
+     "start": 62.865,
+     "end": 63.105
+    },
+    {
+     "word": "le",
+     "start": 63.117,
+     "end": 63.213
+    },
+    {
+     "word": "connaît",
+     "start": 63.226,
+     "end": 63.538
+    },
+    {
+     "word": "une",
+     "start": 63.887,
+     "end": 63.971
+    },
+    {
+     "word": "tristesse",
+     "start": 63.983,
+     "end": 64.451
+    },
+    {
+     "word": "presque",
+     "start": 64.463,
+     "end": 64.764
+    },
+    {
+     "word": "constante",
+     "start": 64.776,
+     "end": 65.341
+    }
+   ]
+  },
+  {
+   "text": "Le deuxième, on en parle beaucoup moins : ne plus avoir envie de rien, ne plus avoir de plaisir, même pour ce qu'on aimait.",
+   "start": 65.811,
+   "end": 72.185,
+   "words": [
+    {
+     "word": "Le",
+     "start": 65.851,
+     "end": 66.055
+    },
+    {
+     "word": "deuxième",
+     "start": 66.067,
+     "end": 66.548
+    },
+    {
+     "word": "on",
+     "start": 66.801,
+     "end": 66.849
+    },
+    {
+     "word": "en",
+     "start": 66.861,
+     "end": 67.005
+    },
+    {
+     "word": "parle",
+     "start": 67.017,
+     "end": 67.245
+    },
+    {
+     "word": "beaucoup",
+     "start": 67.257,
+     "end": 67.522
+    },
+    {
+     "word": "moins",
+     "start": 67.534,
+     "end": 67.786
+    },
+    {
+     "word": "ne",
+     "start": 68.075,
+     "end": 68.183
+    },
+    {
+     "word": "plus",
+     "start": 68.195,
+     "end": 68.327
+    },
+    {
+     "word": "avoir",
+     "start": 68.339,
+     "end": 68.64
+    },
+    {
+     "word": "envie",
+     "start": 68.652,
+     "end": 68.832
+    },
+    {
+     "word": "de",
+     "start": 68.844,
+     "end": 68.952
+    },
+    {
+     "word": "rien",
+     "start": 68.964,
+     "end": 69.216
+    },
+    {
+     "word": "ne",
+     "start": 69.529,
+     "end": 69.637
+    },
+    {
+     "word": "plus",
+     "start": 69.649,
+     "end": 69.781
+    },
+    {
+     "word": "avoir",
+     "start": 69.793,
+     "end": 70.118
+    },
+    {
+     "word": "de",
+     "start": 70.13,
+     "end": 70.238
+    },
+    {
+     "word": "plaisir",
+     "start": 70.25,
+     "end": 70.767
+    },
+    {
+     "word": "même",
+     "start": 71.055,
+     "end": 71.26
+    },
+    {
+     "word": "pour",
+     "start": 71.272,
+     "end": 71.416
+    },
+    {
+     "word": "ce",
+     "start": 71.428,
+     "end": 71.536
+    },
+    {
+     "word": "qu'on",
+     "start": 71.548,
+     "end": 71.668
+    },
+    {
+     "word": "aimait",
+     "start": 71.68,
+     "end": 72.065
+    }
+   ]
+  },
+  {
+   "text": "Et on n'a pas toujours les deux. On peut donc être en dépression, sans se sentir triste.",
+   "start": 72.535,
+   "end": 77.452,
+   "words": [
+    {
+     "word": "Et",
+     "start": 72.575,
+     "end": 72.659
+    },
+    {
+     "word": "on",
+     "start": 72.671,
+     "end": 72.731
+    },
+    {
+     "word": "n'a",
+     "start": 72.743,
+     "end": 72.851
+    },
+    {
+     "word": "pas",
+     "start": 72.864,
+     "end": 72.984
+    },
+    {
+     "word": "toujours",
+     "start": 72.996,
+     "end": 73.296
+    },
+    {
+     "word": "les",
+     "start": 73.308,
+     "end": 73.416
+    },
+    {
+     "word": "deux",
+     "start": 73.428,
+     "end": 73.645
+    },
+    {
+     "word": "On",
+     "start": 74.471,
+     "end": 74.615
+    },
+    {
+     "word": "peut",
+     "start": 74.627,
+     "end": 74.76
+    },
+    {
+     "word": "donc",
+     "start": 74.772,
+     "end": 75.0
+    },
+    {
+     "word": "être",
+     "start": 75.012,
+     "end": 75.228
+    },
+    {
+     "word": "en",
+     "start": 75.24,
+     "end": 75.288
+    },
+    {
+     "word": "dépression",
+     "start": 75.301,
+     "end": 75.889
+    },
+    {
+     "word": "sans",
+     "start": 76.106,
+     "end": 76.262
+    },
+    {
+     "word": "se",
+     "start": 76.274,
+     "end": 76.406
+    },
+    {
+     "word": "sentir",
+     "start": 76.418,
+     "end": 76.791
+    },
+    {
+     "word": "triste",
+     "start": 76.803,
+     "end": 77.332
+    }
+   ]
+  },
+  {
+   "text": "Voilà pourquoi Plume n'a rien vu. Il attendait d'être triste.",
+   "start": 78.052,
+   "end": 81.887,
+   "words": [
+    {
+     "word": "Voilà",
+     "start": 78.092,
+     "end": 78.332
+    },
+    {
+     "word": "pourquoi",
+     "start": 78.344,
+     "end": 78.693
+    },
+    {
+     "word": "Plume",
+     "start": 78.705,
+     "end": 78.945
+    },
+    {
+     "word": "n'a",
+     "start": 78.957,
+     "end": 79.066
+    },
+    {
+     "word": "rien",
+     "start": 79.078,
+     "end": 79.282
+    },
+    {
+     "word": "vu",
+     "start": 79.294,
+     "end": 79.558
+    },
+    {
+     "word": "Il",
+     "start": 80.385,
+     "end": 80.529
+    },
+    {
+     "word": "attendait",
+     "start": 80.541,
+     "end": 80.95
+    },
+    {
+     "word": "d'être",
+     "start": 80.962,
+     "end": 81.25
+    },
+    {
+     "word": "triste",
+     "start": 81.262,
+     "end": 81.767
+    }
+   ]
+  },
+  {
+   "text": "Alors, comment faire la différence avec une mauvaise passe ?",
+   "start": 82.587,
+   "end": 85.644,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 82.627,
+     "end": 83.084
+    },
+    {
+     "word": "comment",
+     "start": 83.336,
+     "end": 83.589
+    },
+    {
+     "word": "faire",
+     "start": 83.601,
+     "end": 83.781
+    },
+    {
+     "word": "la",
+     "start": 83.793,
+     "end": 83.901
+    },
+    {
+     "word": "différence",
+     "start": 83.913,
+     "end": 84.406
+    },
+    {
+     "word": "avec",
+     "start": 84.418,
+     "end": 84.634
+    },
+    {
+     "word": "une",
+     "start": 84.646,
+     "end": 84.742
+    },
+    {
+     "word": "mauvaise",
+     "start": 84.754,
+     "end": 85.067
+    },
+    {
+     "word": "passe",
+     "start": 85.079,
+     "end": 85.524
+    }
+   ]
+  },
+  {
+   "text": "La tristesse, c'est une émotion. Elle a souvent une raison, elle vient par vagues, et entre deux vagues, on arrive encore à rire.",
+   "start": 85.994,
+   "end": 93.34,
+   "words": [
+    {
+     "word": "La",
+     "start": 86.034,
+     "end": 86.178
+    },
+    {
+     "word": "tristesse",
+     "start": 86.19,
+     "end": 86.779
+    },
+    {
+     "word": "c'est",
+     "start": 86.972,
+     "end": 87.104
+    },
+    {
+     "word": "une",
+     "start": 87.116,
+     "end": 87.296
+    },
+    {
+     "word": "émotion",
+     "start": 87.308,
+     "end": 87.801
+    },
+    {
+     "word": "Elle",
+     "start": 88.628,
+     "end": 88.785
+    },
+    {
+     "word": "a",
+     "start": 88.797,
+     "end": 88.857
+    },
+    {
+     "word": "souvent",
+     "start": 88.869,
+     "end": 89.193
+    },
+    {
+     "word": "une",
+     "start": 89.205,
+     "end": 89.313
+    },
+    {
+     "word": "raison",
+     "start": 89.325,
+     "end": 89.71
+    },
+    {
+     "word": "elle",
+     "start": 89.95,
+     "end": 90.047
+    },
+    {
+     "word": "vient",
+     "start": 90.059,
+     "end": 90.239
+    },
+    {
+     "word": "par",
+     "start": 90.251,
+     "end": 90.443
+    },
+    {
+     "word": "vagues",
+     "start": 90.455,
+     "end": 90.756
+    },
+    {
+     "word": "et",
+     "start": 91.068,
+     "end": 91.152
+    },
+    {
+     "word": "entre",
+     "start": 91.164,
+     "end": 91.405
+    },
+    {
+     "word": "deux",
+     "start": 91.417,
+     "end": 91.525
+    },
+    {
+     "word": "vagues",
+     "start": 91.537,
+     "end": 91.837
+    },
+    {
+     "word": "on",
+     "start": 92.102,
+     "end": 92.138
+    },
+    {
+     "word": "arrive",
+     "start": 92.15,
+     "end": 92.462
+    },
+    {
+     "word": "encore",
+     "start": 92.474,
+     "end": 92.739
+    },
+    {
+     "word": "à",
+     "start": 92.751,
+     "end": 92.799
+    },
+    {
+     "word": "rire",
+     "start": 92.811,
+     "end": 93.22
+    }
+   ]
+  },
+  {
+   "text": "La dépression, c'est une maladie. Elle s'installe presque toute la journée, presque tous les jours.",
+   "start": 93.69,
+   "end": 99.75,
+   "words": [
+    {
+     "word": "La",
+     "start": 93.73,
+     "end": 93.91
+    },
+    {
+     "word": "dépression",
+     "start": 93.922,
+     "end": 94.547
+    },
+    {
+     "word": "c'est",
+     "start": 94.716,
+     "end": 94.86
+    },
+    {
+     "word": "une",
+     "start": 94.872,
+     "end": 95.076
+    },
+    {
+     "word": "maladie",
+     "start": 95.088,
+     "end": 95.665
+    },
+    {
+     "word": "Elle",
+     "start": 96.505,
+     "end": 96.673
+    },
+    {
+     "word": "s'installe",
+     "start": 96.685,
+     "end": 97.142
+    },
+    {
+     "word": "presque",
+     "start": 97.154,
+     "end": 97.562
+    },
+    {
+     "word": "toute",
+     "start": 97.574,
+     "end": 97.779
+    },
+    {
+     "word": "la",
+     "start": 97.791,
+     "end": 97.887
+    },
+    {
+     "word": "journée",
+     "start": 97.899,
+     "end": 98.283
+    },
+    {
+     "word": "presque",
+     "start": 98.608,
+     "end": 98.944
+    },
+    {
+     "word": "tous",
+     "start": 98.956,
+     "end": 99.089
+    },
+    {
+     "word": "les",
+     "start": 99.101,
+     "end": 99.221
+    },
+    {
+     "word": "jours",
+     "start": 99.233,
+     "end": 99.63
+    }
+   ]
+  },
+  {
+   "text": "Le repère des médecins, c'est deux semaines : plusieurs signes, presque chaque jour, qui pèsent sur ta vie. Là, on en parle à un professionnel.",
+   "start": 100.1,
+   "end": 108.852,
+   "words": [
+    {
+     "word": "Le",
+     "start": 100.14,
+     "end": 100.356
+    },
+    {
+     "word": "repère",
+     "start": 100.368,
+     "end": 100.705
+    },
+    {
+     "word": "des",
+     "start": 100.717,
+     "end": 100.825
+    },
+    {
+     "word": "médecins",
+     "start": 100.837,
+     "end": 101.306
+    },
+    {
+     "word": "c'est",
+     "start": 101.522,
+     "end": 101.703
+    },
+    {
+     "word": "deux",
+     "start": 101.715,
+     "end": 101.847
+    },
+    {
+     "word": "semaines",
+     "start": 101.859,
+     "end": 102.292
+    },
+    {
+     "word": "plusieurs",
+     "start": 102.544,
+     "end": 102.916
+    },
+    {
+     "word": "signes",
+     "start": 102.929,
+     "end": 103.337
+    },
+    {
+     "word": "presque",
+     "start": 103.59,
+     "end": 103.89
+    },
+    {
+     "word": "chaque",
+     "start": 103.902,
+     "end": 104.13
+    },
+    {
+     "word": "jour",
+     "start": 104.143,
+     "end": 104.467
+    },
+    {
+     "word": "qui",
+     "start": 104.779,
+     "end": 104.912
+    },
+    {
+     "word": "pèsent",
+     "start": 104.924,
+     "end": 105.236
+    },
+    {
+     "word": "sur",
+     "start": 105.248,
+     "end": 105.393
+    },
+    {
+     "word": "ta",
+     "start": 105.404,
+     "end": 105.525
+    },
+    {
+     "word": "vie",
+     "start": 105.537,
+     "end": 105.897
+    },
+    {
+     "word": "Là",
+     "start": 106.737,
+     "end": 107.037
+    },
+    {
+     "word": "on",
+     "start": 107.314,
+     "end": 107.362
+    },
+    {
+     "word": "en",
+     "start": 107.374,
+     "end": 107.506
+    },
+    {
+     "word": "parle",
+     "start": 107.518,
+     "end": 107.77
+    },
+    {
+     "word": "à",
+     "start": 107.782,
+     "end": 107.818
+    },
+    {
+     "word": "un",
+     "start": 107.83,
+     "end": 107.891
+    },
+    {
+     "word": "professionnel",
+     "start": 107.903,
+     "end": 108.732
+    }
+   ]
+  },
+  {
+   "text": "Plume, lui, en est à six semaines. Et il se dit toujours : « Ça va passer. »",
+   "start": 109.202,
+   "end": 114.396,
+   "words": [
+    {
+     "word": "Plume",
+     "start": 109.242,
+     "end": 109.627
+    },
+    {
+     "word": "lui",
+     "start": 109.951,
+     "end": 110.204
+    },
+    {
+     "word": "en",
+     "start": 110.48,
+     "end": 110.528
+    },
+    {
+     "word": "est",
+     "start": 110.54,
+     "end": 110.648
+    },
+    {
+     "word": "à",
+     "start": 110.66,
+     "end": 110.793
+    },
+    {
+     "word": "six",
+     "start": 110.805,
+     "end": 110.961
+    },
+    {
+     "word": "semaines",
+     "start": 110.973,
+     "end": 111.466
+    },
+    {
+     "word": "Et",
+     "start": 112.305,
+     "end": 112.437
+    },
+    {
+     "word": "il",
+     "start": 112.449,
+     "end": 112.545
+    },
+    {
+     "word": "se",
+     "start": 112.557,
+     "end": 112.702
+    },
+    {
+     "word": "dit",
+     "start": 112.714,
+     "end": 112.858
+    },
+    {
+     "word": "toujours",
+     "start": 112.87,
+     "end": 113.339
+    },
+    {
+     "word": "Ça",
+     "start": 113.531,
+     "end": 113.663
+    },
+    {
+     "word": "va",
+     "start": 113.675,
+     "end": 113.795
+    },
+    {
+     "word": "passer",
+     "start": 113.807,
+     "end": 114.276
+    }
+   ]
+  },
+  {
+   "text": "En mai, il devient irritable. Un bruit de fourchette, un message de trop, et il explose. Puis il s'en veut toute la soirée.",
+   "start": 114.896,
+   "end": 123.624,
+   "words": [
+    {
+     "word": "En",
+     "start": 114.936,
+     "end": 115.092
+    },
+    {
+     "word": "mai",
+     "start": 115.104,
+     "end": 115.333
+    },
+    {
+     "word": "il",
+     "start": 115.657,
+     "end": 115.753
+    },
+    {
+     "word": "devient",
+     "start": 115.765,
+     "end": 116.066
+    },
+    {
+     "word": "irritable",
+     "start": 116.078,
+     "end": 116.835
+    },
+    {
+     "word": "Un",
+     "start": 117.675,
+     "end": 117.831
+    },
+    {
+     "word": "bruit",
+     "start": 117.843,
+     "end": 118.083
+    },
+    {
+     "word": "de",
+     "start": 118.095,
+     "end": 118.191
+    },
+    {
+     "word": "fourchette",
+     "start": 118.203,
+     "end": 118.78
+    },
+    {
+     "word": "un",
+     "start": 119.069,
+     "end": 119.117
+    },
+    {
+     "word": "message",
+     "start": 119.129,
+     "end": 119.538
+    },
+    {
+     "word": "de",
+     "start": 119.55,
+     "end": 119.694
+    },
+    {
+     "word": "trop",
+     "start": 119.706,
+     "end": 119.982
+    },
+    {
+     "word": "et",
+     "start": 120.319,
+     "end": 120.379
+    },
+    {
+     "word": "il",
+     "start": 120.391,
+     "end": 120.499
+    },
+    {
+     "word": "explose",
+     "start": 120.511,
+     "end": 121.124
+    },
+    {
+     "word": "Puis",
+     "start": 121.965,
+     "end": 122.182
+    },
+    {
+     "word": "il",
+     "start": 122.194,
+     "end": 122.35
+    },
+    {
+     "word": "s'en",
+     "start": 122.362,
+     "end": 122.542
+    },
+    {
+     "word": "veut",
+     "start": 122.554,
+     "end": 122.675
+    },
+    {
+     "word": "toute",
+     "start": 122.687,
+     "end": 122.891
+    },
+    {
+     "word": "la",
+     "start": 122.903,
+     "end": 123.023
+    },
+    {
+     "word": "soirée",
+     "start": 123.035,
+     "end": 123.504
+    }
+   ]
+  },
+  {
+   "text": "Au bureau, personne ne remarque rien. Parce que Plume a trouvé une solution : il sourit.",
+   "start": 123.974,
+   "end": 129.3,
+   "words": [
+    {
+     "word": "Au",
+     "start": 124.014,
+     "end": 124.146
+    },
+    {
+     "word": "bureau",
+     "start": 124.158,
+     "end": 124.507
+    },
+    {
+     "word": "personne",
+     "start": 124.747,
+     "end": 125.096
+    },
+    {
+     "word": "ne",
+     "start": 125.108,
+     "end": 125.204
+    },
+    {
+     "word": "remarque",
+     "start": 125.216,
+     "end": 125.577
+    },
+    {
+     "word": "rien",
+     "start": 125.589,
+     "end": 125.925
+    },
+    {
+     "word": "Parce",
+     "start": 126.765,
+     "end": 126.981
+    },
+    {
+     "word": "que",
+     "start": 126.993,
+     "end": 127.113
+    },
+    {
+     "word": "Plume",
+     "start": 127.125,
+     "end": 127.378
+    },
+    {
+     "word": "a",
+     "start": 127.39,
+     "end": 127.438
+    },
+    {
+     "word": "trouvé",
+     "start": 127.45,
+     "end": 127.738
+    },
+    {
+     "word": "une",
+     "start": 127.75,
+     "end": 127.834
+    },
+    {
+     "word": "solution",
+     "start": 127.846,
+     "end": 128.351
+    },
+    {
+     "word": "il",
+     "start": 128.592,
+     "end": 128.688
+    },
+    {
+     "word": "sourit",
+     "start": 128.7,
+     "end": 129.18
+    }
+   ]
+  },
+  {
+   "text": "« Ça va ? » « Super, et toi ? » Le matin, à midi, à la machine à café.",
+   "start": 129.65,
+   "end": 136.022,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 129.69,
+     "end": 129.918
+    },
+    {
+     "word": "va",
+     "start": 129.93,
+     "end": 130.207
+    },
+    {
+     "word": "Super",
+     "start": 131.034,
+     "end": 131.659
+    },
+    {
+     "word": "et",
+     "start": 131.924,
+     "end": 131.972
+    },
+    {
+     "word": "toi",
+     "start": 131.984,
+     "end": 132.344
+    },
+    {
+     "word": "Le",
+     "start": 133.186,
+     "end": 133.402
+    },
+    {
+     "word": "matin",
+     "start": 133.414,
+     "end": 133.871
+    },
+    {
+     "word": "à",
+     "start": 134.063,
+     "end": 134.123
+    },
+    {
+     "word": "midi",
+     "start": 134.135,
+     "end": 134.544
+    },
+    {
+     "word": "à",
+     "start": 134.808,
+     "end": 134.856
+    },
+    {
+     "word": "la",
+     "start": 134.868,
+     "end": 134.977
+    },
+    {
+     "word": "machine",
+     "start": 134.989,
+     "end": 135.325
+    },
+    {
+     "word": "à",
+     "start": 135.337,
+     "end": 135.385
+    },
+    {
+     "word": "café",
+     "start": 135.397,
+     "end": 135.902
+    }
+   ]
+  },
+  {
+   "text": "Et chaque sourire lui coûte un peu de batterie.",
+   "start": 136.372,
+   "end": 138.599,
+   "words": [
+    {
+     "word": "Et",
+     "start": 136.412,
+     "end": 136.556
+    },
+    {
+     "word": "chaque",
+     "start": 136.568,
+     "end": 136.797
+    },
+    {
+     "word": "sourire",
+     "start": 136.809,
+     "end": 137.265
+    },
+    {
+     "word": "lui",
+     "start": 137.277,
+     "end": 137.422
+    },
+    {
+     "word": "coûte",
+     "start": 137.434,
+     "end": 137.662
+    },
+    {
+     "word": "un",
+     "start": 137.674,
+     "end": 137.746
+    },
+    {
+     "word": "peu",
+     "start": 137.758,
+     "end": 137.903
+    },
+    {
+     "word": "de",
+     "start": 137.915,
+     "end": 137.999
+    },
+    {
+     "word": "batterie",
+     "start": 138.011,
+     "end": 138.479
+    }
+   ]
+  },
+  {
+   "text": "Le soir, il ferme la porte, et son visage s'éteint.",
+   "start": 138.949,
+   "end": 142.186,
+   "words": [
+    {
+     "word": "Le",
+     "start": 138.989,
+     "end": 139.169
+    },
+    {
+     "word": "soir",
+     "start": 139.181,
+     "end": 139.614
+    },
+    {
+     "word": "il",
+     "start": 139.891,
+     "end": 139.987
+    },
+    {
+     "word": "ferme",
+     "start": 139.999,
+     "end": 140.239
+    },
+    {
+     "word": "la",
+     "start": 140.251,
+     "end": 140.371
+    },
+    {
+     "word": "porte",
+     "start": 140.383,
+     "end": 140.816
+    },
+    {
+     "word": "et",
+     "start": 141.044,
+     "end": 141.08
+    },
+    {
+     "word": "son",
+     "start": 141.092,
+     "end": 141.237
+    },
+    {
+     "word": "visage",
+     "start": 141.249,
+     "end": 141.621
+    },
+    {
+     "word": "s'éteint",
+     "start": 141.633,
+     "end": 142.066
+    }
+   ]
+  },
+  {
+   "text": "En juin, sa sœur l'appelle : « Alors, quoi de neuf ? »",
+   "start": 143.386,
+   "end": 146.683,
+   "words": [
+    {
+     "word": "En",
+     "start": 143.426,
+     "end": 143.606
+    },
+    {
+     "word": "juin",
+     "start": 143.618,
+     "end": 143.991
+    },
+    {
+     "word": "sa",
+     "start": 144.159,
+     "end": 144.328
+    },
+    {
+     "word": "sœur",
+     "start": 144.34,
+     "end": 144.544
+    },
+    {
+     "word": "l'appelle",
+     "start": 144.556,
+     "end": 145.061
+    },
+    {
+     "word": "Alors",
+     "start": 145.265,
+     "end": 145.638
+    },
+    {
+     "word": "quoi",
+     "start": 145.89,
+     "end": 146.046
+    },
+    {
+     "word": "de",
+     "start": 146.058,
+     "end": 146.154
+    },
+    {
+     "word": "neuf",
+     "start": 146.166,
+     "end": 146.563
+    }
+   ]
+  },
+  {
+   "text": "Il a envie de tout dire. Il ouvre la bouche. Et il ne trouve pas les mots.",
+   "start": 147.033,
+   "end": 152.012,
+   "words": [
+    {
+     "word": "Il",
+     "start": 147.073,
+     "end": 147.253
+    },
+    {
+     "word": "a",
+     "start": 147.265,
+     "end": 147.337
+    },
+    {
+     "word": "envie",
+     "start": 147.349,
+     "end": 147.614
+    },
+    {
+     "word": "de",
+     "start": 147.626,
+     "end": 147.734
+    },
+    {
+     "word": "tout",
+     "start": 147.746,
+     "end": 147.866
+    },
+    {
+     "word": "dire",
+     "start": 147.878,
+     "end": 148.311
+    },
+    {
+     "word": "Il",
+     "start": 149.15,
+     "end": 149.307
+    },
+    {
+     "word": "ouvre",
+     "start": 149.319,
+     "end": 149.523
+    },
+    {
+     "word": "la",
+     "start": 149.535,
+     "end": 149.631
+    },
+    {
+     "word": "bouche",
+     "start": 149.643,
+     "end": 150.028
+    },
+    {
+     "word": "Et",
+     "start": 150.87,
+     "end": 150.93
+    },
+    {
+     "word": "il",
+     "start": 150.942,
+     "end": 151.014
+    },
+    {
+     "word": "ne",
+     "start": 151.026,
+     "end": 151.135
+    },
+    {
+     "word": "trouve",
+     "start": 151.147,
+     "end": 151.363
+    },
+    {
+     "word": "pas",
+     "start": 151.375,
+     "end": 151.495
+    },
+    {
+     "word": "les",
+     "start": 151.507,
+     "end": 151.615
+    },
+    {
+     "word": "mots",
+     "start": 151.627,
+     "end": 151.892
+    }
+   ]
+  },
+  {
+   "text": "Alors il répond : « Rien. Je suis juste fatigué. »",
+   "start": 152.712,
+   "end": 156.248,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 152.752,
+     "end": 153.029
+    },
+    {
+     "word": "il",
+     "start": 153.041,
+     "end": 153.125
+    },
+    {
+     "word": "répond",
+     "start": 153.137,
+     "end": 153.545
+    },
+    {
+     "word": "Rien",
+     "start": 153.75,
+     "end": 154.086
+    },
+    {
+     "word": "Je",
+     "start": 154.926,
+     "end": 155.082
+    },
+    {
+     "word": "suis",
+     "start": 155.094,
+     "end": 155.274
+    },
+    {
+     "word": "juste",
+     "start": 155.286,
+     "end": 155.563
+    },
+    {
+     "word": "fatigué",
+     "start": 155.575,
+     "end": 156.128
+    }
+   ]
+  },
+  {
+   "text": "C'est à cause de cette phrase que tout a basculé. Je te montre pourquoi dans une minute.",
+   "start": 156.848,
+   "end": 162.186,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 156.888,
+     "end": 157.032
+    },
+    {
+     "word": "à",
+     "start": 157.044,
+     "end": 157.189
+    },
+    {
+     "word": "cause",
+     "start": 157.201,
+     "end": 157.477
+    },
+    {
+     "word": "de",
+     "start": 157.489,
+     "end": 157.585
+    },
+    {
+     "word": "cette",
+     "start": 157.597,
+     "end": 157.789
+    },
+    {
+     "word": "phrase",
+     "start": 157.802,
+     "end": 158.222
+    },
+    {
+     "word": "que",
+     "start": 158.234,
+     "end": 158.379
+    },
+    {
+     "word": "tout",
+     "start": 158.391,
+     "end": 158.511
+    },
+    {
+     "word": "a",
+     "start": 158.523,
+     "end": 158.643
+    },
+    {
+     "word": "basculé",
+     "start": 158.655,
+     "end": 159.256
+    },
+    {
+     "word": "Je",
+     "start": 160.083,
+     "end": 160.3
+    },
+    {
+     "word": "te",
+     "start": 160.312,
+     "end": 160.444
+    },
+    {
+     "word": "montre",
+     "start": 160.456,
+     "end": 160.792
+    },
+    {
+     "word": "pourquoi",
+     "start": 160.804,
+     "end": 161.189
+    },
+    {
+     "word": "dans",
+     "start": 161.201,
+     "end": 161.321
+    },
+    {
+     "word": "une",
+     "start": 161.333,
+     "end": 161.501
+    },
+    {
+     "word": "minute",
+     "start": 161.514,
+     "end": 162.066
+    }
+   ]
+  }
+ ]
+}

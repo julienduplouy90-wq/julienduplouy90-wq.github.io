@@ -1,0 +1,716 @@
+{
+ "duration": 41.334,
+ "sentences": [
+  {
+   "who": null,
+   "text": "Le premier sourire de son bébé… et un grand vide.",
+   "start": 0.0,
+   "end": 2.637,
+   "words": [
+    {
+     "word": "Le",
+     "start": 0.04,
+     "end": 0.196
+    },
+    {
+     "word": "premier",
+     "start": 0.207,
+     "end": 0.542
+    },
+    {
+     "word": "sourire",
+     "start": 0.553,
+     "end": 0.91
+    },
+    {
+     "word": "de",
+     "start": 0.921,
+     "end": 1.022
+    },
+    {
+     "word": "son",
+     "start": 1.033,
+     "end": 1.178
+    },
+    {
+     "word": "bébé",
+     "start": 1.189,
+     "end": 1.524
+    },
+    {
+     "word": "et",
+     "start": 1.77,
+     "end": 1.836
+    },
+    {
+     "word": "un",
+     "start": 1.848,
+     "end": 1.926
+    },
+    {
+     "word": "grand",
+     "start": 1.937,
+     "end": 2.127
+    },
+    {
+     "word": "vide",
+     "start": 2.138,
+     "end": 2.517
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Le premier sourire. Le moment que tous les parents attendent.",
+   "start": 2.757,
+   "end": 6.494,
+   "words": [
+    {
+     "word": "Le",
+     "start": 2.797,
+     "end": 2.964
+    },
+    {
+     "word": "premier",
+     "start": 2.975,
+     "end": 3.299
+    },
+    {
+     "word": "sourire",
+     "start": 3.31,
+     "end": 3.924
+    },
+    {
+     "word": "Le",
+     "start": 4.7,
+     "end": 4.89
+    },
+    {
+     "word": "moment",
+     "start": 4.901,
+     "end": 5.213
+    },
+    {
+     "word": "que",
+     "start": 5.224,
+     "end": 5.358
+    },
+    {
+     "word": "tous",
+     "start": 5.369,
+     "end": 5.481
+    },
+    {
+     "word": "les",
+     "start": 5.492,
+     "end": 5.593
+    },
+    {
+     "word": "parents",
+     "start": 5.604,
+     "end": 5.872
+    },
+    {
+     "word": "attendent",
+     "start": 5.883,
+     "end": 6.374
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Et Clara ne ressent rien.",
+   "start": 6.614,
+   "end": 7.912,
+   "words": [
+    {
+     "word": "Et",
+     "start": 6.654,
+     "end": 6.754
+    },
+    {
+     "word": "Clara",
+     "start": 6.765,
+     "end": 7.1
+    },
+    {
+     "word": "ne",
+     "start": 7.111,
+     "end": 7.223
+    },
+    {
+     "word": "ressent",
+     "start": 7.234,
+     "end": 7.48
+    },
+    {
+     "word": "rien",
+     "start": 7.491,
+     "end": 7.792
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Pas de joie. Juste un vide. Puis la honte.",
+   "start": 8.912,
+   "end": 12.649,
+   "words": [
+    {
+     "word": "Pas",
+     "start": 8.952,
+     "end": 9.086
+    },
+    {
+     "word": "de",
+     "start": 9.097,
+     "end": 9.219
+    },
+    {
+     "word": "joie",
+     "start": 9.231,
+     "end": 9.577
+    },
+    {
+     "word": "Juste",
+     "start": 10.353,
+     "end": 10.665
+    },
+    {
+     "word": "un",
+     "start": 10.676,
+     "end": 10.743
+    },
+    {
+     "word": "vide",
+     "start": 10.754,
+     "end": 11.156
+    },
+    {
+     "word": "Puis",
+     "start": 11.926,
+     "end": 12.071
+    },
+    {
+     "word": "la",
+     "start": 12.082,
+     "end": 12.205
+    },
+    {
+     "word": "honte",
+     "start": 12.216,
+     "end": 12.529
+    }
+   ]
+  },
+  {
+   "who": "clara",
+   "text": "Qu'est-ce qui ne va pas chez moi ?",
+   "start": 12.769,
+   "end": 14.283,
+   "words": [
+    {
+     "word": "Qu'est-ce",
+     "start": 12.809,
+     "end": 13.083
+    },
+    {
+     "word": "qui",
+     "start": 13.096,
+     "end": 13.226
+    },
+    {
+     "word": "ne",
+     "start": 13.239,
+     "end": 13.343
+    },
+    {
+     "word": "va",
+     "start": 13.356,
+     "end": 13.499
+    },
+    {
+     "word": "pas",
+     "start": 13.512,
+     "end": 13.642
+    },
+    {
+     "word": "chez",
+     "start": 13.655,
+     "end": 13.812
+    },
+    {
+     "word": "moi",
+     "start": 13.825,
+     "end": 14.163
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Au troisième jour, elle avait pleuré pour rien. On lui avait dit : c'est le baby blues, ça passe.",
+   "start": 14.683,
+   "end": 20.083,
+   "words": [
+    {
+     "word": "Au",
+     "start": 14.723,
+     "end": 14.823
+    },
+    {
+     "word": "troisième",
+     "start": 14.834,
+     "end": 15.18
+    },
+    {
+     "word": "jour",
+     "start": 15.191,
+     "end": 15.459
+    },
+    {
+     "word": "elle",
+     "start": 15.738,
+     "end": 15.816
+    },
+    {
+     "word": "avait",
+     "start": 15.828,
+     "end": 15.973
+    },
+    {
+     "word": "pleuré",
+     "start": 15.984,
+     "end": 16.252
+    },
+    {
+     "word": "pour",
+     "start": 16.263,
+     "end": 16.43
+    },
+    {
+     "word": "rien",
+     "start": 16.441,
+     "end": 16.732
+    },
+    {
+     "word": "On",
+     "start": 17.507,
+     "end": 17.574
+    },
+    {
+     "word": "lui",
+     "start": 17.586,
+     "end": 17.697
+    },
+    {
+     "word": "avait",
+     "start": 17.708,
+     "end": 17.898
+    },
+    {
+     "word": "dit",
+     "start": 17.909,
+     "end": 18.132
+    },
+    {
+     "word": "c'est",
+     "start": 18.344,
+     "end": 18.478
+    },
+    {
+     "word": "le",
+     "start": 18.49,
+     "end": 18.59
+    },
+    {
+     "word": "baby",
+     "start": 18.601,
+     "end": 18.836
+    },
+    {
+     "word": "blues",
+     "start": 18.847,
+     "end": 19.215
+    },
+    {
+     "word": "ça",
+     "start": 19.394,
+     "end": 19.539
+    },
+    {
+     "word": "passe",
+     "start": 19.55,
+     "end": 19.963
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Le baby blues, oui, ça passe. En général, en moins de deux semaines.",
+   "start": 20.203,
+   "end": 24.967,
+   "words": [
+    {
+     "word": "Le",
+     "start": 20.243,
+     "end": 20.421
+    },
+    {
+     "word": "baby",
+     "start": 20.432,
+     "end": 20.7
+    },
+    {
+     "word": "blues",
+     "start": 20.711,
+     "end": 21.046
+    },
+    {
+     "word": "oui",
+     "start": 21.225,
+     "end": 21.381
+    },
+    {
+     "word": "ça",
+     "start": 21.571,
+     "end": 21.705
+    },
+    {
+     "word": "passe",
+     "start": 21.716,
+     "end": 22.151
+    },
+    {
+     "word": "En",
+     "start": 22.927,
+     "end": 23.083
+    },
+    {
+     "word": "général",
+     "start": 23.094,
+     "end": 23.664
+    },
+    {
+     "word": "en",
+     "start": 23.887,
+     "end": 23.943
+    },
+    {
+     "word": "moins",
+     "start": 23.954,
+     "end": 24.121
+    },
+    {
+     "word": "de",
+     "start": 24.132,
+     "end": 24.233
+    },
+    {
+     "word": "deux",
+     "start": 24.244,
+     "end": 24.367
+    },
+    {
+     "word": "semaines",
+     "start": 24.378,
+     "end": 24.847
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Mais Clara, elle, en est à cinq semaines.",
+   "start": 25.087,
+   "end": 27.512,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 25.127,
+     "end": 25.316
+    },
+    {
+     "word": "Clara",
+     "start": 25.328,
+     "end": 25.763
+    },
+    {
+     "word": "elle",
+     "start": 26.008,
+     "end": 26.187
+    },
+    {
+     "word": "en",
+     "start": 26.41,
+     "end": 26.455
+    },
+    {
+     "word": "est",
+     "start": 26.466,
+     "end": 26.566
+    },
+    {
+     "word": "à",
+     "start": 26.578,
+     "end": 26.7
+    },
+    {
+     "word": "cinq",
+     "start": 26.711,
+     "end": 26.912
+    },
+    {
+     "word": "semaines",
+     "start": 26.923,
+     "end": 27.392
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Quand ça dure plus de deux semaines, ou que ça s'aggrave, ça peut être une dépression post-partum. Et ça se soigne.",
+   "start": 27.912,
+   "end": 34.272,
+   "words": [
+    {
+     "word": "Quand",
+     "start": 27.952,
+     "end": 28.097
+    },
+    {
+     "word": "ça",
+     "start": 28.108,
+     "end": 28.242
+    },
+    {
+     "word": "dure",
+     "start": 28.253,
+     "end": 28.454
+    },
+    {
+     "word": "plus",
+     "start": 28.465,
+     "end": 28.632
+    },
+    {
+     "word": "de",
+     "start": 28.644,
+     "end": 28.778
+    },
+    {
+     "word": "deux",
+     "start": 28.789,
+     "end": 28.911
+    },
+    {
+     "word": "semaines",
+     "start": 28.923,
+     "end": 29.324
+    },
+    {
+     "word": "ou",
+     "start": 29.525,
+     "end": 29.57
+    },
+    {
+     "word": "que",
+     "start": 29.581,
+     "end": 29.704
+    },
+    {
+     "word": "ça",
+     "start": 29.715,
+     "end": 29.827
+    },
+    {
+     "word": "s'aggrave",
+     "start": 29.838,
+     "end": 30.329
+    },
+    {
+     "word": "ça",
+     "start": 30.664,
+     "end": 30.775
+    },
+    {
+     "word": "peut",
+     "start": 30.786,
+     "end": 30.909
+    },
+    {
+     "word": "être",
+     "start": 30.92,
+     "end": 31.155
+    },
+    {
+     "word": "une",
+     "start": 31.166,
+     "end": 31.255
+    },
+    {
+     "word": "dépression",
+     "start": 31.266,
+     "end": 31.735
+    },
+    {
+     "word": "post-partum",
+     "start": 31.746,
+     "end": 32.55
+    },
+    {
+     "word": "Et",
+     "start": 33.326,
+     "end": 33.415
+    },
+    {
+     "word": "ça",
+     "start": 33.426,
+     "end": 33.56
+    },
+    {
+     "word": "se",
+     "start": 33.571,
+     "end": 33.683
+    },
+    {
+     "word": "soigne",
+     "start": 33.694,
+     "end": 34.152
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Clara en a parlé. Elle a été suivie.",
+   "start": 34.392,
+   "end": 37.236,
+   "words": [
+    {
+     "word": "Clara",
+     "start": 34.432,
+     "end": 34.833
+    },
+    {
+     "word": "en",
+     "start": 34.845,
+     "end": 34.9
+    },
+    {
+     "word": "a",
+     "start": 34.912,
+     "end": 35.012
+    },
+    {
+     "word": "parlé",
+     "start": 35.023,
+     "end": 35.458
+    },
+    {
+     "word": "Elle",
+     "start": 36.234,
+     "end": 36.379
+    },
+    {
+     "word": "a",
+     "start": 36.391,
+     "end": 36.435
+    },
+    {
+     "word": "été",
+     "start": 36.446,
+     "end": 36.636
+    },
+    {
+     "word": "suivie",
+     "start": 36.647,
+     "end": 37.116
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Un mois plus tard, son bébé lui sourit.",
+   "start": 37.356,
+   "end": 39.469,
+   "words": [
+    {
+     "word": "Un",
+     "start": 37.396,
+     "end": 37.518
+    },
+    {
+     "word": "mois",
+     "start": 37.53,
+     "end": 37.663
+    },
+    {
+     "word": "plus",
+     "start": 37.675,
+     "end": 37.831
+    },
+    {
+     "word": "tard",
+     "start": 37.842,
+     "end": 38.166
+    },
+    {
+     "word": "son",
+     "start": 38.378,
+     "end": 38.545
+    },
+    {
+     "word": "bébé",
+     "start": 38.556,
+     "end": 38.791
+    },
+    {
+     "word": "lui",
+     "start": 38.802,
+     "end": 38.936
+    },
+    {
+     "word": "sourit",
+     "start": 38.947,
+     "end": 39.349
+    }
+   ]
+  },
+  {
+   "who": null,
+   "text": "Et cette fois, elle sent tout.",
+   "start": 39.869,
+   "end": 41.334,
+   "words": [
+    {
+     "word": "Et",
+     "start": 39.909,
+     "end": 39.998
+    },
+    {
+     "word": "cette",
+     "start": 40.009,
+     "end": 40.21
+    },
+    {
+     "word": "fois",
+     "start": 40.221,
+     "end": 40.489
+    },
+    {
+     "word": "elle",
+     "start": 40.712,
+     "end": 40.813
+    },
+    {
+     "word": "sent",
+     "start": 40.824,
+     "end": 40.991
+    },
+    {
+     "word": "tout",
+     "start": 41.002,
+     "end": 41.214
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,493 @@
+{
+ "duration": 27.562,
+ "sentences": [
+  {
+   "text": "Tu vis avec une dépression, une schizophrénie ou un trouble bipolaire ?",
+   "start": 0.0,
+   "end": 3.363,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 0.04,
+     "end": 0.207
+    },
+    {
+     "word": "vis",
+     "start": 0.218,
+     "end": 0.397
+    },
+    {
+     "word": "avec",
+     "start": 0.408,
+     "end": 0.62
+    },
+    {
+     "word": "une",
+     "start": 0.631,
+     "end": 0.732
+    },
+    {
+     "word": "dépression",
+     "start": 0.743,
+     "end": 1.267
+    },
+    {
+     "word": "une",
+     "start": 1.457,
+     "end": 1.524
+    },
+    {
+     "word": "schizophrénie",
+     "start": 1.535,
+     "end": 2.216
+    },
+    {
+     "word": "ou",
+     "start": 2.227,
+     "end": 2.316
+    },
+    {
+     "word": "un",
+     "start": 2.328,
+     "end": 2.395
+    },
+    {
+     "word": "trouble",
+     "start": 2.406,
+     "end": 2.674
+    },
+    {
+     "word": "bipolaire",
+     "start": 2.685,
+     "end": 3.243
+    }
+   ]
+  },
+  {
+   "text": "Ton avis peut aider à améliorer le suivi en psychiatrie.",
+   "start": 3.583,
+   "end": 6.276,
+   "words": [
+    {
+     "word": "Ton",
+     "start": 3.623,
+     "end": 3.757
+    },
+    {
+     "word": "avis",
+     "start": 3.768,
+     "end": 4.036
+    },
+    {
+     "word": "peut",
+     "start": 4.047,
+     "end": 4.181
+    },
+    {
+     "word": "aider",
+     "start": 4.192,
+     "end": 4.493
+    },
+    {
+     "word": "à",
+     "start": 4.504,
+     "end": 4.594
+    },
+    {
+     "word": "améliorer",
+     "start": 4.605,
+     "end": 5.074
+    },
+    {
+     "word": "le",
+     "start": 5.085,
+     "end": 5.174
+    },
+    {
+     "word": "suivi",
+     "start": 5.185,
+     "end": 5.453
+    },
+    {
+     "word": "en",
+     "start": 5.464,
+     "end": 5.52
+    },
+    {
+     "word": "psychiatrie",
+     "start": 5.531,
+     "end": 6.156
+    }
+   ]
+  },
+  {
+   "text": "Callyope développe une application, et cherche des testeurs.",
+   "start": 6.496,
+   "end": 9.401,
+   "words": [
+    {
+     "word": "Callyope",
+     "start": 6.536,
+     "end": 6.915
+    },
+    {
+     "word": "développe",
+     "start": 6.926,
+     "end": 7.283
+    },
+    {
+     "word": "une",
+     "start": 7.295,
+     "end": 7.384
+    },
+    {
+     "word": "application",
+     "start": 7.395,
+     "end": 7.975
+    },
+    {
+     "word": "et",
+     "start": 8.277,
+     "end": 8.31
+    },
+    {
+     "word": "cherche",
+     "start": 8.321,
+     "end": 8.6
+    },
+    {
+     "word": "des",
+     "start": 8.612,
+     "end": 8.723
+    },
+    {
+     "word": "testeurs",
+     "start": 8.734,
+     "end": 9.281
+    }
+   ]
+  },
+  {
+   "text": "Vingt minutes en visio, du 4 au 9 janvier.",
+   "start": 9.621,
+   "end": 12.203,
+   "words": [
+    {
+     "word": "Vingt",
+     "start": 9.661,
+     "end": 9.862
+    },
+    {
+     "word": "minutes",
+     "start": 9.873,
+     "end": 10.175
+    },
+    {
+     "word": "en",
+     "start": 10.186,
+     "end": 10.253
+    },
+    {
+     "word": "visio",
+     "start": 10.264,
+     "end": 10.655
+    },
+    {
+     "word": "du",
+     "start": 10.945,
+     "end": 11.056
+    },
+    {
+     "word": "4",
+     "start": 11.068,
+     "end": 11.358
+    },
+    {
+     "word": "au",
+     "start": 11.369,
+     "end": 11.414
+    },
+    {
+     "word": "9 janvier",
+     "start": 11.425,
+     "end": 12.083
+    }
+   ]
+  },
+  {
+   "text": "Tu lis un court document, tu découvres l'appli, et tu dis ce qui est clair… ou pas.",
+   "start": 12.423,
+   "end": 16.612,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 12.463,
+     "end": 12.63
+    },
+    {
+     "word": "lis",
+     "start": 12.641,
+     "end": 12.786
+    },
+    {
+     "word": "un",
+     "start": 12.797,
+     "end": 12.876
+    },
+    {
+     "word": "court",
+     "start": 12.887,
+     "end": 13.077
+    },
+    {
+     "word": "document",
+     "start": 13.088,
+     "end": 13.523
+    },
+    {
+     "word": "tu",
+     "start": 13.735,
+     "end": 13.847
+    },
+    {
+     "word": "découvres",
+     "start": 13.858,
+     "end": 14.237
+    },
+    {
+     "word": "l'appli",
+     "start": 14.248,
+     "end": 14.617
+    },
+    {
+     "word": "et",
+     "start": 14.94,
+     "end": 14.985
+    },
+    {
+     "word": "tu",
+     "start": 14.996,
+     "end": 15.13
+    },
+    {
+     "word": "dis",
+     "start": 15.141,
+     "end": 15.275
+    },
+    {
+     "word": "ce",
+     "start": 15.286,
+     "end": 15.42
+    },
+    {
+     "word": "qui",
+     "start": 15.431,
+     "end": 15.576
+    },
+    {
+     "word": "est",
+     "start": 15.588,
+     "end": 15.632
+    },
+    {
+     "word": "clair",
+     "start": 15.643,
+     "end": 16.034
+    },
+    {
+     "word": "ou",
+     "start": 16.201,
+     "end": 16.246
+    },
+    {
+     "word": "pas",
+     "start": 16.257,
+     "end": 16.492
+    }
+   ]
+  },
+  {
+   "text": "Une carte-cadeau de cinquante euros est offerte.",
+   "start": 16.832,
+   "end": 19.201,
+   "words": [
+    {
+     "word": "Une",
+     "start": 16.872,
+     "end": 17.028
+    },
+    {
+     "word": "carte-cadeau",
+     "start": 17.039,
+     "end": 17.653
+    },
+    {
+     "word": "de",
+     "start": 17.664,
+     "end": 17.787
+    },
+    {
+     "word": "cinquante",
+     "start": 17.798,
+     "end": 18.166
+    },
+    {
+     "word": "euros",
+     "start": 18.177,
+     "end": 18.389
+    },
+    {
+     "word": "est",
+     "start": 18.401,
+     "end": 18.468
+    },
+    {
+     "word": "offerte",
+     "start": 18.479,
+     "end": 19.081
+    }
+   ]
+  },
+  {
+   "text": "Tu as entre 18 et 65 ans, et tu parles français ?",
+   "start": 19.421,
+   "end": 22.527,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 19.461,
+     "end": 19.628
+    },
+    {
+     "word": "as",
+     "start": 19.639,
+     "end": 19.74
+    },
+    {
+     "word": "entre 18 et 65 ans",
+     "start": 19.751,
+     "end": 21.235
+    },
+    {
+     "word": "et",
+     "start": 21.514,
+     "end": 21.57
+    },
+    {
+     "word": "tu",
+     "start": 21.581,
+     "end": 21.704
+    },
+    {
+     "word": "parles",
+     "start": 21.715,
+     "end": 21.938
+    },
+    {
+     "word": "français",
+     "start": 21.949,
+     "end": 22.407
+    }
+   ]
+  },
+  {
+   "text": "C'est volontaire, et tu peux arrêter à tout moment.",
+   "start": 22.747,
+   "end": 25.351,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 22.787,
+     "end": 22.965
+    },
+    {
+     "word": "volontaire",
+     "start": 22.976,
+     "end": 23.557
+    },
+    {
+     "word": "et",
+     "start": 23.892,
+     "end": 23.925
+    },
+    {
+     "word": "tu",
+     "start": 23.936,
+     "end": 24.081
+    },
+    {
+     "word": "peux",
+     "start": 24.092,
+     "end": 24.226
+    },
+    {
+     "word": "arrêter",
+     "start": 24.238,
+     "end": 24.662
+    },
+    {
+     "word": "à",
+     "start": 24.673,
+     "end": 24.74
+    },
+    {
+     "word": "tout",
+     "start": 24.751,
+     "end": 24.874
+    },
+    {
+     "word": "moment",
+     "start": 24.885,
+     "end": 25.231
+    }
+   ]
+  },
+  {
+   "text": "Le lien pour t'inscrire est sur ma chaîne.",
+   "start": 25.571,
+   "end": 27.562,
+   "words": [
+    {
+     "word": "Le",
+     "start": 25.611,
+     "end": 25.756
+    },
+    {
+     "word": "lien",
+     "start": 25.768,
+     "end": 25.98
+    },
+    {
+     "word": "pour",
+     "start": 25.991,
+     "end": 26.158
+    },
+    {
+     "word": "t'inscrire",
+     "start": 26.169,
+     "end": 26.616
+    },
+    {
+     "word": "est",
+     "start": 26.627,
+     "end": 26.683
+    },
+    {
+     "word": "sur",
+     "start": 26.694,
+     "end": 26.861
+    },
+    {
+     "word": "ma",
+     "start": 26.873,
+     "end": 26.984
+    },
+    {
+     "word": "chaîne",
+     "start": 26.995,
+     "end": 27.442
+    }
+   ]
+  }
+ ]
+}

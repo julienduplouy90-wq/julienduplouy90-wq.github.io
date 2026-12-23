@@ -1,0 +1,679 @@
+{
+ "duration": 42.797,
+ "sentences": [
+  {
+   "text": "Tom a crié. Fort. Pour un verre de lait renversé.",
+   "start": 0.0,
+   "end": 4.27,
+   "words": [
+    {
+     "word": "Tom",
+     "start": 0.04,
+     "end": 0.245
+    },
+    {
+     "word": "a",
+     "start": 0.256,
+     "end": 0.302
+    },
+    {
+     "word": "crié",
+     "start": 0.313,
+     "end": 0.79
+    },
+    {
+     "word": "Fort",
+     "start": 1.584,
+     "end": 2.061
+    },
+    {
+     "word": "Pour",
+     "start": 2.831,
+     "end": 3.036
+    },
+    {
+     "word": "un",
+     "start": 3.047,
+     "end": 3.115
+    },
+    {
+     "word": "verre",
+     "start": 3.127,
+     "end": 3.309
+    },
+    {
+     "word": "de",
+     "start": 3.32,
+     "end": 3.422
+    },
+    {
+     "word": "lait",
+     "start": 3.434,
+     "end": 3.525
+    },
+    {
+     "word": "renversé",
+     "start": 3.536,
+     "end": 4.15
+    }
+   ]
+  },
+  {
+   "text": "Lou, sept ans, a murmuré : « Pardon, papa. »",
+   "start": 4.57,
+   "end": 7.946,
+   "words": [
+    {
+     "word": "Lou",
+     "start": 4.61,
+     "end": 4.883
+    },
+    {
+     "word": "sept",
+     "start": 5.11,
+     "end": 5.417
+    },
+    {
+     "word": "ans",
+     "start": 5.429,
+     "end": 5.588
+    },
+    {
+     "word": "a",
+     "start": 5.849,
+     "end": 5.906
+    },
+    {
+     "word": "murmuré",
+     "start": 5.917,
+     "end": 6.474
+    },
+    {
+     "word": "Pardon",
+     "start": 6.735,
+     "end": 7.167
+    },
+    {
+     "word": "papa",
+     "start": 7.406,
+     "end": 7.826
+    }
+   ]
+  },
+  {
+   "text": "Puis la porte a claqué.",
+   "start": 8.246,
+   "end": 9.497,
+   "words": [
+    {
+     "word": "Puis",
+     "start": 8.286,
+     "end": 8.434
+    },
+    {
+     "word": "la",
+     "start": 8.446,
+     "end": 8.548
+    },
+    {
+     "word": "porte",
+     "start": 8.559,
+     "end": 8.809
+    },
+    {
+     "word": "a",
+     "start": 8.821,
+     "end": 8.866
+    },
+    {
+     "word": "claqué",
+     "start": 8.877,
+     "end": 9.377
+    }
+   ]
+  },
+  {
+   "text": "Le lendemain matin, sur le frigo, il y a un nouveau dessin.",
+   "start": 10.097,
+   "end": 13.36,
+   "words": [
+    {
+     "word": "Le",
+     "start": 10.137,
+     "end": 10.297
+    },
+    {
+     "word": "lendemain",
+     "start": 10.308,
+     "end": 10.672
+    },
+    {
+     "word": "matin",
+     "start": 10.683,
+     "end": 11.058
+    },
+    {
+     "word": "sur",
+     "start": 11.297,
+     "end": 11.467
+    },
+    {
+     "word": "le",
+     "start": 11.478,
+     "end": 11.581
+    },
+    {
+     "word": "frigo",
+     "start": 11.592,
+     "end": 11.978
+    },
+    {
+     "word": "il",
+     "start": 12.24,
+     "end": 12.331
+    },
+    {
+     "word": "y",
+     "start": 12.342,
+     "end": 12.41
+    },
+    {
+     "word": "a",
+     "start": 12.422,
+     "end": 12.456
+    },
+    {
+     "word": "un",
+     "start": 12.467,
+     "end": 12.524
+    },
+    {
+     "word": "nouveau",
+     "start": 12.535,
+     "end": 12.797
+    },
+    {
+     "word": "dessin",
+     "start": 12.808,
+     "end": 13.24
+    }
+   ]
+  },
+  {
+   "text": "Lou a dessiné son papa. Sous un gros nuage noir.",
+   "start": 13.66,
+   "end": 17.145,
+   "words": [
+    {
+     "word": "Lou",
+     "start": 13.7,
+     "end": 13.928
+    },
+    {
+     "word": "a",
+     "start": 13.939,
+     "end": 14.007
+    },
+    {
+     "word": "dessiné",
+     "start": 14.019,
+     "end": 14.428
+    },
+    {
+     "word": "son",
+     "start": 14.439,
+     "end": 14.587
+    },
+    {
+     "word": "papa",
+     "start": 14.598,
+     "end": 14.973
+    },
+    {
+     "word": "Sous",
+     "start": 15.753,
+     "end": 15.957
+    },
+    {
+     "word": "un",
+     "start": 15.969,
+     "end": 16.128
+    },
+    {
+     "word": "gros",
+     "start": 16.139,
+     "end": 16.321
+    },
+    {
+     "word": "nuage",
+     "start": 16.332,
+     "end": 16.582
+    },
+    {
+     "word": "noir",
+     "start": 16.594,
+     "end": 17.025
+    }
+   ]
+  },
+  {
+   "text": "Tom n'est pas méchant.",
+   "start": 18.545,
+   "end": 19.524,
+   "words": [
+    {
+     "word": "Tom",
+     "start": 18.585,
+     "end": 18.801
+    },
+    {
+     "word": "n'est",
+     "start": 18.813,
+     "end": 18.915
+    },
+    {
+     "word": "pas",
+     "start": 18.926,
+     "end": 19.04
+    },
+    {
+     "word": "méchant",
+     "start": 19.051,
+     "end": 19.404
+    }
+   ]
+  },
+  {
+   "text": "Il n'est pas violent. Il n'a jamais levé la main sur personne.",
+   "start": 19.724,
+   "end": 23.218,
+   "words": [
+    {
+     "word": "Il",
+     "start": 19.764,
+     "end": 19.877
+    },
+    {
+     "word": "n'est",
+     "start": 19.889,
+     "end": 20.002
+    },
+    {
+     "word": "pas",
+     "start": 20.014,
+     "end": 20.15
+    },
+    {
+     "word": "violent",
+     "start": 20.161,
+     "end": 20.559
+    },
+    {
+     "word": "Il",
+     "start": 21.336,
+     "end": 21.484
+    },
+    {
+     "word": "n'a",
+     "start": 21.496,
+     "end": 21.598
+    },
+    {
+     "word": "jamais",
+     "start": 21.609,
+     "end": 21.882
+    },
+    {
+     "word": "levé",
+     "start": 21.893,
+     "end": 22.109
+    },
+    {
+     "word": "la",
+     "start": 22.121,
+     "end": 22.234
+    },
+    {
+     "word": "main",
+     "start": 22.246,
+     "end": 22.371
+    },
+    {
+     "word": "sur",
+     "start": 22.382,
+     "end": 22.541
+    },
+    {
+     "word": "personne",
+     "start": 22.552,
+     "end": 23.098
+    }
+   ]
+  },
+  {
+   "text": "Tom est en dépression. Et personne ne le sait. Pas même lui.",
+   "start": 23.518,
+   "end": 27.799,
+   "words": [
+    {
+     "word": "Tom",
+     "start": 23.558,
+     "end": 23.763
+    },
+    {
+     "word": "est",
+     "start": 23.774,
+     "end": 23.808
+    },
+    {
+     "word": "en",
+     "start": 23.82,
+     "end": 23.933
+    },
+    {
+     "word": "dépression",
+     "start": 23.945,
+     "end": 24.502
+    },
+    {
+     "word": "Et",
+     "start": 25.293,
+     "end": 25.372
+    },
+    {
+     "word": "personne",
+     "start": 25.383,
+     "end": 25.747
+    },
+    {
+     "word": "ne",
+     "start": 25.758,
+     "end": 25.838
+    },
+    {
+     "word": "le",
+     "start": 25.849,
+     "end": 25.94
+    },
+    {
+     "word": "sait",
+     "start": 25.952,
+     "end": 26.224
+    },
+    {
+     "word": "Pas",
+     "start": 27.02,
+     "end": 27.122
+    },
+    {
+     "word": "même",
+     "start": 27.133,
+     "end": 27.327
+    },
+    {
+     "word": "lui",
+     "start": 27.338,
+     "end": 27.679
+    }
+   ]
+  },
+  {
+   "text": "Parce que chez beaucoup d'hommes, la dépression ne ressemble pas à de la tristesse.",
+   "start": 28.199,
+   "end": 31.723,
+   "words": [
+    {
+     "word": "Parce",
+     "start": 28.239,
+     "end": 28.455
+    },
+    {
+     "word": "que",
+     "start": 28.467,
+     "end": 28.592
+    },
+    {
+     "word": "chez",
+     "start": 28.603,
+     "end": 28.739
+    },
+    {
+     "word": "beaucoup",
+     "start": 28.751,
+     "end": 28.978
+    },
+    {
+     "word": "d'hommes",
+     "start": 28.989,
+     "end": 29.296
+    },
+    {
+     "word": "la",
+     "start": 29.546,
+     "end": 29.649
+    },
+    {
+     "word": "dépression",
+     "start": 29.66,
+     "end": 30.126
+    },
+    {
+     "word": "ne",
+     "start": 30.137,
+     "end": 30.228
+    },
+    {
+     "word": "ressemble",
+     "start": 30.239,
+     "end": 30.637
+    },
+    {
+     "word": "pas",
+     "start": 30.649,
+     "end": 30.774
+    },
+    {
+     "word": "à",
+     "start": 30.785,
+     "end": 30.853
+    },
+    {
+     "word": "de",
+     "start": 30.864,
+     "end": 30.933
+    },
+    {
+     "word": "la",
+     "start": 30.944,
+     "end": 31.024
+    },
+    {
+     "word": "tristesse",
+     "start": 31.035,
+     "end": 31.603
+    }
+   ]
+  },
+  {
+   "text": "Elle ressemble à… ça.",
+   "start": 31.873,
+   "end": 33.214,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 31.913,
+     "end": 32.038
+    },
+    {
+     "word": "ressemble",
+     "start": 32.049,
+     "end": 32.481
+    },
+    {
+     "word": "à",
+     "start": 32.492,
+     "end": 32.549
+    },
+    {
+     "word": "ça",
+     "start": 32.765,
+     "end": 33.094
+    }
+   ]
+  },
+  {
+   "text": "Il y a quatre signes. Et le dernier, presque personne ne le voit.",
+   "start": 34.714,
+   "end": 38.734,
+   "words": [
+    {
+     "word": "Il",
+     "start": 34.754,
+     "end": 34.902
+    },
+    {
+     "word": "y",
+     "start": 34.914,
+     "end": 34.97
+    },
+    {
+     "word": "a",
+     "start": 34.982,
+     "end": 35.016
+    },
+    {
+     "word": "quatre",
+     "start": 35.027,
+     "end": 35.3
+    },
+    {
+     "word": "signes",
+     "start": 35.311,
+     "end": 35.698
+    },
+    {
+     "word": "Et",
+     "start": 36.466,
+     "end": 36.579
+    },
+    {
+     "word": "le",
+     "start": 36.591,
+     "end": 36.693
+    },
+    {
+     "word": "dernier",
+     "start": 36.704,
+     "end": 37.159
+    },
+    {
+     "word": "presque",
+     "start": 37.443,
+     "end": 37.75
+    },
+    {
+     "word": "personne",
+     "start": 37.761,
+     "end": 38.148
+    },
+    {
+     "word": "ne",
+     "start": 38.159,
+     "end": 38.227
+    },
+    {
+     "word": "le",
+     "start": 38.239,
+     "end": 38.329
+    },
+    {
+     "word": "voit",
+     "start": 38.341,
+     "end": 38.614
+    }
+   ]
+  },
+  {
+   "text": "Si tu penses à ton père, à ton frère, ou à toi… reste jusqu'au bout.",
+   "start": 39.034,
+   "end": 42.797,
+   "words": [
+    {
+     "word": "Si",
+     "start": 39.074,
+     "end": 39.256
+    },
+    {
+     "word": "tu",
+     "start": 39.268,
+     "end": 39.415
+    },
+    {
+     "word": "penses",
+     "start": 39.427,
+     "end": 39.699
+    },
+    {
+     "word": "à",
+     "start": 39.711,
+     "end": 39.768
+    },
+    {
+     "word": "ton",
+     "start": 39.779,
+     "end": 39.938
+    },
+    {
+     "word": "père",
+     "start": 39.949,
+     "end": 40.302
+    },
+    {
+     "word": "à",
+     "start": 40.449,
+     "end": 40.495
+    },
+    {
+     "word": "ton",
+     "start": 40.506,
+     "end": 40.654
+    },
+    {
+     "word": "frère",
+     "start": 40.665,
+     "end": 41.063
+    },
+    {
+     "word": "ou",
+     "start": 41.222,
+     "end": 41.279
+    },
+    {
+     "word": "à",
+     "start": 41.29,
+     "end": 41.359
+    },
+    {
+     "word": "toi",
+     "start": 41.37,
+     "end": 41.654
+    },
+    {
+     "word": "reste",
+     "start": 41.87,
+     "end": 42.177
+    },
+    {
+     "word": "jusqu'au",
+     "start": 42.188,
+     "end": 42.484
+    },
+    {
+     "word": "bout",
+     "start": 42.495,
+     "end": 42.677
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,667 @@
+{
+ "duration": 38.762,
+ "sentences": [
+  {
+   "text": "Après une naissance, on attend du bonheur. Pourtant, ce n'est pas toujours le cas.",
+   "start": 0.0,
+   "end": 4.652,
+   "words": [
+    {
+     "word": "Après",
+     "start": 0.04,
+     "end": 0.363
+    },
+    {
+     "word": "une",
+     "start": 0.374,
+     "end": 0.486
+    },
+    {
+     "word": "naissance",
+     "start": 0.497,
+     "end": 1.033
+    },
+    {
+     "word": "on",
+     "start": 1.223,
+     "end": 1.256
+    },
+    {
+     "word": "attend",
+     "start": 1.267,
+     "end": 1.557
+    },
+    {
+     "word": "du",
+     "start": 1.569,
+     "end": 1.68
+    },
+    {
+     "word": "bonheur",
+     "start": 1.691,
+     "end": 2.182
+    },
+    {
+     "word": "Pourtant",
+     "start": 2.947,
+     "end": 3.327
+    },
+    {
+     "word": "ce",
+     "start": 3.583,
+     "end": 3.684
+    },
+    {
+     "word": "n'est",
+     "start": 3.695,
+     "end": 3.784
+    },
+    {
+     "word": "pas",
+     "start": 3.795,
+     "end": 3.907
+    },
+    {
+     "word": "toujours",
+     "start": 3.918,
+     "end": 4.175
+    },
+    {
+     "word": "le",
+     "start": 4.186,
+     "end": 4.275
+    },
+    {
+     "word": "cas",
+     "start": 4.286,
+     "end": 4.532
+    }
+   ]
+  },
+  {
+   "text": "Le baby blues, quelques jours de larmes après l'accouchement, c'est fréquent, et ça passe vite.",
+   "start": 4.872,
+   "end": 9.44,
+   "words": [
+    {
+     "word": "Le",
+     "start": 4.912,
+     "end": 5.09
+    },
+    {
+     "word": "baby",
+     "start": 5.101,
+     "end": 5.358
+    },
+    {
+     "word": "blues",
+     "start": 5.369,
+     "end": 5.738
+    },
+    {
+     "word": "quelques",
+     "start": 5.983,
+     "end": 6.24
+    },
+    {
+     "word": "jours",
+     "start": 6.251,
+     "end": 6.429
+    },
+    {
+     "word": "de",
+     "start": 6.441,
+     "end": 6.53
+    },
+    {
+     "word": "larmes",
+     "start": 6.541,
+     "end": 6.775
+    },
+    {
+     "word": "après",
+     "start": 6.787,
+     "end": 6.976
+    },
+    {
+     "word": "l'accouchement",
+     "start": 6.988,
+     "end": 7.479
+    },
+    {
+     "word": "c'est",
+     "start": 7.713,
+     "end": 7.858
+    },
+    {
+     "word": "fréquent",
+     "start": 7.869,
+     "end": 8.271
+    },
+    {
+     "word": "et",
+     "start": 8.55,
+     "end": 8.584
+    },
+    {
+     "word": "ça",
+     "start": 8.595,
+     "end": 8.717
+    },
+    {
+     "word": "passe",
+     "start": 8.729,
+     "end": 8.941
+    },
+    {
+     "word": "vite",
+     "start": 8.952,
+     "end": 9.32
+    }
+   ]
+  },
+  {
+   "text": "La dépression post-partum, elle, dure : des semaines, parfois des mois.",
+   "start": 9.66,
+   "end": 14.139,
+   "words": [
+    {
+     "word": "La",
+     "start": 9.7,
+     "end": 9.867
+    },
+    {
+     "word": "dépression",
+     "start": 9.878,
+     "end": 10.403
+    },
+    {
+     "word": "post-partum",
+     "start": 10.414,
+     "end": 11.229
+    },
+    {
+     "word": "elle",
+     "start": 11.474,
+     "end": 11.675
+    },
+    {
+     "word": "dure",
+     "start": 11.999,
+     "end": 12.322
+    },
+    {
+     "word": "des",
+     "start": 12.557,
+     "end": 12.668
+    },
+    {
+     "word": "semaines",
+     "start": 12.68,
+     "end": 13.115
+    },
+    {
+     "word": "parfois",
+     "start": 13.293,
+     "end": 13.617
+    },
+    {
+     "word": "des",
+     "start": 13.628,
+     "end": 13.74
+    },
+    {
+     "word": "mois",
+     "start": 13.751,
+     "end": 14.019
+    }
+   ]
+  },
+  {
+   "text": "Épuisement, larmes, angoisse, l'impression d'être une mauvaise mère.",
+   "start": 14.359,
+   "end": 18.068,
+   "words": [
+    {
+     "word": "Épuisement",
+     "start": 14.399,
+     "end": 14.957
+    },
+    {
+     "word": "larmes",
+     "start": 15.191,
+     "end": 15.537
+    },
+    {
+     "word": "angoisse",
+     "start": 15.738,
+     "end": 16.207
+    },
+    {
+     "word": "l'impression",
+     "start": 16.452,
+     "end": 16.921
+    },
+    {
+     "word": "d'être",
+     "start": 16.932,
+     "end": 17.155
+    },
+    {
+     "word": "une",
+     "start": 17.166,
+     "end": 17.256
+    },
+    {
+     "word": "mauvaise",
+     "start": 17.267,
+     "end": 17.568
+    },
+    {
+     "word": "mère",
+     "start": 17.579,
+     "end": 17.948
+    }
+   ]
+  },
+  {
+   "text": "Parfois, du mal à se sentir proche de son bébé.",
+   "start": 18.288,
+   "end": 20.869,
+   "words": [
+    {
+     "word": "Parfois",
+     "start": 18.328,
+     "end": 18.763
+    },
+    {
+     "word": "du",
+     "start": 19.02,
+     "end": 19.142
+    },
+    {
+     "word": "mal",
+     "start": 19.154,
+     "end": 19.354
+    },
+    {
+     "word": "à",
+     "start": 19.366,
+     "end": 19.41
+    },
+    {
+     "word": "se",
+     "start": 19.421,
+     "end": 19.533
+    },
+    {
+     "word": "sentir",
+     "start": 19.544,
+     "end": 19.857
+    },
+    {
+     "word": "proche",
+     "start": 19.868,
+     "end": 20.125
+    },
+    {
+     "word": "de",
+     "start": 20.136,
+     "end": 20.225
+    },
+    {
+     "word": "son",
+     "start": 20.236,
+     "end": 20.37
+    },
+    {
+     "word": "bébé",
+     "start": 20.381,
+     "end": 20.749
+    }
+   ]
+  },
+  {
+   "text": "Elle touche environ une mère sur six.",
+   "start": 21.089,
+   "end": 22.912,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 21.129,
+     "end": 21.296
+    },
+    {
+     "word": "touche",
+     "start": 21.307,
+     "end": 21.564
+    },
+    {
+     "word": "environ",
+     "start": 21.575,
+     "end": 21.921
+    },
+    {
+     "word": "une",
+     "start": 21.932,
+     "end": 22.044
+    },
+    {
+     "word": "mère",
+     "start": 22.055,
+     "end": 22.222
+    },
+    {
+     "word": "sur",
+     "start": 22.234,
+     "end": 22.401
+    },
+    {
+     "word": "six",
+     "start": 22.412,
+     "end": 22.792
+    }
+   ]
+  },
+  {
+   "text": "Et les pères aussi peuvent être concernés.",
+   "start": 23.132,
+   "end": 25.033,
+   "words": [
+    {
+     "word": "Et",
+     "start": 23.172,
+     "end": 23.228
+    },
+    {
+     "word": "les",
+     "start": 23.239,
+     "end": 23.351
+    },
+    {
+     "word": "pères",
+     "start": 23.362,
+     "end": 23.596
+    },
+    {
+     "word": "aussi",
+     "start": 23.607,
+     "end": 23.909
+    },
+    {
+     "word": "peuvent",
+     "start": 23.92,
+     "end": 24.11
+    },
+    {
+     "word": "être",
+     "start": 24.121,
+     "end": 24.344
+    },
+    {
+     "word": "concernés",
+     "start": 24.355,
+     "end": 24.913
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : avoir honte, et se taire parce qu'on « devrait être heureuse ».",
+   "start": 25.253,
+   "end": 29.04,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 25.293,
+     "end": 25.46
+    },
+    {
+     "word": "le",
+     "start": 25.471,
+     "end": 25.583
+    },
+    {
+     "word": "piège",
+     "start": 25.594,
+     "end": 25.985
+    },
+    {
+     "word": "avoir",
+     "start": 26.163,
+     "end": 26.442
+    },
+    {
+     "word": "honte",
+     "start": 26.453,
+     "end": 26.699
+    },
+    {
+     "word": "et",
+     "start": 27.0,
+     "end": 27.056
+    },
+    {
+     "word": "se",
+     "start": 27.067,
+     "end": 27.212
+    },
+    {
+     "word": "taire",
+     "start": 27.223,
+     "end": 27.458
+    },
+    {
+     "word": "parce",
+     "start": 27.469,
+     "end": 27.692
+    },
+    {
+     "word": "qu'on",
+     "start": 27.703,
+     "end": 27.882
+    },
+    {
+     "word": "devrait",
+     "start": 28.016,
+     "end": 28.25
+    },
+    {
+     "word": "être",
+     "start": 28.261,
+     "end": 28.485
+    },
+    {
+     "word": "heureuse",
+     "start": 28.496,
+     "end": 28.92
+    }
+   ]
+  },
+  {
+   "text": "Ce n'est pas un manque d'amour : c'est une maladie, et ça se soigne.",
+   "start": 29.26,
+   "end": 32.712,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 29.3,
+     "end": 29.423
+    },
+    {
+     "word": "n'est",
+     "start": 29.434,
+     "end": 29.557
+    },
+    {
+     "word": "pas",
+     "start": 29.568,
+     "end": 29.691
+    },
+    {
+     "word": "un",
+     "start": 29.702,
+     "end": 29.825
+    },
+    {
+     "word": "manque",
+     "start": 29.836,
+     "end": 30.014
+    },
+    {
+     "word": "d'amour",
+     "start": 30.025,
+     "end": 30.461
+    },
+    {
+     "word": "c'est",
+     "start": 30.717,
+     "end": 30.851
+    },
+    {
+     "word": "une",
+     "start": 30.863,
+     "end": 31.075
+    },
+    {
+     "word": "maladie",
+     "start": 31.086,
+     "end": 31.51
+    },
+    {
+     "word": "et",
+     "start": 31.822,
+     "end": 31.867
+    },
+    {
+     "word": "ça",
+     "start": 31.878,
+     "end": 32.023
+    },
+    {
+     "word": "se",
+     "start": 32.034,
+     "end": 32.157
+    },
+    {
+     "word": "soigne",
+     "start": 32.168,
+     "end": 32.592
+    }
+   ]
+  },
+  {
+   "text": "Parles-en à ta sage-femme, à ton médecin, ou à la PMI.",
+   "start": 32.932,
+   "end": 36.094,
+   "words": [
+    {
+     "word": "Parles-en",
+     "start": 32.972,
+     "end": 33.329
+    },
+    {
+     "word": "à",
+     "start": 33.34,
+     "end": 33.385
+    },
+    {
+     "word": "ta",
+     "start": 33.396,
+     "end": 33.519
+    },
+    {
+     "word": "sage-femme",
+     "start": 33.53,
+     "end": 34.077
+    },
+    {
+     "word": "à",
+     "start": 34.233,
+     "end": 34.289
+    },
+    {
+     "word": "ton",
+     "start": 34.3,
+     "end": 34.445
+    },
+    {
+     "word": "médecin",
+     "start": 34.456,
+     "end": 34.902
+    },
+    {
+     "word": "ou",
+     "start": 35.17,
+     "end": 35.237
+    },
+    {
+     "word": "à",
+     "start": 35.248,
+     "end": 35.293
+    },
+    {
+     "word": "la",
+     "start": 35.304,
+     "end": 35.405
+    },
+    {
+     "word": "PMI",
+     "start": 35.416,
+     "end": 35.974
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu savais que ça touchait autant de parents ?",
+   "start": 36.314,
+   "end": 38.762,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 36.354,
+     "end": 36.778
+    },
+    {
+     "word": "tu",
+     "start": 37.046,
+     "end": 37.157
+    },
+    {
+     "word": "savais",
+     "start": 37.168,
+     "end": 37.436
+    },
+    {
+     "word": "que",
+     "start": 37.447,
+     "end": 37.559
+    },
+    {
+     "word": "ça",
+     "start": 37.57,
+     "end": 37.693
+    },
+    {
+     "word": "touchait",
+     "start": 37.704,
+     "end": 37.972
+    },
+    {
+     "word": "autant",
+     "start": 37.983,
+     "end": 38.184
+    },
+    {
+     "word": "de",
+     "start": 38.195,
+     "end": 38.284
+    },
+    {
+     "word": "parents",
+     "start": 38.296,
+     "end": 38.642
+    }
+   ]
+  }
+ ]
+}

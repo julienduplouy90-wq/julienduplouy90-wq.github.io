@@ -1,0 +1,632 @@
+{
+ "duration": 34.84,
+ "sentences": [
+  {
+   "text": "Chez les hommes, la dépression ne ressemble pas toujours à de la tristesse.",
+   "start": 0.0,
+   "end": 3.34,
+   "words": [
+    {
+     "word": "Chez",
+     "start": 0.04,
+     "end": 0.196
+    },
+    {
+     "word": "les",
+     "start": 0.207,
+     "end": 0.319
+    },
+    {
+     "word": "hommes",
+     "start": 0.33,
+     "end": 0.653
+    },
+    {
+     "word": "la",
+     "start": 0.866,
+     "end": 0.966
+    },
+    {
+     "word": "dépression",
+     "start": 0.977,
+     "end": 1.468
+    },
+    {
+     "word": "ne",
+     "start": 1.479,
+     "end": 1.58
+    },
+    {
+     "word": "ressemble",
+     "start": 1.591,
+     "end": 1.993
+    },
+    {
+     "word": "pas",
+     "start": 2.004,
+     "end": 2.116
+    },
+    {
+     "word": "toujours",
+     "start": 2.127,
+     "end": 2.417
+    },
+    {
+     "word": "à",
+     "start": 2.428,
+     "end": 2.462
+    },
+    {
+     "word": "de",
+     "start": 2.473,
+     "end": 2.562
+    },
+    {
+     "word": "la",
+     "start": 2.573,
+     "end": 2.651
+    },
+    {
+     "word": "tristesse",
+     "start": 2.662,
+     "end": 3.22
+    }
+   ]
+  },
+  {
+   "text": "Elle peut prendre la forme de la colère, de l'irritabilité.",
+   "start": 3.56,
+   "end": 6.499,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 3.6,
+     "end": 3.756
+    },
+    {
+     "word": "peut",
+     "start": 3.767,
+     "end": 3.89
+    },
+    {
+     "word": "prendre",
+     "start": 3.901,
+     "end": 4.191
+    },
+    {
+     "word": "la",
+     "start": 4.202,
+     "end": 4.314
+    },
+    {
+     "word": "forme",
+     "start": 4.325,
+     "end": 4.593
+    },
+    {
+     "word": "de",
+     "start": 4.604,
+     "end": 4.671
+    },
+    {
+     "word": "la",
+     "start": 4.682,
+     "end": 4.772
+    },
+    {
+     "word": "colère",
+     "start": 4.783,
+     "end": 5.207
+    },
+    {
+     "word": "de",
+     "start": 5.363,
+     "end": 5.475
+    },
+    {
+     "word": "l'irritabilité",
+     "start": 5.486,
+     "end": 6.379
+    }
+   ]
+  },
+  {
+   "text": "Se réfugier dans le travail, sans jamais s'arrêter.",
+   "start": 6.719,
+   "end": 9.446,
+   "words": [
+    {
+     "word": "Se",
+     "start": 6.759,
+     "end": 6.982
+    },
+    {
+     "word": "réfugier",
+     "start": 6.993,
+     "end": 7.428
+    },
+    {
+     "word": "dans",
+     "start": 7.439,
+     "end": 7.54
+    },
+    {
+     "word": "le",
+     "start": 7.551,
+     "end": 7.64
+    },
+    {
+     "word": "travail",
+     "start": 7.652,
+     "end": 8.131
+    },
+    {
+     "word": "sans",
+     "start": 8.355,
+     "end": 8.522
+    },
+    {
+     "word": "jamais",
+     "start": 8.533,
+     "end": 8.768
+    },
+    {
+     "word": "s'arrêter",
+     "start": 8.779,
+     "end": 9.326
+    }
+   ]
+  },
+  {
+   "text": "Boire plus, prendre des risques, conduire trop vite.",
+   "start": 9.666,
+   "end": 12.571,
+   "words": [
+    {
+     "word": "Boire",
+     "start": 9.706,
+     "end": 9.929
+    },
+    {
+     "word": "plus",
+     "start": 9.94,
+     "end": 10.342
+    },
+    {
+     "word": "prendre",
+     "start": 10.554,
+     "end": 10.866
+    },
+    {
+     "word": "des",
+     "start": 10.877,
+     "end": 11.0
+    },
+    {
+     "word": "risques",
+     "start": 11.011,
+     "end": 11.346
+    },
+    {
+     "word": "conduire",
+     "start": 11.547,
+     "end": 11.882
+    },
+    {
+     "word": "trop",
+     "start": 11.893,
+     "end": 12.083
+    },
+    {
+     "word": "vite",
+     "start": 12.094,
+     "end": 12.451
+    }
+   ]
+  },
+  {
+   "text": "Se plaindre du dos, de la tête, du ventre… mais jamais du moral.",
+   "start": 12.791,
+   "end": 16.634,
+   "words": [
+    {
+     "word": "Se",
+     "start": 12.831,
+     "end": 13.031
+    },
+    {
+     "word": "plaindre",
+     "start": 13.043,
+     "end": 13.389
+    },
+    {
+     "word": "du",
+     "start": 13.4,
+     "end": 13.523
+    },
+    {
+     "word": "dos",
+     "start": 13.534,
+     "end": 13.757
+    },
+    {
+     "word": "de",
+     "start": 13.98,
+     "end": 14.081
+    },
+    {
+     "word": "la",
+     "start": 14.092,
+     "end": 14.215
+    },
+    {
+     "word": "tête",
+     "start": 14.226,
+     "end": 14.549
+    },
+    {
+     "word": "du",
+     "start": 14.784,
+     "end": 14.907
+    },
+    {
+     "word": "ventre",
+     "start": 14.918,
+     "end": 15.308
+    },
+    {
+     "word": "mais",
+     "start": 15.554,
+     "end": 15.643
+    },
+    {
+     "word": "jamais",
+     "start": 15.654,
+     "end": 15.9
+    },
+    {
+     "word": "du",
+     "start": 15.911,
+     "end": 16.0
+    },
+    {
+     "word": "moral",
+     "start": 16.011,
+     "end": 16.514
+    }
+   ]
+  },
+  {
+   "text": "Mais le piège : « un homme, ça ne se plaint pas ».",
+   "start": 16.854,
+   "end": 19.168,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 16.894,
+     "end": 17.072
+    },
+    {
+     "word": "le",
+     "start": 17.083,
+     "end": 17.184
+    },
+    {
+     "word": "piège",
+     "start": 17.195,
+     "end": 17.563
+    },
+    {
+     "word": "un",
+     "start": 17.753,
+     "end": 17.809
+    },
+    {
+     "word": "homme",
+     "start": 17.82,
+     "end": 18.144
+    },
+    {
+     "word": "ça",
+     "start": 18.345,
+     "end": 18.456
+    },
+    {
+     "word": "ne",
+     "start": 18.467,
+     "end": 18.534
+    },
+    {
+     "word": "se",
+     "start": 18.545,
+     "end": 18.646
+    },
+    {
+     "word": "plaint",
+     "start": 18.657,
+     "end": 18.824
+    },
+    {
+     "word": "pas",
+     "start": 18.836,
+     "end": 19.048
+    }
+   ]
+  },
+  {
+   "text": "Résultat : les hommes consultent moins, et plus tard.",
+   "start": 19.388,
+   "end": 22.093,
+   "words": [
+    {
+     "word": "Résultat",
+     "start": 19.428,
+     "end": 19.986
+    },
+    {
+     "word": "les",
+     "start": 20.198,
+     "end": 20.299
+    },
+    {
+     "word": "hommes",
+     "start": 20.31,
+     "end": 20.522
+    },
+    {
+     "word": "consultent",
+     "start": 20.533,
+     "end": 20.957
+    },
+    {
+     "word": "moins",
+     "start": 20.968,
+     "end": 21.203
+    },
+    {
+     "word": "et",
+     "start": 21.437,
+     "end": 21.46
+    },
+    {
+     "word": "plus",
+     "start": 21.471,
+     "end": 21.649
+    },
+    {
+     "word": "tard",
+     "start": 21.66,
+     "end": 21.973
+    }
+   ]
+  },
+  {
+   "text": "Pourtant, demander de l'aide, c'est du courage, pas de la faiblesse.",
+   "start": 22.313,
+   "end": 25.91,
+   "words": [
+    {
+     "word": "Pourtant",
+     "start": 22.353,
+     "end": 22.799
+    },
+    {
+     "word": "demander",
+     "start": 22.944,
+     "end": 23.301
+    },
+    {
+     "word": "de",
+     "start": 23.312,
+     "end": 23.424
+    },
+    {
+     "word": "l'aide",
+     "start": 23.435,
+     "end": 23.703
+    },
+    {
+     "word": "c'est",
+     "start": 23.926,
+     "end": 24.06
+    },
+    {
+     "word": "du",
+     "start": 24.071,
+     "end": 24.183
+    },
+    {
+     "word": "courage",
+     "start": 24.194,
+     "end": 24.652
+    },
+    {
+     "word": "pas",
+     "start": 24.908,
+     "end": 25.009
+    },
+    {
+     "word": "de",
+     "start": 25.02,
+     "end": 25.109
+    },
+    {
+     "word": "la",
+     "start": 25.12,
+     "end": 25.21
+    },
+    {
+     "word": "faiblesse",
+     "start": 25.221,
+     "end": 25.79
+    }
+   ]
+  },
+  {
+   "text": "En parler à un médecin, c'est déjà commencer à aller mieux.",
+   "start": 26.13,
+   "end": 28.768,
+   "words": [
+    {
+     "word": "En",
+     "start": 26.17,
+     "end": 26.237
+    },
+    {
+     "word": "parler",
+     "start": 26.248,
+     "end": 26.572
+    },
+    {
+     "word": "à",
+     "start": 26.583,
+     "end": 26.673
+    },
+    {
+     "word": "un",
+     "start": 26.684,
+     "end": 26.728
+    },
+    {
+     "word": "médecin",
+     "start": 26.739,
+     "end": 27.141
+    },
+    {
+     "word": "c'est",
+     "start": 27.365,
+     "end": 27.51
+    },
+    {
+     "word": "déjà",
+     "start": 27.521,
+     "end": 27.755
+    },
+    {
+     "word": "commencer",
+     "start": 27.766,
+     "end": 28.168
+    },
+    {
+     "word": "à",
+     "start": 28.179,
+     "end": 28.257
+    },
+    {
+     "word": "aller",
+     "start": 28.269,
+     "end": 28.425
+    },
+    {
+     "word": "mieux",
+     "start": 28.436,
+     "end": 28.648
+    }
+   ]
+  },
+  {
+   "text": "Et ça se soigne : une psychothérapie, parfois un traitement.",
+   "start": 28.988,
+   "end": 32.083,
+   "words": [
+    {
+     "word": "Et",
+     "start": 29.028,
+     "end": 29.139
+    },
+    {
+     "word": "ça",
+     "start": 29.15,
+     "end": 29.273
+    },
+    {
+     "word": "se",
+     "start": 29.284,
+     "end": 29.407
+    },
+    {
+     "word": "soigne",
+     "start": 29.418,
+     "end": 29.809
+    },
+    {
+     "word": "une",
+     "start": 30.032,
+     "end": 30.121
+    },
+    {
+     "word": "psychothérapie",
+     "start": 30.133,
+     "end": 30.891
+    },
+    {
+     "word": "parfois",
+     "start": 31.115,
+     "end": 31.416
+    },
+    {
+     "word": "un",
+     "start": 31.427,
+     "end": 31.494
+    },
+    {
+     "word": "traitement",
+     "start": 31.505,
+     "end": 31.963
+    }
+   ]
+  },
+  {
+   "text": "Alors… tu connais un homme qui se reconnaît là-dedans ?",
+   "start": 32.303,
+   "end": 34.84,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 32.343,
+     "end": 32.778
+    },
+    {
+     "word": "tu",
+     "start": 33.001,
+     "end": 33.124
+    },
+    {
+     "word": "connais",
+     "start": 33.135,
+     "end": 33.392
+    },
+    {
+     "word": "un",
+     "start": 33.403,
+     "end": 33.481
+    },
+    {
+     "word": "homme",
+     "start": 33.492,
+     "end": 33.727
+    },
+    {
+     "word": "qui",
+     "start": 33.738,
+     "end": 33.849
+    },
+    {
+     "word": "se",
+     "start": 33.861,
+     "end": 33.972
+    },
+    {
+     "word": "reconnaît",
+     "start": 33.983,
+     "end": 34.307
+    },
+    {
+     "word": "là-dedans",
+     "start": 34.318,
+     "end": 34.72
+    }
+   ]
+  }
+ ]
+}

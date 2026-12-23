@@ -1,0 +1,2526 @@
+{
+ "duration": 178.282,
+ "sentences": [
+  {
+   "text": "Parce que d'habitude, Sam reçoit toujours la même réponse, en moins d'une minute : « Super, et toi ? »",
+   "start": 0.0,
+   "end": 5.4,
+   "words": [
+    {
+     "word": "Parce",
+     "start": 0.04,
+     "end": 0.28
+    },
+    {
+     "word": "que",
+     "start": 0.292,
+     "end": 0.401
+    },
+    {
+     "word": "d'habitude",
+     "start": 0.413,
+     "end": 0.941
+    },
+    {
+     "word": "Sam",
+     "start": 1.254,
+     "end": 1.494
+    },
+    {
+     "word": "reçoit",
+     "start": 1.506,
+     "end": 1.807
+    },
+    {
+     "word": "toujours",
+     "start": 1.819,
+     "end": 2.131
+    },
+    {
+     "word": "la",
+     "start": 2.143,
+     "end": 2.24
+    },
+    {
+     "word": "même",
+     "start": 2.252,
+     "end": 2.42
+    },
+    {
+     "word": "réponse",
+     "start": 2.432,
+     "end": 2.925
+    },
+    {
+     "word": "en",
+     "start": 3.093,
+     "end": 3.141
+    },
+    {
+     "word": "moins",
+     "start": 3.153,
+     "end": 3.309
+    },
+    {
+     "word": "d'une",
+     "start": 3.321,
+     "end": 3.478
+    },
+    {
+     "word": "minute",
+     "start": 3.49,
+     "end": 3.862
+    },
+    {
+     "word": "Super",
+     "start": 4.139,
+     "end": 4.607
+    },
+    {
+     "word": "et",
+     "start": 4.896,
+     "end": 4.932
+    },
+    {
+     "word": "toi",
+     "start": 4.944,
+     "end": 5.28
+    }
+   ]
+  },
+  {
+   "text": "Ce jour-là, rien. Le lendemain, rien.",
+   "start": 5.75,
+   "end": 9.189,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 5.79,
+     "end": 5.994
+    },
+    {
+     "word": "jour-là",
+     "start": 6.006,
+     "end": 6.379
+    },
+    {
+     "word": "rien",
+     "start": 6.655,
+     "end": 6.98
+    },
+    {
+     "word": "Le",
+     "start": 7.819,
+     "end": 8.012
+    },
+    {
+     "word": "lendemain",
+     "start": 8.024,
+     "end": 8.517
+    },
+    {
+     "word": "rien",
+     "start": 8.733,
+     "end": 9.069
+    }
+   ]
+  },
+  {
+   "text": "Alors Sam vient sonner à la porte.",
+   "start": 9.689,
+   "end": 11.628,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 9.729,
+     "end": 10.09
+    },
+    {
+     "word": "Sam",
+     "start": 10.102,
+     "end": 10.33
+    },
+    {
+     "word": "vient",
+     "start": 10.342,
+     "end": 10.558
+    },
+    {
+     "word": "sonner",
+     "start": 10.57,
+     "end": 10.859
+    },
+    {
+     "word": "à",
+     "start": 10.871,
+     "end": 10.907
+    },
+    {
+     "word": "la",
+     "start": 10.919,
+     "end": 11.003
+    },
+    {
+     "word": "porte",
+     "start": 11.015,
+     "end": 11.508
+    }
+   ]
+  },
+  {
+   "text": "« Ça va ? » « Oui, oui. Juste fatigué. »",
+   "start": 12.128,
+   "end": 16.325,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 12.168,
+     "end": 12.396
+    },
+    {
+     "word": "va",
+     "start": 12.408,
+     "end": 12.685
+    },
+    {
+     "word": "Oui",
+     "start": 13.512,
+     "end": 13.801
+    },
+    {
+     "word": "oui",
+     "start": 14.077,
+     "end": 14.414
+    },
+    {
+     "word": "Juste",
+     "start": 15.244,
+     "end": 15.592
+    },
+    {
+     "word": "fatigué",
+     "start": 15.604,
+     "end": 16.205
+    }
+   ]
+  },
+  {
+   "text": "Sam aurait pu repartir. Mais il s'assoit, et il pose la question une deuxième fois.",
+   "start": 16.675,
+   "end": 21.808,
+   "words": [
+    {
+     "word": "Sam",
+     "start": 16.715,
+     "end": 16.955
+    },
+    {
+     "word": "aurait",
+     "start": 16.967,
+     "end": 17.1
+    },
+    {
+     "word": "pu",
+     "start": 17.112,
+     "end": 17.232
+    },
+    {
+     "word": "repartir",
+     "start": 17.244,
+     "end": 17.977
+    },
+    {
+     "word": "Mais",
+     "start": 18.816,
+     "end": 18.984
+    },
+    {
+     "word": "il",
+     "start": 18.996,
+     "end": 19.164
+    },
+    {
+     "word": "s'assoit",
+     "start": 19.176,
+     "end": 19.657
+    },
+    {
+     "word": "et",
+     "start": 20.017,
+     "end": 20.066
+    },
+    {
+     "word": "il",
+     "start": 20.078,
+     "end": 20.21
+    },
+    {
+     "word": "pose",
+     "start": 20.222,
+     "end": 20.45
+    },
+    {
+     "word": "la",
+     "start": 20.462,
+     "end": 20.558
+    },
+    {
+     "word": "question",
+     "start": 20.57,
+     "end": 20.907
+    },
+    {
+     "word": "une",
+     "start": 20.919,
+     "end": 21.015
+    },
+    {
+     "word": "deuxième",
+     "start": 21.027,
+     "end": 21.364
+    },
+    {
+     "word": "fois",
+     "start": 21.376,
+     "end": 21.688
+    }
+   ]
+  },
+  {
+   "text": "« Et vraiment… ça va ? »",
+   "start": 22.408,
+   "end": 23.866,
+   "words": [
+    {
+     "word": "Et",
+     "start": 22.448,
+     "end": 22.556
+    },
+    {
+     "word": "vraiment",
+     "start": 22.568,
+     "end": 23.025
+    },
+    {
+     "word": "ça",
+     "start": 23.289,
+     "end": 23.458
+    },
+    {
+     "word": "va",
+     "start": 23.47,
+     "end": 23.746
+    }
+   ]
+  },
+  {
+   "text": "« Non. »",
+   "start": 26.066,
+   "end": 26.514,
+   "words": [
+    {
+     "word": "Non",
+     "start": 26.106,
+     "end": 26.394
+    }
+   ]
+  },
+  {
+   "text": "Un seul mot. Et c'est la première fois, en huit mois, que Plume le dit.",
+   "start": 28.114,
+   "end": 32.706,
+   "words": [
+    {
+     "word": "Un",
+     "start": 28.154,
+     "end": 28.25
+    },
+    {
+     "word": "seul",
+     "start": 28.262,
+     "end": 28.491
+    },
+    {
+     "word": "mot",
+     "start": 28.503,
+     "end": 28.803
+    },
+    {
+     "word": "Et",
+     "start": 29.642,
+     "end": 29.774
+    },
+    {
+     "word": "c'est",
+     "start": 29.786,
+     "end": 29.906
+    },
+    {
+     "word": "la",
+     "start": 29.918,
+     "end": 30.038
+    },
+    {
+     "word": "première",
+     "start": 30.05,
+     "end": 30.387
+    },
+    {
+     "word": "fois",
+     "start": 30.399,
+     "end": 30.699
+    },
+    {
+     "word": "en",
+     "start": 31.012,
+     "end": 31.072
+    },
+    {
+     "word": "huit",
+     "start": 31.084,
+     "end": 31.24
+    },
+    {
+     "word": "mois",
+     "start": 31.252,
+     "end": 31.505
+    },
+    {
+     "word": "que",
+     "start": 31.805,
+     "end": 31.913
+    },
+    {
+     "word": "Plume",
+     "start": 31.925,
+     "end": 32.19
+    },
+    {
+     "word": "le",
+     "start": 32.202,
+     "end": 32.31
+    },
+    {
+     "word": "dit",
+     "start": 32.322,
+     "end": 32.586
+    }
+   ]
+  },
+  {
+   "text": "Sam ne fait pas la morale. Il dit juste : « Je suis là. On appelle un médecin ensemble ? »",
+   "start": 33.056,
+   "end": 39.235,
+   "words": [
+    {
+     "word": "Sam",
+     "start": 33.096,
+     "end": 33.348
+    },
+    {
+     "word": "ne",
+     "start": 33.36,
+     "end": 33.457
+    },
+    {
+     "word": "fait",
+     "start": 33.469,
+     "end": 33.589
+    },
+    {
+     "word": "pas",
+     "start": 33.601,
+     "end": 33.721
+    },
+    {
+     "word": "la",
+     "start": 33.733,
+     "end": 33.829
+    },
+    {
+     "word": "morale",
+     "start": 33.841,
+     "end": 34.394
+    },
+    {
+     "word": "Il",
+     "start": 35.233,
+     "end": 35.437
+    },
+    {
+     "word": "dit",
+     "start": 35.449,
+     "end": 35.605
+    },
+    {
+     "word": "juste",
+     "start": 35.617,
+     "end": 36.002
+    },
+    {
+     "word": "Je",
+     "start": 36.23,
+     "end": 36.35
+    },
+    {
+     "word": "suis",
+     "start": 36.362,
+     "end": 36.531
+    },
+    {
+     "word": "là",
+     "start": 36.543,
+     "end": 36.747
+    },
+    {
+     "word": "On",
+     "start": 37.576,
+     "end": 37.721
+    },
+    {
+     "word": "appelle",
+     "start": 37.733,
+     "end": 38.093
+    },
+    {
+     "word": "un",
+     "start": 38.105,
+     "end": 38.153
+    },
+    {
+     "word": "médecin",
+     "start": 38.165,
+     "end": 38.502
+    },
+    {
+     "word": "ensemble",
+     "start": 38.514,
+     "end": 39.115
+    }
+   ]
+  },
+  {
+   "text": "Si tu penses à quelqu'un, là, maintenant, retiens ça : demande deux fois.",
+   "start": 39.585,
+   "end": 44.168,
+   "words": [
+    {
+     "word": "Si",
+     "start": 39.625,
+     "end": 39.805
+    },
+    {
+     "word": "tu",
+     "start": 39.817,
+     "end": 39.962
+    },
+    {
+     "word": "penses",
+     "start": 39.974,
+     "end": 40.286
+    },
+    {
+     "word": "à",
+     "start": 40.298,
+     "end": 40.358
+    },
+    {
+     "word": "quelqu'un",
+     "start": 40.37,
+     "end": 40.863
+    },
+    {
+     "word": "là",
+     "start": 41.176,
+     "end": 41.332
+    },
+    {
+     "word": "maintenant",
+     "start": 41.62,
+     "end": 42.089
+    },
+    {
+     "word": "retiens",
+     "start": 42.401,
+     "end": 42.738
+    },
+    {
+     "word": "ça",
+     "start": 42.75,
+     "end": 43.002
+    },
+    {
+     "word": "demande",
+     "start": 43.207,
+     "end": 43.555
+    },
+    {
+     "word": "deux",
+     "start": 43.567,
+     "end": 43.688
+    },
+    {
+     "word": "fois",
+     "start": 43.7,
+     "end": 44.048
+    }
+   ]
+  },
+  {
+   "text": "Quelques jours plus tard, Plume est dans la salle d'attente. Il a failli annuler quatre fois.",
+   "start": 44.868,
+   "end": 50.182,
+   "words": [
+    {
+     "word": "Quelques",
+     "start": 44.908,
+     "end": 45.245
+    },
+    {
+     "word": "jours",
+     "start": 45.257,
+     "end": 45.437
+    },
+    {
+     "word": "plus",
+     "start": 45.449,
+     "end": 45.605
+    },
+    {
+     "word": "tard",
+     "start": 45.617,
+     "end": 45.978
+    },
+    {
+     "word": "Plume",
+     "start": 46.314,
+     "end": 46.519
+    },
+    {
+     "word": "est",
+     "start": 46.531,
+     "end": 46.579
+    },
+    {
+     "word": "dans",
+     "start": 46.591,
+     "end": 46.711
+    },
+    {
+     "word": "la",
+     "start": 46.723,
+     "end": 46.831
+    },
+    {
+     "word": "salle",
+     "start": 46.843,
+     "end": 47.072
+    },
+    {
+     "word": "d'attente",
+     "start": 47.084,
+     "end": 47.66
+    },
+    {
+     "word": "Il",
+     "start": 48.488,
+     "end": 48.668
+    },
+    {
+     "word": "a",
+     "start": 48.68,
+     "end": 48.74
+    },
+    {
+     "word": "failli",
+     "start": 48.752,
+     "end": 49.065
+    },
+    {
+     "word": "annuler",
+     "start": 49.077,
+     "end": 49.437
+    },
+    {
+     "word": "quatre",
+     "start": 49.449,
+     "end": 49.726
+    },
+    {
+     "word": "fois",
+     "start": 49.738,
+     "end": 50.062
+    }
+   ]
+  },
+  {
+   "text": "Il se croit seul. Pourtant, la dépression touche près d'une personne sur cinq au cours de sa vie.",
+   "start": 50.532,
+   "end": 56.399,
+   "words": [
+    {
+     "word": "Il",
+     "start": 50.572,
+     "end": 50.728
+    },
+    {
+     "word": "se",
+     "start": 50.74,
+     "end": 50.873
+    },
+    {
+     "word": "croit",
+     "start": 50.885,
+     "end": 51.113
+    },
+    {
+     "word": "seul",
+     "start": 51.125,
+     "end": 51.618
+    },
+    {
+     "word": "Pourtant",
+     "start": 52.457,
+     "end": 52.878
+    },
+    {
+     "word": "la",
+     "start": 53.214,
+     "end": 53.311
+    },
+    {
+     "word": "dépression",
+     "start": 53.323,
+     "end": 53.863
+    },
+    {
+     "word": "touche",
+     "start": 53.875,
+     "end": 54.14
+    },
+    {
+     "word": "près",
+     "start": 54.152,
+     "end": 54.32
+    },
+    {
+     "word": "d'une",
+     "start": 54.332,
+     "end": 54.5
+    },
+    {
+     "word": "personne",
+     "start": 54.512,
+     "end": 54.969
+    },
+    {
+     "word": "sur",
+     "start": 54.981,
+     "end": 55.149
+    },
+    {
+     "word": "cinq",
+     "start": 55.162,
+     "end": 55.426
+    },
+    {
+     "word": "au",
+     "start": 55.438,
+     "end": 55.486
+    },
+    {
+     "word": "cours",
+     "start": 55.498,
+     "end": 55.678
+    },
+    {
+     "word": "de",
+     "start": 55.69,
+     "end": 55.798
+    },
+    {
+     "word": "sa",
+     "start": 55.811,
+     "end": 55.943
+    },
+    {
+     "word": "vie",
+     "start": 55.955,
+     "end": 56.279
+    }
+   ]
+  },
+  {
+   "text": "Le médecin l'écoute. Il l'interroge sur son sommeil, son énergie, ses envies, et vérifie que la fatigue n'a pas une autre cause.",
+   "start": 56.749,
+   "end": 64.574,
+   "words": [
+    {
+     "word": "Le",
+     "start": 56.789,
+     "end": 56.933
+    },
+    {
+     "word": "médecin",
+     "start": 56.945,
+     "end": 57.269
+    },
+    {
+     "word": "l'écoute",
+     "start": 57.281,
+     "end": 57.798
+    },
+    {
+     "word": "Il",
+     "start": 58.637,
+     "end": 58.805
+    },
+    {
+     "word": "l'interroge",
+     "start": 58.817,
+     "end": 59.37
+    },
+    {
+     "word": "sur",
+     "start": 59.382,
+     "end": 59.539
+    },
+    {
+     "word": "son",
+     "start": 59.551,
+     "end": 59.683
+    },
+    {
+     "word": "sommeil",
+     "start": 59.695,
+     "end": 60.139
+    },
+    {
+     "word": "son",
+     "start": 60.368,
+     "end": 60.524
+    },
+    {
+     "word": "énergie",
+     "start": 60.536,
+     "end": 61.041
+    },
+    {
+     "word": "ses",
+     "start": 61.257,
+     "end": 61.426
+    },
+    {
+     "word": "envies",
+     "start": 61.438,
+     "end": 61.81
+    },
+    {
+     "word": "et",
+     "start": 62.135,
+     "end": 62.183
+    },
+    {
+     "word": "vérifie",
+     "start": 62.195,
+     "end": 62.627
+    },
+    {
+     "word": "que",
+     "start": 62.639,
+     "end": 62.736
+    },
+    {
+     "word": "la",
+     "start": 62.748,
+     "end": 62.844
+    },
+    {
+     "word": "fatigue",
+     "start": 62.856,
+     "end": 63.325
+    },
+    {
+     "word": "n'a",
+     "start": 63.337,
+     "end": 63.481
+    },
+    {
+     "word": "pas",
+     "start": 63.493,
+     "end": 63.625
+    },
+    {
+     "word": "une",
+     "start": 63.637,
+     "end": 63.793
+    },
+    {
+     "word": "autre",
+     "start": 63.805,
+     "end": 64.022
+    },
+    {
+     "word": "cause",
+     "start": 64.034,
+     "end": 64.454
+    }
+   ]
+  },
+  {
+   "text": "Et il met un nom dessus : un épisode dépressif.",
+   "start": 64.924,
+   "end": 67.56,
+   "words": [
+    {
+     "word": "Et",
+     "start": 64.964,
+     "end": 65.084
+    },
+    {
+     "word": "il",
+     "start": 65.096,
+     "end": 65.216
+    },
+    {
+     "word": "met",
+     "start": 65.228,
+     "end": 65.373
+    },
+    {
+     "word": "un",
+     "start": 65.385,
+     "end": 65.493
+    },
+    {
+     "word": "nom",
+     "start": 65.505,
+     "end": 65.637
+    },
+    {
+     "word": "dessus",
+     "start": 65.649,
+     "end": 66.022
+    },
+    {
+     "word": "un",
+     "start": 66.214,
+     "end": 66.274
+    },
+    {
+     "word": "épisode",
+     "start": 66.286,
+     "end": 66.767
+    },
+    {
+     "word": "dépressif",
+     "start": 66.779,
+     "end": 67.44
+    }
+   ]
+  },
+  {
+   "text": "Plume pleure. Pas de peur, de soulagement. Ça a un nom. Et ça se soigne.",
+   "start": 68.16,
+   "end": 74.688,
+   "words": [
+    {
+     "word": "Plume",
+     "start": 68.2,
+     "end": 68.428
+    },
+    {
+     "word": "pleure",
+     "start": 68.44,
+     "end": 68.861
+    },
+    {
+     "word": "Pas",
+     "start": 69.701,
+     "end": 69.845
+    },
+    {
+     "word": "de",
+     "start": 69.857,
+     "end": 70.001
+    },
+    {
+     "word": "peur",
+     "start": 70.013,
+     "end": 70.422
+    },
+    {
+     "word": "de",
+     "start": 70.602,
+     "end": 70.71
+    },
+    {
+     "word": "soulagement",
+     "start": 70.722,
+     "end": 71.311
+    },
+    {
+     "word": "Ça",
+     "start": 72.14,
+     "end": 72.357
+    },
+    {
+     "word": "a",
+     "start": 72.369,
+     "end": 72.477
+    },
+    {
+     "word": "un",
+     "start": 72.489,
+     "end": 72.573
+    },
+    {
+     "word": "nom",
+     "start": 72.585,
+     "end": 72.85
+    },
+    {
+     "word": "Et",
+     "start": 73.679,
+     "end": 73.775
+    },
+    {
+     "word": "ça",
+     "start": 73.787,
+     "end": 73.931
+    },
+    {
+     "word": "se",
+     "start": 73.943,
+     "end": 74.064
+    },
+    {
+     "word": "soigne",
+     "start": 74.076,
+     "end": 74.568
+    }
+   ]
+  },
+  {
+   "text": "Comment ? Ça dépend de chacun, et ça se décide avec ton médecin.",
+   "start": 75.788,
+   "end": 80.117,
+   "words": [
+    {
+     "word": "Comment",
+     "start": 75.828,
+     "end": 76.225
+    },
+    {
+     "word": "Ça",
+     "start": 77.04,
+     "end": 77.244
+    },
+    {
+     "word": "dépend",
+     "start": 77.256,
+     "end": 77.545
+    },
+    {
+     "word": "de",
+     "start": 77.557,
+     "end": 77.677
+    },
+    {
+     "word": "chacun",
+     "start": 77.689,
+     "end": 78.098
+    },
+    {
+     "word": "et",
+     "start": 78.422,
+     "end": 78.47
+    },
+    {
+     "word": "ça",
+     "start": 78.482,
+     "end": 78.615
+    },
+    {
+     "word": "se",
+     "start": 78.627,
+     "end": 78.759
+    },
+    {
+     "word": "décide",
+     "start": 78.771,
+     "end": 79.131
+    },
+    {
+     "word": "avec",
+     "start": 79.143,
+     "end": 79.36
+    },
+    {
+     "word": "ton",
+     "start": 79.372,
+     "end": 79.516
+    },
+    {
+     "word": "médecin",
+     "start": 79.528,
+     "end": 79.997
+    }
+   ]
+  },
+  {
+   "text": "La psychothérapie fait partie des traitements recommandés. Elle aide à repérer les pensées qui enferment, et à sortir du cercle.",
+   "start": 80.467,
+   "end": 87.62,
+   "words": [
+    {
+     "word": "La",
+     "start": 80.507,
+     "end": 80.663
+    },
+    {
+     "word": "psychothérapie",
+     "start": 80.675,
+     "end": 81.408
+    },
+    {
+     "word": "fait",
+     "start": 81.421,
+     "end": 81.553
+    },
+    {
+     "word": "partie",
+     "start": 81.565,
+     "end": 81.901
+    },
+    {
+     "word": "des",
+     "start": 81.913,
+     "end": 82.021
+    },
+    {
+     "word": "traitements",
+     "start": 82.034,
+     "end": 82.43
+    },
+    {
+     "word": "recommandés",
+     "start": 82.442,
+     "end": 83.139
+    },
+    {
+     "word": "Elle",
+     "start": 83.979,
+     "end": 84.171
+    },
+    {
+     "word": "aide",
+     "start": 84.183,
+     "end": 84.327
+    },
+    {
+     "word": "à",
+     "start": 84.339,
+     "end": 84.399
+    },
+    {
+     "word": "repérer",
+     "start": 84.411,
+     "end": 84.832
+    },
+    {
+     "word": "les",
+     "start": 84.844,
+     "end": 84.964
+    },
+    {
+     "word": "pensées",
+     "start": 84.976,
+     "end": 85.349
+    },
+    {
+     "word": "qui",
+     "start": 85.361,
+     "end": 85.517
+    },
+    {
+     "word": "enferment",
+     "start": 85.529,
+     "end": 86.034
+    },
+    {
+     "word": "et",
+     "start": 86.358,
+     "end": 86.407
+    },
+    {
+     "word": "à",
+     "start": 86.419,
+     "end": 86.467
+    },
+    {
+     "word": "sortir",
+     "start": 86.479,
+     "end": 86.851
+    },
+    {
+     "word": "du",
+     "start": 86.863,
+     "end": 86.971
+    },
+    {
+     "word": "cercle",
+     "start": 86.983,
+     "end": 87.5
+    }
+   ]
+  },
+  {
+   "text": "Quand la dépression est plus forte, le médecin peut proposer un antidépresseur.",
+   "start": 87.97,
+   "end": 92.048,
+   "words": [
+    {
+     "word": "Quand",
+     "start": 88.01,
+     "end": 88.154
+    },
+    {
+     "word": "la",
+     "start": 88.166,
+     "end": 88.274
+    },
+    {
+     "word": "dépression",
+     "start": 88.286,
+     "end": 88.815
+    },
+    {
+     "word": "est",
+     "start": 88.827,
+     "end": 88.9
+    },
+    {
+     "word": "plus",
+     "start": 88.912,
+     "end": 89.068
+    },
+    {
+     "word": "forte",
+     "start": 89.08,
+     "end": 89.5
+    },
+    {
+     "word": "le",
+     "start": 89.753,
+     "end": 89.873
+    },
+    {
+     "word": "médecin",
+     "start": 89.885,
+     "end": 90.306
+    },
+    {
+     "word": "peut",
+     "start": 90.318,
+     "end": 90.438
+    },
+    {
+     "word": "proposer",
+     "start": 90.45,
+     "end": 90.907
+    },
+    {
+     "word": "un",
+     "start": 90.919,
+     "end": 90.979
+    },
+    {
+     "word": "antidépresseur",
+     "start": 90.991,
+     "end": 91.928
+    }
+   ]
+  },
+  {
+   "text": "Il agit souvent au bout de deux à quatre semaines, on le garde plusieurs mois après l'amélioration, et on ne l'arrête jamais seul, d'un coup.",
+   "start": 92.398,
+   "end": 99.313,
+   "words": [
+    {
+     "word": "Il",
+     "start": 92.438,
+     "end": 92.618
+    },
+    {
+     "word": "agit",
+     "start": 92.63,
+     "end": 92.847
+    },
+    {
+     "word": "souvent",
+     "start": 92.859,
+     "end": 93.183
+    },
+    {
+     "word": "au",
+     "start": 93.195,
+     "end": 93.279
+    },
+    {
+     "word": "bout",
+     "start": 93.291,
+     "end": 93.436
+    },
+    {
+     "word": "de",
+     "start": 93.448,
+     "end": 93.592
+    },
+    {
+     "word": "deux",
+     "start": 93.604,
+     "end": 93.832
+    },
+    {
+     "word": "à",
+     "start": 93.844,
+     "end": 93.928
+    },
+    {
+     "word": "quatre",
+     "start": 93.941,
+     "end": 94.205
+    },
+    {
+     "word": "semaines",
+     "start": 94.217,
+     "end": 94.577
+    },
+    {
+     "word": "on",
+     "start": 94.914,
+     "end": 94.962
+    },
+    {
+     "word": "le",
+     "start": 94.974,
+     "end": 95.094
+    },
+    {
+     "word": "garde",
+     "start": 95.106,
+     "end": 95.431
+    },
+    {
+     "word": "plusieurs",
+     "start": 95.443,
+     "end": 95.779
+    },
+    {
+     "word": "mois",
+     "start": 95.791,
+     "end": 96.02
+    },
+    {
+     "word": "après",
+     "start": 96.032,
+     "end": 96.248
+    },
+    {
+     "word": "l'amélioration",
+     "start": 96.26,
+     "end": 96.945
+    },
+    {
+     "word": "et",
+     "start": 97.306,
+     "end": 97.39
+    },
+    {
+     "word": "on",
+     "start": 97.402,
+     "end": 97.45
+    },
+    {
+     "word": "ne",
+     "start": 97.462,
+     "end": 97.546
+    },
+    {
+     "word": "l'arrête",
+     "start": 97.558,
+     "end": 97.907
+    },
+    {
+     "word": "jamais",
+     "start": 97.919,
+     "end": 98.195
+    },
+    {
+     "word": "seul",
+     "start": 98.207,
+     "end": 98.58
+    },
+    {
+     "word": "d'un",
+     "start": 98.784,
+     "end": 98.916
+    },
+    {
+     "word": "coup",
+     "start": 98.928,
+     "end": 99.193
+    }
+   ]
+  },
+  {
+   "text": "Pour Plume, ce sera d'abord un psychologue. Et il existe une aide que beaucoup de gens ne connaissent pas : Mon soutien psy.",
+   "start": 99.663,
+   "end": 106.372,
+   "words": [
+    {
+     "word": "Pour",
+     "start": 99.703,
+     "end": 99.919
+    },
+    {
+     "word": "Plume",
+     "start": 99.931,
+     "end": 100.292
+    },
+    {
+     "word": "ce",
+     "start": 100.581,
+     "end": 100.713
+    },
+    {
+     "word": "sera",
+     "start": 100.725,
+     "end": 100.941
+    },
+    {
+     "word": "d'abord",
+     "start": 100.953,
+     "end": 101.254
+    },
+    {
+     "word": "un",
+     "start": 101.266,
+     "end": 101.314
+    },
+    {
+     "word": "psychologue",
+     "start": 101.326,
+     "end": 101.951
+    },
+    {
+     "word": "Et",
+     "start": 102.79,
+     "end": 102.898
+    },
+    {
+     "word": "il",
+     "start": 102.91,
+     "end": 103.03
+    },
+    {
+     "word": "existe",
+     "start": 103.043,
+     "end": 103.463
+    },
+    {
+     "word": "une",
+     "start": 103.475,
+     "end": 103.583
+    },
+    {
+     "word": "aide",
+     "start": 103.595,
+     "end": 103.776
+    },
+    {
+     "word": "que",
+     "start": 103.788,
+     "end": 103.92
+    },
+    {
+     "word": "beaucoup",
+     "start": 103.932,
+     "end": 104.16
+    },
+    {
+     "word": "de",
+     "start": 104.172,
+     "end": 104.28
+    },
+    {
+     "word": "gens",
+     "start": 104.293,
+     "end": 104.461
+    },
+    {
+     "word": "ne",
+     "start": 104.473,
+     "end": 104.569
+    },
+    {
+     "word": "connaissent",
+     "start": 104.581,
+     "end": 104.917
+    },
+    {
+     "word": "pas",
+     "start": 104.929,
+     "end": 105.11
+    },
+    {
+     "word": "Mon",
+     "start": 105.386,
+     "end": 105.494
+    },
+    {
+     "word": "soutien",
+     "start": 105.506,
+     "end": 105.843
+    },
+    {
+     "word": "psy",
+     "start": 105.855,
+     "end": 106.252
+    }
+   ]
+  },
+  {
+   "text": "Jusqu'à douze séances par an, à cinquante euros, remboursées à soixante pour cent, et le reste par la plupart des mutuelles.",
+   "start": 106.722,
+   "end": 113.012,
+   "words": [
+    {
+     "word": "Jusqu'à",
+     "start": 106.762,
+     "end": 107.171
+    },
+    {
+     "word": "douze",
+     "start": 107.183,
+     "end": 107.423
+    },
+    {
+     "word": "séances",
+     "start": 107.435,
+     "end": 107.796
+    },
+    {
+     "word": "par",
+     "start": 107.808,
+     "end": 108.024
+    },
+    {
+     "word": "an",
+     "start": 108.036,
+     "end": 108.216
+    },
+    {
+     "word": "à",
+     "start": 108.385,
+     "end": 108.445
+    },
+    {
+     "word": "cinquante",
+     "start": 108.457,
+     "end": 108.865
+    },
+    {
+     "word": "euros",
+     "start": 108.877,
+     "end": 109.142
+    },
+    {
+     "word": "remboursées",
+     "start": 109.49,
+     "end": 109.995
+    },
+    {
+     "word": "à",
+     "start": 110.007,
+     "end": 110.067
+    },
+    {
+     "word": "soixante",
+     "start": 110.079,
+     "end": 110.44
+    },
+    {
+     "word": "pour",
+     "start": 110.452,
+     "end": 110.632
+    },
+    {
+     "word": "cent",
+     "start": 110.644,
+     "end": 110.837
+    },
+    {
+     "word": "et",
+     "start": 111.161,
+     "end": 111.185
+    },
+    {
+     "word": "le",
+     "start": 111.197,
+     "end": 111.293
+    },
+    {
+     "word": "reste",
+     "start": 111.305,
+     "end": 111.63
+    },
+    {
+     "word": "par",
+     "start": 111.642,
+     "end": 111.762
+    },
+    {
+     "word": "la",
+     "start": 111.774,
+     "end": 111.858
+    },
+    {
+     "word": "plupart",
+     "start": 111.87,
+     "end": 112.219
+    },
+    {
+     "word": "des",
+     "start": 112.231,
+     "end": 112.327
+    },
+    {
+     "word": "mutuelles",
+     "start": 112.339,
+     "end": 112.892
+    }
+   ]
+  },
+  {
+   "text": "Tu peux même prendre rendez-vous directement, sans passer par un médecin.",
+   "start": 113.362,
+   "end": 116.899,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 113.402,
+     "end": 113.546
+    },
+    {
+     "word": "peux",
+     "start": 113.558,
+     "end": 113.679
+    },
+    {
+     "word": "même",
+     "start": 113.691,
+     "end": 113.859
+    },
+    {
+     "word": "prendre",
+     "start": 113.871,
+     "end": 114.243
+    },
+    {
+     "word": "rendez-vous",
+     "start": 114.255,
+     "end": 114.688
+    },
+    {
+     "word": "directement",
+     "start": 114.7,
+     "end": 115.301
+    },
+    {
+     "word": "sans",
+     "start": 115.578,
+     "end": 115.758
+    },
+    {
+     "word": "passer",
+     "start": 115.77,
+     "end": 116.058
+    },
+    {
+     "word": "par",
+     "start": 116.07,
+     "end": 116.227
+    },
+    {
+     "word": "un",
+     "start": 116.239,
+     "end": 116.275
+    },
+    {
+     "word": "médecin",
+     "start": 116.287,
+     "end": 116.779
+    }
+   ]
+  },
+  {
+   "text": "C'est prévu pour les formes légères à modérées. Si c'est plus sévère, on t'oriente vers un psychiatre.",
+   "start": 117.249,
+   "end": 123.152,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 117.289,
+     "end": 117.505
+    },
+    {
+     "word": "prévu",
+     "start": 117.517,
+     "end": 117.902
+    },
+    {
+     "word": "pour",
+     "start": 117.914,
+     "end": 118.058
+    },
+    {
+     "word": "les",
+     "start": 118.07,
+     "end": 118.166
+    },
+    {
+     "word": "formes",
+     "start": 118.179,
+     "end": 118.467
+    },
+    {
+     "word": "légères",
+     "start": 118.479,
+     "end": 118.876
+    },
+    {
+     "word": "à",
+     "start": 118.888,
+     "end": 118.924
+    },
+    {
+     "word": "modérées",
+     "start": 118.936,
+     "end": 119.513
+    },
+    {
+     "word": "Si",
+     "start": 120.352,
+     "end": 120.568
+    },
+    {
+     "word": "c'est",
+     "start": 120.58,
+     "end": 120.701
+    },
+    {
+     "word": "plus",
+     "start": 120.713,
+     "end": 120.869
+    },
+    {
+     "word": "sévère",
+     "start": 120.881,
+     "end": 121.35
+    },
+    {
+     "word": "on",
+     "start": 121.578,
+     "end": 121.638
+    },
+    {
+     "word": "t'oriente",
+     "start": 121.65,
+     "end": 122.143
+    },
+    {
+     "word": "vers",
+     "start": 122.155,
+     "end": 122.311
+    },
+    {
+     "word": "un",
+     "start": 122.323,
+     "end": 122.371
+    },
+    {
+     "word": "psychiatre",
+     "start": 122.383,
+     "end": 123.032
+    }
+   ]
+  },
+  {
+   "text": "Et de sa première séance, Plume ressort avec une mission ridicule : marcher cinq minutes.",
+   "start": 123.502,
+   "end": 128.301,
+   "words": [
+    {
+     "word": "Et",
+     "start": 123.542,
+     "end": 123.65
+    },
+    {
+     "word": "de",
+     "start": 123.662,
+     "end": 123.758
+    },
+    {
+     "word": "sa",
+     "start": 123.77,
+     "end": 123.891
+    },
+    {
+     "word": "première",
+     "start": 123.903,
+     "end": 124.251
+    },
+    {
+     "word": "séance",
+     "start": 124.263,
+     "end": 124.768
+    },
+    {
+     "word": "Plume",
+     "start": 125.105,
+     "end": 125.309
+    },
+    {
+     "word": "ressort",
+     "start": 125.321,
+     "end": 125.706
+    },
+    {
+     "word": "avec",
+     "start": 125.718,
+     "end": 125.934
+    },
+    {
+     "word": "une",
+     "start": 125.946,
+     "end": 126.042
+    },
+    {
+     "word": "mission",
+     "start": 126.054,
+     "end": 126.331
+    },
+    {
+     "word": "ridicule",
+     "start": 126.343,
+     "end": 126.895
+    },
+    {
+     "word": "marcher",
+     "start": 127.148,
+     "end": 127.448
+    },
+    {
+     "word": "cinq",
+     "start": 127.46,
+     "end": 127.677
+    },
+    {
+     "word": "minutes",
+     "start": 127.689,
+     "end": 128.181
+    }
+   ]
+  },
+  {
+   "text": "Il n'en a aucune envie. Et c'est ça, le secret : dans la dépression, l'envie vient souvent après l'action, pas avant.",
+   "start": 128.651,
+   "end": 135.732,
+   "words": [
+    {
+     "word": "Il",
+     "start": 128.691,
+     "end": 128.895
+    },
+    {
+     "word": "n'en",
+     "start": 128.907,
+     "end": 129.052
+    },
+    {
+     "word": "a",
+     "start": 129.064,
+     "end": 129.172
+    },
+    {
+     "word": "aucune",
+     "start": 129.184,
+     "end": 129.472
+    },
+    {
+     "word": "envie",
+     "start": 129.484,
+     "end": 129.881
+    },
+    {
+     "word": "Et",
+     "start": 130.72,
+     "end": 130.841
+    },
+    {
+     "word": "c'est",
+     "start": 130.853,
+     "end": 131.009
+    },
+    {
+     "word": "ça",
+     "start": 131.021,
+     "end": 131.273
+    },
+    {
+     "word": "le",
+     "start": 131.442,
+     "end": 131.55
+    },
+    {
+     "word": "secret",
+     "start": 131.562,
+     "end": 132.006
+    },
+    {
+     "word": "dans",
+     "start": 132.223,
+     "end": 132.331
+    },
+    {
+     "word": "la",
+     "start": 132.343,
+     "end": 132.439
+    },
+    {
+     "word": "dépression",
+     "start": 132.451,
+     "end": 133.04
+    },
+    {
+     "word": "l'envie",
+     "start": 133.389,
+     "end": 133.653
+    },
+    {
+     "word": "vient",
+     "start": 133.665,
+     "end": 133.833
+    },
+    {
+     "word": "souvent",
+     "start": 133.845,
+     "end": 134.158
+    },
+    {
+     "word": "après",
+     "start": 134.17,
+     "end": 134.374
+    },
+    {
+     "word": "l'action",
+     "start": 134.386,
+     "end": 134.807
+    },
+    {
+     "word": "pas",
+     "start": 135.131,
+     "end": 135.24
+    },
+    {
+     "word": "avant",
+     "start": 135.252,
+     "end": 135.612
+    }
+   ]
+  },
+  {
+   "text": "Alors il marche jusqu'à la boulangerie. Puis jusqu'au parc. Il se lève à heure fixe. Il rappelle sa sœur.",
+   "start": 136.082,
+   "end": 144.125,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 136.122,
+     "end": 136.483
+    },
+    {
+     "word": "il",
+     "start": 136.495,
+     "end": 136.603
+    },
+    {
+     "word": "marche",
+     "start": 136.615,
+     "end": 136.939
+    },
+    {
+     "word": "jusqu'à",
+     "start": 136.951,
+     "end": 137.264
+    },
+    {
+     "word": "la",
+     "start": 137.276,
+     "end": 137.372
+    },
+    {
+     "word": "boulangerie",
+     "start": 137.384,
+     "end": 138.009
+    },
+    {
+     "word": "Puis",
+     "start": 138.849,
+     "end": 139.113
+    },
+    {
+     "word": "jusqu'au",
+     "start": 139.125,
+     "end": 139.437
+    },
+    {
+     "word": "parc",
+     "start": 139.449,
+     "end": 139.894
+    },
+    {
+     "word": "Il",
+     "start": 140.723,
+     "end": 140.88
+    },
+    {
+     "word": "se",
+     "start": 140.892,
+     "end": 141.036
+    },
+    {
+     "word": "lève",
+     "start": 141.048,
+     "end": 141.24
+    },
+    {
+     "word": "à",
+     "start": 141.252,
+     "end": 141.312
+    },
+    {
+     "word": "heure",
+     "start": 141.325,
+     "end": 141.445
+    },
+    {
+     "word": "fixe",
+     "start": 141.457,
+     "end": 141.949
+    },
+    {
+     "word": "Il",
+     "start": 142.779,
+     "end": 142.959
+    },
+    {
+     "word": "rappelle",
+     "start": 142.971,
+     "end": 143.344
+    },
+    {
+     "word": "sa",
+     "start": 143.356,
+     "end": 143.512
+    },
+    {
+     "word": "sœur",
+     "start": 143.524,
+     "end": 144.005
+    }
+   ]
+  },
+  {
+   "text": "Cinq pour cent. Douze pour cent. Vingt pour cent.",
+   "start": 144.475,
+   "end": 148.527,
+   "words": [
+    {
+     "word": "Cinq",
+     "start": 144.515,
+     "end": 144.863
+    },
+    {
+     "word": "pour",
+     "start": 144.875,
+     "end": 145.067
+    },
+    {
+     "word": "cent.",
+     "start": 145.079,
+     "end": 145.344
+    },
+    {
+     "word": "Douze",
+     "start": 146.171,
+     "end": 146.399
+    },
+    {
+     "word": "pour",
+     "start": 146.411,
+     "end": 146.603
+    },
+    {
+     "word": "cent.",
+     "start": 146.616,
+     "end": 146.88
+    },
+    {
+     "word": "Vingt",
+     "start": 147.71,
+     "end": 147.926
+    },
+    {
+     "word": "pour",
+     "start": 147.938,
+     "end": 148.13
+    },
+    {
+     "word": "cent",
+     "start": 148.142,
+     "end": 148.407
+    }
+   ]
+  },
+  {
+   "text": "Et en janvier, tout s'effondre.",
+   "start": 149.027,
+   "end": 150.99,
+   "words": [
+    {
+     "word": "Et",
+     "start": 149.067,
+     "end": 149.187
+    },
+    {
+     "word": "en",
+     "start": 149.199,
+     "end": 149.295
+    },
+    {
+     "word": "janvier",
+     "start": 149.307,
+     "end": 149.812
+    },
+    {
+     "word": "tout",
+     "start": 150.077,
+     "end": 150.209
+    },
+    {
+     "word": "s'effondre",
+     "start": 150.221,
+     "end": 150.87
+    }
+   ]
+  },
+  {
+   "text": "Trois jours au lit. La petite voix revient : « Tu vois ? Ça ne marche pas. »",
+   "start": 151.99,
+   "end": 157.414,
+   "words": [
+    {
+     "word": "Trois",
+     "start": 152.03,
+     "end": 152.27
+    },
+    {
+     "word": "jours",
+     "start": 152.282,
+     "end": 152.499
+    },
+    {
+     "word": "au",
+     "start": 152.511,
+     "end": 152.559
+    },
+    {
+     "word": "lit",
+     "start": 152.571,
+     "end": 152.907
+    },
+    {
+     "word": "La",
+     "start": 153.747,
+     "end": 153.927
+    },
+    {
+     "word": "petite",
+     "start": 153.939,
+     "end": 154.276
+    },
+    {
+     "word": "voix",
+     "start": 154.288,
+     "end": 154.456
+    },
+    {
+     "word": "revient",
+     "start": 154.468,
+     "end": 154.913
+    },
+    {
+     "word": "Tu",
+     "start": 155.189,
+     "end": 155.321
+    },
+    {
+     "word": "vois",
+     "start": 155.333,
+     "end": 155.658
+    },
+    {
+     "word": "Ça",
+     "start": 156.488,
+     "end": 156.632
+    },
+    {
+     "word": "ne",
+     "start": 156.645,
+     "end": 156.729
+    },
+    {
+     "word": "marche",
+     "start": 156.741,
+     "end": 157.029
+    },
+    {
+     "word": "pas.",
+     "start": 157.041,
+     "end": 157.294
+    }
+   ]
+  },
+  {
+   "text": "C'est le dernier piège : croire qu'une mauvaise semaine efface tout.",
+   "start": 157.764,
+   "end": 161.289,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 157.804,
+     "end": 157.972
+    },
+    {
+     "word": "le",
+     "start": 157.984,
+     "end": 158.105
+    },
+    {
+     "word": "dernier",
+     "start": 158.117,
+     "end": 158.477
+    },
+    {
+     "word": "piège",
+     "start": 158.489,
+     "end": 158.958
+    },
+    {
+     "word": "croire",
+     "start": 159.246,
+     "end": 159.619
+    },
+    {
+     "word": "qu'une",
+     "start": 159.631,
+     "end": 159.823
+    },
+    {
+     "word": "mauvaise",
+     "start": 159.835,
+     "end": 160.22
+    },
+    {
+     "word": "semaine",
+     "start": 160.232,
+     "end": 160.556
+    },
+    {
+     "word": "efface",
+     "start": 160.568,
+     "end": 160.905
+    },
+    {
+     "word": "tout",
+     "start": 160.917,
+     "end": 161.169
+    }
+   ]
+  },
+  {
+   "text": "Aller mieux, ce n'est pas une ligne droite. Ça monte, ça redescend, et ça remonte.",
+   "start": 161.639,
+   "end": 167.194,
+   "words": [
+    {
+     "word": "Aller",
+     "start": 161.679,
+     "end": 161.943
+    },
+    {
+     "word": "mieux",
+     "start": 161.955,
+     "end": 162.184
+    },
+    {
+     "word": "ce",
+     "start": 162.496,
+     "end": 162.605
+    },
+    {
+     "word": "n'est",
+     "start": 162.617,
+     "end": 162.725
+    },
+    {
+     "word": "pas",
+     "start": 162.737,
+     "end": 162.857
+    },
+    {
+     "word": "une",
+     "start": 162.869,
+     "end": 163.037
+    },
+    {
+     "word": "ligne",
+     "start": 163.049,
+     "end": 163.242
+    },
+    {
+     "word": "droite",
+     "start": 163.254,
+     "end": 163.746
+    },
+    {
+     "word": "Ça",
+     "start": 164.586,
+     "end": 164.814
+    },
+    {
+     "word": "monte",
+     "start": 164.826,
+     "end": 165.175
+    },
+    {
+     "word": "ça",
+     "start": 165.355,
+     "end": 165.523
+    },
+    {
+     "word": "redescend",
+     "start": 165.535,
+     "end": 166.1
+    },
+    {
+     "word": "et",
+     "start": 166.305,
+     "end": 166.341
+    },
+    {
+     "word": "ça",
+     "start": 166.353,
+     "end": 166.497
+    },
+    {
+     "word": "remonte",
+     "start": 166.509,
+     "end": 167.074
+    }
+   ]
+  },
+  {
+   "text": "Une rechute peut arriver, même longtemps après. Ce n'est pas un échec, et ça se soigne aussi.",
+   "start": 167.544,
+   "end": 173.339,
+   "words": [
+    {
+     "word": "Une",
+     "start": 167.584,
+     "end": 167.752
+    },
+    {
+     "word": "rechute",
+     "start": 167.764,
+     "end": 168.173
+    },
+    {
+     "word": "peut",
+     "start": 168.185,
+     "end": 168.317
+    },
+    {
+     "word": "arriver",
+     "start": 168.329,
+     "end": 168.822
+    },
+    {
+     "word": "même",
+     "start": 169.111,
+     "end": 169.291
+    },
+    {
+     "word": "longtemps",
+     "start": 169.303,
+     "end": 169.639
+    },
+    {
+     "word": "après",
+     "start": 169.651,
+     "end": 170.024
+    },
+    {
+     "word": "Ce",
+     "start": 170.851,
+     "end": 170.996
+    },
+    {
+     "word": "n'est",
+     "start": 171.008,
+     "end": 171.128
+    },
+    {
+     "word": "pas",
+     "start": 171.14,
+     "end": 171.272
+    },
+    {
+     "word": "un",
+     "start": 171.284,
+     "end": 171.392
+    },
+    {
+     "word": "échec",
+     "start": 171.404,
+     "end": 171.861
+    },
+    {
+     "word": "et",
+     "start": 172.222,
+     "end": 172.27
+    },
+    {
+     "word": "ça",
+     "start": 172.282,
+     "end": 172.426
+    },
+    {
+     "word": "se",
+     "start": 172.438,
+     "end": 172.546
+    },
+    {
+     "word": "soigne",
+     "start": 172.558,
+     "end": 172.847
+    },
+    {
+     "word": "aussi",
+     "start": 172.859,
+     "end": 173.219
+    }
+   ]
+  },
+  {
+   "text": "Et cette fois, Plume n'attend pas huit mois. Il en parle au bout de trois jours.",
+   "start": 173.689,
+   "end": 178.282,
+   "words": [
+    {
+     "word": "Et",
+     "start": 173.729,
+     "end": 173.837
+    },
+    {
+     "word": "cette",
+     "start": 173.849,
+     "end": 174.078
+    },
+    {
+     "word": "fois",
+     "start": 174.09,
+     "end": 174.354
+    },
+    {
+     "word": "Plume",
+     "start": 174.691,
+     "end": 174.883
+    },
+    {
+     "word": "n'attend",
+     "start": 174.895,
+     "end": 175.171
+    },
+    {
+     "word": "pas",
+     "start": 175.183,
+     "end": 175.316
+    },
+    {
+     "word": "huit",
+     "start": 175.328,
+     "end": 175.472
+    },
+    {
+     "word": "mois",
+     "start": 175.484,
+     "end": 175.844
+    },
+    {
+     "word": "Il",
+     "start": 176.684,
+     "end": 176.864
+    },
+    {
+     "word": "en",
+     "start": 176.876,
+     "end": 176.96
+    },
+    {
+     "word": "parle",
+     "start": 176.972,
+     "end": 177.249
+    },
+    {
+     "word": "au",
+     "start": 177.261,
+     "end": 177.309
+    },
+    {
+     "word": "bout",
+     "start": 177.321,
+     "end": 177.429
+    },
+    {
+     "word": "de",
+     "start": 177.441,
+     "end": 177.537
+    },
+    {
+     "word": "trois",
+     "start": 177.549,
+     "end": 177.73
+    },
+    {
+     "word": "jours",
+     "start": 177.742,
+     "end": 178.162
+    }
+   ]
+  }
+ ]
+}
