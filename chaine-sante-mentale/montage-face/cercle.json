@@ -1,0 +1,111 @@
+{
+ "slug": "cercle",
+ "source": "IMG_8049",
+ "phrases": [
+  {
+   "texte": "Annuler une sortie, ça te soulage. Mais c'est le piège.",
+   "prises": [
+    [
+     1.25,
+     3.17
+    ],
+    [
+     3.35,
+     4.15
+    ]
+   ]
+  },
+  {
+   "texte": "Tu as moins d'énergie, alors tu annules une sortie.",
+   "prises": [
+    [
+     9.95,
+     12.41
+    ]
+   ]
+  },
+  {
+   "texte": "Et sur le moment, ça te soulage.",
+   "prises": [
+    [
+     15.19,
+     16.91
+    ]
+   ]
+  },
+  {
+   "texte": "Mais ta semaine, elle, elle contient quelque chose de bien en moins.",
+   "prises": [
+    [
+     23.33,
+     26.47
+    ],
+    [
+     26.63,
+     27.17
+    ]
+   ]
+  },
+  {
+   "texte": "Alors ton humeur, elle baisse, ton énergie, elle baisse, et tu vas annuler la sortie suivante.",
+   "prises": [
+    [
+     30.15,
+     33.41
+    ],
+    [
+     38.79,
+     40.75
+    ]
+   ]
+  },
+  {
+   "texte": "C'est un cercle vicieux, et pourtant, c'est la faute de personne.",
+   "prises": [
+    [
+     44.77,
+     47.35
+    ]
+   ]
+  },
+  {
+   "texte": "La bonne nouvelle, c'est que c'est un cercle qui peut redevenir vertueux à plusieurs endroits.",
+   "prises": [
+    [
+     53.75,
+     58.09
+    ]
+   ]
+  },
+  {
+   "texte": "Une thérapie, un traitement, des petits gestes, un proche.",
+   "prises": [
+    [
+     63.29,
+     64.33
+    ],
+    [
+     64.85,
+     67.45
+    ],
+    [
+     71.41,
+     72.09
+    ]
+   ]
+  },
+  {
+   "texte": "Un seul suffit parfois pour commencer.",
+   "prises": [
+    [
+     76.23,
+     78.11
+    ],
+    [
+     79.03,
+     80.59
+    ]
+   ]
+  }
+ ]
+}

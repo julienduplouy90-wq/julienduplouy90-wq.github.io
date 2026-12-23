@@ -1,0 +1,485 @@
+{
+ "duration": 31.567,
+ "sentences": [
+  {
+   "text": "N'attends pas d'avoir envie.",
+   "start": 0.0,
+   "end": 1.633,
+   "words": [
+    {
+     "word": "N'attends",
+     "start": 0.0,
+     "end": 0.32
+    },
+    {
+     "word": "pas",
+     "start": 0.32,
+     "end": 0.52
+    },
+    {
+     "word": "d'avoir",
+     "start": 0.52,
+     "end": 0.92
+    },
+    {
+     "word": "envie",
+     "start": 0.92,
+     "end": 1.4
+    }
+   ]
+  },
+  {
+   "text": "D'habitude, on a envie, puis on agit.",
+   "start": 1.633,
+   "end": 5.5,
+   "words": [
+    {
+     "word": "D'habitude",
+     "start": 1.633,
+     "end": 2.16
+    },
+    {
+     "word": "on",
+     "start": 2.16,
+     "end": 2.56
+    },
+    {
+     "word": "a",
+     "start": 2.56,
+     "end": 2.86
+    },
+    {
+     "word": "envie",
+     "start": 2.967,
+     "end": 4.2
+    },
+    {
+     "word": "puis",
+     "start": 4.2,
+     "end": 4.58
+    },
+    {
+     "word": "on",
+     "start": 4.58,
+     "end": 5.0
+    },
+    {
+     "word": "agit",
+     "start": 5.0,
+     "end": 5.38
+    }
+   ]
+  },
+  {
+   "text": "Dans la dépression, l'envie, elle peut mettre très longtemps à venir.",
+   "start": 5.5,
+   "end": 9.133,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 5.5,
+     "end": 5.62
+    },
+    {
+     "word": "la",
+     "start": 5.62,
+     "end": 5.74
+    },
+    {
+     "word": "dépression",
+     "start": 5.74,
+     "end": 6.26
+    },
+    {
+     "word": "l'envie",
+     "start": 6.6,
+     "end": 6.82
+    },
+    {
+     "word": "elle",
+     "start": 6.82,
+     "end": 6.96
+    },
+    {
+     "word": "peut",
+     "start": 6.96,
+     "end": 7.2
+    },
+    {
+     "word": "mettre",
+     "start": 7.2,
+     "end": 7.68
+    },
+    {
+     "word": "très",
+     "start": 7.68,
+     "end": 8.08
+    },
+    {
+     "word": "longtemps",
+     "start": 8.08,
+     "end": 8.44
+    },
+    {
+     "word": "à",
+     "start": 8.44,
+     "end": 8.64
+    },
+    {
+     "word": "venir",
+     "start": 8.64,
+     "end": 8.96
+    }
+   ]
+  },
+  {
+   "text": "L'activation comportementale inverse l'ordre.",
+   "start": 9.133,
+   "end": 11.533,
+   "words": [
+    {
+     "word": "L'activation",
+     "start": 9.183,
+     "end": 9.713
+    },
+    {
+     "word": "comportementale",
+     "start": 9.713,
+     "end": 10.513
+    },
+    {
+     "word": "inverse",
+     "start": 10.513,
+     "end": 11.013
+    },
+    {
+     "word": "l'ordre",
+     "start": 11.013,
+     "end": 11.533
+    }
+   ]
+  },
+  {
+   "text": "Une petite action d'abord, l'envie ensuite.",
+   "start": 11.533,
+   "end": 14.4,
+   "words": [
+    {
+     "word": "Une",
+     "start": 11.533,
+     "end": 11.687
+    },
+    {
+     "word": "petite",
+     "start": 11.687,
+     "end": 11.927
+    },
+    {
+     "word": "action",
+     "start": 11.927,
+     "end": 12.347
+    },
+    {
+     "word": "d'abord",
+     "start": 12.347,
+     "end": 12.987
+    },
+    {
+     "word": "l'envie",
+     "start": 13.253,
+     "end": 13.613
+    },
+    {
+     "word": "ensuite",
+     "start": 13.613,
+     "end": 14.213
+    }
+   ]
+  },
+  {
+   "text": "Et la petite action, il faut qu'elle soit vraiment petite.",
+   "start": 14.4,
+   "end": 16.8,
+   "words": [
+    {
+     "word": "Et",
+     "start": 14.4,
+     "end": 14.513
+    },
+    {
+     "word": "la",
+     "start": 14.513,
+     "end": 14.593
+    },
+    {
+     "word": "petite",
+     "start": 14.593,
+     "end": 14.813
+    },
+    {
+     "word": "action",
+     "start": 14.813,
+     "end": 15.133
+    },
+    {
+     "word": "il",
+     "start": 15.133,
+     "end": 15.313
+    },
+    {
+     "word": "faut",
+     "start": 15.313,
+     "end": 15.413
+    },
+    {
+     "word": "qu'elle",
+     "start": 15.413,
+     "end": 15.573
+    },
+    {
+     "word": "soit",
+     "start": 15.573,
+     "end": 15.733
+    },
+    {
+     "word": "vraiment",
+     "start": 15.733,
+     "end": 16.233
+    },
+    {
+     "word": "petite",
+     "start": 16.233,
+     "end": 16.613
+    }
+   ]
+  },
+  {
+   "text": "Mettre ses chaussures, faire le tour du pâté de maisons.",
+   "start": 16.8,
+   "end": 19.8,
+   "words": [
+    {
+     "word": "Mettre",
+     "start": 16.8,
+     "end": 17.087
+    },
+    {
+     "word": "ses",
+     "start": 17.087,
+     "end": 17.267
+    },
+    {
+     "word": "chaussures",
+     "start": 17.267,
+     "end": 17.807
+    },
+    {
+     "word": "faire",
+     "start": 18.027,
+     "end": 18.247
+    },
+    {
+     "word": "le",
+     "start": 18.247,
+     "end": 18.387
+    },
+    {
+     "word": "tour",
+     "start": 18.387,
+     "end": 18.607
+    },
+    {
+     "word": "du",
+     "start": 18.607,
+     "end": 18.787
+    },
+    {
+     "word": "pâté",
+     "start": 18.787,
+     "end": 19.067
+    },
+    {
+     "word": "de",
+     "start": 19.067,
+     "end": 19.147
+    },
+    {
+     "word": "maisons",
+     "start": 19.147,
+     "end": 19.467
+    }
+   ]
+  },
+  {
+   "text": "Dans les études, on n'a pas trouvé de différence d'efficacité avec les thérapies cognitives et comportementales.",
+   "start": 19.8,
+   "end": 27.2,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 19.8,
+     "end": 20.02
+    },
+    {
+     "word": "les",
+     "start": 20.02,
+     "end": 20.2
+    },
+    {
+     "word": "études",
+     "start": 20.2,
+     "end": 20.6
+    },
+    {
+     "word": "on",
+     "start": 20.7,
+     "end": 20.73
+    },
+    {
+     "word": "n'a",
+     "start": 20.72,
+     "end": 20.82
+    },
+    {
+     "word": "pas",
+     "start": 20.82,
+     "end": 20.92
+    },
+    {
+     "word": "trouvé",
+     "start": 20.92,
+     "end": 21.16
+    },
+    {
+     "word": "de",
+     "start": 21.16,
+     "end": 21.34
+    },
+    {
+     "word": "différence",
+     "start": 21.34,
+     "end": 21.88
+    },
+    {
+     "word": "d'efficacité",
+     "start": 21.88,
+     "end": 23.0
+    },
+    {
+     "word": "avec",
+     "start": 23.367,
+     "end": 23.8
+    },
+    {
+     "word": "les",
+     "start": 24.0,
+     "end": 24.207
+    },
+    {
+     "word": "thérapies",
+     "start": 24.207,
+     "end": 25.247
+    },
+    {
+     "word": "cognitives",
+     "start": 25.247,
+     "end": 25.907
+    },
+    {
+     "word": "et",
+     "start": 25.907,
+     "end": 26.167
+    },
+    {
+     "word": "comportementales",
+     "start": 26.167,
+     "end": 27.107
+    }
+   ]
+  },
+  {
+   "text": "Et la bonne taille du premier pas, ça se choisit avec un professionnel. Abonne-toi !",
+   "start": 27.2,
+   "end": 31.567,
+   "words": [
+    {
+     "word": "Et",
+     "start": 27.2,
+     "end": 27.387
+    },
+    {
+     "word": "la",
+     "start": 27.387,
+     "end": 27.747
+    },
+    {
+     "word": "bonne",
+     "start": 27.747,
+     "end": 28.067
+    },
+    {
+     "word": "taille",
+     "start": 28.067,
+     "end": 28.507
+    },
+    {
+     "word": "du",
+     "start": 28.507,
+     "end": 28.687
+    },
+    {
+     "word": "premier",
+     "start": 28.687,
+     "end": 29.007
+    },
+    {
+     "word": "pas",
+     "start": 29.007,
+     "end": 29.267
+    },
+    {
+     "word": "ça",
+     "start": 29.347,
+     "end": 29.607
+    },
+    {
+     "word": "se",
+     "start": 29.607,
+     "end": 29.787
+    },
+    {
+     "word": "choisit",
+     "start": 29.787,
+     "end": 30.107
+    },
+    {
+     "word": "avec",
+     "start": 30.107,
+     "end": 30.267
+    },
+    {
+     "word": "un",
+     "start": 30.267,
+     "end": 30.387
+    },
+    {
+     "word": "professionnel",
+     "start": 30.387,
+     "end": 30.967
+    },
+    {
+     "word": "Abonne-toi",
+     "start": 31.067,
+     "end": 31.387
+    }
+   ]
+  }
+ ],
+ "coupes": [
+  2.967,
+  13.167,
+  23.367,
+  24.0,
+  31.067
+ ]
+}

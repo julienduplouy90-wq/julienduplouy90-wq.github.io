@@ -1,0 +1,551 @@
+{
+ "duration": 30.5,
+ "sentences": [
+  {
+   "text": "Annuler une sortie, ça te soulage. Mais c'est le piège.",
+   "start": 0.0,
+   "end": 2.733,
+   "words": [
+    {
+     "word": "Annuler",
+     "start": 0.0,
+     "end": 0.333
+    },
+    {
+     "word": "une",
+     "start": 0.333,
+     "end": 0.473
+    },
+    {
+     "word": "sortie",
+     "start": 0.473,
+     "end": 0.813
+    },
+    {
+     "word": "ça",
+     "start": 0.813,
+     "end": 1.193
+    },
+    {
+     "word": "te",
+     "start": 1.193,
+     "end": 1.313
+    },
+    {
+     "word": "soulage",
+     "start": 1.313,
+     "end": 1.773
+    },
+    {
+     "word": "Mais",
+     "start": 1.9,
+     "end": 2.027
+    },
+    {
+     "word": "c'est",
+     "start": 2.027,
+     "end": 2.147
+    },
+    {
+     "word": "le",
+     "start": 2.147,
+     "end": 2.227
+    },
+    {
+     "word": "piège",
+     "start": 2.227,
+     "end": 2.507
+    }
+   ]
+  },
+  {
+   "text": "Tu as moins d'énergie, alors tu annules une sortie.",
+   "start": 2.733,
+   "end": 5.2,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 2.733,
+     "end": 2.86
+    },
+    {
+     "word": "as",
+     "start": 2.86,
+     "end": 2.96
+    },
+    {
+     "word": "moins",
+     "start": 2.96,
+     "end": 3.14
+    },
+    {
+     "word": "d'énergie",
+     "start": 3.14,
+     "end": 3.64
+    },
+    {
+     "word": "alors",
+     "start": 3.64,
+     "end": 4.04
+    },
+    {
+     "word": "tu",
+     "start": 4.04,
+     "end": 4.22
+    },
+    {
+     "word": "annules",
+     "start": 4.22,
+     "end": 4.54
+    },
+    {
+     "word": "une",
+     "start": 4.54,
+     "end": 4.72
+    },
+    {
+     "word": "sortie",
+     "start": 4.72,
+     "end": 5.02
+    }
+   ]
+  },
+  {
+   "text": "Et sur le moment, ça te soulage.",
+   "start": 5.2,
+   "end": 6.9,
+   "words": [
+    {
+     "word": "Et",
+     "start": 5.2,
+     "end": 5.32
+    },
+    {
+     "word": "sur",
+     "start": 5.32,
+     "end": 5.5
+    },
+    {
+     "word": "le",
+     "start": 5.5,
+     "end": 5.62
+    },
+    {
+     "word": "moment",
+     "start": 5.62,
+     "end": 5.88
+    },
+    {
+     "word": "ça",
+     "start": 5.88,
+     "end": 6.18
+    },
+    {
+     "word": "te",
+     "start": 6.18,
+     "end": 6.32
+    },
+    {
+     "word": "soulage",
+     "start": 6.32,
+     "end": 6.76
+    }
+   ]
+  },
+  {
+   "text": "Mais ta semaine, elle, elle contient quelque chose de bien en moins.",
+   "start": 6.9,
+   "end": 10.567,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 6.9,
+     "end": 7.027
+    },
+    {
+     "word": "ta",
+     "start": 7.027,
+     "end": 7.167
+    },
+    {
+     "word": "semaine",
+     "start": 7.167,
+     "end": 7.547
+    },
+    {
+     "word": "elle",
+     "start": 7.547,
+     "end": 8.007
+    },
+    {
+     "word": "elle",
+     "start": 8.007,
+     "end": 8.267
+    },
+    {
+     "word": "contient",
+     "start": 8.267,
+     "end": 8.647
+    },
+    {
+     "word": "quelque",
+     "start": 8.647,
+     "end": 8.907
+    },
+    {
+     "word": "chose",
+     "start": 8.907,
+     "end": 9.247
+    },
+    {
+     "word": "de",
+     "start": 9.247,
+     "end": 9.527
+    },
+    {
+     "word": "bien",
+     "start": 9.527,
+     "end": 9.827
+    },
+    {
+     "word": "en",
+     "start": 9.827,
+     "end": 10.033
+    },
+    {
+     "word": "moins",
+     "start": 10.18,
+     "end": 10.42
+    }
+   ]
+  },
+  {
+   "text": "Alors ton humeur, elle baisse, ton énergie, elle baisse, et tu vas annuler la sortie suivante.",
+   "start": 10.567,
+   "end": 15.767,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 10.567,
+     "end": 10.873
+    },
+    {
+     "word": "ton",
+     "start": 10.873,
+     "end": 11.213
+    },
+    {
+     "word": "humeur",
+     "start": 11.213,
+     "end": 11.613
+    },
+    {
+     "word": "elle",
+     "start": 11.613,
+     "end": 11.773
+    },
+    {
+     "word": "baisse",
+     "start": 11.773,
+     "end": 12.173
+    },
+    {
+     "word": "ton",
+     "start": 12.173,
+     "end": 12.373
+    },
+    {
+     "word": "énergie",
+     "start": 12.373,
+     "end": 12.933
+    },
+    {
+     "word": "elle",
+     "start": 12.933,
+     "end": 13.273
+    },
+    {
+     "word": "baisse",
+     "start": 13.273,
+     "end": 13.653
+    },
+    {
+     "word": "et",
+     "start": 13.653,
+     "end": 13.833
+    },
+    {
+     "word": "tu",
+     "start": 13.833,
+     "end": 14.133
+    },
+    {
+     "word": "vas",
+     "start": 14.133,
+     "end": 14.273
+    },
+    {
+     "word": "annuler",
+     "start": 14.273,
+     "end": 14.753
+    },
+    {
+     "word": "la",
+     "start": 14.753,
+     "end": 14.973
+    },
+    {
+     "word": "sortie",
+     "start": 14.973,
+     "end": 15.193
+    },
+    {
+     "word": "suivante",
+     "start": 15.193,
+     "end": 15.673
+    }
+   ]
+  },
+  {
+   "text": "C'est un cercle vicieux, et pourtant, c'est la faute de personne.",
+   "start": 15.767,
+   "end": 18.333,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 15.767,
+     "end": 15.96
+    },
+    {
+     "word": "un",
+     "start": 15.96,
+     "end": 16.06
+    },
+    {
+     "word": "cercle",
+     "start": 16.06,
+     "end": 16.38
+    },
+    {
+     "word": "vicieux",
+     "start": 16.38,
+     "end": 16.78
+    },
+    {
+     "word": "et",
+     "start": 16.78,
+     "end": 17.0
+    },
+    {
+     "word": "pourtant",
+     "start": 17.0,
+     "end": 17.3
+    },
+    {
+     "word": "c'est",
+     "start": 17.3,
+     "end": 17.5
+    },
+    {
+     "word": "la",
+     "start": 17.5,
+     "end": 17.58
+    },
+    {
+     "word": "faute",
+     "start": 17.58,
+     "end": 17.74
+    },
+    {
+     "word": "de",
+     "start": 17.74,
+     "end": 17.84
+    },
+    {
+     "word": "personne",
+     "start": 17.84,
+     "end": 18.1
+    }
+   ]
+  },
+  {
+   "text": "La bonne nouvelle, c'est que c'est un cercle qui peut redevenir vertueux à plusieurs endroits.",
+   "start": 18.333,
+   "end": 22.7,
+   "words": [
+    {
+     "word": "La",
+     "start": 18.333,
+     "end": 18.48
+    },
+    {
+     "word": "bonne",
+     "start": 18.48,
+     "end": 18.66
+    },
+    {
+     "word": "nouvelle",
+     "start": 18.66,
+     "end": 18.98
+    },
+    {
+     "word": "c'est",
+     "start": 19.16,
+     "end": 19.24
+    },
+    {
+     "word": "que",
+     "start": 19.24,
+     "end": 19.3
+    },
+    {
+     "word": "c'est",
+     "start": 19.3,
+     "end": 19.42
+    },
+    {
+     "word": "un",
+     "start": 19.42,
+     "end": 19.52
+    },
+    {
+     "word": "cercle",
+     "start": 19.52,
+     "end": 19.86
+    },
+    {
+     "word": "qui",
+     "start": 19.86,
+     "end": 20.02
+    },
+    {
+     "word": "peut",
+     "start": 20.02,
+     "end": 20.24
+    },
+    {
+     "word": "redevenir",
+     "start": 20.24,
+     "end": 20.78
+    },
+    {
+     "word": "vertueux",
+     "start": 20.78,
+     "end": 21.58
+    },
+    {
+     "word": "à",
+     "start": 21.58,
+     "end": 21.92
+    },
+    {
+     "word": "plusieurs",
+     "start": 21.92,
+     "end": 22.16
+    },
+    {
+     "word": "endroits",
+     "start": 22.16,
+     "end": 22.6
+    }
+   ]
+  },
+  {
+   "text": "Une thérapie, un traitement, des petits gestes, un proche.",
+   "start": 22.7,
+   "end": 27.067,
+   "words": [
+    {
+     "word": "Une",
+     "start": 22.7,
+     "end": 22.84
+    },
+    {
+     "word": "thérapie",
+     "start": 22.84,
+     "end": 23.56
+    },
+    {
+     "word": "un",
+     "start": 23.733,
+     "end": 23.92
+    },
+    {
+     "word": "traitement",
+     "start": 23.92,
+     "end": 25.14
+    },
+    {
+     "word": "des",
+     "start": 25.4,
+     "end": 25.5
+    },
+    {
+     "word": "petits",
+     "start": 25.5,
+     "end": 25.72
+    },
+    {
+     "word": "gestes",
+     "start": 25.72,
+     "end": 26.32
+    },
+    {
+     "word": "un",
+     "start": 26.367,
+     "end": 26.527
+    },
+    {
+     "word": "proche",
+     "start": 26.527,
+     "end": 26.907
+    }
+   ]
+  },
+  {
+   "text": "Un seul suffit parfois pour commencer.",
+   "start": 27.067,
+   "end": 30.5,
+   "words": [
+    {
+     "word": "Un",
+     "start": 27.067,
+     "end": 27.273
+    },
+    {
+     "word": "seul",
+     "start": 27.273,
+     "end": 27.533
+    },
+    {
+     "word": "suffit",
+     "start": 27.533,
+     "end": 27.933
+    },
+    {
+     "word": "parfois",
+     "start": 27.933,
+     "end": 28.313
+    },
+    {
+     "word": "pour",
+     "start": 28.933,
+     "end": 29.94
+    },
+    {
+     "word": "commencer",
+     "start": 29.94,
+     "end": 30.28
+    }
+   ]
+  }
+ ],
+ "coupes": [
+  1.9,
+  10.033,
+  13.833,
+  23.733,
+  26.367,
+  28.933
+ ]
+}

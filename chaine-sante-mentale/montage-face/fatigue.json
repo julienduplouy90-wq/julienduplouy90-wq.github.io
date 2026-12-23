@@ -1,0 +1,93 @@
+{
+ "slug": "fatigue",
+ "source": "IMG_8047",
+ "phrases": [
+  {
+   "texte": "Tu dors dix heures, et tu te lèves épuisé ?",
+   "prises": [
+    [
+     1.27,
+     3.13
+    ]
+   ]
+  },
+  {
+   "texte": "Après une randonnée, tu dors, et ça va mieux.",
+   "prises": [
+    [
+     7.79,
+     9.97
+    ]
+   ]
+  },
+  {
+   "texte": "Dans la dépression, tu dors, et ça ne change rien.",
+   "prises": [
+    [
+     17.51,
+     20.05
+    ]
+   ]
+  },
+  {
+   "texte": "C'est un vrai signe de la maladie, comme le sommeil ou l'appétit qui se dérègle.",
+   "prises": [
+    [
+     31.45,
+     33.45
+    ],
+    [
+     36.91,
+     37.59
+    ],
+    [
+     38.77,
+     41.25
+    ]
+   ]
+  },
+  {
+   "texte": "Mais ça peut aussi avoir une autre cause, la thyroïde par exemple.",
+   "prises": [
+    [
+     52.83,
+     56.03
+    ]
+   ]
+  },
+  {
+   "texte": "Donc si ça dure depuis plus de deux semaines, le bon réflexe, c'est d'en parler à un médecin,",
+   "prises": [
+    [
+     64.57,
+     66.83
+    ],
+    [
+     66.95,
+     67.95
+    ],
+    [
+     70.69,
+     71.99
+    ]
+   ]
+  },
+  {
+   "texte": "Parce qu'une fatigue qui dure, ça s'explore. Abonne-toi !",
+   "prises": [
+    [
+     76.69,
+     78.61
+    ],
+    [
+     78.75,
+     79.57
+    ],
+    [
+     79.87,
+     80.37
+    ]
+   ]
+  }
+ ]
+}

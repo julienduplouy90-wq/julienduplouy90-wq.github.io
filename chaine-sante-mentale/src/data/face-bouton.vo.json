@@ -1,0 +1,633 @@
+{
+ "duration": 41.467,
+ "sentences": [
+  {
+   "text": "Dépression ou manque de volonté ? Des chercheurs ont testé.",
+   "start": 0.0,
+   "end": 3.6,
+   "words": [
+    {
+     "word": "Dépression",
+     "start": 0.0,
+     "end": 0.7
+    },
+    {
+     "word": "ou",
+     "start": 0.7,
+     "end": 1.06
+    },
+    {
+     "word": "manque",
+     "start": 1.06,
+     "end": 1.36
+    },
+    {
+     "word": "de",
+     "start": 1.36,
+     "end": 1.52
+    },
+    {
+     "word": "volonté",
+     "start": 1.52,
+     "end": 2.04
+    },
+    {
+     "word": "Des",
+     "start": 2.2,
+     "end": 2.34
+    },
+    {
+     "word": "chercheurs",
+     "start": 2.34,
+     "end": 2.78
+    },
+    {
+     "word": "ont",
+     "start": 2.78,
+     "end": 2.98
+    },
+    {
+     "word": "testé",
+     "start": 2.98,
+     "end": 3.46
+    }
+   ]
+  },
+  {
+   "text": "On propose deux tâches : une facile, peu payée, et une plus pénible, mieux payée.",
+   "start": 3.6,
+   "end": 9.233,
+   "words": [
+    {
+     "word": "On",
+     "start": 3.6,
+     "end": 3.707
+    },
+    {
+     "word": "propose",
+     "start": 3.707,
+     "end": 4.147
+    },
+    {
+     "word": "deux",
+     "start": 4.147,
+     "end": 4.507
+    },
+    {
+     "word": "tâches",
+     "start": 4.507,
+     "end": 4.927
+    },
+    {
+     "word": "une",
+     "start": 5.087,
+     "end": 5.267
+    },
+    {
+     "word": "facile",
+     "start": 5.267,
+     "end": 5.747
+    },
+    {
+     "word": "peu",
+     "start": 5.747,
+     "end": 6.033
+    },
+    {
+     "word": "payée",
+     "start": 6.16,
+     "end": 6.7
+    },
+    {
+     "word": "et",
+     "start": 6.7,
+     "end": 6.9
+    },
+    {
+     "word": "une",
+     "start": 7.033,
+     "end": 7.293
+    },
+    {
+     "word": "plus",
+     "start": 7.293,
+     "end": 7.633
+    },
+    {
+     "word": "pénible",
+     "start": 7.633,
+     "end": 8.173
+    },
+    {
+     "word": "mieux",
+     "start": 8.173,
+     "end": 8.693
+    },
+    {
+     "word": "payée",
+     "start": 8.693,
+     "end": 9.153
+    }
+   ]
+  },
+  {
+   "text": "Et les personnes en dépression choisissent la tâche plus pénible, et donc mieux payée, moins souvent.",
+   "start": 9.233,
+   "end": 14.933,
+   "words": [
+    {
+     "word": "Et",
+     "start": 9.233,
+     "end": 9.347
+    },
+    {
+     "word": "les",
+     "start": 9.347,
+     "end": 9.467
+    },
+    {
+     "word": "personnes",
+     "start": 9.467,
+     "end": 9.767
+    },
+    {
+     "word": "en",
+     "start": 9.767,
+     "end": 9.927
+    },
+    {
+     "word": "dépression",
+     "start": 9.927,
+     "end": 10.347
+    },
+    {
+     "word": "choisissent",
+     "start": 10.347,
+     "end": 11.007
+    },
+    {
+     "word": "la",
+     "start": 11.007,
+     "end": 11.147
+    },
+    {
+     "word": "tâche",
+     "start": 11.147,
+     "end": 11.487
+    },
+    {
+     "word": "plus",
+     "start": 11.487,
+     "end": 11.767
+    },
+    {
+     "word": "pénible",
+     "start": 11.767,
+     "end": 12.347
+    },
+    {
+     "word": "et",
+     "start": 12.347,
+     "end": 12.527
+    },
+    {
+     "word": "donc",
+     "start": 12.647,
+     "end": 12.927
+    },
+    {
+     "word": "mieux",
+     "start": 12.927,
+     "end": 13.407
+    },
+    {
+     "word": "payée",
+     "start": 13.407,
+     "end": 13.887
+    },
+    {
+     "word": "moins",
+     "start": 13.887,
+     "end": 14.367
+    },
+    {
+     "word": "souvent",
+     "start": 14.367,
+     "end": 14.747
+    }
+   ]
+  },
+  {
+   "text": "Mais une fois la tâche commencée, elle se termine dans 99,4 % des cas.",
+   "start": 14.933,
+   "end": 19.7,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 14.933,
+     "end": 15.173
+    },
+    {
+     "word": "une",
+     "start": 15.173,
+     "end": 15.453
+    },
+    {
+     "word": "fois",
+     "start": 15.453,
+     "end": 15.573
+    },
+    {
+     "word": "la",
+     "start": 15.573,
+     "end": 15.693
+    },
+    {
+     "word": "tâche",
+     "start": 15.693,
+     "end": 15.893
+    },
+    {
+     "word": "commencée",
+     "start": 15.893,
+     "end": 16.353
+    },
+    {
+     "word": "elle",
+     "start": 16.553,
+     "end": 16.583
+    },
+    {
+     "word": "se",
+     "start": 16.573,
+     "end": 16.713
+    },
+    {
+     "word": "termine",
+     "start": 16.713,
+     "end": 17.153
+    },
+    {
+     "word": "dans",
+     "start": 17.153,
+     "end": 17.313
+    },
+    {
+     "word": "99,4 %",
+     "start": 17.313,
+     "end": 18.953
+    },
+    {
+     "word": "des",
+     "start": 19.273,
+     "end": 19.433
+    },
+    {
+     "word": "cas",
+     "start": 19.433,
+     "end": 19.613
+    }
+   ]
+  },
+  {
+   "text": "Et pour les autres, donc ceux qui ne sont pas en dépression, c'est 99,5 %. Autant dire que c'est la même chose.",
+   "start": 19.7,
+   "end": 25.733,
+   "words": [
+    {
+     "word": "Et",
+     "start": 19.7,
+     "end": 19.853
+    },
+    {
+     "word": "pour",
+     "start": 19.853,
+     "end": 20.013
+    },
+    {
+     "word": "les",
+     "start": 20.013,
+     "end": 20.153
+    },
+    {
+     "word": "autres",
+     "start": 20.153,
+     "end": 20.473
+    },
+    {
+     "word": "donc",
+     "start": 20.673,
+     "end": 20.773
+    },
+    {
+     "word": "ceux",
+     "start": 20.773,
+     "end": 20.933
+    },
+    {
+     "word": "qui",
+     "start": 20.933,
+     "end": 21.073
+    },
+    {
+     "word": "ne",
+     "start": 21.073,
+     "end": 21.153
+    },
+    {
+     "word": "sont",
+     "start": 21.153,
+     "end": 21.273
+    },
+    {
+     "word": "pas",
+     "start": 21.273,
+     "end": 21.453
+    },
+    {
+     "word": "en",
+     "start": 21.453,
+     "end": 21.573
+    },
+    {
+     "word": "dépression",
+     "start": 21.573,
+     "end": 22.073
+    },
+    {
+     "word": "c'est",
+     "start": 22.447,
+     "end": 22.547
+    },
+    {
+     "word": "99,5 %",
+     "start": 22.547,
+     "end": 24.327
+    },
+    {
+     "word": "Autant",
+     "start": 24.327,
+     "end": 24.687
+    },
+    {
+     "word": "dire",
+     "start": 24.687,
+     "end": 24.847
+    },
+    {
+     "word": "que",
+     "start": 24.847,
+     "end": 24.967
+    },
+    {
+     "word": "c'est",
+     "start": 24.967,
+     "end": 25.107
+    },
+    {
+     "word": "la",
+     "start": 25.107,
+     "end": 25.187
+    },
+    {
+     "word": "même",
+     "start": 25.187,
+     "end": 25.307
+    },
+    {
+     "word": "chose",
+     "start": 25.307,
+     "end": 25.527
+    }
+   ]
+  },
+  {
+   "text": "La différence se joue donc avant, quand le cerveau compare l'effort et la récompense.",
+   "start": 25.733,
+   "end": 32.067,
+   "words": [
+    {
+     "word": "La",
+     "start": 25.733,
+     "end": 25.86
+    },
+    {
+     "word": "différence",
+     "start": 25.86,
+     "end": 26.26
+    },
+    {
+     "word": "se",
+     "start": 26.26,
+     "end": 26.6
+    },
+    {
+     "word": "joue",
+     "start": 26.6,
+     "end": 26.7
+    },
+    {
+     "word": "donc",
+     "start": 26.7,
+     "end": 27.0
+    },
+    {
+     "word": "avant",
+     "start": 27.0,
+     "end": 27.58
+    },
+    {
+     "word": "quand",
+     "start": 27.8,
+     "end": 27.94
+    },
+    {
+     "word": "le",
+     "start": 27.94,
+     "end": 28.1
+    },
+    {
+     "word": "cerveau",
+     "start": 28.56,
+     "end": 28.9
+    },
+    {
+     "word": "compare",
+     "start": 29.613,
+     "end": 30.053
+    },
+    {
+     "word": "l'effort",
+     "start": 30.053,
+     "end": 30.833
+    },
+    {
+     "word": "et",
+     "start": 30.833,
+     "end": 31.213
+    },
+    {
+     "word": "la",
+     "start": 31.213,
+     "end": 31.353
+    },
+    {
+     "word": "récompense",
+     "start": 31.353,
+     "end": 31.953
+    }
+   ]
+  },
+  {
+   "text": "Dans la dépression, l'effort paraît plus lourd, et la récompense plus faible.",
+   "start": 32.067,
+   "end": 37.333,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 32.067,
+     "end": 32.187
+    },
+    {
+     "word": "la",
+     "start": 32.187,
+     "end": 32.327
+    },
+    {
+     "word": "dépression",
+     "start": 32.327,
+     "end": 32.907
+    },
+    {
+     "word": "l'effort",
+     "start": 34.293,
+     "end": 34.593
+    },
+    {
+     "word": "paraît",
+     "start": 34.593,
+     "end": 34.913
+    },
+    {
+     "word": "plus",
+     "start": 34.913,
+     "end": 35.233
+    },
+    {
+     "word": "lourd",
+     "start": 35.233,
+     "end": 35.553
+    },
+    {
+     "word": "et",
+     "start": 35.7,
+     "end": 35.793
+    },
+    {
+     "word": "la",
+     "start": 35.793,
+     "end": 35.933
+    },
+    {
+     "word": "récompense",
+     "start": 35.933,
+     "end": 36.473
+    },
+    {
+     "word": "plus",
+     "start": 36.473,
+     "end": 36.813
+    },
+    {
+     "word": "faible",
+     "start": 36.813,
+     "end": 37.173
+    }
+   ]
+  },
+  {
+   "text": "Dire « fais un effort » à quelqu'un, c'est donc viser complètement à côté. Abonne-toi !",
+   "start": 37.333,
+   "end": 41.467,
+   "words": [
+    {
+     "word": "Dire",
+     "start": 37.333,
+     "end": 37.72
+    },
+    {
+     "word": "fais",
+     "start": 38.0,
+     "end": 38.1
+    },
+    {
+     "word": "un",
+     "start": 38.1,
+     "end": 38.28
+    },
+    {
+     "word": "effort",
+     "start": 38.28,
+     "end": 38.58
+    },
+    {
+     "word": "à",
+     "start": 38.68,
+     "end": 38.76
+    },
+    {
+     "word": "quelqu'un",
+     "start": 38.76,
+     "end": 39.14
+    },
+    {
+     "word": "c'est",
+     "start": 39.26,
+     "end": 39.38
+    },
+    {
+     "word": "donc",
+     "start": 39.38,
+     "end": 39.56
+    },
+    {
+     "word": "viser",
+     "start": 39.56,
+     "end": 39.96
+    },
+    {
+     "word": "complètement",
+     "start": 39.96,
+     "end": 40.34
+    },
+    {
+     "word": "à",
+     "start": 40.34,
+     "end": 40.52
+    },
+    {
+     "word": "côté",
+     "start": 40.52,
+     "end": 40.72
+    },
+    {
+     "word": "Abonne-toi",
+     "start": 40.867,
+     "end": 41.253
+    }
+   ]
+  }
+ ],
+ "coupes": [
+  2.2,
+  6.033,
+  6.9,
+  12.533,
+  22.367,
+  27.8,
+  28.9,
+  33.4,
+  35.7,
+  40.867
+ ]
+}

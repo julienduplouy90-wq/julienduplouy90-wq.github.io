@@ -1,0 +1,93 @@
+{
+ "slug": "nul",
+ "source": "IMG_8048",
+ "phrases": [
+  {
+   "texte": "Oh, je suis nul. Et si c'était un symptôme ?",
+   "prises": [
+    [
+     4.75,
+     7.27
+    ]
+   ]
+  },
+  {
+   "texte": "Quand tu as de la fièvre, tu sens que quelque chose cloche.",
+   "prises": [
+    [
+     12.13,
+     14.43
+    ]
+   ]
+  },
+  {
+   "texte": "Alors que quand tu penses « je suis nul », tu as l'impression d'être simplement lucide.",
+   "prises": [
+    [
+     20.59,
+     24.77
+    ]
+   ]
+  },
+  {
+   "texte": "Pourtant, dans la dépression, se dévaloriser, c'est un signe, au même titre que l'insomnie.",
+   "prises": [
+    [
+     31.01,
+     32.69
+    ],
+    [
+     37.47,
+     40.83
+    ],
+    [
+     43.61,
+     44.37
+    ],
+    [
+     44.53,
+     45.27
+    ]
+   ]
+  },
+  {
+   "texte": "Et c'est d'ailleurs ce qui rend cette maladie difficile à repérer de l'intérieur.",
+   "prises": [
+    [
+     52.71,
+     56.65
+    ]
+   ]
+  },
+  {
+   "texte": "En thérapie, on apprend à remarquer ces différentes pensées, et ensuite, on apprend à les vérifier, tout simplement.",
+   "prises": [
+    [
+     67.69,
+     70.97
+    ],
+    [
+     74.11,
+     76.59
+    ]
+   ]
+  },
+  {
+   "texte": "Une pensée peut donc sembler vraie et être un symptôme. Abonne-toi !",
+   "prises": [
+    [
+     84.79,
+     86.77
+    ],
+    [
+     89.03,
+     90.39
+    ],
+    [
+     91.03,
+     91.67
+    ]
+   ]
+  }
+ ]
+}

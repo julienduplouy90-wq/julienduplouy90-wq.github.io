@@ -20,12 +20,21 @@ export const FACE_TAIL = 0.15;
 export const faceSeconds = (VO: VOData) => VO.duration + FACE_TAIL;
 export const mots = (VO: VOData) => (i: number, w: string) => word(VO, i, w);
 
+/** Une phrase = une unité de sous-titres : on ne mélange jamais la fin d'une phrase et le début de la suivante. */
+const phrases = (S: VOData["sentences"]) => S.flatMap((s) => {
+  let i = 0;
+  return s.text.split(/(?<=[.?!…])\s+(?=[A-ZÀÉÈ«])/).map((text) => {
+    const n = text.split(/\s+/).filter((m) => /[\p{L}\p{N}]/u.test(m)).length;
+    const words = s.words.slice(i, i + n); i += n;
+    return { ...s, text, words };
+  }).filter((x) => x.words.length);
+});
 const bord = "M0 0 q90 -14 180 2 t180 -4 t180 6 t180 -6 t180 4 t180 -2";
-export const FaceShort = ({ VO, plans, slug, musique, volume = 0.085, visageY = 690, fin3114 = true }: { VO: VOData; plans: Plan[]; slug: string; musique: string; volume?: number; visageY?: number; fin3114?: boolean }) => {
+export const FaceShort = ({ VO, plans, slug, musique, volume = 0.085, visageY = 690, fin3114 = true }: { VO: VOData & { coupes?: number[] }; plans: Plan[]; slug: string; musique: string; volume?: number; visageY?: number; fin3114?: boolean }) => {
   const { fps, durationInFrames: end } = useVideoConfig();
   const frame = useCurrentFrame();
   if (plans.length !== VO.sentences.length) throw new Error(`${plans.length} plans pour ${VO.sentences.length} phrases`);
-  const chunks = React.useMemo(() => makeChunksV2(VO.sentences), [VO]);
+  const chunks = React.useMemo(() => makeChunksV2(phrases(VO.sentences)), [VO]);
   const D = VO.sentences.map((s) => Math.round(s.start * fps));
   const F = (i: number) => (i < D.length - 1 ? D[i + 1] : end);
   let k = 0; D.forEach((d, i) => { if (frame >= d) k = i; });
@@ -34,7 +43,9 @@ export const FaceShort = ({ VO, plans, slug, musique, volume = 0.085, visageY = 
   const haut = (i: number) => (i >= 0 && plans[i]?.cadre === "haut" ? 1 : 0);
   const av = P.cadre === "papier" ? haut(k) : haut(k - 1);
   const h = interpolate(frame - D[k], [0, 9], [av, haut(k)], { ...clamp, easing: Easing.out(Easing.cubic) });
-  const z = interpolate(q, [0, 1], P.z ?? [1.02, 1.07], clamp);
+  // Léger recadrage à chaque coupe dans une phrase : la reprise se lit comme un choix de montage.
+  const dans = (VO.coupes ?? []).filter((c) => Math.round(c * fps) > D[k] && Math.round(c * fps) <= frame).length;
+  const z = interpolate(q, [0, 1], P.z ?? [1.02, 1.07], clamp) * (dans % 2 ? 1.055 : 1);
   const dy = h * 385; // la tête passe sous le papier
   const b = fin3114 ? interpolate(frame, [D[2], D[2] + 12], [0, 1], clamp) : 1;
   return (

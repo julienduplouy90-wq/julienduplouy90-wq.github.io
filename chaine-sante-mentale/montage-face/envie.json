@@ -1,0 +1,107 @@
+{
+ "slug": "envie",
+ "source": "IMG_8050",
+ "phrases": [
+  {
+   "texte": "N'attends pas d'avoir envie.",
+   "prises": [
+    [
+     1.49,
+     3.13
+    ]
+   ]
+  },
+  {
+   "texte": "D'habitude, on a envie, puis on agit.",
+   "prises": [
+    [
+     14.75,
+     16.07
+    ],
+    [
+     17.47,
+     19.99
+    ]
+   ]
+  },
+  {
+   "texte": "Dans la dépression, l'envie, elle peut mettre très longtemps à venir.",
+   "prises": [
+    [
+     24.89,
+     28.55
+    ]
+   ]
+  },
+  {
+   "texte": "L'activation comportementale inverse l'ordre.",
+   "prises": [
+    [
+     38.91,
+     41.31
+    ]
+   ]
+  },
+  {
+   "texte": "Une petite action d'abord, l'envie ensuite.",
+   "prises": [
+    [
+     45.07,
+     46.71
+    ],
+    [
+     46.83,
+     48.07
+    ]
+   ]
+  },
+  {
+   "texte": "Et la petite action, il faut qu'elle soit vraiment petite.",
+   "prises": [
+    [
+     52.77,
+     55.17
+    ]
+   ]
+  },
+  {
+   "texte": "Mettre ses chaussures, faire le tour du pâté de maisons.",
+   "prises": [
+    [
+     60.13,
+     63.15
+    ]
+   ]
+  },
+  {
+   "texte": "Dans les études, on n'a pas trouvé de différence d'efficacité avec les thérapies cognitives et comportementales.",
+   "prises": [
+    [
+     148.11,
+     151.65
+    ],
+    [
+     151.77,
+     152.39
+    ],
+    [
+     152.53,
+     155.73
+    ]
+   ]
+  },
+  {
+   "texte": "Et la bonne taille du premier pas, ça se choisit avec un professionnel. Abonne-toi !",
+   "prises": [
+    [
+     163.33,
+     167.21
+    ],
+    [
+     167.39,
+     167.91
+    ]
+   ]
+  }
+ ]
+}

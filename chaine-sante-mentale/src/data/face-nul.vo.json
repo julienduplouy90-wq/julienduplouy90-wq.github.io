@@ -1,0 +1,517 @@
+{
+ "duration": 29.267,
+ "sentences": [
+  {
+   "text": "Oh, je suis nul. Et si c'était un symptôme ?",
+   "start": 0.0,
+   "end": 2.533,
+   "words": [
+    {
+     "word": "Oh",
+     "start": 0.0,
+     "end": 0.247
+    },
+    {
+     "word": "je",
+     "start": 0.247,
+     "end": 0.447
+    },
+    {
+     "word": "suis",
+     "start": 0.447,
+     "end": 0.627
+    },
+    {
+     "word": "nul",
+     "start": 0.627,
+     "end": 1.127
+    },
+    {
+     "word": "Et",
+     "start": 1.307,
+     "end": 1.507
+    },
+    {
+     "word": "si",
+     "start": 1.507,
+     "end": 1.647
+    },
+    {
+     "word": "c'était",
+     "start": 1.647,
+     "end": 1.847
+    },
+    {
+     "word": "un",
+     "start": 1.847,
+     "end": 1.967
+    },
+    {
+     "word": "symptôme",
+     "start": 1.967,
+     "end": 2.367
+    }
+   ]
+  },
+  {
+   "text": "Quand tu as de la fièvre, tu sens que quelque chose cloche.",
+   "start": 2.533,
+   "end": 4.833,
+   "words": [
+    {
+     "word": "Quand",
+     "start": 2.533,
+     "end": 2.64
+    },
+    {
+     "word": "tu",
+     "start": 2.64,
+     "end": 2.78
+    },
+    {
+     "word": "as",
+     "start": 2.78,
+     "end": 2.88
+    },
+    {
+     "word": "de",
+     "start": 2.88,
+     "end": 2.94
+    },
+    {
+     "word": "la",
+     "start": 2.94,
+     "end": 3.04
+    },
+    {
+     "word": "fièvre",
+     "start": 3.04,
+     "end": 3.4
+    },
+    {
+     "word": "tu",
+     "start": 3.52,
+     "end": 3.56
+    },
+    {
+     "word": "sens",
+     "start": 3.56,
+     "end": 3.78
+    },
+    {
+     "word": "que",
+     "start": 3.78,
+     "end": 3.92
+    },
+    {
+     "word": "quelque",
+     "start": 3.92,
+     "end": 4.14
+    },
+    {
+     "word": "chose",
+     "start": 4.14,
+     "end": 4.36
+    },
+    {
+     "word": "cloche",
+     "start": 4.36,
+     "end": 4.7
+    }
+   ]
+  },
+  {
+   "text": "Alors que quand tu penses « je suis nul », tu as l'impression d'être simplement lucide.",
+   "start": 4.833,
+   "end": 9.0,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 4.833,
+     "end": 5.013
+    },
+    {
+     "word": "que",
+     "start": 5.013,
+     "end": 5.153
+    },
+    {
+     "word": "quand",
+     "start": 5.153,
+     "end": 5.313
+    },
+    {
+     "word": "tu",
+     "start": 5.313,
+     "end": 5.473
+    },
+    {
+     "word": "penses",
+     "start": 5.473,
+     "end": 5.893
+    },
+    {
+     "word": "je",
+     "start": 5.893,
+     "end": 6.093
+    },
+    {
+     "word": "suis",
+     "start": 6.093,
+     "end": 6.373
+    },
+    {
+     "word": "nul",
+     "start": 6.373,
+     "end": 6.673
+    },
+    {
+     "word": "tu",
+     "start": 6.833,
+     "end": 6.893
+    },
+    {
+     "word": "as",
+     "start": 6.893,
+     "end": 6.993
+    },
+    {
+     "word": "l'impression",
+     "start": 6.993,
+     "end": 7.393
+    },
+    {
+     "word": "d'être",
+     "start": 7.393,
+     "end": 7.913
+    },
+    {
+     "word": "simplement",
+     "start": 7.913,
+     "end": 8.313
+    },
+    {
+     "word": "lucide",
+     "start": 8.313,
+     "end": 8.813
+    }
+   ]
+  },
+  {
+   "text": "Pourtant, dans la dépression, se dévaloriser, c'est un signe, au même titre que l'insomnie.",
+   "start": 9.0,
+   "end": 15.567,
+   "words": [
+    {
+     "word": "Pourtant",
+     "start": 9.0,
+     "end": 9.38
+    },
+    {
+     "word": "dans",
+     "start": 9.38,
+     "end": 9.54
+    },
+    {
+     "word": "la",
+     "start": 9.54,
+     "end": 9.68
+    },
+    {
+     "word": "dépression",
+     "start": 9.68,
+     "end": 10.32
+    },
+    {
+     "word": "se",
+     "start": 10.7,
+     "end": 12.153
+    },
+    {
+     "word": "dévaloriser",
+     "start": 12.153,
+     "end": 12.953
+    },
+    {
+     "word": "c'est",
+     "start": 12.953,
+     "end": 13.353
+    },
+    {
+     "word": "un",
+     "start": 13.353,
+     "end": 13.473
+    },
+    {
+     "word": "signe",
+     "start": 13.473,
+     "end": 13.933
+    },
+    {
+     "word": "au",
+     "start": 14.067,
+     "end": 14.207
+    },
+    {
+     "word": "même",
+     "start": 14.207,
+     "end": 14.367
+    },
+    {
+     "word": "titre",
+     "start": 14.367,
+     "end": 14.727
+    },
+    {
+     "word": "que",
+     "start": 14.833,
+     "end": 14.94
+    },
+    {
+     "word": "l'insomnie",
+     "start": 14.94,
+     "end": 15.4
+    }
+   ]
+  },
+  {
+   "text": "Et c'est d'ailleurs ce qui rend cette maladie difficile à repérer de l'intérieur.",
+   "start": 15.567,
+   "end": 19.533,
+   "words": [
+    {
+     "word": "Et",
+     "start": 15.567,
+     "end": 15.687
+    },
+    {
+     "word": "c'est",
+     "start": 15.687,
+     "end": 15.887
+    },
+    {
+     "word": "d'ailleurs",
+     "start": 15.887,
+     "end": 16.167
+    },
+    {
+     "word": "ce",
+     "start": 16.167,
+     "end": 16.347
+    },
+    {
+     "word": "qui",
+     "start": 16.347,
+     "end": 16.427
+    },
+    {
+     "word": "rend",
+     "start": 16.427,
+     "end": 16.607
+    },
+    {
+     "word": "cette",
+     "start": 16.607,
+     "end": 16.947
+    },
+    {
+     "word": "maladie",
+     "start": 16.947,
+     "end": 17.567
+    },
+    {
+     "word": "difficile",
+     "start": 17.567,
+     "end": 18.047
+    },
+    {
+     "word": "à",
+     "start": 18.047,
+     "end": 18.367
+    },
+    {
+     "word": "repérer",
+     "start": 18.367,
+     "end": 18.807
+    },
+    {
+     "word": "de",
+     "start": 18.807,
+     "end": 18.947
+    },
+    {
+     "word": "l'intérieur",
+     "start": 18.947,
+     "end": 19.307
+    }
+   ]
+  },
+  {
+   "text": "En thérapie, on apprend à remarquer ces différentes pensées, et ensuite, on apprend à les vérifier, tout simplement.",
+   "start": 19.533,
+   "end": 25.3,
+   "words": [
+    {
+     "word": "En",
+     "start": 19.533,
+     "end": 19.653
+    },
+    {
+     "word": "thérapie",
+     "start": 19.653,
+     "end": 20.093
+    },
+    {
+     "word": "on",
+     "start": 20.213,
+     "end": 20.273
+    },
+    {
+     "word": "apprend",
+     "start": 20.273,
+     "end": 20.593
+    },
+    {
+     "word": "à",
+     "start": 20.593,
+     "end": 20.873
+    },
+    {
+     "word": "remarquer",
+     "start": 20.873,
+     "end": 21.453
+    },
+    {
+     "word": "ces",
+     "start": 21.453,
+     "end": 21.873
+    },
+    {
+     "word": "différentes",
+     "start": 21.873,
+     "end": 22.253
+    },
+    {
+     "word": "pensées",
+     "start": 22.253,
+     "end": 22.673
+    },
+    {
+     "word": "et",
+     "start": 22.8,
+     "end": 22.94
+    },
+    {
+     "word": "ensuite",
+     "start": 22.94,
+     "end": 23.3
+    },
+    {
+     "word": "on",
+     "start": 23.44,
+     "end": 23.48
+    },
+    {
+     "word": "apprend",
+     "start": 23.48,
+     "end": 23.78
+    },
+    {
+     "word": "à",
+     "start": 23.78,
+     "end": 24.0
+    },
+    {
+     "word": "les",
+     "start": 24.0,
+     "end": 24.12
+    },
+    {
+     "word": "vérifier",
+     "start": 24.12,
+     "end": 24.56
+    },
+    {
+     "word": "tout",
+     "start": 24.56,
+     "end": 24.72
+    },
+    {
+     "word": "simplement",
+     "start": 24.72,
+     "end": 25.06
+    }
+   ]
+  },
+  {
+   "text": "Une pensée peut donc sembler vraie et être un symptôme. Abonne-toi !",
+   "start": 25.3,
+   "end": 29.267,
+   "words": [
+    {
+     "word": "Une",
+     "start": 25.3,
+     "end": 25.45
+    },
+    {
+     "word": "pensée",
+     "start": 25.45,
+     "end": 25.75
+    },
+    {
+     "word": "peut",
+     "start": 25.75,
+     "end": 25.95
+    },
+    {
+     "word": "donc",
+     "start": 25.95,
+     "end": 26.19
+    },
+    {
+     "word": "sembler",
+     "start": 26.19,
+     "end": 26.81
+    },
+    {
+     "word": "vraie",
+     "start": 26.81,
+     "end": 27.25
+    },
+    {
+     "word": "et",
+     "start": 27.267,
+     "end": 27.453
+    },
+    {
+     "word": "être",
+     "start": 27.453,
+     "end": 27.953
+    },
+    {
+     "word": "un",
+     "start": 27.953,
+     "end": 28.093
+    },
+    {
+     "word": "symptôme",
+     "start": 28.093,
+     "end": 28.513
+    },
+    {
+     "word": "Abonne-toi",
+     "start": 28.633,
+     "end": 29.04
+    }
+   ]
+  }
+ ],
+ "coupes": [
+  10.7,
+  14.067,
+  14.833,
+  22.8,
+  27.267,
+  28.633
+ ]
+}

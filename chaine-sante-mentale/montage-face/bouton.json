@@ -1,0 +1,118 @@
+{
+ "slug": "bouton",
+ "source": "IMG_8045",
+ "phrases": [
+  {
+   "texte": "Dépression ou manque de volonté ? Des chercheurs ont testé.",
+   "prises": [
+    [
+     4.49,
+     6.71
+    ],
+    [
+     6.89,
+     8.29
+    ]
+   ]
+  },
+  {
+   "texte": "On propose deux tâches : une facile, peu payée, et une plus pénible, mieux payée.",
+   "prises": [
+    [
+     22.33,
+     24.77
+    ],
+    [
+     25.15,
+     25.99
+    ],
+    [
+     26.27,
+     28.59
+    ]
+   ]
+  },
+  {
+   "texte": "Et les personnes en dépression choisissent la tâche plus pénible, et donc mieux payée, moins souvent.",
+   "prises": [
+    [
+     36.77,
+     40.05
+    ],
+    [
+     40.27,
+     42.65
+    ]
+   ]
+  },
+  {
+   "texte": "Mais une fois la tâche commencée, elle se termine dans 99,4 % des cas.",
+   "prises": [
+    [
+     68.31,
+     73.07
+    ]
+   ]
+  },
+  {
+   "texte": "Et pour les autres, donc ceux qui ne sont pas en dépression, c'est 99,5 %. Autant dire que c'est la même chose.",
+   "prises": [
+    [
+     76.37,
+     79.03
+    ],
+    [
+     79.29,
+     82.65
+    ]
+   ]
+  },
+  {
+   "texte": "La différence se joue donc avant, quand le cerveau compare l'effort et la récompense.",
+   "prises": [
+    [
+     86.55,
+     88.59
+    ],
+    [
+     92.49,
+     93.59
+    ],
+    [
+     95.65,
+     98.83
+    ]
+   ]
+  },
+  {
+   "texte": "Dans la dépression, l'effort paraît plus lourd, et la récompense plus faible.",
+   "prises": [
+    [
+     102.81,
+     104.15
+    ],
+    [
+     105.77,
+     108.07
+    ],
+    [
+     110.87,
+     112.49
+    ]
+   ]
+  },
+  {
+   "texte": "Dire « fais un effort » à quelqu'un, c'est donc viser complètement à côté. Abonne-toi !",
+   "prises": [
+    [
+     118.33,
+     121.85
+    ],
+    [
+     122.55,
+     123.13
+    ]
+   ]
+  }
+ ]
+}

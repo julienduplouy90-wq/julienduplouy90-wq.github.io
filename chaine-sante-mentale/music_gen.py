@@ -209,6 +209,12 @@ TRACKS = {
     "expl-ouvre": dict(dur=170, bpm=80, chords=["F", "C", "Gm7", "Bbmaj7", "F", "Am7", "Bbmaj7", "C"], lead="pluck", arp=[0, 1, 2, -1, 3, 2, 1, -1], arp2=[0, 2, 1, 3, -1, 2, 3, 1], drums="soft", pad=0.8),
     # Shorts face caméra : une musique différente chacun
     "face-proche": dict(dur=30, bpm=100, chords=["Dmaj7", "Bm7", "Gmaj7", "Gm"], lead="pluck", arp=[0, 2, 3, -1, 1, -1, 2, 0], arp2=[3, -1, 2, 1, -1, 0, 1, 2], drums="shaker", pad=0.6),
+    "face-bouton": dict(dur=48, bpm=106, chords=["Em7", "G", "Am7", "Dsus"], lead="marimba", arp=[0, 2, 1, -1, 3, 1, -1, 2], arp2=[1, -1, 3, 2, 0, -1, 2, 1], drums="lofi", pad=0.5),
+    "face-triste": dict(dur=40, bpm=66, chords=["Ebmaj7", "Cm7", "Fm7", "Bbsus"], lead="bell", arp=[0, -1, 2, 1, -1, 3, -1, 1], arp2=[2, -1, 1, 0, -1, 2, 3, -1], drums="shaker", pad=0.9),
+    "face-fatigue": dict(dur=32, bpm=72, chords=["Abmaj7", "Fm7", "Dbmaj7", "Dbm"], lead="synth", arp=[0, 1, -1, 3, -1, 2, 0, -1], arp2=[3, -1, 2, -1, 1, 0, -1, 2], drums="lofi", pad=0.9),
+    "face-nul": dict(dur=38, bpm=86, chords=["F#m7", "Dmaj7", "Bm7", "Emaj7"], lead="synth", arp=[2, 0, -1, 1, 3, -1, 0, 1], arp2=[0, -1, 1, 2, -1, 3, 2, -1], drums="soft", pad=0.7),
+    "face-cercle": dict(dur=38, bpm=112, chords=["Gm7", "Ebmaj7", "Bbmaj7", "Dm7"], lead="pluck", arp=[0, 1, 2, 3, -1, 2, -1, 1], arp2=[3, 1, -1, 0, 2, -1, 1, 2], drums="lofi", pad=0.5),
+    "face-envie": dict(dur=42, bpm=116, chords=["Amaj7", "C#m7", "Dmaj7", "Esus"], lead="marimba", arp=[0, 3, -1, 2, 1, 2, -1, 0], arp2=[2, -1, 0, 3, -1, 1, 2, 3], drums="shaker", pad=0.6),
     # Shorts post-partum (histoires) : une musique différente chacun
     "ppmessage": dict(bpm=80, chords=["Ebm7", "Bmaj7", "Db", "Absus"], lead="synth", arp=[0, 2, -1, 1, -1, 3, 2, -1], drums="shaker", pad=0.9),
     "ppsourire": dict(bpm=94, chords=["Bm7", "Gmaj7", "Em7", "F#sus"], lead="marimba", arp=[0, -1, 1, 3, -1, 2, 1, -1], drums="lofi", pad=0.5),

@@ -1,0 +1,113 @@
+{
+ "slug": "triste",
+ "source": "IMG_8046",
+ "phrases": [
+  {
+   "texte": "Tu es triste, ou en dépression ? Voici la différence.",
+   "prises": [
+    [
+     1.11,
+     3.03
+    ],
+    [
+     3.23,
+     4.33
+    ]
+   ]
+  },
+  {
+   "texte": "La tristesse est une émotion. Elle vient par vagues, et entre deux vagues, on peut encore rire.",
+   "prises": [
+    [
+     7.63,
+     9.11
+    ],
+    [
+     15.17,
+     18.57
+    ]
+   ]
+  },
+  {
+   "texte": "La dépression, elle, c'est une maladie. Et les médecins y regardent trois choses.",
+   "prises": [
+    [
+     24.37,
+     28.05
+    ],
+    [
+     28.17,
+     28.81
+    ]
+   ]
+  },
+  {
+   "texte": "Les signes : tristesse ou perte d'envie, le sommeil, l'appétit, la fatigue ou encore la concentration.",
+   "prises": [
+    [
+     34.75,
+     36.47
+    ],
+    [
+     36.61,
+     37.65
+    ],
+    [
+     49.85,
+     50.73
+    ],
+    [
+     58.07,
+     58.89
+    ],
+    [
+     59.11,
+     60.01
+    ],
+    [
+     63.13,
+     64.59
+    ]
+   ]
+  },
+  {
+   "texte": "Et la durée : c'est presque tous les jours, pendant deux semaines.",
+   "prises": [
+    [
+     69.17,
+     70.47
+    ],
+    [
+     70.81,
+     72.39
+    ],
+    [
+     72.57,
+     75.89
+    ]
+   ]
+  },
+  {
+   "texte": "Et en plus, il faut que ça ait des conséquences sur la vie quotidienne.",
+   "prises": [
+    [
+     82.81,
+     86.65
+    ]
+   ]
+  },
+  {
+   "texte": "Si les trois sont là, parles-en à un médecin. Abonne-toi !",
+   "prises": [
+    [
+     91.01,
+     93.01
+    ],
+    [
+     93.21,
+     93.73
+    ]
+   ]
+  }
+ ]
+}
