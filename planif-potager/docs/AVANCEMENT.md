@@ -37,6 +37,7 @@
 - **Version 39** : onglet Récoltes en deux vues, « À venir » et « Déjà récolté » (par mois, par légume et par variété, avec les dates) ; toutes les variétés proposées en notant une récolte. Mise en ligne validée le 2026-12-23.
 - **Version 40** : poulailler sur le plan (nombre de poules, coq, taille de parc conseillée, abri, perchoirs, pondoirs, eau, nourriture, œufs, règles à connaître). Mise en ligne validée le 23 décembre 2026.
 - **Version 41** : « Au sol », « Bac » ou « Bac surélevé » en un clic sur la planche, et pour toutes les autres d'un coup. Le plan tourne avec deux doigts (bouton ↻ sur ordinateur), la petite boussole le remet droit. Mise en ligne à valider.
+- **Version 42** : trois options « Plus », ouvertes à tous pendant l'essai : plan de l'année suivante avec rotation, « Fais-moi mon potager », dossier PDF à imprimer. Mise en ligne à valider.
 
 ## Reste à faire
 

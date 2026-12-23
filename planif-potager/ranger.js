@@ -3,8 +3,9 @@
    Un lot = { id, n (plants ou carrés de 50 cm), unites?: [[w, h]…], serre? }. Règles de rotation : docs/SOURCES.md. */
 const GOURMANDS = new Set(["aubergine", "celeri", "chou", "brocoli", "chou-fleur", "concombre", "courgette", "courge", "mais", "melon", "poireau", "poivron", "pdt", "tomate"]);
 // Ce qui ne doit pas revenir au même endroit : la famille ; à défaut, le légume lui-même. Basilic et capucine ne comptent pas.
+const SERRE_DABORD = new Set(["tomate", "poivron", "aubergine", "melon", "concombre", "basilic"]); // ceux qui y gagnent le plus
 const groupeRot = (id) => { const c = CULTURE[id]; return !c || ["basilic", "capucine"].includes(c.idb) ? "" : c.fam === "aut" ? c.idb : c.fam; };
-const AGE_ROT = [6, 4, 3, 1.5]; // gêne si la famille était là il y a 1, 2, 3 ou 4 ans
+const AGE_ROT = [9, 5, 3, 1.5]; // gêne si la famille était là il y a 1, 2, 3 ou 4 ans
 function creerRangeur({ hors, forme, plants, ennemis, amis, ETE }) {
   const alea = (g) => () => { g |= 0; g = (g + 0x6d2b79f5) | 0; let t = Math.imul(g ^ (g >>> 15), 1 | g); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   // Les lots d'une planche, regroupés par culture.
@@ -44,15 +45,19 @@ function creerRangeur({ hors, forme, plants, ennemis, amis, ETE }) {
       if (passe[0] && GOURMANDS.has(idb) && CULTURE[passe[0][k]]?.fam === "fab") s -= 0.3; // les gourmands après les haricots, pois et fèves
       for (const v of [r + "," + (c + 1), r + 1 + "," + c]) if (cases[v] && cases[v] !== id) s += ennemis(id, cases[v]) ? 1.5 : amis(id, cases[v]) ? -0.15 : 0;
       if (manqueSoleil(p.expo, id)) s += 5;
-      if (p.serre) s += ETE.has(idb) ? -0.5 : 0.8;
+      if (p.serre) s += SERRE_DABORD.has(idb) ? -1 : ETE.has(idb) ? 0.3 : 0.8;
     }
     return s + nLots * 0.2;
   }
   /* planches : [{ p, passe: [cases de l'an dernier, d'il y a deux ans…], fixes }] ; lots : [{ …, de: numéro de planche }]. Cherche ~0,4 s. */
-  function chercher(planches, lots, graine, ms = 400) {
+  // Un potager bien plein est un casse-tête : jusqu'à trois essais, on garde le meilleur.
+  function chercher(planches, lots, graine) {
+    let m = null; for (let i = 0; i < 3 && (!m || m.manque.length); i++) { const r = unEssai(planches, lots, graine + i * 7919); if (!m || r.score < m.score) m = r; } return m;
+  }
+  function unEssai(planches, lots, graine, ms = 400) {
     const al = alea(graine), N = planches.length;
     for (const P of planches) P.familles = new Set(Object.values(P.passe[0] || {}).map(groupeRot).filter(Boolean));
-    const juger = (b, l, sens) => { const r = remplir(planches[b].p, l.map((i) => lots[i]), sens, planches[b].fixes); let s = gene(planches[b], r.cases, l.length) + 40 * r.reste; for (const i of l) if (lots[i].serre && !planches[b].p.serre && ETE.has(CULTURE[lots[i].id].idb)) s += 3 * lots[i].n * (CULTURE[lots[i].id].place ? 6 : 4); return { ...r, s }; };
+    const juger = (b, l, sens) => { const r = remplir(planches[b].p, l.map((i) => lots[i]), sens, planches[b].fixes); let s = gene(planches[b], r.cases, l.length) + 40 * r.reste; for (const i of l) if (lots[i].serre && !planches[b].p.serre && ETE.has(CULTURE[lots[i].id].idb)) s += 2 * lots[i].n * (CULTURE[lots[i].id].place ? 6 : 4); return { ...r, s }; };
     let E = planches.map(() => ({ l: [], sens: 0 }));
     lots.forEach((L, i) => { let b = L.de; if (b === undefined) { b = 0; let m = -Infinity; planches.forEach((P, j) => { const lib = P.p.cols * P.p.rows - E[j].l.reduce((a, k) => a + lots[k].aire, 0) + (P.p.serre && ETE.has(CULTURE[L.id].idb) ? 40 : 0) + al() * 8; if (lib > m) { m = lib; b = j; } }); } E[b].l.push(i); });
     E = E.map((e, b) => ({ ...e, ...juger(b, e.l, e.sens) }));
@@ -70,7 +75,7 @@ function creerRangeur({ hors, forme, plants, ennemis, amis, ETE }) {
       let dS = 0; for (const [b, x] of X) { Object.assign(x, juger(b, x.l, x.sens)); dS += x.s - E[b].s; }
       if (dS <= 0 || al() < Math.exp(-dS / T)) { for (const [b, x] of X) E[b] = x; S += dS; if (S < mS - 1e-9) { mS = S; M = E.map((e) => ({ ...e })); } }
     }
-    return { planches: M.map((e) => e.cases), manque: M.flatMap((e) => e.manque), essais: k };
+    return { planches: M.map((e) => e.cases), manque: M.flatMap((e) => e.manque), score: mS };
   }
   const aire = (L, p) => { const f = forme(CULTURE[L.id], p); return CULTURE[L.id].place || !L.unites ? L.n * f[0] * f[1] : L.unites.reduce((a, u) => a + u[0] * u[1], 0); };
   return {
@@ -81,6 +86,6 @@ function creerRangeur({ hors, forme, plants, ennemis, amis, ETE }) {
       const lots = liste.flatMap(({ p }, i) => lotsDe(p).filter((L) => CULTURE[L.id].idb !== "fraisier").map((L) => ({ ...L, de: i, aire: aire(L, p) })));
       return chercher(planches, lots, graine);
     },
-    composer: (liste, lots, graine) => chercher(liste.map(({ p, passe }) => ({ p, passe })), lots.map((L) => ({ ...L, aire: aire(L, liste[0].p) })), graine),
+    composer: (liste, lots, graine) => chercher(liste, lots.map((L) => ({ ...L, aire: aire(L, liste[0].p) })), graine),
   };
 }

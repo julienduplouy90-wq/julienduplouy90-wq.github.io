@@ -67,3 +67,12 @@ Repères dans `poules.js`, pour quelques poules de jardin.
 - Perchoirs : 14 cm par poule au minimum (OSAV), 25 à 30 cm selon le [guide bruxellois « Poules en ville »](https://goodfood.brussels/sites/default/files/inline-files/poules-en-ville_par-Odette-Bienfait_compressed.pdf) ; 20 cm retenus.
 - Seuils de 5 et 20 m² pour l'abri, règlements de lotissement, déclaration grippe aviaire : [Ville de Strasbourg, poulaillers](https://www.strasbourg.eu/poulaillers).
 - Choix de l'app : 3 poules par m² d'abri au-delà de 6, un pondoir pour 4 poules, 0,25 L d'eau, 200 œufs par an (180 à 220 selon les sites grand public), 2 poules au minimum.
+
+## Rotation et potager composé
+
+Règles dans `ranger.js`, quantités dans `suite.js`.
+
+- Jamais la même famille deux années de suite au même endroit ; 4 ans d'attente en général, 6 ans pour les choux et les pois et haricots : [Bruxelles Environnement, « La rotation des cultures »](https://document.environnement.brussels/opac_css/elecfile/IF%20Potager%2002%20Rotation%20cultures%20FR).
+- Légumes gourmands, sobres et frugaux, une légumineuse tous les deux ans environ, rotation sur 4 ans : [Lamballe Terre & Mer](https://www.lamballe-terre-mer.bzh/app/uploads/2025/05/200529-envir-pi-9-rotation-cultures.pdf). 3 à 4 ans au minimum : [Ville de Mutzig](https://www.villedemutzig.fr/wp-content/uploads/2026/06/La-rotation-des-cultures-au-potager.pdf).
+- Choix de l'app : on regarde les 4 dernières années pour toutes les familles (les 6 ans des choux et des légumineuses ne sont pas vérifiés), carré par carré ; le fraisier ne bouge pas ; basilic et capucine ne comptent pas.
+- Quantités par personne (`PAR_PERSONNE`) : usage courant, sans source précise ; elles sont resserrées ou élargies selon la place.

@@ -55,13 +55,15 @@ function nettoyer(s) {
   const jour = /^\d{4}-\d{2}-\d{2}$/;
   const fin = s.grille === 25, k = fin ? 1 : 2; // avant la v24, une case faisait 50 cm
   const J = nettoyerJardin(s);
+  const cases = (l) => Object.fromEntries(Object.entries(l || {}).map(([k, v]) => [k, v && typeof v === "object" ? v.p : v]).filter(([k, v]) => /^\d+,\d+$/.test(k) && connue(v)));
   const net = {
-    grille: 25, terrain: J.terrain, objets: J.objets, ...(Number.isFinite(+s.sens) && Math.round(s.sens) % 360 ? { sens: Math.round(s.sens) % 360 } : {}),
+    ...(s.an > 2000 && s.an < 2200 ? { an: Math.round(s.an) } : {}), grille: 25, terrain: J.terrain, objets: J.objets, ...(Number.isFinite(+s.sens) && Math.round(s.sens) % 360 ? { sens: Math.round(s.sens) % 360 } : {}),
     climat: ["string", "number"].includes(typeof s.climat) ? s.climat : "par",
     planches: s.planches.filter((p) => p && typeof p === "object").map((p) => ({
       id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols * k, 120), rows: ent(p.rows * k, 40), serre: !!p.serre, ...(p.rond ? { rond: true, rows: ent(p.cols * k, 40), cols: ent(p.cols * k, 40) } : {}), ...J.place(p), ...(p.bac && !p.rond ? { bac: true } : {}), ...((p.bac || p.rond) && p.pieds ? { pieds: true } : {}), ...((p.bac || p.rond) && profBac(p.prof) ? { prof: profBac(p.prof) } : {}), ...(p.abri ? { abri: true } : {}), ...(nettoyerProtec(p.protec).length ? { protec: nettoyerProtec(p.protec) } : {}), ...(p.note ? { note: String(p.note).slice(0, 1000) } : {}), ...(Object.hasOwn(EXPOS, p.expo) ? { expo: p.expo } : {}), ...(nettoyerSol(p.sol) ? { sol: nettoyerSol(p.sol) } : {}),
       // v1 : une case était un objet { p: culture }
-      cases: Object.fromEntries(Object.entries(p.cases || {}).map(([k, v]) => [k, v && typeof v === "object" ? v.p : v]).filter(([k, v]) => /^\d+,\d+$/.test(k) && connue(v))),
+      cases: cases(p.cases), ...(p.suiv && typeof p.suiv === "object" ? { suiv: cases(p.suiv) } : {}),
+      ...(Array.isArray(p.hist) && p.hist.length ? { hist: p.hist.filter((h) => h && h.an > 2000 && h.an < 2200).slice(0, 5).map((h) => ({ an: Math.round(h.an), cases: cases(h.cases) })) } : {}),
     })),
     recoltes: (Array.isArray(s.recoltes) ? s.recoltes : []).filter((r) => r && Object.hasOwn(CULTURE, r.c) && !CULTURE[r.c].variete && r.g > 0 && jour.test(r.d)).map((r) => ({ id: uid(), c: r.c, g: +r.g, d: r.d, ...(r.n > 0 ? { n: Math.min(999, Math.round(r.n)) } : {}), ...(r.v && nomVariete(r.v) ? { v: nomVariete(r.v) } : {}) })),
     ...(Array.isArray(s.journal) ? { journal: nettoyerJournal(s.journal) } : {}),
@@ -252,10 +254,10 @@ function casesDe(t) {
   return l;
 }
 
-function bilan() {
+function bilan(planches = S.planches) {
   const par = {};
   let total = 0, occ = 0;
-  for (const p of S.planches) {
+  for (const p of planches) {
     total += surface(p);
     for (const [, id] of casesValides(p)) { occ++; (par[racine(id) + (p.serre ? "|s" : "")] ||= { c: CULTURE[racine(id)], serre: !!p.serre, n: 0, plants: 0, vars: {} }).n++; }
     for (const t of plants(p)) { const x = par[racine(t.id) + (p.serre ? "|s" : "")], n = nbPlants(CULTURE[t.id], t.w * t.h), v = CULTURE[t.id].variete || ""; x.plants += n; x.vars[v] = (x.vars[v] || 0) + n; }
@@ -289,6 +291,8 @@ function conflits(planches = S.planches) {
   return { cases, paires: [...paires.values()] };
 }
 
+// L'année du plan : celle qu'on a choisie, sinon l'année en cours, ou la suivante à partir de septembre.
+function anPlan() { const d = new Date(), a = d.getFullYear(); return S.an >= a ? S.an : d.getMonth() >= 8 ? a + 1 : a; }
 /* ---------- Rendu ---------- */
 const m2 = (n) => n.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
 function rendre() {
@@ -300,7 +304,7 @@ function rendre() {
   sauver();
   const B = bilan(), K = conflits();
   $("#zoneNom").textContent = zone().nom.replace(/ \(.*\)/, "") + " ▾";
-  $("#annee").textContent = new Date().getMonth() >= 8 ? new Date().getFullYear() + 1 : new Date().getFullYear();
+  $("#annee").textContent = anPlan();
   $("#bandeau").innerHTML = `
     <div><b>${fmt(B.kg)}<small> kg</small></b><span>de légumes attendus</span></div>
     <div><b>${fmt(B.eur)}<small> €</small></b><span>au prix du marché</span></div>
@@ -316,6 +320,7 @@ function rendre() {
   $("#alerte").hidden = !avis.length;
   $("#alerte").innerHTML = avis.map((t) => `<span class="avis">${t}</span>`).join("");
   rendreCalendrier(B); rendreRecoltes(B); rendreAuJardin(B);
+  $("#plusSuiteT").textContent = `${suite.pret() ? "Mon plan" : "Préparer l'année"} ${anPlan() + 1}`; $("#plusSuiteD").textContent = suite.pret() ? "Il est prêt : le revoir, ou le commencer" : "Chaque légume change de place tout seul";
 }
 
 const sansAccent = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -545,6 +550,9 @@ const sol = creerSol({ $, esc, etat: () => S, casesValides, nomLibre: (m) => nom
 const jardin = creerJardin({ etat: () => S, culture: (id) => CULTURE[id], plants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin, noter: (el) => ouvrirNote({ el }), ouvrirSol: (p) => sol.ouvrir(p), genre: (p, g) => sol.genre(p, g), autresGenre: (p) => sol.autresGenre(p), manque: (p) => sol.manque(p), proteger: (p) => protege.ouvrir(p), poules: (o) => poules.conseils(o), aProteger: (p) => protege.signal(p),
   sauver: () => sauver(), nouvellePlanche: (rond, bac) => nouvellePlanche(rond, bac) });
 const rangeur = creerRangeur({ hors, forme, plants, ennemis, amis, ETE });
+const suite = creerSuite({ $, esc, ico, fmt, etat: () => S, poserEtat: (n) => { S = n; }, planVide, rangeur, jardin, casesValides, plants, nbPlants, hors, bilan, anPlan, abri, uid, nomLibre, memo, rendre, sauver, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, isoJour: () => isoJour(), allerPlan: () => { essais = {}; ouverte = null; $('.onglet[data-v="plan"]').click(); } });
+const dossier = creerDossier({ $, etat: () => S, avecPlanches: (l, f) => { const v = S; try { S = { ...v, planches: l }; return f(); } finally { S = v; } }, jardin, bilan, cal, poids, periode, plants, nbPlants, casesValides, surface, resumeSol: (p) => sol.resume(p), zone, anPlan, fmt, info: (t) => info(t), ouvrirDlg, isoJour: () => isoJour(), mobile, MOIS, MOIS_LONG, actions: () => ACTIONS });
+$("#plusFaire").onclick = suite.ouvrirFaire; $("#plusSuite").onclick = suite.ouvrirSuite; $("#plusDossier").onclick = dossier.ouvrir;
 if (location.hostname === "localhost") { window.__J = jardin; window.__R = { R: rangeur, plants, conflits, S: () => S }; } // essais
 function ouvrirPlanche(p) { ouverte = p.id; choix = ""; pris.clear(); rendre(); scrollTo(0, 0); majFondu(); }
 function versJardin() { ouverte = null; essais = {}; pris.clear(); rendre(); scrollTo(0, 0); }
@@ -1052,7 +1060,9 @@ function demander(txt) {
   });
 }
 let tt;
-function info(txt) { const t = $("#toast"); t.textContent = txt; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => { t.hidden = true; }, 3500); }
+function info(txt) { const t = $("#toast"); (document.querySelector("dialog[open]") || document.body).append(t); /* une fenêtre ouverte cacherait le message */ t.textContent = txt; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => { t.hidden = true; }, 3500); }
+
+addEventListener("close", (e) => { if (e.target.contains?.($("#toast"))) (document.querySelector("dialog[open]") || document.body).append($("#toast")); }, true);
 
 $("#inClimat").innerHTML = ZONES.map((z) => `<option value="${z.id}">${esc(z.nom)}</option>`).join("");
 const aideZone = () => {
