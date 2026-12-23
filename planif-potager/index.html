@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/icone-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
   <header class="top">
@@ -62,7 +62,7 @@
         <div class="aide" id="aide" hidden>
           <ol>
             <li><b>Choisissez un légume</b> dans la liste<span class="sur-mobile"> en bas de l'écran</span>.</li>
-            <li><b>Touchez une case</b> pour le planter, ou glissez de côté pour en remplir plusieurs. La gomme les vide.</li>
+            <li><b>Touchez une case</b> pour le planter, ou glissez de côté pour en remplir plusieurs. Les gros légumes (courge, courgette…) prennent leur vraie place : plusieurs cases. La gomme les enlève.</li>
             <li><b>Regardez les bordures :</b> <span class="pt vert"></span>bons voisins du légume choisi, <span class="pt rouge"></span>mauvais voisins. Un point rouge signale deux légumes qui se gênent.</li>
           </ol>
           <button class="btn plein" id="btnAide">Compris</button>
@@ -140,7 +140,6 @@
   <dialog id="ficheDlg">
     <form method="dialog" class="dlg">
       <div class="fiche pleine" id="ficheTout"></div>
-      <button class="btn plein" value="ok">Fermer</button>
     </form>
   </dialog>
 
@@ -194,8 +193,8 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=22"></script>
-  <script src="credits.js?v=22"></script>
-  <script src="app.js?v=22"></script>
+  <script src="data.js?v=23"></script>
+  <script src="credits.js?v=23"></script>
+  <script src="app.js?v=23"></script>
 </body>
 </html>
