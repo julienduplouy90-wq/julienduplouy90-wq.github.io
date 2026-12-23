@@ -60,7 +60,7 @@ const GRIMPANTS = [
   { base: "courge", nom: "Courge grimpante", place: [3, 2], rdt: 5 },
   { base: "melon", nom: "Melon grimpant", place: [2, 2], rdt: 4 },
   { base: "haricot", nom: "Haricot à rames", dens: 16, rdt: 2 },
-].map((g) => ({ ...CULTURES.find((c) => c.id === g.base), ...g, id: g.base + "-v" }));
+].map((g) => ({ ...CULTURES.find((c) => c.id === g.base), ...g, id: g.base + "-v", treillis: true }));
 
 for (const c of [...CULTURES, ...GRIMPANTS]) if (c.place) c.dens = 16 / (c.place[0] * c.place[1]);
 const CULTURE = Object.fromEntries([...CULTURES, ...GRIMPANTS].map((c) => [c.id, c]));

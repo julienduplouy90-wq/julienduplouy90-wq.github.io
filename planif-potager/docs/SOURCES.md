@@ -31,3 +31,11 @@ rendement de la courge, du melon et du haricot à rames sur treillis, écartemen
 du noyer, du noisetier, de l'amandier, de l'olivier et du kaki, taille des groseilliers, myrtilliers et de la vigne, mois de récolte des fruits.
 Tailles d'arbres : demi-tige adulte, modifiables par l'utilisateur.
 Arbustes, fraisier et rhubarbe hors planche : tailles, floraisons et récoltes de connaissance générale, sans source.
+
+## Variétés (v33)
+
+Les noms et les courtes descriptions de `varietes.js` viennent de connaissances générales, sans source vérifiée une par une. Elles n'entrent dans aucun calcul.
+
+## Poids moyens par pièce et par botte (v33)
+
+`PIECE` et `BOTTE` dans `voix.js` : ordres de grandeur issus de connaissances générales, sans source. L'appli les annonce comme estimés et l'utilisateur peut les corriger avant de valider.

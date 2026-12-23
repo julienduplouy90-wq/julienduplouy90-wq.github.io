@@ -56,9 +56,9 @@ function nettoyer(s) {
     planches: s.planches.filter((p) => p && typeof p === "object").map((p) => ({
       id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols * k, 120), rows: ent(p.rows * k, 40), serre: !!p.serre, ...(p.rond ? { rond: true, rows: ent(p.cols * k, 40), cols: ent(p.cols * k, 40) } : {}), ...J.place(p), ...(p.abri ? { abri: true } : {}), ...(p.note ? { note: String(p.note).slice(0, 1000) } : {}),
       // v1 : une case était un objet { p: culture }
-      cases: Object.fromEntries(Object.entries(p.cases || {}).map(([k, v]) => [k, v && typeof v === "object" ? v.p : v]).filter(([k, v]) => /^\d+,\d+$/.test(k) && Object.hasOwn(CULTURE, v))),
+      cases: Object.fromEntries(Object.entries(p.cases || {}).map(([k, v]) => [k, v && typeof v === "object" ? v.p : v]).filter(([k, v]) => /^\d+,\d+$/.test(k) && connue(v))),
     })),
-    recoltes: (Array.isArray(s.recoltes) ? s.recoltes : []).filter((r) => r && Object.hasOwn(CULTURE, r.c) && r.g > 0 && jour.test(r.d)).map((r) => ({ id: uid(), c: r.c, g: +r.g, d: r.d })),
+    recoltes: (Array.isArray(s.recoltes) ? s.recoltes : []).filter((r) => r && Object.hasOwn(CULTURE, r.c) && !CULTURE[r.c].variete && r.g > 0 && jour.test(r.d)).map((r) => ({ id: uid(), c: r.c, g: +r.g, d: r.d, ...(r.v && nomVariete(r.v) ? { v: nomVariete(r.v) } : {}) })),
     notes: (Array.isArray(s.notes) ? s.notes : []).filter((n) => n && n.t && jour.test(n.d)).map((n) => ({ id: uid(), t: String(n.t).slice(0, 1000), d: n.d })),
     faits: Object.fromEntries(Object.entries(s.faits || {}).filter(([k, v]) => jour.test(v))),
   };
@@ -249,12 +249,12 @@ function bilan() {
   let total = 0, occ = 0;
   for (const p of S.planches) {
     total += surface(p);
-    for (const [, id] of casesValides(p)) { occ++; (par[id + (p.serre ? "|s" : "")] ||= { c: CULTURE[id], serre: !!p.serre, n: 0, plants: 0 }).n++; }
-    for (const t of plants(p)) par[t.id + (p.serre ? "|s" : "")].plants += nbPlants(CULTURE[t.id], t.w * t.h);
+    for (const [, id] of casesValides(p)) { occ++; (par[racine(id) + (p.serre ? "|s" : "")] ||= { c: CULTURE[racine(id)], serre: !!p.serre, n: 0, plants: 0, vars: {} }).n++; }
+    for (const t of plants(p)) { const x = par[racine(t.id) + (p.serre ? "|s" : "")], n = nbPlants(CULTURE[t.id], t.w * t.h), v = CULTURE[t.id].variete || ""; x.plants += n; x.vars[v] = (x.vars[v] || 0) + n; }
   }
   const lignes = Object.values(par).map((x) => {
     const surf = x.n * CASE_M2, kg = surf * rendement(x.c, x.serre);
-    return { c: x.c, serre: x.serre, surf, plants: x.plants, kg, eur: kg * x.c.prix };
+    return { c: x.c, serre: x.serre, surf, plants: x.plants, vars: x.vars, kg, eur: kg * x.c.prix };
   }).sort((a, b) => b.kg - a.kg);
   const mois = Array.from({ length: 12 }, () => []);
   for (const l of lignes) {
@@ -302,14 +302,15 @@ function rendre() {
   const serres = [...new Set(S.planches.flatMap((p) => plants(p).filter((t) => t.etroit).map((t) => t.id)))];
   const max = mobile.matches ? 1 : 4;
   const avis = [K.paires.length ? K.paires.slice(0, max).map(([a, b]) => `${mot(a)} et ${mot(b)} se gênent`).join(" · ") + (K.paires.length > max ? ` · et ${K.paires.length - max} autre${K.paires.length - max > 1 ? "s" : ""}, points rouges sur le plan` : " : éloignez-les")+ "." : "",
-    ...serres.map((id) => `${mot(id)} à l'étroit : ${espace(CULTURE[id])}.`)].filter(Boolean);
+    ...serres.filter((id, i) => serres.findIndex((x) => base(x) === base(id)) === i).map((x) => racine(x)).map((id) => `${mot(id)} à l'étroit : ${espace(CULTURE[id])}.`)].filter(Boolean);
   $("#alerte").hidden = !avis.length;
   $("#alerte").innerHTML = avis.map((t) => `<span class="avis">${t}</span>`).join("");
   rendreCalendrier(B); rendreRecoltes(B); rendreAuJardin(B);
 }
 
 const sansAccent = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const trouves = () => { const q = sansAccent($("#cherche").value.trim()); return q ? CULTURES.filter((c) => sansAccent(c.nom).includes(q)) : CULTURES; };
+const trouves = () => { const q = sansAccent($("#cherche").value.trim()); return q ? CULTURES.filter((c) => sansAccent(c.nom).includes(q) || variantes(c.id, q).length) : CULTURES; };
+const variantes = (id, q) => (q.length < 3 ? [] : (VARIETES[id] || []).filter((v) => sansAccent(v.n).includes(q)));
 function rendrePastilles() {
   const liste = trouves();
   $("#pastilles").innerHTML = `<button class="pas gomme ${choix === "" ? "sel" : ""}" data-id=""><i><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3.5 18.5 12l-5.6 1.2L16 20l-2.8 1.2-3-6.7L6 18z"/></svg></i><span>Choisir</span></button><button class="pas gomme loupe" data-loupe="1"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></i><span>Chercher</span></button>` +
@@ -319,10 +320,12 @@ function rendrePastilles() {
 
 function rendreFiche() {
   const c = CULTURE[choix], port = $("#port"), g = c && CULTURE[c.idb + "-v"];
-  port.hidden = !g; // légumes qui grimpent : au sol ou sur treillis
-  if (g) port.innerHTML = [[c.idb, c.idb === "haricot" ? "Nain" : "Au sol"], [g.id, c.idb === "haricot" ? "À rames" : "Sur treillis"]].map(([id, t]) => `<button type="button" data-port="${id}" aria-pressed="${id === choix}">${t}</button>`).join("");
+  port.hidden = !c;
+  // légumes qui grimpent : au sol ou sur treillis ; et la variété, pour tous
+  if (c) port.innerHTML = (g ? [[c.idb, c.idb === "haricot" ? "Nain" : "Au sol"], [g.id, c.idb === "haricot" ? "À rames" : "Sur treillis"]].map(([id, t]) => `<button type="button" data-port="${id}" aria-pressed="${id === racine(choix)}">${t}</button>`).join("") : "") + `<button type="button" class="choix-var" data-var="1" aria-label="Choisir la variété">${c.variete ? esc(c.variete) : "Variété"} ▾</button>`;
   $("#fiche").innerHTML = c ? ficheHTML(c) + `<button type="button" class="voir" id="btnFiche" aria-label="Fiche complète : ${esc(c.nom)}"><span class="court"><b>${esc(c.nom.split(" (")[0])}</b>${c.re.length ? " · récolte " + periode(cal(c).rec) : ""}</span><span>Voir la fiche ›</span></button>` : `<p class="note">Touchez un plant pour le sélectionner, ou choisissez un légume à ajouter.</p>`;
 }
+const nomBas = (c, v = c.variete) => esc((c.court || c.nom.split(" (")[0]).toLowerCase() + (v ? " " + v : ""));
 const nomC = (c) => esc(c.nom.split(" (")[0]);
 // Petite fiche, à côté du plan sur ordinateur.
 function ficheHTML(c) {
@@ -367,7 +370,7 @@ function rendreGrandeFiche() {
   const colonne = (titre, ids, k) => { const l = ids.filter((i) => CULTURE[i]); return `<div class="${k}"><h3>${titre}</h3>${l.length ? `<ul>${l.map((i) => `<li><span class="mini">${ico(CULTURE[i])}</span>${nomC(CULTURE[i])}</li>`).join("")}</ul>` : `<p>Aucun en particulier</p>`}</div>`; };
   const choixLieu = [[false, "Plein air"], [true, "Serre"]].map(([v, t]) => `<button type="button" data-serre="${v ? 1 : ""}" aria-pressed="${v === ficheSerre}">${t}</button>`).join("");
   $("#ficheTout").innerHTML = `
-    <div class="fiche-tete"><i style="--c:${c.c}">${ico(c)}</i><div><h2>${esc(c.nom)}</h2><p>${espace(c)}</p></div><button class="rond" value="ok" aria-label="Fermer la fiche">✕</button></div>
+    <div class="fiche-tete"><i style="--c:${c.c}">${ico(c)}</i><div><h2>${esc(c.nom)}</h2><p>${c.detail ? esc(c.detail) + " · " : ""}${espace(c)}</p></div><button class="rond" value="ok" aria-label="Fermer la fiche">✕</button></div>
     <div class="quand-tete"><h3>Quand ?</h3><div class="lieux">${choixLieu}</div></div>
     ${!ficheSerre && abri(c) ? `<p class="abri-note">Dans votre climat, mieux vaut une serre ou un tunnel.</p>` : ""}
     <div class="lettres" aria-hidden="true">${MOIS.map((m, i) => `<span class="${i === auj().getMonth() ? "cur" : ""}">${m[0]}</span>`).join("")}</div>
@@ -390,7 +393,7 @@ function ouvrirDlg(id) {
   d.focus({ preventScroll: true });
   d.scrollTop = 0;
 }
-$("#port").addEventListener("click", (e) => { const b = e.target.closest("[data-port]"); if (b) { choix = b.dataset.port; rendreFiche(); rendreJardin(); } });
+$("#port").addEventListener("click", (e) => { const b = e.target.closest("[data-port]"); if (b) { const v = CULTURE[choix].variete; choix = v && base(choix) !== "haricot" ? avecVariete(b.dataset.port, v) : b.dataset.port; connue(choix); rendreFiche(); rendreJardin(); } if (e.target.closest("[data-var]")) ouvrirVarietes(choix, (id) => { choix = id; rendreFiche(); rendreJardin(); }); });
 $("#fiche").addEventListener("click", (e) => { if (e.target.closest("#btnFiche")) ouvrirFiche(); });
 
 // Sur téléphone, les cases rétrécissent pour qu'une planche longue tienne dans l'écran.
@@ -414,12 +417,12 @@ function dessin(p, K) {
     const cu = CULTURE[t.id], cs = casesDe(t);
     let cls = "plante" + (emprise(cu) > 6 ? " grande" : "");
     if (cs.some((k) => K.cases.has(p.id + k))) cls += " mal";
-    if (cu.base) cls += " treillis";
+    if (cu.treillis) cls += " treillis";
     if (t.etroit) cls += " etroit";
     if (essais[p.id] && cs.some((k) => essais[p.id].base[k] !== t.id)) cls += " attente";
     if (pris.has(p.id + "|" + t.r + "," + t.c)) cls += " pris";
     if (CULTURE[choix] && t.id !== choix) cls += amis(choix, t.id) ? " ami" : ennemis(choix, t.id) ? " ennemi" : "";
-    cs.forEach((k, i) => { out[k] = { nom: cu.nom, html: i ? "" : `<div class="${cls}" style="--w:${t.w};--h:${t.h};--c:${cu.c}">${dessinPlant(t)}</div>` }; });
+    cs.forEach((k, i) => { out[k] = { nom: cu.nom, html: i ? "" : `<div class="${cls}" style="--w:${t.w};--h:${t.h};--c:${cu.c}">${dessinPlant(t)}${cu.variete && t.w > 1 ? `<span class="nom-var">${esc(cu.variete)}</span>` : ""}</div>` }; });
   }
   return out;
 }
@@ -484,13 +487,14 @@ function rendreRecoltes(B) {
   const vus = new Set();
   $("#liste").innerHTML = B.lignes.map((l) => {
     const r = !vus.has(l.c.idb) && reel[l.c.idb]; vus.add(l.c.idb); // récolte réelle affichée une fois par légume
-    return `<li><i style="--c:${l.c.c}">${ico(l.c)}</i><div><b>${nomL(l)}</b><small>${fmt(l.plants)} plant${l.plants > 1 ? "s" : ""} · ${periode(cal(l.c, l.serre).rec)}${abri(l.c, l.serre) ? " · sous abri conseillé" : ""}</small>${r ? `<small class="reel">déjà récolté : ${fmt(r, 1)} kg</small>` : ""}</div><strong>${fmt(l.kg, 1)} kg</strong></li>`;
+    return `<li><i style="--c:${l.c.c}">${ico(l.c)}</i><div><b>${nomL(l)}</b><small>${fmt(l.plants)} plant${l.plants > 1 ? "s" : ""} · ${periode(cal(l.c, l.serre).rec)}${abri(l.c, l.serre) ? " · sous abri conseillé" : ""}</small>${Object.keys(l.vars).some(Boolean) ? `<small class="vars">${Object.entries(l.vars).sort((a, b) => !a[0] - !b[0] || b[1] - a[1]).map(([v, n]) => `${v ? esc(v) : "sans variété"}\u00a0×\u00a0${n}`).join(", ")}</small>` : ""}${r ? `<small class="reel">déjà récolté : ${fmt(r, 1)} kg</small>` : ""}</div><strong>${fmt(l.kg, 1)} kg</strong></li>`;
   }).join("");
 }
 
 /* ---------- Jardin entier (jardin.js) et planche ouverte ---------- */
+const nouvellePlanche = (rond) => (rond ? { id: uid(), nom: "Bac " + (S.planches.filter((p) => p.rond).length + 1), cols: 4, rows: 4, rond: true, cases: {} } : { id: uid(), nom: "Planche " + (S.planches.filter((p) => !p.rond).length + 1), cols: 16, rows: 4, cases: {} });
 const jardin = creerJardin({ etat: () => S, culture: (id) => CULTURE[id], plants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin, noter: (el) => ouvrirNote({ el }),
-  nouvellePlanche: (rond) => (rond ? { id: uid(), nom: "Bac " + (S.planches.filter((p) => p.rond).length + 1), cols: 4, rows: 4, rond: true, cases: {} } : { id: uid(), nom: "Planche " + (S.planches.filter((p) => !p.rond).length + 1), cols: 16, rows: 4, cases: {} }) });
+  nouvellePlanche: (rond) => nouvellePlanche(rond) });
 if (location.hostname === "localhost") window.__J = jardin; // essais
 function ouvrirPlanche(p) { ouverte = p.id; choix = ""; pris.clear(); rendre(); scrollTo(0, 0); majFondu(); }
 function versJardin() { ouverte = null; essais = {}; pris.clear(); rendre(); scrollTo(0, 0); }
@@ -515,7 +519,7 @@ function menage() {
 const compte = (liste) => {
   const n = {};
   for (const t of liste) n[t.id] = (n[t.id] || 0) + nbPlants(CULTURE[t.id], t.w * t.h);
-  return Object.entries(n).map(([id, k]) => `${nomC(CULTURE[id]).toLowerCase()}\u00a0×\u00a0${k}`).join(", ");
+  return Object.entries(n).map(([id, k]) => `${nomBas(CULTURE[id])}\u00a0×\u00a0${k}`).join(", ");
 };
 function rendreBarre() {
   const neuf = nouveaux(), sel = plantsPris(), b = $("#barre");
@@ -523,7 +527,7 @@ function rendreBarre() {
   document.querySelector(".palette").classList.toggle("occupe", !b.hidden);
   b.className = neuf.length ? "barre apercu" : "barre";
   b.innerHTML = neuf.length ? `<p><b>Aperçu :</b> ${compte(neuf)}</p><div><button type="button" class="btn" data-b="non">Annuler</button><button type="button" class="btn plein" data-b="planter">Planter</button></div>`
-    : sel.length ? `<p><b>Choisi :</b> ${compte(sel)}</p><div><button type="button" class="btn" data-b="rien" aria-label="Ne plus sélectionner">✕</button>${new Set(sel.map((t) => t.id)).size === 1 ? '<button type="button" class="btn" data-b="fiche">Fiche</button>' : ""}<button type="button" class="btn rouge" data-b="enlever">Enlever</button></div>` : "";
+    : sel.length ? `<p><b>Choisi :</b> ${compte(sel)}</p><div><button type="button" class="btn" data-b="rien" aria-label="Ne plus sélectionner">✕</button>${new Set(sel.map((t) => t.id)).size === 1 ? '<button type="button" class="btn" data-b="fiche">Fiche</button>' : ""}${new Set(sel.map((t) => base(t.id))).size === 1 ? '<button type="button" class="btn" data-b="variete">Variété</button>' : ""}<button type="button" class="btn rouge" data-b="enlever">Enlever</button></div>` : "";
   majAnnuler();
 }
 $("#barre").addEventListener("click", (e) => {
@@ -531,6 +535,7 @@ $("#barre").addEventListener("click", (e) => {
   if (!a) return;
   if (a === "planter") { const E = essais, n = compte(nouveaux()); memo(); for (const p of S.planches) if (E[p.id]) p.cases = E[p.id].cases; essais = {}; info(`Planté : ${n} ✔`); return rendre(); }
   if (a === "enlever") { const l = plantsPris(); memo(); for (const t of l) for (const k of casesDe(t)) delete t.p.cases[k]; pris.clear(); return rendre(); }
+  if (a === "variete") { const l = plantsPris(); return ouvrirVarietes(l[0].id, (id) => { memo(); for (const t of l) for (const k of casesDe(t)) t.p.cases[k] = CULTURE[id].variete ? avecVariete(t.id, CULTURE[id].variete) : racine(t.id); for (const t of l) connue(t.p.cases[t.r + "," + t.c]); rendre(); info(`${nomBas(CULTURE[id])} : c'est noté ✔`); }); }
   if (a === "fiche") return ouvrirFiche(plantsPris()[0].id);
   if (a === "non") essais = {};
   pris.clear(); rendreJardin();
@@ -590,21 +595,30 @@ function peindreCases(grille, vrai) {
 }
 /* ---------- Annuler : instantanés du potager avant chaque modification ---------- */
 const histo = [];
-function memo() { histo.push(JSON.stringify(S)); if (histo.length > 50) histo.shift(); majAnnuler(); }
-function majAnnuler() { $("#btnAnnuler").disabled = !histo.length && !Object.keys(essais).length && !jardin.enAttente(); }
+let refaits = [], refaitsAvant = []; // ce qui a été annulé et peut être refait, jusqu'à la prochaine modification
+function memo() { histo.push(JSON.stringify(S)); if (histo.length > 50) histo.shift(); refaitsAvant = refaits; refaits = []; majAnnuler(); }
+function majAnnuler() { $("#btnAnnuler").disabled = $("#planAnnuler").hidden = !histo.length && !Object.keys(essais).length && !jardin.enAttente(); $("#planRefaire").hidden = !refaits.length; }
 function annuler() {
   if (jardin.abandonner()) return;
   if (Object.keys(essais).length) { essais = {}; return rendreJardin(); } // d'abord l'aperçu en cours
   if (!histo.length) return;
+  refaits.push(JSON.stringify(S));
   S = JSON.parse(histo.pop());
-  majAnnuler(); rendre(); info("Modification annulée");
+  majAnnuler(); rendre(); if (!surCarte()) info("Modification annulée");
 }
-$("#btnAnnuler").onclick = annuler;
+const surCarte = () => !!$("#planAnnuler").closest("div").offsetParent; // sur la carte, le changement se voit : pas de message par-dessus les boutons
+function refaire() {
+  if (!refaits.length) return;
+  histo.push(JSON.stringify(S)); S = JSON.parse(refaits.pop());
+  majAnnuler(); rendre(); if (!surCarte()) info("Modification refaite");
+}
+$("#btnAnnuler").onclick = $("#planAnnuler").onclick = annuler;
+$("#planRefaire").onclick = refaire;
 addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && !e.target.closest("input, select, textarea")) { e.preventDefault(); annuler(); }
 });
 
-const finMemo = () => { if (histo[histo.length - 1] === JSON.stringify(S)) { histo.pop(); majAnnuler(); } }; // rien n'a changé
+const finMemo = () => { if (histo[histo.length - 1] === JSON.stringify(S)) { histo.pop(); refaits = refaitsAvant; majAnnuler(); } }; // rien n'a changé
 
 const J = $("#jardin");
 /* Souris : on peint dès l'appui. Doigt : toucher = une case, glisser de côté = plusieurs,
@@ -683,6 +697,8 @@ $("#pastilles").addEventListener("click", (e) => {
   }
   if (mobile.matches && b.dataset.id && b.dataset.id === base(choix)) return ouvrirFiche(); // 2e toucher : fiche en grand
   choix = b.dataset.id === base(choix) ? "" : b.dataset.id;
+  const cherche = sansAccent($("#cherche").value.trim()); // cherché par sa variété : on la choisit avec
+  if (choix && cherche && !sansAccent(CULTURE[choix].nom).includes(cherche)) { const v = variantes(choix, cherche)[0]; if (v) { choix = avecVariete(choix, v.n); connue(choix); } }
   if (choix) pris.clear();
   if (mobile.matches && $("#cherche").value) { $("#cherche").value = ""; document.querySelector(".palette").classList.remove("recherche"); }
   rendrePastilles(); rendreFiche(); rendreJardin();
@@ -833,6 +849,10 @@ function rendreChoixLegumes() {
 function choisirRecolte(id) {
   rId = id; rG = 0; majPoids();
   $("#titrePoids").innerHTML = `<span class="mini">${ico(CULTURE[id])}</span>${esc(CULTURE[id].nom)}`;
+  // variété : seulement si le plan ou le carnet en connaît déjà pour ce légume
+  const vs = [...new Set([...S.planches.flatMap((p) => casesValides(p).map(([, x]) => x)).filter((x) => base(x) === id).map((x) => CULTURE[x].variete), ...recoltes().filter((r) => r.c === id).map((r) => r.v)].filter(Boolean))].sort();
+  $("#varRecolte").innerHTML = `<option value="">Sans préciser</option>` + vs.map((v) => `<option>${esc(v)}</option>`).join("");
+  $("#varRecolteL").hidden = !vs.length;
   etapeRecolte("poids");
 }
 const kgTxt = (g) => (g >= 1000 ? fmt(g / 1000, g % 1000 ? (g % 100 ? 2 : 1) : 0) + " kg" : fmt(g) + " g");
@@ -852,10 +872,11 @@ $("#poidsNoter").onclick = () => {
   if (!rId || !rG) return;
   memo();
   const d = $("#dateRecolte").value;
-  recoltes().push({ id: uid(), c: rId, g: rG, d: d && d <= isoJour() ? d : isoJour() });
+  const v = $("#varRecolte").value;
+  recoltes().push({ id: uid(), c: rId, g: rG, d: d && d <= isoJour() ? d : isoJour(), ...(v ? { v } : {}) });
   $("#recolteDlg").close();
   rendre();
-  info(`${kgTxt(rG)} de ${CULTURE[rId].nom.toLowerCase()} noté ✔`);
+  info(`${kgTxt(rG)} de ${nomBas(CULTURE[rId], v)} noté ✔`);
 };
 $("#btnRecolte").onclick = () => ouvrirRecolte();
 
@@ -917,7 +938,7 @@ function rendreCarnet(B) {
   $("#carnet").innerHTML = `<h2>Mon carnet de récolte</h2>` +
     (annees.length > 1 ? `<div class="annees">${annees.map((a) => `<button type="button" class="${a === an ? "sel" : ""}" data-an="${a}" aria-pressed="${a === an}">${a}</button>`).join("")}</div>` : "") + (liste.length
     ? `<div class="compteurs"><div><b>${fmt(kg, kg < 10 ? 1 : 0)}<small> kg</small></b><span>récoltés en ${an}</span></div><div><b>${fmt(eur)}<small> €</small></b><span>économisés</span></div>${pct === null ? "" : `<div><b>${pct}<small> %</small></b><span>du prévu</span></div>`}</div>
-      <ul class="journal">${vus.map((r) => `<li><span class="mini">${ico(CULTURE[r.c])}</span><span class="qui">${esc(CULTURE[r.c].nom)}</span><span class="quand">${jourTxt(r.d)}</span><b>${kgTxt(r.g)}</b><button type="button" class="suppr-r" data-r="${r.id}" aria-label="Supprimer cette récolte">✕</button></li>`).join("")}</ul>
+      <ul class="journal">${vus.map((r) => `<li><span class="mini">${ico(CULTURE[r.c])}</span><span class="qui">${esc(CULTURE[r.c].nom)}${r.v ? `<small>${esc(r.v)}</small>` : ""}</span><span class="quand">${jourTxt(r.d)}</span><b>${kgTxt(r.g)}</b><button type="button" class="suppr-r" data-r="${r.id}" aria-label="Supprimer cette récolte">✕</button></li>`).join("")}</ul>
       ${liste.length > 5 ? `<button type="button" class="lien" id="toutVoir">${toutVoir ? "Réduire" : `Voir les ${liste.length} récoltes`}</button>` : ""}`
     : `<p class="note">Rien de noté en ${an}. À chaque cueillette, touchez « J'ai récolté » : le compteur monte tout seul.</p>`);
 }
@@ -928,7 +949,7 @@ $("#carnet").addEventListener("click", async (e) => {
   const b = e.target.closest("[data-r]");
   if (!b) return;
   const r = recoltes().find((x) => x.id === b.dataset.r);
-  if (!r || !(await demander(`Supprimer ${kgTxt(r.g)} de ${CULTURE[r.c].nom.toLowerCase()} ?`))) return;
+  if (!r || !(await demander(`Supprimer ${kgTxt(r.g)} de ${nomBas(CULTURE[r.c], r.v)} ?`))) return;
   memo();
   S.recoltes = recoltes().filter((x) => x !== r);
   rendre();
@@ -936,6 +957,28 @@ $("#carnet").addEventListener("click", async (e) => {
 
 $("#moisAvant").onclick = () => { moisVu = (moisVu + 11) % 12; rendreCalendrier(bilan()); };
 $("#moisApres").onclick = () => { moisVu = (moisVu + 1) % 12; rendreCalendrier(bilan()); };
+
+/* ---------- Variétés ---------- */
+let varId = null, varSuite = null;
+function ouvrirVarietes(id, suite) {
+  varId = id; varSuite = suite;
+  $("#varTitre").textContent = "Variété : " + (CULTURE[id].court || CULTURE[racine(id)].nom.split(" (")[0]);
+  $("#varCherche").value = "";
+  rendreVarietes(); ouvrirDlg("#varDlg");
+}
+function rendreVarietes() {
+  const b = base(varId), brut = nomVariete($("#varCherche").value), q = sansAccent(brut), liste = VARIETES[b] || [];
+  // d'abord celles déjà utilisées dans ce potager, puis les courantes
+  const miennes = [...new Set([...S.planches.flatMap((p) => Object.values(p.cases)).filter((x) => base(x) === b).map((x) => CULTURE[x].variete), ...recoltes().filter((r) => r.c === b).map((r) => r.v)].filter(Boolean))].sort();
+  const tout = [...miennes.map((n) => ({ n, d: liste.find((x) => x.n === n)?.d || "", moi: true })), ...liste.filter((x) => !miennes.includes(x.n))].filter((x) => !q || sansAccent(x.n + " " + x.d).includes(q));
+  const exact = tout.some((x) => sansAccent(x.n) === q), un = (v, t, d, k = "") => `<button type="button" class="${k}" data-v="${esc(v)}" aria-pressed="${(CULTURE[varId].variete || "") === v}"><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ""}</button>`;
+  $("#varListe").innerHTML = (q ? "" : un("", "Sans préciser", "")) + tout.map((x) => un(x.n, x.n, x.d + (x.moi ? (x.d ? " · " : "") + "dans mon potager" : ""))).join("") + (q && !exact ? un(brut, `Ajouter « ${brut} »`, "ma variété", "neuve") : "");
+}
+function prendreVariete(v) { const id = avecVariete(varId, v); connue(id); $("#varDlg").close(); varSuite(id); }
+$("#varCherche").addEventListener("input", rendreVarietes);
+$("#varDlg form").addEventListener("submit", (e) => { e.preventDefault(); if ($("#varCherche").value.trim()) $("#varListe button")?.click(); });
+$("#varListe").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) prendreVariete(b.dataset.v); });
+$("#varFermer").onclick = () => $("#varDlg").close();
 
 /* ---------- Dialogues ---------- */
 function demander(txt) {
@@ -1088,7 +1131,8 @@ $("#btnPlusTard").onclick = () => { try { localStorage.setItem(CLE_INSTALL, "1")
 const allerA = (v) => document.querySelector(`.onglet[data-v="${v}"]`).click();
 rendre();
 majInstaller();
-creerVoix({ etat: () => S, $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg });
+creerVoix({ etat: () => S, $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg, nomBas, plants, casesDe, nouvellePlanche, reperes: jardin.reperes, poserPres: jardin.poserPres,
+  montrerPlanche: (p) => { allerA("plan"); if (S.terrain) { versJardin(); jardin.ouvrir(p); } } });
 allerA(mobile.matches ? "aujardin" : "plan"); // sur téléphone, on ouvre directement sur « Au jardin »
 if (premiereVisite) ouvrirAccueil(true);
 // L'app reste ouverte des jours sur un téléphone : on remet la date à jour au retour.

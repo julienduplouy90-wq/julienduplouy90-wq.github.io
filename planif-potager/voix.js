@@ -4,26 +4,37 @@
 
 /* ---------- Comprendre la phrase (sans toucher à la page) ---------- */
 const NOMS_VOIX = {
-  tomate: "tomate|tomate cerise", aubergine: "aubergine", poivron: "poivron", pdt: "pomme de terre|patate", courgette: "courgette",
+  tomate: "tomate|tomate cerise|tomate ancienne", aubergine: "aubergine", poivron: "poivron", pdt: "pomme de terre|patate|pomme de terre nouvelle|patate nouvelle", courgette: "courgette|courgette ronde",
   concombre: "concombre|cornichon", courge: "courge|potiron|potimarron|citrouille|butternut|courge butternut", melon: "melon",
-  haricot: "haricot|haricot vert", pois: "petit pois|pois|petit poid", feve: "feve", chou: "chou|chou pomme|chou vert|chou rouge|chou blanc",
-  brocoli: "brocoli|chou brocoli", "chou-fleur": "chou fleur", radis: "radis", navet: "navet", roquette: "roquette", carotte: "carotte", panais: "panais",
-  celeri: "celeri|celeri rave|celeri branche", persil: "persil", aneth: "aneth", laitue: "laitue|salade|batavia", chicoree: "chicoree|scarole|frisee|endive",
-  mache: "mache", epinard: "epinard", blette: "blette|bette", betterave: "betterave", oignon: "oignon|ognon", ail: "ail|aille", echalote: "echalote",
-  poireau: "poireau|poirot", mais: "maiss|mais doux", basilic: "basilic", fraisier: "fraise|fraisier", capucine: "capucine",
+  haricot: "haricot|haricot vert|haricot beurre|haricot blanc|haricot rouge|haricot sec|haricot plat", pois: "petit pois|pois|petit poid|pois gourmand|pois mange tout|pois mangetout|mangetout", feve: "feve", chou: "chou|chou pomme|chou frise|chou de milan|chou vert|chou rouge|chou blanc",
+  brocoli: "brocoli|chou brocoli", "chou-fleur": "chou fleur", radis: "radis|radis noir|radis rose", navet: "navet", roquette: "roquette", carotte: "carotte", panais: "panais",
+  celeri: "celeri|celeri rave|celeri branche", persil: "persil", aneth: "aneth", laitue: "laitue|salade|batavia|romaine|feuille de chene|salade verte|salade a couper", chicoree: "chicoree|scarole|frisee|endive",
+  mache: "mache|doucette", epinard: "epinard", blette: "blette|bette|cote de blette|cote de bette", betterave: "betterave|betterave rouge", oignon: "oignon|ognon|oignon blanc|oignon rouge|oignon jaune|oignon nouveau|oignon rose", ail: "ail|aille", echalote: "echalote",
+  poireau: "poireau|poirot", mais: "maiss|mais doux|epi de maiss", basilic: "basilic", fraisier: "fraise|fraisier", capucine: "capucine",
 };
 // À reconnaître comme inconnus, plutôt que de les prendre pour un légume voisin.
 const AUTRES_VOIX = ["chou de bruxelles", "chou rave", "chou kale", "chou chinois", "patate douce", "pomme", "piment"];
-const NOMBRES = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, treize: 13, quatorze: 14, quinze: 15, seize: 16, vingt: 20, vingts: 20, trente: 30, quarante: 40, cinquante: 50, soixante: 60, cent: 100, cents: 100, dizaine: 10, douzaine: 12, quinzaine: 15, vingtaine: 20, trentaine: 30, cinquantaine: 50, centaine: 100 };
+const NOMBRES = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, treize: 13, quatorze: 14, quinze: 15, seize: 16, vingt: 20, vingts: 20, trente: 30, quarante: 40, cinquante: 50, soixante: 60, cent: 100, cents: 100, dizaine: 10, douzaine: 12, quinzaine: 15, vingtaine: 20, trentaine: 30, cinquantaine: 50, centaine: 100, paire: 2, mille: 1000 };
+const nombreMot = (m) => NOMBRES[m] ?? (/aines$/.test(m || "") ? NOMBRES[m.slice(0, -1)] : undefined);
+const ADJECTIFS = "magnifique superbe enorme joli jolie minuscule moyen moyenne nouveau nouvelle nouveaux premier premiere sacre sacree gros super delicieux delicieuse mur mure vrai vraie bio propre long longue rond ronde tendre fraiche frais plein pleine petit bon".split(" ");
+// Contenants et façons de compter : on ne connaît pas leur poids, sauf la botte (estimation).
+const CONTENANTS = new Set("botte bouquet poignee panier cagette caisse caissette cageot seau sac sachet barquette saladier bassine brouette bol bocal plateau grappe brin gousse feuille branche paquet carton corbeille plaque terrine godet pot motte".split(" "));
+// Poids moyens d'une pièce et d'une botte, en grammes : ordres de grandeur, toujours annoncés comme estimés et modifiables.
+const PIECE = { tomate: 120, aubergine: 250, poivron: 150, pdt: 100, courgette: 250, concombre: 350, courge: 2000, melon: 1000, chou: 1200, brocoli: 400, "chou-fleur": 1000, radis: 15, navet: 120, carotte: 80, panais: 150, celeri: 500, laitue: 300, chicoree: 400, betterave: 150, oignon: 100, ail: 60, echalote: 25, poireau: 200, mais: 250, fraisier: 15 };
+const BOTTE = { radis: 250, carotte: 500, navet: 500, oignon: 400, betterave: 500, persil: 60, basilic: 50, aneth: 50, blette: 500, poireau: 1000, epinard: 500 };
 const GRAMMES = { kg: 1000, kilo: 1000, kilos: 1000, kilogramme: 1000, kilogrammes: 1000, g: 1, gr: 1, gramme: 1, grammes: 1, livre: 500, livres: 500 };
 const MOIS_VOIX = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"];
 const JOURS_VOIX = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
-const LIENS = new Set("de d du des la le les l belle belles beau beaux gros grosse grosses grand grandes petit petite petits petites plant plants pied pieds graine graines jeune jeunes botte bottes tete tetes plante plantes godet godets semis bonne bonnes bon".split(" "));
-const VIDES = new Set(("j ai je on a avons nous et puis ensuite aussi avec dans en au aux ce cet cette ces mon ma mes notre nos sur sous dehors dedans jardin potager matin midi soir apres nuit journee c est etait fait faire peu quelques environ presque moi m en y il elle ils tout toute toutes tous deja encore plus autre autres premier premiere premiers premieres ici chez par pour que qui alors donc bien voila euh bah ok oui planche bac carre serre rang rangs rangee rangees ligne lignes demi quart moins vient venons viens dernier derniere semaine frais fraiche ronde rondes ronds rond mais vert verte verts vertes rouge rouges jaune jaunes blanc blancs noir noirs mur mure murs mures terre pleine note noter ajoute ajouter mets mettre mis mise " + [...LIENS].join(" ")).split(" "));
+const LIENS = new Set("de d du des la le les l belle belles beau beaux gros grosse grosses grand grandes petit petite petits petites plant plants pied pieds graine graines jeune jeunes tete tetes plante plantes semis bonne bonnes bon environ presque bulbe bulbes caieu caieux semence semences".split(" ").concat(ADJECTIFS, ADJECTIFS.map((x) => x + "s")));
+const VIDES = new Set(("j ai je on a avons nous et puis ensuite aussi avec dans en au aux ce cet cette ces mon ma mes notre nos sur sous dehors dedans jardin potager matin midi soir apres nuit journee c est etait fait faire peu quelques environ presque moi m en y il elle ils tout toute toutes tous deja encore plus autre autres premier premiere premiers premieres ici chez par pour que qui alors donc bien voila euh bah ok oui planche bac carre serre rang rangs rangee rangees ligne lignes demi quart moins vient venons viens dernier derniere semaine frais fraiche ronde rondes ronds rond mais vert verte verts vertes rouge rouges jaune jaunes blanc blancs noir noirs mur mure murs mures terre pleine note noter ajoute ajouter mets mettre mis mise sont ont suis fais font fait faisait pese pesent pesait pesant faisant poids total ensemble chacun chacune chaque piece pieces unite moyenne fond coup hop allez ouais genre bonjour salut merci te plait tu peux enregistre marque rajoute inscris compte beaucoup plein pas mal assez vers heure heures debut finalement enfin tiens sorte type variete varietes appelle legume legumes kilo gramme fois qu quand comme si leur leurs ses son sa cela ca me se vous fini finie finis termine tranquille grosso modo pres dizaines semaines jour jours mois hui panier paniers femme mari fils fille enfants mere pere voisin voisine volee ecart metre metres cm centimetre centimetres juste cote cree creer creez creation fabrique construit construire construis monte monter prepare preparer amenage ouvert ouvrir nouvelles nouveaux nouvelle nouveau parcelle devant derriere droite gauche milieu centre appele " + [...LIENS].join(" ")).split(" "));
 
 const singulier = (m) => (m === "radis" || m === "pois" || m === "panais" || m === "maiss" || m === "mais" ? m : m === "aulx" ? "ail" : m.replace(/eaux$/, "eau").replace(/oux$/, "ou").replace(/s$/, ""));
 function mots(t) {
-  return t.toLowerCase().replace(/œ/g, "oe").replace(/ma[iï]s(?= doux)|maïs/g, "maiss").replace(/\b(du|de|le|les|des) mais\b/g, "$1 maiss").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  return t.toLowerCase().replace(/œ/g, "oe").replace(/½|\b1\/2\b/g, " demi ").replace(/¼|\b1\/4\b/g, " un quart ").replace(/¾|\b3\/4\b/g, " trois quarts ").replace(/(\d) ?[x×*] ?(?=\d)/g, "$1 fois ").replace(/[x×] ?(?=\d)/g, " fois ").replace(/ma[iï]s(?= doux)|maïs/g, "maiss").replace(/\b(du|de|le|les|des) mais\b/g, "$1 maiss").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/\bsous (?:un |le |la |l |mon |ma )?(?:tunnel|abri|chassis|verriere)\b/g, "sous serre").replace(/\b(dans|sous) (?:mon |le |un )(?:tunnel|chassis)\b/g, "sous serre")
+    // « planche numéro un », « planche n° 1 », « la première planche » → planche 1
+    .replace(/\bnumeros?\b|\bn ?[°º]|\bno\.? ?(?=\d)|#(?= ?\d)/g, " ")
+    .replace(/\b(premiere?|deuxieme|seconde?|troisieme|quatrieme|cinquieme|sixieme|septieme|huitieme|neuvieme|dixieme) (planche|bac|carre)\b/g, (_, r, l) => l + " " + { pr: 1, de: 2, se: r[2] === "p" ? 7 : 2, tr: 3, qu: 4, ci: 5, si: 6, hu: 8, ne: 9, di: 10 }[r.slice(0, 2)])
     .replace(/(\d)[ \u00a0\u202f](\d{3})(?= ?(g|gr|grammes?)\b)/g, "$1$2").replace(/(\d)[.,](\d)/g, "$1#$2").replace(/(\d)([a-z])/g, "$1 $2").replace(/[^a-z0-9#]+/g, " ").replace(/#/g, ".").trim().split(" ").filter(Boolean);
 }
 const LEGUMES_VOIX = [...Object.entries(NOMS_VOIX).flatMap(([id, l]) => l.split("|").map((n) => [id, n.split(" ")])), ...AUTRES_VOIX.map((n) => [null, n.split(" ")])].sort((a, b) => b[1].length - a[1].length);
@@ -31,21 +42,105 @@ function legumeA(M, i) {
   for (const [id, n] of LEGUMES_VOIX) if (n.every((x, j) => M[i + j] !== undefined && singulier(M[i + j]) === singulier(x))) return { id, n: n.length };
   return null;
 }
+// Variétés : dites après le légume (« tomates noires de Crimée »), ou seules quand le nom ne prête pas à confusion.
+const VAR_VOIX = Object.entries(VARIETES).flatMap(([id, l]) => l.map((v) => ({ id, v: v.n, n: mots(v.n).map(singulier) }))).sort((a, b) => b.n.length - a.n.length);
+const VAR_AMBIGUES = new Set(["Cerise rouge", "Cerise noire", "Poire jaune", "Grand vert", "Fin vert", "Plein le panier", "Violette longue", "Gros long d'été", "Grosse bouclée", "Feuille de laitue", "Boule de neige", "Violet à jets"]);
+const VAR_CONNUES = new Set("Marmande|Ratte|Bintje|Roseval|Vitelotte|Amandine|Butternut|Gariguette|Sucrine|Iceberg|Romanesco|Sungold|Patidou|Contender|Crapaudine".split("|"));
+const VAR_SEULES = VAR_VOIX.filter((x) => (VAR_CONNUES.has(x.v) || (x.n.length > 1 && !["de", "d", "a", "des"].includes(x.n[0]) && !VAR_AMBIGUES.has(x.v))) && VAR_VOIX.filter((y) => y.n.join() === x.n.join()).length === 1);
+const suiteA = (M, i, n) => n.every((x, j) => M[i + j] !== undefined && singulier(M[i + j]) === x);
+const varSeuleA = (M, i) => VAR_SEULES.find((x) => suiteA(M, i, x.n));
+// Variété dite dans le nom même du légume (« butternut ») ou juste après ; n = mots en tout.
+function varieteA(M, i, leg) {
+  for (let j = i; j <= i + leg.n; j++) { const x = VAR_VOIX.find((y) => y.id === leg.id && suiteA(M, j, y.n) && j + y.n.length >= i + leg.n); if (x) return { v: x.v, n: j - i + x.n.length }; }
+  return null;
+}
 // Nombre écrit en chiffres ou en lettres : { v, n mots }.
 function nombreA(M, i) {
   if (/^\d/.test(M[i] || "")) return { v: +M[i], n: 1 };
   let v = 0, n = 0, j = i;
   for (; j < M.length; j++) {
-    const x = NOMBRES[M[j]];
+    const x = nombreMot(M[j]);
     if (x === undefined) { if (M[j] === "et" && n && v >= 20 && ["un", "une", "onze"].includes(M[j + 1])) continue; break; }
-    if (x === 100) v = Math.max(1, v) * 100;
-    else if (/aine$/.test(M[j])) v = Math.max(1, v) * x;
+    if (x === 1000) v = Math.max(1, v) * 1000;
+    else if (x === 100) v = v >= 1000 ? v - (v % 1000) + Math.max(1, v % 1000) * 100 : Math.max(1, v) * 100;
+    else if (/aines?$|^paires?$/.test(M[j])) v = Math.max(1, v) * x;
     else if (x === 20 && v % 100 === 4) v += 76;
     else if (n && x >= (v % 100 >= 60 ? 20 : v % 10 ? 1 : v % 100 ? 10 : 100)) break;
     else v += x;
     n = j - i + 1;
   }
   return n ? { v, n } : null;
+}
+// Une longueur : « 2 m », « 1 m 80 », « un mètre quatre-vingts », « 80 cm » → { cm, n mots } ; nu : sans unité.
+function mesureA(M, i) {
+  const N = nombreA(M, i); if (!N) return null;
+  let j = i + N.n;
+  if (/^(cm|centimetres?|centis?)$/.test(M[j] || "")) return { cm: N.v, n: N.n + 1 };
+  if (!/^(m|metres?)$/.test(M[j] || "")) return { cm: N.v >= 20 ? N.v : N.v * 100, n: N.n, nu: true };
+  j++; let cm = N.v * 100;
+  if (M[j] === "et" && /^demie?$/.test(M[j + 1] || "")) return { cm: cm + 50, n: j + 2 - i };
+  const s = nombreA(M, j);
+  if (s && s.v < 100 && Number.isInteger(s.v) && !/^(m|metres?|kg|kilos?|g|gr|grammes?|fois|plants?|pieds?|rangs?)$/.test(M[j + s.n] || "") && !legumeA(M, j + s.n)) { cm += s.v < 10 ? s.v * 10 : s.v; j += s.n + (/^(cm|centimetres?)$/.test(M[j + s.n] || "") ? 1 : 0); }
+  return { cm, n: j - i };
+}
+const BACS = /^(planches?|bacs?|carres?|parcelles?|plates?bandes?|platebandes?)$/, NEUF = /^nouve(au|aux|lles?)$/;
+const CREER = /^(cree\w*|creation|ajoute\w*|rajoute\w*|construi\w*|fabriqu\w*|fait|faire|fais|monte[rsz]?|montee?s?|prepar\w*|install\w*|amenag\w*|ouvert\w*|ouvr\w*|mis|mets|mettre|pose[rs]?|posee?s?)$/;
+const COTES = { cote: "", cotes: "", pres: "", proche: "", colle: "", collee: "", contre: "", suite: "", bout: "", long: "", bord: "", autour: "", niveau: "", sous: "", droite: "d", droit: "d", gauche: "g", derriere: "h", dessus: "h", haut: "h", devant: "b", dessous: "b", bas: "b", face: "b" };
+/* « J'ai créé une nouvelle planche de 2 m sur 1,80 m à côté de la maison » : retire ces mots de M, y laisse un repère « @0 »
+   et renvoie [{ l, w (cm), rond, serre, pres: id, cote, perdu: élément introuvable }]. reperes : [{ id, noms: [[mots]] }] */
+function creationsA(M, reperes, valeur) {
+  const C = [];
+  for (let i = 0; i < M.length; i++) {
+    if (M[i] === "plate" && /^bandes?$/.test(M[i + 1] || "")) M.splice(i, 2, "planche");
+    if (!BACS.test(M[i])) continue;
+    let b = i - 1; while (NEUF.test(M[b] || "") || /^(autres?|petite?s?|grande?s?|belles?|beaux?|gros|grosse|longue|jolie?)$/.test(M[b] || "")) b--;
+    const neuve = M.slice(b + 1, i).some((x) => NEUF.test(x)) || NEUF.test(M[i + 1] || ""), nb = b >= 0 && nombreA(M, b), defini = /^(la|le|cette|ce|ma|mon|l)$/.test(M[b] || "");
+    if (neuve && defini && C.length) { M.splice(b, i + 1 - b, "@" + (C.length - 1)); i = b; continue; } // « dans la nouvelle planche »
+    const cree = M.slice(Math.max(0, b - 4), Math.max(0, b)).some((x) => CREER.test(x)) || CREER.test(M[b] || "");
+    if (!neuve && !(nb && cree && !legumeA(M, i + 2) && !legumeA(M, i + 1))) continue;
+    if (neuve && defini && !cree && !mesureA(M, M[i + 1] === "de" ? i + 2 : i + 1)) continue;
+    const de = nb ? b : b + 1, o = { rond: /^rond/.test(M[i + 1] || "") || /^rond/.test(M[i - 1] || "") }, k = "@" + C.length;
+    M.splice(de, i + 1 - de + (NEUF.test(M[i + 1] || "") ? 1 : 0), k); C.push(o);
+    for (let n = 1; n < Math.min(6, nb?.v || 1); n++) C.push({ copie: C.length - n });
+    i = de;
+  }
+  if (!C.length) return C;
+  const rang = (i) => { let k = -1; for (let j = 0; j < M.length; j++) if (M[j][0] === "@" && (j <= i || k < 0)) k = +M[j].slice(1); return C[k]; };
+  // l'endroit
+  for (let i = 0; i < M.length; i++) {
+    if (/^(milieu|centre)$/.test(M[i])) { let a = i; while (/^(au|en|plein|dans|le|a)$/.test(M[a - 1] || "")) a--; const f = /^(du|de)$/.test(M[i + 1] || "") && /^(jardin|potager|terrain)$/.test(M[i + 2] || "") ? 3 : 1; rang(i).centre = true; M.splice(a, i + f - a); i = a - 1; continue; }
+    if (!Object.hasOwn(COTES, M[i]) || (M[i] === "sous" && M[i + 1] === "serre")) continue;
+    let k = i + 1, cote = COTES[M[i]]; while (/^(de|du|des|d|la|le|les|l|a|au|ma|mon|mes|notre|tout|juste|droit|gauche|droite|cote|petit|petite|grand|grande|gros|vieux)$/.test(M[k] || "")) { cote ||= COTES[M[k]] || ""; k++; }
+    if (k === i + 1 && !/^(derriere|devant|contre)$/.test(M[i])) continue;
+    let x = null, n = 0;
+    for (const p of reperes) for (const N of p.noms) if (N.length > n && N.every((y, j) => M[k + j] !== undefined && valeur(M[k + j]) === y)) { x = p; n = N.length; }
+    const num = !x && nombreA(M, k); if (num) { x = reperes.find((p) => p.noms.some((N) => N.length === 2 && N[0] === "planche" && N[1] === String(num.v))); n = num.n; } // « à côté de la 3 »
+    if (!x && (num || !M[k] || M[k][0] === "@" || VIDES.has(M[k]) || LIENS.has(M[k]))) { if (!BACS.test(M[k] || "")) continue; n = 1 + (nombreA(M, k + 1)?.n || 0); }
+    let a = i; while (/^(juste|tout|a|au|la|le|en|sur|vers|dans|plus|bien|l|du|collee?|situee?|placee?|pas|loin)$/.test(M[a - 1] || "")) a--;
+    const o = rang(i); if (x) { o.pres = x.id; if (cote) o.cote = cote; } else { o.perdu = M.slice(k, k + (n || 1)).join(" "); n = n || 1; }
+    M.splice(a, k + n - a); i = a - 1;
+  }
+  // la taille : « 2 m sur 1,80 m », « 3 m de long et 80 cm de large », « 1 m de diamètre »
+  const relie = /^(sur|par|fois|et|de|d|en)$/, mot = /^(longs?|longueur|larges?|largeur|diametre|cote|profondeur)$/;
+  for (let c = C.length - 1; c >= 0; c--) {
+    const o = C[c], at = M.indexOf("@" + c); if (at < 0) continue;
+    for (let i = at + 1; i < M.length && M[i][0] !== "@"; i++) {
+      const A = mesureA(M, i); if (!A) continue;
+      const role = (k) => { let j = k; if (/^(de|d|en|du)$/.test(M[j] || "")) j++; return mot.test(M[j] || "") ? { r: M[j], n: j + 1 - k } : { r: "", n: 0 }; };
+      let j = i + A.n; const ra = role(j); j += ra.n; let s = j; while (relie.test(M[s] || "")) s++;
+      const B = (s > j || ra.n) && mesureA(M, s), lie = B && (/^(sur|par|fois)$/.test(M[j] || "") || (!B.nu && !A.nu)) && !legumeA(M, s + B.n);
+      if (A.nu && !lie) { i += A.n - 1; continue; }
+      if (GRAMMES[M[i + A.n]]) { i += A.n - 1; continue; }
+      let fin = j;
+      if (lie) { fin = s + B.n; const rb = role(fin); fin += rb.n; [o.l, o.w] = /^larg/.test(ra.r) || /^long/.test(rb.r) ? [B.cm, A.cm] : [A.cm, B.cm]; }
+      else if (/^larg/.test(ra.r)) o.w = A.cm; else if (/^(diam|cote)/.test(ra.r) || o.rond || /^carre/.test(M[at + 1] || "")) { o.l = o.w = A.cm; if (/^diam/.test(ra.r)) o.rond = true; } else o.l = A.cm;
+      let a = i; while (/^(de|d|fait|qui|mesure|mesurant|elle|il|faisant|environ|a|avec|dimensions?|taille)$/.test(M[a - 1] || "") && a - 1 > at) a--;
+      M.splice(a, fin - a); break;
+    }
+    if (/^(ronde?|carree?|rectangulaire)$/.test(M[at + 1] || "")) { if (/^rond/.test(M[at + 1])) o.rond = true; M.splice(at + 1, 1); }
+    if (M[at + 1] === "sous" && M[at + 2] === "serre") { o.serre = true; M.splice(at + 1, 2); }
+  }
+  return C.map((o) => { const { copie, ...x } = o; return copie === undefined ? x : { ...C[copie] }; });
 }
 const isoVoix = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 function dateA(M, i, jour) {
@@ -57,6 +152,8 @@ function dateA(M, i, jour) {
     const q = nombreA(M, i + 3), u = q && M[i + 3 + q.n];
     if (q && /^(jour|semaine)s?$/.test(u || "")) return { d: il(q.v * (u[0] === "s" ? 7 : 1)), n: 4 + q.n };
   }
+  if (m === "la" && M[i + 1] === "semaine" && M[i + 2] === "derniere") return { d: il(7), n: 3 };
+  if (m === "la" && M[i + 1] === "veille") return { d: il(1), n: 2 };
   if (JOURS_VOIX.includes(m)) return { d: il(((jour.getDay() - JOURS_VOIX.indexOf(m) + 6) % 7) + 1), n: 1 };
   const k = m === "le" ? 1 : 0, q = M[i + k] === "premier" ? { v: 1, n: 1 } : nombreA(M, i + k);
   if (q) {
@@ -65,25 +162,92 @@ function dateA(M, i, jour) {
   }
   return null;
 }
-/* → { actions: [{ quoi: rec|pla|sem, id, g?, n?, rangs?, planche?, serre?, plus?, d }], inconnus: [mots], refus? }
+// Un poids à partir de i : « 50 g », « 2 kilos et demi », « trois quarts de kilo », « une demi-livre » → { g, n mots }. fin(p) dit si la phrase continue sur un légume.
+function poidsA(M, i, fin = () => false) {
+  let k = i; if (/^une?$/.test(M[k]) && /^(demie?|quart|bon|petit|gros)$/.test(M[k + 1] || "")) k++;
+  if (/^(bon|petit|gros)$/.test(M[k]) && GRAMMES[M[k + 1]]) return { g: GRAMMES[M[k + 1]], n: k + 2 - i };
+  if (/^demie?$/.test(M[k]) && GRAMMES[M[k + 1]]) return { g: GRAMMES[M[k + 1]] / 2, n: k + 2 - i };
+  const quarts = /^quarts?$/.test(M[k]) ? { v: 1, n: 0 } : nombreA(M, k);
+  if (quarts && /^quarts?$/.test(M[k + quarts.n] || "")) { let j = k + quarts.n + 1; if (["de", "d"].includes(M[j])) j++; if (GRAMMES[M[j]]) return { g: (quarts.v * GRAMMES[M[j]]) / 4, n: j + 1 - i }; }
+  const N = nombreA(M, i); if (!N) return null;
+  let j = i + N.n, demi = 0;
+  if (/^demie?$/.test(M[j]) && GRAMMES[M[j + 1]] && N.v === 1) return { g: GRAMMES[M[j + 1]] / 2, n: j + 2 - i };
+  const u = GRAMMES[M[j]]; if (!u) return null;
+  j++; let g = N.v * u;
+  if (M[j] === "et" && /^demie?$/.test(M[j + 1] || "")) { g += u / 2; j += 2; }
+  else if (/^(et|un)$/.test(M[j]) && M[j + 1] === "quart") { g += u / 4; j += 2; }
+  else if (u === 1000) { // « 2 kilos 500 », « 1 kg 5 »
+    const et = M[j] === "et" ? 1 : 0, s = nombreA(M, j + et), p = s && j + et + s.n;
+    if (s && s.v < 1000 && !/^(fois|kg|kilos?)$/.test(M[p] || "") && (/^(g|gr|grammes?)$/.test(M[p] || "") || (!et && !fin(p)) || ((s.v >= 100 || s.v < 10) && ["de", "d"].includes(M[p])))) { g += s.v < 10 && !/^g/.test(M[p] || "") ? s.v * 100 : s.v; j = p + (/^(g|gr|grammes?)$/.test(M[p] || "") ? 1 : 0); }
+  }
+  return { g: Math.round(g), n: j - i };
+}
+// Le geste dit à la position i : rec, pla, sem, ou « autre » (arroser, tailler… : pas suivi ici).
+const AUX = new Set("ai a as avons avez ont et puis je on de d nous il elle ete est sont suis ensuite".split(" "));
+function gesteA(M, i, quoi, q) {
+  const m = M[i], aux = AUX.has(M[i - 1]) || i === 0 || /^(tout|bien|deja|encore|aussi|enfin|aujourdhui|hui|matin|midi|soir|hier)$/.test(M[i - 1]);
+  const graine = () => M.slice(i + 1, i + 6).some((x) => /^(graines?|semences?|semis)$/.test(x));
+  if (/^(recolt|cueill|ramass|arrach|deterr|preleve|moissonn|grappill)/.test(m) || (aux && /^(coupee?s?|couper|sorti(e|s|es|r)?|sors|pris(e|es)?|prendre|prends|rentree?s?|rapportee?s?|ramenee?s?|eu(e|s|es)?|obtenue?s?|trouvee?s?|donnee?s?|produite?s?|degustee?s?)$/.test(m))) return "rec";
+  if (/^(arros|desherb|sarcl|butt|tuteur|binn?er?|binee?s?$|bech|tond|fertilis|eclairci|paille[rs]?$|paillee?s?$|paillage|bouillie|purin)/.test(m) || (aux && /^(taillee?s?|tailler|traitee?s?|traiter|pincee?s?|pincer|attachee?s?|attacher|nettoye\w*|protege\w*|amende\w*)$/.test(m))) return "autre";
+  if (/^((re|res)?seme\w*|sement|aimer?|semailles?|germer|germination)$/.test(m) || (m === "semis" && (!quoi || M[i - 1] === "des" || M[i - 1] === "un"))) return "sem";
+  if (/^(plantee?s?|plante[rsz]?)$/.test(m) && !(quoi && /^plantes?$/.test(m) && q)) return graine() ? "sem" : "pla";
+  if (/^(replant|repiqu|transplant|plantations?$|install|enterre)/.test(m) || (aux && /^(mis(e|es)?|mets|mettre|placee?s?|placer|posee?s?|poser|piquee?s?|piquer|enfoncee?s?)$/.test(m))) return graine() || (M[i + 1] === "a" && /^germ/.test(M[i + 2] || "")) ? "sem" : "pla";
+  return null;
+}
+/* → { actions: [{ quoi: rec|pla|sem, id, g?, n?, rangs?, planche?, serre?, plus?, d }], inconnus: [mots], autres: [gestes non suivis], creees: [nouvelles planches], refus? }
+   calc : le calcul en clair (« 3 × 50 g »), u : contenant
    planches : [{ id, nom }] */
-function comprendre(texte, planches = [], jour = new Date()) {
-  const M = mots(texte), actions = [], inconnus = [];
-  if (/\b(n (ai|avons|a) (pas|rien|plus)|pas (encore )?(recolt|plant|sem|cueill))/.test(M.join(" "))) return { actions, inconnus, refus: "Dites seulement ce qui est fait : la phrase dit « pas »." };
-  if (/\b(je (vais|dois|voudrais|veux)|il faut|demain|faudra)\b/.test(M.join(" "))) return { actions, inconnus, refus: "Dites plutôt ce qui est déjà fait, par exemple « j'ai planté 4 tomates »." };
+function comprendre(texte, planches = [], jour = new Date(), objets = []) {
+  const M = mots(texte), actions = [], inconnus = [], autres = [];
   const valeur = (m) => { const q = nombreA([m], 0); return q ? String(q.v) : singulier(m); };
+  const creees = creationsA(M, [...planches.map((p) => ({ id: p.id, noms: [mots(p.nom).map(valeur)] })), ...objets.map((o) => ({ id: o.id, noms: o.noms.map((x) => mots(x).map(valeur)) }))].map((p) => ({ ...p, noms: p.noms.filter((n) => n.length) })), valeur);
+  const phrase = M.join(" "), geste = M.some((m) => /^(recolt|plante|seme|cueill|ramass|repiqu)/.test(m));
+  if (/\b(n (ai|avons|a|est|sont) (pas|rien|plus|jamais)|(pas|rien|jamais) (encore |pu |eu le temps )?(recolt|plant|sem|cueill|ramass|arrach|repiqu|mis\b))/.test(phrase) && !/\bpas mal\b/.test(phrase)) return { actions, inconnus, creees: [], refus: "Dites seulement ce qui est fait : la phrase dit « pas »." };
+  if ((geste || !creees.length) && /\b(je (vais|dois|voudrais|veux)|faut|demain|faudra|faudrait|j aimerais|je compte|je pense|reste a|(plante|seme|recolte|cueille|ramasse|repique|arrache)(rai|rons|ra))\b/.test(phrase)) return { actions, inconnus, creees: [], refus: "Dites plutôt ce qui est déjà fait, par exemple « j'ai planté 4 tomates »." };
   const P = planches.map((p) => ({ p, n: mots(p.nom).map(valeur) })).filter((x) => x.n.length).sort((a, b) => b.n.length - a.n.length);
-  let quoi = null, lieu = null, date = isoVoix(jour), q = null, dLieu = 0, dDate = 0, dVerbe = 0, plus = false;
+  let quoi = null, lieu = null, date = isoVoix(jour), q = null, dLieu = 0, dDate = 0, dVerbe = 0, plus = false, corrige = false;
   const lieuA = (i) => {
+    if (M[i][0] === "@") return { planche: M[i], n: 1 };
     for (const { p, n } of P) if (n.every((x, j) => M[i + j] !== undefined && valeur(M[i + j]) === x)) return { planche: p.id, n: n.length };
+    // « dans la 2 » : la planche 2
+    if (/^(la|le)$/.test(M[i]) && /^(dans|sur)$/.test(M[i - 1] || "")) { const x = nombreA(M, i + 1), k = x && i + 1 + x.n; if (x && !GRAMMES[M[k]] && !legumeA(M, k) && !LIENS.has(M[k])) { const y = P.find((z) => z.n.length === 2 && z.n[0] === "planche" && z.n[1] === String(x.v)); if (y) return { planche: y.p.id, n: 1 + x.n }; } }
     if (M[i] === "serre" && M[i - 1] !== "la" && M[i - 1] !== "sous" && M[i - 1] !== "en") return null;
     return M[i] === "serre" ? { serre: true, n: 1 } : null;
   };
   // La quantité annonce-t-elle le légume suivant (« 2 kilos de tomates ») ou complète-t-elle le précédent (« tomates, 2 kilos ») ?
-  const ensuite = (i) => { while (LIENS.has(M[i]) && !legumeA(M, i)) i++; return !!legumeA(M, i) || M[i - 1] === "de" || M[i - 1] === "d"; };
+  const ensuite = (i) => { while (LIENS.has(M[i]) && !legumeA(M, i)) i++; return !!legumeA(M, i) || !!varSeuleA(M, i) || M[i - 1] === "de" || M[i - 1] === "d"; };
+  const suite = (i) => { while (LIENS.has(M[i]) && !legumeA(M, i) && !varSeuleA(M, i)) i++; return !!legumeA(M, i) || !!varSeuleA(M, i); };
   const quantite = (o, i, debut) => {
+    const avant = actions[actions.length - 1];
+    if (corrige) { corrige = false; if (q) { q = o; return; } if (avant && !suite(i)) { if (o.g) { delete avant.calc; avant.quoi ||= "rec"; } if (o.n && avant.g && !avant.calc) delete avant.g; Object.assign(avant, o); return; } }
+    if (o.g && /^(et|plus)$/.test(M[debut - 1] || "")) { // « 1 kilo plus 500 g de tomates », « 2 kilos de tomates et 300 g »
+      if (q?.g) { q = { g: q.g + o.g, calc: `${q.calc || qTxt(q)} + ${o.calc || qTxt(o)}` }; return; }
+      if (avant?.g && !suite(i) && dDate === actions.length) { const { calc, n, u, ...b } = avant; actions.push({ ...b, ...o, d: isoVoix(jour) }); return; } // « 500 g hier et 300 g aujourd'hui »
+      if (avant?.g && !suite(i)) { avant.calc = `${avant.calc || qTxt(avant)} + ${o.calc || qTxt(o)}`; avant.g += o.g; return; }
+    }
     const der = actions[actions.length - 1], colle = o.g && der?.fin === debut && !["de", "d"].includes(M[i]); // « tomates 2 kg courgettes 1 kg »
     if ((colle || !ensuite(i)) && der && (actions.length > dVerbe || colle) && !der.g && (o.g ? der.quoi === "rec" || !der.quoi : !der.n && !der.rangs)) Object.assign(der, o, o.g ? { quoi: "rec" } : {}); else q = o;
+  };
+  // Un poids vient d'être lu entre i et j. « 3 courgettes de 50 g », « à 50 g pièce » : par pièce ; « 3 courgettes, 500 g », « pour 500 g », « en tout » : pour l'ensemble.
+  const peser = (g, i, j) => {
+    const der = actions[actions.length - 1]; let k = j, chacun = false, total = false, a = i - 1;
+    while (/^(la|l|en|a|au|de|par|environ|peu|pres)$/.test(M[k] || "") && k < j + 3) k++;
+    if (/^(chacune?s?|chaque|pieces?|unite|moyenne|une)$/.test(M[k] || "") && !(M[k] === "une" && M[k - 1] !== "l")) chacun = true;
+    else if (/^(total|tout|ensemble)$/.test(M[k] || "")) total = true;
+    const fin = chacun || total ? k + 1 : j;
+    while (/^(environ|presque|peu|pres|bien|moins|plus|a)$/.test(M[a] || "") && a > i - 4) a--;
+    const de = /^(de|d|a)$/.test(M[i - 1] || "") || (a !== i - 1 && /^(de|d)$/.test(M[a] || "")) || /^chacune?s?$/.test(M[a] || "") || (/^(fait|font|faisait|pese|pesent|pesait)$/.test(M[a] || "") && /^chacune?s?$/.test(M[a - 1] || ""));
+    if (!suite(fin)) {
+      const nus = actions.slice(dVerbe).filter((x) => !x.g && x.quoi !== "pla" && x.quoi !== "sem");
+      if (chacun && nus.length > 1 && !nus.some((x) => x.n)) { for (const x of nus) { x.g = g; x.quoi = "rec"; } return fin; }
+      if (total && nus.length > 1) return fin; // un poids pour plusieurs légumes : on demande le détail
+      if (der?.n && !der.g && (de || chacun) && (der.quoi === "pla" || der.quoi === "sem")) return fin; // calibre des plants : sans intérêt
+      if (der?.n && !der.g && !total && (chacun || (de && !(der.n > 1 && !der.u && PIECE[der.id] && g > PIECE[der.id] * 8)))) {
+        if (der.n > 1) der.calc = `${der.n} × ${qTxt({ g })}`;
+        der.g = der.n * g; der.quoi = "rec"; return fin;
+      }
+    }
+    quantite({ g }, fin, i); return fin;
   };
   for (let i = 0; i < M.length;) {
     const m = M[i];
@@ -92,53 +256,100 @@ function comprendre(texte, planches = [], jour = new Date()) {
     const L = lieuA(i);
     if (L) {
       const { n, ...ou } = L, avant = actions.slice(dLieu);
-      if (avant.length) { for (const a of avant) if (a.quoi !== "rec") Object.assign(a, ou); lieu = null; } else lieu = ou;
+      if (avant.length && (m[0] !== "@" || /^(dans|sur|sous)$/.test(M[i - 1] || ""))) { for (const a of avant) if (a.quoi !== "rec") Object.assign(a, ou); lieu = null; } else lieu = ou;
       dLieu = actions.length; i += n; continue;
     }
-    // « plant », « plants » et « semis » sont des noms quand un verbe a déjà été dit
-    const verbe = /^(recolt|cueill|ramass|arrach)/.test(m) ? "rec" : /^(plante[rsz]?|plantee?s?|repiqu\w*)$/.test(m) && !(quoi && /^plantes?$/.test(m) && q) ? "pla" : /^(seme\w*|aimer?)$/.test(m) || (m === "semis" && !quoi) ? "sem" : null;
-    if (verbe) { quoi = verbe; dVerbe = actions.length; i++; continue; }
+    if (/^(non|pardon|plutot|rectification|erreur)$/.test(m)) { corrige = true; i++; continue; }
+    // « plant », « plants » et « semis » sont des noms quand un geste a déjà été dit
+    const verbe = legumeA(M, i) ? null : gesteA(M, i, quoi, q);
+    if (verbe) {
+      let k = actions.length; while (k > 0 && !actions[k - 1].quoi) k--; // « les carottes sont semées » : le geste vient après
+      const apres = k < actions.length;
+      for (const a of actions.slice(k)) { a.quoi = verbe; if (lieu && verbe !== "rec") Object.assign(a, lieu); }
+      if (verbe === "autre") autres.push(m);
+      quoi = verbe; dVerbe = apres ? k : actions.length; i++; continue;
+    }
     if (/^(treillis|grimpante?s?|palissee?s?|rames?)$/.test(m)) {
       const a = actions[actions.length - 1]; if (a && CULTURE[a.id + "-v"]) a.id += "-v"; i++; continue;
     }
     if (["encore", "autre", "autres"].includes(m) || (m === "plus" && M[i - 1] === "en")) { plus = true; if (actions.length > dVerbe && m === "plus") actions[actions.length - 1].plus = true; i++; continue; }
-    if (m === "demi" && GRAMMES[M[i + 1]]) { quantite({ g: GRAMMES[M[i + 1]] / 2 }, i + 2, i); i += 2; continue; }
-    const leg = legumeA(M, i);
+    let leg = legumeA(M, i), vari = null;
+    if (leg?.id) { vari = varieteA(M, i, leg); if (vari) leg = { id: leg.id, n: vari.n }; }
+    else if (!leg) { const d = actions[actions.length - 1], x = varSeuleA(M, i) || (d && VAR_VOIX.find((y) => y.id === d.id && y.n.length > 1 && suiteA(M, i, y.n))); if (x) { leg = { id: x.id, n: x.n.length }; vari = x; } }
     if (leg) {
       const der = actions[actions.length - 1];
       if (!leg.id) { inconnus.push((q ? qTxt(q) + " " : "") + M.slice(i, i + leg.n).join(" ")); q = null; }
-      else if (!q && der && der.id === leg.id && der.fin === i) der.fin = i + leg.n; // « courge butternut » dit en deux noms
-      else { actions.push({ quoi: q?.g ? (quoi && quoi !== "rec" ? quoi : "rec") : quoi, id: leg.id, ...(q || {}), ...(quoi !== "rec" && lieu ? lieu : {}), ...(plus ? { plus: true } : {}), d: date, fin: i + leg.n }); q = null; plus = false; }
+      else if (!q && der && der.id === leg.id && der.fin === i) { der.fin = i + leg.n; if (vari) der.v = vari.v; } // « courge butternut » dit en deux noms
+      else if (vari && der && der.id === leg.id && der.quoi === quoi && !der.v && !der.n && !der.g && !der.rangs) { Object.assign(der, { v: vari.v, ...(q || {}), fin: i + leg.n }); q = null; } // « mes tomates : 3 noires de Crimée »
+      else if (quoi === "autre") { q = null; }
+      else { const petit = leg.id === "tomate" && !vari && /^cerises?$/.test(M[i + leg.n - 1]); actions.push({ ...(petit ? { petit: true } : {}), quoi: q?.g ? (quoi && quoi !== "rec" ? quoi : "rec") : quoi, id: leg.id, ...(vari ? { v: vari.v } : {}), ...(q || {}), ...(quoi !== "rec" && lieu ? lieu : {}), ...(plus ? { plus: true } : {}), d: date, fin: i + leg.n }); q = null; plus = false; }
       i += leg.n; continue;
     }
-    const N = m === "un" && M[i + 1] === "peu" ? null : nombreA(M, i);
+    const der = actions[actions.length - 1];
+    // « fois 3 » après coup
+    if (m === "fois" && der?.g) { const x = nombreA(M, i + 1); if (x && !GRAMMES[M[i + 1 + x.n]]) { der.calc = `${x.v} × ${qTxt(der)}`; der.g *= x.v; i += 1 + x.n; continue; } }
+    if (/^une?$/.test(m) && (/^(semis|semence)$/.test(M[i + 1] || "") || (/^demie?$/.test(M[i + 1] || "") && /^douzaines?$/.test(M[i + 2] || "")))) { i++; continue; }
+    if (/^demie?$/.test(m) && /^douzaines?$/.test(M[i + 1] || "")) { quantite({ n: 6 }, i + 2, i); i += 2; continue; }
+    const E = mesureA(M, i); if (E && !E.nu && !GRAMMES[M[i + E.n]]) { i += E.n; continue; } // « à 1 m d'écart », « 3 mètres de carottes »
+    const W = poidsA(M, i, ensuite);
+    if (W) { i = peser(W.g, i, i + W.n); continue; }
+    const N = (m === "un" && M[i + 1] === "peu") || (/^une?$/.test(m) && /^demie?$/.test(M[i + 1] || "")) ? null : nombreA(M, i);
     if (N) {
-      let j = i + N.n, v = N.v;
-      if (M[j] === "demi" && GRAMMES[M[j + 1]]) { quantite({ g: GRAMMES[M[j + 1]] / 2 }, j + 2, i); i = j + 2; continue; }
-      const u = GRAMMES[M[j]];
-      if (u) {
-        j++; let g = v * u;
-        if (M[j] === "et" && /^demie?$/.test(M[j + 1] || "")) { g += u / 2; j += 2; }
-        else if (u === 1000) { // « 2 kilos 500 », « 1 kg 5 »
-          const s = nombreA(M, j + (M[j] === "et" ? 1 : 0)), p = s && j + (M[j] === "et" ? 1 : 0) + s.n;
-          if (s && s.v < 1000 && (["g", "gr", "gramme", "grammes"].includes(M[p]) || !ensuite(p) || (s.v >= 100 && ["de", "d"].includes(M[p])))) { g += s.v < 10 && !/^g/.test(M[p] || "") ? s.v * 100 : s.v; j = p + (/^(g|gr|grammes?)$/.test(M[p] || "") ? 1 : 0); }
-        }
-        quantite({ g: Math.round(g) }, j, i);
-      } else if (/^(rang|rangee|ligne)s?$/.test(M[j] || "")) { j++; quantite({ rangs: v }, j); }
-      else if (N.n === 1 && (m === "un" || m === "une") && !legumeA(M, j) && !LIENS.has(M[j])) { /* simple article */ }
-      else quantite({ n: Math.round(v) }, j);
+      let j = i + N.n, v = Math.round(N.v), k = j;
+      if (M[j] === "fois") { // « 3 fois 500 g »
+        const x = poidsA(M, j + 1, ensuite), y = !x && nombreA(M, j + 1);
+        if (x) { const e = j + 1 + x.n; quantite({ g: v * x.g, calc: `${v} × ${qTxt(x)}` }, e, i); i = e; continue; }
+        if (y) { j += 1 + y.n; quantite({ n: v * y.v }, j, i); i = j; continue; }
+      }
+      // « 3 courgettes de 200, 300 et 250 g »
+      if (der?.n && !der.g && /^(de|d|a)$/.test(M[i - 1] || "")) {
+        const L = [N.v]; let e = j, x; while ((x = nombreA(M, M[e] === "et" ? e + 1 : e))) { L.push(x.v); e = (M[e] === "et" ? e + 1 : e) + x.n; }
+        if (L.length > 1 && /^(g|gr|grammes?)$/.test(M[e] || "")) { der.g = L.reduce((a, b) => a + b, 0); der.calc = L.join(" + ") + " g"; der.quoi = "rec"; i = e + 1; continue; }
+      }
+      // « … et 2 de 100 g », « une de 200 g et une autre de 300 g »
+      while (/^(autres?|petite?s?|grosses?|gros|grande?s?|belles?|beaux?)$/.test(M[k] || "")) k++;
+      if (der?.n && der.quoi !== "pla" && der.quoi !== "sem" && /^(de|d|a|fait|pese)$/.test(M[k] || "")) {
+        const x = poidsA(M, k + 1, ensuite), y = !x && nombreA(M, k + 1), g = x ? x.g : y && y.v >= 20 && !legumeA(M, k + 1 + y.n) ? y.v : 0, e = k + 1 + (x || y || { n: 0 }).n;
+        if (g && !suite(e) && (!der.g || der.calc)) { const c = v > 1 ? `${v} × ${qTxt({ g })}` : qTxt({ g }); der.calc = der.g ? `${der.calc} + ${c}` : c; der.g = (der.g || 0) + v * g; der.quoi = "rec"; i = e; continue; }
+      }
+      if (/^(rang|rangee|ligne)s?$/.test(M[j] || "")) { // « 2 rangs de 10 laitues »
+        const x = /^(de|d)$/.test(M[j + 1] || "") && !poidsA(M, j + 2) && nombreA(M, j + 2);
+        if (x) { j += 2 + x.n; quantite({ n: v * x.v }, j, i); } else { j++; quantite({ rangs: v }, j, i); }
+        i = j; continue;
+      }
+      k = j; while (LIENS.has(M[k]) && !/^(de|d|du|des)$/.test(M[k])) k++;
+      const u = M[k] && singulier(M[k]);
+      if (CONTENANTS.has(u) && !legumeA(M, k)) {
+        const de = /^(de|d|a)$/.test(M[k + 1] || ""), x = de && poidsA(M, k + 2, ensuite), y = de && !x && nombreA(M, k + 2);
+        if (x) { j = k + 2 + x.n; quantite({ g: v * x.g, ...(v > 1 ? { calc: `${v} × ${qTxt(x)}` } : {}) }, j, i); }
+        else if (y) { j = k + 2 + y.n; quantite({ n: v * y.v }, j, i); }
+        else { j = k + 1; quantite({ n: v, u }, j, i); }
+        i = j; continue;
+      }
+      if (N.n === 1 && /^une?$/.test(m) && !legumeA(M, j) && !LIENS.has(M[j]) && !legumeA(M, j + 1)) { /* simple article */ }
+      else quantite({ n: v }, j, i);
       i = j; continue;
     }
-    if (!VIDES.has(m) && m.length > 2 && !/^(vert|rouge|kilo|gramme)/.test(m)) { inconnus.push((q ? qTxt(q) + " " : "") + m); q = null; }
+    // Un mot inconnu n'est signalé que là où l'on attend un légume ; « 3 splendides courgettes » : simple adjectif.
+    const objet = q || i === 0 || LIENS.has(M[i - 1]) || /^(et|une?|mes|mon|ma|nos|quelques|autres?)$/.test(M[i - 1]) || gesteA(M, i - 1);
+    if (q && !/^(de|d)$/.test(M[i - 1]) && legumeA(M, i + 1)) { i++; continue; }
+    if (!VIDES.has(m) && m.length > 2 && objet && quoi !== "autre" && !CONTENANTS.has(singulier(m)) && !/^(vert|rouge|kilo|gramme)|ment$/.test(m)) { inconnus.push((q ? qTxt(q) + " " : "") + m); q = null; }
     i++;
   }
-  for (const a of actions) { delete a.fin; if (a.quoi === "rec" || !a.quoi) { a.id = CULTURE[a.id].idb; } if (a.quoi === "rec") { delete a.planche; delete a.serre; } }
-  return { actions, inconnus };
+  for (const a of actions) {
+    delete a.fin;
+    if (!a.quoi && !a.g && a.planche?.[0] === "@") a.quoi = "pla"; // « une nouvelle planche avec 4 tomates »
+    if ((a.quoi === "pla" || a.quoi === "sem") && a.u && !/^(godet|pot|motte|gousse|plaque)$/.test(a.u)) delete a.n; // « semé un sachet de radis »
+    if (a.quoi === "pla" || a.quoi === "sem") delete a.u;
+    if (a.quoi === "rec" || !a.quoi) { a.id = CULTURE[a.id].idb; } if (a.quoi === "rec") { delete a.planche; delete a.serre; } }
+  return { actions: actions.filter((a) => a.quoi !== "autre"), inconnus, autres, creees };
 }
-const qTxt = (q) => (q.g ? (q.g >= 1000 ? q.g / 1000 + " kg" : q.g + " g") : String(q.n || q.rangs));
+const qTxt = (q) => (q.g ? (q.g >= 1000 ? String(q.g / 1000).replace(".", ",") + " kg" : q.g + " g") : String(q.n || q.rangs));
+// Poids proposé quand seules des pièces ou des bottes sont dites ; rien si la variété peut tout changer.
+const estimer = (a) => (a.v || !a.n ? 0 : a.petit ? 12 : a.u === "botte" ? BOTTE[a.id] || 0 : a.u ? 0 : PIECE[a.id] || 0);
 
 /* Branché par app.js, qui prête ses fonctions (comme creerJardin). */
-function creerVoix({ etat, $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg }) {
+function creerVoix({ etat, $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg, nomBas, plants, casesDe, nouvellePlanche, reperes, poserPres, montrerPlanche }) {
 /* ---------- Placer sur une planche ---------- */
 // Cherche la place de n plants (ou de rangs entiers) ; renvoie les cases à remplir et ce qui tient.
 function placerVoix(p, id, { n, rangs }) {
@@ -155,25 +366,41 @@ function placerVoix(p, id, { n, rangs }) {
     return { neuves, mis, voulu: rangs, plants: nbPlants(cu, blocs * l * k) * (cu.place ? blocs : 1) };
   }
   const par = nbPlants(cu, w * h);
-  // aligné sur la largeur d'un plant d'abord, puis n'importe où
-  for (const pas of [[h, w], [1, 1]]) for (let r = 0; r + h <= p.rows && mis < n; r += pas[0]) for (let c = 0; c + w <= p.cols && mis < n; c += pas[1]) if (libre(r, c, w, h)) { met(r, c, w, h); mis += par; }
+  // par blocs sur toute la largeur de la planche, pour laisser le reste libre ; aligné d'abord, puis n'importe où
+  for (const pas of [[h, w], [1, 1]]) for (let c = 0; c + w <= p.cols && mis < n; c += pas[1]) for (let r = 0; r + h <= p.rows && mis < n; r += pas[0]) if (libre(r, c, w, h)) { met(r, c, w, h); mis += par; }
   return { neuves, mis: Math.min(mis, n), voulu: n, plants: mis };
 }
 
 /* ---------- La fenêtre ---------- */
-let dits = [], ditTexte = null, ditInconnus = [], ditRefus = "";
+// Les planches dites mais pas encore validées : { p: planche, l, w: tailles dites, pres, cote, perdu }
+let neuves = [];
+const toutes = () => [...etat().planches, ...neuves.map((x) => x.p)];
+const carreaux = (cm, max) => Math.max(1, Math.min(max, Math.round(cm / 25)));
+const metres = (c) => String(c / 4).replace(".", ",");
+let dits = [], ditTexte = null, ditInconnus = [], ditAutres = [], ditRefus = "";
 const VERBES = { rec: "Récolté", pla: "Planté", sem: "Semé" };
-const auPlanVoix = (id) => etat().planches.filter((p) => casesValides(p).some(([, x]) => base(x) === base(id)));
+// Avec une variété, on ne reconnaît sur le plan que la même, ou des plants dont la variété n'est pas précisée.
+const auPlanVoix = (id) => toutes().filter((p) => casesValides(p).some(([, x]) => base(x) === base(id) && (!CULTURE[id].variete || !CULTURE[x].variete || CULTURE[x].variete === CULTURE[id].variete)));
 function lireVoix() {
   const t = $("#ditTexte").value;
   if (t === ditTexte) return;
   ditTexte = t;
   const z = $("#ditTexte"); z.style.height = "auto"; if (z.scrollHeight) z.style.height = Math.min(150, z.scrollHeight + 4) + "px"; // toute la phrase visible
-  const R = comprendre(t, etat().planches);
-  ditInconnus = [...new Set(R.inconnus)]; ditRefus = R.refus || "";
+  const R = comprendre(t, etat().planches, new Date(), reperes());
+  ditInconnus = [...new Set(R.inconnus)]; ditRefus = R.refus || ""; ditAutres = [...new Set(R.autres || [])];
+  neuves = R.creees.map((o) => {
+    const p = nouvellePlanche(o.rond), k = [...etat().planches].filter((x) => !x.rond === !p.rond).length;
+    if (o.l || o.w) { p.cols = carreaux(o.l || Math.max(o.w, p.cols * 25), p.rond ? 40 : 120); p.rows = p.rond ? p.cols : carreaux(o.w || p.rows * 25, 40); }
+    if (o.serre) p.serre = true;
+    return { ...o, p, k };
+  });
+  for (const rond of [true, false]) neuves.filter((x) => !!x.p.rond === rond).forEach((x, i) => { x.p.nom = (rond ? "Bac " : "Planche ") + (x.k + 1 + i); });
   dits = R.actions.map((a) => {
-    if (a.quoi === "rec" || !a.quoi) return { ...a, k: uid() };
-    const deja = auPlanVoix(a.id), ici = a.serre ? etat().planches.filter((p) => p.serre) : etat().planches;
+    if (a.planche?.[0] === "@") a.planche = neuves[+a.planche.slice(1)].p.id;
+    if (a.v) { a.id = avecVariete(a.id, a.v); connue(a.id); }
+    a.dit = a.n;
+    if (a.quoi === "rec" || !a.quoi) { const e = a.g ? 0 : estimer(a); if (e) a.est = `${a.n > 1 ? a.n + " × " : ""}${qTxt({ g: e })}`; if (e) { a.eg = a.n * e; if (a.quoi) a.g = a.eg; } return { ...a, k: uid(), unite: (a.g || 1000) < 1000 ? 1 : 1000 }; }
+    const deja = auPlanVoix(a.id), ici = a.serre ? toutes().filter((p) => p.serre) : toutes();
     // déjà prévu sur le plan : on coche, on ne plante pas en double (sauf « encore », « autres »)
     let ou = a.planche || "";
     if (!a.plus && (a.planche ? deja.some((p) => p.id === a.planche) : deja.length)) ou = "deja";
@@ -186,7 +413,7 @@ function lireVoix() {
 function simulerVoix() {
   const etats = {};
   for (const a of dits) if (a.quoi && a.quoi !== "rec" && a.ou && a.ou !== "deja") {
-    const p = etat().planches.find((x) => x.id === a.ou), v = etats[a.ou] || { ...p, cases: { ...p.cases } };
+    const p = toutes().find((x) => x.id === a.ou), v = etats[a.ou] || { ...p, cases: { ...p.cases } };
     a.place = placerVoix(v, a.id, a); etats[a.ou] = { ...v, cases: { ...v.cases, ...a.place.neuves } };
   } else a.place = null;
   return etats;
@@ -194,26 +421,32 @@ function simulerVoix() {
 const pretVoix = (a) => (!a.quoi ? false : a.quoi === "rec" ? a.g > 0 : a.ou === "deja" || (a.place && a.place.mis > 0));
 function rendreVoix() {
   simulerVoix();
-  $("#ditListe").innerHTML = dits.map((a) => {
-    const c = CULTURE[a.id], tete = `<div class="dit-tete"><span class="mini">${ico(c)}</span><b>${esc(c.nom.split(" (")[0])}</b><span class="dit-quoi">${a.quoi ? VERBES[a.quoi] : ""}${a.quoi ? (a.d === isoJour() ? "<i> aujourd'hui</i>" : " le " + jourTxt(a.d)) : ""}</span><button type="button" class="suppr-r" data-non="1" aria-label="Retirer ${esc(c.nom)}">✕</button></div>`;
+  $("#ditListe").innerHTML = neuves.map((x) => {
+    const { p } = x, dit = (cm, c) => cm && Math.abs(cm - c * 25) > 1;
+    return `<div class="dit" data-n="${p.id}"><div class="dit-tete"><b>${esc(p.nom)}<small>${p.rond ? "nouveau bac rond" : "nouvelle planche"}${p.serre ? ", sous serre" : ""}</small></b><span class="dit-quoi"></span><button type="button" class="suppr-r" data-non="1" aria-label="Ne pas créer">✕</button></div>
+      <div class="dit-champ dit-taille"><input type="text" inputmode="decimal" data-t="cols" value="${metres(p.cols)}" aria-label="${p.rond ? "Diamètre" : "Longueur"} en mètres">${p.rond ? "" : `<span>×</span><input type="text" inputmode="decimal" data-t="rows" value="${metres(p.rows)}" aria-label="Largeur en mètres">`}<em>m</em></div>
+      ${etat().terrain ? `<label class="dit-champ"><span class="ou">Où ?</span><select data-t="pres" aria-label="Où ?"><option value="">Au milieu</option>${reperes().map((o) => `<option value="${o.id}" ${o.id === x.pres ? "selected" : ""}>Près de : ${esc(o.nom)}</option>`).join("")}</select></label>` : ""}
+      ${x.perdu ? `<p class="alerte">« ${esc(x.perdu)} » n'est pas sur votre plan.</p>` : ""}<p class="note">${dit(x.l, p.cols) || dit(x.w, p.rows) ? "Arrondi : le plan avance par carrés de 25 cm. " : ""}${etat().terrain ? "Vous pourrez la glisser avec le doigt." : ""}</p></div>`;
+  }).join("") + dits.map((a) => {
+    const c = CULTURE[a.id], tete = `<div class="dit-tete"><span class="mini">${ico(c)}</span><b>${esc(c.court || c.nom.split(" (")[0])}${c.variete ? `<small>${esc(c.variete)}</small>` : ""}</b><span class="dit-quoi">${a.quoi ? VERBES[a.quoi] : ""}${a.quoi ? (a.d === isoJour() ? "<i> aujourd'hui</i>" : " le " + jourTxt(a.d)) : ""}</span><button type="button" class="suppr-r" data-non="1" aria-label="Retirer ${esc(c.nom)}">✕</button></div>`;
     let corps;
     if (!a.quoi) corps = `<p>Qu'avez-vous fait ?</p><div class="actions">${Object.entries(VERBES).map(([k, t]) => `<button type="button" class="btn" data-quoi="${k}">${t}</button>`).join("")}</div>`;
-    else if (a.quoi === "rec") corps = `<label class="dit-champ"><span>${a.g ? "Poids" : a.n ? `${a.n} pièce${a.n > 1 ? "s" : ""}, poids` : "Quel poids ?"}</span><input type="number" inputmode="decimal" min="0" step="any" data-v="g" value="${a.g ? a.g / 1000 : ""}" placeholder="0" aria-label="Poids en kilos"><em>kg</em></label>`;
+    else if (a.quoi === "rec") corps = `<label class="dit-champ"><span>${a.g ? "Poids" : a.n ? `${a.n} ${(a.u || "pièce") + (a.n > 1 ? (/eau$/.test(a.u || "") ? "x" : "s") : "")}, poids` : "Quel poids ?"}</span><input type="number" inputmode="decimal" min="0" step="any" data-v="g" value="${a.g ? a.g / a.unite : ""}" placeholder="0" aria-label="Poids en ${a.unite === 1 ? "grammes" : "kilos"}"><em>${a.unite === 1 ? "g" : "kg"}</em></label>${a.calc ? `<p class="note calc">${a.calc} = ${qTxt(a)}</p>` : a.est && a.g ? `<p class="note calc">Estimé, ${a.est} environ. Corrigez si vous avez pesé.</p>` : ""}`;
     else {
       const deja = auPlanVoix(a.id), x = a.place;
-      corps = `<label class="dit-champ"><span class="ou">Où ?</span><select data-v="ou" aria-label="Où ?">${deja.length ? `<option value="deja" ${a.ou === "deja" ? "selected" : ""}>Déjà au plan : cocher</option>` : ""}${a.ou ? "" : '<option value="" selected>Choisir une planche</option>'}${etat().planches.map((p) => `<option value="${p.id}" ${p.id === a.ou ? "selected" : ""}>Ajouter dans ${esc(p.nom)}</option>`).join("")}</select></label>` +
+      corps = `<label class="dit-champ"><span class="ou">Où ?</span><select data-v="ou" aria-label="Où ?">${deja.length ? `<option value="deja" ${a.ou === "deja" ? "selected" : ""}>Déjà au plan : cocher</option>` : ""}${a.ou ? "" : '<option value="" selected>Choisir une planche</option>'}${toutes().map((p) => `<option value="${p.id}" ${p.id === a.ou ? "selected" : ""}>Ajouter dans ${esc(p.nom)}</option>`).join("")}</select></label>` +
         (a.ou && a.ou !== "deja" ? (a.rangs ? "" : `<label class="dit-champ"><span>Nombre de plants</span><input type="number" inputmode="numeric" min="1" max="999" data-v="n" value="${a.n}" aria-label="Nombre de plants"></label>`) +
           `<p ${x.mis >= x.voulu && !a.rangs && x.plants <= a.n ? "hidden" : ""} class="${x.mis < x.voulu ? "alerte" : "note"}">${!x.mis ? "Pas de place dans cette planche." : x.mis < x.voulu ? `Il n'y a de la place que pour ${x.mis}${a.rangs ? " rang" + (x.mis > 1 ? "s" : "") : ""}.` : a.rangs ? `${a.rangs} rang${a.rangs > 1 ? "s" : ""}, environ ${x.plants} plants.` : x.plants > a.n ? `La place sera remplie : environ ${x.plants} plants.` : ""}</p>` : "");
     }
     return `<div class="dit ${pretVoix(a) ? "" : "attend"}" data-k="${a.k}">${tete}${corps}</div>`;
-  }).join("") + (ditRefus ? `<p class="alerte">${ditRefus}</p>` : "") + (ditInconnus.length ? `<p class="alerte">Pas compris, donc pas ajouté : ${ditInconnus.map((x) => `« ${esc(x)} »`).join(", ")}.</p>` : "") +
-    (!dits.length && !ditRefus && !ditInconnus.length && ditTexte.trim().length > 8 ? '<p class="note">Je n\'ai pas encore reconnu de légume.</p>' : "");
+  }).join("") + (ditRefus ? `<p class="alerte">${ditRefus}</p>` : "") + (ditAutres.length ? `<p class="alerte">Arroser, tailler, pailler… ne se comptent pas ici : écrivez-le plutôt dans « Mes notes ».</p>` : "") + (ditInconnus.length ? `<p class="alerte">Pas compris, donc pas ajouté : ${ditInconnus.map((x) => `« ${esc(x)} »`).join(", ")}.</p>` : "") +
+    (!dits.length && !neuves.length && !ditRefus && !ditAutres.length && !ditInconnus.length && ditTexte.trim().length > 8 ? '<p class="note">Je n\'ai pas encore reconnu de légume.</p>' : "");
   $("#ditExemples").hidden = !!ditTexte.trim();
   majValider();
 }
-function majValider() { const b = $("#ditOk"); b.disabled = !dits.length || !dits.every(pretVoix); b.textContent = dits.length > 1 ? `Valider les ${dits.length}` : "Valider"; }
+function majValider() { const b = $("#ditOk"); const n = dits.length + neuves.length; b.disabled = !n || !dits.every(pretVoix); b.textContent = n > 1 ? `Valider les ${n}` : "Valider"; }
 $("#btnDire").onclick = () => {
-  $("#ditTexte").value = ""; ditTexte = null; lireVoix(); ouvrirDlg("#ditDlg");
+  $("#ditTexte").value = ""; ditTexte = null; neuves = []; lireVoix(); ouvrirDlg("#ditDlg");
   $("#ditTexte").focus(); // le clavier, et donc son micro, s'ouvre tout de suite
 };
 $("#ditTexte").addEventListener("input", lireVoix);
@@ -221,39 +454,66 @@ $("#ditEffacer").onclick = () => { $("#ditTexte").value = ""; lireVoix(); $("#di
 $("#ditFermer").onclick = () => $("#ditDlg").close();
 $("#ditDlg form").addEventListener("submit", (e) => e.preventDefault());
 $("#ditListe").addEventListener("click", (e) => {
+  const n = e.target.closest("[data-n]");
+  if (n) { // ne pas créer cette planche : ce qui devait y aller attend une autre place
+    if (e.target.closest("button")) { neuves = neuves.filter((x) => x.p.id !== n.dataset.n); for (const a of dits) if (a.ou === n.dataset.n) a.ou = ""; rendreVoix(); }
+    return;
+  }
   const b = e.target.closest("button"), a = b && dits.find((x) => x.k === b.closest(".dit").dataset.k);
   if (!a) return;
   if (b.dataset.non) dits = dits.filter((x) => x !== a);
-  if (b.dataset.quoi) { a.quoi = b.dataset.quoi; if (a.quoi !== "rec") { a.ou = auPlanVoix(a.id).length ? "deja" : (etat().planches.find((p) => placerVoix(p, a.id, { n: a.n || 1 }).mis) || {}).id || ""; a.n = a.n || 1; } }
+  if (b.dataset.quoi) { a.quoi = b.dataset.quoi; if (a.quoi === "rec" && a.eg) { a.g = a.eg; a.unite = a.g < 1000 ? 1 : 1000; } if (a.quoi !== "rec") { a.ou = auPlanVoix(a.id).length ? "deja" : (toutes().find((p) => placerVoix(p, a.id, { n: a.n || 1 }).mis) || {}).id || ""; a.n = a.n || 1; } }
   rendreVoix();
 });
 $("#ditListe").addEventListener("input", (e) => {
   const a = e.target.dataset.v === "g" && dits.find((x) => x.k === e.target.closest(".dit").dataset.k);
   if (!a) return;
-  a.g = Math.min(1e6, Math.round((parseFloat(e.target.value.replace(",", ".")) || 0) * 1000)); // sans redessiner : le clavier reste ouvert
+  const v = parseFloat(e.target.value.replace(",", ".")) || 0;
+  a.g = Math.min(1e6, Math.round(v * (v < 5 ? 1000 : a.unite))); // « 0,6 » ou « 2 » : des kilos, même si la case est en grammes
+  // sans redessiner : le clavier reste ouvert
+  delete a.calc; delete a.est; e.target.closest(".dit").querySelector(".calc")?.remove();
   e.target.closest(".dit").classList.toggle("attend", !pretVoix(a)); majValider();
 });
 $("#ditListe").addEventListener("change", (e) => {
+  const n = e.target.closest("[data-n]"), x = n && neuves.find((y) => y.p.id === n.dataset.n), t = e.target.dataset.t;
+  if (x) {
+    if (t === "pres") { x.pres = e.target.value; x.cote = ""; x.perdu = ""; }
+    else { const v = parseFloat(e.target.value.replace(",", ".")); if (v > 0) { x.p[t] = carreaux(v * 100, t === "rows" || x.p.rond ? 40 : 120); if (x.p.rond) x.p.rows = x.p.cols; } x.l = x.w = 0; }
+    return rendreVoix();
+  }
   const v = e.target.dataset.v, a = dits.find((x) => x.k === e.target.closest(".dit").dataset.k);
-  if (!a || v === "g") return;
+  if (!a) return;
+  if (v === "g") { // montre ce qui sera noté, sans redessiner (« Valider » garde sa place sous le doigt)
+    if (a.g > 0) { a.unite = a.g < 1000 ? 1 : 1000; e.target.value = a.g / a.unite; e.target.nextElementSibling.textContent = a.unite === 1 ? "g" : "kg"; }
+    return;
+  }
   if (v === "ou") a.ou = e.target.value;
   if (v === "n") a.n = Math.max(1, Math.min(999, Math.round(+e.target.value) || 1));
   rendreVoix();
 });
 $("#ditOk").onclick = () => {
-  if (!dits.length || !dits.every(pretVoix)) return;
+  if (!(dits.length + neuves.length) || !dits.every(pretVoix)) return;
   memo();
-  const etats = simulerVoix(), fait = [];
+  const etats = simulerVoix(), fait = [], posees = neuves;
+  neuves = [];
+  for (const x of posees) { etat().planches.push(x.p); if (etat().terrain) poserPres(x.p, x.pres, x.cote); fait.push(`${x.p.nom} créée`.replace(/^(Bac.*)e$/, "$1")); }
+
   etat().faits ||= {};
   for (const a of dits) {
-    const c = CULTURE[a.id], nom = c.nom.split(" (")[0].toLowerCase();
-    if (a.quoi === "rec") { recoltes().push({ id: uid(), c: c.idb, g: a.g, d: a.d }); fait.push(`${kgTxt(a.g)} de ${nom}`); continue; }
-    const la = a.ou === "deja" ? auPlanVoix(a.id).filter((p) => !a.planche || p.id === a.planche || !auPlanVoix(a.id).some((x) => x.id === a.planche)) : [etat().planches.find((p) => p.id === a.ou)];
+    const c = CULTURE[a.id], nom = nomBas(c);
+    if (a.quoi === "rec") { recoltes().push({ id: uid(), c: c.idb, g: a.g, d: a.d, ...(c.variete ? { v: c.variete } : {}) }); fait.push(`${kgTxt(a.g)} de ${nom}`); continue; }
+    const la = a.ou === "deja" ? auPlanVoix(a.id).filter((p) => !a.planche || p.id === a.planche || !auPlanVoix(a.id).some((x) => x.id === a.planche)) : [toutes().find((p) => p.id === a.ou)];
     for (const p of la) etat().faits[cleL({ c, serre: p.serre }) + "|" + a.quoi] = a.d;
-    fait.push(`${nom} ${a.quoi === "sem" ? "semé" : "planté"}`);
+    // déjà prévu sans variété : on précise laquelle sur les plants cochés
+    if (a.ou === "deja" && c.variete && !la.some((p) => casesValides(p).some(([, x]) => base(x) === c.idb && CULTURE[x].variete === c.variete))) {
+      let reste = a.dit || Infinity;
+      for (const p of la) for (const t of plants(p)) if (reste > 0 && base(t.id) === c.idb && !CULTURE[t.id].variete) { const id = avecVariete(t.id, c.variete); connue(id); for (const k of casesDe(t)) p.cases[k] = id; reste -= nbPlants(CULTURE[id], t.w * t.h); }
+    }
+    fait.push(`${nom} (${a.quoi === "sem" ? "semis" : "plantation"})`);
   }
-  for (const [id, v] of Object.entries(etats)) etat().planches.find((p) => p.id === id).cases = v.cases;
+  for (const [id, v] of Object.entries(etats)) toutes().find((p) => p.id === id).cases = v.cases;
   $("#ditDlg").close(); rendre();
+  if (posees.length) montrerPlanche(posees[0].p);
   info(`Noté : ${fait.join(", ")} ✔`);
 };
 }

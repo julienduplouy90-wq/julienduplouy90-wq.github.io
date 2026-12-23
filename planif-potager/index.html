@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/tomate-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="stylesheet" href="style.css?v=33">
 </head>
 <body>
   <header class="top">
@@ -58,6 +58,7 @@
       <div class="carte-jardin" id="carte">
         <canvas id="toile" tabindex="0" role="img" aria-label="Plan du jardin vu du dessus, à l'échelle"></canvas>
         <button type="button" class="outil" id="btnTerrain">Terrain</button>
+        <div class="retours"><button type="button" class="outil" id="planAnnuler" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5"/><path d="M4 10h10a5.5 5.5 0 0 1 0 11h-3"/></svg>Annuler</button><button type="button" class="outil" id="planRefaire" aria-label="Refaire ce qui vient d'être annulé" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 5 5-5 5"/><path d="M20 10H10a5.5 5.5 0 0 0 0 11h3"/></svg></button></div>
         <div class="zooms"><button type="button" class="outil" id="zoomMoins" aria-label="Voir plus large">−</button><button type="button" class="outil" id="zoomPlus" aria-label="Voir de plus près">＋</button><button type="button" class="outil" id="zoomTout" aria-label="Voir tout le jardin">⤢</button></div>
         <p class="avis-jardin" id="avisJardin" hidden></p>
         <div class="panneau" id="panneau"></div>
@@ -188,10 +189,20 @@
           <button type="button" class="btn" id="poidsZero">Remettre à 0</button>
           <button type="button" class="btn" id="poidsRetour">‹ Autre légume</button>
         </div>
+        <label class="date-r" id="varRecolteL" hidden>Variété<select id="varRecolte"></select></label>
         <label class="date-r">Récolté le<input type="date" id="dateRecolte"></label>
         <button type="button" class="btn plein gros" id="poidsNoter" disabled>Noter</button>
       </div>
       <button type="button" class="btn" id="recolteFermer">Annuler</button>
+    </form>
+  </dialog>
+
+  <dialog id="varDlg">
+    <form class="dlg" novalidate>
+      <h2 id="varTitre">Variété</h2>
+      <input type="search" class="cherche" id="varCherche" placeholder="Chercher ou écrire" aria-label="Chercher ou écrire une variété" autocomplete="off" maxlength="40" enterkeyhint="done">
+      <div id="varListe"></div>
+      <div class="actions fin collant"><button type="button" class="btn" id="varFermer">Annuler</button></div>
     </form>
   </dialog>
 
@@ -208,7 +219,7 @@
       <h2>Qu'avez-vous fait ?</h2>
       <p class="note">Touchez le micro du clavier <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-label="micro"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>, puis parlez.</p>
       <div class="dit-saisie"><textarea id="ditTexte" rows="3" aria-label="Ce que vous avez fait" autocomplete="off"></textarea><button type="button" class="suppr-r" id="ditEffacer" aria-label="Effacer le texte">✕</button></div>
-      <p class="note" id="ditExemples">Par exemple :<br>« J'ai récolté 2 kilos de tomates »<br>« J'ai planté 4 courgettes dans la planche 2 »<br>« J'ai semé les carottes »</p>
+      <p class="note" id="ditExemples">Par exemple :<br>« J'ai récolté 2 kilos de tomates »<br>« J'ai planté 4 courgettes dans la planche 2 »<br>« J'ai semé les carottes »<br>« Nouvelle planche de 2 m sur 1 m à côté de la maison »</p>
       <div id="ditListe" aria-live="polite"></div>
       <div class="actions fin collant"><button type="button" class="btn" id="ditFermer">Annuler</button><button type="button" class="btn plein" id="ditOk" disabled>Valider</button></div>
     </form>
@@ -240,10 +251,11 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=32"></script>
-  <script src="credits.js?v=32"></script>
-  <script src="jardin.js?v=32"></script>
-  <script src="voix.js?v=32"></script>
-  <script src="app.js?v=32"></script>
+  <script src="data.js?v=33"></script>
+  <script src="varietes.js?v=33"></script>
+  <script src="credits.js?v=33"></script>
+  <script src="jardin.js?v=33"></script>
+  <script src="voix.js?v=33"></script>
+  <script src="app.js?v=33"></script>
 </body>
 </html>

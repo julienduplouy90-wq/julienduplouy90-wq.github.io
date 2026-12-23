@@ -618,7 +618,7 @@ body[data-plan="jardin"] #v-plan.active { display: block; }
   body[data-vue="plan"][data-plan="jardin"] .bandeau b { font-size: 24px; }
   body[data-vue="plan"][data-plan="jardin"] main { max-width: none; padding: 14px 24px 0; }
   .panneau { left: 12px; right: auto; top: 60px; bottom: auto; width: 306px; margin: 0; border-radius: 18px; padding: 12px; box-shadow: 0 4px 16px rgba(20,40,15,.22); max-height: calc(100% - 72px); overflow-y: auto; }
-  #btnTerrain { left: 12px; top: 12px; }
+  #btnTerrain { left: 12px; top: 12px; } .retours.retours { left: 92px; top: 12px; }
   .ajouts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 2px; }
   .mesures { flex-wrap: wrap; } .mesures label { flex: 1 0 40%; flex-direction: column; align-items: stretch; gap: 2px; } .mesures em { display: none; } .mesures button { flex: 1 0 40%; }
   .aspects { flex-wrap: wrap; }
@@ -664,7 +664,7 @@ button { touch-action: manipulation; } /* deux touchers rapides sur + ou − : p
   .panneau .mot { font-size: 11.5px; }
   .ajouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 2px; }
   .ajouts img { width: 38px; height: 38px; }
-  #btnTerrain { left: 216px; top: 8px; }
+  #btnTerrain { left: 216px; top: 8px; } .retours.retours { left: 216px; }
   .avis-jardin { left: 216px; right: 8px; }
   .mesures { flex-wrap: wrap; } .mesures label { flex: 1 0 40%; flex-direction: column; align-items: stretch; gap: 1px; font-size: 11px; } .mesures em { display: none; } .mesures button { flex: 1 0 40%; min-height: 34px; }
   .mesures input { min-height: 34px; }
@@ -709,3 +709,23 @@ button { touch-action: manipulation; } /* deux touchers rapides sur + ou − : p
 .btn-note { flex: none; border: 1px solid #e6c84a; background: #fff6cf; color: #5c4700; border-radius: 10px; min-height: 34px; padding: 0 10px; font-size: 13.5px; font-weight: 500; white-space: nowrap; }
 @media (max-width: 375px) { #noteDlg .collant { gap: 5px; } #noteDlg .collant .btn { font-size: 14px; padding: 6px 2px; } #noteSuppr { border: 0; } .btn-note { padding: 0 7px; font-size: 12.5px; } }
 @media (max-height: 500px) and (orientation: landscape) { .panneau .ligne-nom { flex-wrap: wrap; } .panneau .ligne-nom .nom { flex: 1 0 60%; } .panneau .ligne-nom .btn-note { order: 3; flex: 1 0 100%; } }
+
+/* Variétés */
+#varListe { display: grid; gap: 6px; min-height: 180px; align-content: start; }
+#varListe button { text-align: left; border: 1.5px solid var(--ligne); background: var(--blanc); border-radius: 12px; padding: 8px 12px; min-height: 44px; font: inherit; color: var(--encre); }
+#varListe button[aria-pressed="true"] { border-color: var(--vert); background: var(--herbe); }
+#varListe .neuve { border-style: dashed; border-color: var(--vert); color: var(--vert); }
+#varListe b { display: block; font-weight: 600; font-size: 15.5px; line-height: 1.25; } #varListe span { font-size: 13px; color: var(--gris); }
+.port .choix-var { border: 1.5px solid var(--vert); background: var(--blanc); color: var(--vert); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 8px; }
+.port button { white-space: nowrap; }
+.nom-var { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; background: rgba(255,255,255,.88); color: var(--encre); font-size: 10.5px; line-height: 1.15; font-weight: 600; text-align: center; padding: 1px 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; border-radius: 0 0 6px 6px; }
+.qui small, small.vars { display: block; color: var(--gris); font-size: 12.5px; line-height: 1.3; }
+@media (max-width: 375px) { .port button { font-size: 13px; padding: 0 5px; } .barre div .btn { padding: 4px 5px !important; font-size: 13px; } }
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 820px) { .port { flex-wrap: wrap; } .port .choix-var { flex: 1 0 100%; } }
+.dit-tete b small { display: block; font-weight: 500; font-size: 13px; color: var(--gris); }
+@media (max-width: 480px) { .barre { flex-wrap: wrap; } .barre p { flex: 1 0 100%; } .barre div { flex: 1; } .barre .btn { flex: 1; justify-content: center; } }
+@media (max-width: 375px) { .dit-tete { flex-wrap: wrap; } .dit-tete b { flex: 1; min-width: 0; } .dit-tete .dit-quoi { order: 5; flex: 1 0 100%; text-align: left; } .dit-tete .dit-quoi:empty { display: none; } }
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 950px) { .barre div { flex-wrap: wrap; } .barre div .btn { flex: 1 0 calc(50% - 4px); min-height: 36px; } }
+.dit-taille input { width: 64px !important; flex: none; text-align: center; } .dit-taille em { flex: 1; }
+/* Annuler et refaire, sur la carte */
+.retours { position: absolute; left: 8px; top: 54px; display: flex; gap: 6px; z-index: 2; } .retours .outil { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 0 10px; } .retours .outil[hidden] { display: none; }
