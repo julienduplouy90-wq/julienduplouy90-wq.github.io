@@ -1,6 +1,7 @@
 /* Base de cultures — valeurs moyennes pour un potager amateur en France (climat tempéré).
    place : [longueur, largeur] d'un plant en carrés de 25 cm, pour les légumes placés un par un ;
-   dens : plants (ou poquets) par m² une fois éclaircis, pour les autres (sources : docs/SOURCES.md) ; rdt : kg récoltés par m² ; prix : €/kg (prix bio marché, indicatif)
+   dens : plants (ou poquets) par m² une fois éclaircis, pour les autres (sources : docs/SOURCES.md) ;
+   par : pour ces derniers, plants dans un carré de 25 cm, la plus petite surface qu'on peut planter ; rdt : kg récoltés par m² ; prix : €/kg (prix bio marché, indicatif)
    sa : semis sous abri ; sd : semis en place ; pl : plantation ; re : récolte (numéros de mois 1-12) */
 const FAMILLES = {
   sol: { nom: "Solanacées", couleur: "#e4572e" },
@@ -37,19 +38,19 @@ const CULTURES = [
   { id: "celeri", nom: "Céleri", e: "🥬", fam: "api", c: "#c0ca33", place: [2, 2], rdt: 3, prix: 3, sa: [3, 4], pl: [5, 6], re: [9, 10, 11], amis: ["chou", "brocoli", "chou-fleur", "poireau", "tomate"], ennemis: ["laitue"] },
   { id: "persil", nom: "Persil", e: "🌿", fam: "api", c: "#66bb6a", dens: 32, rdt: 1, prix: 12, sd: [3, 4, 5, 6, 7, 8], re: [5, 6, 7, 8, 9, 10, 11], amis: ["tomate"], ennemis: ["laitue"] },
   { id: "aneth", nom: "Aneth", e: "🌿", fam: "api", c: "#aed581", dens: 15, rdt: 0.6, prix: 20, sd: [4, 5, 6], re: [6, 7, 8, 9], amis: ["concombre", "chou"], ennemis: ["carotte"] },
-  { id: "laitue", nom: "Laitue", e: "🥬", fam: "ast", c: "#c5e1a5", dens: 11, rdt: 3, prix: 3.5, sa: [2, 3], sd: [3, 4, 5, 6, 7, 8], pl: [3, 4, 5, 6, 7, 8, 9], re: [4, 5, 6, 7, 8, 9, 10], amis: ["carotte", "radis", "fraisier", "concombre", "chou", "pois"], ennemis: ["persil", "celeri"] },
-  { id: "chicoree", nom: "Chicorée / scarole", e: "🥬", fam: "ast", c: "#dcedc8", dens: 7, rdt: 2.5, prix: 3, sd: [6, 7], pl: [7, 8], re: [9, 10, 11, 12], amis: ["poireau"], ennemis: [] },
+  { id: "laitue", nom: "Laitue", e: "🥬", fam: "ast", c: "#c5e1a5", dens: 16, rdt: 3, prix: 3.5, sa: [2, 3], sd: [3, 4, 5, 6, 7, 8], pl: [3, 4, 5, 6, 7, 8, 9], re: [4, 5, 6, 7, 8, 9, 10], amis: ["carotte", "radis", "fraisier", "concombre", "chou", "pois"], ennemis: ["persil", "celeri"] },
+  { id: "chicoree", nom: "Chicorée / scarole", e: "🥬", fam: "ast", c: "#dcedc8", place: [2, 1], rdt: 2.5, prix: 3, sd: [6, 7], pl: [7, 8], re: [9, 10, 11, 12], amis: ["poireau"], ennemis: [] },
   { id: "mache", nom: "Mâche", e: "🌱", fam: "aut", c: "#689f38", dens: 200, rdt: 0.6, prix: 18, sd: [8, 9, 10], re: [10, 11, 12, 1, 2, 3], amis: ["poireau", "oignon"], ennemis: [] },
   { id: "epinard", nom: "Épinard", e: "🌱", fam: "ama", c: "#388e3c", dens: 45, rdt: 1.5, prix: 6, sd: [3, 4, 8, 9, 10], re: [4, 5, 6, 10, 11, 12], amis: ["radis", "fraisier", "chou"], ennemis: ["betterave"] },
-  { id: "blette", nom: "Blette", e: "🥬", fam: "ama", c: "#e57373", dens: 6, rdt: 3.5, prix: 3.5, sd: [4, 5, 6], re: [6, 7, 8, 9, 10, 11], amis: ["chou", "oignon"], ennemis: [] },
+  { id: "blette", nom: "Blette", e: "🥬", fam: "ama", c: "#e57373", place: [2, 1], rdt: 3.5, prix: 3.5, sd: [4, 5, 6], re: [6, 7, 8, 9, 10, 11], amis: ["chou", "oignon"], ennemis: [] },
   { id: "betterave", nom: "Betterave", e: "🟣", fam: "ama", c: "#ad1457", dens: 25, rdt: 3.5, prix: 2.5, sd: [4, 5, 6], re: [7, 8, 9, 10], amis: ["chou", "brocoli", "oignon", "laitue"], ennemis: ["epinard", "haricot"] },
   { id: "oignon", nom: "Oignon", e: "🧅", fam: "all", c: "#ce93d8", dens: 40, rdt: 3, prix: 2.5, pl: [3, 4], re: [7, 8], amis: ["carotte", "betterave", "laitue", "tomate", "chou", "fraisier"], ennemis: ["haricot", "pois", "feve"] },
   { id: "ail", nom: "Ail", e: "🧄", fam: "all", c: "#f3e5f5", dens: 32, rdt: 0.8, prix: 12, pl: [10, 11, 2, 3], re: [6, 7], amis: ["tomate", "fraisier", "carotte", "betterave"], ennemis: ["haricot", "pois", "feve"] },
   { id: "echalote", nom: "Échalote", e: "🧅", fam: "all", c: "#e1bee7", dens: 20, rdt: 1.5, prix: 7, pl: [2, 3], re: [7], amis: ["carotte", "fraisier", "betterave"], ennemis: ["haricot", "pois"] },
   { id: "poireau", nom: "Poireau", e: "🌱", fam: "all", c: "#9575cd", dens: 28, rdt: 3, prix: 3, sa: [2, 3, 4], pl: [5, 6, 7], re: [9, 10, 11, 12, 1, 2, 3], amis: ["carotte", "celeri", "fraisier", "mache"], ennemis: ["haricot", "pois", "feve"] },
-  { id: "mais", nom: "Maïs doux", e: "🌽", fam: "aut", c: "#fff176", dens: 7, rdt: 1.5, prix: 4, sd: [5, 6], re: [8, 9], amis: ["haricot", "courge", "courgette", "concombre", "pdt"], ennemis: ["tomate"] },
+  { id: "mais", nom: "Maïs doux", e: "🌽", fam: "aut", c: "#fff176", place: [2, 1], rdt: 1.5, prix: 4, sd: [5, 6], re: [8, 9], amis: ["haricot", "courge", "courgette", "concombre", "pdt"], ennemis: ["tomate"] },
   { id: "basilic", nom: "Basilic", e: "🌿", fam: "aut", c: "#43a047", dens: 12, rdt: 0.8, prix: 20, sa: [3, 4], pl: [5, 6], re: [6, 7, 8, 9], amis: ["tomate", "poivron", "aubergine"], ennemis: [] },
-  { id: "fraisier", nom: "Fraisier", e: "🍓", fam: "aut", c: "#ef5350", dens: 6, rdt: 1, prix: 10, pl: [3, 8, 9], re: [5, 6, 7], amis: ["ail", "oignon", "poireau", "laitue", "epinard"], ennemis: ["chou", "brocoli", "chou-fleur"] },
+  { id: "fraisier", nom: "Fraisier", e: "🍓", fam: "aut", c: "#ef5350", place: [2, 1], rdt: 1, prix: 10, pl: [3, 8, 9], re: [5, 6, 7], amis: ["ail", "oignon", "poireau", "laitue", "epinard"], ennemis: ["chou", "brocoli", "chou-fleur"] },
   { id: "capucine", nom: "Capucine (auxiliaire)", e: "🌼", fam: "aut", c: "#ffcc80", place: [2, 2], rdt: 0, prix: 0, sd: [4, 5, 6], re: [], amis: ["courgette", "tomate", "chou"], ennemis: [] },
 ];
 
@@ -63,5 +64,6 @@ const GRIMPANTS = [
 ].map((g) => ({ ...CULTURES.find((c) => c.id === g.base), ...g, id: g.base + "-v", treillis: true }));
 
 for (const c of [...CULTURES, ...GRIMPANTS]) if (c.place) c.dens = 16 / (c.place[0] * c.place[1]);
+for (const c of [...CULTURES, ...GRIMPANTS]) if (!c.place) c.par = Math.max(1, Math.round(c.dens / 16));
 const CULTURE = Object.fromEntries([...CULTURES, ...GRIMPANTS].map((c) => [c.id, c]));
 for (const c of Object.values(CULTURE)) c.idb = c.base || c.id;

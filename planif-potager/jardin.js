@@ -358,7 +358,7 @@ function creerJardin(app) {
   const BORD = 20; let moisVu = null; // mois montré (0 = janvier) : seuls les légumes en terre, à leur taille du moment
   function imagePlanche(p) {
     const inc = p.id === "v" ? 0 : angI;
-    const cle = "p" + (p.rond ? "o" : p.bac ? "b" : "") + p.cols + "x" + p.rows + "r" + (p.rot || 0) + (inc ? "a" + inc.toFixed(3) : "") + (moisVu === null ? "" : "m" + moisVu + (p.serre ? "s" : "")) + JSON.stringify(p.cases);
+    const cle = "p" + (p.rond ? "o" : p.bac ? "b" : "") + p.cols + "x" + p.rows + "r" + (p.rot || 0) + (inc ? "a" + inc.toFixed(3) : "") + (moisVu === null ? "" : "m" + moisVu + (p.serre ? "s" : "")) + JSON.stringify([p.cases, p.sous]);
     if (!cache.has(cle) && cache.size > 160) for (const k of cache.keys()) if (k[0] === "p") cache.delete(k);
     return memoire(cle, () => {
       const l = long(p), w = larg(p), e = Math.min(2.4, 1800 / (Math.max(l, w) + 2 * BORD)), [c, g] = feuille((l + 2 * BORD) * e, (w + 2 * BORD) * e);
@@ -385,7 +385,7 @@ function creerJardin(app) {
         const gx = Math.max(1, Math.min(n, Math.round(Math.sqrt((n * L) / H) + 0.2))), gy = Math.ceil(n / gx), z = Math.min(L / gx, H / gy) * (n === 1 ? 1.12 : 1.22) * pousse;
         for (let i = 0; i < n; i++) {
           const li = Math.floor(i / gx), nl = li === gy - 1 ? n - gx * li : gx, x = t.c * 25 + (((i % gx) + 0.5) * L) / nl, y = t.r * 25 + ((li + 0.5) * H) / gy;
-          pieds.push({ x, y, z, im, c: cu.c, bas: Math.round(x * Math.sin(A) + y * Math.cos(A)) });
+          pieds.push({ x, y, z, im, c: cu.c, bas: Math.round(x * Math.sin(A) + y * Math.cos(A)) + (t.sous ? 60 : 0) }); // l'associé passe devant son gros plant
         }
         if (cu.treillis) fils.push(() => { // treillis : piquets et fils le long du rang
           const y = t.r * 25 + H * 0.5, x = t.c * 25; g.strokeStyle = "rgba(245,235,210,.9)"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + L, y); for (let q = 6; q < L; q += 12) { g.moveTo(x + q, y - 4); g.lineTo(x + q, y + 4); } g.stroke();

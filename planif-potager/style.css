@@ -183,7 +183,7 @@ dialog:focus { outline: none; }
 .bac { padding: 7px; border-radius: 12px; background: linear-gradient(var(--bois), var(--bois-f)); box-shadow: 0 6px 14px rgba(60,40,20,.22); width: max-content; max-width: 100%; overflow-x: auto; }
 .planche { max-width: 100%; }
 .grille { display: grid; padding: 4px; border-radius: 7px;
-  background: radial-gradient(circle, rgba(0,0,0,.2) 1px, transparent 1.6px) content-box 0 0 / var(--case) var(--case), linear-gradient(rgba(0,0,0,.16) 1px, transparent 1px) content-box 0 0 / 100% calc(var(--case) * 2), linear-gradient(90deg, rgba(0,0,0,.16) 1px, transparent 1px) content-box 0 0 / calc(var(--case) * 2) 100%, #6d4c38; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  background: radial-gradient(circle, rgba(0,0,0,.2) 1px, transparent 1.6px) content-box 0 0 / var(--case) var(--case), linear-gradient(rgba(0,0,0,.16) 1px, transparent 1px) content-box 0 0 / 100% var(--case), linear-gradient(90deg, rgba(0,0,0,.16) 1px, transparent 1px) content-box 0 0 / var(--case) 100%, #6d4c38; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .case { width: var(--case); height: var(--case); position: relative; cursor: crosshair; }
 .case:hover { outline: 2px solid #fff; z-index: 1; }
 .plante.ami { box-shadow: 0 0 0 2px #59c26b; }
@@ -824,7 +824,7 @@ dialog.grand { width: min(720px, 100vw - 24px); max-width: none; } .tete-dlg { d
 .avis-suite { border-radius: 12px; padding: 11px 14px; margin: 0 0 8px !important; } .avis-suite.bien { background: #e4f2dc; } .avis-suite.moyen { background: #fdf0cf; } #suiteAvis .note, #faireAvis .note { margin: 0 0 8px; }
 .plan-prevu { border-top: 1px solid var(--ligne); padding: 12px 0; } .plan-prevu h3 { margin: 0 0 6px; } .plan-prevu figure { margin: 0 0 6px; } .plan-prevu figcaption { font-size: 13px; font-weight: 600; color: var(--gris); } .plan-prevu canvas { display: block; max-width: 100%; max-height: 230px; height: auto; } .plan-prevu .avant canvas { max-width: 55%; opacity: .75; }
 .contenu { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14.5px; } .contenu span { display: inline-flex; align-items: center; gap: 5px; } .contenu .mini { font-style: normal; }
-#dossierPages { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; } #dossierPages canvas { width: 100%; height: auto; box-shadow: 0 1px 6px rgba(20,40,20,.25); border-radius: 3px; } #dossierPages .note { grid-column: 1 / -1; }
+#dossierPages { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 12px; } #dossierPages canvas { width: 100%; height: auto; box-shadow: 0 1px 6px rgba(20,40,20,.25); border-radius: 3px; } #dossierPages .note { grid-column: 1 / -1; }
 @media (max-width: 420px) { .gouts { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); } #dossierPages { grid-template-columns: 1fr 1fr; } .grand .collant .btn { font-size: 14.5px; } }
 dialog #toast { top: calc(14px + env(safe-area-inset-top)); bottom: auto; }
 @media (max-width: 600px) and (orientation: portrait) { .avis-jardin { top: 100px; right: 60px; margin: 0; } } /* sous « Annuler » et « Dire » */
@@ -871,3 +871,16 @@ dialog #toast { top: calc(14px + env(safe-area-inset-top)); bottom: auto; }
 /* Démarrage du potager */
 .debut-sel { display: block; width: 100%; box-sizing: border-box; border: 1px solid var(--ligne); border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 16px; min-height: 48px; background: var(--fond); color: var(--encre); }
 #terrainDlg .debut-l, #potDebutL { display: block; margin: 14px 0; } #terrainDlg .debut-sel, #potDebutL .debut-sel { margin-top: 6px; }
+
+/* Associations : le petit légume au pied du gros, et la liste de choix */
+.plante.sous { z-index: 3; background: radial-gradient(circle, rgba(95,65,40,.9) 45%, transparent 72%); }
+.plante.sous img { filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
+.port { flex-wrap: wrap; } .port button { flex: 1 1 auto; } .choix-duo .mini { margin-right: 2px; } .choix-duo { display: inline-flex; align-items: center; justify-content: center; }
+#assoListe { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 6px; align-content: start; }
+#assoListe h3, #assoListe .note, #assoListe .sans { grid-column: 1 / -1; margin: 6px 0 0; }
+#assoListe button { display: grid; grid-template-columns: 40px 1fr; column-gap: 8px; align-items: center; text-align: left; border: 1.5px solid var(--ligne); background: var(--blanc); border-radius: 12px; padding: 5px 8px; min-height: 48px; font: inherit; color: var(--encre); }
+#assoListe .sans { grid-template-columns: 1fr; text-align: center; border-color: var(--vert); color: var(--vert); }
+#assoListe button[aria-pressed="true"] { border-color: var(--vert); background: var(--herbe); }
+#assoListe i { grid-row: span 2; width: 40px; height: 40px; font-style: normal; display: grid; place-items: center; font-size: 26px; } #assoListe i img { width: 100%; height: 100%; object-fit: contain; }
+#assoListe b { font-weight: 600; font-size: 14.5px; line-height: 1.2; align-self: end; } #assoListe button span { font-size: 12.5px; line-height: 1.2; color: var(--gris); align-self: start; }
+.barre div .btn { flex: 1 1 auto; } @media (min-width: 821px), (max-width: 340px) { .barre div { flex-wrap: wrap; } }

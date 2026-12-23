@@ -559,7 +559,7 @@ function lireVoix() {
     let ou = a.planche || (a.quoi === "prevu" && ouverte()) || "";
     if (!a.plus && (a.planche ? deja.some((p) => p.id === a.planche) : deja.length)) ou = "deja";
     else if (!ou) ou = (ici.find((p) => { const x = placerVoix(p, a.id, a.rangs ? a : { n: a.n || 1 }); return x.mis >= x.voulu; }) || {}).id || "";
-    return { ...a, k: uid(), ou, n: a.n || (a.rangs ? 0 : CULTURE[a.id].place ? 1 : nbPlants(CULTURE[a.id], 4)) };
+    return { ...a, k: uid(), ou, n: a.n || (a.rangs ? 0 : CULTURE[a.id].place ? (CULTURE[a.id].place[1] > 1 ? 1 : 2) : nbPlants(CULTURE[a.id], 4)) };
   });
   rendreVoix();
 }

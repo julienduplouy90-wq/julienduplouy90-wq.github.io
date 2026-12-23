@@ -90,7 +90,7 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
     if (prop) { memo(); S.an = an; S.planches.forEach((p, i) => { p.suiv = prop.cases[i]; }); prop = null; rendre(); $("#suiteDlg").close(); return info(`Plan ${an + 1} gardé ✔ Votre plan ${an} n'a pas bougé.`); }
     if (!(await demander(`Passer au plan ${an + 1} ? Le plan ${an} sera rangé dans la mémoire de vos planches, pour les prochaines rotations.`))) return;
     memo();
-    for (const p of S.planches) { if (casesValides(p).length) p.hist = [{ an, cases: p.cases }, ...(p.hist || []).filter((h) => h.an !== an)].slice(0, 5); if (p.suiv) p.cases = p.suiv; delete p.suiv; }
+    for (const p of S.planches) { if (casesValides(p).length) p.hist = [{ an, cases: p.cases }, ...(p.hist || []).filter((h) => h.an !== an)].slice(0, 5); if (p.suiv) { p.cases = p.suiv; delete p.sous; } delete p.suiv; }
     finir({ ...S, an: an + 1, faits: {} }, `Nouvelle année : plan ${an + 1}`); $("#suiteDlg").close(); info(`C'est parti pour ${an + 1} ✔`);
   };
   $("#suiteEnlever").onclick = async () => { if (!(await demander("Oublier ce plan de l'année suivante ?"))) return; memo(); for (const p of etat().planches) delete p.suiv; rendre(); dessinerSuite(); };
@@ -211,7 +211,7 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
   // Les quantités : par personne, resserrées ou élargies pour tenir dans la place libre.
   function quantites(libres, tard) {
     let ids = CULTURES.filter((c) => F.gouts.has(c.id) && !tard.includes(c.id)).map((c) => (F.grimpe && CULTURE[c.id + "-v"] ? c.id + "-v" : c.id)); const sans = [];
-    const un = (id) => (CULTURE[id].place ? CULTURE[id].place[0] * CULTURE[id].place[1] : 4), nb = (id, f) => Math.max(1, Math.round(PAR_PERSONNE[idb(id)] * F.n * f * (CULTURE[id].place ? 1 : 4)));
+    const un = (id) => (CULTURE[id].place ? CULTURE[id].place[0] * CULTURE[id].place[1] : 4), nb = (id, f) => Math.max(1, Math.round(PAR_PERSONNE[idb(id)] * F.n * f * (!CULTURE[id].place ? 4 : un(id) === 2 ? 8 : 1))); // PAR_PERSONNE est en m² pour les petits légumes
     const total = (f) => ids.reduce((a, id) => a + un(id) * nb(id, f), 0), max = libres * 0.94;
     while (ids.length > 1 && total(0) > max) { const g = ids.reduce((a, b) => (un(b) > un(a) ? b : a)); sans.push(g); ids = ids.filter((x) => x !== g); } // le plus encombrant d'abord
     let a = 0, b = 1.6; if (total(b) > max) for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (total(m) > max) b = m; else a = m; } else a = b;
@@ -257,7 +257,7 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
   $("#faireOk").onclick = async (e) => {
     if (!compo) return occupe(e.target, composer);
     const S = etat(), L = compo;
-    const faites = L.neuves ? [...(L.vides ? [] : S.planches), ...L.liste] : S.planches.map((p, i) => ({ ...p, cases: L.liste[i].cases, ...(L.carre ? { x: L.liste[i].x, y: L.liste[i].y, rot: 0 } : {}) })), jard = L.carre ? { ...L.carre, nord: undefined, sens: undefined } : { objets: [...(S.objets || []), ...L.plus] };
+    const faites = L.neuves ? [...(L.vides ? [] : S.planches), ...L.liste] : S.planches.map((p, i) => ({ ...p, cases: L.liste[i].cases, sous: undefined, ...(L.carre ? { x: L.liste[i].x, y: L.liste[i].y, rot: 0 } : {}) })), jard = L.carre ? { ...L.carre, nord: undefined, sens: undefined } : { objets: [...(S.objets || []), ...L.plus] };
     const note = L.conseil ? [{ id: uid(), t: `Pour démarrer. ${L.conseil}`, d: isoJour() }] : [];
     if (L.choix && F.dans === "neuf") { // un potager de plus : le premier n'est pas touché
       const n = JSON.parse(JSON.stringify({ ...S, ...jard, debut: L.debut || undefined, planches: faites.map(({ suiv, ...p }) => p), recoltes: [], notes: note, faits: {}, journal: [{ d: isoJour(), t: `Potager composé pour ${F.n} personne${F.n > 1 ? "s" : ""}` }] }));
