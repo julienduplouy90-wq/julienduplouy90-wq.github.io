@@ -1,0 +1,930 @@
+{
+ "duration": 53.81,
+ "sentences": [
+  {
+   "text": "Pourquoi une personne en dépression peut-elle réussir à aller travailler, et ne pas réussir à laver une assiette ?",
+   "start": 0.07,
+   "end": 5.62,
+   "words": [
+    {
+     "word": "Pourquoi",
+     "start": 0.07,
+     "end": 0.26
+    },
+    {
+     "word": "une",
+     "start": 0.26,
+     "end": 0.52
+    },
+    {
+     "word": "personne",
+     "start": 0.52,
+     "end": 0.84
+    },
+    {
+     "word": "en",
+     "start": 0.84,
+     "end": 1.0
+    },
+    {
+     "word": "dépression",
+     "start": 1.0,
+     "end": 1.5
+    },
+    {
+     "word": "peut-elle",
+     "start": 1.5,
+     "end": 2.06
+    },
+    {
+     "word": "réussir",
+     "start": 2.06,
+     "end": 2.56
+    },
+    {
+     "word": "à",
+     "start": 2.56,
+     "end": 2.66
+    },
+    {
+     "word": "aller",
+     "start": 2.66,
+     "end": 2.84
+    },
+    {
+     "word": "travailler",
+     "start": 2.84,
+     "end": 3.38
+    },
+    {
+     "word": "et",
+     "start": 3.38,
+     "end": 3.74
+    },
+    {
+     "word": "ne",
+     "start": 3.74,
+     "end": 3.84
+    },
+    {
+     "word": "pas",
+     "start": 3.84,
+     "end": 4.01
+    },
+    {
+     "word": "réussir",
+     "start": 4.01,
+     "end": 4.46
+    },
+    {
+     "word": "à",
+     "start": 4.46,
+     "end": 4.54
+    },
+    {
+     "word": "laver",
+     "start": 4.54,
+     "end": 4.78
+    },
+    {
+     "word": "une",
+     "start": 4.78,
+     "end": 5.12
+    },
+    {
+     "word": "assiette",
+     "start": 5.12,
+     "end": 5.62
+    }
+   ]
+  },
+  {
+   "text": "Vu de l'extérieur, ça n'a pas de sens.",
+   "start": 6.15,
+   "end": 7.72,
+   "words": [
+    {
+     "word": "Vu",
+     "start": 6.15,
+     "end": 6.24
+    },
+    {
+     "word": "de",
+     "start": 6.24,
+     "end": 6.34
+    },
+    {
+     "word": "l'extérieur",
+     "start": 6.34,
+     "end": 6.86
+    },
+    {
+     "word": "ça",
+     "start": 7.06,
+     "end": 7.1
+    },
+    {
+     "word": "n'a",
+     "start": 7.1,
+     "end": 7.24
+    },
+    {
+     "word": "pas",
+     "start": 7.24,
+     "end": 7.34
+    },
+    {
+     "word": "de",
+     "start": 7.34,
+     "end": 7.42
+    },
+    {
+     "word": "sens",
+     "start": 7.42,
+     "end": 7.72
+    }
+   ]
+  },
+  {
+   "text": "Laver une assiette, c'est facile.",
+   "start": 8.36,
+   "end": 9.88,
+   "words": [
+    {
+     "word": "Laver",
+     "start": 8.36,
+     "end": 8.53
+    },
+    {
+     "word": "une",
+     "start": 8.53,
+     "end": 8.66
+    },
+    {
+     "word": "assiette",
+     "start": 8.66,
+     "end": 9.06
+    },
+    {
+     "word": "c'est",
+     "start": 9.37,
+     "end": 9.5
+    },
+    {
+     "word": "facile",
+     "start": 9.5,
+     "end": 9.88
+    }
+   ]
+  },
+  {
+   "text": "Alors on cherche une explication, et on tombe presque toujours sur la même : le manque de volonté.",
+   "start": 10.38,
+   "end": 15.44,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 10.38,
+     "end": 10.52
+    },
+    {
+     "word": "on",
+     "start": 10.52,
+     "end": 10.68
+    },
+    {
+     "word": "cherche",
+     "start": 10.68,
+     "end": 10.92
+    },
+    {
+     "word": "une",
+     "start": 10.92,
+     "end": 11.08
+    },
+    {
+     "word": "explication",
+     "start": 11.08,
+     "end": 11.56
+    },
+    {
+     "word": "et",
+     "start": 11.56,
+     "end": 11.98
+    },
+    {
+     "word": "on",
+     "start": 11.98,
+     "end": 12.12
+    },
+    {
+     "word": "tombe",
+     "start": 12.12,
+     "end": 12.42
+    },
+    {
+     "word": "presque",
+     "start": 12.42,
+     "end": 12.74
+    },
+    {
+     "word": "toujours",
+     "start": 12.74,
+     "end": 13.14
+    },
+    {
+     "word": "sur",
+     "start": 13.14,
+     "end": 13.4
+    },
+    {
+     "word": "la",
+     "start": 13.4,
+     "end": 13.52
+    },
+    {
+     "word": "même",
+     "start": 13.52,
+     "end": 13.74
+    },
+    {
+     "word": "le",
+     "start": 14.23,
+     "end": 14.28
+    },
+    {
+     "word": "manque",
+     "start": 14.28,
+     "end": 14.58
+    },
+    {
+     "word": "de",
+     "start": 14.58,
+     "end": 14.94
+    },
+    {
+     "word": "volonté",
+     "start": 14.94,
+     "end": 15.44
+    }
+   ]
+  },
+  {
+   "text": "Les autres le pensent, parfois, et la personne concernée, elle, le pense très souvent.",
+   "start": 16.09,
+   "end": 20.84,
+   "words": [
+    {
+     "word": "Les",
+     "start": 16.09,
+     "end": 16.2
+    },
+    {
+     "word": "autres",
+     "start": 16.2,
+     "end": 16.38
+    },
+    {
+     "word": "le",
+     "start": 16.38,
+     "end": 16.57
+    },
+    {
+     "word": "pensent",
+     "start": 16.57,
+     "end": 16.98
+    },
+    {
+     "word": "parfois",
+     "start": 17.24,
+     "end": 17.52
+    },
+    {
+     "word": "et",
+     "start": 18.06,
+     "end": 18.12
+    },
+    {
+     "word": "la",
+     "start": 18.12,
+     "end": 18.22
+    },
+    {
+     "word": "personne",
+     "start": 18.22,
+     "end": 18.52
+    },
+    {
+     "word": "concernée",
+     "start": 18.52,
+     "end": 19.04
+    },
+    {
+     "word": "elle",
+     "start": 19.14,
+     "end": 19.58
+    },
+    {
+     "word": "le",
+     "start": 19.8,
+     "end": 19.88
+    },
+    {
+     "word": "pense",
+     "start": 19.88,
+     "end": 20.18
+    },
+    {
+     "word": "très",
+     "start": 20.18,
+     "end": 20.52
+    },
+    {
+     "word": "souvent",
+     "start": 20.52,
+     "end": 20.84
+    }
+   ]
+  },
+  {
+   "text": "Pourtant, les chercheurs ont testé cette idée.",
+   "start": 21.68,
+   "end": 23.52,
+   "words": [
+    {
+     "word": "Pourtant",
+     "start": 21.68,
+     "end": 21.96
+    },
+    {
+     "word": "les",
+     "start": 22.1,
+     "end": 22.28
+    },
+    {
+     "word": "chercheurs",
+     "start": 22.28,
+     "end": 22.62
+    },
+    {
+     "word": "ont",
+     "start": 22.62,
+     "end": 22.72
+    },
+    {
+     "word": "testé",
+     "start": 22.72,
+     "end": 23.06
+    },
+    {
+     "word": "cette",
+     "start": 23.06,
+     "end": 23.28
+    },
+    {
+     "word": "idée",
+     "start": 23.28,
+     "end": 23.52
+    }
+   ]
+  },
+  {
+   "text": "Ils ont comparé des personnes en dépression et des personnes qui ne l'étaient pas, sur des tâches faciles et des tâches pénibles.",
+   "start": 24.16,
+   "end": 30.28,
+   "words": [
+    {
+     "word": "Ils",
+     "start": 24.16,
+     "end": 24.24
+    },
+    {
+     "word": "ont",
+     "start": 24.24,
+     "end": 24.42
+    },
+    {
+     "word": "comparé",
+     "start": 24.42,
+     "end": 24.84
+    },
+    {
+     "word": "des",
+     "start": 24.84,
+     "end": 24.96
+    },
+    {
+     "word": "personnes",
+     "start": 24.96,
+     "end": 25.28
+    },
+    {
+     "word": "en",
+     "start": 25.28,
+     "end": 25.44
+    },
+    {
+     "word": "dépression",
+     "start": 25.44,
+     "end": 25.94
+    },
+    {
+     "word": "et",
+     "start": 25.94,
+     "end": 26.18
+    },
+    {
+     "word": "des",
+     "start": 26.18,
+     "end": 26.3
+    },
+    {
+     "word": "personnes",
+     "start": 26.3,
+     "end": 26.66
+    },
+    {
+     "word": "qui",
+     "start": 26.66,
+     "end": 26.82
+    },
+    {
+     "word": "ne",
+     "start": 26.82,
+     "end": 27.0
+    },
+    {
+     "word": "l'étaient",
+     "start": 27.0,
+     "end": 27.36
+    },
+    {
+     "word": "pas",
+     "start": 27.36,
+     "end": 27.58
+    },
+    {
+     "word": "sur",
+     "start": 27.58,
+     "end": 28.08
+    },
+    {
+     "word": "des",
+     "start": 28.08,
+     "end": 28.24
+    },
+    {
+     "word": "tâches",
+     "start": 28.24,
+     "end": 28.46
+    },
+    {
+     "word": "faciles",
+     "start": 28.46,
+     "end": 28.94
+    },
+    {
+     "word": "et",
+     "start": 28.94,
+     "end": 29.12
+    },
+    {
+     "word": "des",
+     "start": 29.12,
+     "end": 29.28
+    },
+    {
+     "word": "tâches",
+     "start": 29.28,
+     "end": 29.58
+    },
+    {
+     "word": "pénibles",
+     "start": 29.58,
+     "end": 30.28
+    }
+   ]
+  },
+  {
+   "text": "Et leurs résultats racontent autre chose qu'un manque de volonté.",
+   "start": 30.56,
+   "end": 33.68,
+   "words": [
+    {
+     "word": "Et",
+     "start": 30.56,
+     "end": 30.86
+    },
+    {
+     "word": "leurs",
+     "start": 30.86,
+     "end": 31.02
+    },
+    {
+     "word": "résultats",
+     "start": 31.02,
+     "end": 31.54
+    },
+    {
+     "word": "racontent",
+     "start": 31.54,
+     "end": 32.11
+    },
+    {
+     "word": "autre",
+     "start": 32.11,
+     "end": 32.47
+    },
+    {
+     "word": "chose",
+     "start": 32.47,
+     "end": 32.74
+    },
+    {
+     "word": "qu'un",
+     "start": 32.74,
+     "end": 32.94
+    },
+    {
+     "word": "manque",
+     "start": 32.94,
+     "end": 33.1
+    },
+    {
+     "word": "de",
+     "start": 33.1,
+     "end": 33.26
+    },
+    {
+     "word": "volonté",
+     "start": 33.26,
+     "end": 33.68
+    }
+   ]
+  },
+  {
+   "text": "Je te les montre dans quelques minutes.",
+   "start": 34.23,
+   "end": 35.64,
+   "words": [
+    {
+     "word": "Je",
+     "start": 34.23,
+     "end": 34.29
+    },
+    {
+     "word": "te",
+     "start": 34.29,
+     "end": 34.42
+    },
+    {
+     "word": "les",
+     "start": 34.42,
+     "end": 34.54
+    },
+    {
+     "word": "montre",
+     "start": 34.54,
+     "end": 34.84
+    },
+    {
+     "word": "dans",
+     "start": 34.84,
+     "end": 35.02
+    },
+    {
+     "word": "quelques",
+     "start": 35.02,
+     "end": 35.28
+    },
+    {
+     "word": "minutes",
+     "start": 35.28,
+     "end": 35.64
+    }
+   ]
+  },
+  {
+   "text": "Dans cette vidéo, on va voir ce que la dépression change dans l'envie, dans le corps et dans les pensées,",
+   "start": 36.63,
+   "end": 41.26,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 36.63,
+     "end": 36.68
+    },
+    {
+     "word": "cette",
+     "start": 36.68,
+     "end": 36.86
+    },
+    {
+     "word": "vidéo",
+     "start": 36.86,
+     "end": 37.18
+    },
+    {
+     "word": "on",
+     "start": 37.44,
+     "end": 37.47
+    },
+    {
+     "word": "va",
+     "start": 37.47,
+     "end": 37.54
+    },
+    {
+     "word": "voir",
+     "start": 37.54,
+     "end": 37.7
+    },
+    {
+     "word": "ce",
+     "start": 37.7,
+     "end": 37.84
+    },
+    {
+     "word": "que",
+     "start": 37.84,
+     "end": 37.96
+    },
+    {
+     "word": "la",
+     "start": 37.96,
+     "end": 38.1
+    },
+    {
+     "word": "dépression",
+     "start": 38.1,
+     "end": 38.56
+    },
+    {
+     "word": "change",
+     "start": 38.56,
+     "end": 38.9
+    },
+    {
+     "word": "dans",
+     "start": 38.9,
+     "end": 39.04
+    },
+    {
+     "word": "l'envie",
+     "start": 39.04,
+     "end": 39.46
+    },
+    {
+     "word": "dans",
+     "start": 39.9,
+     "end": 39.97
+    },
+    {
+     "word": "le",
+     "start": 39.97,
+     "end": 40.11
+    },
+    {
+     "word": "corps",
+     "start": 40.11,
+     "end": 40.42
+    },
+    {
+     "word": "et",
+     "start": 40.42,
+     "end": 40.65
+    },
+    {
+     "word": "dans",
+     "start": 40.65,
+     "end": 40.78
+    },
+    {
+     "word": "les",
+     "start": 40.78,
+     "end": 40.88
+    },
+    {
+     "word": "pensées",
+     "start": 40.88,
+     "end": 41.26
+    }
+   ]
+  },
+  {
+   "text": "pourquoi elle s'entretient toute seule,",
+   "start": 41.58,
+   "end": 43.42,
+   "words": [
+    {
+     "word": "pourquoi",
+     "start": 41.58,
+     "end": 42.0
+    },
+    {
+     "word": "elle",
+     "start": 42.0,
+     "end": 42.24
+    },
+    {
+     "word": "s'entretient",
+     "start": 42.24,
+     "end": 42.8
+    },
+    {
+     "word": "toute",
+     "start": 42.8,
+     "end": 43.1
+    },
+    {
+     "word": "seule",
+     "start": 43.1,
+     "end": 43.42
+    }
+   ]
+  },
+  {
+   "text": "d'où elle vient,",
+   "start": 43.87,
+   "end": 44.44,
+   "words": [
+    {
+     "word": "d'où",
+     "start": 43.87,
+     "end": 44.08
+    },
+    {
+     "word": "elle",
+     "start": 44.08,
+     "end": 44.18
+    },
+    {
+     "word": "vient",
+     "start": 44.18,
+     "end": 44.44
+    }
+   ]
+  },
+  {
+   "text": "et ce qui aide vraiment à en sortir.",
+   "start": 44.44,
+   "end": 46.5,
+   "words": [
+    {
+     "word": "et",
+     "start": 44.44,
+     "end": 44.8
+    },
+    {
+     "word": "ce",
+     "start": 44.8,
+     "end": 44.96
+    },
+    {
+     "word": "qui",
+     "start": 44.96,
+     "end": 45.14
+    },
+    {
+     "word": "aide",
+     "start": 45.14,
+     "end": 45.42
+    },
+    {
+     "word": "vraiment",
+     "start": 45.42,
+     "end": 45.84
+    },
+    {
+     "word": "à",
+     "start": 45.84,
+     "end": 46.08
+    },
+    {
+     "word": "en",
+     "start": 46.08,
+     "end": 46.24
+    },
+    {
+     "word": "sortir",
+     "start": 46.24,
+     "end": 46.5
+    }
+   ]
+  },
+  {
+   "text": "Et pour commencer, il faut régler un malentendu.",
+   "start": 47.37,
+   "end": 49.6,
+   "words": [
+    {
+     "word": "Et",
+     "start": 47.37,
+     "end": 47.42
+    },
+    {
+     "word": "pour",
+     "start": 47.42,
+     "end": 47.54
+    },
+    {
+     "word": "commencer",
+     "start": 47.54,
+     "end": 47.94
+    },
+    {
+     "word": "il",
+     "start": 48.32,
+     "end": 48.36
+    },
+    {
+     "word": "faut",
+     "start": 48.36,
+     "end": 48.5
+    },
+    {
+     "word": "régler",
+     "start": 48.5,
+     "end": 48.84
+    },
+    {
+     "word": "un",
+     "start": 48.84,
+     "end": 49.04
+    },
+    {
+     "word": "malentendu",
+     "start": 49.04,
+     "end": 49.6
+    }
+   ]
+  },
+  {
+   "text": "Parce que le mot dépression, on l'utilise pour à peu près tout.",
+   "start": 50.15,
+   "end": 53.62,
+   "words": [
+    {
+     "word": "Parce",
+     "start": 50.15,
+     "end": 50.24
+    },
+    {
+     "word": "que",
+     "start": 50.24,
+     "end": 50.36
+    },
+    {
+     "word": "le",
+     "start": 50.36,
+     "end": 50.48
+    },
+    {
+     "word": "mot",
+     "start": 50.48,
+     "end": 50.72
+    },
+    {
+     "word": "dépression",
+     "start": 50.72,
+     "end": 51.42
+    },
+    {
+     "word": "on",
+     "start": 51.94,
+     "end": 52.02
+    },
+    {
+     "word": "l'utilise",
+     "start": 52.02,
+     "end": 52.48
+    },
+    {
+     "word": "pour",
+     "start": 52.48,
+     "end": 52.98
+    },
+    {
+     "word": "à",
+     "start": 52.98,
+     "end": 53.22
+    },
+    {
+     "word": "peu",
+     "start": 53.22,
+     "end": 53.3
+    },
+    {
+     "word": "près",
+     "start": 53.3,
+     "end": 53.46
+    },
+    {
+     "word": "tout",
+     "start": 53.46,
+     "end": 53.62
+    }
+   ]
+  }
+ ]
+}

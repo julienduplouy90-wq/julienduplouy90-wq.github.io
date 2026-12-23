@@ -4,3 +4,5 @@ out/
 *.mp4
 !public/*.mp4
 livraison/
+# voix réelle de Julien : jamais dans le dépôt public sans son accord
+public/vo-expl-*.mp3

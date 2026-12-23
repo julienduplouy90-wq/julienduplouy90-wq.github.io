@@ -1,5 +1,6 @@
 import { LongRoot } from "./long/Root";
 import { HommesRoot } from "./hommes/Root";
+import { ExplRoot } from "./expl/Root";
 import { PpRoot } from "./pp/Root";
 import { LongShortsRoot } from "./long/Shorts";
 import { MiniStill } from "./long/Miniature";
@@ -54,6 +55,7 @@ export const RemotionRoot = () => {
     <>
       <LongRoot />
       <HommesRoot />
+      <ExplRoot />
       <PpRoot />
       <LongShortsRoot />
       <MiniStill />

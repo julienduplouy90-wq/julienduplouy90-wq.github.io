@@ -201,6 +201,8 @@ TRACKS = {
     "pp-acte2": dict(dur=165, bpm=54, chords=["Dm", "Bb", "Gm", "A", "Dm", "Bb", "F", "Asus"], lead="synth", arp=[0, -1, 1, -1, -1, 2, -1, -1], arp2=[-1, 1, -1, -1, 0, -1, 2, -1], drums="none", pad=1.2, melody=LULLABY, mkey=2, detune=0.55),
     "pp-acte3": dict(dur=150, bpm=68, chords=["Bb", "F", "Gm7", "Ebmaj7", "Bb", "Dm7", "Ebmaj7", "Fsus"], lead="pluck", arp=[0, -1, 1, 2, -1, 3, 2, 1], arp2=[2, -1, 0, 1, 3, -1, 1, -1], drums="soft", pad=0.8, melody=LULLABY, mkey=5, detune=0.0),
     "pp-acte4": dict(dur=100, bpm=88, chords=["A", "E", "F#m", "D", "A", "C#m", "D", "Esus"], lead="keys", arp=[0, 2, 1, 3, -1, 2, 1, 0], arp2=[3, 2, 1, 2, 0, -1, 2, 1], drums="shaker", pad=0.6, melody=LULLABY, mkey=7, detune=0.0),
+    # vidéo longue « Dépression : pourquoi tout devient difficile » (voix de Julien) : A curieuse = parties 1 et 2
+    "expl-curieuse": dict(dur=230, bpm=74, chords=["Em7", "Cmaj7", "G", "D", "Em7", "Am7", "Cmaj7", "Dsus"], lead="marimba", arp=[0, -1, 2, -1, 1, 3, -1, 2], arp2=[0, 1, -1, 2, -1, 3, 1, -1], drums="soft", pad=0.7),
     # Shorts post-partum (histoires) : une musique différente chacun
     "ppmessage": dict(bpm=80, chords=["Ebm7", "Bmaj7", "Db", "Absus"], lead="synth", arp=[0, 2, -1, 1, -1, 3, 2, -1], drums="shaker", pad=0.9),
     "ppsourire": dict(bpm=94, chords=["Bm7", "Gmaj7", "Em7", "F#sus"], lead="marimba", arp=[0, -1, 1, 3, -1, 2, 1, -1], drums="lofi", pad=0.5),
