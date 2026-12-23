@@ -36,7 +36,7 @@ function creerDossier({ demarrage, quandRec, $, etat, avecPlanches, jardin, bila
     await Promise.all([document.fonts?.ready, jardin.photosPretes(P.flatMap((p) => Object.values(p.cases).map((id) => CULTURE[id].idb)))]);
     /* 1. Le plan */
     K.page(); let g = K.g; police(g, 64, 700); g.fillStyle = VERT; g.fillText(`${etat().titre || "Mon potager"} ${annee}`, M, 150); K.y = 172; K.texte(`${zone().nom.replace(/ \(.*/, "")} · dernières gelées ${zone().gel}, premières gelées ${zone().gelA}${demarrage()}`, { coul: GRIS, taille: 24 });
-    const chiffres = [[`${fmt(B.kg)} kg`, "de légumes attendus"], [`${fmt(B.eur)} €`, "au prix du marché"], [`${fmt(B.surf, B.surf % 1 ? 1 : 0)} m²`, "cultivés"], [String(pleines.length), pleines.length > 1 ? "planches et bacs" : "planche ou bac"]], lc = (W - 2 * M) / 4; K.y += 22;
+    const chiffres = [[`${fmt(B.kg)} kg`, "de légumes estimés"], [`${fmt(B.eur)} €`, "au prix du bio"], [`${fmt(B.surf, B.surf % 1 ? 1 : 0)} m²`, "cultivés"], [String(pleines.length), pleines.length > 1 ? "planches et bacs" : "planche ou bac"]], lc = (W - 2 * M) / 4; K.y += 22;
     g.fillStyle = VERT; g.beginPath(); g.roundRect(M, K.y, W - 2 * M, 120, 20); g.fill(); g.textAlign = "center"; chiffres.forEach(([a, b], i) => { const x = M + lc * (i + 0.5); police(g, 40, 700); g.fillStyle = "#fff"; g.fillText(a, x, K.y + 58); police(g, 20); g.fillText(b, x, K.y + 92); }); g.textAlign = "left"; K.y += 150;
     if (S.terrain) { const i = avecPlanches(P, () => jardin.image((W - 2 * M), H - K.y - 110)); g.drawImage(i, M + (W - 2 * M - i.width) / 2, K.y); }
     else K.texte("Le détail de chaque planche est à la page suivante.", { coul: GRIS });

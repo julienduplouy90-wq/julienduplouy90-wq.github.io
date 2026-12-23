@@ -48,6 +48,7 @@
 - **Version 50** : la barre des potagers sous le menu (v46), jugée trop grosse, est remplacée par un petit menu qui s'ouvre en touchant le nom du potager en haut. Mise en ligne validée le 2026-12-23.
 - **Version 51** : sur téléphone, la bulle du graphique des récoltes ne reste plus collée à l'écran. Toucher un mois montre le total et les légumes de ce mois ; la bulle se ferme en défilant ou en touchant ailleurs. Mise en ligne validée le 2026-12-23.
 - **Version 52** : les petits légumes se posent un carré de 25 cm à la fois (avant : quatre) ; maïs, blette, chicorée et fraisier prennent deux carrés. « Associer » mélange deux légumes : un rang de chaque, ou le petit au pied du gros. Les plans enregistrés gardent leurs carrés. Les associations ne sont pas encore comprises à la voix. Mise en ligne validée le 2026-12-23.
+- **Version 53** : les kilos et les euros montent en direct pendant qu'on glisse le doigt (bandeau, planche et aperçu) ; « économisés » devient « au prix du bio au marché » ; dans « J'ai récolté », le poids s'écrit au gramme près. Mise en ligne validée le 2026-12-23.
 
 ## Reste à faire
 

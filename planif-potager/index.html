@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/tomate-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=52">
+  <link rel="stylesheet" href="style.css?v=53">
 </head>
 <body>
   <header class="top">
@@ -203,7 +203,8 @@
       </div>
       <div class="etape" id="etapePoids" hidden>
         <h2 id="titrePoids"></h2>
-        <p class="total" id="totalPoids">0 g</p>
+        <label class="total"><input type="text" id="totalPoids" inputmode="decimal" placeholder="0" maxlength="7" autocomplete="off" enterkeyhint="done" aria-label="Poids récolté, en grammes" aria-describedby="totalKg"><span>g</span></label>
+        <p class="note total-kg" id="totalKg"></p>
         <div class="poids">
           <button type="button" class="btn" data-g="100">+100 g</button>
           <button type="button" class="btn" data-g="250">+250 g</button>
@@ -390,21 +391,21 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=52"></script>
-  <script src="varietes.js?v=52"></script>
-  <script src="credits.js?v=52"></script>
-  <script src="jardin.js?v=52"></script>
-  <script src="voix.js?v=52"></script>
-  <script src="sol.js?v=52"></script>
-  <script src="journal.js?v=52"></script>
-  <script src="protege.js?v=52"></script>
-  <script src="poules.js?v=52"></script>
-  <script src="eau.js?v=52"></script>
-  <script src="potagers.js?v=52"></script>
-  <script src="quantites.js?v=52"></script>
-  <script src="ranger.js?v=52"></script>
-  <script src="suite.js?v=52"></script>
-  <script src="dossier.js?v=52"></script>
-  <script src="app.js?v=52"></script>
+  <script src="data.js?v=53"></script>
+  <script src="varietes.js?v=53"></script>
+  <script src="credits.js?v=53"></script>
+  <script src="jardin.js?v=53"></script>
+  <script src="voix.js?v=53"></script>
+  <script src="sol.js?v=53"></script>
+  <script src="journal.js?v=53"></script>
+  <script src="protege.js?v=53"></script>
+  <script src="poules.js?v=53"></script>
+  <script src="eau.js?v=53"></script>
+  <script src="potagers.js?v=53"></script>
+  <script src="quantites.js?v=53"></script>
+  <script src="ranger.js?v=53"></script>
+  <script src="suite.js?v=53"></script>
+  <script src="dossier.js?v=53"></script>
+  <script src="app.js?v=53"></script>
 </body>
 </html>

@@ -369,10 +369,11 @@ function rendre() {
   $("#zoneNom").textContent = zone().nom.replace(/ \(.*\)/, "") + " ▾";
   $("#annee").textContent = anPlan(); $("#potTitre").textContent = potagers.nomDe(S); { const n = potagers.majNom(); $("#plusPotagersD").textContent = n > 1 ? `Vous en avez ${n} : passer de l'un à l'autre` : "En ajouter un deuxième, sans toucher au premier"; }
   $("#bandeau").innerHTML = `
-    <div><b>${fmt(B.kg)}<small> kg</small></b><span>de légumes attendus</span></div>
-    <div><b>${fmt(B.eur)}<small> €</small></b><span>au prix du marché</span></div>
+    <div><b><i id="cptKg">${fmt(B.kg)}</i><small> kg</small></b><span>de légumes estimés</span></div>
+    <div><b><i id="cptEur">${fmt(B.eur)}</i><small> €</small></b><span>au prix du bio au marché</span></div>
     <div><b>${m2(B.surf)}<small> m²</small></b><span>cultivés sur ${m2(B.total)}&nbsp;m²</span></div>`;
   $("#exemple").hidden = !S.exemple;
+  if (!cpt || cpt.pid !== S.pid) cpt = { pid: S.pid, kg: B.kg, eur: B.eur }; // un autre potager : pas de défilement
   rendrePastilles(); rendreFiche(); rendreJardin(); jardin.rendre();
   const mot = (id) => `<span class="mini">${ico(CULTURE[id])}</span>${esc(CULTURE[id].nom)}`;
   const serres = [...new Set(S.planches.flatMap((p) => plants(p).filter((t) => t.etroit).map((t) => t.id)))];
@@ -510,12 +511,13 @@ function dessin(p, K) {
   });
   return out;
 }
+const kgDe = (p) => { const un = (id) => CASE_M2 * rendement(CULTURE[id], p.serre) * part(CULTURE[id], p.serre); return casesValides(p).reduce((a, [, id]) => a + un(id), 0) + Object.values(sousDe(p)).reduce((a, id) => a + PARTAGE * un(id), 0); };
 function rendreJardin() {
   menage();
   const planches = S.terrain ? S.planches.filter((p) => p.id === ouverte) : S.planches, K = conflits(planches.map(vuDe));
   rendreBarre();
   $("#jardin").innerHTML = planches.map((q) => {
-    const p = vuDe(q), kg = casesValides(q).reduce((a, [, id]) => a + CASE_M2 * rendement(CULTURE[id], p.serre) * part(CULTURE[id], p.serre), 0) + Object.values(sousDe(q)).reduce((a, id) => a + PARTAGE * CASE_M2 * rendement(CULTURE[id], p.serre) * part(CULTURE[id], p.serre), 0);
+    const p = vuDe(q);
     const D = dessin(p, K);
     let cells = "";
     for (let r = 0; r < p.rows; r++) for (let c = 0; c < p.cols; c++) {
@@ -530,9 +532,10 @@ function rendreJardin() {
       </header>
       ${boutonsGenre(p)}
       <div class="bac"><div class="grille" style="grid-template-columns:repeat(${p.cols},var(--case))">${cells}</div></div>
-      <footer><span>≈ ${fmt(kg, 1)} kg</span><button type="button" class="btn-sol" data-a="sol">Sol et soleil</button><button type="button" class="btn-sol btn-pro${protege.signal(q) ? " signal" : ""}" data-a="proteger">Protéger</button><label class="interrupteur"><input type="checkbox" data-a="serre" ${p.serre ? "checked" : ""}><span>Sous serre</span></label></footer>${sol.resume(q) ? `<p class="sol-resume">${esc(sol.resume(q))}</p>` : ""}${protege.resume(q) ? `<p class="sol-resume">${esc(protege.resume(q))}</p>` : ""}
+      <footer><span class="kg-p">≈ ${fmt(kgDe(p), 1)} kg</span><button type="button" class="btn-sol" data-a="sol">Sol et soleil</button><button type="button" class="btn-sol btn-pro${protege.signal(q) ? " signal" : ""}" data-a="proteger">Protéger</button><label class="interrupteur"><input type="checkbox" data-a="serre" ${p.serre ? "checked" : ""}><span>Sous serre</span></label></footer>${sol.resume(q) ? `<p class="sol-resume">${esc(sol.resume(q))}</p>` : ""}${protege.resume(q) ? `<p class="sol-resume">${esc(protege.resume(q))}</p>` : ""}
     </article>`;
   }).join("") + (S.terrain ? "" : `<button class="ajout" id="ajout"><span>＋</span>Ajouter une planche</button>`);
+  compter();
 }
 
 let moisVu = new Date().getMonth();
@@ -598,7 +601,7 @@ function rendreFaites(B) {
   const { annees, an, ici } = anneesRec(), liste = recoltes().filter((r) => r.d.startsWith(an)).sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
   $("#recAnnees").innerHTML = boutonsAn(annees, an);
   const kg = liste.reduce((a, r) => a + r.g / 1000, 0), eur = liste.reduce((a, r) => a + (r.g / 1000) * CULTURE[r.c].prix, 0);
-  $("#resume").innerHTML = liste.length ? `<b>${kgTxt(Math.round(kg * 1000))}</b> récoltés en ${an}, soit environ ${fmt(eur)} € au marché.` : `Rien de noté en ${an}. Dans « Au jardin », touchez « J'ai récolté » à chaque cueillette.`;
+  $("#resume").innerHTML = liste.length ? `<b>${kgTxt(Math.round(kg * 1000))}</b> récoltés en ${an}, soit environ ${fmt(eur)} € au prix du bio au marché.` : `Rien de noté en ${an}. Dans « Au jardin », touchez « J'ai récolté » à chaque cueillette.`;
   $("#graph").hidden = $("#graphTitre").hidden = !liste.length;
   const par = {}; for (const r of liste) { const x = (par[r.c] ||= { c: CULTURE[r.c], g: 0, vars: {}, l: [] }), v = (x.vars[r.v || ""] ||= { g: 0, n: 0, fois: 0 }); x.g += r.g; x.l.push(r); v.g += r.g; v.n += r.n || 0; v.fois++; }
   const L = Object.values(par).sort((a, b) => b.g - a.g), rangV = (x) => Object.entries(x.vars).sort((a, b) => !a[0] - !b[0] || b[1].g - a[1].g);
@@ -683,12 +686,31 @@ const compte = (liste) => {
   for (const t of liste) n[t.id] = (n[t.id] || 0) + nbPlants(CULTURE[t.id], t.w * t.h);
   return Object.entries(n).map(([id, k]) => `${nomBas(CULTURE[id])}\u00a0×\u00a0${k}`).join(", ");
 };
+/* ---------- Compteur en direct ----------
+   Les kilos et les euros montent pendant que le doigt glisse, aperçu compris. */
+let cpt = null, cptImage = 0, cptBut = null;
+const calme = matchMedia("(prefers-reduced-motion: reduce)");
+function compter() {
+  const B = bilan(S.planches.map(vuDe)); cptBut = { kg: B.kg, eur: B.eur }; cpt ||= { pid: S.pid, ...cptBut };
+  for (const a of document.querySelectorAll("#jardin .planche")) { const p = S.planches.find((x) => x.id === a.dataset.id), e = a.querySelector(".kg-p"); if (p && e) e.textContent = `≈ ${fmt(kgDe(vuDe(p)), 1)} kg`; }
+  if (!cptImage) avancer();
+}
+function avancer() {
+  cptImage = 0; let loin = false;
+  for (const k of ["kg", "eur"]) { const e = cptBut[k] - cpt[k]; if (calme.matches || Math.abs(e) < 0.5) cpt[k] = cptBut[k]; else { cpt[k] += e * 0.22; loin = true; } }
+  if ($("#cptKg")) { $("#cptKg").textContent = fmt(cpt.kg); $("#cptEur").textContent = fmt(cpt.eur); }
+  if (loin) cptImage = requestAnimationFrame(avancer);
+}
+// Ce que l'aperçu ajoute : « + 4,5 kg · 18 € »
+function gain() { const a = bilan(), b = bilan(S.planches.map(vuDe)), k = b.kg - a.kg; return k > 0.04 ? `<span class="gain">+ ${fmt(k, 1)} kg · ${fmt(b.eur - a.eur)} €</span>` : ""; }
+let direct = 0; // pendant le geste : une mise à jour par image
+const enDirect = () => { direct ||= requestAnimationFrame(() => { direct = 0; if (peint) { rendreBarre(); compter(); } }); };
 function rendreBarre() {
   const neuf = nouveaux(), sel = plantsPris(), b = $("#barre");
   b.hidden = !neuf.length && !sel.length;
   document.querySelector(".palette").classList.toggle("occupe", !b.hidden);
   b.className = neuf.length ? "barre apercu" : "barre";
-  b.innerHTML = neuf.length ? `<p><b>Aperçu :</b> ${compte(neuf)}${neuf.some((t) => manqueSoleil(t.expo, t.id)) ? ' <b class="manque">Pas assez de soleil ici.</b>' : ""}</p><div><button type="button" class="btn" data-b="non">Annuler</button><button type="button" class="btn plein" data-b="planter">Planter</button></div>`
+  b.innerHTML = neuf.length ? `<p><b>Aperçu :</b> ${compte(neuf)}${gain()}${neuf.some((t) => manqueSoleil(t.expo, t.id)) ? ' <b class="manque">Pas assez de soleil ici.</b>' : ""}</p><div><button type="button" class="btn" data-b="non">Annuler</button><button type="button" class="btn plein" data-b="planter">Planter</button></div>`
     : sel.length ? `<p><b>Choisi :</b> ${compte(sel)}</p><div><button type="button" class="btn" data-b="rien" aria-label="Ne plus sélectionner">✕</button>${new Set(sel.map((t) => t.id)).size === 1 ? '<button type="button" class="btn" data-b="fiche">Fiche</button>' : ""}${new Set(sel.map((t) => base(t.id))).size === 1 ? '<button type="button" class="btn" data-b="variete">Variété</button>' : ""}${new Set(sel.map((t) => base(t.id))).size === 1 && !petit(sel[0].id) ? '<button type="button" class="btn" data-b="associer">Associer</button>' : ""}<button type="button" class="btn rouge" data-b="enlever">Enlever</button></div>` : "";
   majAnnuler();
 }
@@ -777,6 +799,7 @@ function peindreCases(grille, vrai) {
     if ((x.dessin ?? null) !== html) { x.dessin = html; x.innerHTML = html; }
     x.title = d ? d.nom : "";
   }
+  enDirect();
 }
 /* ---------- Annuler : instantanés du potager avant chaque modification ---------- */
 const histo = [];
@@ -1080,8 +1103,17 @@ function choisirRecolte(id) {
   $("#varRecolteL").hidden = !vs.length && !autres.length;
   etapeRecolte("poids");
 }
-const kgTxt = (g) => (g >= 1000 ? fmt(g / 1000, g % 1000 ? (g % 100 ? 2 : 1) : 0) + " kg" : fmt(g) + " g");
-function majPoids() { $("#totalPoids").textContent = kgTxt(rG); $("#poidsNoter").disabled = !rG; }
+const kgTxt = (g) => (g >= 1000 ? fmt(g / 1000, g % 1000 ? (g % 10 ? 3 : g % 100 ? 2 : 1) : 0) + " kg" : fmt(g) + " g");
+// ecrit : la personne est en train de taper, on ne touche pas à son texte
+function majPoids(ecrit) {
+  if (!ecrit) $("#totalPoids").value = rG || "";
+  $("#totalKg").textContent = rG >= 1000 || /[.,]/.test($("#totalPoids").value) ? `soit ${kgTxt(rG)}` : "Touchez le chiffre pour écrire le poids exact";
+  $("#poidsNoter").disabled = !rG;
+}
+// « 375 » : des grammes ; « 1,5 » : des kilos
+$("#totalPoids").addEventListener("input", (e) => { const t = e.target.value.replace(/[^\d.,]/g, "").replace(",", "."), n = parseFloat(t) || 0; if (t !== e.target.value.replace(",", ".")) e.target.value = t.replace(".", ","); rG = Math.min(999000, Math.round(t.includes(".") ? n * 1000 : n)); majPoids(true); });
+$("#totalPoids").addEventListener("blur", () => majPoids());
+$("#totalPoids").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
 $("#chercheRecolte").addEventListener("input", rendreChoixLegumes);
 $("#chercheRecolte").addEventListener("keydown", (e) => {
   if (e.key !== "Enter") return;
@@ -1090,7 +1122,7 @@ $("#chercheRecolte").addEventListener("keydown", (e) => {
 });
 $("#recolteFermer").onclick = () => $("#recolteDlg").close();
 $("#choixLegumes").addEventListener("click", (e) => { const b = e.target.closest(".pas"); if (b) choisirRecolte(b.dataset.id); });
-document.querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => { rG += +b.dataset.g; majPoids(); }));
+document.querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => { rG = Math.min(999000, rG + +b.dataset.g); majPoids(); }));
 $("#poidsZero").onclick = () => { rG = 0; majPoids(); };
 $("#poidsRetour").onclick = () => etapeRecolte("legume");
 $("#poidsNoter").onclick = () => {
@@ -1165,7 +1197,7 @@ function rendreCarnet(B) {
   const vus = toutVoir ? liste : liste.slice(0, 5);
   $("#carnet").innerHTML = `<h2>Mon carnet de récolte</h2>` +
     boutonsAn(annees, an) + (liste.length
-    ? `<div class="compteurs"><div><b>${fmt(kg, kg < 10 ? 1 : 0)}<small> kg</small></b><span>récoltés en ${an}</span></div><div><b>${fmt(eur)}<small> €</small></b><span>économisés</span></div>${pct === null ? "" : `<div><b>${pct}<small> %</small></b><span>du prévu</span></div>`}</div>
+    ? `<div class="compteurs"><div><b>${fmt(kg, kg < 10 ? 1 : 0)}<small> kg</small></b><span>récoltés en ${an}</span></div><div><b>${fmt(eur)}<small> €</small></b><span>au prix du bio au marché</span></div>${pct === null ? "" : `<div><b>${pct}<small> %</small></b><span>du prévu</span></div>`}</div>
       <ul class="journal">${vus.map((r) => `<li><span class="mini">${ico(CULTURE[r.c])}</span><span class="qui">${esc(CULTURE[r.c].nom)}${r.v ? `<small>${esc(r.v)}</small>` : ""}</span><span class="quand">${jourTxt(r.d)}</span><b>${kgTxt(r.g)}</b><button type="button" class="suppr-r" data-r="${r.id}" aria-label="Supprimer cette récolte">✕</button></li>`).join("")}</ul>
       ${liste.length > 5 ? `<button type="button" class="lien" id="toutVoir">${toutVoir ? "Réduire" : `Voir les ${liste.length} récoltes`}</button>` : ""}`
     : `<p class="note">Rien de noté en ${an}. À chaque cueillette, touchez « J'ai récolté » : le compteur monte tout seul.</p>`);
