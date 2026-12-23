@@ -32,7 +32,7 @@
 - 2026-12-23 (v35), demandes de l'utilisateur : alerte quand un légume manque de soleil selon l'exposition de sa planche (carte, planche, fenêtre « Sol », aperçu et voix) ; affichage environ 15 % plus petit sur très petit écran (iPhone en affichage agrandi) ; historique automatique du jardin (`journal.js`, carte « Historique » d'« Au jardin », gardé sur l'appareil et dans la sauvegarde) ; suppression à la voix d'une planche ou d'un élément entier (« j'ai supprimé la mare »). Mise en ligne validée par l'utilisateur.
 
 - **Version 36** : bacs de culture distincts des planches au sol (rectangulaires ou ronds, avec profondeur) ; protections posées sur les planches (voile d'hivernage, voile de forçage, tunnel nantais, filet anti-insectes) et conseils selon le légume, la saison et le climat ; historique précis (quantité, variété, planche, nombre de pièces) ; placement logique des éléments ajoutés ; mètre (distances et surfaces) et tableau des surfaces du jardin. Mise en ligne validée le 2026-12-23.
-- **Version 37** : bouton « Parler » dans « Dire » sur ordinateur (Chrome, Edge, Safari) ; ailleurs, le raccourci de dictée du système est indiqué. Mise en ligne à valider.
+- **Version 37** : bouton « Parler » dans « Dire » sur ordinateur (Chrome, Edge, Safari) ; ailleurs, le raccourci de dictée du système est indiqué. Mise en ligne validée le 2026-12-23.
 
 ## Reste à faire
 
