@@ -894,7 +894,7 @@ dialog #toast { top: calc(14px + env(safe-area-inset-top)); bottom: auto; }
 .barre .gain { float: right; margin-left: 8px; padding: 2px 10px; font-size: 16px; border-radius: 99px; background: var(--herbe); color: var(--vert); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (min-width: 821px) { .palette .barre { position: sticky; top: 76px; z-index: 5; box-shadow: 0 4px 14px rgba(30,60,30,.16); } }
 /* Le même gain, au-dessus du doigt */
-.gain-doigt { position: fixed; z-index: 40; left: 0; top: 0; translate: -50% 0; padding: 5px 13px; border-radius: 99px; background: var(--vert); color: #fff; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .35s; box-shadow: 0 4px 14px rgba(20,45,20,.3); }
+.gain-doigt { position: fixed; z-index: 40; left: 50%; top: 0; translate: -50% 0; padding: 5px 13px; border-radius: 99px; background: var(--vert); color: #fff; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .35s; box-shadow: 0 4px 14px rgba(20,45,20,.3); }
 .gain-doigt.la { opacity: 1; transition-duration: .1s; }
 
 /* À vérifier : une seule présentation pour tous les avertissements */
