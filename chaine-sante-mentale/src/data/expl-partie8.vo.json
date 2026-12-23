@@ -1,5 +1,5 @@
 {
- "duration": 144.682,
+ "duration": 143.952,
  "sentences": [
   {
    "text": "Reprenons notre cercle.",
@@ -1791,11 +1791,11 @@
     {
      "word": "soins",
      "start": 114.8,
-     "end": 115.12
+     "end": 115.1
     },
     {
      "word": "quand",
-     "start": 115.12,
+     "start": 115.1,
      "end": 115.38
     },
     {
@@ -1918,351 +1918,351 @@
   },
   {
    "text": "Il y a de bonnes semaines, puis une mauvaise, et une mauvaise semaine n'efface pas le chemin parcouru.",
-   "start": 123.54,
-   "end": 130.16,
+   "start": 123.95,
+   "end": 129.44,
    "words": [
     {
      "word": "Il",
-     "start": 123.54,
-     "end": 123.68
+     "start": 123.95,
+     "end": 124.04
     },
     {
      "word": "y",
-     "start": 123.68,
-     "end": 123.8
+     "start": 124.04,
+     "end": 124.16
     },
     {
      "word": "a",
-     "start": 123.8,
-     "end": 123.94
+     "start": 124.16,
+     "end": 124.19
     },
     {
      "word": "de",
-     "start": 123.94,
-     "end": 125.02
+     "start": 124.19,
+     "end": 124.3
     },
     {
      "word": "bonnes",
-     "start": 125.02,
-     "end": 125.3
+     "start": 124.3,
+     "end": 124.56
     },
     {
      "word": "semaines",
+     "start": 124.56,
+     "end": 124.96
+    },
+    {
+     "word": "puis",
+     "start": 125.18,
+     "end": 125.3
+    },
+    {
+     "word": "une",
      "start": 125.3,
      "end": 125.68
     },
     {
-     "word": "puis",
-     "start": 125.84,
-     "end": 126.04
-    },
-    {
-     "word": "une",
-     "start": 126.04,
-     "end": 126.42
-    },
-    {
      "word": "mauvaise",
-     "start": 126.42,
-     "end": 126.92
+     "start": 125.68,
+     "end": 126.2
     },
     {
      "word": "et",
-     "start": 127.3,
-     "end": 127.36
+     "start": 126.57,
+     "end": 126.64
     },
     {
      "word": "une",
-     "start": 127.36,
-     "end": 127.5
+     "start": 126.64,
+     "end": 126.76
     },
     {
      "word": "mauvaise",
-     "start": 127.5,
-     "end": 127.84
+     "start": 126.76,
+     "end": 127.1
     },
     {
      "word": "semaine",
-     "start": 127.84,
-     "end": 128.3
+     "start": 127.1,
+     "end": 127.56
     },
     {
      "word": "n'efface",
-     "start": 128.3,
-     "end": 128.84
+     "start": 127.56,
+     "end": 128.1
     },
     {
      "word": "pas",
-     "start": 128.84,
-     "end": 129.18
+     "start": 128.1,
+     "end": 128.46
     },
     {
      "word": "le",
-     "start": 129.18,
-     "end": 129.46
+     "start": 128.46,
+     "end": 128.72
     },
     {
      "word": "chemin",
-     "start": 129.46,
-     "end": 129.69
+     "start": 128.72,
+     "end": 128.96
     },
     {
      "word": "parcouru",
-     "start": 129.69,
-     "end": 130.16
+     "start": 128.96,
+     "end": 129.44
     }
    ]
   },
   {
    "text": "Il faut aussi savoir que la dépression peut revenir.",
-   "start": 131.04,
-   "end": 133.26,
+   "start": 130.31,
+   "end": 132.52,
    "words": [
     {
      "word": "Il",
-     "start": 131.04,
-     "end": 131.13
+     "start": 130.31,
+     "end": 130.4
     },
     {
      "word": "faut",
-     "start": 131.13,
-     "end": 131.28
+     "start": 130.4,
+     "end": 130.56
     },
     {
      "word": "aussi",
-     "start": 131.28,
-     "end": 131.62
+     "start": 130.56,
+     "end": 130.88
     },
     {
      "word": "savoir",
-     "start": 131.62,
-     "end": 131.96
+     "start": 130.88,
+     "end": 131.22
     },
     {
      "word": "que",
-     "start": 131.96,
-     "end": 132.13
+     "start": 131.22,
+     "end": 131.41
     },
     {
      "word": "la",
-     "start": 132.13,
-     "end": 132.26
+     "start": 131.41,
+     "end": 131.52
     },
     {
      "word": "dépression",
-     "start": 132.26,
-     "end": 132.68
+     "start": 131.52,
+     "end": 131.96
     },
     {
      "word": "peut",
-     "start": 132.68,
-     "end": 132.91
+     "start": 131.96,
+     "end": 132.18
     },
     {
      "word": "revenir",
-     "start": 132.91,
-     "end": 133.26
+     "start": 132.18,
+     "end": 132.52
     }
    ]
   },
   {
    "text": "Après un premier épisode, on estime que c'est le cas pour environ une personne sur deux.",
-   "start": 133.71,
-   "end": 137.66,
+   "start": 132.98,
+   "end": 136.94,
    "words": [
     {
      "word": "Après",
-     "start": 133.71,
-     "end": 133.88
+     "start": 132.98,
+     "end": 133.16
     },
     {
      "word": "un",
-     "start": 133.88,
-     "end": 134.02
+     "start": 133.16,
+     "end": 133.3
     },
     {
      "word": "premier",
-     "start": 134.02,
-     "end": 134.26
+     "start": 133.3,
+     "end": 133.54
     },
     {
      "word": "épisode",
-     "start": 134.26,
-     "end": 134.66
+     "start": 133.54,
+     "end": 133.94
     },
     {
      "word": "on",
-     "start": 134.97,
-     "end": 135.04
+     "start": 134.26,
+     "end": 134.3
     },
     {
      "word": "estime",
-     "start": 135.04,
-     "end": 135.32
+     "start": 134.3,
+     "end": 134.6
     },
     {
      "word": "que",
-     "start": 135.32,
-     "end": 135.44
+     "start": 134.6,
+     "end": 134.72
     },
     {
      "word": "c'est",
-     "start": 135.44,
-     "end": 135.62
+     "start": 134.72,
+     "end": 134.88
     },
     {
      "word": "le",
-     "start": 135.62,
-     "end": 135.74
+     "start": 134.88,
+     "end": 135.0
     },
     {
      "word": "cas",
-     "start": 135.74,
-     "end": 135.96
+     "start": 135.0,
+     "end": 135.24
     },
     {
      "word": "pour",
-     "start": 135.96,
-     "end": 136.26
+     "start": 135.24,
+     "end": 135.52
     },
     {
      "word": "environ",
-     "start": 136.26,
-     "end": 136.66
+     "start": 135.52,
+     "end": 135.91
     },
     {
      "word": "une",
-     "start": 136.66,
-     "end": 137.0
+     "start": 135.91,
+     "end": 136.28
     },
     {
      "word": "personne",
-     "start": 137.0,
-     "end": 137.3
+     "start": 136.28,
+     "end": 136.58
     },
     {
      "word": "sur",
-     "start": 137.3,
-     "end": 137.52
+     "start": 136.58,
+     "end": 136.78
     },
     {
      "word": "deux",
-     "start": 137.52,
-     "end": 137.66
+     "start": 136.78,
+     "end": 136.94
     }
    ]
   },
   {
    "text": "Le savoir, ça sert à quelque chose.",
-   "start": 138.31,
-   "end": 140.06,
+   "start": 137.58,
+   "end": 139.32,
    "words": [
     {
      "word": "Le",
-     "start": 138.31,
-     "end": 138.4
+     "start": 137.58,
+     "end": 137.66
     },
     {
      "word": "savoir",
-     "start": 138.4,
-     "end": 138.82
+     "start": 137.66,
+     "end": 138.08
     },
     {
      "word": "ça",
-     "start": 138.86,
-     "end": 139.22
+     "start": 138.24,
+     "end": 138.47
     },
     {
      "word": "sert",
-     "start": 139.22,
-     "end": 139.46
+     "start": 138.47,
+     "end": 138.74
     },
     {
      "word": "à",
-     "start": 139.46,
-     "end": 139.56
+     "start": 138.74,
+     "end": 138.84
     },
     {
      "word": "quelque",
-     "start": 139.56,
-     "end": 139.76
+     "start": 138.84,
+     "end": 139.02
     },
     {
      "word": "chose",
-     "start": 139.76,
-     "end": 140.06
+     "start": 139.02,
+     "end": 139.32
     }
    ]
   },
   {
    "text": "Quand on connaît ses premiers signes, on peut demander de l'aide plus tôt.",
-   "start": 140.06,
-   "end": 144.54,
+   "start": 139.32,
+   "end": 143.8,
    "words": [
     {
      "word": "Quand",
-     "start": 140.06,
-     "end": 140.58
+     "start": 139.32,
+     "end": 139.84
     },
     {
      "word": "on",
-     "start": 140.58,
-     "end": 140.72
+     "start": 139.84,
+     "end": 139.97
     },
     {
      "word": "connaît",
-     "start": 140.72,
-     "end": 141.06
+     "start": 139.97,
+     "end": 140.32
     },
     {
      "word": "ses",
-     "start": 141.06,
-     "end": 141.24
+     "start": 140.32,
+     "end": 140.5
     },
     {
      "word": "premiers",
-     "start": 141.24,
-     "end": 141.68
+     "start": 140.5,
+     "end": 140.94
     },
     {
      "word": "signes",
-     "start": 141.68,
-     "end": 142.18
+     "start": 140.94,
+     "end": 141.46
     },
     {
      "word": "on",
-     "start": 142.33,
-     "end": 142.76
+     "start": 141.6,
+     "end": 142.04
     },
     {
      "word": "peut",
-     "start": 142.76,
-     "end": 143.0
+     "start": 142.04,
+     "end": 142.26
     },
     {
      "word": "demander",
-     "start": 143.0,
-     "end": 143.6
+     "start": 142.26,
+     "end": 142.86
     },
     {
      "word": "de",
-     "start": 143.6,
-     "end": 143.84
+     "start": 142.86,
+     "end": 143.1
     },
     {
      "word": "l'aide",
-     "start": 143.84,
-     "end": 144.08
+     "start": 143.1,
+     "end": 143.36
     },
     {
      "word": "plus",
-     "start": 144.08,
-     "end": 144.44
+     "start": 143.36,
+     "end": 143.68
     },
     {
      "word": "tôt",
-     "start": 144.44,
-     "end": 144.54
+     "start": 143.68,
+     "end": 143.8
     }
    ]
   }

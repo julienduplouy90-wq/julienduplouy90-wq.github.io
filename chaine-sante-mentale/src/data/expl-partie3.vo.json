@@ -728,7 +728,7 @@
    ]
   },
   {
-   "text": "Dans le groupe sans dépression, 99,5 %.",
+   "text": "Dans le groupe sans dépression, 99,5%.",
    "start": 46.97,
    "end": 49.84,
    "words": [
@@ -758,14 +758,14 @@
      "end": 48.08
     },
     {
-     "word": "995",
+     "word": "99,5%",
      "start": 48.28,
      "end": 49.84
     }
    ]
   },
   {
-   "text": "Dans le groupe en dépression, 99,4 %.",
+   "text": "Dans le groupe en dépression, 99,4%.",
    "start": 49.84,
    "end": 53.76,
    "words": [
@@ -795,7 +795,7 @@
      "end": 51.78
     },
     {
-     "word": "994",
+     "word": "99,4%",
      "start": 52.08,
      "end": 53.76
     }
