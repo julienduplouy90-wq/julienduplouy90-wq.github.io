@@ -43,7 +43,7 @@
 - **Version 45** : une fois le nord réglé, plus de lettres sur le plan, seulement une petite boussole discrète (aussi sur le dossier imprimé). Mise en ligne validée le 2026-12-23.
 - **Version 46** : dès qu'il y a deux potagers, leurs noms s'affichent sous le menu : un toucher pour changer, sans quitter l'onglet. Téléphone couché : un bouton en haut. Mise en ligne validée le 2026-12-23.
 - **Version 47** : chaque potager peut être supprimé, même celui affiché et le dernier (retour à l'accueil) ; bouton « Supprimer tous mes potagers ». Dans les réglages, « Tout effacer » devient « Effacer le plan ». Mise en ligne validée le 2026-12-23.
-- **Version 48** : quantités à semer et à planter (`quantites.js`) dans « Cette semaine », le calendrier, la fenêtre de chaque légume (avec distances et poquets), « Fais-moi mon potager », le dossier ; liste « Graines et plants à prévoir » dans le calendrier. Mise en ligne à valider.
+- **Version 48** : quantités à semer et à planter (`quantites.js`) dans « Cette semaine », le calendrier, la fenêtre de chaque légume (avec distances et poquets), « Fais-moi mon potager », le dossier ; liste « Graines et plants à prévoir » dans le calendrier. Mise en ligne validée le 2026-12-23.
 
 ## Reste à faire
 
