@@ -20,15 +20,28 @@ function creerPotagers({ optionsDebut, ceMois, debutLong, $, esc, etat, montrer,
     if (pid === etat().pid || !ranger()) return; const x = lire().find((q) => q.pid === pid), s = x && nettoyer(x.etat); if (!s) return info("Ce potager n'a pas pu être ouvert.");
     s.pid = pid; montrer(s); $("#potDlg").close(); if (!muet) info(`${nomDe(s)} ✔`);
   }
-  // Dès qu'il y a deux potagers : leurs noms sous le menu, un toucher suffit pour changer.
-  let barre = "";
-  function montrerBarre() {
-    const L = liste(), ici = etat().pid, B = $("#potBarre"), deux = L.length > 1; B.hidden = $("#potRond").hidden = !deux;
-    const h = deux ? L.map(({ pid, etat: s }) => `<button type="button" data-pot="${pid}" aria-pressed="${pid === ici}">${esc(nomDe(s))}</button>`).join("") + '<button type="button" class="tous" aria-label="Gérer mes potagers" title="Renommer, supprimer, ajouter">•••</button>' : "";
-    if (h !== barre) { barre = h; B.innerHTML = h; const b = B.querySelector('[aria-pressed="true"]'); if (b) B.scrollLeft = b.offsetLeft - (B.clientWidth - b.offsetWidth) / 2; }
-    return L.length;
+  // Dès qu'il y a deux potagers : toucher le nom, en haut, ouvre un petit menu pour passer de l'un à l'autre.
+  const M = $("#potMenu"), N = $("#potNom"), O = $("#potRond"); let ancre = N;
+  function fermerMenu(rendreFocus) { if (M.hidden) return; M.hidden = true; N.setAttribute("aria-expanded", false); O.setAttribute("aria-expanded", false); if (rendreFocus) ancre.focus({ preventScroll: true }); }
+  function majNom() {
+    const n = liste().length, deux = n > 1; O.hidden = !deux; N.classList.toggle("choix", deux); fermerMenu();
+    for (const b of [N, O]) if (deux) { b.setAttribute("aria-haspopup", "true"); b.setAttribute("aria-expanded", false); } else { b.removeAttribute("aria-haspopup"); b.removeAttribute("aria-expanded"); }
+    return n;
   }
-  $("#potBarre").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (!b.dataset.pot) return ouvrir(); const pid = +b.dataset.pot; aller(pid, true); $("#potBarre").querySelector(`[data-pot="${pid}"]`)?.focus({ preventScroll: true }); });
+  function choisir(b) {
+    const L = liste(), ici = etat().pid; if (L.length < 2) return ouvrir(); if (!M.hidden) return fermerMenu(); ancre = b;
+    M.innerHTML = L.map(({ pid, etat: s }) => `<button type="button" data-pot="${pid}"${pid === ici ? ' aria-current="true"' : ""}><span>${esc(nomDe(s))}</span></button>`).join("") + '<button type="button" class="tous">Gérer mes potagers</button>';
+    M.hidden = false; b.setAttribute("aria-expanded", true); const r = b.getBoundingClientRect(), w = M.offsetWidth;
+    M.style.top = r.bottom + 6 + "px"; M.style.left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - w - 8)) + "px"; M.style.maxHeight = innerHeight - r.bottom - 16 + "px";
+    const c = M.querySelector("[aria-current]"); c.focus({ preventScroll: true }); M.scrollTop = c.offsetTop - 60;
+  }
+  N.onclick = () => choisir(N); O.onclick = () => choisir(O);
+  M.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; fermerMenu(true); if (b.classList.contains("tous")) ouvrir(); else aller(+b.dataset.pot, true); });
+  M.addEventListener("keydown", (e) => { const l = [...M.children], k = l.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); l[(k + d + l.length) % l.length].focus(); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !M.hidden) { e.stopPropagation(); fermerMenu(true); } }, true);
+  document.addEventListener("pointerdown", (e) => { if (!M.hidden && !M.contains(e.target) && !N.contains(e.target) && !O.contains(e.target)) fermerMenu(); }, true);
+  M.addEventListener("focusout", (e) => { if (e.relatedTarget && !M.contains(e.relatedTarget) && e.relatedTarget !== ancre) fermerMenu(); });
+  addEventListener("scroll", () => fermerMenu(), { passive: true }); addEventListener("resize", () => fermerMenu());
   let renomme = 0;
   function dessiner() {
     const L = liste(), ici = etat().pid;
@@ -49,7 +62,7 @@ function creerPotagers({ optionsDebut, ceMois, debutLong, $, esc, etat, montrer,
   $("#potTous").onclick = async () => { const n = liste().length; if (await demander(`Supprimer vos ${n} potagers, avec leurs carnets de récolte et leurs notes ? C'est définitif.`)) supprimer(liste().map((x) => x.pid)); };
   function renommer(pid) {
     const t = $("#potSaisie").value.trim().slice(0, 30), poser = (s) => { if (t && t !== "Mon potager") s.titre = t; else delete s.titre; }; renomme = 0;
-    if (pid === etat().pid) { poser(etat()); montrer(etat(), true); } else { const l = lire(), x = l.find((q) => q.pid === pid); if (x) { poser(x.etat); ecrire(l); montrerBarre(); } }
+    if (pid === etat().pid) { poser(etat()); montrer(etat(), true); } else { const l = lire(), x = l.find((q) => q.pid === pid); if (x) { poser(x.etat); ecrire(l); majNom(); } }
     dessiner();
   }
   $("#potListe").addEventListener("click", async (e) => {
@@ -65,5 +78,5 @@ function creerPotagers({ optionsDebut, ceMois, debutLong, $, esc, etat, montrer,
   // Le même appareil, deux onglets : si l'autre a changé de potager, celui-ci se remet à jour au lieu de l'écraser.
   addEventListener("storage", (e) => { if (e.key !== "planif-potager-v2" || !e.newValue) return; try { const p = JSON.parse(e.newValue).pid; if (p && p !== etat().pid) location.reload(); } catch { /* illisible */ } });
   function ouvrir() { renomme = 0; dessiner(); ouvrirDlg("#potDlg"); }
-  return { redessiner: dessiner, nomDe, ajouter, montrerBarre, ouvrir };
+  return { redessiner: dessiner, nomDe, ajouter, majNom, ouvrir };
 }
