@@ -1,16 +1,43 @@
-/* Hors-ligne : réseau d'abord, cache en secours (l'app reste utilisable au jardin sans connexion). */
-const CACHE = "planif-potager-v19";
-const FICHIERS = ["./", "index.html", "style.css", "app.js", "data.js", "credits.js", "icon.svg", "manifest.webmanifest"];
-self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS))); self.skipWaiting(); });
-self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));
-  self.clients.claim();
+/* Hors-ligne : tout est gardé dès la première visite (photos comprises).
+   Page : réseau d'abord, mais 3 s au plus (réseau faible au jardin). Le reste : cache d'abord.
+   V doit être égal au ?v= de index.html. */
+const V = "20";
+const CACHE = "planif-potager-v" + V;
+importScripts("data.js?v=" + V);
+const FICHIERS = ["./", "style.css?v=" + V, "data.js?v=" + V, "credits.js?v=" + V, "app.js?v=" + V, "icon.svg", "manifest.webmanifest", "polices/outfit.woff2"];
+const PHOTOS = CULTURES.map((c) => `img/${c.id}.webp`);
+const neuf = (u) => new Request(u, { cache: "reload" });
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CACHE).then(async (c) => {
+    await c.addAll(FICHIERS.map(neuf));
+    await Promise.allSettled(PHOTOS.map((u) => c.add(neuf(u))));
+  }));
+  self.skipWaiting();
 });
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("planif-potager-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+async function page(req) {
+  const c = await caches.open(CACHE);
+  const garde = () => c.match("./");
+  const reseau = fetch(req).then((r) => { if (r.ok) c.put("./", r.clone()); return r; });
+  const attente = new Promise((res) => setTimeout(res, 3000)).then(garde);
+  try { return (await Promise.race([reseau, attente])) || (await reseau); }
+  catch { return (await garde()) || Response.error(); }
+}
+async function fichier(req) {
+  const c = await caches.open(CACHE);
+  const deja = await c.match(req);
+  if (deja) return deja;
+  try {
+    const r = await fetch(req);
+    if (r.ok) c.put(req, r.clone());
+    return r;
+  } catch { return (await c.match(req, { ignoreSearch: true })) || Response.error(); }
+}
 self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
-  e.respondWith(
-    fetch(e.request)
-      .then((r) => { const copie = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copie)); return r; })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }))
-  );
+  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith(e.request.mode === "navigate" ? page(e.request) : fichier(e.request));
 });

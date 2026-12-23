@@ -14,7 +14,7 @@ Test appliqué à chaque fonctionnalité : *« si je la retire, l'app résout-el
 | 4 | **Alertes de voisinage** : cultures ennemies côte à côte signalées, amis et ennemis dans la fiche | fait |
 | 5 | **Données à soi** : enregistrement automatique dans le navigateur, sauvegarde et chargement d'un fichier, fonctionne hors-ligne (PWA) | fait |
 
-Confort d'utilisation (sans nouvelle fonctionnalité) : mode d'emploi au démarrage, bouton Annuler, recherche de légume, potager d'exemple avec « Partir d'un potager vide », fiche complète sur téléphone.
+Confort d'utilisation (sans nouvelle fonctionnalité) : mode d'emploi au démarrage, bouton Annuler, recherche de légume, potager d'exemple avec « Partir d'un potager vide », fiche complète sur téléphone, climat trouvé par département et altitude dès l'accueil, mois au choix dans le calendrier.
 
 ## Hors cadre — volontairement repoussé
 
@@ -32,8 +32,8 @@ Ne pas l'ajouter, même si c'est rapide à coder :
 À reprendre **une par une**, seulement si l'usage le demande :
 
 1. **Mode « Au jardin »** (choisi par l'utilisateur le 2026-12-19, **fait**) : écran ouvert en un geste au potager, téléphone en main.
-   - « Cette semaine » : quoi semer, planter, récolter maintenant dans son climat, même sans plan dessiné ; un toucher sur un légume dit s'il est encore temps.
-   - Carnet de récolte en deux touches (légume, puis quantité) : kilos de la saison et économies cumulées, face aux récoltes estimées.
+   - « Cette semaine » : quoi semer, planter, récolter maintenant dans son climat, même sans plan dessiné ; un toucher sur un légume dit s'il est encore temps. Semis au chaud et en place séparés. « C'est fait » coche un semis ou une plantation (sans rappel ni notification).
+   - Carnet de récolte en deux touches (légume, puis quantité) : kilos de la saison et économies cumulées, face aux récoltes estimées ; date modifiable, historique complet par année.
 2. Rotation sur plusieurs années (alerte si la même famille revient sur la même planche).
 3. Impression ou export image du plan.
 4. Cultures personnalisées (nom, photo, dates, rendement).
