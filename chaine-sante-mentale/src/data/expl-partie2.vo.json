@@ -1,0 +1,1622 @@
+{
+ "duration": 104.436,
+ "sentences": [
+  {
+   "text": "Je déprime, il pleut.",
+   "start": 0.06,
+   "end": 1.6,
+   "words": [
+    {
+     "word": "Je",
+     "start": 0.06,
+     "end": 0.18
+    },
+    {
+     "word": "déprime",
+     "start": 0.18,
+     "end": 0.72
+    },
+    {
+     "word": "il",
+     "start": 0.95,
+     "end": 1.26
+    },
+    {
+     "word": "pleut",
+     "start": 1.26,
+     "end": 1.6
+    }
+   ]
+  },
+  {
+   "text": "Ce film m'a mis en dépression.",
+   "start": 2.16,
+   "end": 3.58,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 2.16,
+     "end": 2.25
+    },
+    {
+     "word": "film",
+     "start": 2.25,
+     "end": 2.5
+    },
+    {
+     "word": "m'a",
+     "start": 2.5,
+     "end": 2.78
+    },
+    {
+     "word": "mis",
+     "start": 2.78,
+     "end": 2.92
+    },
+    {
+     "word": "en",
+     "start": 2.92,
+     "end": 3.08
+    },
+    {
+     "word": "dépression",
+     "start": 3.08,
+     "end": 3.58
+    }
+   ]
+  },
+  {
+   "text": "On le dit tous, mais pour un médecin, le mot désigne quelque chose de précis.",
+   "start": 4.3,
+   "end": 8.14,
+   "words": [
+    {
+     "word": "On",
+     "start": 4.3,
+     "end": 4.36
+    },
+    {
+     "word": "le",
+     "start": 4.36,
+     "end": 4.48
+    },
+    {
+     "word": "dit",
+     "start": 4.48,
+     "end": 4.62
+    },
+    {
+     "word": "tous",
+     "start": 4.62,
+     "end": 4.96
+    },
+    {
+     "word": "mais",
+     "start": 5.57,
+     "end": 5.64
+    },
+    {
+     "word": "pour",
+     "start": 5.64,
+     "end": 5.82
+    },
+    {
+     "word": "un",
+     "start": 5.82,
+     "end": 5.92
+    },
+    {
+     "word": "médecin",
+     "start": 5.92,
+     "end": 6.32
+    },
+    {
+     "word": "le",
+     "start": 6.52,
+     "end": 6.62
+    },
+    {
+     "word": "mot",
+     "start": 6.62,
+     "end": 6.76
+    },
+    {
+     "word": "désigne",
+     "start": 6.76,
+     "end": 7.14
+    },
+    {
+     "word": "quelque",
+     "start": 7.14,
+     "end": 7.38
+    },
+    {
+     "word": "chose",
+     "start": 7.38,
+     "end": 7.6
+    },
+    {
+     "word": "de",
+     "start": 7.6,
+     "end": 7.74
+    },
+    {
+     "word": "précis",
+     "start": 7.74,
+     "end": 8.14
+    }
+   ]
+  },
+  {
+   "text": "La tristesse est une émotion, elle a souvent une raison, une rupture, un deuil, une mauvaise nouvelle.",
+   "start": 8.71,
+   "end": 14.6,
+   "words": [
+    {
+     "word": "La",
+     "start": 8.71,
+     "end": 8.77
+    },
+    {
+     "word": "tristesse",
+     "start": 8.77,
+     "end": 9.26
+    },
+    {
+     "word": "est",
+     "start": 9.26,
+     "end": 9.46
+    },
+    {
+     "word": "une",
+     "start": 9.46,
+     "end": 9.61
+    },
+    {
+     "word": "émotion",
+     "start": 9.61,
+     "end": 10.02
+    },
+    {
+     "word": "elle",
+     "start": 10.43,
+     "end": 10.72
+    },
+    {
+     "word": "a",
+     "start": 10.72,
+     "end": 10.82
+    },
+    {
+     "word": "souvent",
+     "start": 10.82,
+     "end": 11.06
+    },
+    {
+     "word": "une",
+     "start": 11.06,
+     "end": 11.24
+    },
+    {
+     "word": "raison",
+     "start": 11.24,
+     "end": 11.56
+    },
+    {
+     "word": "une",
+     "start": 11.91,
+     "end": 12.02
+    },
+    {
+     "word": "rupture",
+     "start": 12.02,
+     "end": 12.46
+    },
+    {
+     "word": "un",
+     "start": 12.92,
+     "end": 13.02
+    },
+    {
+     "word": "deuil",
+     "start": 13.02,
+     "end": 13.36
+    },
+    {
+     "word": "une",
+     "start": 13.84,
+     "end": 13.96
+    },
+    {
+     "word": "mauvaise",
+     "start": 13.96,
+     "end": 14.32
+    },
+    {
+     "word": "nouvelle",
+     "start": 14.32,
+     "end": 14.6
+    }
+   ]
+  },
+  {
+   "text": "Elle vient par vagues.",
+   "start": 15.43,
+   "end": 16.26,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 15.43,
+     "end": 15.52
+    },
+    {
+     "word": "vient",
+     "start": 15.52,
+     "end": 15.72
+    },
+    {
+     "word": "par",
+     "start": 15.72,
+     "end": 15.94
+    },
+    {
+     "word": "vagues",
+     "start": 15.94,
+     "end": 16.26
+    }
+   ]
+  },
+  {
+   "text": "Entre deux vagues, on peut encore rire à une blague, ou avoir envie d'un bon repas.",
+   "start": 16.97,
+   "end": 21.06,
+   "words": [
+    {
+     "word": "Entre",
+     "start": 16.97,
+     "end": 17.14
+    },
+    {
+     "word": "deux",
+     "start": 17.14,
+     "end": 17.34
+    },
+    {
+     "word": "vagues",
+     "start": 17.34,
+     "end": 17.6
+    },
+    {
+     "word": "on",
+     "start": 17.71,
+     "end": 17.78
+    },
+    {
+     "word": "peut",
+     "start": 17.78,
+     "end": 17.92
+    },
+    {
+     "word": "encore",
+     "start": 17.92,
+     "end": 18.23
+    },
+    {
+     "word": "rire",
+     "start": 18.23,
+     "end": 18.54
+    },
+    {
+     "word": "à",
+     "start": 18.54,
+     "end": 18.7
+    },
+    {
+     "word": "une",
+     "start": 18.7,
+     "end": 18.84
+    },
+    {
+     "word": "blague",
+     "start": 18.84,
+     "end": 19.22
+    },
+    {
+     "word": "ou",
+     "start": 19.22,
+     "end": 19.6
+    },
+    {
+     "word": "avoir",
+     "start": 19.6,
+     "end": 19.94
+    },
+    {
+     "word": "envie",
+     "start": 19.94,
+     "end": 20.42
+    },
+    {
+     "word": "d'un",
+     "start": 20.42,
+     "end": 20.62
+    },
+    {
+     "word": "bon",
+     "start": 20.62,
+     "end": 20.76
+    },
+    {
+     "word": "repas",
+     "start": 20.76,
+     "end": 21.06
+    }
+   ]
+  },
+  {
+   "text": "La dépression, elle, est une maladie.",
+   "start": 21.86,
+   "end": 24.12,
+   "words": [
+    {
+     "word": "La",
+     "start": 21.86,
+     "end": 21.94
+    },
+    {
+     "word": "dépression",
+     "start": 21.94,
+     "end": 22.4
+    },
+    {
+     "word": "elle",
+     "start": 22.84,
+     "end": 23.02
+    },
+    {
+     "word": "est",
+     "start": 23.42,
+     "end": 23.52
+    },
+    {
+     "word": "une",
+     "start": 23.52,
+     "end": 23.66
+    },
+    {
+     "word": "maladie",
+     "start": 23.66,
+     "end": 24.12
+    }
+   ]
+  },
+  {
+   "text": "Et pour la reconnaître, les médecins regardent trois choses.",
+   "start": 24.36,
+   "end": 27.36,
+   "words": [
+    {
+     "word": "Et",
+     "start": 24.36,
+     "end": 24.68
+    },
+    {
+     "word": "pour",
+     "start": 24.68,
+     "end": 24.84
+    },
+    {
+     "word": "la",
+     "start": 24.84,
+     "end": 24.98
+    },
+    {
+     "word": "reconnaître",
+     "start": 24.98,
+     "end": 25.54
+    },
+    {
+     "word": "les",
+     "start": 25.73,
+     "end": 25.82
+    },
+    {
+     "word": "médecins",
+     "start": 25.82,
+     "end": 26.14
+    },
+    {
+     "word": "regardent",
+     "start": 26.14,
+     "end": 26.62
+    },
+    {
+     "word": "trois",
+     "start": 26.62,
+     "end": 27.0
+    },
+    {
+     "word": "choses",
+     "start": 27.0,
+     "end": 27.36
+    }
+   ]
+  },
+  {
+   "text": "D'abord, les signes.",
+   "start": 27.89,
+   "end": 29.34,
+   "words": [
+    {
+     "word": "D'abord",
+     "start": 27.89,
+     "end": 28.26
+    },
+    {
+     "word": "les",
+     "start": 28.83,
+     "end": 28.96
+    },
+    {
+     "word": "signes",
+     "start": 28.96,
+     "end": 29.34
+    }
+   ]
+  },
+  {
+   "text": "Il y en a neuf dans la classification la plus utilisée.",
+   "start": 29.94,
+   "end": 32.6,
+   "words": [
+    {
+     "word": "Il",
+     "start": 29.94,
+     "end": 30.02
+    },
+    {
+     "word": "y",
+     "start": 30.02,
+     "end": 30.1
+    },
+    {
+     "word": "en",
+     "start": 30.1,
+     "end": 30.14
+    },
+    {
+     "word": "a",
+     "start": 30.14,
+     "end": 30.24
+    },
+    {
+     "word": "neuf",
+     "start": 30.24,
+     "end": 30.54
+    },
+    {
+     "word": "dans",
+     "start": 30.54,
+     "end": 30.76
+    },
+    {
+     "word": "la",
+     "start": 30.76,
+     "end": 30.92
+    },
+    {
+     "word": "classification",
+     "start": 30.92,
+     "end": 31.46
+    },
+    {
+     "word": "la",
+     "start": 31.46,
+     "end": 31.84
+    },
+    {
+     "word": "plus",
+     "start": 31.84,
+     "end": 32.0
+    },
+    {
+     "word": "utilisée",
+     "start": 32.0,
+     "end": 32.6
+    }
+   ]
+  },
+  {
+   "text": "Une humeur triste, une perte d'intérêt ou de plaisir,",
+   "start": 33.17,
+   "end": 36.1,
+   "words": [
+    {
+     "word": "Une",
+     "start": 33.17,
+     "end": 33.28
+    },
+    {
+     "word": "humeur",
+     "start": 33.28,
+     "end": 33.56
+    },
+    {
+     "word": "triste",
+     "start": 33.56,
+     "end": 33.98
+    },
+    {
+     "word": "une",
+     "start": 34.32,
+     "end": 34.44
+    },
+    {
+     "word": "perte",
+     "start": 34.44,
+     "end": 34.72
+    },
+    {
+     "word": "d'intérêt",
+     "start": 34.72,
+     "end": 35.18
+    },
+    {
+     "word": "ou",
+     "start": 35.18,
+     "end": 35.61
+    },
+    {
+     "word": "de",
+     "start": 35.61,
+     "end": 35.76
+    },
+    {
+     "word": "plaisir",
+     "start": 35.76,
+     "end": 36.1
+    }
+   ]
+  },
+  {
+   "text": "le sommeil qui se dérègle, l'appétit ou le poids qui change, la fatigue, un corps ralenti, ou au contraire agité.",
+   "start": 36.9,
+   "end": 44.6,
+   "words": [
+    {
+     "word": "le",
+     "start": 36.9,
+     "end": 37.0
+    },
+    {
+     "word": "sommeil",
+     "start": 37.0,
+     "end": 37.4
+    },
+    {
+     "word": "qui",
+     "start": 37.4,
+     "end": 37.54
+    },
+    {
+     "word": "se",
+     "start": 37.54,
+     "end": 37.72
+    },
+    {
+     "word": "dérègle",
+     "start": 37.72,
+     "end": 38.22
+    },
+    {
+     "word": "l'appétit",
+     "start": 38.64,
+     "end": 39.22
+    },
+    {
+     "word": "ou",
+     "start": 39.22,
+     "end": 39.56
+    },
+    {
+     "word": "le",
+     "start": 39.56,
+     "end": 39.68
+    },
+    {
+     "word": "poids",
+     "start": 39.68,
+     "end": 39.86
+    },
+    {
+     "word": "qui",
+     "start": 39.86,
+     "end": 40.0
+    },
+    {
+     "word": "change",
+     "start": 40.0,
+     "end": 40.34
+    },
+    {
+     "word": "la",
+     "start": 40.8,
+     "end": 40.92
+    },
+    {
+     "word": "fatigue",
+     "start": 40.92,
+     "end": 41.34
+    },
+    {
+     "word": "un",
+     "start": 41.83,
+     "end": 41.98
+    },
+    {
+     "word": "corps",
+     "start": 41.98,
+     "end": 42.2
+    },
+    {
+     "word": "ralenti",
+     "start": 42.2,
+     "end": 42.86
+    },
+    {
+     "word": "ou",
+     "start": 42.86,
+     "end": 43.22
+    },
+    {
+     "word": "au",
+     "start": 43.22,
+     "end": 43.36
+    },
+    {
+     "word": "contraire",
+     "start": 43.36,
+     "end": 43.82
+    },
+    {
+     "word": "agité",
+     "start": 43.82,
+     "end": 44.6
+    }
+   ]
+  },
+  {
+   "text": "Du mal à se concentrer ou à décider, un sentiment de culpabilité, ou de ne rien valoir,",
+   "start": 45.34,
+   "end": 50.9,
+   "words": [
+    {
+     "word": "Du",
+     "start": 45.34,
+     "end": 45.46
+    },
+    {
+     "word": "mal",
+     "start": 45.46,
+     "end": 45.68
+    },
+    {
+     "word": "à",
+     "start": 45.68,
+     "end": 45.8
+    },
+    {
+     "word": "se",
+     "start": 45.8,
+     "end": 45.94
+    },
+    {
+     "word": "concentrer",
+     "start": 45.94,
+     "end": 46.5
+    },
+    {
+     "word": "ou",
+     "start": 46.5,
+     "end": 46.92
+    },
+    {
+     "word": "à",
+     "start": 46.92,
+     "end": 47.06
+    },
+    {
+     "word": "décider",
+     "start": 47.06,
+     "end": 47.54
+    },
+    {
+     "word": "un",
+     "start": 47.9,
+     "end": 48.24
+    },
+    {
+     "word": "sentiment",
+     "start": 48.24,
+     "end": 48.58
+    },
+    {
+     "word": "de",
+     "start": 48.58,
+     "end": 48.76
+    },
+    {
+     "word": "culpabilité",
+     "start": 48.76,
+     "end": 49.48
+    },
+    {
+     "word": "ou",
+     "start": 49.48,
+     "end": 50.04
+    },
+    {
+     "word": "de",
+     "start": 50.04,
+     "end": 50.16
+    },
+    {
+     "word": "ne",
+     "start": 50.16,
+     "end": 50.28
+    },
+    {
+     "word": "rien",
+     "start": 50.28,
+     "end": 50.46
+    },
+    {
+     "word": "valoir",
+     "start": 50.46,
+     "end": 50.9
+    }
+   ]
+  },
+  {
+   "text": "et des idées de mort.",
+   "start": 51.38,
+   "end": 52.78,
+   "words": [
+    {
+     "word": "et",
+     "start": 51.38,
+     "end": 51.52
+    },
+    {
+     "word": "des",
+     "start": 51.52,
+     "end": 52.14
+    },
+    {
+     "word": "idées",
+     "start": 52.14,
+     "end": 52.36
+    },
+    {
+     "word": "de",
+     "start": 52.36,
+     "end": 52.54
+    },
+    {
+     "word": "mort",
+     "start": 52.54,
+     "end": 52.78
+    }
+   ]
+  },
+  {
+   "text": "Et parmi tout ça, il en faut au moins cinq.",
+   "start": 53.17,
+   "end": 55.62,
+   "words": [
+    {
+     "word": "Et",
+     "start": 53.17,
+     "end": 53.5
+    },
+    {
+     "word": "parmi",
+     "start": 53.5,
+     "end": 53.74
+    },
+    {
+     "word": "tout",
+     "start": 53.74,
+     "end": 53.88
+    },
+    {
+     "word": "ça",
+     "start": 53.88,
+     "end": 54.06
+    },
+    {
+     "word": "il",
+     "start": 54.28,
+     "end": 54.31
+    },
+    {
+     "word": "en",
+     "start": 54.31,
+     "end": 54.4
+    },
+    {
+     "word": "faut",
+     "start": 54.4,
+     "end": 54.62
+    },
+    {
+     "word": "au",
+     "start": 54.62,
+     "end": 55.1
+    },
+    {
+     "word": "moins",
+     "start": 55.1,
+     "end": 55.3
+    },
+    {
+     "word": "cinq",
+     "start": 55.3,
+     "end": 55.62
+    }
+   ]
+  },
+  {
+   "text": "Ensuite, la durée : presque toute la journée, presque tous les jours, pendant au moins deux semaines.",
+   "start": 56.53,
+   "end": 62.56,
+   "words": [
+    {
+     "word": "Ensuite",
+     "start": 56.53,
+     "end": 56.9
+    },
+    {
+     "word": "la",
+     "start": 57.3,
+     "end": 57.38
+    },
+    {
+     "word": "durée",
+     "start": 57.38,
+     "end": 57.72
+    },
+    {
+     "word": "presque",
+     "start": 58.32,
+     "end": 58.56
+    },
+    {
+     "word": "toute",
+     "start": 58.56,
+     "end": 58.8
+    },
+    {
+     "word": "la",
+     "start": 58.8,
+     "end": 58.94
+    },
+    {
+     "word": "journée",
+     "start": 58.94,
+     "end": 59.28
+    },
+    {
+     "word": "presque",
+     "start": 59.67,
+     "end": 59.84
+    },
+    {
+     "word": "tous",
+     "start": 59.84,
+     "end": 60.14
+    },
+    {
+     "word": "les",
+     "start": 60.14,
+     "end": 60.28
+    },
+    {
+     "word": "jours",
+     "start": 60.28,
+     "end": 60.56
+    },
+    {
+     "word": "pendant",
+     "start": 60.93,
+     "end": 61.14
+    },
+    {
+     "word": "au",
+     "start": 61.14,
+     "end": 61.4
+    },
+    {
+     "word": "moins",
+     "start": 61.4,
+     "end": 61.58
+    },
+    {
+     "word": "deux",
+     "start": 61.58,
+     "end": 62.14
+    },
+    {
+     "word": "semaines",
+     "start": 62.14,
+     "end": 62.56
+    }
+   ]
+  },
+  {
+   "text": "Et enfin, les conséquences : ça pèse sur le travail, sur les relations, sur la vie de tous les jours.",
+   "start": 63.2,
+   "end": 68.94,
+   "words": [
+    {
+     "word": "Et",
+     "start": 63.2,
+     "end": 63.26
+    },
+    {
+     "word": "enfin",
+     "start": 63.26,
+     "end": 63.58
+    },
+    {
+     "word": "les",
+     "start": 63.95,
+     "end": 64.02
+    },
+    {
+     "word": "conséquences",
+     "start": 64.02,
+     "end": 64.72
+    },
+    {
+     "word": "ça",
+     "start": 65.04,
+     "end": 65.14
+    },
+    {
+     "word": "pèse",
+     "start": 65.14,
+     "end": 65.5
+    },
+    {
+     "word": "sur",
+     "start": 65.5,
+     "end": 65.86
+    },
+    {
+     "word": "le",
+     "start": 65.86,
+     "end": 66.0
+    },
+    {
+     "word": "travail",
+     "start": 66.0,
+     "end": 66.36
+    },
+    {
+     "word": "sur",
+     "start": 66.7,
+     "end": 66.92
+    },
+    {
+     "word": "les",
+     "start": 66.92,
+     "end": 67.04
+    },
+    {
+     "word": "relations",
+     "start": 67.04,
+     "end": 67.4
+    },
+    {
+     "word": "sur",
+     "start": 67.95,
+     "end": 68.08
+    },
+    {
+     "word": "la",
+     "start": 68.08,
+     "end": 68.2
+    },
+    {
+     "word": "vie",
+     "start": 68.2,
+     "end": 68.34
+    },
+    {
+     "word": "de",
+     "start": 68.34,
+     "end": 68.45
+    },
+    {
+     "word": "tous",
+     "start": 68.45,
+     "end": 68.62
+    },
+    {
+     "word": "les",
+     "start": 68.62,
+     "end": 68.73
+    },
+    {
+     "word": "jours",
+     "start": 68.73,
+     "end": 68.94
+    }
+   ]
+  },
+  {
+   "text": "Maintenant, un détail que beaucoup de gens ignorent.",
+   "start": 70.01,
+   "end": 72.32,
+   "words": [
+    {
+     "word": "Maintenant",
+     "start": 70.01,
+     "end": 70.28
+    },
+    {
+     "word": "un",
+     "start": 70.54,
+     "end": 70.81
+    },
+    {
+     "word": "détail",
+     "start": 70.81,
+     "end": 71.09
+    },
+    {
+     "word": "que",
+     "start": 71.09,
+     "end": 71.26
+    },
+    {
+     "word": "beaucoup",
+     "start": 71.26,
+     "end": 71.54
+    },
+    {
+     "word": "de",
+     "start": 71.54,
+     "end": 71.68
+    },
+    {
+     "word": "gens",
+     "start": 71.68,
+     "end": 71.81
+    },
+    {
+     "word": "ignorent",
+     "start": 71.81,
+     "end": 72.32
+    }
+   ]
+  },
+  {
+   "text": "Parmi ces neuf signes, deux comptent plus que les autres : la tristesse, et la perte d'intérêt ou de plaisir.",
+   "start": 72.76,
+   "end": 79.44,
+   "words": [
+    {
+     "word": "Parmi",
+     "start": 72.76,
+     "end": 72.95
+    },
+    {
+     "word": "ces",
+     "start": 72.95,
+     "end": 73.12
+    },
+    {
+     "word": "neuf",
+     "start": 73.12,
+     "end": 73.34
+    },
+    {
+     "word": "signes",
+     "start": 73.34,
+     "end": 73.76
+    },
+    {
+     "word": "deux",
+     "start": 74.2,
+     "end": 74.38
+    },
+    {
+     "word": "comptent",
+     "start": 74.38,
+     "end": 74.81
+    },
+    {
+     "word": "plus",
+     "start": 74.81,
+     "end": 75.02
+    },
+    {
+     "word": "que",
+     "start": 75.02,
+     "end": 75.16
+    },
+    {
+     "word": "les",
+     "start": 75.16,
+     "end": 75.3
+    },
+    {
+     "word": "autres",
+     "start": 75.3,
+     "end": 75.56
+    },
+    {
+     "word": "la",
+     "start": 76.11,
+     "end": 76.18
+    },
+    {
+     "word": "tristesse",
+     "start": 76.18,
+     "end": 76.76
+    },
+    {
+     "word": "et",
+     "start": 76.76,
+     "end": 77.3
+    },
+    {
+     "word": "la",
+     "start": 77.3,
+     "end": 77.44
+    },
+    {
+     "word": "perte",
+     "start": 77.44,
+     "end": 77.81
+    },
+    {
+     "word": "d'intérêt",
+     "start": 77.81,
+     "end": 78.64
+    },
+    {
+     "word": "ou",
+     "start": 78.64,
+     "end": 79.0
+    },
+    {
+     "word": "de",
+     "start": 79.0,
+     "end": 79.14
+    },
+    {
+     "word": "plaisir",
+     "start": 79.14,
+     "end": 79.44
+    }
+   ]
+  },
+  {
+   "text": "Il faut au moins l'un des deux, l'un ou l'autre.",
+   "start": 80.18,
+   "end": 83.46,
+   "words": [
+    {
+     "word": "Il",
+     "start": 80.18,
+     "end": 80.28
+    },
+    {
+     "word": "faut",
+     "start": 80.28,
+     "end": 80.48
+    },
+    {
+     "word": "au",
+     "start": 80.48,
+     "end": 80.73
+    },
+    {
+     "word": "moins",
+     "start": 80.73,
+     "end": 80.94
+    },
+    {
+     "word": "l'un",
+     "start": 80.94,
+     "end": 81.38
+    },
+    {
+     "word": "des",
+     "start": 81.38,
+     "end": 81.54
+    },
+    {
+     "word": "deux",
+     "start": 81.54,
+     "end": 81.72
+    },
+    {
+     "word": "l'un",
+     "start": 82.28,
+     "end": 82.52
+    },
+    {
+     "word": "ou",
+     "start": 82.52,
+     "end": 83.16
+    },
+    {
+     "word": "l'autre",
+     "start": 83.16,
+     "end": 83.46
+    }
+   ]
+  },
+  {
+   "text": "Autrement dit, on peut être en dépression sans se sentir triste.",
+   "start": 84.31,
+   "end": 87.62,
+   "words": [
+    {
+     "word": "Autrement",
+     "start": 84.31,
+     "end": 84.66
+    },
+    {
+     "word": "dit",
+     "start": 84.66,
+     "end": 84.9
+    },
+    {
+     "word": "on",
+     "start": 85.16,
+     "end": 85.38
+    },
+    {
+     "word": "peut",
+     "start": 85.38,
+     "end": 85.52
+    },
+    {
+     "word": "être",
+     "start": 85.52,
+     "end": 85.7
+    },
+    {
+     "word": "en",
+     "start": 85.7,
+     "end": 85.86
+    },
+    {
+     "word": "dépression",
+     "start": 85.86,
+     "end": 86.38
+    },
+    {
+     "word": "sans",
+     "start": 86.38,
+     "end": 86.78
+    },
+    {
+     "word": "se",
+     "start": 86.78,
+     "end": 86.96
+    },
+    {
+     "word": "sentir",
+     "start": 86.96,
+     "end": 87.2
+    },
+    {
+     "word": "triste",
+     "start": 87.2,
+     "end": 87.62
+    }
+   ]
+  },
+  {
+   "text": "Certaines personnes disent plutôt : je ne sens plus rien.",
+   "start": 88.69,
+   "end": 91.28,
+   "words": [
+    {
+     "word": "Certaines",
+     "start": 88.69,
+     "end": 89.04
+    },
+    {
+     "word": "personnes",
+     "start": 89.04,
+     "end": 89.36
+    },
+    {
+     "word": "disent",
+     "start": 89.36,
+     "end": 89.62
+    },
+    {
+     "word": "plutôt",
+     "start": 89.62,
+     "end": 89.98
+    },
+    {
+     "word": "je",
+     "start": 90.18,
+     "end": 90.62
+    },
+    {
+     "word": "ne",
+     "start": 90.62,
+     "end": 90.74
+    },
+    {
+     "word": "sens",
+     "start": 90.74,
+     "end": 90.92
+    },
+    {
+     "word": "plus",
+     "start": 90.92,
+     "end": 91.06
+    },
+    {
+     "word": "rien",
+     "start": 91.06,
+     "end": 91.28
+    }
+   ]
+  },
+  {
+   "text": "La musique qu'elles adorent est devenue un bruit de fond.",
+   "start": 92.03,
+   "end": 94.44,
+   "words": [
+    {
+     "word": "La",
+     "start": 92.03,
+     "end": 92.1
+    },
+    {
+     "word": "musique",
+     "start": 92.1,
+     "end": 92.4
+    },
+    {
+     "word": "qu'elles",
+     "start": 92.4,
+     "end": 92.66
+    },
+    {
+     "word": "adorent",
+     "start": 92.66,
+     "end": 93.14
+    },
+    {
+     "word": "est",
+     "start": 93.14,
+     "end": 93.34
+    },
+    {
+     "word": "devenue",
+     "start": 93.34,
+     "end": 93.68
+    },
+    {
+     "word": "un",
+     "start": 93.68,
+     "end": 93.92
+    },
+    {
+     "word": "bruit",
+     "start": 93.92,
+     "end": 94.14
+    },
+    {
+     "word": "de",
+     "start": 94.14,
+     "end": 94.24
+    },
+    {
+     "word": "fond",
+     "start": 94.24,
+     "end": 94.44
+    }
+   ]
+  },
+  {
+   "text": "Leur plat préféré, c'est juste de la nourriture.",
+   "start": 95.07,
+   "end": 96.94,
+   "words": [
+    {
+     "word": "Leur",
+     "start": 95.07,
+     "end": 95.2
+    },
+    {
+     "word": "plat",
+     "start": 95.2,
+     "end": 95.36
+    },
+    {
+     "word": "préféré",
+     "start": 95.36,
+     "end": 95.82
+    },
+    {
+     "word": "c'est",
+     "start": 95.84,
+     "end": 96.06
+    },
+    {
+     "word": "juste",
+     "start": 96.06,
+     "end": 96.22
+    },
+    {
+     "word": "de",
+     "start": 96.22,
+     "end": 96.32
+    },
+    {
+     "word": "la",
+     "start": 96.32,
+     "end": 96.4
+    },
+    {
+     "word": "nourriture",
+     "start": 96.4,
+     "end": 96.94
+    }
+   ]
+  },
+  {
+   "text": "Et comme elles ne pleurent pas, elles ne pensent pas à la dépression.",
+   "start": 97.48,
+   "end": 100.32,
+   "words": [
+    {
+     "word": "Et",
+     "start": 97.48,
+     "end": 97.56
+    },
+    {
+     "word": "comme",
+     "start": 97.56,
+     "end": 97.78
+    },
+    {
+     "word": "elles",
+     "start": 97.78,
+     "end": 97.96
+    },
+    {
+     "word": "ne",
+     "start": 97.96,
+     "end": 98.08
+    },
+    {
+     "word": "pleurent",
+     "start": 98.08,
+     "end": 98.38
+    },
+    {
+     "word": "pas",
+     "start": 98.4,
+     "end": 98.54
+    },
+    {
+     "word": "elles",
+     "start": 99.17,
+     "end": 99.24
+    },
+    {
+     "word": "ne",
+     "start": 99.24,
+     "end": 99.36
+    },
+    {
+     "word": "pensent",
+     "start": 99.36,
+     "end": 99.62
+    },
+    {
+     "word": "pas",
+     "start": 99.62,
+     "end": 99.74
+    },
+    {
+     "word": "à",
+     "start": 99.74,
+     "end": 99.82
+    },
+    {
+     "word": "la",
+     "start": 99.82,
+     "end": 99.92
+    },
+    {
+     "word": "dépression",
+     "start": 99.92,
+     "end": 100.32
+    }
+   ]
+  },
+  {
+   "text": "Cette perte d'envie, c'est justement là que les chercheurs sont allés regarder.",
+   "start": 101.17,
+   "end": 104.2,
+   "words": [
+    {
+     "word": "Cette",
+     "start": 101.17,
+     "end": 101.32
+    },
+    {
+     "word": "perte",
+     "start": 101.32,
+     "end": 101.58
+    },
+    {
+     "word": "d'envie",
+     "start": 101.58,
+     "end": 101.94
+    },
+    {
+     "word": "c'est",
+     "start": 102.14,
+     "end": 102.26
+    },
+    {
+     "word": "justement",
+     "start": 102.26,
+     "end": 102.58
+    },
+    {
+     "word": "là",
+     "start": 102.58,
+     "end": 102.82
+    },
+    {
+     "word": "que",
+     "start": 102.82,
+     "end": 103.0
+    },
+    {
+     "word": "les",
+     "start": 103.0,
+     "end": 103.14
+    },
+    {
+     "word": "chercheurs",
+     "start": 103.14,
+     "end": 103.52
+    },
+    {
+     "word": "sont",
+     "start": 103.52,
+     "end": 103.7
+    },
+    {
+     "word": "allés",
+     "start": 103.7,
+     "end": 103.9
+    },
+    {
+     "word": "regarder",
+     "start": 103.9,
+     "end": 104.2
+    }
+   ]
+  }
+ ]
+}

@@ -125,7 +125,7 @@ const Teste = () => {
 // 6 : deux groupes, deux tâches
 const Groupes = () => {
   const { t, at } = useShot();
-  const g1 = at(0, "dépression") - 0.5, g2 = at(0, "personnes", 1) - 0.1, f = at(0, "faciles") - 0.15, p = at(0, "pénibles") - 0.15;
+  const g1 = at(0, "comparé") - 0.35, g2 = at(0, "personnes", 1) - 0.1, f = at(0, "faciles") - 0.15, p = at(0, "pénibles") - 0.15;
   const y = ease(t, f - 0.5, f, 660, 460);
   return (
     <>
