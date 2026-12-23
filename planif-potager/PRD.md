@@ -44,6 +44,7 @@ Ne pas l'ajouter, même si c'est rapide à coder :
 - **Protections** (v36) : voile d'hivernage, voile de forçage, tunnel nantais, filet anti-insectes sur une planche, avec des conseils selon le légume, la saison et le climat. Données dans `protege.js`, sources dans `docs/SOURCES.md`.
 - **Historique précis** (v36) : quantité, variété, planche et nombre de pièces récoltées.
 - **Placement logique** (v36) : un élément ajouté est proposé à l'endroit le plus sensé (bacs près des bacs, arbres au large, haie en bordure), puis se déplace à la main.
+- **Poulailler** (v40, demandé par l'utilisateur) : un parc et son abri sur le plan, avec le nombre de poules, la taille conseillée et des conseils. Données dans `poules.js`.
 - **Récoltes réalisées** (v39) : dans l'onglet Récoltes, à côté des récoltes à venir, avec le détail par variété.
 - **Mètre et surfaces** (v36) : deux points pour une distance, trois ou plus pour une surface ; surfaces du jardin par type d'élément. Les mesures ne sont pas gardées.
 - **Préparer le plan à la voix** (demandé par l'utilisateur le 2026-12-23, v34) : enlever, remplacer, vider, prévoir. Ne coche rien comme fait.

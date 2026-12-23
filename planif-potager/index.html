@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/tomate-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=39">
+  <link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
   <header class="top">
@@ -237,6 +237,17 @@
     </form>
   </dialog>
 
+  <dialog id="pouDlg">
+    <form method="dialog" class="dlg">
+      <h2 id="pouTitre">Poules</h2>
+      <ul class="pou-liste" id="pouListe"></ul>
+      <h3>À savoir</h3>
+      <ul class="pou-regles" id="pouRegles"></ul>
+      <p class="note">Repères courants pour quelques poules de jardin. Les règles changent d'une commune à l'autre : votre mairie a le dernier mot.</p>
+      <div class="actions fin collant"><button class="btn plein" value="ok">Fermer</button></div>
+    </form>
+  </dialog>
+
   <dialog id="proDlg">
     <form class="dlg" novalidate>
       <h2 id="proTitre">Protéger</h2>
@@ -286,14 +297,15 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=39"></script>
-  <script src="varietes.js?v=39"></script>
-  <script src="credits.js?v=39"></script>
-  <script src="jardin.js?v=39"></script>
-  <script src="voix.js?v=39"></script>
-  <script src="sol.js?v=39"></script>
-  <script src="journal.js?v=39"></script>
-  <script src="protege.js?v=39"></script>
-  <script src="app.js?v=39"></script>
+  <script src="data.js?v=40"></script>
+  <script src="varietes.js?v=40"></script>
+  <script src="credits.js?v=40"></script>
+  <script src="jardin.js?v=40"></script>
+  <script src="voix.js?v=40"></script>
+  <script src="sol.js?v=40"></script>
+  <script src="journal.js?v=40"></script>
+  <script src="protege.js?v=40"></script>
+  <script src="poules.js?v=40"></script>
+  <script src="app.js?v=40"></script>
 </body>
 </html>

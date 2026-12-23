@@ -43,7 +43,7 @@ function creerJournal({ $, etat, esc, plants, nbPlants, isoJour, jourTxt, kgTxt,
       for (const a of av) if (!ap.some((b) => b.id === a.id)) { const n = a.cols ? liste(compte(a)) : ""; dire(`Supprimé : ${nomEl(a)}${n ? ` (${n})` : ""}`); }
       for (const b of ap) {
         const a = av.find((x) => x.id === b.id), n = nomEl(b);
-        if (!a) { const c = b.cols ? liste(compte(b)) : ""; dire(`Ajouté : ${n}, ${taille(b)}${c ? ` (${c})` : ""}`); listes([], b.sol?.apports, (x) => dApport(b, x), plus, moins); }
+        if (!a) { const c = b.cols ? liste(compte(b)) : ""; dire(`Ajouté : ${n}, ${b.poules ? `${b.poules} poules${b.coq ? " et un coq" : ""}, ` : ""}${taille(b)}${c ? ` (${c})` : ""}`); listes([], b.sol?.apports, (x) => dApport(b, x), plus, moins); }
         else if (JSON.stringify(a) !== JSON.stringify(b)) {
           if (nomEl(a) !== n) dire(`${nomEl(a)} s'appelle maintenant ${n}`, "nom" + b.id);
           if (taille({ ...a, prof: 0 }) !== taille({ ...b, prof: 0 })) dire(`${n} : ${taille({ ...b, prof: 0 })}`, "taille" + b.id);
@@ -61,6 +61,7 @@ function creerJournal({ $, etat, esc, plants, nbPlants, isoJour, jourTxt, kgTxt,
           listes(a.sol?.apports, b.sol?.apports, (x) => dApport(b, x), plus, moins);
           for (const x of b.protec || []) { const y = (a.protec || []).find((z) => z.t === x.t); if (y && y.d !== x.d) moins(dProtec(b, y)); if (!y || y.d !== x.d) plus(dProtec(b, x)); }
           for (const y of a.protec || []) if (!(b.protec || []).some((z) => z.t === y.t)) dire(`${n} : ${PROTECS[y.t].nom.toLowerCase()} retiré`);
+          if (b.type === "poulailler" && (a.poules !== b.poules || !!a.coq !== !!b.coq)) dire(`${n} : ${b.poules} poules${b.coq ? " et un coq" : ""}`, "poules" + b.id);
           if (a.note !== b.note && b.note) dire(`${n}, note : ${b.note.replace(/\s+/g, " ").slice(0, 120)}`, "note" + b.id);
         }
       }
