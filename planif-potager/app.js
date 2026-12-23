@@ -441,7 +441,10 @@ function rendreRecoltes(B) {
   const forts = tot.filter((x) => x >= max * 0.15).length;
   $("#resume").innerHTML = B.kg ? `Environ <b>${fmt(B.kg / Math.max(1, forts * 4.3), 1)} kg par semaine</b> pendant ${forts} mois${quand.replace(/de (?=[ao])/, "d'")}.` : "Placez des légumes sur le plan pour estimer vos récoltes.";
   $("#graph").hidden = $("#graphTitre").hidden = !B.kg; // potager vide : pas de grand cadre blanc
-  $("#graph").innerHTML = tot.map((t, i) => `<div class="col"><span class="v">${t >= 0.05 ? `${fmt(t, t < 9.95 ? 1 : 0)}<small>kg</small>` : ""}</span><div class="pile">${B.mois[i].sort((a, b) => b.kg - a.kg).map((x) => `<i style="height:${(x.kg / max) * 100}%;--c:${x.l.c.c}" data-info="${x.l.c.e} ${esc(x.l.c.nom)}${x.l.serre ? " (serre)" : ""} : ${fmt(x.kg, 1)} kg"></i>`).join("")}</div><span class="m ${i === new Date().getMonth() ? "cur" : ""}"><span class="l">${MOIS[i]}</span><span class="c">${MOIS[i][0]}</span></span></div>`).join("");
+  // Échelle à gauche : 2 à 5 graduations rondes (0,5 – 1 – 2 – 5 – 10 kg…), la dernière dépasse la plus haute barre.
+  const dix = 10 ** Math.floor(Math.log10(max / 4)), pas = [1, 2, 5, 10].map((n) => n * dix).find((n) => max / n <= 4.001);
+  const haut = Math.ceil(max / pas - 0.001) * pas, nbPas = Math.round(haut / pas);
+  $("#graph").innerHTML = `<div class="echelle" aria-hidden="true">${Array.from({ length: nbPas + 1 }, (_, i) => `<span style="bottom:${(i / nbPas) * 100}%">${fmt(i * pas, pas < 0.1 ? 2 : pas < 1 ? 1 : 0)}${i === nbPas ? " kg" : ""}</span>`).join("")}</div>` + tot.map((t, i) => `<div class="col" aria-label="${MOIS_LONG[i]} : ${fmt(t, 1)} kg"><div class="pile">${B.mois[i].sort((a, b) => b.kg - a.kg).map((x) => `<i style="height:${(x.kg / haut) * 100}%;--c:${x.l.c.c}" data-info="${x.l.c.e} ${esc(x.l.c.nom)}${x.l.serre ? " (serre)" : ""} : ${fmt(x.kg, 1)} kg"></i>`).join("")}</div><span class="m ${i === new Date().getMonth() ? "cur" : ""}"><span class="l">${MOIS[i]}</span><span class="c">${MOIS[i][0]}</span></span></div>`).join("");
   const an = String(new Date().getFullYear()), reel = {};
   for (const r of S.recoltes || []) if (r.d.startsWith(an)) reel[r.c] = (reel[r.c] || 0) + r.g / 1000;
   const vus = new Set();

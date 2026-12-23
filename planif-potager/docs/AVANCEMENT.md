@@ -20,6 +20,7 @@
 - 2026-12-23 (v23), demandes de l'utilisateur : fiche sur un seul écran (année en frise, voisins sur deux colonnes, bascule plein air / serre) ; plan à la vraie taille des légumes, calculée depuis la densité `dens` (fonctions `emprise`, `forme`, `plants` ; le format enregistré ne change pas). Les gros plants posés case par case dans d'anciens plans sont signalés « à l'étroit ». Mise en ligne validée.
 - 2026-12-23 (v24), demandes de l'utilisateur : « que chaque culture soit parfaitement adaptée ». Grille passée de 50 à 25 cm (`grille: 25` dans les données, conversion des anciens plans par `affiner()`), place réelle de chaque légume (`place`), densités et rendements revus d'après des sources publiées (`docs/SOURCES.md`), récolte des légumes d'été moins optimiste au Sud. Nouveau logo (jeune pousse). Mise en ligne validée.
 - 2026-12-23 (v25), « je ne comprends pas les chiffres au-dessus du graphique » : titre « Kilos à récolter chaque mois », unité sous chaque chiffre, phrase du pic corrigée quand plusieurs mois se valent. Mise en ligne validée.
+- 2026-12-23 (v26), demande de l'utilisateur : échelle des kilos à gauche du graphique, à la place des chiffres au-dessus des barres. Mise en ligne à valider.
 
 ## Reste à faire
 
