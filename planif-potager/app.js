@@ -847,13 +847,28 @@ document.querySelectorAll(".onglet").forEach((b) => b.addEventListener("click", 
   majFondu(); jardin.rendre();
 }));
 
-const bulle = $("#bulle");
+/* Détail du graphique. À la souris : le légume survolé. Au doigt : toucher un mois montre tout le mois ; la bulle part dès qu'on défile ou qu'on touche ailleurs. */
+const bulle = $("#bulle"), cacherBulle = () => { bulle.hidden = true; };
+// Toujours entière dans l'écran : au-dessus du point visé, sinon dessous.
+function poserBulle(html, x, y) {
+  bulle.innerHTML = html; bulle.hidden = false; bulle.style.left = bulle.style.top = "0px";
+  const w = bulle.offsetWidth, h = bulle.offsetHeight, W = document.documentElement.clientWidth;
+  bulle.style.left = Math.max(8, Math.min(x, W - w - 8)) + "px"; bulle.style.top = Math.max(8, Math.min(y - h - 10 >= 8 ? y - h - 10 : y + 14, innerHeight - h - 8)) + "px";
+}
 $("#graph").addEventListener("pointermove", (e) => {
-  const i = e.target.closest("[data-info]");
-  bulle.hidden = !i;
-  if (i) { bulle.textContent = i.dataset.info; bulle.style.left = e.clientX + 12 + "px"; bulle.style.top = e.clientY - 34 + "px"; }
+  if (e.pointerType !== "mouse") return;
+  const i = e.target.closest("[data-info]"); i ? poserBulle(esc(i.dataset.info), e.clientX + 12, e.clientY) : cacherBulle();
 });
-$("#graph").addEventListener("pointerleave", () => { bulle.hidden = true; });
+$("#graph").addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") cacherBulle(); });
+let colVue = null, doigt = false;
+document.addEventListener("pointerdown", (e) => { doigt = e.pointerType !== "mouse"; colVue = bulle.hidden ? null : colVue; cacherBulle(); }, true);
+$("#graph").addEventListener("click", (e) => {
+  const c = e.target.closest(".col"); if (!doigt || !c || c === colVue) return void (colVue = null); // deuxième toucher : on ferme
+  const l = [...c.querySelectorAll("[data-info]")].map((x) => x.dataset.info), r = c.getBoundingClientRect(), t = c.getAttribute("aria-label"); colVue = c;
+  poserBulle(`<b>${esc(t[0].toUpperCase() + t.slice(1))}</b>${l.slice(0, 6).map((x) => `<span>${esc(x)}</span>`).join("")}${l.length > 6 ? `<span>et ${l.length - 6} autre${l.length > 7 ? "s" : ""}</span>` : ""}`, r.left + r.width / 2 - 90, (c.querySelector("[data-info]") || c).getBoundingClientRect().top);
+});
+addEventListener("scroll", cacherBulle, { passive: true, capture: true });
+for (const o of document.querySelectorAll(".onglet")) o.addEventListener("click", cacherBulle);
 
 /* ---------- Mode « Au jardin » : cette semaine + carnet de récolte ---------- */
 const recoltes = () => (S.recoltes ||= []);
