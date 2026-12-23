@@ -95,3 +95,12 @@ Règles dans `suite.js` (`TECHNIQUES`). Pages lues à travers le résumé de rec
 - Lasagne de 30 à 70 cm d'épaisseur : [Husqvarna](https://www.husqvarna.com/fr/apprendre-et-decouvrir/potagers-en-lasagnes/) ; 40 cm retenus. Convient aux plants repiqués, mal aux semis en place : [Truffaut](https://www.truffaut.com/cultiver-potager-permaculture.html).
 - Sans bêcher : couper l'herbe et couvrir de carton brun non plastifié : [consoGlobe](https://www.consoglobe.com/no-dig-cultiver-potager-sans-retourner-la-terre-cg). Intérêt du paillage : [DRAAF Auvergne-Rhône-Alpes](https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/FICHE_TECH_PAILLAGE_AU_POTAGER-1_cle082e1d.pdf).
 - Choix de l'app, sans source précise : ordre et épaisseur de chaque couche ; pas d'effet sur les kilos ni les dates.
+
+## Quantités à semer (v48)
+
+Règles dans `quantites.js` (`DOSES`). Pages lues en entier.
+
+- Rangs, poquets, éclaircissage : [Les Formations du Jardinier Bio, distances et profondeurs de semis](https://www.un-jardin-bio.com/wp-content/uploads/2014/09/distances-profondeurs-semis.pdf). Poquets de 3 pour la poirée, 2 ou 3 pour le maïs, 3 ou 4 pour la laitue.
+- Graines par gramme et doses pour 100 m² : [Semaille](https://www.semaille.com/fr/reussir-ses-semis/1702-densite-de-semis-rendement.html).
+- Les deux sources divergent (épinard, betterave) : valeur basse ou intermédiaire retenue, pour ne pas gaspiller.
+- Choix de l'app, sans source : 20 % de graines en plus pour les semis une par une (haricot, pois, fève, radis), 2 graines par godet, poquets de 3 pour courgette, concombre, courge, chicorée et capucine, dose de l'aneth, rang de la roquette.

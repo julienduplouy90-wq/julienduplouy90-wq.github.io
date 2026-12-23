@@ -861,3 +861,7 @@ dialog #toast { top: calc(14px + env(safe-area-inset-top)); bottom: auto; }
 @media print { #potBarre { display: none; } }
 #potTous { display: block; min-height: 44px; margin: 4px 0 0; color: #b3261e; } #potTous[hidden] { display: none; }
 @media (max-width: 480px) { .pot-nom { flex-basis: 100%; } .pot .lien { margin-right: 10px; } }
+/* Quantités à semer ou à planter */
+.chip .combien { font-weight: 600; margin-left: 4px; } .etats .comment { grid-column: 1 / -1; margin: 0; font-size: 15px; color: var(--encre); line-height: 1.4; } .etats .comment:empty { display: none; }
+#prevoirListe { list-style: none; margin: 10px 0 0; padding: 0; } #prevoirListe li { display: grid; grid-template-columns: 30px minmax(110px, 1fr) minmax(0, 1.6fr); gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--ligne); } #prevoirListe b { font-weight: 600; }
+@media (max-width: 420px) { #prevoirListe li { grid-template-columns: 30px 1fr; row-gap: 0; } #prevoirListe li > span:last-child { grid-column: 2; } }

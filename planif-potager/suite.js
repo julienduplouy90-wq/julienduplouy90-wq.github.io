@@ -200,7 +200,7 @@ function creerSuite({ potagers, gestes, MOIS_LONG, avecEtat, $, esc, ico, fmt, e
   function montrerMois(m) {
     moisJ = (m + 12) % 12; $("#faireCurseur").value = moisJ; const n = MOIS_LONG[moisJ], N = n[0].toUpperCase() + n.slice(1), G = gestes(compo.liste, moisJ), t = vueJ.terrain, i = avecEtat(vueJ, () => jardin.image(1000, Math.min(1400, Math.round((1000 * t.w) / t.l)), moisJ)), c = $("#faireVue"); c.width = i.width; c.height = i.height; c.getContext("2d").drawImage(i, 0, 0);
     $("#faireMoisNom").textContent = N; $("#faireCurseur").setAttribute("aria-valuetext", n); c.setAttribute("aria-label", `Votre jardin en ${n}`);
-    $("#faireActions").innerHTML = [["À récolter", G.recolter], ["À planter", G.planter], ["À semer", G.semer]].filter((x) => x[1].length).map(([a, l]) => `<p><b>${a} :</b> ${esc(et(l))}</p>`).join("") || "<p>Rien à semer ni à récolter ce mois-ci.</p>";
+    $("#faireActions").innerHTML = [["À récolter", G.recolter], ["À planter", G.planter], ["À semer en place", G.semer], ["À semer au chaud", G.chaud]].filter((x) => x[1].length).map(([a, l]) => `<p><b>${a} :</b> ${esc(et(l))}</p>`).join("") || "<p>Rien à semer ni à récolter ce mois-ci.</p>";
   }
   $("#faireCurseur").addEventListener("input", (e) => { arreter(); montrerMois(+e.target.value); });
   $("#faireJouer").onclick = () => { if (minuterie) return arreter(); $("#faireJouer").textContent = "❚❚"; $("#faireJouer").setAttribute("aria-label", "Arrêter"); montrerMois(moisJ + 1); minuterie = setInterval(() => (compo && $("#faireDlg").open ? montrerMois(moisJ + 1) : arreter()), 1100); };
