@@ -75,7 +75,7 @@ function nettoyerJardin(s) {
     const T = o && Object.hasOwn(TYPES_JARDIN, o.type) && !["planche", "bac"].includes(o.type) && TYPES_JARDIN[o.type], p = T && place(o);
     if (!p) return [];
     const l = n(o.l, 10, 10000, T.l);
-    return [{ id: Math.random().toString(36).slice(2, 9), type: o.type, ...p, l, w: T.rond ? l : n(o.w, 5, 10000, T.w), aspect: T.aspects ? (T.aspects.includes(o.aspect) ? o.aspect : o.type === "arbre" ? "fruitier" : T.aspects[0]) : undefined, nom: o.nom ? String(o.nom).slice(0, 40) : undefined }];
+    return [{ id: Math.random().toString(36).slice(2, 9), type: o.type, ...p, l, w: T.rond ? l : n(o.w, 5, 10000, T.w), aspect: T.aspects ? (T.aspects.includes(o.aspect) ? o.aspect : o.type === "arbre" ? "fruitier" : T.aspects[0]) : undefined, nom: o.nom ? String(o.nom).slice(0, 40) : undefined, ...(o.note ? { note: String(o.note).slice(0, 1000) } : {}) }];
   });
   return { terrain: t, objets, place };
 }
@@ -500,6 +500,9 @@ function creerJardin(app) {
       if (pl && liste.some((q) => { if (q === o || !q.cols) return false; const b = cadre(q); return b.x1 < c.x2 && b.x2 > c.x1 && b.y1 >= c.y2 - 1 && (b.y1 - c.y2) * vue.k < 15; })) continue; // pas la place
       ctx.strokeStyle = "rgba(30,50,20,.75)"; ctx.lineWidth = 3; ctx.strokeText(n, x, yy); ctx.fillStyle = "#fff"; ctx.fillText(n, x, yy);
     }
+    for (const o of liste) if (o.note && o !== sel) { // petit papier jaune sur les éléments annotés
+      const c = cadre(o), [x, y] = ecran(c.x2, c.y1); ctx.fillStyle = "rgba(30,40,15,.35)"; ctx.fillRect(x - 11, y - 1, 13, 13); ctx.fillStyle = "#ffd84d"; ctx.fillRect(x - 12, y - 3, 13, 13); ctx.strokeStyle = "#7a5c00"; ctx.lineWidth = 1.2; ctx.beginPath(); for (const q of [1, 4, 7]) { ctx.moveTo(x - 9.5, y + q - 0.5); ctx.lineTo(x - (q === 7 ? 5 : 2), y + q - 0.5); } ctx.stroke();
+    }
     for (const [a, b] of guides) trait(a, b, "#ffd84d", 1.5);
     if (sel) {
       for (const [d, a, b] of cotes(sel)) { trait(a, b, "rgba(255,255,255,.95)", 2); if (d * vue.k > 34) { const [x, y] = ecran((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pastille(mt(d), x, y); } }
@@ -667,7 +670,7 @@ function creerJardin(app) {
   function rendrePanneau() {
     const o = choisi && trouver(choisi); if (choisi && !o) choisi = null;
     panneau.classList.toggle("apercu", !!attente);
-    const cle = o ? (o === attente ? "a" : "o") + o.id + JSON.stringify([long(o), larg(o), o.rot, o.aspect, o.nom, o.abri]) : "liste";
+    const cle = o ? (o === attente ? "a" : "o") + o.id + JSON.stringify([long(o), larg(o), o.rot, o.aspect, o.nom, o.abri, o.note]) : "liste";
     if (panneau.dataset.cle === cle) return;
     const defile = panneau.querySelector(".aspects")?.scrollLeft || 0; // la liste des espèces reste où elle était
     panneau.dataset.cle = cle; panneau.classList.toggle("ouvert", !!o);
@@ -678,7 +681,7 @@ function creerJardin(app) {
     const t = type(o), v = (n) => +(n / 100).toFixed(2), pas = o.cols ? 0.25 : 0.1;
     const champ = (q, n, txt) => `<label><span>${txt}</span><input type="number" inputmode="decimal" data-champ="${q}" min="0.05" max="100" step="any" value="${v(n)}" aria-label="${txt} en mètres"></label>`;
     panneau.innerHTML = `${o === attente ? '<p class="mot"><b>Aperçu :</b> glissez-le à sa place.</p>' : ""}
-      <div class="ligne-nom"><input class="nom" data-champ="nom" value="${esc(o.nom || "")}" placeholder="${ESPECES[o.aspect]?.re || ESPECES[o.aspect]?.fl ? espece(o) + " : quelle variété ?" : T(o).nom}" maxlength="40" aria-label="Nom"><button type="button" class="fermer" data-act="fermer" aria-label="Fermer">✕</button></div>
+      <div class="ligne-nom"><input class="nom" data-champ="nom" value="${esc(o.nom || "")}" placeholder="${ESPECES[o.aspect]?.re || ESPECES[o.aspect]?.fl ? espece(o) + " : quelle variété ?" : T(o).nom}" maxlength="40" aria-label="Nom">${o === attente ? "" : `<button type="button" class="btn-note" data-act="note">${o.note ? "Voir la note" : "+ Note"}</button>`}<button type="button" class="fermer" data-act="fermer" aria-label="Fermer">✕</button></div>
       ${T(o).point ? "" : `<div class="mesures">${T(o).rond ? champ("l", long(o), t === "arbre" ? "Largeur" : "Diamètre") : champ("l", long(o), "Longueur") + champ("w", larg(o), t === "cloture" ? "Épaisseur" : "Largeur")}<em>m</em>
         ${T(o).rond ? "" : `<button type="button" data-act="tourne15" aria-label="Tourner un peu">↻ 15°</button><button type="button" data-act="tourne90" aria-label="Tourner d'un quart de tour">↻ 90°</button>`}</div>`}
       ${T(o).aspects ? `<div class="aspects">${T(o).aspects.map((a) => `<button type="button" data-aspect="${a}" class="${a === o.aspect ? "sel" : ""}" aria-pressed="${a === o.aspect}"><img src="${vignette(t, a)}" alt="">${ASPECTS_JARDIN[a]}</button>`).join("")}</div>` : ""}
@@ -721,8 +724,9 @@ function creerJardin(app) {
     if (a === "planter") app.planter(o);
     if (a === "supprimer") supprimer(o);
     if (a === "tourne15" || a === "tourne90") { changer(o); o.rot = ((o.rot || 0) + (a === "tourne90" ? 90 : 15)) % 360; fini(o); }
+    if (a === "note") return app.noter(o);
     if (a === "copier") {
-      const n = JSON.parse(JSON.stringify(o)); n.id = app.uid(); if (o.cols) n.nom = app.nouvellePlanche(o.rond).nom;
+      const n = JSON.parse(JSON.stringify(o)); n.id = app.uid(); delete n.note; if (o.cols) n.nom = app.nouvellePlanche(o.rond).nom;
       if (o.cols) { delete n.abri; placer(n); } else { n.x += 60; n.y += 60; dansTerrain(n); }
       essayer(n);
     }
@@ -770,5 +774,5 @@ function creerJardin(app) {
     dessinerBientot();
   }
   document.fonts?.ready.then(dessinerBientot);
-  return { rendre, preparer, toutVoir, demanderTaille: () => $("#btnTerrain").onclick(), enAttente: () => !!attente, abandonner: () => { if (!attente) return false; choisir(null); return true; }, essais: { choisir, ecran, tous, passages, vue: () => vue, choisi: () => choisi, dessiner, placer } };
+  return { nomDe: (o) => o.nom || espece(o) || T(o).nom, ouvrir: (o) => { if (trouver(o.id)) choisir(o); }, rendre, preparer, toutVoir, demanderTaille: () => $("#btnTerrain").onclick(), enAttente: () => !!attente, abandonner: () => { if (!attente) return false; choisir(null); return true; }, essais: { choisir, ecran, tous, passages, vue: () => vue, choisi: () => choisi, dessiner, placer } };
 }

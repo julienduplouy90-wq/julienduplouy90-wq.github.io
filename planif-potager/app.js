@@ -54,11 +54,12 @@ function nettoyer(s) {
     grille: 25, terrain: J.terrain, objets: J.objets,
     climat: ["string", "number"].includes(typeof s.climat) ? s.climat : "par",
     planches: s.planches.filter((p) => p && typeof p === "object").map((p) => ({
-      id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols * k, 120), rows: ent(p.rows * k, 40), serre: !!p.serre, ...(p.rond ? { rond: true, rows: ent(p.cols * k, 40), cols: ent(p.cols * k, 40) } : {}), ...J.place(p), ...(p.abri ? { abri: true } : {}),
+      id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols * k, 120), rows: ent(p.rows * k, 40), serre: !!p.serre, ...(p.rond ? { rond: true, rows: ent(p.cols * k, 40), cols: ent(p.cols * k, 40) } : {}), ...J.place(p), ...(p.abri ? { abri: true } : {}), ...(p.note ? { note: String(p.note).slice(0, 1000) } : {}),
       // v1 : une case était un objet { p: culture }
       cases: Object.fromEntries(Object.entries(p.cases || {}).map(([k, v]) => [k, v && typeof v === "object" ? v.p : v]).filter(([k, v]) => /^\d+,\d+$/.test(k) && Object.hasOwn(CULTURE, v))),
     })),
     recoltes: (Array.isArray(s.recoltes) ? s.recoltes : []).filter((r) => r && Object.hasOwn(CULTURE, r.c) && r.g > 0 && jour.test(r.d)).map((r) => ({ id: uid(), c: r.c, g: +r.g, d: r.d })),
+    notes: (Array.isArray(s.notes) ? s.notes : []).filter((n) => n && n.t && jour.test(n.d)).map((n) => ({ id: uid(), t: String(n.t).slice(0, 1000), d: n.d })),
     faits: Object.fromEntries(Object.entries(s.faits || {}).filter(([k, v]) => jour.test(v))),
   };
   if (!fin) net.planches.forEach(affiner);
@@ -94,7 +95,7 @@ function sauver() {
   try { localStorage.setItem(CLE, JSON.stringify(S)); }
   catch { if (!alerteStockage) { alerteStockage = true; setTimeout(() => info("Attention : ce navigateur n'enregistre pas votre potager (navigation privée ?)."), 300); } }
 }
-const planVide = () => ({ climat: S.climat, grille: 25, recoltes: S.recoltes || [], faits: {}, terrain: null, objets: [], planches: [{ id: uid(), nom: "Planche 1", cols: 16, rows: 4, cases: {} }] });
+const planVide = () => ({ climat: S.climat, grille: 25, recoltes: S.recoltes || [], notes: S.notes || [], faits: {}, terrain: null, objets: [], planches: [{ id: uid(), nom: "Planche 1", cols: 16, rows: 4, cases: {} }] });
 
 /* ---------- Climats de France ----------
    dP : décalage du printemps (dernières gelées), dA : décalage de l'automne (premières gelées), en mois
@@ -488,7 +489,7 @@ function rendreRecoltes(B) {
 }
 
 /* ---------- Jardin entier (jardin.js) et planche ouverte ---------- */
-const jardin = creerJardin({ etat: () => S, culture: (id) => CULTURE[id], plants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin,
+const jardin = creerJardin({ etat: () => S, culture: (id) => CULTURE[id], plants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin, noter: (el) => ouvrirNote({ el }),
   nouvellePlanche: (rond) => (rond ? { id: uid(), nom: "Bac " + (S.planches.filter((p) => p.rond).length + 1), cols: 4, rows: 4, rond: true, cases: {} } : { id: uid(), nom: "Planche " + (S.planches.filter((p) => !p.rond).length + 1), cols: 16, rows: 4, cases: {} }) });
 if (location.hostname === "localhost") window.__J = jardin; // essais
 function ouvrirPlanche(p) { ouverte = p.id; choix = ""; pris.clear(); rendre(); scrollTo(0, 0); majFondu(); }
@@ -766,7 +767,7 @@ function rendreAuJardin(B) {
     : `<p class="note">${!B.lignes.length ? "Votre plan est vide : dessinez-le dans l'onglet Plan pour avoir votre liste ici." : faits.size ? "Tout est fait pour cette semaine, bravo." : "Rien à faire pour vos légumes cette semaine : paillage et repos du sol."}</p>`) +
     (faits.size ? `<div class="groupe faits"><h3>Déjà fait</h3><div class="chips">${[...faits.values()].map(([l, coul, quoi]) => puce(l, coul).replace("</button>", ` <small>${quoi === "sem" ? "semé" : "planté"} ✓</small></button>`)).join("")}</div></div>` : "") +
     (nAutres ? `<details class="saison" ${ouvert ? "open" : ""}><summary>Aussi de saison, hors de votre plan</summary>${autresHtml}</details>` : "");
-  rendreCarnet(B);
+  rendreCarnet(B); rendreNotes();
 }
 for (const id of ["#semaine", "#mois"]) $(id).addEventListener("click", (e) => {
   const b = e.target.closest("[data-quand]");
@@ -857,6 +858,52 @@ $("#poidsNoter").onclick = () => {
   info(`${kgTxt(rG)} de ${CULTURE[rId].nom.toLowerCase()} noté ✔`);
 };
 $("#btnRecolte").onclick = () => ouvrirRecolte();
+
+/* Notes : datées dans « Au jardin », ou attachées à un élément du plan (champ `note` de l'élément) */
+let noteVue = null, toutesNotes = false;
+const annotes = () => [...S.planches, ...(S.objets || [])].filter((o) => o.note);
+function ouvrirNote(x) { // { el } pour un élément du plan, { n } pour une note datée, {} pour une nouvelle
+  noteVue = x;
+  const t = x.el ? x.el.note : x.n?.t;
+  $("#noteTitre").textContent = x.el ? "Note : " + jardin.nomDe(x.el) : x.n ? "Note du " + jourTxt(x.n.d) : "Nouvelle note";
+  $("#noteTexte").value = t || "";
+  $("#noteSuppr").hidden = !t;
+  ouvrirDlg("#noteDlg");
+  if (!t) $("#noteTexte").focus();
+}
+function garderNote(t) {
+  const { el, n } = noteVue, avant = (el ? el.note : n?.t) || "";
+  $("#noteDlg").close();
+  if (t === avant) return;
+  memo();
+  if (el) { if (t) el.note = t; else delete el.note; }
+  else if (!t) S.notes = (S.notes || []).filter((x) => x !== n);
+  else if (n) n.t = t;
+  else (S.notes ||= []).push({ id: uid(), t, d: isoJour() });
+  rendre();
+  info(t ? "Note gardée ✔" : "Note supprimée");
+}
+$("#noteDlg form").addEventListener("submit", (e) => e.preventDefault());
+$("#noteOk").onclick = () => garderNote($("#noteTexte").value.trim());
+$("#noteSuppr").onclick = () => garderNote("");
+$("#noteFermer").onclick = () => $("#noteDlg").close();
+function rendreNotes() {
+  const L = [...(S.notes || [])].map((n, i) => [n, i]).sort((a, b) => (a[0].d === b[0].d ? b[1] - a[1] : a[0].d < b[0].d ? 1 : -1)).map(([n]) => ({ k: "n" + n.id, titre: jourTxt(n.d) + (n.d.slice(0, 4) === String(auj().getFullYear()) ? "" : " " + n.d.slice(0, 4)), t: n.t }));
+  const E = annotes().map((o) => ({ k: "e" + o.id, titre: jardin.nomDe(o), t: o.note, plan: true }));
+  const vues = toutesNotes ? L : L.slice(0, 3), une = (x) => `<li><button type="button" data-note="${x.k}"><b>${esc(x.titre)}</b><span>${esc(x.t)}</span></button></li>`;
+  $("#notes").innerHTML = `<div class="notes-tete"><h2>Mes notes</h2><button type="button" class="btn" data-note="">+ Note</button></div>` +
+    (L.length ? `<ul class="notes">${vues.map(une).join("")}</ul>${L.length > 3 ? `<button type="button" class="lien" data-toutes="1">${toutesNotes ? "Réduire" : `Voir les ${L.length} notes`}</button>` : ""}` : "") +
+    (E.length ? `<h3>Sur le plan</h3><ul class="notes">${E.map(une).join("")}</ul>` : "") +
+    (L.length || E.length ? "" : `<p class="note">Une idée, une maladie repérée, une variété à racheter… Sur le plan, touchez un élément puis « + Note » pour lui attacher une note.</p>`);
+}
+$("#notes").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.toutes) { toutesNotes = !toutesNotes; return rendreNotes(); }
+  const k = b.dataset.note, id = k.slice(1);
+  if (!k) ouvrirNote({});
+  else if (k[0] === "n") ouvrirNote({ n: S.notes.find((x) => x.id === id) });
+  else ouvrirNote({ el: annotes().find((x) => x.id === id) });
+});
 
 let anVu = null, toutVoir = false;
 function rendreCarnet(B) {
@@ -951,7 +998,7 @@ $("#inImport").onchange = async (e) => {
   e.target.value = "";
 };
 $("#btnReset").onclick = async () => {
-  if (!(await demander("Effacer tout le plan du potager ? (le carnet de récolte est gardé)"))) return;
+  if (!(await demander("Effacer tout le plan du potager ? (le carnet de récolte et vos notes datées sont gardés)"))) return;
   memo();
   S = planVide();
   rendre(); $("#reglages").close();

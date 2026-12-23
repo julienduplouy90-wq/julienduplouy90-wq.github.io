@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/tomate-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=31">
+  <link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
   <header class="top">
@@ -47,6 +47,7 @@
         <div id="semaine"></div>
       </div>
       <div class="carte" id="carnet"></div>
+      <div class="carte" id="notes"></div>
       <div class="carte installer" id="installer" hidden>
         <div><b>Gardez l'app sous la main</b><p class="note" id="installerTxt"></p></div>
         <div class="actions"><button class="btn plein" id="btnInstaller" hidden>Installer</button><button class="btn" id="btnPlusTard">Masquer</button></div>
@@ -194,6 +195,14 @@
     </form>
   </dialog>
 
+  <dialog id="noteDlg">
+    <form class="dlg" novalidate>
+      <h2 id="noteTitre">Note</h2>
+      <textarea id="noteTexte" rows="6" maxlength="1000" aria-label="Texte de la note" placeholder="Écrivez, ou dictez avec le micro du clavier"></textarea>
+      <div class="actions fin collant"><button type="button" class="btn danger" id="noteSuppr">Supprimer</button><button type="button" class="btn" id="noteFermer">Annuler</button><button type="button" class="btn plein" id="noteOk">Garder</button></div>
+    </form>
+  </dialog>
+
   <dialog id="ditDlg">
     <form class="dlg" novalidate>
       <h2>Qu'avez-vous fait ?</h2>
@@ -231,10 +240,10 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=31"></script>
-  <script src="credits.js?v=31"></script>
-  <script src="jardin.js?v=31"></script>
-  <script src="voix.js?v=31"></script>
-  <script src="app.js?v=31"></script>
+  <script src="data.js?v=32"></script>
+  <script src="credits.js?v=32"></script>
+  <script src="jardin.js?v=32"></script>
+  <script src="voix.js?v=32"></script>
+  <script src="app.js?v=32"></script>
 </body>
 </html>

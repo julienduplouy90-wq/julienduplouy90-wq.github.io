@@ -683,7 +683,7 @@ button { touch-action: manipulation; } /* deux touchers rapides sur + ou − : p
 .btn.gros:has(+ .dire) { margin-bottom: 10px; }
 .dire { gap: 8px; color: var(--vert); border: 1.5px solid var(--vert); }
 .dit-saisie { position: relative; }
-#ditTexte { width: 100%; box-sizing: border-box; border: 1.5px solid var(--vert); border-radius: 14px; padding: 10px 40px 10px 12px; font: inherit; font-size: 17px; line-height: 1.35; background: var(--fond); color: var(--encre); resize: none; }
+#ditTexte, #noteTexte { width: 100%; box-sizing: border-box; border: 1.5px solid var(--vert); border-radius: 14px; padding: 10px 40px 10px 12px; font: inherit; font-size: 17px; line-height: 1.35; background: var(--fond); color: var(--encre); resize: none; }
 .dit-saisie .suppr-r { position: absolute; right: 6px; top: 6px; }
 .dlg .note svg { vertical-align: -2px; }
 .dit { border: 1px solid var(--ligne); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 8px; }
@@ -697,3 +697,15 @@ button { touch-action: manipulation; } /* deux touchers rapides sur + ou − : p
 #ditListe:empty { display: none; }
 .collant { position: sticky; bottom: 0; background: var(--blanc); padding: 8px 0 12px; margin-bottom: -12px; } .collant .btn { flex: 1; justify-content: center; min-height: 46px; }
 @media (max-width: 375px) { #ditTexte { font-size: 16px; } #ditDlg .dlg { gap: 9px; } .dit { padding: 8px; } .dit-tete .dit-quoi i, .dit-champ .ou { display: none; } .dit-tete .dit-quoi { font-size: 12px; } .collant .btn { font-size: 15px; padding: 6px; white-space: nowrap; } }
+
+/* Notes */
+.dlg #noteTexte { padding-right: 12px; }
+.notes-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .notes-tete h2 { margin: 0; } .notes-tete .btn { min-height: 38px; padding: 5px 14px; color: var(--vert); }
+.notes { list-style: none; margin: 8px 0 0; padding: 0; }
+.notes button { width: 100%; text-align: left; border: 0; border-left: 4px solid #ffd84d; background: #fffaea; color: var(--encre); border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; display: block; font: inherit; }
+.notes b { display: block; font-size: 13px; color: var(--gris); font-weight: 600; }
+.notes span { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.35; }
+#notes h3 { margin: 14px 0 0; font-size: 14px; } #notes > .note { margin: 8px 0 0; } #notes .lien { padding: 6px 0; }
+.btn-note { flex: none; border: 1px solid #e6c84a; background: #fff6cf; color: #5c4700; border-radius: 10px; min-height: 34px; padding: 0 10px; font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+@media (max-width: 375px) { #noteDlg .collant { gap: 5px; } #noteDlg .collant .btn { font-size: 14px; padding: 6px 2px; } #noteSuppr { border: 0; } .btn-note { padding: 0 7px; font-size: 12.5px; } }
+@media (max-height: 500px) and (orientation: landscape) { .panneau .ligne-nom { flex-wrap: wrap; } .panneau .ligne-nom .nom { flex: 1 0 60%; } .panneau .ligne-nom .btn-note { order: 3; flex: 1 0 100%; } }
