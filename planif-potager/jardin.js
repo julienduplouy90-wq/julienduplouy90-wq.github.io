@@ -489,7 +489,7 @@ function creerJardin(app) {
       for (let i = 0; i <= n; i++) { const x = -l / 2 + 4 + ((l - 8) * i) / n; g.fillStyle = "rgba(0,0,0,.3)"; g.beginPath(); g.arc(x + 2, 3, 5, 0, 7); g.fill(); g.fillStyle = "#b08a5c"; g.beginPath(); g.arc(x, 0, 5, 0, 7); g.fill(); }
     },
     bacrect(g, o) { PEINDRE.planche(g, o); },
-    planche(g, o) { if (o.bac) ombre(g, o, 8 + Math.min(80, o.prof || 30) * 0.15); const i = imagePlanche(o); g.drawImage(i, -long(o) / 2 - BORD, -larg(o) / 2 - BORD, long(o) + 2 * BORD, larg(o) + 2 * BORD); proteges(g, o); },
+    planche(g, o) { if (o.bac) ombre(g, o, 8 + Math.min(80, o.prof || 30) * 0.15 + (o.pieds ? 22 : 0)); const i = imagePlanche(o); g.drawImage(i, -long(o) / 2 - BORD, -larg(o) / 2 - BORD, long(o) + 2 * BORD, larg(o) + 2 * BORD); proteges(g, o); },
     serre(g, o) { ombre(g, o, 16); g.fillStyle = M.chemin(); g.fillRect(-o.l / 2, -o.w / 2, o.l, o.w); g.fillStyle = "rgba(235,240,225,.35)"; g.fillRect(-o.l / 2, -o.w / 2, o.l, o.w); },
     vitres(g, o) {
       const l = o.l, w = o.w, d = g.createLinearGradient(-l / 2, -w / 2, l / 2, w / 2);
@@ -862,7 +862,7 @@ function creerJardin(app) {
     }
     const o = choisi && trouver(choisi); if (choisi && !o) choisi = null;
     panneau.classList.toggle("apercu", !!attente);
-    const cle = o ? (o === attente ? "a" : "o") + o.id + JSON.stringify([long(o), larg(o), o.rot, o.aspect, o.nom, o.abri, o.note, o.prof, o.bac, o.poules, o.coq, o.type === "poulailler" ? recouvertes(o).map((p) => p.nom) : 0, o.cols ? app.manque(o) : "", o.cols ? app.aProteger(o) : 0]) : "liste";
+    const cle = o ? (o === attente ? "a" : "o") + o.id + JSON.stringify([long(o), larg(o), o.rot, o.aspect, o.nom, o.abri, o.note, o.prof, o.bac, o.pieds, genreVu === o.id && o.cols ? app.autresGenre(o).length : 0, o.poules, o.coq, o.type === "poulailler" ? recouvertes(o).map((p) => p.nom) : 0, o.cols ? app.manque(o) : "", o.cols ? app.aProteger(o) : 0]) : "liste";
     if (panneau.dataset.cle === cle) return;
     const defile = panneau.querySelector(".aspects")?.scrollLeft || 0; // la liste des espèces reste où elle était
     panneau.dataset.cle = cle; panneau.classList.toggle("ouvert", !!o); panneau.classList.remove("deplie");
@@ -874,6 +874,7 @@ function creerJardin(app) {
     const champ = (q, n, txt) => `<label><span>${txt}</span><input type="number" inputmode="decimal" data-champ="${q}" min="0.05" max="100" step="any" value="${v(n)}" aria-label="${txt} en mètres"></label>`;
     panneau.innerHTML = `${o === attente ? '<p class="mot"><b>Aperçu :</b> glissez-le à sa place.</p>' : ""}
       <div class="ligne-nom"><input class="nom" data-champ="nom" value="${esc(o.nom || "")}" placeholder="${ESPECES[o.aspect]?.re || ESPECES[o.aspect]?.fl ? espece(o) + " : quelle variété ?" : T(o).nom}" maxlength="40" aria-label="Nom">${o === attente ? "" : `<button type="button" class="btn-note" data-act="note">${o.note ? "Voir la note" : "+ Note"}</button>${o.cols ? '<button type="button" class="btn-note btn-terre" data-act="sol">Sol</button>' + `<button type="button" class="btn-note btn-pro${app.aProteger(o) ? " signal" : ""}" data-act="proteger">Protéger</button>` : ""}`}<button type="button" class="fermer" data-act="fermer" aria-label="Fermer">✕</button></div>
+      ${o.cols ? boutonsGenre(o) + lienGenre(o) : ""}
       ${T(o).point ? "" : `<div class="mesures">${T(o).rond ? champ("l", long(o), t === "arbre" ? "Largeur" : "Diamètre") : champ("l", long(o), "Longueur") + champ("w", larg(o), t === "cloture" ? "Épaisseur" : "Largeur")}<em>m</em>${o.cols && estBac(o) ? `<label class="prof"><span>Prof. cm</span><input type="number" inputmode="numeric" data-champ="prof" min="5" max="200" value="${o.prof || ""}" placeholder="?" aria-label="Profondeur du bac en centimètres"></label>` : ""}
         ${T(o).rond ? "" : `<button type="button" data-act="tourne15" aria-label="Tourner un peu">↻ 15°</button><button type="button" data-act="tourne90" aria-label="Tourner d'un quart de tour">↻ 90°</button>`}</div>`}
       ${T(o).aspects ? `<div class="aspects">${T(o).aspects.map((a) => `<button type="button" data-aspect="${a}" class="${a === o.aspect ? "sel" : ""}" aria-pressed="${a === o.aspect}"><img src="${vignette(t, a)}" alt="">${ASPECTS_JARDIN[a]}</button>`).join("")}</div>` : ""}
@@ -886,6 +887,12 @@ function creerJardin(app) {
   // Le terrain vu dans le sens du parc : tourné d'un quart de tour, sa longueur suit la largeur du terrain.
   const terrainPour = (o) => { const t = S().terrain, q = (o.rot || 0) % 180; return q > 45 && q < 135 ? { l: t.w, w: t.l } : t; };
   const recouvertes = (o) => { const c = cadre(o); return S().planches.filter((p) => { if (!Number.isFinite(p.x)) return false; const d = cadre(p); return Math.min(c.x2, d.x2) - Math.max(c.x1, d.x1) > 5 && Math.min(c.y2, d.y2) - Math.max(c.y1, d.y1) > 5; }); };
+  // Juste après avoir changé une planche : proposer la même chose pour les autres.
+  let genreVu = null;
+  function lienGenre(o) {
+    const n = genreVu === o.id && o !== attente ? app.autresGenre(o).length : 0; if (!n) return "";
+    return `<button type="button" class="lien tous-genre" data-act="genre-tous">${n === 1 ? "Changer aussi l'autre" : `Changer aussi les ${n} autres`} : ${{ sol: "au sol", bac: "en bac", haut: "en bac surélevé" }[genreDe(o)]}</button>`;
+  }
   function lignePoules(o) {
     const n = nbPoules(o.poules), place = placePoules(surface(o) / 1e4), C = parcConseille(n, terrainPour(o)), R = recouvertes(o), petit = place < n, possible = (C.l * C.w) / 1e4 >= parcPoules(n) - 0.05;
     return `<div class="poules"><button type="button" data-act="poule-" aria-label="Une poule de moins"${n <= POULES_MIN ? " disabled" : ""}>−</button><b aria-live="polite">${n} poules</b><button type="button" data-act="poule+" aria-label="Une poule de plus"${n >= POULES_MAX ? " disabled" : ""}>＋</button><button type="button" class="coq" data-act="coq" aria-pressed="${!!o.coq}">Un coq</button><button type="button" class="aide-poules" data-act="poules">Conseils</button></div>
@@ -929,6 +936,8 @@ function creerJardin(app) {
     }
     if (metre) { const a = b.dataset.act; if (a === "fermer") sortirMetre(false); if (a === "moins") metre.pop(); if (a === "zero") metre = []; if (a !== "fermer") { rendrePanneau(); dessinerBientot(); } return; }
     const o = choisi && trouver(choisi); if (!o) return;
+    if (b.dataset.genre) { if (genreDe(o) === b.dataset.genre) return; changer(o); app.genre(o, b.dataset.genre); genreVu = o.id; fini(o); return; }
+    if (b.dataset.act === "genre-tous") { const l = app.autresGenre(o), g = genreDe(o); app.memo(); for (const p of l) app.genre(p, g); app.rendre(); app.info(`${l.length} changement${l.length > 1 ? "s" : ""} ✔`); return; }
     if (b.dataset.aspect) { changer(o); o.aspect = b.dataset.aspect; if (o === attente) { tailleAdulte(o); if (auto === [o.x, o.y].join() && placeLogique(o)) auto = [o.x, o.y].join(); } fini(o); if (o === attente) montrer(o); return; }
     const a = b.dataset.act;
     if (a === "fermer") choisir(null);

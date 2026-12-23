@@ -40,7 +40,7 @@ Ne pas l'ajouter, même si c'est rapide à coder :
 - **Jardin à l'échelle** (choisi par l'utilisateur le 2026-12-23) : plan du terrain vu du dessus, maison, allées, arbres, serre et planches à leurs vraies mesures. Conception : `docs/JARDIN-A-L-ECHELLE.md`. Construit (v27). Complété (v29) par les bacs ronds, les petits fruits, la vigne, les fruitiers et les légumes sur treillis.
 - **Sol et exposition** (demandé par l'utilisateur le 2026-12-23, v34) : par planche ou bac, type de sol, couches d'une lasagne, apports datés, ensoleillement. Aide-mémoire, sans effet sur les dates ni les kilos ; l'exposition déclenche une alerte quand un légume manquera de soleil (v35).
 - **Historique du jardin** (demandé par l'utilisateur le 2026-12-23, v35) : tout ce qui change s'écrit tout seul, avec sa date, sur l'appareil. Annuler l'efface aussi ; pas de saisie à la main (les notes servent à ça).
-- **Bacs et planches** (v36, demandé le 2026-12-23) : une planche est à même le sol ; un bac a des bords, rectangulaire ou rond, et une profondeur.
+- **Bacs et planches** (v36, demandé le 2026-12-23) : une planche est à même le sol ; un bac a des bords, rectangulaire ou rond, et une profondeur. On passe de l'un à l'autre en un clic, « au sol », « bac » ou « bac surélevé » (v41).
 - **Protections** (v36) : voile d'hivernage, voile de forçage, tunnel nantais, filet anti-insectes sur une planche, avec des conseils selon le légume, la saison et le climat. Données dans `protege.js`, sources dans `docs/SOURCES.md`.
 - **Historique précis** (v36) : quantité, variété, planche et nombre de pièces récoltées.
 - **Placement logique** (v36) : un élément ajouté est proposé à l'endroit le plus sensé (bacs près des bacs, arbres au large, haie en bordure), puis se déplace à la main.
