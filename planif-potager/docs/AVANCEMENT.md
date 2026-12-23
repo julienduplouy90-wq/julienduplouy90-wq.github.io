@@ -21,7 +21,8 @@
 - 2026-12-23 (v24), demandes de l'utilisateur : « que chaque culture soit parfaitement adaptée ». Grille passée de 50 à 25 cm (`grille: 25` dans les données, conversion des anciens plans par `affiner()`), place réelle de chaque légume (`place`), densités et rendements revus d'après des sources publiées (`docs/SOURCES.md`), récolte des légumes d'été moins optimiste au Sud. Nouveau logo (jeune pousse). Mise en ligne validée.
 - 2026-12-23 (v25), « je ne comprends pas les chiffres au-dessus du graphique » : titre « Kilos à récolter chaque mois », unité sous chaque chiffre, phrase du pic corrigée quand plusieurs mois se valent. Mise en ligne validée.
 - 2026-12-23 (v26), demande de l'utilisateur : échelle des kilos à gauche du graphique, à la place des chiffres au-dessus des barres. Mise en ligne validée.
-- 2026-12-23 (v27), demandes de l'utilisateur : jardin entier à l'échelle (`jardin.js`, données `terrain`, `objets`, et `x`, `y`, `rot` sur les planches), et sélection puis aperçu avant tout ajout, dans le jardin comme dans les planches. Pas encore en ligne.
+- 2026-12-23 (v27), demandes de l'utilisateur : jardin entier à l'échelle (`jardin.js`, données `terrain`, `objets`, et `x`, `y`, `rot` sur les planches), et sélection puis aperçu avant tout ajout, dans le jardin comme dans les planches. Mise en ligne validée (PR n°18).
+- 2026-12-23 (v28), « le logo, je préférais la tomate » : logo tomate à la place de la pousse. « Même à un doigt ça zoome » : doigts comptés d'après l'écran (`touches`), un relâchement non signalé par l'iPhone ne déclenche plus le zoom. Mise en ligne validée.
 
 ## Reste à faire
 
