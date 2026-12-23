@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/tomate-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=36">
+  <link rel="stylesheet" href="style.css?v=37">
 </head>
 <body>
   <header class="top">
@@ -249,7 +249,11 @@
   <dialog id="ditDlg">
     <form class="dlg" novalidate>
       <h2>Dites-le, je m'en occupe</h2>
-      <p class="note">Touchez le micro du clavier <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-label="micro"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>, puis parlez.</p>
+      <p class="note" id="ditClavier">Touchez le micro du clavier <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-label="micro"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>, puis parlez.</p>
+      <div id="ditMicro" hidden>
+        <button type="button" class="btn" id="ditParler" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><span>Parler</span></button>
+        <p class="note" id="ditEtat" role="status"></p>
+      </div>
       <div class="dit-saisie"><textarea id="ditTexte" rows="3" aria-label="Ce que vous avez fait" autocomplete="off"></textarea><button type="button" class="suppr-r" id="ditEffacer" aria-label="Effacer le texte">✕</button></div>
       <p class="note" id="ditExemples">Par exemple :<br>« J'ai récolté 2 kilos de tomates »<br>« J'ai planté 4 courgettes dans la planche 2 »<br>« Remplace la mâche de la planche 1 par un concombre »<br>« Supprime la planche 4 »<br>« Ajoute un bac de 2 m sur 1 m, 40 cm de profondeur »<br>« J'ai mis du compost dans la planche 1 »<br>« Nouvelle planche de 2 m sur 1 m à côté de la maison »</p>
       <div id="ditListe" aria-live="polite"></div>
@@ -283,14 +287,14 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=36"></script>
-  <script src="varietes.js?v=36"></script>
-  <script src="credits.js?v=36"></script>
-  <script src="jardin.js?v=36"></script>
-  <script src="voix.js?v=36"></script>
-  <script src="sol.js?v=36"></script>
-  <script src="journal.js?v=36"></script>
-  <script src="protege.js?v=36"></script>
-  <script src="app.js?v=36"></script>
+  <script src="data.js?v=37"></script>
+  <script src="varietes.js?v=37"></script>
+  <script src="credits.js?v=37"></script>
+  <script src="jardin.js?v=37"></script>
+  <script src="voix.js?v=37"></script>
+  <script src="sol.js?v=37"></script>
+  <script src="journal.js?v=37"></script>
+  <script src="protege.js?v=37"></script>
+  <script src="app.js?v=37"></script>
 </body>
 </html>
