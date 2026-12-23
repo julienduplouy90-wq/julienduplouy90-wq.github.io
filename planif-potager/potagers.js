@@ -3,7 +3,7 @@
    sous la forme [{ pid, etat }]. Avant de changer, on range toujours le potager affiché : rien n'est écrasé.
    L'entrée du potager affiché peut être ancienne : c'est l'enregistrement habituel qui fait foi pour lui. */
 const CLE_TOUS = "planif-potager-tous", MAX_POTAGERS = 20;
-function creerPotagers({ $, esc, etat, montrer, nettoyer, surface, planVide, info, demander, ouvrirDlg, versPlan, composer }) {
+function creerPotagers({ $, esc, etat, montrer, nettoyer, surface, planVide, info, demander, ouvrirDlg, versPlan, composer, repartir }) {
   const nomDe = (s) => s.titre || "Mon potager";
   const lire = () => { try { const l = JSON.parse(localStorage.getItem(CLE_TOUS)); return Array.isArray(l) ? l.filter((x) => x && x.pid && x.etat) : []; } catch { return []; } };
   const ecrire = (l) => { try { localStorage.setItem(CLE_TOUS, JSON.stringify(l)); return true; } catch { info("Pas assez de place sur cet appareil : rien n'a été changé."); return false; } };
@@ -35,9 +35,17 @@ function creerPotagers({ $, esc, etat, montrer, nettoyer, surface, planVide, inf
     $("#potListe").innerHTML = L.map(({ pid, etat: s }) => {
       const n = s.planches.length, m = s.planches.reduce((a, p) => a + surface(p), 0) / 16, sous = `${n} planche${n > 1 ? "s" : ""} · ${m.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} m²`;
       if (renomme === pid) return `<li class="pot"><input id="potSaisie" maxlength="30" value="${esc(nomDe(s))}" aria-label="Nom du potager"><button type="button" class="btn plein" data-pot-ok="${pid}">OK</button></li>`;
-      return `<li class="pot${pid === ici ? " ici" : ""}"><button type="button" class="pot-nom" data-pot="${pid}"${pid === ici ? ' aria-current="true"' : ""}><b>${esc(nomDe(s))}</b><small>${pid === ici ? "Affiché · " : ""}${sous}</small></button><button type="button" class="lien" data-pot-nom="${pid}" aria-label="Renommer ${esc(nomDe(s))}">Renommer</button>${pid === ici ? "" : `<button type="button" class="lien rouge" data-pot-sup="${pid}" aria-label="Supprimer ${esc(nomDe(s))}">Supprimer</button>`}</li>`;
-    }).join("") || "<li>Pour l'instant, vous regardez le potager d'exemple.</li>";
+      return `<li class="pot${pid === ici ? " ici" : ""}"><button type="button" class="pot-nom" data-pot="${pid}"${pid === ici ? ' aria-current="true"' : ""}><b>${esc(nomDe(s))}</b><small>${pid === ici ? "Affiché · " : ""}${sous}</small></button><button type="button" class="lien" data-pot-nom="${pid}" aria-label="Renommer ${esc(nomDe(s))}">Renommer</button><button type="button" class="lien rouge" data-pot-sup="${pid}" aria-label="Supprimer ${esc(nomDe(s))}">Supprimer</button></li>`;
+    }).join("") || "<li>Pour l'instant, vous regardez le potager d'exemple.</li>"; $("#potTous").hidden = L.length < 2;
   }
+  // Tout peut être supprimé, même le potager affiché : on passe alors au voisin. Plus aucun : on repart de l'accueil.
+  function supprimer(pids) {
+    const L = liste(), i = L.findIndex((x) => x.pid === etat().pid), reste = L.filter((x) => !pids.includes(x.pid)); if (!ecrire(reste)) return;
+    if (i < 0 || !pids.includes(etat().pid)) { dessiner(); return montrer(etat(), true); }
+    for (const x of [...L.slice(i + 1), ...L.slice(0, i).reverse()].filter((x) => reste.includes(x))) { const s = nettoyer(x.etat); if (s) { s.pid = x.pid; montrer(s); dessiner(); return info(`Supprimé ✔ Vous voyez maintenant « ${nomDe(s)} ».`); } }
+    $("#potDlg").close(); repartir();
+  }
+  $("#potTous").onclick = async () => { const n = liste().length; if (await demander(`Supprimer vos ${n} potagers, avec leurs carnets de récolte et leurs notes ? C'est définitif.`)) supprimer(liste().map((x) => x.pid)); };
   function renommer(pid) {
     const t = $("#potSaisie").value.trim().slice(0, 30), poser = (s) => { if (t && t !== "Mon potager") s.titre = t; else delete s.titre; }; renomme = 0;
     if (pid === etat().pid) { poser(etat()); montrer(etat(), true); } else { const l = lire(), x = l.find((q) => q.pid === pid); if (x) { poser(x.etat); ecrire(l); montrerBarre(); } }
@@ -48,7 +56,7 @@ function creerPotagers({ $, esc, etat, montrer, nettoyer, surface, planVide, inf
     if (d.pot) return +d.pot === etat().pid ? $("#potDlg").close() : aller(+d.pot);
     if (d.potNom) { renomme = +d.potNom; dessiner(); $("#potSaisie").focus(); $("#potSaisie").select(); return; }
     if (d.potOk) return renommer(+d.potOk);
-    if (d.potSup) { const x = liste().find((q) => q.pid === +d.potSup); if (!x || !(await demander(`Supprimer « ${nomDe(x.etat)} » avec son carnet et ses notes ? C'est définitif.`))) return; if (ecrire(liste().filter((q) => q.pid !== x.pid))) { dessiner(); montrer(etat(), true); } }
+    if (d.potSup) { const x = liste().find((q) => q.pid === +d.potSup); if (!x || !(await demander(`Supprimer « ${nomDe(x.etat)} » avec son carnet de récolte et ses notes ? C'est définitif.`))) return; supprimer([x.pid]); }
   });
   $("#potListe").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "potSaisie") { e.preventDefault(); renommer(renomme); } });
   $("#potVide").onclick = () => { const v = planVide(); if (!ajouter({ ...v, recoltes: [], notes: [], journal: [] })) return; $("#potDlg").close(); versPlan(); };
