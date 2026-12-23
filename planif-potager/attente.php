@@ -9,6 +9,87 @@
    Seule l'empreinte de la clé est ici : le dépôt est public. */
 const EMPREINTE = '91705b60932a9ae02b70a4f098b172c4ec45df71ea120c4114b71478e5ac229a';
 const MAX_PAR_JOUR = 500; // au-delà, un robot
+const PAGE = <<<'HTML'
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tableau de bord · Planif'Potager</title><link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Outfit"; src: url("polices/outfit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: light; --vert: #1f4d2b; --feuille: #5f9a4a; --herbe: #dfe9d3; --fond: #f6f7f2; --encre: #1d2a1f; --gris: #5f6a60; --ligne: #e3e7dd; }
+* { box-sizing: border-box; min-width: 0; } html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 16px/1.45 "Outfit", system-ui, sans-serif; padding: 0 max(14px, env(safe-area-inset-right)) 40px max(14px, env(safe-area-inset-left)); }
+main { max-width: 980px; margin: 0 auto; display: grid; gap: 14px; } h1, h2, p { margin: 0; } h1 { font-size: 21px; font-weight: 650; line-height: 1.15; } h2 { font-size: 18px; font-weight: 600; } small, .doux { color: var(--gris); font-size: 14px; }
+button { font: inherit; color: inherit; cursor: pointer; } :focus-visible { outline: 3px solid var(--feuille); outline-offset: 2px; }
+header { max-width: 980px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 16px 0 14px; } header img { width: 44px; height: 44px; border-radius: 12px; } header div { flex: 1; }
+.btn { border: 1.5px solid var(--ligne); background: #fff; border-radius: 12px; padding: 8px 14px; min-height: 42px; font-weight: 500; } .rond { width: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; }
+.per { display: flex; gap: 4px; background: #e9ede3; border-radius: 14px; padding: 4px; max-width: 420px; } .per button { flex: 1; border: 0; background: none; border-radius: 11px; min-height: 40px; padding: 4px 8px; } .per [aria-pressed="true"] { background: var(--vert); color: #fff; font-weight: 600; }
+.heros { background: var(--vert); color: #fff; border-radius: 22px; padding: 20px; display: grid; gap: 14px; } .heros .n { display: flex; align-items: center; gap: 14px; } .heros b { font-size: 68px; line-height: .95; font-weight: 700; letter-spacing: -.02em; } .heros .n span { font-size: 18px; line-height: 1.25; } .heros .n small { display: block; color: #cfe0c8; }
+.avis { background: rgba(255,255,255,.12); border-radius: 14px; padding: 11px 14px; font-size: 15.5px; } .avis strong { font-weight: 650; }
+.carte { background: #fff; border-radius: 20px; padding: 18px; display: grid; gap: 14px; align-content: start; }
+.etape { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; align-items: baseline; } .etape b { font-size: 24px; line-height: 1.1; font-weight: 650; } .etape .rail { grid-column: 1 / -1; height: 14px; border-radius: 5px; background: #eef2e8; } .etape .rail i { display: block; height: 100%; min-width: 0; border-radius: 0 4px 4px 0; background: var(--feuille); } .etape small { grid-column: 1 / -1; }
+.graph { position: relative; display: grid; gap: 12px; touch-action: pan-y; border-radius: 8px; } .rang header { padding: 0 0 4px; margin: 0; display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 500; } .rang header small { font-weight: 400; }
+.bars { display: flex; align-items: flex-end; height: 76px; border-bottom: 1px solid #cfd6c8; } .bars i { flex: 1 1 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; } .bars i::before { content: ""; width: calc(100% - 2px); max-width: 24px; height: var(--h); background: var(--feuille); border-radius: 4px 4px 0 0; } .bars i.la { background: #eef2e8; } .bars i.la::before { background: var(--vert); }
+.dates { display: flex; justify-content: space-between; margin-top: -6px; font-size: 13.5px; color: var(--gris); } .bulle { position: absolute; z-index: 2; top: -8px; transform: translate(-50%, -100%); background: var(--encre); color: #fff; border-radius: 12px; padding: 9px 13px; font-size: 14.5px; pointer-events: none; white-space: nowrap; line-height: 1.4; } .bulle b { display: block; } .bulle[hidden] { display: none; }
+ul { list-style: none; margin: 0; padding: 0; } #adr li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid var(--ligne); } #adr li span { overflow-wrap: anywhere; } #adr small { flex: none; } .tete { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.vide { background: var(--fond); border-radius: 14px; padding: 16px; text-align: center; color: var(--gris); } details summary { cursor: pointer; padding: 6px 0; font-weight: 500; } table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th, td { text-align: right; padding: 8px 4px; border-top: 1px solid var(--ligne); font-weight: 400; } th { color: var(--gris); font-size: 14px; } th:first-child, td:first-child { text-align: left; }
+.deux { display: grid; gap: 14px; }
+@media (min-width: 760px) { .deux { grid-template-columns: 2fr 3fr; } .heros { grid-template-columns: auto 1fr; align-items: center; gap: 28px; padding: 24px 28px; } }
+@media (max-width: 330px) { h1 { font-size: 19px; } .per button { font-size: 14.5px; padding: 4px 2px; white-space: nowrap; } .heros b { font-size: 52px; } .carte { padding: 14px; } }
+</style>
+</head>
+<body>
+<header><img src="icon.svg" alt=""><div><h1>Tableau de bord</h1><small id="maj"></small></div><button type="button" class="btn rond" id="re" aria-label="Actualiser" title="Actualiser"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></header>
+<main>
+  <div class="per" role="group" aria-label="Période"><button type="button" data-p="7">7 jours</button><button type="button" data-p="30">30 jours</button><button type="button" data-p="0">Tout</button></div>
+  <section class="heros"><div class="n"><b id="nI"></b><span><span id="nIt"></span><small>pour la version complète à 29 €/an</small></span></div><p class="avis" id="avis"></p></section>
+  <div class="deux">
+    <section class="carte"><h2>De la visite à l'inscription</h2><div id="ent" style="display:grid;gap:16px"></div></section>
+    <section class="carte"><h2>Jour par jour</h2><div class="graph" id="graph" tabindex="0" role="group" aria-label="Chiffres par jour. Flèches gauche et droite pour changer de jour."></div><p class="doux" id="lire" role="status">Touchez un jour pour voir ses chiffres.</p></section>
+  </div>
+  <section class="carte"><div class="tete"><h2 id="adrT"></h2><button type="button" class="btn" id="copier">Copier tout</button></div><ul id="adr"></ul></section>
+  <section class="carte"><details><summary>Voir le tableau des chiffres</summary><table><thead><tr><th>Jour<th>Visites<th>Clics<th>Inscrits</tr></thead><tbody id="tab"></tbody></table></details><p class="doux">Une visite ou un clic compte une fois par jour et par appareil, les vôtres aussi. Gardez l'adresse de cette page pour vous : elle montre les e-mails.</p></section>
+</main>
+<script>
+"use strict";
+const DON = "%DON%", $ = (s) => document.querySelector(s), f = (n) => n.toLocaleString("fr-FR"), s = (n) => (n > 1 ? "s" : ""), pct = (a, b) => (b ? `${f(Math.round((100 * a) / b))} %` : "–");
+const jour = (k) => { const [a, m, j] = k.split("-").map(Number); return new Date(a, m - 1, j); }, cle = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, court = (k) => jour(k).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+const NOMS = ["Visites", "Clics", "Inscrits"]; let per = 30, L = [], ici = -1;
+function periode() {
+  const auj = jour(DON.auj), prem = Object.keys(DON.jours).sort()[0] || DON.auj, d = per ? new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() - per + 1) : jour(prem), out = [];
+  if (!per) { const m = new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() - 6); if (d > m) d.setTime(m.getTime()); }
+  for (; d <= auj; d.setDate(d.getDate() + 1)) { const k = cle(d); out.push({ k, v: DON.jours[k] || [0, 0, 0] }); }
+  return out;
+}
+// Longue période : une barre par semaine, sinon elles deviennent illisibles.
+function grouper(l) { if (l.length <= 62) return l.map((x) => ({ ...x, n: court(x.k) })); const g = []; for (let i = l.length; i > 0; i -= 7) { const t = l.slice(Math.max(0, i - 7), i); g.unshift({ k: t[0].k, n: `${court(t[0].k)} au ${court(t.at(-1).k)}`, v: [0, 1, 2].map((q) => t.reduce((a, x) => a + x.v[q], 0)) }); } return g; }
+function dessiner() {
+  const T = periode(), [v, c, i] = [0, 1, 2].map((q) => T.reduce((a, x) => a + x.v[q], 0)); L = grouper(T); ici = -1;
+  document.querySelectorAll("[data-p]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.p === per));
+  $("#maj").textContent = `Mis à jour à ${DON.heure}`; $("#nI").textContent = f(i); $("#nIt").textContent = `personne${s(i)} inscrite${s(i)}${per ? ` en ${per} jours` : ""}`;
+  $("#avis").innerHTML = !v ? "<strong>Pas encore de visite sur cette période.</strong> Les chiffres arriveront avec vos premières vidéos." : v < 100 ? `<strong>Trop tôt pour conclure.</strong> Vous avez ${f(v)} visite${s(v)}\u00a0: attendez-en au moins 100 avant de juger l'offre.` : i / v >= 0.03 ? `<strong>Bon signe.</strong> ${pct(i, v)} des visites laissent un e-mail.` : c / v >= 0.05 ? `<strong>L'offre attire l'œil, sans convaincre.</strong> ${pct(c, v)} de clics, mais peu d'inscriptions.` : "<strong>L'offre attire peu pour l'instant.</strong> Essayez d'en parler dans une vidéo, ou de changer la promesse.";
+  const max = Math.max(v, c, i, 1); $("#ent").innerHTML = [[v, "Visites", "l'app a été ouverte"], [c, "Clics", v ? `${pct(c, v)} des visites` : "sur « Version complète »"], [i, "Inscrits", c ? `${pct(i, c)} des clics` : "ont laissé leur e-mail"]].map(([n, t, q]) => `<div class="etape"><span>${t}</span><b>${f(n)}</b><div class="rail"><i style="width:${(100 * n) / max}%"></i></div><small>${q}</small></div>`).join("");
+  $("#graph").innerHTML = NOMS.map((t, q) => { const m = Math.max(...L.map((x) => x.v[q])); return `<div class="rang"><header><span>${t}</span><small>${m ? `au plus ${f(m)} ${L.length < T.length ? "par semaine" : "par jour"}` : "aucun"}</small></header><div class="bars" aria-hidden="true">${L.map((x) => `<i style="--h:${m ? (100 * x.v[q]) / m : 0}%"></i>`).join("")}</div></div>`; }).join("") + `<div class="dates"><span>${court(T[0].k)}</span><span>aujourd'hui</span></div><div class="bulle" id="bulle" hidden></div>`;
+  $("#tab").innerHTML = [...T].reverse().filter((x) => x.v.some(Boolean)).map((x) => `<tr><td>${court(x.k)}${x.v.map((n) => `<td>${f(n)}`).join("")}</tr>`).join("") || '<tr><td colspan="4">Rien sur cette période.</tr>';
+}
+function montrer(i) {
+  if (i === ici) return; ici = i; const g = $("#graph"), b = $("#bulle"); g.querySelectorAll(".bars").forEach((r) => [...r.children].forEach((x, j) => x.classList.toggle("la", j === i))); b.hidden = i < 0; if (i < 0) return;
+  const x = L[i], t = x.v.map((n, q) => `${f(n)} ${NOMS[q].toLowerCase().slice(0, n > 1 ? undefined : -1)}`); b.innerHTML = `<b>${x.n}</b>${t.join(" · ")}`; $("#lire").textContent = `${x.n} : ${t.join(", ")}.`;
+  const w = g.clientWidth, d = b.offsetWidth / 2; b.style.left = Math.max(d, Math.min(w - d, ((i + 0.5) * w) / L.length)) + "px";
+}
+const G = $("#graph"), viser = (e) => { const r = G.getBoundingClientRect(); montrer(Math.max(0, Math.min(L.length - 1, Math.floor(((e.clientX - r.left) * L.length) / r.width)))); };
+G.addEventListener("pointermove", viser); G.addEventListener("pointerdown", viser); G.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && montrer(-1)); G.addEventListener("blur", () => montrer(-1));
+G.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); montrer(ici < 0 ? L.length - 1 : Math.max(0, Math.min(L.length - 1, ici + d))); } });
+document.querySelector(".per").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (b) { per = +b.dataset.p; dessiner(); } }); $("#re").onclick = () => location.reload();
+const A = [...DON.liste].reverse(); $("#adrT").textContent = A.length ? `${f(A.length)} e-mail${s(A.length)} au total` : "E-mails"; $("#copier").hidden = !A.length;
+if (A.length) for (const [m, d] of A) { const li = document.createElement("li"), a = document.createElement("span"), q = document.createElement("small"); a.textContent = m; q.textContent = court(d); li.append(a, q); $("#adr").append(li); } else $("#adr").innerHTML = '<li class="vide" style="display:block;border:0">Les adresses des inscrits apparaîtront ici.</li>';
+$("#copier").onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(A.map((x) => x[0]).join("\n")); } catch { ok = false; } $("#copier").textContent = ok ? "Copié ✔" : "Copie impossible"; setTimeout(() => ($("#copier").textContent = "Copier tout"), 2000); };
+dessiner();
+</script>
+</body>
+</html>
+HTML;
 header('X-Robots-Tag: noindex');
 header('Cache-Control: no-store');
 header('Referrer-Policy: no-referrer');
@@ -43,17 +124,13 @@ if ($methode === 'GET') {
   if (!is_string($_GET['bilan'] ?? null) || !hash_equals(EMPREINTE, hash('sha256', $_GET['bilan']))) repondre(403, ['ok' => false]);
   $d = dossier();
   $x = ($d && is_file("$d/attente.json") ? json_decode(file_get_contents("$d/attente.json"), true) : null) ?: [];
-  $jours = $x['jours'] ?? []; $liste = $x['liste'] ?? []; krsort($jours);
-  $total = fn($k) => array_sum(array_map(fn($j) => $j[$k] ?? 0, $jours));
-  $e = fn($t) => htmlspecialchars((string)$t, ENT_QUOTES, 'UTF-8');
-  $o = $total('ouverture'); $c = $total('clic'); $n = count($liste);
+  $jours = $x['jours'] ?? []; $liste = $x['liste'] ?? [];
+  $don = ['auj' => date('Y-m-d'), 'heure' => date('H:i'), 'jours' => (object)[], 'liste' => array_map(null, array_map('strval', array_keys($liste)), array_values($liste))];
+  $t = []; foreach ($jours as $j => $v) $t[$j] = [(int)($v['ouverture'] ?? 0), (int)($v['clic'] ?? 0), 0];
+  foreach ($liste as $j) { $t[$j] ??= [0, 0, 0]; $t[$j][2]++; }
+  if ($t) $don['jours'] = $t;
   header('Content-Type: text/html; charset=utf-8');
-  echo '<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Liste d\'attente</title><style>body{font:17px/1.45 system-ui,sans-serif;max-width:620px;margin:0 auto;padding:20px 16px;color:#1f2a22;background:#f6f7f2}.c{display:flex;gap:10px}.c div{flex:1;background:#fff;border-radius:14px;padding:12px;text-align:center}.c b{display:block;font-size:30px;color:#1f4d2b}table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px}td,th{padding:8px 10px;text-align:left;border-top:1px solid #e5e8df}textarea{width:100%;box-sizing:border-box;font:inherit;border-radius:12px;padding:10px}</style>';
-  echo '<h1>Version complète : qui est intéressé ?</h1><div class="c"><div><b>' . $o . '</b>visites</div><div><b>' . $c . '</b>clics</div><div><b>' . $n . '</b>inscrits</div></div>';
-  echo '<p>Une visite ou un clic compte une fois par jour et par appareil.' . ($o ? ' Clics : ' . round(100 * $c / $o) . ' % des visites.' : '') . '</p>';
-  echo '<h2>Par jour</h2><table><tr><th>Jour<th>Visites<th>Clics<th>Inscrits</tr>';
-  foreach ($jours as $j => $v) echo '<tr><td>' . $e(date('d/m/Y', strtotime($j))) . '<td>' . (int)($v['ouverture'] ?? 0) . '<td>' . (int)($v['clic'] ?? 0) . '<td>' . count(array_filter($liste, fn($d) => $d === $j)) . '</tr>';
-  echo '</table><h2>Adresses</h2><textarea rows="8" readonly>' . $e(implode("\n", array_keys($liste))) . '</textarea><p>Ne partagez pas le lien de cette page : il montre les adresses.</p></html>';
+  echo str_replace('"%DON%"', json_encode($don, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE), PAGE);
   exit;
 }
 if ($methode !== 'POST') repondre(405, ['ok' => false]);
