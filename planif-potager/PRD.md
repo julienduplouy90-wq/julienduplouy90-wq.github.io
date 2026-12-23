@@ -38,6 +38,7 @@ Ne pas l'ajouter, même si c'est rapide à coder :
 3. Impression ou export image du plan.
 4. Cultures personnalisées (nom, photo, dates, rendement).
 - **Jardin à l'échelle** (choisi par l'utilisateur le 2026-12-23) : plan du terrain vu du dessus, maison, allées, arbres, serre et planches à leurs vraies mesures. Conception : `docs/JARDIN-A-L-ECHELLE.md`. Construit (v27). Complété (v29) par les bacs ronds, les petits fruits, la vigne, les fruitiers et les légumes sur treillis.
+- **Dire ce que j'ai fait** (demandé par l'utilisateur le 2026-12-23, v31) : récoltes, plantations et semis dictés au clavier du téléphone. Pas de bouton micro dans l'app : la reconnaissance vocale du navigateur est signalée en panne dans les apps de l'écran d'accueil iPhone. Suite possible : ajouter les éléments du jardin à la voix.
 
 ## Stack
 

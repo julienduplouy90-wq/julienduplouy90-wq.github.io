@@ -1041,6 +1041,7 @@ $("#btnPlusTard").onclick = () => { try { localStorage.setItem(CLE_INSTALL, "1")
 const allerA = (v) => document.querySelector(`.onglet[data-v="${v}"]`).click();
 rendre();
 majInstaller();
+creerVoix({ etat: () => S, $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg });
 allerA(mobile.matches ? "aujardin" : "plan"); // sur téléphone, on ouvre directement sur « Au jardin »
 if (premiereVisite) ouvrirAccueil(true);
 // L'app reste ouverte des jours sur un téléphone : on remet la date à jour au retour.
