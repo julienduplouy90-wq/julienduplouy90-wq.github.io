@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/tomate-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=46">
+  <link rel="stylesheet" href="style.css?v=47">
 </head>
 <body>
   <header class="top">
@@ -143,7 +143,7 @@
         <button type="button" class="btn" id="btnExport">Sauvegarder</button>
         <button type="button" class="btn" id="btnCopie">Copier</button>
         <label class="btn">Charger<input type="file" id="inImport" accept="application/json,.json" hidden></label>
-        <button type="button" class="btn rouge" id="btnReset">Tout effacer</button>
+        <button type="button" class="btn rouge" id="btnReset">Effacer le plan</button>
       </div>
       <button type="button" class="lien" id="btnRevoirAide">Revoir le mode d'emploi</button>
       <p class="note">Votre potager et votre carnet restent sur cet appareil, rien n'est envoyé. « Sauvegarder » crée un fichier à garder ou à recharger sur un autre appareil.</p>
@@ -315,6 +315,7 @@
     <form method="dialog" class="dlg">
       <div class="tete-dlg"><h2>Mes potagers</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
       <ul id="potListe"></ul>
+      <button type="button" class="lien rouge" id="potTous" hidden>Supprimer tous mes potagers</button>
       <h3>Ajouter un potager</h3>
       <div class="actions colonne"><button type="button" class="btn plein" id="potFaire">Fais-moi mon potager</button><button type="button" class="btn" id="potVide">Partir d'un terrain vide</button></div>
       <p class="note">Chaque potager garde son plan, son carnet de récolte et ses notes. « Sauvegarder », dans les réglages, enregistre celui qui est affiché.</p>
@@ -373,20 +374,20 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=46"></script>
-  <script src="varietes.js?v=46"></script>
-  <script src="credits.js?v=46"></script>
-  <script src="jardin.js?v=46"></script>
-  <script src="voix.js?v=46"></script>
-  <script src="sol.js?v=46"></script>
-  <script src="journal.js?v=46"></script>
-  <script src="protege.js?v=46"></script>
-  <script src="poules.js?v=46"></script>
-  <script src="eau.js?v=46"></script>
-  <script src="potagers.js?v=46"></script>
-  <script src="ranger.js?v=46"></script>
-  <script src="suite.js?v=46"></script>
-  <script src="dossier.js?v=46"></script>
-  <script src="app.js?v=46"></script>
+  <script src="data.js?v=47"></script>
+  <script src="varietes.js?v=47"></script>
+  <script src="credits.js?v=47"></script>
+  <script src="jardin.js?v=47"></script>
+  <script src="voix.js?v=47"></script>
+  <script src="sol.js?v=47"></script>
+  <script src="journal.js?v=47"></script>
+  <script src="protege.js?v=47"></script>
+  <script src="poules.js?v=47"></script>
+  <script src="eau.js?v=47"></script>
+  <script src="potagers.js?v=47"></script>
+  <script src="ranger.js?v=47"></script>
+  <script src="suite.js?v=47"></script>
+  <script src="dossier.js?v=47"></script>
+  <script src="app.js?v=47"></script>
 </body>
 </html>
