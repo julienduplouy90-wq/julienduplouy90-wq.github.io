@@ -807,4 +807,8 @@ button { touch-action: manipulation; } /* deux touchers rapides sur + ou − : p
 .genres { display: flex; gap: 3px; padding: 3px; margin: 6px 0; background: #f0ece4; border-radius: 12px; } .genres button { flex: 1 1 auto; border: 0; background: none; color: var(--encre); border-radius: 9px; min-height: 36px; padding: 0 6px; font-size: 13.5px; font-weight: 500; white-space: nowrap; } .genres button[aria-pressed="true"] { background: #7d5435; color: #fff; }
 .tous-genre { display: block; min-height: 34px; margin: 0 0 4px; padding: 4px 2px; font-size: 13.5px; font-weight: 600; text-align: left; } .planche .genres { max-width: 340px; }
 @media (max-width: 340px), (orientation: landscape) and (max-height: 500px) { .genres button { font-size: 12px; padding: 0 3px; min-height: 34px; } }
-@media (min-width: 821px) { .ligne-nom:has(.btn-terre) { flex-wrap: wrap; } .ligne-nom:has(.btn-terre) .nom { flex: 1 1 60%; } .ligne-nom:has(.btn-terre) .btn-note { order: 2; flex: 1 1 auto; } }
+@media (min-width: 821px) { .ligne-nom:has(.btn-terre) { flex-wrap: wrap; } .ligne-nom:has(.btn-terre) .nom { flex: 1 1 75%; } .ligne-nom:has(.btn-terre) .btn-note { order: 2; flex: 1 1 auto; } }
+/* Plan tourné à deux doigts */
+#planTourner { display: none; } @media (hover: hover) and (pointer: fine) { #planTourner { display: inline-block; } }
+#planDroit { position: absolute; right: 8px; top: 100px; z-index: 2; padding: 0; display: inline-flex; align-items: center; justify-content: center; } #planDroit[hidden] { display: none; }
+@media (max-width: 340px) { #planDroit { top: 90px; } }

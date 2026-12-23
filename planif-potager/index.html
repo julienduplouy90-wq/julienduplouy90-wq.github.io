@@ -61,7 +61,8 @@
         <div class="outils-g"><button type="button" class="outil" id="btnTerrain">Terrain</button><button type="button" class="outil" id="planMetre" aria-label="Mètre" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5 16.5 3 21 7.500 7.500 21z"/><path d="m7 12.500 2 2M10 9.500l2.500 2.500M13 6.500l2 2"/></svg><span>Mètre</span></button></div>
         <button type="button" class="outil" id="planDire"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Dire</button>
         <div class="retours"><button type="button" class="outil" id="planAnnuler" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5"/><path d="M4 10h10a5.5 5.5 0 0 1 0 11h-3"/></svg>Annuler</button><button type="button" class="outil" id="planRefaire" aria-label="Refaire ce qui vient d'être annulé" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 5 5-5 5"/><path d="M20 10H10a5.5 5.5 0 0 0 0 11h3"/></svg></button></div>
-        <div class="zooms"><button type="button" class="outil" id="zoomMoins" aria-label="Voir plus large">−</button><button type="button" class="outil" id="zoomPlus" aria-label="Voir de plus près">＋</button><button type="button" class="outil" id="zoomTout" aria-label="Voir tout le jardin">⤢</button></div>
+        <button type="button" class="outil" id="planDroit" aria-label="Remettre le plan droit" title="Remettre le plan droit" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 3.5 15.4 12H8.6z" fill="#d9472b"/><path d="M12 20.5 8.6 12h6.8z" fill="#9aa39a"/></svg></button>
+        <div class="zooms"><button type="button" class="outil" id="planTourner" aria-label="Tourner le plan d'un quart de tour" title="Tourner le plan">↻</button><button type="button" class="outil" id="zoomMoins" aria-label="Voir plus large">−</button><button type="button" class="outil" id="zoomPlus" aria-label="Voir de plus près">＋</button><button type="button" class="outil" id="zoomTout" aria-label="Voir tout le jardin">⤢</button></div>
         <p class="avis-jardin" id="avisJardin" hidden></p>
         <div class="panneau" id="panneau"></div>
       </div>
@@ -306,6 +307,7 @@
   <script src="journal.js?v=41"></script>
   <script src="protege.js?v=41"></script>
   <script src="poules.js?v=41"></script>
+  <script src="ranger.js?v=41"></script>
   <script src="app.js?v=41"></script>
 </body>
 </html>

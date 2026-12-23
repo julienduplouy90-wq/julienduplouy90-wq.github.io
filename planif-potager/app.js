@@ -56,7 +56,7 @@ function nettoyer(s) {
   const fin = s.grille === 25, k = fin ? 1 : 2; // avant la v24, une case faisait 50 cm
   const J = nettoyerJardin(s);
   const net = {
-    grille: 25, terrain: J.terrain, objets: J.objets,
+    grille: 25, terrain: J.terrain, objets: J.objets, ...(Number.isFinite(+s.sens) && Math.round(s.sens) % 360 ? { sens: Math.round(s.sens) % 360 } : {}),
     climat: ["string", "number"].includes(typeof s.climat) ? s.climat : "par",
     planches: s.planches.filter((p) => p && typeof p === "object").map((p) => ({
       id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols * k, 120), rows: ent(p.rows * k, 40), serre: !!p.serre, ...(p.rond ? { rond: true, rows: ent(p.cols * k, 40), cols: ent(p.cols * k, 40) } : {}), ...J.place(p), ...(p.bac && !p.rond ? { bac: true } : {}), ...((p.bac || p.rond) && p.pieds ? { pieds: true } : {}), ...((p.bac || p.rond) && profBac(p.prof) ? { prof: profBac(p.prof) } : {}), ...(p.abri ? { abri: true } : {}), ...(nettoyerProtec(p.protec).length ? { protec: nettoyerProtec(p.protec) } : {}), ...(p.note ? { note: String(p.note).slice(0, 1000) } : {}), ...(Object.hasOwn(EXPOS, p.expo) ? { expo: p.expo } : {}), ...(nettoyerSol(p.sol) ? { sol: nettoyerSol(p.sol) } : {}),
@@ -543,8 +543,9 @@ const poules = creerPoules({ $, ouvrirDlg: (d) => ouvrirDlg(d) });
 const journal = creerJournal({ $, etat: () => S, esc, plants, nbPlants, isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), kgTxt: (g) => kgTxt(g), nomEl: (o) => jardin.nomDe(o), memo, rendre, demander: (t) => demander(t) });
 const sol = creerSol({ $, esc, etat: () => S, casesValides, nomLibre: (m) => nomLibre(m), isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), memo, rendre, info: (t) => info(t), ouvrirDlg: (d) => ouvrirDlg(d) });
 const jardin = creerJardin({ etat: () => S, culture: (id) => CULTURE[id], plants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin, noter: (el) => ouvrirNote({ el }), ouvrirSol: (p) => sol.ouvrir(p), genre: (p, g) => sol.genre(p, g), autresGenre: (p) => sol.autresGenre(p), manque: (p) => sol.manque(p), proteger: (p) => protege.ouvrir(p), poules: (o) => poules.conseils(o), aProteger: (p) => protege.signal(p),
-  nouvellePlanche: (rond, bac) => nouvellePlanche(rond, bac) });
-if (location.hostname === "localhost") window.__J = jardin; // essais
+  sauver: () => sauver(), nouvellePlanche: (rond, bac) => nouvellePlanche(rond, bac) });
+const rangeur = creerRangeur({ hors, forme, plants, ennemis, amis, ETE });
+if (location.hostname === "localhost") { window.__J = jardin; window.__R = { R: rangeur, plants, conflits, S: () => S }; } // essais
 function ouvrirPlanche(p) { ouverte = p.id; choix = ""; pris.clear(); rendre(); scrollTo(0, 0); majFondu(); }
 function versJardin() { ouverte = null; essais = {}; pris.clear(); rendre(); scrollTo(0, 0); }
 $("#retour").onclick = async () => { if (!nouveaux().length || (await demander("Quitter sans planter l'aperçu ?"))) versJardin(); };

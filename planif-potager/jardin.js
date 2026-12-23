@@ -90,6 +90,9 @@ function creerJardin(app) {
   const S = () => app.etat();
   let vue = null, choisi = null, attente = null, LW = 0, LH = 0, dpr = 1, guides = [], prevu = 0, cote = null;
 
+  // Le plan tourné à deux doigts : `ang` (radians) ; `angI` : le même, une fois les doigts levés (les légumes se redressent alors).
+  let ang = 0, angI = 0;
+  const penche = (o) => (o.id === "v" ? 0 : ang);
   /* ---------- Géométrie ---------- */
   const type = (o) => (o.cols ? (o.rond ? "bac" : o.bac ? "bacrect" : "planche") : o.type);
   const T = (o) => TYPES_JARDIN[type(o)];
@@ -293,7 +296,7 @@ function creerJardin(app) {
   }
   // Ombre portée : toujours vers le bas à droite, quelle que soit la rotation.
   function ombre(g, o, h, rond) {
-    const a = -rad(o), x = h * 0.7, y = h;
+    const a = -rad(o) - penche(o), x = h * 0.7, y = h;
     g.save(); g.translate(x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a));
     for (const [m, op] of [[h * 0.12, 0.12], [0, 0.2]]) { g.fillStyle = `rgba(22,38,18,${op})`; g.beginPath(); if (rond) g.arc(0, 0, long(o) / 2 + m, 0, 7); else g.rect(-long(o) / 2 - m, -larg(o) / 2 - m, long(o) + 2 * m, larg(o) + 2 * m); g.fill(); }
     g.restore();
@@ -353,7 +356,8 @@ function creerJardin(app) {
   // Une planche avec ses légumes, chacun à sa taille ; gardée en image tant que son contenu ne change pas.
   const BORD = 20;
   function imagePlanche(p) {
-    const cle = "p" + (p.rond ? "o" : p.bac ? "b" : "") + p.cols + "x" + p.rows + "r" + (p.rot || 0) + JSON.stringify(p.cases);
+    const inc = p.id === "v" ? 0 : angI;
+    const cle = "p" + (p.rond ? "o" : p.bac ? "b" : "") + p.cols + "x" + p.rows + "r" + (p.rot || 0) + (inc ? "a" + inc.toFixed(3) : "") + JSON.stringify(p.cases);
     if (!cache.has(cle) && cache.size > 160) for (const k of cache.keys()) if (k[0] === "p") cache.delete(k);
     return memoire(cle, () => {
       const l = long(p), w = larg(p), e = Math.min(2.4, 1800 / (Math.max(l, w) + 2 * BORD)), [c, g] = feuille((l + 2 * BORD) * e, (w + 2 * BORD) * e);
@@ -373,7 +377,7 @@ function creerJardin(app) {
       }
       // Les photos de plants sont vues un peu de face : elles restent droites à l'écran même si la planche est tournée,
       // et celles du bas de l'écran passent devant.
-      const A = rad(p), pieds = [], fils = [];
+      const A = rad(p) + inc, pieds = [], fils = [];
       for (const t of app.plants(p)) {
         const cu = app.culture(t.id), n = Math.min(25, app.nbPlants(cu, t.w * t.h)), L = t.w * 25, H = t.h * 25, im = photo(cu.idb);
         const gx = Math.max(1, Math.min(n, Math.round(Math.sqrt((n * L) / H) + 0.2))), gy = Math.ceil(n / gx), z = Math.min(L / gx, H / gy) * (n === 1 ? 1.12 : 1.22);
@@ -437,7 +441,7 @@ function creerJardin(app) {
   // Robinet, prise : 30 cm en vrai, mais dessinés un peu plus petits, jamais sous 15 pixels à l'écran.
   const taillePoint = (o) => (o.id === "v" || !vue ? o.l : Math.max(o.l * 0.65, 15 / vue.k));
   function point(g, o, fond, signe) {
-    const e = taillePoint(o) / 26; g.scale(e, e); g.rotate(-rad(o)); // le dessin reste droit
+    const e = taillePoint(o) / 26; g.scale(e, e); g.rotate(-rad(o) - penche(o)); // le dessin reste droit
     g.fillStyle = "rgba(20,35,15,.3)"; g.beginPath(); g.arc(1.2, 1.8, 13, 0, 7); g.fill();
     g.fillStyle = "#fff"; g.beginPath(); g.arc(0, 0, 13, 0, 7); g.fill(); g.fillStyle = fond; g.beginPath(); g.arc(0, 0, 11.3, 0, 7); g.fill(); g.fillStyle = "#fff"; signe(g);
   }
@@ -499,7 +503,7 @@ function creerJardin(app) {
       else { for (let y = 100; y < w - 20; y += 100) { g.moveTo(-l / 2, y - w / 2); g.lineTo(l / 2, y - w / 2); } g.moveTo(0, -w / 2); g.lineTo(0, w / 2); }
       g.stroke(); g.strokeStyle = "#f4f7f5"; g.lineWidth = 8; g.strokeRect(-l / 2 + 4, -w / 2 + 4, l - 8, w - 8); g.strokeStyle = "rgba(50,80,85,.6)"; g.lineWidth = Math.max(2, l / 150); g.strokeRect(-l / 2, -w / 2, l, w);
     },
-    arbre(g, o) { const d = o.l; ombre(g, o, Math.min(70, d * 0.13), true); g.save(); g.rotate(-rad(o)); g.drawImage(houppier(o), -d * 0.56, -d * 0.56, d * 1.12, d * 1.12); g.restore(); },
+    arbre(g, o) { const d = o.l; ombre(g, o, Math.min(70, d * 0.13), true); g.save(); g.rotate(-rad(o) - penche(o)); g.drawImage(houppier(o), -d * 0.56, -d * 0.56, d * 1.12, d * 1.12); g.restore(); },
     haie(g, o) {
       ombre(g, o, 22); const l = o.l, w = o.w, r = hasard(graine(o.id)), b = Math.min(l, w) * 0.16; g.beginPath();
       for (const [n, f] of [[l, (t) => [t - l / 2, -w / 2 + b]], [w, (t) => [l / 2 - b, t - w / 2]], [l, (t) => [l / 2 - t, w / 2 - b]], [w, (t) => [-l / 2 + b, w / 2 - t]]]) for (let t = b; t < n; t += b * 1.5) { const [x, y] = f(t), q = b * (0.9 + r() * 0.35); g.moveTo(x + q, y); g.arc(x, y, q, 0, 7); }
@@ -559,17 +563,29 @@ function creerJardin(app) {
   /* ---------- Vue ---------- */
   const grand = matchMedia("(min-width: 821px), (max-height: 500px) and (orientation: landscape)"); // panneau à gauche sur grand écran ou téléphone couché, en bas sinon
   const visible = () => (grand.matches ? { haut: 12, bas: 12, gauche: panneau.offsetLeft + panneau.offsetWidth + 10 } : { haut: 52, bas: panneau.offsetHeight + 8, gauche: 0 }); // zone non couverte
-  const ecran = (x, y) => [(x - vue.x) * vue.k + LW / 2, (y - vue.y) * vue.k + LH / 2];
-  const monde = (px, py) => [(px - LW / 2) / vue.k + vue.x, (py - LH / 2) / vue.k + vue.y];
-  const zoomTout = () => { const t = S().terrain, v = visible(); return Math.min((LW - v.gauche - 16) / t.l, (LH - v.haut - v.bas) / t.w); };
-  function toutVoir() { const t = S().terrain, v = visible(); vue = { k: zoomTout(), x: t.l / 2, y: t.w / 2 }; vue.y -= (v.haut - v.bas) / 2 / vue.k; vue.x -= v.gauche / 2 / vue.k; dessinerBientot(); }
+  const ecran = (x, y) => { const X = (x - vue.x) * vue.k, Y = (y - vue.y) * vue.k, c = Math.cos(ang), s = Math.sin(ang); return [X * c - Y * s + LW / 2, X * s + Y * c + LH / 2]; };
+  const versSol = (dx, dy) => { const c = Math.cos(ang), s = Math.sin(ang); return [(dx * c + dy * s) / vue.k, (dy * c - dx * s) / vue.k]; }; // un déplacement à l'écran, en cm sur le terrain
+  const monde = (px, py) => { const [x, y] = versSol(px - LW / 2, py - LH / 2); return [x + vue.x, y + vue.y]; };
+  const decaler = (dx, dy) => { const [x, y] = versSol(dx, dy); vue.x += x; vue.y += y; };
+  const cadreE = (o) => { const P = coins(o).map((p) => ecran(...p)), X = P.map((p) => p[0]), Y = P.map((p) => p[1]); return { x1: Math.min(...X), x2: Math.max(...X), y1: Math.min(...Y), y2: Math.max(...Y) }; };
+  const zoomTout = () => { const t = S().terrain, v = visible(), c = Math.abs(Math.cos(ang)), s = Math.abs(Math.sin(ang)); return Math.min((LW - v.gauche - 16) / (t.l * c + t.w * s), (LH - v.haut - v.bas) / (t.l * s + t.w * c)); };
+  function toutVoir() { const t = S().terrain, v = visible(); vue = { k: zoomTout(), x: t.l / 2, y: t.w / 2 }; decaler(-v.gauche / 2, -(v.haut - v.bas) / 2); dessinerBientot(); }
   function zoomer(f, px = LW / 2, py = LH / 2) {
     const [x, y] = monde(px, py), k = Math.max(zoomTout() * 0.7, Math.min(3, vue.k * f));
-    vue.k = k; vue.x = x - (px - LW / 2) / k; vue.y = y - (py - LH / 2) / k; borner(); dessinerBientot();
+    vue.k = k; ancrer(x, y, px, py);
   }
+  const ancrer = (x, y, px, py) => { const [dx, dy] = versSol(px - LW / 2, py - LH / 2); vue.x = x - dx; vue.y = y - dy; borner(); dessinerBientot(); };
+  // Tourne le plan autour d'un point de l'écran : seule la vue change, pas les mesures ni les places.
+  function pivoter(da, px, py) { const [x, y] = monde(px, py); ang = ((ang + da + 3 * Math.PI) % (2 * Math.PI)) - Math.PI; ancrer(x, y, px, py); boussole(); }
+  function finPivot() { // presque droit : on le met droit ; puis on garde le sens choisi
+    const q = Math.PI / 2, d = Math.round(ang / q) * q; if (Math.abs(ang - d) < 0.09) { const v = visible(); pivoter(d - ang, (LW + v.gauche) / 2, (v.haut + LH - v.bas) / 2); if (Math.abs(ang) < 1e-6) ang = 0; }
+    const g = Math.round((ang * 180) / Math.PI); if (g) S().sens = g; else delete S().sens; angI = ang; app.sauver(); boussole(); dessinerBientot();
+  }
+  function boussole() { const b = $("#planDroit"); b.hidden = Math.abs(ang) < 0.01; b.firstElementChild.style.transform = `rotate(${ang}rad)`; }
+  function tournerVue(a) { const v = visible(); pivoter(a, (LW + v.gauche) / 2, (v.haut + LH - v.bas) / 2); finPivot(); toutVoir(); }
   // Tout point du terrain peut venir au milieu de la partie visible, même quand le panneau cache le bas.
   const borner = () => {
-    const t = S().terrain, v = visible(), dx = (v.gauche / 2) / vue.k, dy = ((v.haut - v.bas) / 2) / vue.k;
+    const t = S().terrain, v = visible(), [dx, dy] = versSol(v.gauche / 2, (v.haut - v.bas) / 2);
     vue.x = Math.max(Math.min(0, -dx), Math.min(Math.max(t.l, t.l - dx), vue.x)); vue.y = Math.max(Math.min(0, -dy), Math.min(Math.max(t.w, t.w - dy), vue.y));
   };
   // Si l'élément choisi passe sous le panneau, on le ramène à l'écran.
@@ -577,9 +593,10 @@ function creerJardin(app) {
   const espece = (o) => (ESPECES[o.aspect] && !NEUTRES.has(o.aspect) ? ASPECTS_JARDIN[o.aspect].replace(/ \(.*/, "") : "");
   function montrer(o) {
     if (!vue) return; // carte jamais affichée : elle s'ouvrira sur tout le terrain
-    const c = cadre(o), v = visible(), [x1, y1] = ecran(c.x1, c.y1), [x2, y2] = ecran(c.x2, c.y2), h = LH - v.bas;
-    if (x2 < v.gauche + 40 || x1 > LW - 40) vue.x = o.x - v.gauche / 2 / vue.k;
-    if (y2 > h || y1 < v.haut) { if (y2 - y1 < h - v.haut) vue.y += (y2 > h ? y2 - h + 10 : y1 - v.haut - 26) / vue.k; else vue.y = o.y; }
+    const { x1, x2, y1, y2 } = cadreE(o), v = visible(), h = LH - v.bas; let sx = 0, sy = 0;
+    if (x2 < v.gauche + 40 || x1 > LW - 40) sx = (x1 + x2) / 2 - (LW + v.gauche) / 2;
+    if (y2 > h || y1 < v.haut) { if (y2 - y1 < h - v.haut) sy = y2 > h ? y2 - h + 10 : y1 - v.haut - 26; else sy = (y1 + y2) / 2 - LH / 2; }
+    decaler(sx, sy);
   }
   function mesurer() {
     if (!boite.offsetParent && getComputedStyle(boite).position !== "fixed") return false;
@@ -619,7 +636,7 @@ function creerJardin(app) {
     if (!vue) toutVoir();
     const k = vue.k * dpr;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#cfdabd"; ctx.fillRect(0, 0, toile.width, toile.height);
-    ctx.setTransform(k, 0, 0, k, (LW / 2 - vue.x * vue.k) * dpr, (LH / 2 - vue.y * vue.k) * dpr);
+    const co = k * Math.cos(ang), si = k * Math.sin(ang); ctx.setTransform(co, si, -si, co, (LW / 2) * dpr - vue.x * co + vue.y * si, (LH / 2) * dpr - vue.x * si - vue.y * co);
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, t.l, t.w); ctx.fillStyle = M.herbe(); ctx.fill(); ctx.restore();
     ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = 2 / vue.k; ctx.strokeRect(0, 0, t.l, t.w);
     const liste = tous(), etapes = liste.flatMap((o) => (type(o) === "serre" ? [[2, o, "serre"], [4.5, o, "vitres"]] : [[T(o).rang, o, type(o)]])).sort((a, b) => a[0] - b[0]);
@@ -630,13 +647,14 @@ function creerJardin(app) {
     ctx.font = '600 11.5px "Outfit", system-ui, sans-serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
     for (const o of liste) {
       if (o === sel || !(o.nom || espece(o) || o.type === "autre")) continue;
-      const n = o.nom || espece(o) || T(o).nom, c = cadre(o); if ((c.x2 - c.x1) * vue.k < ctx.measureText(n).width + 4) continue;
-      const pl = !!o.cols, [x, y] = ecran(o.x, pl ? c.y2 : o.y), yy = pl ? y + 9 : y;
-      if (pl && liste.some((q) => { if (q === o || !q.cols) return false; const b = cadre(q); return b.x1 < c.x2 && b.x2 > c.x1 && b.y1 >= c.y2 - 1 && (b.y1 - c.y2) * vue.k < 15; })) continue; // pas la place
-      ctx.strokeStyle = "rgba(30,50,20,.75)"; ctx.lineWidth = 3; ctx.strokeText(n, x, yy); ctx.fillStyle = "#fff"; ctx.fillText(n, x, yy);
+      const n = o.nom || espece(o) || T(o).nom, c = cadreE(o), lt = ctx.measureText(n).width + 4;
+      if (c.x2 - c.x1 < lt && !(ang && o.cols && c.y2 - c.y1 > lt)) continue;
+      const droit = Math.abs(Math.sin(2 * ang)) < 0.01, debout = c.x2 - c.x1 < lt, pl = !!o.cols && droit && !debout, x = (c.x1 + c.x2) / 2, yy = pl ? c.y2 + 9 : (c.y1 + c.y2) / 2;
+      if (pl && liste.some((q) => { if (q === o || !q.cols) return false; const b = cadreE(q); return b.x1 < c.x2 && b.x2 > c.x1 && b.y1 >= c.y2 - 1 && b.y1 - c.y2 < 15; })) continue; // pas la place
+      ctx.strokeStyle = "rgba(30,50,20,.75)"; ctx.lineWidth = 3; ctx.save(); ctx.translate(x, yy); if (debout) ctx.rotate(-Math.PI / 2); ctx.strokeText(n, 0, 0); ctx.fillStyle = "#fff"; ctx.fillText(n, 0, 0); ctx.restore(); // planche debout : son nom aussi
     }
     for (const o of liste) if (o.note && o !== sel) { // petit papier jaune sur les éléments annotés
-      const c = cadre(o), [x, y] = ecran(c.x2, c.y1); ctx.fillStyle = "rgba(30,40,15,.35)"; ctx.fillRect(x - 11, y - 1, 13, 13); ctx.fillStyle = "#ffd84d"; ctx.fillRect(x - 12, y - 3, 13, 13); ctx.strokeStyle = "#7a5c00"; ctx.lineWidth = 1.2; ctx.beginPath(); for (const q of [1, 4, 7]) { ctx.moveTo(x - 9.5, y + q - 0.5); ctx.lineTo(x - (q === 7 ? 5 : 2), y + q - 0.5); } ctx.stroke();
+      const c = ang ? cadreE(o) : null, [x, y] = c ? [(c.x1 + c.x2) / 2 + 6, (c.y1 + c.y2) / 2 - 6] : ecran(cadre(o).x2, cadre(o).y1); ctx.fillStyle = "rgba(30,40,15,.35)"; ctx.fillRect(x - 11, y - 1, 13, 13); ctx.fillStyle = "#ffd84d"; ctx.fillRect(x - 12, y - 3, 13, 13); ctx.strokeStyle = "#7a5c00"; ctx.lineWidth = 1.2; ctx.beginPath(); for (const q of [1, 4, 7]) { ctx.moveTo(x - 9.5, y + q - 0.5); ctx.lineTo(x - (q === 7 ? 5 : 2), y + q - 0.5); } ctx.stroke();
     }
     for (const [a, b] of guides) trait(a, b, "#ffd84d", 1.5);
     if (sel) {
@@ -655,7 +673,7 @@ function creerJardin(app) {
     const [hx, hy] = coinPoignee(o), [cx, cy] = ecran(o.x, o.y), d = Math.hypot(hx - cx, hy - cy) || 1, m = Math.max(1, 38 / d);
     return [cx + (hx - cx) * m, cy + (hy - cy) * m];
   }
-  const coinPoignee = (o) => (T(o).rond ? ecran(o.x + long(o) * 0.354, o.y + long(o) * 0.354) : ecran(...versMonde(o, long(o) / 2, larg(o) / 2)));
+  const coinPoignee = (o) => (T(o).rond ? ecran(o.x, o.y).map((v) => v + long(o) * 0.354 * vue.k) : ecran(...versMonde(o, long(o) / 2, larg(o) / 2)));
   function echelle() {
     const pas = [50, 100, 200, 500, 1000, 2000, 5000].find((p) => p * vue.k >= 36) || 5000, w = pas * vue.k, v = visible(), y = LH - v.bas - 6, x = v.gauche + 12;
     for (const [c, e] of [["rgba(25,45,20,.7)", 5], ["#fff", 2.5]]) { ctx.strokeStyle = c; ctx.lineWidth = e; ctx.beginPath(); ctx.moveTo(x, y - 6); ctx.lineTo(x, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y - 6); ctx.stroke(); }
@@ -725,7 +743,7 @@ function creerJardin(app) {
   // Un doigt : choisir ou déplacer. Deux doigts : zoomer.
   function commencer() {
     pince = null;
-    if (doigts.size === 2) { annulerGeste(); const [a, b] = [...doigts.values()]; pince = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; return; }
+    if (doigts.size === 2) { annulerGeste(); const [a, b] = [...doigts.values()]; pince = { a: Math.atan2(b[1] - a[1], b[0] - a[0]), tour: 0, d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; return; }
     if (doigts.size !== 1) return;
     if (metre) { const [px, py] = [...doigts.values()][0]; let i = -1, m = 24; metre.forEach((p, j) => { const q = ecran(...p), d = Math.hypot(q[0] - px, q[1] - py); if (d < m) { m = d; i = j; } }); geste = { mode: i < 0 ? "vue" : "point", i, avant: metre[i], px, py, bouge: false, vx: vue.x, vy: vue.y }; return; }
     const [px, py] = [...doigts.values()][0], o = choisi && trouver(choisi), h = o && poignee(o), [x, y] = monde(px, py);
@@ -739,7 +757,7 @@ function creerJardin(app) {
     const n = e.touches.length;
     if (doigts.size <= n) return;
     while (doigts.size > n) doigts.delete(doigts.keys().next().value); // les plus anciens sont les fantômes
-    if (n) commencer(); else { pince = null; if (geste) { annulerGeste(); dessinerBientot(); } }
+    if (n) commencer(); else { if (pince?.pivote) finPivot(); pince = null; if (geste) { annulerGeste(); dessinerBientot(); } }
   }
   for (const t of ["touchstart", "touchmove", "touchend", "touchcancel"]) toile.addEventListener(t, compter, { passive: false });
   toile.addEventListener("pointermove", (e) => {
@@ -747,24 +765,26 @@ function creerJardin(app) {
     doigts.set(e.pointerId, pos(e));
     if (pince && doigts.size >= 2) {
       const [a, b] = [...doigts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-      vue.x -= (c[0] - pince.c[0]) / vue.k; vue.y -= (c[1] - pince.c[1]) / vue.k; zoomer(d / pince.d, ...c); pince = { d, c }; return;
+      const an = Math.atan2(b[1] - a[1], b[0] - a[0]), da = ((an - pince.a + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;
+      let tour = pince.tour, pivote = pince.pivote; if (!pivote) { tour += da; pivote = Math.abs(tour) > 0.16; } // un petit angle pendant un zoom ne compte pas
+      decaler(pince.c[0] - c[0], pince.c[1] - c[1]); zoomer(d / pince.d, ...c); if (pince.pivote) pivoter(da, ...c); pince = { d, c, a: an, tour, pivote }; return;
     }
     const g = geste; if (!g) return;
     const [px, py] = pos(e), dx = px - g.px, dy = py - g.py;
     g.fx = px; g.fy = py;
     if (!g.bouge) { if (Math.hypot(dx, dy) < 6) return; g.bouge = true; if (choisi) panneau.classList.add("discret"); if (g.mode !== "vue" && g.mode !== "point") changer(g.o); if (g.mode === "bouge") requestAnimationFrame(() => suivreBord(g)); }
-    if (g.mode === "vue") { vue.x = g.vx - dx / vue.k; vue.y = g.vy - dy / vue.k; borner(); }
+    if (g.mode === "vue") { const [x, y] = versSol(dx, dy); vue.x = g.vx - x; vue.y = g.vy - y; borner(); }
     if (g.mode === "point") metre[g.i] = coller(px, py);
     if (g.mode === "bouge") glisser(g);
-    if (g.mode === "taille") etirer(g, dx / vue.k, dy / vue.k);
+    if (g.mode === "taille") etirer(g, ...versSol(dx, dy), (dx + dy) / vue.k);
     dessinerBientot();
   });
-  const glisser = (g) => { g.o.x = g.x0 + (g.fx - g.px) / vue.k + vue.x - g.vx; g.o.y = g.y0 + (g.fy - g.py) / vue.k + vue.y - g.vy; aimanter(g.o); };
+  const glisser = (g) => { const [dx, dy] = versSol(g.fx - g.px, g.fy - g.py); g.o.x = g.x0 + dx + vue.x - g.vx; g.o.y = g.y0 + dy + vue.y - g.vy; aimanter(g.o); };
   // Un élément tenu près du bord fait avancer la carte.
   function suivreBord(g) {
     if (geste !== g) return;
     const v = visible(), B = 42, f = (p, a, b) => (p < a + B ? -Math.min(1, (a + B - p) / B) : p > b - B ? Math.min(1, (p - b + B) / B) : 0), x = vue.x, y = vue.y;
-    vue.x += (f(g.fx, v.gauche, LW) * 7) / vue.k; vue.y += (f(g.fy, v.haut - 30, LH - v.bas) * 7) / vue.k; borner();
+    decaler(f(g.fx, v.gauche, LW) * 7, f(g.fy, v.haut - 30, LH - v.bas) * 7); borner();
     if (vue.x !== x || vue.y !== y) { glisser(g); dessinerBientot(); }
     requestAnimationFrame(() => suivreBord(g));
   }
@@ -772,7 +792,7 @@ function creerJardin(app) {
     panneau.classList.remove("discret");
     if (!doigts.delete(e.pointerId)) return;
     if (pince) { // fin du zoom : le doigt qui reste continue à déplacer la vue
-      pince = null; geste = null;
+      const tourne = pince.pivote; pince = null; geste = null; if (tourne) finPivot();
       if (doigts.size === 1) { const [px, py] = [...doigts.values()][0]; geste = { mode: "vue", px, py, bouge: true, vx: vue.x, vy: vue.y }; }
       return;
     }
@@ -803,7 +823,7 @@ function creerJardin(app) {
     if (metre && e.key === "Escape") return sortirMetre(false);
     const o = choisi && trouver(choisi); if (!o) return;
     const d = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
-    if (d) { e.preventDefault(); changer(o); o.x += d[0]; o.y += d[1]; dansTerrain(o); fini(o); }
+    if (d) { e.preventDefault(); changer(o); const [x, y] = versSol(d[0] * vue.k, d[1] * vue.k); o.x += x; o.y += y; dansTerrain(o); fini(o); }
     if (e.key === "Enter" && attente) poser();
     if (e.key === "Escape") choisir(null);
     if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); if (o === attente) choisir(null); else supprimer(o); }
@@ -830,9 +850,9 @@ function creerJardin(app) {
     const R = (v, min) => Math.max(min, Math.min(10000, Math.round(v)));
     o.l = R(l, 10); o.w = T(o).rond ? o.l : R(w, 5);
   }
-  function etirer(g, dx, dy) {
+  function etirer(g, dx, dy, diag) {
     const o = g.o, a = -rad(o), lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a), r = (v) => Math.max(10, Math.round(v / 10) * 10);
-    if (T(o).rond) { donnerTaille(o, r(g.l0 + (dx + dy) * 1.41), 0); return; }
+    if (T(o).rond) { donnerTaille(o, r(g.l0 + diag * 1.41), 0); return; }
     donnerTaille(o, o.cols ? g.l0 + lx : r(g.l0 + lx), o.cols ? g.w0 + ly : o.type === "cloture" ? g.w0 : r(g.w0 + ly));
     // le coin opposé ne bouge pas
     const c = Math.cos(-a), s = Math.sin(-a), ex = (long(o) - g.l0) / 2, ey = (larg(o) - g.w0) / 2; o.x = g.x0 + ex * c - ey * s; o.y = g.y0 + ex * s + ey * c; dansTerrain(o);
@@ -916,7 +936,7 @@ function creerJardin(app) {
     attente = null; app.memo(); const s = S(); if (o.cols) s.planches.push(o); else (s.objets ||= []).push(o);
     majSerres(); app.rendre(); choisir(null); app.info(`Ajouté : ${(o.nom || T(o).nom)} ✔`);
   }
-  function essayer(o) { attente = o; app.majAnnuler(); choisir(o); avis(); const c = cadre(o), v = visible(); if ((c.y2 - c.y1) * vue.k > LH - v.haut - v.bas) toutVoir(); } // trop grand pour la vue : on recule
+  function essayer(o) { attente = o; app.majAnnuler(); choisir(o); avis(); const c = vue ? cadreE(o) : cadre(o), v = visible(); if (!vue || c.y2 - c.y1 > LH - v.haut - v.bas) toutVoir(); } // trop grand pour la vue : on recule
   let auto = ""; // place choisie par l'appli, tant qu'on n'a pas déplacé l'élément
   function auCentre(o) {
     const v = visible(), t = S().terrain, [x, y] = monde((LW + v.gauche) / 2, (v.haut + LH - v.bas) / 2);
@@ -975,6 +995,7 @@ function creerJardin(app) {
   });
   panneau.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("input")) e.target.blur(); });
   $("#planMetre").onclick = () => sortirMetre(!metre);
+  $("#planTourner").onclick = () => tournerVue(Math.PI / 2); $("#planDroit").onclick = () => tournerVue(-ang);
   $("#zoomPlus").onclick = () => zoomer(1.5); $("#zoomMoins").onclick = () => zoomer(1 / 1.5); $("#zoomTout").onclick = toutVoir;
 
   /* ---------- Taille du terrain ---------- */
@@ -997,6 +1018,7 @@ function creerJardin(app) {
   function rendre() {
     const t = S().terrain; $("#terrainVide").hidden = !!t;
     if (!t) { choisi = attente = null; vue = null; return; }
+    if (!pince) { const a = ((S().sens || 0) * Math.PI) / 180; if (Math.abs(a - ang) > 0.01) { ang = a; vue = null; } angI = ang; boussole(); }
     preparer();
     if (document.body.dataset.vue !== "plan" || document.body.dataset.plan !== "jardin") return;
     rendrePanneau();
