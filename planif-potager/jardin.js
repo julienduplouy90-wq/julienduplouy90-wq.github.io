@@ -377,12 +377,27 @@ function creerJardin(app) {
     e.preventDefault(); toile.focus({ preventScroll: true }); try { toile.setPointerCapture(e.pointerId); } catch { /* pointeur déjà parti */ }
     if (document.activeElement?.matches?.("input")) document.activeElement.blur();
     doigts.set(e.pointerId, pos(e));
-    if (doigts.size === 2) { annulerGeste(); const [a, b] = [...doigts.values()]; pince = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; return; }
-    if (doigts.size > 2) return;
-    const [px, py] = pos(e), o = choisi && trouver(choisi), h = o && poignee(o), [x, y] = monde(px, py);
+    commencer();
+  });
+  // Un doigt : choisir ou déplacer. Deux doigts : zoomer.
+  function commencer() {
+    pince = null;
+    if (doigts.size === 2) { annulerGeste(); const [a, b] = [...doigts.values()]; pince = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; return; }
+    if (doigts.size !== 1) return;
+    const [px, py] = [...doigts.values()][0], o = choisi && trouver(choisi), h = o && poignee(o), [x, y] = monde(px, py);
     const mode = o && Math.hypot(h[0] - px, h[1] - py) < 20 ? "taille" : o && contient(o, x, y, 10 / vue.k) ? "bouge" : "vue";
     geste = { mode, px, py, bouge: false, vx: vue.x, vy: vue.y, o, x0: o?.x, y0: o?.y, l0: o && long(o), w0: o && larg(o) };
-  });
+  }
+  // L'iPhone oublie parfois de dire qu'un doigt s'est relevé : on se fie au nombre de doigts vraiment posés,
+  // sinon un doigt « fantôme » ferait zoomer avec un seul doigt.
+  function compter(e) {
+    if (e.type === "touchstart" && S().terrain) e.preventDefault(); // pas de zoom de la page ni de loupe
+    const n = e.touches.length;
+    if (doigts.size <= n) return;
+    while (doigts.size > n) doigts.delete(doigts.keys().next().value); // les plus anciens sont les fantômes
+    if (n) commencer(); else { pince = null; if (geste) { annulerGeste(); dessinerBientot(); } }
+  }
+  for (const t of ["touchstart", "touchmove", "touchend", "touchcancel"]) toile.addEventListener(t, compter, { passive: false });
   toile.addEventListener("pointermove", (e) => {
     if (!doigts.has(e.pointerId)) return;
     doigts.set(e.pointerId, pos(e));
@@ -400,7 +415,11 @@ function creerJardin(app) {
   });
   function lacher(e, annule) {
     if (!doigts.delete(e.pointerId)) return;
-    if (pince) { if (doigts.size < 2) pince = null; geste = null; return; }
+    if (pince) { // fin du zoom : le doigt qui reste continue à déplacer la vue
+      pince = null; geste = null;
+      if (doigts.size === 1) { const [px, py] = [...doigts.values()][0]; geste = { mode: "vue", px, py, bouge: true, vx: vue.x, vy: vue.y }; }
+      return;
+    }
     const g = geste; geste = null; guides = [];
     if (!g) return;
     if (!g.bouge) { 
