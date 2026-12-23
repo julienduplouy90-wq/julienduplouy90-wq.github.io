@@ -53,6 +53,7 @@
 - **Version 55** : bouton « Version complète, 29 €/an » (annoncée « bientôt ») dans « Au jardin », avec liste d'attente. But : savoir si des gens cliquent avant de coder comptes et paiement ; bilan après 30 vidéos. `attente.php` compte visites et clics sans identifiant, et garde les e-mails hors de `public_html`. L'utilisateur lève ainsi la règle « aucune mention de prix » pour ce bouton. Mise en ligne validée le 2026-12-23.
 - **Version 56** : retour utilisateur « le compte ne se déclenche qu'au deuxième légume » : une case de mâche (40 g) était arrondie à zéro. Sous 1 kg, l'estimation s'affiche en grammes, et sous 1 € en centimes. La fenêtre « Version complète » annonce aussi les alertes météo, le plan partagé, l'année suivante et le bilan en image. Mise en ligne validée le 2026-12-23.
 - **Version 57** : première fonction de la version complète, la météo du potager (`meteo.js`, `meteo.php`) : commune, 7 jours, gel, chaleur, serre, robinet et litres à arroser, planche par planche ; deux exemples (gel tardif, canicule). Invisible du public : s'ouvre avec `?complete=1`, se referme avec `?complete=0`. Mise en ligne validée le 2026-12-23.
+- **Tableau de bord privé** (`attente.php?bilan=<clé>`), demande de l'utilisateur : refait aux couleurs de l'app, avec période, entonnoir visites → clics → inscrits, barres jour par jour, avis en clair et adresses à copier. Mise en ligne validée le 2026-12-24.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
