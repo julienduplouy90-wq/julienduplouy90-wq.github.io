@@ -1,9 +1,13 @@
 "use strict";
 /* Le sol d'une planche ou d'un bac : de quoi il est fait (terre, lasagne en couches…) et ce qu'on y apporte
-   (compost, engrais…), daté. Simple mémoire du jardinier : ne change ni les dates, ni les kilos estimés.
+   (compost, engrais…), daté. Simple mémoire du jardinier : ne change ni les dates, ni les kilos estimés. L'exposition sert à prévenir quand un légume manquera de soleil.
    planche.sol = { type, couches: [{ m, e: cm }] du fond vers le haut, apports: [{ m, d, q }] } */
 const SOLS = { terre: "Terre", lasagne: "Lasagne", melange: "Terre + compost", terreau: "Terreau" };
 const EXPOS = { soleil: "Plein soleil", matin: "Soleil le matin", aprem: "Soleil l'après-midi", ombre: "Ombre" }; // planche.expo
+// Besoin de soleil (sources : docs/SOURCES.md). Ceux qui ne sont dans aucune liste se contentent d'une demi-journée.
+const PLEIN_SOLEIL = new Set(["tomate", "aubergine", "poivron", "courgette", "concombre", "courge", "melon", "mais"]);
+const OMBRE_LEGERE = new Set(["laitue", "chicoree", "roquette", "epinard", "mache", "blette"]);
+const manqueSoleil = (expo, id) => { const b = CULTURE[id]?.idb || id; return expo === "ombre" ? !OMBRE_LEGERE.has(b) : (expo === "matin" || expo === "aprem") && PLEIN_SOLEIL.has(b); };
 const MATIERES = {
   carton: ["Carton", "#b08a5a"], bois: ["Bois", "#6d4a2c"], broyat: ["Broyat", "#a67c4e"], herbe: ["Herbe", "#7fa548"], feuilles: ["Feuilles mortes", "#b9742f"], paille: ["Paille", "#dcc06a"],
   fumier: ["Fumier", "#5b4630"], compost: ["Compost", "#3d2c1e"], terre: ["Terre", "#7a5638"], terreau: ["Terreau", "#4b382a"],
@@ -21,10 +25,14 @@ function nettoyerSol(s) {
   };
   return net.type || net.couches.length || net.apports.length ? net : null;
 }
-function creerSol({ $, esc, isoJour, jourTxt, memo, rendre, info, ouvrirDlg }) {
+function creerSol({ $, esc, isoJour, jourTxt, memo, rendre, info, ouvrirDlg, casesValides }) {
   let p = null, b = null; // planche ouverte, brouillon (rien n'est gardé sans « Garder »)
   const nomM = (m) => MATIERES[m][0], annee = (d) => (d.slice(0, 4) === isoJour().slice(0, 4) ? "" : " " + d.slice(0, 4));
+  // Les légumes d'une planche qui manqueront de soleil : « Tomate, Melon »
+  const enManque = (q, expo = q.expo) => [...new Set(casesValides(q).map(([, id]) => id).filter((id) => manqueSoleil(expo, id)).map((id) => { const c = CULTURE[CULTURE[id].idb] || CULTURE[id]; return c.nom.split(" (")[0].toLowerCase(); }))];
+  const phrase = (l) => (l.length ? `Pas assez de soleil pour : ${l.slice(0, 4).join(", ")}${l.length > 4 ? ` et ${l.length - 4} autre${l.length > 5 ? "s" : ""}` : ""}.` : "");
   function dessiner() {
+    const m = phrase(enManque(p, b.expo)); $("#solManque").hidden = !m; $("#solManque").textContent = m;
     $("#solTypes").innerHTML = Object.entries(SOLS).map(([k, t]) => `<button type="button" class="puce-sol" data-type="${k}" aria-pressed="${b.type === k}">${t}</button>`).join("");
     $("#solExpo").innerHTML = Object.entries(EXPOS).map(([k, t]) => `<button type="button" class="puce-sol" data-expo="${k}" aria-pressed="${b.expo === k}">${t}</button>`).join("");
     const L = b.type === "lasagne"; $("#solCouches").hidden = !L;
@@ -58,6 +66,7 @@ function creerSol({ $, esc, isoJour, jourTxt, memo, rendre, info, ouvrirDlg }) {
     rendre(); info("Gardé ✔");
   };
   return {
+    manque: (q) => phrase(enManque(q)),
     ouvrir(q) {
       p = q; b = { type: "", couches: [], apports: [], ...JSON.parse(JSON.stringify(q.sol || {})), expo: q.expo || "" };
       $("#solTitre").textContent = q.nom; $("#solDate").value = $("#solDate").max = isoJour(); $("#solQuoi").value = ""; $("#solQte").value = ""; $("#solAjout").disabled = true;

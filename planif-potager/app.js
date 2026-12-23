@@ -310,6 +310,7 @@ function rendre() {
   const max = mobile.matches ? 1 : 4;
   const avis = [K.paires.length ? K.paires.slice(0, max).map(([a, b]) => `${mot(a)} et ${mot(b)} se gênent`).join(" · ") + (K.paires.length > max ? ` · et ${K.paires.length - max} autre${K.paires.length - max > 1 ? "s" : ""}, points rouges sur le plan` : " : éloignez-les")+ "." : "",
     ...serres.filter((id, i) => serres.findIndex((x) => base(x) === base(id)) === i).map((x) => racine(x)).map((id) => `${mot(id)} à l'étroit : ${espace(CULTURE[id])}.`)].filter(Boolean);
+  for (const p of S.planches) if (!S.terrain || p.id === ouverte) { const m = sol.manque(p); if (m) avis.unshift((S.planches.length > 1 && !S.terrain ? esc(p.nom) + " : " + m[0].toLowerCase() + m.slice(1) : m)); }
   $("#alerte").hidden = !avis.length;
   $("#alerte").innerHTML = avis.map((t) => `<span class="avis">${t}</span>`).join("");
   rendreCalendrier(B); rendreRecoltes(B); rendreAuJardin(B);
@@ -500,8 +501,8 @@ function rendreRecoltes(B) {
 
 /* ---------- Jardin entier (jardin.js) et planche ouverte ---------- */
 const nouvellePlanche = (rond) => (rond ? { id: uid(), nom: nomLibre("Bac"), cols: 4, rows: 4, rond: true, cases: {} } : { id: uid(), nom: nomLibre("Planche"), cols: 16, rows: 4, cases: {} });
-const sol = creerSol({ $, esc, isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), memo, rendre, info: (t) => info(t), ouvrirDlg: (d) => ouvrirDlg(d) });
-const jardin = creerJardin({ etat: () => S, culture: (id) => CULTURE[id], plants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin, noter: (el) => ouvrirNote({ el }), ouvrirSol: (p) => sol.ouvrir(p),
+const sol = creerSol({ $, esc, casesValides, isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), memo, rendre, info: (t) => info(t), ouvrirDlg: (d) => ouvrirDlg(d) });
+const jardin = creerJardin({ etat: () => S, culture: (id) => CULTURE[id], plants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin, noter: (el) => ouvrirNote({ el }), ouvrirSol: (p) => sol.ouvrir(p), manque: (p) => sol.manque(p),
   nouvellePlanche: (rond) => nouvellePlanche(rond) });
 if (location.hostname === "localhost") window.__J = jardin; // essais
 function ouvrirPlanche(p) { ouverte = p.id; choix = ""; pris.clear(); rendre(); scrollTo(0, 0); majFondu(); }
@@ -513,7 +514,7 @@ $("#retour").onclick = async () => { if (!nouveaux().length || (await demander("
    il est gardé dans `essais` et n'entre dans la planche qu'avec « Planter ». */
 let essais = {}, pris = new Set(); // essais : { id de planche : { base, cases } } ; pris : "planche|ligne,colonne"
 const vuDe = (p) => (essais[p.id] ? { ...p, cases: essais[p.id].cases } : p);
-const nouveaux = () => S.planches.flatMap((p) => (essais[p.id] ? plants(vuDe(p)).filter((t) => casesDe(t).some((k) => p.cases[k] !== t.id)) : []));
+const nouveaux = () => S.planches.flatMap((p) => (essais[p.id] ? plants(vuDe(p)).filter((t) => casesDe(t).some((k) => p.cases[k] !== t.id)).map((t) => ({ ...t, expo: p.expo })) : []));
 const plantsPris = () => S.planches.flatMap((p) => plants(p).filter((t) => pris.has(p.id + "|" + t.r + "," + t.c)).map((t) => ({ ...t, p })));
 // La planche a changé entre-temps (taille, annulation…) : son aperçu ne vaut plus.
 function menage() {
@@ -534,7 +535,7 @@ function rendreBarre() {
   b.hidden = !neuf.length && !sel.length;
   document.querySelector(".palette").classList.toggle("occupe", !b.hidden);
   b.className = neuf.length ? "barre apercu" : "barre";
-  b.innerHTML = neuf.length ? `<p><b>Aperçu :</b> ${compte(neuf)}</p><div><button type="button" class="btn" data-b="non">Annuler</button><button type="button" class="btn plein" data-b="planter">Planter</button></div>`
+  b.innerHTML = neuf.length ? `<p><b>Aperçu :</b> ${compte(neuf)}${neuf.some((t) => manqueSoleil(t.expo, t.id)) ? ' <b class="manque">Pas assez de soleil ici.</b>' : ""}</p><div><button type="button" class="btn" data-b="non">Annuler</button><button type="button" class="btn plein" data-b="planter">Planter</button></div>`
     : sel.length ? `<p><b>Choisi :</b> ${compte(sel)}</p><div><button type="button" class="btn" data-b="rien" aria-label="Ne plus sélectionner">✕</button>${new Set(sel.map((t) => t.id)).size === 1 ? '<button type="button" class="btn" data-b="fiche">Fiche</button>' : ""}${new Set(sel.map((t) => base(t.id))).size === 1 ? '<button type="button" class="btn" data-b="variete">Variété</button>' : ""}<button type="button" class="btn rouge" data-b="enlever">Enlever</button></div>` : "";
   majAnnuler();
 }

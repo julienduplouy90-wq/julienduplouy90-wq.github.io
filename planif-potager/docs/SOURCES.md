@@ -39,3 +39,13 @@ Les noms et les courtes descriptions de `varietes.js` viennent de connaissances 
 ## Poids moyens par pièce et par botte (v33)
 
 `PIECE` et `BOTTE` dans `voix.js` : ordres de grandeur issus de connaissances générales, sans source. L'appli les annonce comme estimés et l'utilisateur peut les corriger avant de valider.
+
+## Besoin de soleil (v35)
+
+`PLEIN_SOLEIL` et `OMBRE_LEGERE` dans `sol.js`. Trois niveaux : plein soleil nécessaire, demi-journée suffisante, supporte 3 à 4 heures.
+
+- Légumes-fruits (tomate, melon, poivron, aubergine, courges) : 8 à 10 h de préférence, déconseillés sous 6 h ; racines et choux-fleurs : environ 4 h ; feuilles (laitue, chicorée, roquette, épinard, blette) : dès 3 h : https://ucanr.edu/site/uc-master-gardeners-placer-county/article/growing-vegetables-less-6-hours-sun
+- Haricot, betterave, pois, radis, fraisier, basilic, persil : 4 à 6 h suffisent ; aucun légume n'est productif à l'ombre complète : https://yardandgarden.extension.iastate.edu/how-to/growing-edible-plants-shady-areas
+- Mâche à l'ombre : https://www.bosch-diy.com/fr/fr/all-about-diy/fruits-et-legumes-a-planter-a-l-ombre (lu à travers le résumé de recherche).
+- Sans source précise : concombre et maïs classés plein soleil ; pomme de terre, oignon, ail, échalote, poireau, fève, panais, navet, céleri, aneth et capucine classés « demi-journée », pour ne pas alerter à tort.
+- « Soleil le matin » et « Soleil l'après-midi » sont traités de la même façon : une demi-journée.

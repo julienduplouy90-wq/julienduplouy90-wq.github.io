@@ -559,6 +559,10 @@ function rendreVoix() {
         (a.ou && a.ou !== "deja" && x ? (a.rangs ? "" : `<label class="dit-champ"><span>Nombre de plants</span><input type="number" inputmode="numeric" min="1" max="999" data-v="n" value="${a.n || x.plants || ""}" aria-label="Nombre de plants"></label>`) +
           `<p ${x.mis && x.mis >= x.voulu && !a.rangs && (!a.n || x.plants <= a.n) ? "hidden" : ""} class="${x.mis < x.voulu ? "alerte" : "note"}">${!x.mis ? (src && !src.ou ? "Choisissez d'abord d'où l'enlever." : "Pas de place dans cette planche.") : x.mis < x.voulu ? `Il n'y a de la place que pour ${x.mis}${a.rangs ? " rang" + (x.mis > 1 ? "s" : "") : ""}.` : a.rangs ? `${a.rangs} rang${a.rangs > 1 ? "s" : ""}, environ ${x.plants} plants.` : x.plants > a.n ? `La place sera remplie : environ ${x.plants} plants.` : ""}</p>` : "");
     }
+    if (a.place && a.quoi !== "rec") { // plantation ou prévision dans une planche trop à l'ombre
+      const ids = a.ou === "place" ? Object.keys(source(a)?.libre || {}) : [a.ou], dite = (id) => dits.filter((y) => y.quoi === "expo" && y.ou === id).pop()?.x || toutes().find((p) => p.id === id)?.expo;
+      if (ids.some((id) => manqueSoleil(dite(id), a.id))) corps += `<p class="alerte">Pas assez de soleil ici pour ce légume.</p>`;
+    }
     return `<div class="dit ${pretVoix(a) ? "" : "attend"}" data-k="${a.k}">${tete}${corps}</div>`;
   }).join("") + (ditRefus ? `<p class="alerte">${ditRefus}</p>` : "") + (ditAutres.length ? `<p class="alerte">Arroser, tailler, pailler… ne se comptent pas ici : écrivez-le plutôt dans « Mes notes ».</p>` : "") + (ditInconnus.length ? `<p class="alerte">Pas compris, donc pas ajouté : ${ditInconnus.map((x) => `« ${esc(x)} »`).join(", ")}.</p>` : "") +
     (!dits.length && !neuves.length && !ditRefus && !ditAutres.length && !ditInconnus.length && ditTexte.trim().length > 8 ? '<p class="note">Je n\'ai pas encore reconnu de légume.</p>' : "");
