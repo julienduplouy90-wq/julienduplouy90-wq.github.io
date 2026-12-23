@@ -581,7 +581,34 @@ function creerJardin(app) {
     const q = Math.PI / 2, d = Math.round(ang / q) * q; if (Math.abs(ang - d) < 0.09) { const v = visible(); pivoter(d - ang, (LW + v.gauche) / 2, (v.haut + LH - v.bas) / 2); if (Math.abs(ang) < 1e-6) ang = 0; }
     const g = Math.round((ang * 180) / Math.PI); if (g) S().sens = g; else delete S().sens; angI = ang; app.sauver(); boussole(); dessinerBientot();
   }
-  function boussole() { const b = $("#planDroit"); b.hidden = Math.abs(ang) < 0.01; b.firstElementChild.style.transform = `rotate(${ang}rad)`; }
+  function boussole() { const b = $("#planDroit"); b.hidden = Math.abs(ang) < 0.01;
+    const n = $("#planNord"), su = nordSu(); n.classList.toggle("inconnu", !su); n.style.setProperty("--a", (su ? S().nord + (ang * 180) / Math.PI : 0) + "deg"); n.setAttribute("aria-label", su ? "Changer la direction du nord" : "Indiquer où est le nord"); }
+  /* Points cardinaux. S.nord : direction du nord sur le plan droit, en degrés (0 = haut, 90 = droite). */
+  const nordSu = () => Number.isFinite(S().nord), CARDINAUX = ["nord", "nord-est", "est", "sud-est", "sud", "sud-ouest", "ouest", "nord-ouest"];
+  function pointsCardinaux(t) { // N, E, S, O au bord du terrain
+    if (!nordSu()) return;
+    ["N", "E", "S", "O"].forEach((l, i) => {
+      const a = ((S().nord + i * 90) * Math.PI) / 180, dx = Math.sin(a), dy = -Math.cos(a), d = Math.min(t.l / 2 / Math.max(1e-6, Math.abs(dx)), t.w / 2 / Math.max(1e-6, Math.abs(dy))), m = 15 / vue.k, X = t.l / 2 + dx * d, Y = t.w / 2 + dy * d;
+      const [x, y] = ecran(Math.max(m, Math.min(t.l - m, X)), Math.max(m, Math.min(t.w - m, Y)));
+      ctx.fillStyle = "rgba(20,35,15,.3)"; ctx.beginPath(); ctx.arc(x + 0.5, y + 1.5, 11, 0, 7); ctx.fill(); ctx.fillStyle = i ? "#fff" : "#d9472b"; ctx.beginPath(); ctx.arc(x, y, 10.5, 0, 7); ctx.fill();
+      ctx.font = '700 13px "Outfit", system-ui, sans-serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = i ? "#1f4d2b" : "#fff"; ctx.fillText(l, x, y + 0.5);
+    });
+  }
+  let nordE = 0; // pendant le réglage : le nord tel qu'on le voit à l'écran, en degrés
+  function reglerNord(v) { nordE = ((Math.round(v) % 360) + 360) % 360; $("#nordAig").style.setProperty("--a", nordE + "deg"); const h = CARDINAUX[Math.round(((360 - nordE) % 360) / 45) % 8]; $("#nordTxt").innerHTML = `<span>Le haut de votre plan regarde vers <span class="insec">${/^[eo]/.test(h) ? "l'" : "le "}${h}.</span></span>`; const r = $("#nordRose"); r.setAttribute("aria-valuenow", nordE); r.setAttribute("aria-valuetext", $("#nordTxt").textContent); }
+  function ouvrirNord() {
+    const t = S().terrain; if (!t) return; app.ouvrirDlg("#nordDlg");
+    const c = $("#nordPlan"), n = 360, g = c.getContext("2d"), i = image(n, n), e = (n * 0.98) / Math.hypot(i.width, i.height); c.width = c.height = n; g.translate(n / 2, n / 2); g.rotate(ang); g.scale(e, e); g.drawImage(i, -i.width / 2, -i.height / 2);
+    $("#nordOter").hidden = !nordSu(); reglerNord((nordSu() ? S().nord : 0) + (ang * 180) / Math.PI);
+  }
+  { const r = $("#nordRose"); let tient = false;
+    const viser = (ev) => { const b = r.getBoundingClientRect(), x = ev.clientX - b.left - b.width / 2, y = ev.clientY - b.top - b.height / 2; if (Math.hypot(x, y) > 12) reglerNord(Math.round((Math.atan2(x, -y) * 180) / Math.PI / 5) * 5); };
+    r.addEventListener("pointerdown", (ev) => { if (ev.button > 0) return; ev.preventDefault(); tient = true; r.setPointerCapture?.(ev.pointerId); viser(ev); });
+    r.addEventListener("pointermove", (ev) => { if (tient) viser(ev); }); for (const x of ["pointerup", "pointercancel"]) r.addEventListener(x, () => { tient = false; });
+    r.addEventListener("keydown", (ev) => { const d = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[ev.key]; if (d) { ev.preventDefault(); reglerNord(nordE + d); } }); }
+  $("#planNord").onclick = ouvrirNord; $("#terNord").onclick = () => { $("#terrainDlg").close(); ouvrirNord(); };
+  $("#nordOk").onclick = () => { app.memo(); S().nord = ((Math.round(nordE - (ang * 180) / Math.PI) % 360) + 360) % 360; $("#nordDlg").close(); app.finMemo(); app.rendre(); };
+  $("#nordOter").onclick = () => { app.memo(); delete S().nord; $("#nordDlg").close(); app.rendre(); };
   function tournerVue(a) { const v = visible(); pivoter(a, (LW + v.gauche) / 2, (v.haut + LH - v.bas) / 2); finPivot(); toutVoir(); }
   // Tout point du terrain peut venir au milieu de la partie visible, même quand le panneau cache le bas.
   const borner = () => {
@@ -667,6 +694,7 @@ function creerJardin(app) {
       if (!T(sel).point) { const [hx, hy] = poignee(sel); ctx.fillStyle = "#fff"; ctx.strokeStyle = "#1f4d2b"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(hx, hy, 9, 0, 7); ctx.fill(); ctx.stroke(); }
       const yh = Math.min(...P.map((p) => p[1])), [xc, yc] = ecran(sel.x, sel.y); pastille(T(sel).point ? T(sel).nom : `${mesures(sel)} · ${m2(surface(sel))}`, xc, yh - 16 > 60 ? yh - 16 : yc, "#1f4d2b", "#fff");
     }
+    pointsCardinaux(t);
     if (papier) return echelle();
     for (const [, , d, a, b] of passages()) { trait(a, b, "#d9472b", 3); if (vue.k > 0.18) { const [x, y] = ecran((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pastille(mt(d), x, y, "#d9472b", "#fff"); } }
     dessinerMetre(); echelle();

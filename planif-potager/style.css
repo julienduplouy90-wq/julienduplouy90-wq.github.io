@@ -810,8 +810,8 @@ button { touch-action: manipulation; } /* deux touchers rapides sur + ou − : p
 @media (min-width: 821px) { .ligne-nom:has(.btn-terre) { flex-wrap: wrap; } .ligne-nom:has(.btn-terre) .nom { flex: 1 1 75%; } .ligne-nom:has(.btn-terre) .btn-note { order: 2; flex: 1 1 auto; } }
 /* Plan tourné à deux doigts */
 #planTourner { display: none; } @media (hover: hover) and (pointer: fine) { #planTourner { display: inline-block; } }
-#planDroit { position: absolute; right: 8px; top: 100px; z-index: 2; padding: 0; display: inline-flex; align-items: center; justify-content: center; } #planDroit[hidden] { display: none; }
-@media (max-width: 340px) { #planDroit { top: 90px; } }
+#planDroit, #planNord { position: absolute; right: 8px; top: 100px; z-index: 2; padding: 0; display: inline-flex; align-items: center; justify-content: center; } #planDroit[hidden] { display: none; }
+@media (max-width: 340px) { #planDroit, #planNord { top: 90px; } }
 /* Options Plus */
 .plus > button { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--ligne); background: none; color: var(--encre); padding: 13px 2px; font: inherit; cursor: pointer; } .plus > button svg { flex: none; color: var(--vert); } .plus > button::after { content: "›"; margin-left: auto; font-size: 22px; color: var(--gris); }
 .plus b, .plus small { display: block; } .plus b { font-weight: 600; } .plus small { color: var(--gris); font-size: 14px; }
@@ -828,3 +828,12 @@ dialog.grand { width: min(720px, 100vw - 24px); max-width: none; } .tete-dlg { d
 @media (max-width: 420px) { .gouts { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); } #dossierPages { grid-template-columns: 1fr 1fr; } .grand .collant .btn { font-size: 14.5px; } }
 dialog #toast { top: calc(14px + env(safe-area-inset-top)); bottom: auto; }
 @media (max-width: 600px) and (orientation: portrait) { .avis-jardin { top: 100px; right: 60px; margin: 0; } } /* sous « Annuler » et « Dire » */
+/* Points cardinaux */
+#planDroit { right: 54px; } #planNord { padding: 0; } #planNord i { position: absolute; inset: 4px; border: 2px solid #b9c6b4; border-radius: 50%; transform: rotate(var(--a, 0deg)); } #planNord i::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 2px; height: 9px; margin-left: -1px; background: #b9c6b4; border-radius: 2px; } #planNord b { position: absolute; left: 50%; top: -5px; width: 19px; height: 19px; margin-left: -9.5px; border-radius: 50%; background: #d9472b; color: #fff; font: 700 12.5px/19px "Outfit", system-ui, sans-serif; text-align: center; transform: rotate(calc(-1 * var(--a, 0deg))); }
+#planNord.inconnu i { border: 0; inset: 0; display: grid; place-items: center; } #planNord.inconnu i::after { display: none; } #planNord.inconnu b { position: static; margin: 0; width: auto; height: auto; background: none; color: var(--vert); font-size: 15px; } #planNord.inconnu b::after { content: " ?"; } .insec { white-space: nowrap; }
+.carte-jardin:has(#planDroit:not([hidden])) .avis-jardin { --d: 106px; } @media (max-width: 600px) and (orientation: portrait) { .avis-jardin { right: var(--d, 60px); } }
+#nordRose { position: relative; width: min(270px, 100%); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; background: #eef3e9; box-shadow: inset 0 0 0 2px var(--ligne); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; flex: none; } #nordPlan { position: absolute; inset: 17%; width: 66%; height: 66%; pointer-events: none; }
+#nordAig { position: absolute; inset: 0; transform: rotate(var(--a, 0deg)); pointer-events: none; } #nordAig b { position: absolute; width: 30px; height: 30px; margin: -15px; border-radius: 50%; background: #fff; color: #1f4d2b; display: grid; place-items: center; font-size: 15px; transform: rotate(calc(-1 * var(--a, 0deg))); box-shadow: 0 1px 4px rgba(20,40,20,.25); }
+#nordAig .n { width: 42px; height: 42px; margin: -21px; left: 50%; top: 8.5%; background: #d9472b; color: #fff; font-size: 20px; } #nordAig .s { left: 50%; top: 91.5%; } #nordAig .e { left: 91.5%; top: 50%; } #nordAig .o { left: 8.5%; top: 50%; } #nordTxt { text-align: center; font-weight: 600; }
+@media (max-height: 500px) and (orientation: landscape) { #nordRose { width: 170px; } #planNord, #planDroit { top: 92px; } }
+#nordTxt { min-height: 2.9em; display: grid; place-items: center; } /* hauteur fixe : la rose ne bouge pas sous le doigt */

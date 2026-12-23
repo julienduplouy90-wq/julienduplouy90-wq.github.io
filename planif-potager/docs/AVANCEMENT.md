@@ -38,6 +38,7 @@
 - **Version 40** : poulailler sur le plan (nombre de poules, coq, taille de parc conseillée, abri, perchoirs, pondoirs, eau, nourriture, œufs, règles à connaître). Mise en ligne validée le 23 décembre 2026.
 - **Version 41** : « Au sol », « Bac » ou « Bac surélevé » en un clic sur la planche, et pour toutes les autres d'un coup. Le plan tourne avec deux doigts (bouton ↻ sur ordinateur), la petite boussole le remet droit. Mise en ligne validée le 2026-12-23.
 - **Version 42** : trois nouveautés, sans mention de prix dans l'appli : plan de l'année suivante avec rotation, « Fais-moi mon potager », dossier PDF à imprimer. Mise en ligne validée le 2026-12-23.
+- **Version 43** : direction du nord réglable ; N, E, S, O affichés au bord du terrain, sur le plan et dans le dossier imprimé. Mise en ligne à valider.
 
 ## Reste à faire
 

@@ -57,7 +57,7 @@ function nettoyer(s) {
   const J = nettoyerJardin(s);
   const cases = (l) => Object.fromEntries(Object.entries(l || {}).map(([k, v]) => [k, v && typeof v === "object" ? v.p : v]).filter(([k, v]) => /^\d+,\d+$/.test(k) && connue(v)));
   const net = {
-    ...(s.an > 2000 && s.an < 2200 ? { an: Math.round(s.an) } : {}), grille: 25, terrain: J.terrain, objets: J.objets, ...(Number.isFinite(+s.sens) && Math.round(s.sens) % 360 ? { sens: Math.round(s.sens) % 360 } : {}),
+    ...(s.an > 2000 && s.an < 2200 ? { an: Math.round(s.an) } : {}), grille: 25, terrain: J.terrain, objets: J.objets, ...(typeof s.nord === "number" && Number.isFinite(s.nord) ? { nord: ((Math.round(s.nord) % 360) + 360) % 360 } : {}), ...(Number.isFinite(+s.sens) && Math.round(s.sens) % 360 ? { sens: Math.round(s.sens) % 360 } : {}),
     climat: ["string", "number"].includes(typeof s.climat) ? s.climat : "par",
     planches: s.planches.filter((p) => p && typeof p === "object").map((p) => ({
       id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols * k, 120), rows: ent(p.rows * k, 40), serre: !!p.serre, ...(p.rond ? { rond: true, rows: ent(p.cols * k, 40), cols: ent(p.cols * k, 40) } : {}), ...J.place(p), ...(p.bac && !p.rond ? { bac: true } : {}), ...((p.bac || p.rond) && p.pieds ? { pieds: true } : {}), ...((p.bac || p.rond) && profBac(p.prof) ? { prof: profBac(p.prof) } : {}), ...(p.abri ? { abri: true } : {}), ...(nettoyerProtec(p.protec).length ? { protec: nettoyerProtec(p.protec) } : {}), ...(p.note ? { note: String(p.note).slice(0, 1000) } : {}), ...(Object.hasOwn(EXPOS, p.expo) ? { expo: p.expo } : {}), ...(nettoyerSol(p.sol) ? { sol: nettoyerSol(p.sol) } : {}),
