@@ -813,9 +813,8 @@ button { touch-action: manipulation; } /* deux touchers rapides sur + ou − : p
 #planDroit { position: absolute; right: 8px; top: 100px; z-index: 2; padding: 0; display: inline-flex; align-items: center; justify-content: center; } #planDroit[hidden] { display: none; }
 @media (max-width: 340px) { #planDroit { top: 90px; } }
 /* Options Plus */
-.plus h2 em { font-style: normal; font-size: 12.5px; font-weight: 600; background: #ffe9a8; color: #5c4600; border-radius: 999px; padding: 3px 10px; vertical-align: 3px; margin-left: 4px; }
 .plus > button { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--ligne); background: none; color: var(--encre); padding: 13px 2px; font: inherit; cursor: pointer; } .plus > button svg { flex: none; color: var(--vert); } .plus > button::after { content: "›"; margin-left: auto; font-size: 22px; color: var(--gris); }
-.plus b, .plus small { display: block; } .plus b { font-weight: 600; } .plus small { color: var(--gris); font-size: 14px; } .plus > .note { margin: 10px 0 0; }
+.plus b, .plus small { display: block; } .plus b { font-weight: 600; } .plus small { color: var(--gris); font-size: 14px; }
 dialog.grand { width: min(720px, 100vw - 24px); max-width: none; } .tete-dlg { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .grand h3 { margin: 14px 0 6px; font-size: 16px; } .grand .dlg > div > h3:first-child { margin-top: 0; } .grand .genres { margin: 6px 0; } .grand .genres button { min-height: 42px; font-size: 14.5px; }
 .grand .collant { flex-wrap: nowrap; gap: 8px; z-index: 2; } .grand .collant .btn { padding: 6px 10px; white-space: normal; line-height: 1.2; text-align: center; } .travaille { opacity: .6; }
