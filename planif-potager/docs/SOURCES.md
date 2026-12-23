@@ -76,3 +76,14 @@ Règles dans `ranger.js`, quantités dans `suite.js`.
 - Légumes gourmands, sobres et frugaux, une légumineuse tous les deux ans environ, rotation sur 4 ans : [Lamballe Terre & Mer](https://www.lamballe-terre-mer.bzh/app/uploads/2025/05/200529-envir-pi-9-rotation-cultures.pdf). 3 à 4 ans au minimum : [Ville de Mutzig](https://www.villedemutzig.fr/wp-content/uploads/2026/06/La-rotation-des-cultures-au-potager.pdf).
 - Choix de l'app : on regarde les 4 dernières années pour toutes les familles (les 6 ans des choux et des légumineuses ne sont pas vérifiés), carré par carré ; le fraisier ne bouge pas ; basilic et capucine ne comptent pas.
 - Quantités par personne (`PAR_PERSONNE`) : usage courant, sans source précise ; elles sont resserrées ou élargies selon la place.
+
+## Eau
+
+Règles dans `eau.js`.
+
+- Soif des légumes, en litres par m² et par jour (peu 1 à 2, moyen 2 à 4, fort 4 à 6) et liste des légumes de chaque groupe : [Bruxelles Environnement, présentation sur l'eau en maraîchage](https://environnement.brussels/media/15627/download).
+- Jeune arbuste ou rosier : 15 L par semaine ; un paillis de 7 à 10 cm divise l'évaporation par deux : [Jardiner Malin, arroser en été](https://www.jardiner-malin.fr/fiche/arrosage-ete-plantes.html).
+- Jeune arbre : 50 à 100 L par arrosage, un par semaine la première année : [Ville de Montpellier](https://montpellier.fr/sites/default/files/2024-12/Arrosage-de-la-jeune-plantation.pdf) (lu à travers le résumé de recherche) ; 50 L retenus.
+- Réserve de 3 semaines et coefficient de 0,8 pour un toit en pente : [Région Bretagne, fiche 11](https://www.bretagne.bzh/app/uploads/sites/7/2021/10/FichePratique_11_REP_BD.pdf) (lu à travers le résumé de recherche).
+- Choix de l'app, sans source précise : milieu de la fourchette, ou le haut sous serre et dans les climats à été chaud ; chou, brocoli et roquette rangés avec le chou-fleur et le radis ; mâche et capucine peu exigeantes ; les légumes absents de la liste, les petits fruits et la vigne comptés comme moyens ; arbres et haies installés non comptés.
+- Taille des plants mois par mois (`pousse` dans `app.js`) : dessin indicatif, de la plantation à la première récolte du calendrier.
