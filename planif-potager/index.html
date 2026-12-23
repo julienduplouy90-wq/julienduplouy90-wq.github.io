@@ -58,6 +58,7 @@
       <div class="carte-jardin" id="carte">
         <canvas id="toile" tabindex="0" role="img" aria-label="Plan du jardin vu du dessus, à l'échelle"></canvas>
         <button type="button" class="outil" id="btnTerrain">Terrain</button>
+        <div class="retours"><button type="button" class="outil" id="planAnnuler" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5"/><path d="M4 10h10a5.5 5.5 0 0 1 0 11h-3"/></svg>Annuler</button><button type="button" class="outil" id="planRefaire" aria-label="Refaire ce qui vient d'être annulé" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 5 5-5 5"/><path d="M20 10H10a5.5 5.5 0 0 0 0 11h3"/></svg></button></div>
         <div class="zooms"><button type="button" class="outil" id="zoomMoins" aria-label="Voir plus large">−</button><button type="button" class="outil" id="zoomPlus" aria-label="Voir de plus près">＋</button><button type="button" class="outil" id="zoomTout" aria-label="Voir tout le jardin">⤢</button></div>
         <p class="avis-jardin" id="avisJardin" hidden></p>
         <div class="panneau" id="panneau"></div>
@@ -218,7 +219,7 @@
       <h2>Qu'avez-vous fait ?</h2>
       <p class="note">Touchez le micro du clavier <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-label="micro"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>, puis parlez.</p>
       <div class="dit-saisie"><textarea id="ditTexte" rows="3" aria-label="Ce que vous avez fait" autocomplete="off"></textarea><button type="button" class="suppr-r" id="ditEffacer" aria-label="Effacer le texte">✕</button></div>
-      <p class="note" id="ditExemples">Par exemple :<br>« J'ai récolté 2 kilos de tomates »<br>« J'ai planté 4 courgettes dans la planche 2 »<br>« J'ai semé les carottes »</p>
+      <p class="note" id="ditExemples">Par exemple :<br>« J'ai récolté 2 kilos de tomates »<br>« J'ai planté 4 courgettes dans la planche 2 »<br>« J'ai semé les carottes »<br>« Nouvelle planche de 2 m sur 1 m à côté de la maison »</p>
       <div id="ditListe" aria-live="polite"></div>
       <div class="actions fin collant"><button type="button" class="btn" id="ditFermer">Annuler</button><button type="button" class="btn plein" id="ditOk" disabled>Valider</button></div>
     </form>

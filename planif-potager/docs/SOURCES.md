@@ -35,3 +35,7 @@ Arbustes, fraisier et rhubarbe hors planche : tailles, floraisons et récoltes d
 ## Variétés (v33)
 
 Les noms et les courtes descriptions de `varietes.js` viennent de connaissances générales, sans source vérifiée une par une. Elles n'entrent dans aucun calcul.
+
+## Poids moyens par pièce et par botte (v33)
+
+`PIECE` et `BOTTE` dans `voix.js` : ordres de grandeur issus de connaissances générales, sans source. L'appli les annonce comme estimés et l'utilisateur peut les corriger avant de valider.

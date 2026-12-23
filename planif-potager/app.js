@@ -492,8 +492,9 @@ function rendreRecoltes(B) {
 }
 
 /* ---------- Jardin entier (jardin.js) et planche ouverte ---------- */
+const nouvellePlanche = (rond) => (rond ? { id: uid(), nom: "Bac " + (S.planches.filter((p) => p.rond).length + 1), cols: 4, rows: 4, rond: true, cases: {} } : { id: uid(), nom: "Planche " + (S.planches.filter((p) => !p.rond).length + 1), cols: 16, rows: 4, cases: {} });
 const jardin = creerJardin({ etat: () => S, culture: (id) => CULTURE[id], plants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin, noter: (el) => ouvrirNote({ el }),
-  nouvellePlanche: (rond) => (rond ? { id: uid(), nom: "Bac " + (S.planches.filter((p) => p.rond).length + 1), cols: 4, rows: 4, rond: true, cases: {} } : { id: uid(), nom: "Planche " + (S.planches.filter((p) => !p.rond).length + 1), cols: 16, rows: 4, cases: {} }) });
+  nouvellePlanche: (rond) => nouvellePlanche(rond) });
 if (location.hostname === "localhost") window.__J = jardin; // essais
 function ouvrirPlanche(p) { ouverte = p.id; choix = ""; pris.clear(); rendre(); scrollTo(0, 0); majFondu(); }
 function versJardin() { ouverte = null; essais = {}; pris.clear(); rendre(); scrollTo(0, 0); }
@@ -594,21 +595,30 @@ function peindreCases(grille, vrai) {
 }
 /* ---------- Annuler : instantanés du potager avant chaque modification ---------- */
 const histo = [];
-function memo() { histo.push(JSON.stringify(S)); if (histo.length > 50) histo.shift(); majAnnuler(); }
-function majAnnuler() { $("#btnAnnuler").disabled = !histo.length && !Object.keys(essais).length && !jardin.enAttente(); }
+let refaits = [], refaitsAvant = []; // ce qui a été annulé et peut être refait, jusqu'à la prochaine modification
+function memo() { histo.push(JSON.stringify(S)); if (histo.length > 50) histo.shift(); refaitsAvant = refaits; refaits = []; majAnnuler(); }
+function majAnnuler() { $("#btnAnnuler").disabled = $("#planAnnuler").hidden = !histo.length && !Object.keys(essais).length && !jardin.enAttente(); $("#planRefaire").hidden = !refaits.length; }
 function annuler() {
   if (jardin.abandonner()) return;
   if (Object.keys(essais).length) { essais = {}; return rendreJardin(); } // d'abord l'aperçu en cours
   if (!histo.length) return;
+  refaits.push(JSON.stringify(S));
   S = JSON.parse(histo.pop());
-  majAnnuler(); rendre(); info("Modification annulée");
+  majAnnuler(); rendre(); if (!surCarte()) info("Modification annulée");
 }
-$("#btnAnnuler").onclick = annuler;
+const surCarte = () => !!$("#planAnnuler").closest("div").offsetParent; // sur la carte, le changement se voit : pas de message par-dessus les boutons
+function refaire() {
+  if (!refaits.length) return;
+  histo.push(JSON.stringify(S)); S = JSON.parse(refaits.pop());
+  majAnnuler(); rendre(); if (!surCarte()) info("Modification refaite");
+}
+$("#btnAnnuler").onclick = $("#planAnnuler").onclick = annuler;
+$("#planRefaire").onclick = refaire;
 addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && !e.target.closest("input, select, textarea")) { e.preventDefault(); annuler(); }
 });
 
-const finMemo = () => { if (histo[histo.length - 1] === JSON.stringify(S)) { histo.pop(); majAnnuler(); } }; // rien n'a changé
+const finMemo = () => { if (histo[histo.length - 1] === JSON.stringify(S)) { histo.pop(); refaits = refaitsAvant; majAnnuler(); } }; // rien n'a changé
 
 const J = $("#jardin");
 /* Souris : on peint dès l'appui. Doigt : toucher = une case, glisser de côté = plusieurs,
@@ -1121,7 +1131,8 @@ $("#btnPlusTard").onclick = () => { try { localStorage.setItem(CLE_INSTALL, "1")
 const allerA = (v) => document.querySelector(`.onglet[data-v="${v}"]`).click();
 rendre();
 majInstaller();
-creerVoix({ etat: () => S, $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg, nomBas, plants, casesDe });
+creerVoix({ etat: () => S, $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg, nomBas, plants, casesDe, nouvellePlanche, reperes: jardin.reperes, poserPres: jardin.poserPres,
+  montrerPlanche: (p) => { allerA("plan"); if (S.terrain) { versJardin(); jardin.ouvrir(p); } } });
 allerA(mobile.matches ? "aujardin" : "plan"); // sur téléphone, on ouvre directement sur « Au jardin »
 if (premiereVisite) ouvrirAccueil(true);
 // L'app reste ouverte des jours sur un téléphone : on remet la date à jour au retour.

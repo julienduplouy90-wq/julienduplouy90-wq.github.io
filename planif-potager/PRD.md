@@ -40,7 +40,7 @@ Ne pas l'ajouter, même si c'est rapide à coder :
 - **Jardin à l'échelle** (choisi par l'utilisateur le 2026-12-23) : plan du terrain vu du dessus, maison, allées, arbres, serre et planches à leurs vraies mesures. Conception : `docs/JARDIN-A-L-ECHELLE.md`. Construit (v27). Complété (v29) par les bacs ronds, les petits fruits, la vigne, les fruitiers et les légumes sur treillis.
 - **Variétés** (demandé par l'utilisateur le 2026-12-23, v33) : facultatives, pour tous les légumes. Elles ne changent ni les dates, ni la place, ni les kilos, qui restent ceux du légume.
 - **Notes** (demandé par l'utilisateur le 2026-12-23, v32) : datées, ou attachées à un élément du plan. Texte seul, sans photo.
-- **Dire ce que j'ai fait** (demandé par l'utilisateur le 2026-12-23, v31) : récoltes, plantations et semis dictés au clavier du téléphone. Pas de bouton micro dans l'app : la reconnaissance vocale du navigateur est signalée en panne dans les apps de l'écran d'accueil iPhone. Suite possible : ajouter les éléments du jardin à la voix.
+- **Dire ce que j'ai fait** (demandé par l'utilisateur le 2026-12-23, v31) : récoltes, plantations et semis dictés au clavier du téléphone. Pas de bouton micro dans l'app : la reconnaissance vocale du navigateur est signalée en panne dans les apps de l'écran d'accueil iPhone. Suite possible : ajouter les éléments du jardin à la voix. Depuis la v33 : calculs dits à l'oral, poids estimés signalés comme tels, et création de planches ou bacs (pas des autres éléments).
 
 ## Stack
 
