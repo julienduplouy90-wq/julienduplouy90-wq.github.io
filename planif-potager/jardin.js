@@ -1,0 +1,575 @@
+"use strict";
+/* Jardin entier, vu du dessus et à l'échelle. Toutes les mesures sont en centimètres.
+   Un élément = { id, type, x, y (son centre), l, w, rot (degrés), aspect, nom } ; une planche garde ses `cols` et `rows`.
+   `app` donne accès au reste de l'application (données, annuler, dessin des plants). */
+const TYPES_JARDIN = {
+  planche: { nom: "Planche", l: 400, w: 100, rang: 3 },
+  allee: { nom: "Allée", l: 500, w: 100, rang: 1, aspects: ["beton", "dalles", "gravier", "bois", "terre", "herbe"] },
+  maison: { nom: "Maison", l: 1000, w: 700, rang: 6, aspects: ["tuile", "ardoise", "brun", "plat"] },
+  arbre: { nom: "Arbre", l: 400, w: 400, rang: 8, rond: true, aspects: ["fruitier", "feuillu", "sapin"] },
+  serre: { nom: "Serre", l: 600, w: 300, rang: 2 },
+  terrasse: { nom: "Terrasse", l: 400, w: 300, rang: 0, aspects: ["dalles", "beton", "bois", "gravier"] },
+  haie: { nom: "Haie", l: 500, w: 80, rang: 7 },
+  cloture: { nom: "Clôture", l: 500, w: 10, rang: 5 },
+  cabanon: { nom: "Cabanon", l: 300, w: 200, rang: 6, aspects: ["brun", "tuile", "ardoise", "plat"] },
+  compost: { nom: "Compost", l: 100, w: 100, rang: 4 },
+  eau: { nom: "Récup. d'eau", l: 80, w: 80, rang: 4, rond: true },
+  autre: { nom: "Autre", l: 200, w: 200, rang: 4 },
+};
+const ASPECTS_JARDIN = { beton: "Béton", dalles: "Dalles", gravier: "Gravier", bois: "Bois", terre: "Terre", herbe: "Herbe rase", tuile: "Tuiles", ardoise: "Ardoise", brun: "Brun", plat: "Toit plat", fruitier: "Fruitier", feuillu: "Feuillu", sapin: "Sapin" };
+const PASSAGE_MIN = 50; // en dessous, on ne circule plus entre deux planches
+
+// Remet d'équerre ce qui vient d'un fichier ou du navigateur.
+function nettoyerJardin(s) {
+  const n = (v, min, max, d) => (Number.isFinite(+v) && v !== null && v !== "" ? Math.max(min, Math.min(max, Math.round(+v))) : d);
+  const t = s.terrain && typeof s.terrain === "object" ? { l: n(s.terrain.l, 200, 10000, 1000), w: n(s.terrain.w, 200, 10000, 1000) } : null;
+  const place = (o) => (t && Number.isFinite(o.x) && Number.isFinite(o.y) ? { x: n(o.x, 0, t.l, 0), y: n(o.y, 0, t.w, 0), rot: ((n(o.rot, -3600, 3600, 0) % 360) + 360) % 360 } : null);
+  const objets = !t || !Array.isArray(s.objets) ? [] : s.objets.slice(0, 200).flatMap((o) => {
+    const T = o && Object.hasOwn(TYPES_JARDIN, o.type) && o.type !== "planche" && TYPES_JARDIN[o.type], p = T && place(o);
+    if (!p) return [];
+    const l = n(o.l, 10, 10000, T.l);
+    return [{ id: Math.random().toString(36).slice(2, 9), type: o.type, ...p, l, w: T.rond ? l : n(o.w, 5, 10000, T.w), aspect: T.aspects ? (T.aspects.includes(o.aspect) ? o.aspect : T.aspects[0]) : undefined, nom: o.nom ? String(o.nom).slice(0, 40) : undefined }];
+  });
+  return { terrain: t, objets, place };
+}
+
+function creerJardin(app) {
+  const $ = (s) => document.querySelector(s);
+  const boite = $("#carte"), toile = $("#toile"), ctx = toile.getContext("2d"), panneau = $("#panneau");
+  const S = () => app.etat();
+  let vue = null, choisi = null, attente = null, LW = 0, LH = 0, dpr = 1, guides = [], prevu = 0;
+
+  /* ---------- Géométrie ---------- */
+  const type = (o) => (o.cols ? "planche" : o.type);
+  const T = (o) => TYPES_JARDIN[type(o)];
+  const long = (o) => (o.cols ? o.cols * 25 : o.l), larg = (o) => (o.cols ? o.rows * 25 : o.w);
+  // `attente` : l'élément choisi mais pas encore posé. Il est montré en aperçu et n'entre dans le jardin qu'avec « Poser ici ».
+  const poses = () => [...S().objets || [], ...S().planches.filter((p) => Number.isFinite(p.x))];
+  const tous = () => (attente ? [...poses(), attente] : poses());
+  const changer = (o) => { if (o !== attente) app.memo(); };
+  const fini = (o) => { if (o === attente) { rendrePanneau(); avis(); dessinerBientot(); } else { majSerres(); app.finMemo(); app.rendre(); } };
+  const trouver = (id) => tous().find((o) => o.id === id);
+  const rad = (o) => ((o.rot || 0) * Math.PI) / 180;
+  const versLocal = (o, x, y) => { const a = -rad(o), dx = x - o.x, dy = y - o.y; return [dx * Math.cos(a) - dy * Math.sin(a), dx * Math.sin(a) + dy * Math.cos(a)]; };
+  const versMonde = (o, x, y) => { const a = rad(o); return [o.x + x * Math.cos(a) - y * Math.sin(a), o.y + x * Math.sin(a) + y * Math.cos(a)]; };
+  const contient = (o, x, y, marge = 0) => {
+    const [a, b] = versLocal(o, x, y);
+    return T(o).rond ? Math.hypot(a, b) <= long(o) / 2 + marge : Math.abs(a) <= long(o) / 2 + marge && Math.abs(b) <= larg(o) / 2 + marge;
+  };
+  const coins = (o) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => versMonde(o, (i * long(o)) / 2, (j * larg(o)) / 2));
+  const cadre = (o) => { const c = coins(o), xs = c.map((p) => p[0]), ys = c.map((p) => p[1]); return { x1: Math.min(...xs), x2: Math.max(...xs), y1: Math.min(...ys), y2: Math.max(...ys) }; };
+  // Plus courte distance entre deux rectangles, même tournés : [distance, point, point].
+  function distance(a, b) {
+    if (coins(a).some((p) => contient(b, ...p)) || coins(b).some((p) => contient(a, ...p)) || contient(a, b.x, b.y)) return [0];
+    let m = [Infinity];
+    for (const [u, v] of [[coins(a), coins(b)], [coins(b), coins(a)]]) for (const p of u) for (let i = 0; i < 4; i++) {
+      const s = v[i], e = v[(i + 1) % 4], dx = e[0] - s[0], dy = e[1] - s[1];
+      const t = Math.max(0, Math.min(1, ((p[0] - s[0]) * dx + (p[1] - s[1]) * dy) / (dx * dx + dy * dy))), q = [s[0] + t * dx, s[1] + t * dy];
+      const d = Math.hypot(p[0] - q[0], p[1] - q[1]);
+      if (d < m[0] - 0.01) m = [d, p, q];
+    }
+    // Deux bords face à face : on mesure au milieu de la partie commune, plus lisible qu'à un coin.
+    const A = cadre(a), B = cadre(b), droit = (o) => (o.rot || 0) % 90 === 0;
+    if (droit(a) && droit(b)) {
+      const x = [Math.max(A.x1, B.x1), Math.min(A.x2, B.x2)], y = [Math.max(A.y1, B.y1), Math.min(A.y2, B.y2)];
+      if (x[0] < x[1]) { const mx = (x[0] + x[1]) / 2; m = [m[0], [mx, y[1]], [mx, y[0]]]; }
+      else if (y[0] < y[1]) { const my = (y[0] + y[1]) / 2; m = [m[0], [x[1], my], [x[0], my]]; }
+    }
+    return m;
+  }
+  function passages() {
+    const P = tous().filter((p) => p.cols), out = [];
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = distance(P[i], P[j]); if (d[0] > 3 && d[0] < PASSAGE_MIN - 0.5) out.push([P[i], P[j], ...d]); }
+    return out;
+  }
+  // Première place libre, en rangées, avec 60 cm autour.
+  function placer(o) {
+    const t = S().terrain, l = long(o), w = larg(o), autres = tous().filter((x) => x !== o).map((x) => ({ ...cadre(x), colle: ["allee", "terrasse"].includes(type(x)) })); // on peut longer une allée
+    o.rot = o.rot || 0;
+    const m = Math.min(60, Math.max(0, (t.l - l) / 2), Math.max(0, (t.w - w) / 2));
+    for (const e of [59, 9]) for (let y = m; y + w <= t.w; y += 20) for (let x = m; x + l <= t.l; x += 20) {
+      if (autres.every((c) => { const j = c.colle ? 0 : e; return x + l + j <= c.x1 || x - j >= c.x2 || y + w + j <= c.y1 || y - j >= c.y2; })) { o.x = x + l / 2; o.y = y + w / 2; return; }
+    }
+    o.x = t.l / 2; o.y = t.w / 2;
+  }
+  // Une planche posée dans une serre dessinée suit les dates « sous serre » ; ressortie, elle repasse en plein air.
+  function majSerres() {
+    const serres = (S().objets || []).filter((o) => o.type === "serre");
+    for (const p of S().planches) {
+      const dedans = Number.isFinite(p.x) && serres.some((s) => contient(s, p.x, p.y));
+      if (dedans && !p.abri) { p.abri = true; p.serre = true; }
+      else if (!dedans && p.abri) { delete p.abri; p.serre = false; }
+    }
+  }
+  function preparer() {
+    if (!S().terrain) return;
+    for (const p of S().planches) if (!Number.isFinite(p.x)) placer(p);
+    majSerres();
+  }
+
+  /* ---------- Matières, dessinées une seule fois ---------- */
+  const cache = new Map();
+  const memoire = (cle, f) => { if (!cache.has(cle)) cache.set(cle, f()); return cache.get(cle); };
+  const hasard = (g) => () => (g = (g * 16807) % 2147483647) / 2147483647;
+  const graine = (s) => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483000, 7) + 1;
+  const feuille = (w, h = w) => { const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return [c, c.getContext("2d")]; };
+  const ton = (c, k) => { const n = parseInt(c.slice(1), 16), f = (v) => Math.max(0, Math.min(255, Math.round(v * k))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
+  // Motif répété sans couture : `cm` de côté, dessiné sur 512 points.
+  const matiere = (nom, cm, dessin) => memoire("m" + nom, () => {
+    const [c, g] = feuille(512), r = hasard(graine(nom));
+    dessin(g, r, (x, y, f) => { for (const i of [-512, 0, 512]) for (const j of [-512, 0, 512]) if (x + i > -40 && x + i < 552 && y + j > -40 && y + j < 552) f(x + i, y + j); });
+    const p = ctx.createPattern(c, "repeat"); p.setTransform(new DOMMatrix().scale(cm / 512)); return p;
+  });
+  const grains = (g, r, coudre, n, tons, t1, t2) => { for (let i = 0; i < n; i++) { g.fillStyle = tons[(r() * tons.length) | 0]; const t = t1 + r() * (t2 - t1); coudre(r() * 512, r() * 512, (x, y) => { g.beginPath(); g.ellipse(x, y, t, t * 0.8, i, 0, 7); g.fill(); }); } };
+  const M = {
+    herbe: () => matiere("herbe", 420, (g, r, coudre) => {
+      g.fillStyle = "#77a052"; g.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 40; i++) { const t = 30 + r() * 60, c = r() > 0.5 ? "rgba(150,185,95,.10)" : "rgba(60,100,45,.10)"; coudre(r() * 512, r() * 512, (x, y) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, t, 0, 7); g.fill(); }); }
+      g.lineWidth = 1.3;
+      for (let i = 0; i < 5200; i++) { g.strokeStyle = ["rgba(62,104,44,.5)", "rgba(152,190,98,.5)", "rgba(98,142,66,.6)"][i % 3]; const a = -1.57 + (r() - 0.5) * 1.6, h = 3 + r() * 5; coudre(r() * 512, r() * 512, (x, y) => { g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * h, y + Math.sin(a) * h); g.stroke(); }); }
+    }),
+    ras: () => matiere("ras", 300, (g, r, c) => { g.fillStyle = "#94b96a"; g.fillRect(0, 0, 512, 512); g.fillStyle = "#89ae60"; g.fillRect(0, 0, 256, 512); grains(g, r, c, 1500, ["rgba(70,110,50,.25)", "rgba(190,215,140,.3)"], 1, 2); }),
+    beton: () => matiere("beton", 300, (g, r, c) => { g.fillStyle = "#c4c5be"; g.fillRect(0, 0, 512, 512); grains(g, r, c, 50, ["rgba(255,255,255,.06)", "rgba(90,90,80,.05)"], 20, 60); grains(g, r, c, 2600, ["rgba(120,120,112,.28)", "rgba(240,240,235,.35)", "rgba(90,90,85,.2)"], 0.6, 1.7); }),
+    gravier: () => matiere("gravier", 130, (g, r, c) => { g.fillStyle = "#a89f8c"; g.fillRect(0, 0, 512, 512); grains(g, r, c, 2400, ["#d6cfbf", "#c2b9a5", "#b0a690", "#e4dfd3", "#968d7b", "#c9bda9"], 4, 9); }),
+    terre: () => matiere("terre", 160, (g, r, c) => { g.fillStyle = "#5d3f2c"; g.fillRect(0, 0, 512, 512); grains(g, r, c, 900, ["#4a3021", "#6d4c37", "#53382a", "#7a5842"], 2, 8); }),
+    chemin: () => matiere("chemin", 200, (g, r, c) => { g.fillStyle = "#a98b66"; g.fillRect(0, 0, 512, 512); grains(g, r, c, 1300, ["#9a7c58", "#b99c77", "#8f724f", "#c4a985"], 2, 7); }),
+    feuillage: () => matiere("feuillage", 110, (g, r, c) => { g.fillStyle = "#2f5a2b"; g.fillRect(0, 0, 512, 512); grains(g, r, c, 1500, ["#3c6e34", "#4a8040", "#5b944c", "#2a5227", "#6da65a"], 7, 17); }),
+  };
+  function dalles(g, l, w, pas, base) {
+    const r = hasard(97);
+    for (let y = 0; y < w; y += pas) for (let x = 0; x < l; x += pas) { g.fillStyle = ton(base, 0.93 + r() * 0.12); g.fillRect(x - l / 2, y - w / 2, Math.min(pas, l - x), Math.min(pas, w - y)); }
+    g.strokeStyle = "rgba(80,76,68,.55)"; g.lineWidth = 1.6; g.beginPath();
+    for (let x = pas; x < l; x += pas) { g.moveTo(x - l / 2, -w / 2); g.lineTo(x - l / 2, w / 2); }
+    for (let y = pas; y < w; y += pas) { g.moveTo(-l / 2, y - w / 2); g.lineTo(l / 2, y - w / 2); }
+    g.stroke();
+  }
+  function sol(g, o) {
+    const l = o.l, w = o.w, a = o.aspect;
+    g.fillStyle = "rgba(40,55,25,.22)"; g.fillRect(-l / 2 - 2, -w / 2 - 2, l + 4, w + 4);
+    if (a === "dalles") return dalles(g, l, w, 50, "#cfc6b4");
+    if (a === "bois") {
+      const r = hasard(31);
+      for (let y = 0; y < w; y += 14) { g.fillStyle = ton("#a87b50", 0.88 + r() * 0.24); g.fillRect(-l / 2, y - w / 2, l, Math.min(13, w - y)); }
+      return;
+    }
+    g.fillStyle = { beton: M.beton, gravier: M.gravier, terre: M.chemin, herbe: M.ras }[a]?.() || "#bbb"; g.fillRect(-l / 2, -w / 2, l, w);
+    if (a === "beton") {
+      g.strokeStyle = "rgba(95,97,92,.6)"; g.lineWidth = 1.8; g.beginPath();
+      for (let x = 200; x < l - 40; x += 200) { g.moveTo(x - l / 2, -w / 2); g.lineTo(x - l / 2, w / 2); }
+      for (let y = 200; y < w - 40; y += 200) { g.moveTo(-l / 2, y - w / 2); g.lineTo(l / 2, y - w / 2); }
+      g.stroke(); g.strokeStyle = "rgba(255,255,255,.35)"; g.strokeRect(-l / 2 + 1, -w / 2 + 1, l - 2, w - 2);
+    }
+  }
+  // Ombre portée : toujours vers le bas à droite, quelle que soit la rotation.
+  function ombre(g, o, h, rond) {
+    const a = -rad(o), x = h * 0.7, y = h;
+    g.save(); g.translate(x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a));
+    for (const [m, op] of [[h * 0.12, 0.12], [0, 0.2]]) { g.fillStyle = `rgba(22,38,18,${op})`; g.beginPath(); if (rond) g.arc(0, 0, long(o) / 2 + m, 0, 7); else g.rect(-long(o) / 2 - m, -larg(o) / 2 - m, long(o) + 2 * m, larg(o) + 2 * m); g.fill(); }
+    g.restore();
+  }
+  const TOITS = { tuile: "#bd5f41", ardoise: "#66717c", brun: "#86613f", plat: "#a9aaa5" };
+  function toit(g, o) {
+    let l = o.l, w = o.w; const c = TOITS[o.aspect] || TOITS.tuile;
+    ombre(g, o, o.type === "maison" ? 60 : 28);
+    if (o.aspect === "plat") {
+      g.fillStyle = ton(c, 0.8); g.fillRect(-l / 2, -w / 2, l, w); g.fillStyle = c; g.fillRect(-l / 2 + 14, -w / 2 + 14, l - 28, w - 28);
+      g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 4; g.strokeRect(-l / 2 + 2, -w / 2 + 2, l - 4, w - 4); return;
+    }
+    g.save(); if (w > l) { g.rotate(Math.PI / 2); [l, w] = [w, l]; } // le faîte suit la longueur
+    for (const s of [-1, 1]) {
+      const d = g.createLinearGradient(0, 0, 0, (s * w) / 2);
+      d.addColorStop(0, ton(c, s < 0 ? 1.12 : 0.9)); d.addColorStop(1, ton(c, s < 0 ? 0.98 : 0.74));
+      g.fillStyle = d; g.fillRect(-l / 2, s < 0 ? -w / 2 : 0, l, w / 2);
+    }
+    const pas = o.aspect === "ardoise" ? 22 : 30, col = o.aspect === "ardoise" ? 30 : 22;
+    g.strokeStyle = "rgba(0,0,0,.16)"; g.lineWidth = 2.4; g.beginPath();
+    for (let y = pas; y < w / 2; y += pas) for (const s of [-1, 1]) { g.moveTo(-l / 2, s * y); g.lineTo(l / 2, s * y); }
+    g.stroke(); g.strokeStyle = "rgba(0,0,0,.09)"; g.lineWidth = 2; g.beginPath();
+    for (let x = col; x < l; x += col) { g.moveTo(x - l / 2, -w / 2); g.lineTo(x - l / 2, w / 2); }
+    g.stroke();
+    g.fillStyle = ton(c, 1.28); g.fillRect(-l / 2, -6, l, 12); g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(-l / 2, 6, l, 3);
+    g.strokeStyle = ton(c, 0.6); g.lineWidth = 5; g.strokeRect(-l / 2 + 2, -w / 2 + 2, l - 4, w - 4);
+    if (o.type === "maison" && l > 400) { const x = l * 0.24, y = -w * 0.2; g.fillStyle = "rgba(0,0,0,.28)"; g.fillRect(x + 12, y + 14, 70, 55); g.fillStyle = "#978a7b"; g.fillRect(x, y, 70, 55); g.fillStyle = "#3a332c"; g.fillRect(x + 14, y + 12, 42, 31); }
+    g.restore();
+  }
+  // Houppier vu du dessus : touffes de feuilles, sombres au bord, claires vers le soleil (haut gauche).
+  const houppier = (o) => memoire("a" + o.aspect + (graine(o.id) % 6), () => {
+    const [c, g] = feuille(560), r = hasard(graine(o.aspect) + (graine(o.id) % 6) * 977), R = 250; g.translate(280, 280);
+    if (o.aspect === "sapin") {
+      for (let k = 0; k < 6; k++) {
+        const q = R * (1 - k * 0.165), n = 17 - k; g.fillStyle = ["#1d4027", "#234b2d", "#2b5934", "#34683c", "#3f7846", "#4f8b53"][k]; g.beginPath();
+        for (let i = 0; i < n * 2; i++) { const a = (i / n) * Math.PI + k * 0.4, d = i % 2 ? q * 0.7 : q * (0.92 + r() * 0.08); g.lineTo(Math.cos(a) * d - k * 3, Math.sin(a) * d - k * 4); }
+        g.closePath(); g.shadowColor = "rgba(0,0,0,.35)"; g.shadowBlur = 10; g.shadowOffsetX = 3; g.shadowOffsetY = 4; g.fill();
+      }
+      return c;
+    }
+    const tons = o.aspect === "fruitier" ? ["#3f6b2c", "#4f8036", "#629542", "#79aa52", "#93bf68"] : ["#2c5528", "#386730", "#477b3a", "#5a9048", "#73a75a"];
+    for (let k = 0; k < 5; k++) for (let i = 0; i < 90 - k * 8; i++) {
+      const a = r() * 6.283, d = Math.sqrt(r()) * R * (0.86 - k * 0.09), t = (R * (0.15 - k * 0.018)) * (0.7 + r() * 0.6);
+      const x = Math.cos(a) * d - k * 9, y = Math.sin(a) * d - k * 11;
+      g.fillStyle = tons[Math.max(0, Math.min(4, k + (r() > 0.75 ? 1 : 0) - (r() > 0.8 ? 1 : 0)))]; g.globalAlpha = 0.92;
+      g.beginPath(); for (let j = 0; j < 9; j++) { const b = (j / 9) * 6.283, z = t * (0.8 + r() * 0.35); g.lineTo(x + Math.cos(b) * z, y + Math.sin(b) * z); } g.closePath(); g.fill();
+    }
+    g.globalAlpha = 1;
+    if (o.aspect === "fruitier") for (let i = 0; i < 30; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * R * 0.8, x = Math.cos(a) * d, y = Math.sin(a) * d; g.fillStyle = "#b93226"; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); g.fillStyle = "rgba(255,190,160,.8)"; g.beginPath(); g.arc(x - 2, y - 2.5, 2.2, 0, 7); g.fill(); }
+    return c;
+  });
+  const images = {};
+  function photo(id) {
+    if (!images[id]) { const i = (images[id] = new Image()); i.onload = () => { for (const k of cache.keys()) if (k[0] === "p") cache.delete(k); dessinerBientot(); }; i.src = `img/${id}.webp`; }
+    return images[id].complete && images[id].naturalWidth ? images[id] : null;
+  }
+  // Une planche avec ses légumes, chacun à sa taille ; gardée en image tant que son contenu ne change pas.
+  const BORD = 20;
+  function imagePlanche(p) {
+    const cle = "p" + p.cols + "x" + p.rows + JSON.stringify(p.cases);
+    if (!cache.has(cle) && cache.size > 160) for (const k of cache.keys()) if (k[0] === "p") cache.delete(k);
+    return memoire(cle, () => {
+      const l = long(p), w = larg(p), e = Math.min(2.4, 1800 / (Math.max(l, w) + 2 * BORD)), [c, g] = feuille((l + 2 * BORD) * e, (w + 2 * BORD) * e);
+      g.scale(e, e); g.translate(BORD, BORD);
+      g.fillStyle = "#8a5d3b"; g.fillRect(-4, -4, l + 8, w + 8); g.fillStyle = "#b98558"; g.fillRect(-4, -4, l + 8, 2.5); g.fillRect(-4, -4, 2.5, w + 8);
+      g.fillStyle = M.terre(); g.fillRect(0, 0, l, w); g.fillStyle = "rgba(0,0,0,.22)"; g.fillRect(0, 0, l, 4); g.fillRect(0, 0, 4, w);
+      for (const t of app.plants(p)) {
+        const cu = app.culture(t.id), n = Math.min(25, app.nbPlants(cu, t.w * t.h)), L = t.w * 25, H = t.h * 25, im = photo(t.id);
+        const gx = Math.max(1, Math.min(n, Math.round(Math.sqrt((n * L) / H) + 0.2))), gy = Math.ceil(n / gx), z = Math.min(L / gx, H / gy) * (n === 1 ? 1.12 : 1.22);
+        for (let i = 0; i < n; i++) {
+          const li = Math.floor(i / gx), nl = li === gy - 1 ? n - gx * li : gx, x = t.c * 25 + (((i % gx) + 0.5) * L) / nl, y = t.r * 25 + ((li + 0.5) * H) / gy;
+          g.fillStyle = "rgba(0,0,0,.22)"; g.beginPath(); g.ellipse(x + z * 0.06, y + z * 0.1, z * 0.4, z * 0.36, 0, 0, 7); g.fill();
+          if (im) g.drawImage(im, x - z / 2, y - z / 2, z, z);
+          else { g.fillStyle = cu.c; g.beginPath(); g.arc(x, y, z * 0.35, 0, 7); g.fill(); }
+        }
+      }
+      return c;
+    });
+  }
+  const PEINDRE = {
+    allee: sol, terrasse: sol, maison: toit, cabanon: toit,
+    planche(g, o) { ombre(g, o, 9); const i = imagePlanche(o); g.drawImage(i, -long(o) / 2 - BORD, -larg(o) / 2 - BORD, long(o) + 2 * BORD, larg(o) + 2 * BORD); },
+    serre(g, o) { ombre(g, o, 16); g.fillStyle = M.chemin(); g.fillRect(-o.l / 2, -o.w / 2, o.l, o.w); g.fillStyle = "rgba(235,240,225,.35)"; g.fillRect(-o.l / 2, -o.w / 2, o.l, o.w); },
+    vitres(g, o) {
+      const l = o.l, w = o.w, d = g.createLinearGradient(-l / 2, -w / 2, l / 2, w / 2);
+      d.addColorStop(0, "rgba(225,243,250,.42)"); d.addColorStop(0.45, "rgba(255,255,255,.12)"); d.addColorStop(0.55, "rgba(255,255,255,.3)"); d.addColorStop(1, "rgba(205,230,240,.26)");
+      g.fillStyle = d; g.fillRect(-l / 2, -w / 2, l, w); g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 4; g.beginPath();
+      if (l >= w) { for (let x = 100; x < l - 20; x += 100) { g.moveTo(x - l / 2, -w / 2); g.lineTo(x - l / 2, w / 2); } g.moveTo(-l / 2, 0); g.lineTo(l / 2, 0); }
+      else { for (let y = 100; y < w - 20; y += 100) { g.moveTo(-l / 2, y - w / 2); g.lineTo(l / 2, y - w / 2); } g.moveTo(0, -w / 2); g.lineTo(0, w / 2); }
+      g.stroke(); g.strokeStyle = "#f4f7f5"; g.lineWidth = 8; g.strokeRect(-l / 2 + 4, -w / 2 + 4, l - 8, w - 8); g.strokeStyle = "rgba(50,80,85,.6)"; g.lineWidth = Math.max(2, l / 150); g.strokeRect(-l / 2, -w / 2, l, w);
+    },
+    arbre(g, o) { const d = o.l; ombre(g, o, Math.min(70, d * 0.13), true); g.save(); g.rotate(-rad(o)); g.drawImage(houppier(o), -d * 0.56, -d * 0.56, d * 1.12, d * 1.12); g.restore(); },
+    haie(g, o) {
+      ombre(g, o, 22); const l = o.l, w = o.w, r = hasard(graine(o.id)), b = Math.min(l, w) * 0.16; g.beginPath();
+      for (const [n, f] of [[l, (t) => [t - l / 2, -w / 2 + b]], [w, (t) => [l / 2 - b, t - w / 2]], [l, (t) => [l / 2 - t, w / 2 - b]], [w, (t) => [-l / 2 + b, w / 2 - t]]]) for (let t = b; t < n; t += b * 1.5) { const [x, y] = f(t), q = b * (0.9 + r() * 0.35); g.moveTo(x + q, y); g.arc(x, y, q, 0, 7); }
+      g.rect(-l / 2 + b, -w / 2 + b, Math.max(0, l - 2 * b), Math.max(0, w - 2 * b)); g.fillStyle = M.feuillage(); g.fill();
+      g.fillStyle = "rgba(190,225,140,.16)"; g.fillRect(-l / 2 + b, -w / 2 + b, l - 2 * b, (w - 2 * b) * 0.45);
+    },
+    cloture(g, o) { ombre(g, o, 14); g.fillStyle = "#a57c54"; g.fillRect(-o.l / 2, -o.w / 2, o.l, o.w); g.fillStyle = "#6f4f31"; const n = Math.max(1, Math.round(o.l / 200)); for (let i = 0; i <= n; i++) g.fillRect(-o.l / 2 + ((o.l - 9) * i) / n, -o.w / 2 - 2, 9, o.w + 4); },
+    compost(g, o) {
+      ombre(g, o, 14); const l = o.l, w = o.w, r = hasard(graine(o.id)); g.fillStyle = "#8d6540"; g.fillRect(-l / 2, -w / 2, l, w); g.fillStyle = "#3f2f1e"; g.fillRect(-l / 2 + 8, -w / 2 + 8, l - 16, w - 16);
+      for (let i = 0; i < 70; i++) { g.fillStyle = ["#6b4f2c", "#7f8f3a", "#a8743a", "#54401f", "#93803f", "#c2612f"][i % 6]; g.beginPath(); g.ellipse((r() - 0.5) * (l - 30), (r() - 0.5) * (w - 30), 4 + r() * 6, 3 + r() * 4, r() * 3, 0, 7); g.fill(); }
+      g.strokeStyle = "#a97c52"; g.lineWidth = 3; g.strokeRect(-l / 2 + 2, -w / 2 + 2, l - 4, w - 4);
+    },
+    eau(g, o) { ombre(g, o, 16, true); const R = o.l / 2, d = g.createRadialGradient(-R * 0.3, -R * 0.4, R * 0.1, 0, 0, R); d.addColorStop(0, "#a9d6e2"); d.addColorStop(1, "#4b8fa6"); g.fillStyle = "#35604a"; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill(); g.fillStyle = d; g.beginPath(); g.arc(0, 0, R * 0.84, 0, 7); g.fill(); },
+    autre(g, o) { ombre(g, o, 10); g.fillStyle = "#d9d3c4"; g.fillRect(-o.l / 2, -o.w / 2, o.l, o.w); g.strokeStyle = "#a59d89"; g.lineWidth = 4; g.strokeRect(-o.l / 2 + 2, -o.w / 2 + 2, o.l - 4, o.w - 4); },
+  };
+  const peindre = (g, o, quoi) => { g.save(); g.translate(o.x, o.y); g.rotate(rad(o)); PEINDRE[quoi](g, o); g.restore(); };
+
+  /* ---------- Vue ---------- */
+  const grand = matchMedia("(min-width: 821px)"); // panneau à gauche sur grand écran, en bas sinon
+  const visible = () => (grand.matches ? { haut: 14, bas: 14, gauche: 330 } : { haut: 52, bas: panneau.offsetHeight + 8, gauche: 0 }); // zone non couverte
+  const ecran = (x, y) => [(x - vue.x) * vue.k + LW / 2, (y - vue.y) * vue.k + LH / 2];
+  const monde = (px, py) => [(px - LW / 2) / vue.k + vue.x, (py - LH / 2) / vue.k + vue.y];
+  const zoomTout = () => { const t = S().terrain, v = visible(); return Math.min((LW - v.gauche - 16) / t.l, (LH - v.haut - v.bas) / t.w); };
+  function toutVoir() { const t = S().terrain, v = visible(); vue = { k: zoomTout(), x: t.l / 2, y: t.w / 2 }; vue.y -= (v.haut - v.bas) / 2 / vue.k; vue.x -= v.gauche / 2 / vue.k; dessinerBientot(); }
+  function zoomer(f, px = LW / 2, py = LH / 2) {
+    const [x, y] = monde(px, py), k = Math.max(zoomTout() * 0.7, Math.min(3, vue.k * f));
+    vue.k = k; vue.x = x - (px - LW / 2) / k; vue.y = y - (py - LH / 2) / k; borner(); dessinerBientot();
+  }
+  const borner = () => { const t = S().terrain; vue.x = Math.max(0, Math.min(t.l, vue.x)); vue.y = Math.max(0, Math.min(t.w, vue.y)); };
+  // Si l'élément choisi passe sous le panneau, on le ramène à l'écran.
+  function montrer(o) {
+    const c = cadre(o), v = visible(), [x1, y1] = ecran(c.x1, c.y1), [x2, y2] = ecran(c.x2, c.y2), h = LH - v.bas;
+    if (x2 < v.gauche + 40 || x1 > LW - 40) vue.x = o.x - v.gauche / 2 / vue.k;
+    if (y2 > h || y1 < v.haut) { if (y2 - y1 < h - v.haut) vue.y += (y2 > h ? y2 - h + 10 : y1 - v.haut - 26) / vue.k; else vue.y = o.y; }
+  }
+  function mesurer() {
+    if (!boite.offsetParent && getComputedStyle(boite).position !== "fixed") return false;
+    const r = boite.getBoundingClientRect(); if (!r.width || !r.height) return false;
+    dpr = Math.min(3, devicePixelRatio || 1);
+    if (r.width !== LW || r.height !== LH || toile.width !== Math.round(r.width * dpr)) { LW = r.width; LH = r.height; toile.width = Math.round(LW * dpr); toile.height = Math.round(LH * dpr); return "change"; }
+    return true;
+  }
+  const mt = (cm) => (cm >= 100 ? (cm / 100).toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " m" : Math.round(cm) + " cm");
+  const mesures = (o) => (T(o).rond ? "Ø " + mt(long(o)) : `${(long(o) / 100).toLocaleString("fr-FR", { maximumFractionDigits: 2 })} × ${(larg(o) / 100).toLocaleString("fr-FR", { maximumFractionDigits: 2 })} m`);
+  function pastille(txt, x, y, fond = "#fff", encre = "#1f4d2b") {
+    ctx.font = '600 12px "Outfit", system-ui, sans-serif'; const w = ctx.measureText(txt).width + 14;
+    x = Math.max(w / 2 + 3, Math.min(LW - w / 2 - 3, x));
+    ctx.fillStyle = "rgba(20,35,15,.25)"; ctx.beginPath(); ctx.roundRect(x - w / 2, y - 9, w, 21, 10); ctx.fill();
+    ctx.fillStyle = fond; ctx.beginPath(); ctx.roundRect(x - w / 2, y - 10.5, w, 21, 10.5); ctx.fill();
+    ctx.fillStyle = encre; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, x, y + 0.5);
+  }
+  function trait(a, b, coul, ep = 2) { ctx.strokeStyle = coul; ctx.lineWidth = ep; ctx.beginPath(); ctx.moveTo(...ecran(...a)); ctx.lineTo(...ecran(...b)); ctx.stroke(); }
+  // Distances de l'élément choisi vers ses voisins (ou le bord du terrain), dans les quatre directions.
+  function cotes(o) {
+    const t = S().terrain, c = cadre(o), A = tous().filter((x) => x !== o && type(x) !== "arbre").map(cadre), out = [];
+    const dirs = [["x1", "x2", "y1", "y2", -1], ["x2", "x1", "y1", "y2", 1], ["y1", "y2", "x1", "x2", -1], ["y2", "y1", "x1", "x2", 1]];
+    dirs.forEach(([ici, face, b1, b2, s], i) => {
+      let m = s < 0 ? c[ici] : (i < 2 ? t.l : t.w) - c[ici], u = [c[b1], c[b2]];
+      for (const a of A) {
+        const p1 = Math.max(a[b1], c[b1]), p2 = Math.min(a[b2], c[b2]); if (p2 - p1 < 5) continue;
+        for (const bord of [face, ici]) { const d = (a[bord] - c[ici]) * s; if (d > 1 && d < m && (bord === face || (a[b1] <= c[b1] && a[b2] >= c[b2] && (a[face] - c[ici]) * s < 0))) { m = d; u = [p1, p2]; } }
+      }
+      if (m > 1 && m * vue.k > 16) { const q = (u[0] + u[1]) / 2, f = c[ici] + s * m; out.push([m, i < 2 ? [c[ici], q] : [q, c[ici]], i < 2 ? [f, q] : [q, f]]); }
+    });
+    return out;
+  }
+  function dessinerBientot() { if (!prevu) prevu = requestAnimationFrame(() => { prevu = 0; dessiner(); }); }
+  function dessiner() {
+    const t = S().terrain; if (!t) return;
+    const m = mesurer(); if (!m) return;
+    if (!vue) toutVoir();
+    const k = vue.k * dpr;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#cfdabd"; ctx.fillRect(0, 0, toile.width, toile.height);
+    ctx.setTransform(k, 0, 0, k, (LW / 2 - vue.x * vue.k) * dpr, (LH / 2 - vue.y * vue.k) * dpr);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, t.l, t.w); ctx.fillStyle = M.herbe(); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = 2 / vue.k; ctx.strokeRect(0, 0, t.l, t.w);
+    const liste = tous(), etapes = liste.flatMap((o) => (type(o) === "serre" ? [[2, o, "serre"], [4.5, o, "vitres"]] : [[T(o).rang, o, type(o)]])).sort((a, b) => a[0] - b[0]);
+    const sel = choisi && trouver(choisi);
+    for (const [, o, q] of etapes) { if (o === attente) ctx.globalAlpha = 0.62; else if (q === "arbre" && sel && sel !== o && distanceOuverte(o, sel)) ctx.globalAlpha = 0.5; peindre(ctx, o, q); ctx.globalAlpha = 1; }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Noms, quand il y a la place
+    ctx.font = '600 11.5px "Outfit", system-ui, sans-serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+    for (const o of liste) {
+      if (o === sel || !(o.nom || o.type === "autre")) continue;
+      const n = o.nom || T(o).nom, c = cadre(o); if ((c.x2 - c.x1) * vue.k < ctx.measureText(n).width + 4) continue;
+      const pl = type(o) === "planche", [x, y] = ecran(o.x, pl ? c.y2 : o.y), yy = pl ? y + 9 : y;
+      if (pl && liste.some((q) => { if (q === o || type(q) !== "planche") return false; const b = cadre(q); return b.x1 < c.x2 && b.x2 > c.x1 && b.y1 >= c.y2 - 1 && (b.y1 - c.y2) * vue.k < 15; })) continue; // pas la place
+      ctx.strokeStyle = "rgba(30,50,20,.75)"; ctx.lineWidth = 3; ctx.strokeText(n, x, yy); ctx.fillStyle = "#fff"; ctx.fillText(n, x, yy);
+    }
+    for (const [a, b] of guides) trait(a, b, "#ffd84d", 1.5);
+    if (sel) {
+      for (const [d, a, b] of cotes(sel)) { trait(a, b, "rgba(255,255,255,.95)", 2); if (d * vue.k > 34) { const [x, y] = ecran((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pastille(mt(d), x, y); } }
+      const P = coins(sel).map((p) => ecran(...p));
+      for (const [c, e] of [["rgba(20,40,20,.55)", 5], ["#fff", 2.5]]) { ctx.strokeStyle = c; ctx.lineWidth = e; ctx.beginPath(); if (T(sel).rond) ctx.arc(...ecran(sel.x, sel.y), (long(sel) / 2) * vue.k, 0, 7); else { P.forEach((p) => ctx.lineTo(...p)); ctx.closePath(); } if (sel === attente) ctx.setLineDash([9, 6]); ctx.stroke(); ctx.setLineDash([]); }
+      const [hx, hy] = poignee(sel); ctx.fillStyle = "#fff"; ctx.strokeStyle = "#1f4d2b"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(hx, hy, 9, 0, 7); ctx.fill(); ctx.stroke();
+      const yh = Math.min(...P.map((p) => p[1])), [xc, yc] = ecran(sel.x, sel.y); pastille(mesures(sel), xc, yh - 16 > 60 ? yh - 16 : yc, "#1f4d2b", "#fff");
+    }
+    for (const [, , d, a, b] of passages()) { trait(a, b, "#d9472b", 3); if (vue.k > 0.18) { const [x, y] = ecran((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pastille(mt(d), x, y, "#d9472b", "#fff"); } }
+    echelle();
+  }
+  const distanceOuverte = (arbre, o) => { const c = cadre(o); return Math.hypot(Math.max(c.x1 - arbre.x, 0, arbre.x - c.x2), Math.max(c.y1 - arbre.y, 0, arbre.y - c.y2)) < arbre.l / 2; };
+  const poignee = (o) => (T(o).rond ? ecran(o.x + long(o) * 0.354, o.y + long(o) * 0.354) : ecran(...versMonde(o, long(o) / 2, larg(o) / 2)));
+  function echelle() {
+    const pas = [50, 100, 200, 500, 1000, 2000, 5000].find((p) => p * vue.k >= 36) || 5000, w = pas * vue.k, v = visible(), y = LH - v.bas - 6, x = v.gauche + 12;
+    for (const [c, e] of [["rgba(25,45,20,.7)", 5], ["#fff", 2.5]]) { ctx.strokeStyle = c; ctx.lineWidth = e; ctx.beginPath(); ctx.moveTo(x, y - 6); ctx.lineTo(x, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y - 6); ctx.stroke(); }
+    ctx.font = '600 12px "Outfit", system-ui, sans-serif'; ctx.textAlign = "center"; ctx.strokeStyle = "rgba(25,45,20,.7)"; ctx.lineWidth = 3; ctx.strokeText(mt(pas), x + w / 2, y - 10); ctx.fillStyle = "#fff"; ctx.fillText(mt(pas), x + w / 2, y - 10);
+  }
+
+  /* ---------- Gestes ---------- */
+  const doigts = new Map(); let geste = null, pince = null;
+  const pos = (e) => { const r = toile.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  // Le plus petit élément sous le doigt : une planche sous un arbre ou dans la serre reste accessible.
+  function sous(px, py) {
+    const [x, y] = monde(px, py), aire = (o) => long(o) * larg(o);
+    for (const marge of [0, 12 / vue.k]) { const l = tous().filter((o) => contient(o, x, y, marge)).sort((a, b) => aire(a) - aire(b)); if (l[0]) return l[0]; }
+    return null;
+  }
+  toile.addEventListener("pointerdown", (e) => {
+    if (!S().terrain || e.button > 0) return;
+    e.preventDefault(); toile.focus({ preventScroll: true }); try { toile.setPointerCapture(e.pointerId); } catch { /* pointeur déjà parti */ }
+    if (document.activeElement?.matches?.("input")) document.activeElement.blur();
+    doigts.set(e.pointerId, pos(e));
+    if (doigts.size === 2) { annulerGeste(); const [a, b] = [...doigts.values()]; pince = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; return; }
+    if (doigts.size > 2) return;
+    const [px, py] = pos(e), o = choisi && trouver(choisi), h = o && poignee(o), [x, y] = monde(px, py);
+    const mode = o && Math.hypot(h[0] - px, h[1] - py) < 20 ? "taille" : o && contient(o, x, y, 10 / vue.k) ? "bouge" : "vue";
+    geste = { mode, px, py, bouge: false, vx: vue.x, vy: vue.y, o, x0: o?.x, y0: o?.y, l0: o && long(o), w0: o && larg(o) };
+  });
+  toile.addEventListener("pointermove", (e) => {
+    if (!doigts.has(e.pointerId)) return;
+    doigts.set(e.pointerId, pos(e));
+    if (pince && doigts.size >= 2) {
+      const [a, b] = [...doigts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      vue.x -= (c[0] - pince.c[0]) / vue.k; vue.y -= (c[1] - pince.c[1]) / vue.k; zoomer(d / pince.d, ...c); pince = { d, c }; return;
+    }
+    const g = geste; if (!g) return;
+    const [px, py] = pos(e), dx = px - g.px, dy = py - g.py;
+    if (!g.bouge) { if (Math.hypot(dx, dy) < 6) return; g.bouge = true; if (g.mode !== "vue") changer(g.o); }
+    if (g.mode === "vue") { vue.x = g.vx - dx / vue.k; vue.y = g.vy - dy / vue.k; borner(); }
+    if (g.mode === "bouge") { g.o.x = g.x0 + dx / vue.k; g.o.y = g.y0 + dy / vue.k; aimanter(g.o); }
+    if (g.mode === "taille") etirer(g, dx / vue.k, dy / vue.k);
+    dessinerBientot();
+  });
+  function lacher(e, annule) {
+    if (!doigts.delete(e.pointerId)) return;
+    if (pince) { if (doigts.size < 2) pince = null; geste = null; return; }
+    const g = geste; geste = null; guides = [];
+    if (!g) return;
+    if (!g.bouge) { 
+      if (annule) return;
+      if (attente) { [attente.x, attente.y] = monde(g.px, g.py); aimanter(attente); guides = []; fini(attente); } // toucher ailleurs : l'aperçu y va
+      else choisir(sous(g.px, g.py));
+      return;
+    }
+    if (g.mode !== "vue") fini(g.o); else dessinerBientot();
+  }
+  toile.addEventListener("pointerup", (e) => lacher(e));
+  toile.addEventListener("pointercancel", (e) => lacher(e, true));
+  // Un deuxième doigt arrive : on voulait zoomer, l'élément revient où il était.
+  function annulerGeste() {
+    const g = geste; geste = null; guides = [];
+    if (g?.bouge && g.mode !== "vue") { g.o.x = g.x0; g.o.y = g.y0; donnerTaille(g.o, g.l0, g.w0); if (g.o !== attente) app.finMemo(); }
+  }
+  toile.addEventListener("wheel", (e) => { if (!S().terrain) return; e.preventDefault(); zoomer(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016)), ...pos(e)); }, { passive: false });
+  toile.addEventListener("keydown", (e) => {
+    const o = choisi && trouver(choisi); if (!o) return;
+    const d = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
+    if (d) { e.preventDefault(); changer(o); o.x += d[0]; o.y += d[1]; dansTerrain(o); fini(o); }
+    if (e.key === "Enter" && attente) poser();
+    if (e.key === "Escape") choisir(null);
+    if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); if (o === attente) choisir(null); else supprimer(o); }
+  });
+  const dansTerrain = (o) => { const t = S().terrain; o.x = Math.max(0, Math.min(t.l, Math.round(o.x * 2) / 2)); o.y = Math.max(0, Math.min(t.w, Math.round(o.y * 2) / 2)); };
+  // Les bords s'alignent sur ceux des voisins et du terrain ; sinon, pas de 10 cm.
+  function aimanter(o) {
+    guides = []; const t = S().terrain;
+    if ((o.rot || 0) % 90 === 0) {
+      const c = cadre(o), seuil = Math.min(15, 7 / vue.k), A = [{ x1: 0, x2: t.l, y1: 0, y2: t.w }, ...tous().filter((x) => x !== o && !T(x).rond && (x.rot || 0) % 90 === 0).map(cadre)];
+      for (const [a, b, u, v] of [["x1", "x2", "y1", "y2"], ["y1", "y2", "x1", "x2"]]) {
+        let m = null;
+        for (const q of A) for (const i of [a, b]) for (const j of [a, b]) { const d = q[j] - c[i]; if (Math.abs(d) < seuil && (!m || Math.abs(d) < Math.abs(m.d))) m = { d, pos: q[j], q }; }
+        const axe = a[0];
+        if (m) { o[axe] += m.d; const p1 = Math.min(m.q[u], c[u]), p2 = Math.max(m.q[v], c[v]); guides.push(axe === "x" ? [[m.pos, p1], [m.pos, p2]] : [[p1, m.pos], [p2, m.pos]]); }
+        else { const b1 = c[a]; o[axe] += Math.round(b1 / 10) * 10 - b1; }
+      }
+    } else { o.x = Math.round(o.x / 10) * 10; o.y = Math.round(o.y / 10) * 10; }
+    dansTerrain(o);
+  }
+  function donnerTaille(o, l, w) {
+    if (o.cols) { o.cols = Math.max(1, Math.min(120, Math.round(l / 25))); o.rows = Math.max(1, Math.min(40, Math.round(w / 25))); return; }
+    const R = (v, min) => Math.max(min, Math.min(10000, Math.round(v)));
+    o.l = R(l, 10); o.w = T(o).rond ? o.l : R(w, 5);
+  }
+  function etirer(g, dx, dy) {
+    const o = g.o, a = -rad(o), lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a), r = (v) => Math.max(10, Math.round(v / 10) * 10);
+    if (T(o).rond) { donnerTaille(o, r(g.l0 + (dx + dy) * 1.41), 0); return; }
+    donnerTaille(o, o.cols ? g.l0 + lx : r(g.l0 + lx), o.cols ? g.w0 + ly : o.type === "cloture" ? g.w0 : r(g.w0 + ly));
+    // le coin opposé ne bouge pas
+    const c = Math.cos(-a), s = Math.sin(-a), ex = (long(o) - g.l0) / 2, ey = (larg(o) - g.w0) / 2; o.x = g.x0 + ex * c - ey * s; o.y = g.y0 + ex * s + ey * c; dansTerrain(o);
+  }
+
+  /* ---------- Panneau du bas ---------- */
+  function vignette(t, aspect) {
+    return memoire("v" + t + aspect, () => {
+      const [c, g] = feuille(120), D = TYPES_JARDIN[t], o = { id: "v", type: t, x: 0, y: 0, rot: 0, l: D.l, w: D.w, aspect: aspect || D.aspects?.[0] };
+      if (["allee", "haie", "cloture"].includes(t)) { o.l = 200; o.w = t === "cloture" ? 12 : 90; }
+      if (t === "serre") { o.l = 260; o.w = 190; }
+      if (t === "terrasse") { o.l = 220; o.w = 180; }
+      if (t === "planche") { o.cols = 8; o.rows = 5; o.cases = {}; for (let r = 0; r < 4; r++) for (let k = 0; k < 8; k++) o.cases[r + "," + k] = "laitue"; }
+      const e = 104 / Math.max(long(o), larg(o)) * 0.92; g.translate(58, 57); g.scale(e, e); peindre(g, o, t); if (t === "serre") peindre(g, o, "vitres");
+      return c.toDataURL();
+    });
+  }
+  const esc = app.esc;
+  function rendrePanneau() {
+    const o = choisi && trouver(choisi); if (choisi && !o) choisi = null;
+    panneau.classList.toggle("apercu", !!attente);
+    const cle = o ? (o === attente ? "a" : "o") + o.id + JSON.stringify([long(o), larg(o), o.rot, o.aspect, o.nom, o.abri]) : "liste";
+    if (panneau.dataset.cle === cle) return;
+    panneau.dataset.cle = cle; panneau.classList.toggle("ouvert", !!o);
+    if (!o) {
+      panneau.innerHTML = `<p class="mot">Touchez un élément pour le régler, ou choisissez-en un à ajouter.</p><div class="ajouts">${Object.entries(TYPES_JARDIN).map(([t, D]) => `<button type="button" data-ajout="${t}"><img src="${vignette(t)}" alt=""><span>${D.nom}</span></button>`).join("")}</div>`;
+      return;
+    }
+    const t = type(o), v = (n) => +(n / 100).toFixed(2), pas = o.cols ? 0.25 : 0.1;
+    const champ = (q, n, txt) => `<label><span>${txt}</span><input type="number" inputmode="decimal" data-champ="${q}" min="0.05" max="100" step="any" value="${v(n)}" aria-label="${txt} en mètres"></label>`;
+    panneau.innerHTML = `${o === attente ? '<p class="mot"><b>Aperçu :</b> glissez-le à sa place, puis « Poser ici ».</p>' : ""}
+      <div class="ligne-nom"><input class="nom" data-champ="nom" value="${esc(o.nom || "")}" placeholder="${T(o).nom}" maxlength="40" aria-label="Nom"><button type="button" class="fermer" data-act="fermer" aria-label="Fermer">✕</button></div>
+      <div class="mesures">${T(o).rond ? champ("l", long(o), t === "arbre" ? "Largeur" : "Diamètre") : champ("l", long(o), "Longueur") + champ("w", larg(o), t === "cloture" ? "Épaisseur" : "Largeur")}<em>m</em>
+        ${T(o).rond ? "" : `<button type="button" data-act="tourne15" aria-label="Tourner un peu">↻ 15°</button><button type="button" data-act="tourne90" aria-label="Tourner d'un quart de tour">↻ 90°</button>`}</div>
+      ${T(o).aspects ? `<div class="aspects">${T(o).aspects.map((a) => `<button type="button" data-aspect="${a}" class="${a === o.aspect ? "sel" : ""}" aria-pressed="${a === o.aspect}"><img src="${vignette(t, a)}" alt="">${ASPECTS_JARDIN[a]}</button>`).join("")}</div>` : ""}
+      <div class="actes">${o === attente ? '<button type="button" class="btn" data-act="fermer">Annuler</button><button type="button" class="btn plein" data-act="poser">Poser ici</button></div>' : `${t === "planche" ? '<button type="button" class="btn plein" data-act="planter">Planter</button>' : ""}<button type="button" class="btn" data-act="copier">Copier</button><button type="button" class="btn danger" data-act="supprimer">Supprimer</button></div>`}`;
+  }
+  function choisir(o) { if (attente && o !== attente) { attente = null; app.majAnnuler(); avis(); } choisi = o ? o.id : null; rendrePanneau(); if (o) montrer(o); dessinerBientot(); }
+  async function supprimer(o) {
+    if (o.cols && Object.keys(o.cases).length && !(await app.demander(`Supprimer « ${o.nom} » et ses légumes ?`))) return;
+    app.memo(); const s = S(); s.planches = s.planches.filter((x) => x.id !== o.id); s.objets = s.objets.filter((x) => x.id !== o.id); choisi = null; majSerres(); app.rendre();
+  }
+  function poser() {
+    const o = attente; if (!o) return;
+    attente = null; app.memo(); const s = S(); if (o.cols) s.planches.push(o); else (s.objets ||= []).push(o);
+    majSerres(); app.rendre(); choisir(null); app.info(`Ajouté : ${(o.nom || T(o).nom)} ✔`);
+  }
+  function essayer(o) { attente = o; app.majAnnuler(); choisir(o); avis(); const c = cadre(o), v = visible(); if ((c.y2 - c.y1) * vue.k > LH - v.haut - v.bas) toutVoir(); } // trop grand pour la vue : on recule
+  function auCentre(o) {
+    const v = visible(), t = S().terrain, [x, y] = monde((LW + v.gauche) / 2, (v.haut + LH - v.bas) / 2);
+    o.x = Math.max(0, Math.min(t.l, x)); o.y = Math.max(0, Math.min(t.w, y));
+    aimanter(o); guides = [];
+  }
+  panneau.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const s = S();
+    if (b.dataset.ajout) {
+      const t = b.dataset.ajout, D = TYPES_JARDIN[t]; if ((s.objets || []).length >= 200) return app.info("200 éléments au maximum.");
+      let o;
+      if (t === "planche") { o = app.nouvellePlanche(); placer(o); }
+      else { o = { id: app.uid(), type: t, rot: 0, l: Math.min(D.l, s.terrain.l), w: Math.min(D.w, s.terrain.w), aspect: D.aspects?.[0] }; if (D.rond) o.w = o.l; auCentre(o); }
+      essayer(o); return;
+    }
+    const o = choisi && trouver(choisi); if (!o) return;
+    if (b.dataset.aspect) { changer(o); o.aspect = b.dataset.aspect; fini(o); return; }
+    const a = b.dataset.act;
+    if (a === "fermer") choisir(null);
+    if (a === "poser") poser();
+    if (a === "planter") app.planter(o);
+    if (a === "supprimer") supprimer(o);
+    if (a === "tourne15" || a === "tourne90") { changer(o); o.rot = ((o.rot || 0) + (a === "tourne90" ? 90 : 15)) % 360; fini(o); }
+    if (a === "copier") {
+      const n = JSON.parse(JSON.stringify(o)); n.id = app.uid(); if (o.cols) n.nom = "Planche " + (s.planches.length + 1);
+      if (o.cols) { delete n.abri; placer(n); } else { n.x += 60; n.y += 60; dansTerrain(n); }
+      essayer(n);
+    }
+  });
+  panneau.addEventListener("change", (e) => {
+    const o = choisi && trouver(choisi), q = e.target.dataset.champ; if (!o || !q) return;
+    changer(o);
+    if (q === "nom") o.nom = e.target.value.trim() || (o.cols ? "Planche" : undefined);
+    else {
+      const cm = parseFloat(String(e.target.value).replace(",", ".")) * 100;
+      if (cm > 0) donnerTaille(o, q === "l" ? cm : long(o), q === "w" ? cm : larg(o));
+    }
+    panneau.dataset.cle = ""; fini(o);
+  });
+  panneau.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("input")) e.target.blur(); });
+  $("#zoomPlus").onclick = () => zoomer(1.5); $("#zoomMoins").onclick = () => zoomer(1 / 1.5); $("#zoomTout").onclick = toutVoir;
+
+  /* ---------- Taille du terrain ---------- */
+  function ouvrirTerrain() { const t = S().terrain; $("#terL").value = t ? t.l / 100 : ""; $("#terW").value = t ? t.w / 100 : ""; $("#terTitre").textContent = t ? "Mon terrain" : "Quelle taille fait votre terrain ?"; $("#terOk").textContent = t ? "Valider" : "Créer mon jardin"; }
+  $("#btnTerrain").onclick = () => { ouvrirTerrain(); app.ouvrirDlg("#terrainDlg"); };
+  $("#terCreer").onclick = () => $("#btnTerrain").onclick();
+  $("#terrainForm").addEventListener("submit", (e) => {
+    e.preventDefault(); const L = parseFloat($("#terL").value.replace(",", ".")), W = parseFloat($("#terW").value.replace(",", "."));
+    if (!(L >= 2 && L <= 100 && W >= 2 && W <= 100)) { $("#terErreur").hidden = false; return; }
+    $("#terErreur").hidden = true; app.memo(); const s = S(); s.terrain = { l: Math.round(L * 100), w: Math.round(W * 100) }; s.objets ||= [];
+    for (const o of tous()) dansTerrain(o);
+    $("#terrainDlg").close(); vue = null; app.versJardin();
+  });
+  $("#terFermer").onclick = () => $("#terrainDlg").close();
+
+  function avis() {
+    const P = passages(); $("#avisJardin").hidden = !P.length;
+    if (P.length) $("#avisJardin").textContent = P.length === 1 ? `Passage de ${mt(P[0][2])} entre ${P[0][0].nom} et ${P[0][1].nom} : trop étroit pour circuler` : `${P.length} passages de moins de ${PASSAGE_MIN} cm : trop étroits pour circuler`;
+  }
+  function rendre() {
+    const t = S().terrain; $("#terrainVide").hidden = !!t;
+    if (!t) { choisi = attente = null; vue = null; return; }
+    preparer();
+    if (document.body.dataset.vue !== "plan" || document.body.dataset.plan !== "jardin") return;
+    rendrePanneau();
+    avis();
+    // La carte occupe tout ce qui reste de l'écran. Clavier ouvert : on n'y touche pas.
+    if (!panneau.contains(document.activeElement) || !document.activeElement.matches("input")) boite.style.height = Math.max(330, innerHeight - boite.getBoundingClientRect().top - scrollY - (innerWidth > 820 ? 24 : 0)) + "px";
+    const l = LW; mesurer(); if (l !== LW) vue = null; // écran tourné : on recadre
+    dessinerBientot();
+  }
+  document.fonts?.ready.then(dessinerBientot);
+  return { rendre, preparer, toutVoir, demanderTaille: () => $("#btnTerrain").onclick(), enAttente: () => !!attente, abandonner: () => { if (!attente) return false; choisir(null); return true; }, essais: { choisir, ecran, tous, passages, vue: () => vue, choisi: () => choisi, dessiner, placer } };
+}

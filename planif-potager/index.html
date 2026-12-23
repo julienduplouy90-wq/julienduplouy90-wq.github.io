@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/pousse-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=26">
+  <link rel="stylesheet" href="style.css?v=27">
 </head>
 <body>
   <header class="top">
@@ -53,16 +53,27 @@
     </section>
 
     <section class="vue active" id="v-plan">
+      <div class="carte-jardin" id="carte">
+        <canvas id="toile" tabindex="0" role="img" aria-label="Plan du jardin vu du dessus, à l'échelle"></canvas>
+        <button type="button" class="outil" id="btnTerrain">Terrain</button>
+        <div class="zooms"><button type="button" class="outil" id="zoomMoins" aria-label="Voir plus large">−</button><button type="button" class="outil" id="zoomPlus" aria-label="Voir de plus près">＋</button><button type="button" class="outil" id="zoomTout" aria-label="Voir tout le jardin">⤢</button></div>
+        <p class="avis-jardin" id="avisJardin" hidden></p>
+        <div class="panneau" id="panneau"></div>
+      </div>
       <aside class="palette">
         <input type="search" class="cherche" id="cherche" placeholder="Chercher un légume…" aria-label="Chercher un légume" autocomplete="off" enterkeyhint="done">
+        <div class="barre" id="barre" role="status" hidden></div>
         <div class="pastilles" id="pastilles"></div>
         <div class="fiche" id="fiche"></div>
       </aside>
       <div class="terrain">
+        <button type="button" class="btn" id="retour" hidden>‹ Mon jardin</button>
+        <div class="invite" id="terrainVide" hidden><p><b>Dessinez votre vrai jardin</b><br>Maison, allées, arbres et planches, tout à l'échelle.</p><button type="button" class="btn plein" id="terCreer">Commencer</button></div>
         <div class="aide" id="aide" hidden>
           <ol>
             <li><b>Choisissez un légume</b> dans la liste<span class="sur-mobile"> en bas de l'écran</span>.</li>
-            <li><b>Touchez une case</b> pour le planter, ou glissez de côté pour en remplir plusieurs. Chaque légume prend sa vraie place : 75 × 50 cm pour une tomate, 1 m² pour une courgette. La gomme les enlève.</li>
+            <li><b>Touchez une case</b> pour voir l'aperçu, ou glissez de côté pour en remplir plusieurs. Chaque légume prend sa vraie place. Rien n'est ajouté avant <b>« Planter »</b>.</li>
+            <li><b>Touchez un plant déjà en place</b> pour le sélectionner : lire sa fiche ou l'enlever.</li>
             <li><b>Regardez les bordures :</b> <span class="pt vert"></span>bons voisins du légume choisi, <span class="pt rouge"></span>mauvais voisins. Un point rouge signale deux légumes qui se gênent.</li>
           </ol>
           <button class="btn plein" id="btnAide">Compris</button>
@@ -181,6 +192,19 @@
     </form>
   </dialog>
 
+  <dialog id="terrainDlg">
+    <form class="dlg" id="terrainForm" novalidate>
+      <h2 id="terTitre">Mon terrain</h2>
+      <p>À peu près suffit : vous pourrez changer plus tard.</p>
+      <div class="lieu">
+        <label>Longueur (m)<input id="terL" inputmode="decimal" autocomplete="off" placeholder="ex. 20"></label>
+        <label>Largeur (m)<input id="terW" inputmode="decimal" autocomplete="off" placeholder="ex. 12"></label>
+      </div>
+      <p class="erreur" id="terErreur" role="alert" hidden>Indiquez deux nombres entre 2 et 100 mètres.</p>
+      <div class="actions fin"><button type="button" class="btn" id="terFermer">Plus tard</button><button class="btn plein" id="terOk">Valider</button></div>
+    </form>
+  </dialog>
+
   <dialog id="confirm">
     <form method="dialog" class="dlg">
       <p id="confirmTxt"></p>
@@ -194,8 +218,9 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=26"></script>
-  <script src="credits.js?v=26"></script>
-  <script src="app.js?v=26"></script>
+  <script src="data.js?v=27"></script>
+  <script src="credits.js?v=27"></script>
+  <script src="jardin.js?v=27"></script>
+  <script src="app.js?v=27"></script>
 </body>
 </html>

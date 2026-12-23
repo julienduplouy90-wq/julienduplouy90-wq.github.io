@@ -1,4 +1,4 @@
-# Jardin à l'échelle — conception (2026-12-23, à valider)
+# Jardin à l'échelle — conception (validée le 2026-12-23)
 
 ## Pourquoi
 Demande de l'utilisateur : « pouvoir construire véritablement son potager et pas juste les planches », puis « tout paramétrer,
@@ -53,3 +53,8 @@ Terrain non rectangulaire, dénivelé, ombre selon le soleil, 3D, photo aérienn
 
 ## Réussi si
 L'utilisateur retrouve son jardin réel sur l'écran, avec des mesures exactes, et plante dedans sans rien perdre de son plan actuel.
+
+## Décisions prises pendant la construction
+- Demande de l'utilisateur : « que soit on sélectionne ce sur quoi on touche, soit on sélectionne un élément à rajouter », sans ajout immédiat. Toucher sélectionne seulement ; un ajout passe par un aperçu (« Poser ici » dans le jardin, « Planter » dans une planche). La gomme est remplacée par « Enlever » sur les plants sélectionnés ; un légume ne remplace plus un plant déjà en place.
+- Dessin sur canvas et non en SVG : plus fluide au zoom (moins de 30 ms par image avec 44 éléments dans WebKit).
+- Potager existant : les planches restent affichées comme avant, avec une invitation « Dessinez votre vrai jardin » ; rien n'est imposé.
