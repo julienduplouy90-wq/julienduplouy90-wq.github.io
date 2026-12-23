@@ -4,7 +4,7 @@
 const V = "35";
 const CACHE = "planif-potager-v" + V;
 importScripts("data.js?v=" + V);
-const FICHIERS = ["./", "style.css?v=" + V, "data.js?v=" + V, "varietes.js?v=" + V, "credits.js?v=" + V, "jardin.js?v=" + V, "app.js?v=" + V, "voix.js?v=" + V, "sol.js?v=" + V, "icon.svg", "manifest.webmanifest", "polices/outfit.woff2"];
+const FICHIERS = ["./", "style.css?v=" + V, "data.js?v=" + V, "varietes.js?v=" + V, "credits.js?v=" + V, "jardin.js?v=" + V, "app.js?v=" + V, "voix.js?v=" + V, "sol.js?v=" + V, "journal.js?v=" + V, "icon.svg", "manifest.webmanifest", "polices/outfit.woff2"];
 const PHOTOS = CULTURES.map((c) => `img/${c.id}.webp`);
 const neuf = (u) => new Request(u, { cache: "reload" });
 

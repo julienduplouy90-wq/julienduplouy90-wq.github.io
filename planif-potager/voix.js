@@ -184,6 +184,7 @@ function poidsA(M, i, fin = () => false) {
 }
 // Préparer le plan : enlever, vider, prévoir.
 const OTER = /^(supprim\w*|enlev\w*|enleve\w*|retir\w*|effac\w*|vir(e|es|er|ee|ees|ez|ons)|degag\w*|elimin\w*|ote[rsz]?|otee?s?|jete[rsz]?|jetee?s?|jette)$/, VIDER = /^(vide[rz]?|videe?s?|vidons|debarrass\w*|nettoy\w*)$/;
+const RASER = /^(arrach|abatt|demol|demont|detrui|deterr|ras(e|er|ee)$|coupe)/; // pour un élément du jardin : arbre, haie, cabanon…
 const REMPLACER = /^(remplac\w*|substitu\w*)$/, CHANGER = /^(chang\w*|echang\w*|troqu\w*|permut\w*)$/, PREVOIR = /^(prevo\w*|prevu\w*|planifi\w*|programm\w*|ajoute[rsz]?|ajoutons|rajoute[rsz]?|rajoutons|ajouterai|rajouterai)$/;
 const INTENTION = /\b(je (vais|dois|voudrais|veux|prefere\w*|souhait\w*)|on (va|veut|voudrait|doit)|nous (allons|voulons)|faut|demain|faudra|faudrait|j aimerais|je compte|je pense|reste a|(plante|seme|recolte|cueille|ramasse|repique|arrache|mett|install)(rai|rons|ra)|l annee prochaine|la saison prochaine|au printemps prochain|cette annee je mets)\b/;
 // Ce qu'on met dans le sol. Les mots qui ont un autre sens (terre, bois, herbe…) ne comptent que pour une lasagne.
@@ -208,7 +209,7 @@ function gesteA(M, i, quoi, q) {
   if (/^(replant|repiqu|transplant|plantations?$|install|enterre)/.test(m) || (aux && /^(mis(e|es)?|mets|mettre|placee?s?|placer|posee?s?|poser|piquee?s?|piquer|enfoncee?s?)$/.test(m))) return graine() || (M[i + 1] === "a" && /^germ/.test(M[i + 2] || "")) ? "sem" : "pla";
   return null;
 }
-/* → { actions: [{ quoi: rec|pla|sem|ote|prevu, id, tout? (vider), part?, grp / pour (« à la place de »), g?, n?, rangs?, planche?, serre?, plus?, d }], inconnus: [mots], autres: [gestes non suivis], creees: [nouvelles planches], refus? }
+/* → { actions: [{ quoi: rec|pla|sem|ote|prevu|supp (els : éléments entiers à supprimer), id, tout? (vider), part?, grp / pour (« à la place de »), g?, n?, rangs?, planche?, serre?, plus?, d }], inconnus: [mots], autres: [gestes non suivis], creees: [nouvelles planches], refus? }
    calc : le calcul en clair (« 3 × 50 g »), u : contenant
    planches : [{ id, nom }] */
 function comprendre(texte, planches = [], jour = new Date(), objets = []) {
@@ -231,6 +232,16 @@ function comprendre(texte, planches = [], jour = new Date(), objets = []) {
     if (/^(la|le)$/.test(M[i]) && (/^(dans|sur)$/.test(M[i - 1] || "") || (retire && M[i - 1] === "de"))) { const x = nombreA(M, i + 1), k = x && i + 1 + x.n; if (x && !GRAMMES[M[k]] && !legumeA(M, k) && !LIENS.has(M[k])) { const y = P.find((z) => z.n.length === 2 && z.n[0] === "planche" && z.n[1] === String(x.v)); if (y) return { planche: y.p.id, n: 1 + x.n }; } }
     if (M[i] === "serre" && M[i - 1] !== "la" && M[i - 1] !== "sous" && M[i - 1] !== "en") return null;
     return M[i] === "serre" ? { serre: true, n: 1 } : null;
+  };
+  // Un élément du jardin nommé à partir de i ; tous : pluriel (« les arbres »)
+  const REP = [...planches.map((p) => ({ id: p.id, noms: [p.nom] })), ...objets.filter((o) => !planches.some((p) => p.id === o.id))].map((o) => ({ id: o.id, noms: o.noms.map((x) => mots(x).map(valeur)).filter((x) => x.length) }));
+  const elementA = (i, tous, avant) => {
+    const dit = (n) => (avant ? n[0] === avant && n.slice(1).every((y, j) => M[i + j] !== undefined && valeur(M[i + j]) === y) && n.length > 1 : n.every((y, j) => M[i + j] !== undefined && valeur(M[i + j]) === y));
+    let n = 0, els = [];
+    for (const o of REP) for (const N of o.noms) if (dit(N)) { const l = N.length - (avant ? 1 : 0); if (l > n) { n = l; els = [o.id]; } else if (l === n && !els.includes(o.id)) els.push(o.id); }
+    if (legumeA(M, i) && legumeA(M, i).n >= n) return null;
+    if (n) return { n, els: tous || els.length < 2 ? els : els.map((x) => x + "?") };
+    const x = !avant && BACS.test(M[i] || "") && nombreA(M, i + 1); return x && !legumeA(M, i + 1 + x.n) ? { n: 1 + x.n, perdu: `${M[i]} ${x.v}` } : null;
   };
   // La quantité annonce-t-elle le légume suivant (« 2 kilos de tomates ») ou complète-t-elle le précédent (« tomates, 2 kilos ») ?
   const ensuite = (i) => { while (LIENS.has(M[i]) && !legumeA(M, i)) i++; return !!legumeA(M, i) || !!varSeuleA(M, i) || M[i - 1] === "de" || M[i - 1] === "d"; };
@@ -309,6 +320,17 @@ function comprendre(texte, planches = [], jour = new Date(), objets = []) {
         remplit = grp; quoi = "ote"; dVerbe = actions.length; i = k;
       } else { remplit = grp; for (const a of actions.slice(dVerbe)) if (grp && a.quoi !== "rec" && a.quoi !== "ote") { a.pour = grp; a.quoi ||= "prevu"; } if (quoi === "ote") { quoi = "prevu"; dVerbe = actions.length; } }
       continue;
+    }
+    if (OTER.test(m) || RASER.test(m)) { // « supprime la planche 4 », « j'ai supprimé la mare » : l'élément entier
+      let k = i + 1, pris = false;
+      for (;;) {
+        let a = k, tous = false; while (/^(la|le|les|l|mon|ma|mes|notre|nos|un|une|cette|ce|cet|tous|toutes|completement|entierement|vieux|vieille|grand|grande|petit|petite|moi)$/.test(M[a] || "")) { if (/^(les|mes|nos|tous|toutes)$/.test(M[a])) tous = true; a++; }
+        const E = elementA(a, tous) || (pris && nombreA(M, a) && !legumeA(M, a + nombreA(M, a).n) && !GRAMMES[M[a + nombreA(M, a).n]] ? elementA(a, false, "planche") : null);
+        if (!E) break;
+        if (E.perdu) inconnus.push(E.perdu); else actions.push({ quoi: "supp", els: E.els, d: date });
+        pris = true; k = a + E.n; if (/^(et|puis|ainsi|que)$/.test(M[k] || "")) k++; else break;
+      }
+      if (pris) { quoi = "ote"; grp++; remplit = 0; dVerbe = dLieu = actions.length; q = null; if (M[k - 1] === "et") k--; i = k; continue; }
     }
     if (OTER.test(m) || (/^arrach/.test(m) && (intention || remplace) && !dit) || (m === "plus" && /^(veux|veut|voulons|voudrais)$/.test(M[i - 1]) && /^(de|d|aucune?)$/.test(M[i + 1] || ""))) {
       const vise = M.slice(i + 1, i + 5), autre = vise.some((x) => /^(gourmands?|feuilles?|herbes?|limaces?|escargots?|pucerons?|doryphores?|chenilles?|bache|voile|filet|fleurs?|rejets?|stolons?|cailloux|terre|paillage)$/.test(x));
@@ -460,9 +482,9 @@ const toutes = () => [...etat().planches, ...neuves.map((x) => x.p)];
 const carreaux = (cm, max) => Math.max(1, Math.min(max, Math.round(cm / 25)));
 const metres = (c) => String(c / 4).replace(".", ",");
 let dits = [], ditTexte = null, ditInconnus = [], ditAutres = [], ditRefus = "";
-const VERBES = { rec: "Récolté", pla: "Planté", sem: "Semé" }, TITRES = { ...VERBES, ote: "À enlever", prevu: "À prévoir", apport: "Apporté", sol: "Sol", expo: "Exposition" };
+const VERBES = { rec: "Récolté", pla: "Planté", sem: "Semé" }, TITRES = { ...VERBES, ote: "À enlever", prevu: "À prévoir", apport: "Apporté", sol: "Sol", expo: "Exposition", supp: "À supprimer" };
 const auSol = (a) => a.quoi === "apport" || a.quoi === "sol" || a.quoi === "expo";
-const surPlan = (a) => a.quoi === "ote" || a.quoi === "prevu"; // prépare le plan : ni date, ni « fait »
+const surPlan = (a) => a.quoi === "ote" || a.quoi === "prevu" || a.quoi === "supp"; // prépare le plan : ni date, ni « fait »
 const source = (a) => a.pour && dits.find((x) => x.grp === a.pour); // ce qui est remplacé par a
 // Les planches où se trouve ce qu'il faut enlever, et ce qu'on y enlève : les plants entiers, les derniers d'abord.
 const ouOter = (a) => (a.tout ? etat().planches.filter((p) => casesValides(p).length) : auPlanVoix(a.id).filter((p) => etat().planches.includes(p)));
@@ -491,6 +513,7 @@ function lireVoix() {
   for (const rond of [true, false]) neuves.filter((x) => !!x.p.rond === rond).forEach((x, i) => { x.p.nom = x.p.nom.replace(/\d+$/, (n) => +n + i); });
   dits = R.actions.map((a) => {
     if (a.planche?.[0] === "@") a.planche = neuves[+a.planche.slice(1)].p.id;
+    if (a.quoi === "supp") return { ...a, k: uid(), flou: a.els.length > 1 && a.els[0].endsWith("?"), els: a.els.map((x) => x.replace("?", "")) };
     if (auSol(a)) return { ...a, k: uid(), ou: a.planche || ouverte() || "" };
     if (a.v) { a.id = avecVariete(a.id, a.v); connue(a.id); }
     a.dit = a.n;
@@ -519,7 +542,7 @@ function simulerVoix() {
       a.libre[id] = new Set(o.cles); a.ote = { cles: (a.ote?.cles || 0) + o.cles.length, plants: (a.ote?.plants || 0) + o.plants, total: (a.ote?.total || 0) + (o.total || 0) };
     }
   }
-  for (const a of dits) if (a.quoi === "ote" || auSol(a)) continue; else if (a.ou === "place") { // là où quelque chose vient d'être enlevé ; sans nombre dit : toute la place libérée
+  for (const a of dits) if (a.quoi === "ote" || a.quoi === "supp" || auSol(a)) continue; else if (a.ou === "place") { // là où quelque chose vient d'être enlevé ; sans nombre dit : toute la place libérée
     const x = source(a), freres = dits.filter((y) => y.pour === a.pour && y.ou === "place" && !y.n && !y.rangs); let reste = a.n || Infinity; a.place = { mis: 0, plants: 0, voulu: a.n || 0, neuves: {} };
     for (const [id, cles] of Object.entries(x?.libre || {})) {
       let dans = cles; if (freres.length > 1 && !a.n) { const l = [...cles].sort((p, q) => p.split(",")[1] - q.split(",")[1] || p.split(",")[0] - q.split(",")[0]), i = freres.indexOf(a), t = Math.ceil(l.length / freres.length); dans = new Set(l.slice(i * t, (i + 1) * t)); } // deux remplaçants : moitié-moitié
@@ -533,7 +556,8 @@ function simulerVoix() {
   } else a.place = null;
   return etats;
 }
-const pretVoix = (a) => (!a.quoi ? false : auSol(a) ? !!a.ou : a.quoi === "ote" ? !!a.ote?.cles : a.quoi === "rec" ? a.g > 0 : a.ou === "deja" || (a.place && a.place.mis > 0));
+const elDe = (id) => reperes().find((o) => o.id === id) || etat().planches.find((p) => p.id === id);
+const pretVoix = (a) => (!a.quoi ? false : a.quoi === "supp" ? !a.flou : auSol(a) ? !!a.ou : a.quoi === "ote" ? !!a.ote?.cles : a.quoi === "rec" ? a.g > 0 : a.ou === "deja" || (a.place && a.place.mis > 0));
 function rendreVoix() {
   simulerVoix();
   $("#ditListe").innerHTML = neuves.map((x) => {
@@ -543,10 +567,14 @@ function rendreVoix() {
       ${etat().terrain ? `<label class="dit-champ"><span class="ou">Où ?</span><select data-t="pres" aria-label="Où ?"><option value="">Au milieu</option>${reperes().map((o) => `<option value="${o.id}" ${o.id === x.pres ? "selected" : ""}>Près de : ${esc(o.nom)}</option>`).join("")}</select></label>` : ""}
       ${x.perdu ? `<p class="alerte">« ${esc(x.perdu)} » n'est pas sur votre plan.</p>` : ""}<p class="note">${dit(x.l, p.cols) || dit(x.w, p.rows) ? "Arrondi : le plan avance par carrés de 25 cm. " : ""}${etat().terrain ? "Vous pourrez la glisser avec le doigt." : ""}</p></div>`;
   }).join("") + dits.map((a) => {
-    const c = a.tout ? { nom: "Tout" } : a.quoi === "apport" ? { nom: MATIERES[a.m][0] } : a.quoi === "sol" ? { nom: "Lasagne" } : a.quoi === "expo" ? { nom: EXPOS[a.x] } : CULTURE[a.id], tete = `<div class="dit-tete">${a.tout || auSol(a) ? "" : `<span class="mini">${ico(c)}</span>`}<b>${esc(c.court || c.nom.split(" (")[0])}${c.variete ? `<small>${esc(c.variete)}</small>` : ""}</b><span class="dit-quoi">${a.quoi ? TITRES[a.quoi] : ""}${a.quoi && !surPlan(a) && a.quoi !== "sol" && a.quoi !== "expo" ? (a.d === isoJour() ? "<i> aujourd'hui</i>" : " le " + jourTxt(a.d)) : ""}</span><button type="button" class="suppr-r" data-non="1" aria-label="Retirer ${esc(c.nom)}">✕</button></div>`;
+    const c = a.quoi === "supp" ? { nom: a.flou || a.els.length > 1 ? `${elDe(a.els[0]).nom} × ${a.els.length}` : elDe(a.els[0]).nom } : a.tout ? { nom: "Tout" } : a.quoi === "apport" ? { nom: MATIERES[a.m][0] } : a.quoi === "sol" ? { nom: "Lasagne" } : a.quoi === "expo" ? { nom: EXPOS[a.x] } : CULTURE[a.id], tete = `<div class="dit-tete">${a.tout || a.quoi === "supp" || auSol(a) ? "" : `<span class="mini">${ico(c)}</span>`}<b>${esc(c.court || c.nom.split(" (")[0])}${c.variete ? `<small>${esc(c.variete)}</small>` : ""}</b><span class="dit-quoi">${a.quoi ? TITRES[a.quoi] : ""}${a.quoi && !surPlan(a) && a.quoi !== "sol" && a.quoi !== "expo" ? (a.d === isoJour() ? "<i> aujourd'hui</i>" : " le " + jourTxt(a.d)) : ""}</span><button type="button" class="suppr-r" data-non="1" aria-label="Retirer ${esc(c.nom)}">✕</button></div>`;
     let corps;
     if (!a.quoi) corps = `<p>Qu'avez-vous fait ?</p><div class="actions">${Object.entries(VERBES).map(([k, t]) => `<button type="button" class="btn" data-quoi="${k}">${t}</button>`).join("")}</div>`;
     else if (a.quoi === "rec") corps = `<label class="dit-champ"><span>${a.g ? "Poids" : a.n ? `${a.n} ${(a.u || "pièce") + (a.n > 1 ? (/eau$/.test(a.u || "") ? "x" : "s") : "")}, poids` : "Quel poids ?"}</span><input type="number" inputmode="decimal" min="0" step="any" data-v="g" value="${a.g ? a.g / a.unite : ""}" placeholder="0" aria-label="Poids en ${a.unite === 1 ? "grammes" : "kilos"}"><em>${a.unite === 1 ? "g" : "kg"}</em></label>${a.calc ? `<p class="note calc">${a.calc} = ${qTxt(a)}</p>` : a.est && a.g ? `<p class="note calc">Estimé, ${a.est} environ. Corrigez si vous avez pesé.</p>` : ""}`;
+    else if (a.quoi === "supp") {
+      const dedans = [...new Set(etat().planches.filter((p) => a.els.includes(p.id)).flatMap((p) => casesValides(p).map(([, id]) => nomBas(CULTURE[id]))))];
+      corps = a.flou ? `<p class="alerte">Vous en avez ${a.els.length} : touchez celui à enlever sur le plan, puis « Supprimer ».</p>` : `<p class="note">${dedans.length ? `Avec ce qui est dedans : ${dedans.slice(0, 5).join(", ")}${dedans.length > 5 ? "…" : ""}.` : a.els.length > 1 ? "Tous seront retirés du plan." : "Sera retiré du plan."}</p>`;
+    }
     else if (auSol(a)) corps = `<label class="dit-champ"><span class="ou">Où ?</span><select data-v="ou" aria-label="Où ?">${a.ou ? "" : '<option value="" selected>Choisir une planche</option>'}${toutes().map((p) => `<option value="${p.id}" ${p.id === a.ou ? "selected" : ""}>${esc(p.nom)}</option>`).join("")}</select></label>` +
       (a.quoi === "expo" ? "" : a.quoi === "apport" ? (a.q ? `<p class="note">${esc(a.q)}</p>` : "") : `<p class="note">${a.couches.length ? "Du fond vers le haut : " + a.couches.map((x) => MATIERES[x.m][0].toLowerCase() + (x.e ? ` ${x.e} cm` : "")).join(", ") + "." : "Vous pourrez détailler les couches avec « Sol »."}</p>`);
     else if (a.quoi === "ote") {
@@ -631,6 +659,7 @@ $("#ditOk").onclick = () => {
       if (a.quoi === "apport") s.apports.push({ m: a.m, d: a.d, ...(a.q ? { q: a.q } : {}) }); else { s.type = "lasagne"; if (a.couches.length) s.couches = a.couches; }
       fait.push(`${a.quoi === "sol" ? "lasagne" : MATIERES[a.m][0].toLowerCase()} (${p.nom})`); continue;
     }
+    if (a.quoi === "supp") { fait.push(`${esc(elDe(a.els[0]).nom)}${a.els.length > 1 ? " × " + a.els.length : ""} (supprimé)`); continue; }
     if (a.quoi === "ote") { fait.push(`${a.tout ? "tout" : nomBas(CULTURE[a.id])} (enlevé)`); continue; }
     const c = CULTURE[a.id], nom = nomBas(c);
     if (a.quoi === "prevu") { fait.push(`${nom} (prévu)`); continue; }
@@ -645,8 +674,11 @@ $("#ditOk").onclick = () => {
     fait.push(`${nom} (${a.quoi === "sem" ? "semis" : "plantation"})`);
   }
   for (const [id, v] of Object.entries(etats)) toutes().find((p) => p.id === id).cases = v.cases;
+  const partis = new Set(dits.flatMap((a) => (a.quoi === "supp" ? a.els : [])));
+  if (partis.size) { etat().planches = etat().planches.filter((p) => !partis.has(p.id)); etat().objets = (etat().objets || []).filter((o) => !partis.has(o.id)); }
   const change = !ouverte() && dits.some(surPlan) && etat().planches.find((p) => etats[p.id]); // voir tout de suite ce qui a changé
   $("#ditDlg").close(); rendre();
+  if (partis.size && !change && !posees.length) montrerPlanche(null);
   if (posees.length || change) montrerPlanche(posees.length ? posees[0].p : change);
   info(`Noté : ${fait.join(", ")} ✔`);
 };

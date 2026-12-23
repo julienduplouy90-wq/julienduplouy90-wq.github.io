@@ -39,6 +39,7 @@ Ne pas l'ajouter, même si c'est rapide à coder :
 4. Cultures personnalisées (nom, photo, dates, rendement).
 - **Jardin à l'échelle** (choisi par l'utilisateur le 2026-12-23) : plan du terrain vu du dessus, maison, allées, arbres, serre et planches à leurs vraies mesures. Conception : `docs/JARDIN-A-L-ECHELLE.md`. Construit (v27). Complété (v29) par les bacs ronds, les petits fruits, la vigne, les fruitiers et les légumes sur treillis.
 - **Sol et exposition** (demandé par l'utilisateur le 2026-12-23, v34) : par planche ou bac, type de sol, couches d'une lasagne, apports datés, ensoleillement. Aide-mémoire, sans effet sur les dates ni les kilos ; l'exposition déclenche une alerte quand un légume manquera de soleil (v35).
+- **Historique du jardin** (demandé par l'utilisateur le 2026-12-23, v35) : tout ce qui change s'écrit tout seul, avec sa date, sur l'appareil. Annuler l'efface aussi ; pas de saisie à la main (les notes servent à ça).
 - **Préparer le plan à la voix** (demandé par l'utilisateur le 2026-12-23, v34) : enlever, remplacer, vider, prévoir. Ne coche rien comme fait.
 - **Variétés** (demandé par l'utilisateur le 2026-12-23, v33) : facultatives, pour tous les légumes. Elles ne changent ni les dates, ni la place, ni les kilos, qui restent ceux du légume.
 - **Notes** (demandé par l'utilisateur le 2026-12-23, v32) : datées, ou attachées à un élément du plan. Texte seul, sans photo.
