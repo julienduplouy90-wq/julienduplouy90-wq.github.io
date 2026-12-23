@@ -1,5 +1,5 @@
 "use strict";
-/* « Dire ce que j'ai fait » : la phrase est dictée avec le micro du clavier du téléphone (ou le bouton « Parler » sur ordinateur), comprise ici
+/* « Dire ce que j'ai fait » : la phrase est dictée avec le micro du clavier du téléphone (ou la dictée de l'ordinateur), comprise ici
    (rien n'est envoyé), puis montrée. Rien n'entre dans le potager sans « Valider ». */
 
 /* ---------- Comprendre la phrase (sans toucher à la page) ---------- */
@@ -633,38 +633,20 @@ $("#btnDire").onclick = $("#planDire").onclick = $("#plancheDire").onclick = () 
   $("#ditTexte").value = ""; ditTexte = null; neuves = []; lireVoix(); ouvrirDlg("#ditDlg");
   $("#ditTexte").focus(); // le clavier, et donc son micro, s'ouvre tout de suite
 };
-/* Sur ordinateur, pas de micro au clavier : un bouton fait écouter le navigateur (Chrome, Edge, Safari).
-   Le téléphone garde le micro de son clavier, plus fiable dans l'app de l'écran d'accueil. */
-const ORDI = matchMedia("(hover: hover) and (pointer: fine)").matches, Ecoute = window.SpeechRecognition || window.webkitSpeechRecognition;
-const SECOURS = /Mac/.test(navigator.userAgent) ? "Cliquez dans le cadre, puis menu Édition > Démarrer la dictée." : /Windows/.test(navigator.userAgent) ? "Cliquez dans le cadre, puis appuyez sur les touches Windows et H pour dicter." : "Écrivez votre phrase dans le cadre.";
-let ecoute = null;
-function etatMicro(oui, texte) {
-  const b = $("#ditParler"); b.setAttribute("aria-pressed", oui); b.querySelector("span").textContent = oui ? "J'écoute… cliquez pour arrêter" : "Parler"; $("#ditEtat").textContent = texte;
+/* Sur ordinateur, pas de micro au clavier : on explique la dictée du système, qui écrit dans le cadre. */
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const ua = navigator.userAgent, [titre, etapes, aide] = /Windows/.test(ua)
+    ? ["Pour parler avec Windows", ["Cliquez dans le cadre ci-dessous.", "Appuyez en même temps sur <kbd>Windows</kbd> et <kbd>H</kbd>.", "Parlez : le texte s'écrit tout seul.", "Refaites <kbd>Windows</kbd> + <kbd>H</kbd> pour arrêter."], "La touche Windows porte un logo à quatre carrés, en bas à gauche du clavier."]
+    : /Mac/.test(ua)
+    ? ["Pour parler avec un Mac", ["Cliquez dans le cadre ci-dessous.", "En haut de l'écran, ouvrez le menu <b>Édition</b>, puis <b>Démarrer la dictée</b>. Sur les Mac récents, la touche <kbd>micro</kbd> fait pareil.", "Parlez : le texte s'écrit tout seul.", "Appuyez sur <kbd>Échap</kbd> pour arrêter."], "Si rien ne se passe : Réglages Système, Clavier, puis activez Dictée."]
+    : /CrOS/.test(ua)
+    ? ["Pour parler avec un Chromebook", ["Cliquez dans le cadre ci-dessous.", "Appuyez en même temps sur la touche <kbd>Recherche</kbd> et <kbd>D</kbd>.", "Parlez : le texte s'écrit tout seul."], "Si rien ne se passe : Paramètres, Accessibilité, puis activez la dictée."]
+    : ["Sur cet ordinateur", ["Écrivez votre phrase dans le cadre ci-dessous, comme vous la diriez."], ""];
+  $("#ditOrdi").innerHTML = `<b>${titre}</b><ol>${etapes.map((x) => `<li>${x}</li>`).join("")}</ol>${aide ? `<small>${aide}</small>` : ""}`;
+  $("#ditOrdi").hidden = false; $("#ditClavier").hidden = true;
 }
-const REPOS = "Cliquez, puis parlez. Votre voix est transcrite par votre navigateur, sur internet.";
-function taire() { const r = ecoute; ecoute = null; if (r) { r.abort(); etatMicro(false, REPOS); } }
-function parler() {
-  if (ecoute) { ecoute.stop(); return; }
-  const r = new Ecoute(), T = $("#ditTexte"), debut = T.value.trim(); let souci = "", sur = "";
-  r.lang = "fr-FR"; r.continuous = true; r.interimResults = true;
-  r.onresult = (e) => {
-    if (ecoute !== r) return;
-    const l = [...e.results], dire = (x) => x.map((y) => y[0].transcript.trim()).join(" "), fini = dire(l.filter((y) => y.isFinal));
-    T.value = [debut, dire(l)].filter(Boolean).join(" "); T.scrollTop = T.scrollHeight;
-    if (fini !== sur) { sur = fini; if (l.every((y) => y.isFinal)) lireVoix(); }
-  };
-  r.onerror = (e) => { souci = { "not-allowed": "Le micro est bloqué. Autorisez-le avec l'icône à gauche de l'adresse du site, puis recommencez.", "audio-capture": "Aucun micro trouvé. Branchez-en un, puis recommencez.", "no-speech": "Je n'ai rien entendu. Cliquez et parlez de nouveau." }[e.error] || (e.error === "aborted" ? "" : `Ce navigateur n'arrive pas à écouter. ${SECOURS}`); };
-  r.onend = () => { if (ecoute !== r) return; ecoute = null; lireVoix(); etatMicro(false, souci || (T.value.trim() !== debut ? "Vérifiez, puis cliquez sur Valider. Vous pouvez aussi continuer à parler." : REPOS)); };
-  ecoute = r; etatMicro(true, "Parlez normalement.");
-  try { r.start(); } catch { ecoute = null; etatMicro(false, `Ce navigateur n'arrive pas à écouter. ${SECOURS}`); }
-}
-if (ORDI) {
-  $("#ditClavier").hidden = true; $("#ditMicro").hidden = false; $("#ditParler").hidden = !Ecoute; $("#ditEtat").textContent = Ecoute ? REPOS : SECOURS;
-  $("#ditParler").onclick = parler;
-}
-$("#ditDlg").addEventListener("close", () => { taire(); if (Ecoute) $("#ditEtat").textContent = REPOS; });
-$("#ditTexte").addEventListener("input", () => { taire(); lireVoix(); });
-$("#ditEffacer").onclick = () => { taire(); $("#ditTexte").value = ""; lireVoix(); $("#ditTexte").focus(); };
+$("#ditTexte").addEventListener("input", lireVoix);
+$("#ditEffacer").onclick = () => { $("#ditTexte").value = ""; lireVoix(); $("#ditTexte").focus(); };
 $("#ditFermer").onclick = () => $("#ditDlg").close();
 $("#ditDlg form").addEventListener("submit", (e) => e.preventDefault());
 $("#ditListe").addEventListener("click", (e) => {
