@@ -158,11 +158,11 @@
     {
      "word": "disent",
      "start": 10.06,
-     "end": 10.34
+     "end": 10.4
     },
     {
      "word": "alors",
-     "start": 10.34,
+     "start": 10.6,
      "end": 10.74
     },
     {
@@ -240,11 +240,11 @@
     {
      "word": "mesure",
      "start": 15.08,
-     "end": 15.52
+     "end": 15.57
     },
     {
      "word": "dans",
-     "start": 15.52,
+     "start": 16.09,
      "end": 16.2
     },
     {
@@ -337,11 +337,11 @@
     {
      "word": "surprenant",
      "start": 22.36,
-     "end": 22.88
+     "end": 23.29
     },
     {
      "word": "les",
-     "start": 23.24,
+     "start": 23.55,
      "end": 23.66
     },
     {
@@ -364,7 +364,7 @@
   {
    "text": "Si je te demande un bon souvenir, tu vas peut-être me répondre :",
    "start": 25.56,
-   "end": 28.46,
+   "end": 28.51,
    "words": [
     {
      "word": "Si",
@@ -424,18 +424,18 @@
     {
      "word": "répondre",
      "start": 28.08,
-     "end": 28.46
+     "end": 28.51
     }
    ]
   },
   {
    "text": "le soir où on s'est perdus en rentrant de chez Karim, et où on a mangé des frites sur le parking.",
-   "start": 28.46,
+   "start": 28.89,
    "end": 33.98,
    "words": [
     {
      "word": "le",
-     "start": 28.46,
+     "start": 28.89,
      "end": 28.96
     },
     {
@@ -486,11 +486,11 @@
     {
      "word": "Karim",
      "start": 31.3,
-     "end": 31.8
+     "end": 31.88
     },
     {
      "word": "et",
-     "start": 31.8,
+     "start": 32.29,
      "end": 32.38
     },
     {
@@ -895,11 +895,11 @@
     {
      "word": "aucun",
      "start": 56.04,
-     "end": 56.56
+     "end": 56.63
     },
     {
      "word": "bon",
-     "start": 56.56,
+     "start": 56.87,
      "end": 57.04
     },
     {
@@ -1555,11 +1555,11 @@
     {
      "word": "assemble",
      "start": 99.76,
-     "end": 100.16
+     "end": 100.45
     },
     {
      "word": "on",
-     "start": 100.4,
+     "start": 100.65,
      "end": 100.76
     },
     {
@@ -1590,11 +1590,11 @@
     {
      "word": "pas",
      "start": 102.04,
-     "end": 102.28
+     "end": 102.35
     },
     {
      "word": "toujours",
-     "start": 102.28,
+     "start": 102.61,
      "end": 102.76
     },
     {

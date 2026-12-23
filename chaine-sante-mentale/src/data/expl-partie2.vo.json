@@ -432,7 +432,7 @@
     },
     {
      "word": "trois",
-     "start": 26.62,
+     "start": 26.86,
      "end": 27.0
     },
     {
@@ -611,11 +611,11 @@
     {
      "word": "l'appétit",
      "start": 38.64,
-     "end": 39.22
+     "end": 39.25
     },
     {
      "word": "ou",
-     "start": 39.22,
+     "start": 39.5,
      "end": 39.56
     },
     {
@@ -676,11 +676,11 @@
     {
      "word": "contraire",
      "start": 43.36,
-     "end": 43.82
+     "end": 43.84
     },
     {
      "word": "agité",
-     "start": 43.82,
+     "start": 44.21,
      "end": 44.6
     }
    ]
@@ -748,11 +748,11 @@
     {
      "word": "culpabilité",
      "start": 48.76,
-     "end": 49.48
+     "end": 49.59
     },
     {
      "word": "ou",
-     "start": 49.48,
+     "start": 49.98,
      "end": 50.04
     },
     {
@@ -780,7 +780,7 @@
   {
    "text": "et des idées de mort.",
    "start": 51.38,
-   "end": 52.78,
+   "end": 53.19,
    "words": [
     {
      "word": "et",
@@ -805,18 +805,18 @@
     {
      "word": "mort",
      "start": 52.54,
-     "end": 52.78
+     "end": 53.19
     }
    ]
   },
   {
    "text": "Et parmi tout ça, il en faut au moins cinq.",
-   "start": 53.17,
+   "start": 53.43,
    "end": 55.62,
    "words": [
     {
      "word": "Et",
-     "start": 53.17,
+     "start": 53.43,
      "end": 53.5
     },
     {
@@ -847,11 +847,11 @@
     {
      "word": "faut",
      "start": 54.4,
-     "end": 54.62
+     "end": 54.76
     },
     {
      "word": "au",
-     "start": 54.62,
+     "start": 55.03,
      "end": 55.1
     },
     {
@@ -939,11 +939,11 @@
     {
      "word": "moins",
      "start": 61.4,
-     "end": 61.58
+     "end": 61.68
     },
     {
      "word": "deux",
-     "start": 61.58,
+     "start": 61.94,
      "end": 62.14
     },
     {
@@ -1180,11 +1180,11 @@
     {
      "word": "perte",
      "start": 77.44,
-     "end": 77.81
+     "end": 77.84
     },
     {
      "word": "d'intérêt",
-     "start": 77.81,
+     "start": 78.1,
      "end": 78.64
     },
     {
@@ -1247,11 +1247,11 @@
     {
      "word": "l'un",
      "start": 82.28,
-     "end": 82.52
+     "end": 82.64
     },
     {
      "word": "ou",
-     "start": 82.52,
+     "start": 83.1,
      "end": 83.16
     },
     {
@@ -1346,11 +1346,11 @@
     {
      "word": "plutôt",
      "start": 89.62,
-     "end": 89.98
+     "end": 90.19
     },
     {
      "word": "je",
-     "start": 90.18,
+     "start": 90.54,
      "end": 90.62
     },
     {

@@ -203,6 +203,10 @@ TRACKS = {
     "pp-acte4": dict(dur=100, bpm=88, chords=["A", "E", "F#m", "D", "A", "C#m", "D", "Esus"], lead="keys", arp=[0, 2, 1, 3, -1, 2, 1, 0], arp2=[3, 2, 1, 2, 0, -1, 2, 1], drums="shaker", pad=0.6, melody=LULLABY, mkey=7, detune=0.0),
     # vidéo longue « Dépression : pourquoi tout devient difficile » (voix de Julien) : A curieuse = parties 1 et 2
     "expl-curieuse": dict(dur=230, bpm=74, chords=["Em7", "Cmaj7", "G", "D", "Em7", "Am7", "Cmaj7", "Dsus"], lead="marimba", arp=[0, -1, 2, -1, 1, 3, -1, 2], arp2=[0, 1, -1, 2, -1, 3, 1, -1], drums="soft", pad=0.7),
+    "expl-labo": dict(dur=175, bpm=86, chords=["Dm7", "Bbmaj7", "F", "C", "Dm7", "Gm7", "Bbmaj7", "Csus"], lead="synth", arp=[0, 2, -1, 1, 2, -1, 3, -1], arp2=[0, -1, 1, 2, -1, 1, 3, 2], drums="rim", pad=0.6),
+    "expl-douce": dict(dur=125, bpm=58, chords=["Cmaj7", "Am7", "Fmaj7", "Gsus", "Em7", "Am7", "Dm7", "Gsus"], lead="keys", arp=[0, -1, 2, -1, -1, 1, -1, -1], arp2=[-1, 0, -1, 1, -1, -1, 3, -1], drums="none", pad=1.1),
+    "expl-boucle": dict(dur=70, bpm=70, chords=["Am", "G", "Fmaj7", "Em7"], lead="bell", arp=[0, 1, 2, 3, 2, 1, 0, -1], drums="soft", pad=0.9),
+    "expl-ouvre": dict(dur=170, bpm=80, chords=["F", "C", "Gm7", "Bbmaj7", "F", "Am7", "Bbmaj7", "C"], lead="pluck", arp=[0, 1, 2, -1, 3, 2, 1, -1], arp2=[0, 2, 1, 3, -1, 2, 3, 1], drums="soft", pad=0.8),
     # Shorts post-partum (histoires) : une musique différente chacun
     "ppmessage": dict(bpm=80, chords=["Ebm7", "Bmaj7", "Db", "Absus"], lead="synth", arp=[0, 2, -1, 1, -1, 3, 2, -1], drums="shaker", pad=0.9),
     "ppsourire": dict(bpm=94, chords=["Bm7", "Gmaj7", "Em7", "F#sus"], lead="marimba", arp=[0, -1, 1, 3, -1, 2, 1, -1], drums="lofi", pad=0.5),

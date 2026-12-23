@@ -4,7 +4,7 @@
   {
    "text": "En France, à peu près un adulte sur six a connu un épisode dépressif en un an.",
    "start": 0.06,
-   "end": 4.68,
+   "end": 4.69,
    "words": [
     {
      "word": "En",
@@ -74,11 +74,11 @@
     {
      "word": "dépressif",
      "start": 3.24,
-     "end": 3.86
+     "end": 3.87
     },
     {
      "word": "en",
-     "start": 3.86,
+     "start": 4.27,
      "end": 4.36
     },
     {
@@ -89,18 +89,18 @@
     {
      "word": "an",
      "start": 4.5,
-     "end": 4.68
+     "end": 4.69
     }
    ]
   },
   {
    "text": "Et plus de la moitié d'entre eux n'ont consulté aucun professionnel de santé.",
-   "start": 4.68,
+   "start": 5.31,
    "end": 9.32,
    "words": [
     {
      "word": "Et",
-     "start": 4.68,
+     "start": 5.31,
      "end": 5.4
     },
     {
@@ -131,11 +131,11 @@
     {
      "word": "eux",
      "start": 6.52,
-     "end": 6.74
+     "end": 6.83
     },
     {
      "word": "n'ont",
-     "start": 6.74,
+     "start": 7.36,
      "end": 7.58
     },
     {
@@ -749,11 +749,11 @@
     {
      "word": "réutiliser",
      "start": 45.64,
-     "end": 46.32
+     "end": 46.57
     },
     {
      "word": "tout",
-     "start": 46.32,
+     "start": 46.85,
      "end": 46.94
     },
     {
@@ -1108,11 +1108,11 @@
     {
      "word": "tiennes",
      "start": 65.66,
-     "end": 66.04
+     "end": 66.13
     },
     {
      "word": "ou",
-     "start": 66.04,
+     "start": 66.37,
      "end": 66.44
     },
     {
@@ -1200,11 +1200,11 @@
     {
      "word": "professionnels",
      "start": 71.23,
-     "end": 71.9
+     "end": 71.95
     },
     {
      "word": "y",
-     "start": 71.9,
+     "start": 72.16,
      "end": 72.26
     },
     {
@@ -1378,7 +1378,7 @@
   {
    "text": "Parce que l'effort lui paraît plus lourd, et la récompense plus lointaine.",
    "start": 83.13,
-   "end": 86.38,
+   "end": 86.4,
    "words": [
     {
      "word": "Parce",
@@ -1438,18 +1438,18 @@
     {
      "word": "lointaine",
      "start": 85.7,
-     "end": 86.38
+     "end": 86.4
     }
    ]
   },
   {
    "text": "Parce que son sommeil ne la répare plus.",
-   "start": 86.38,
+   "start": 86.99,
    "end": 88.8,
    "words": [
     {
      "word": "Parce",
-     "start": 86.38,
+     "start": 86.99,
      "end": 87.06
     },
     {
@@ -1492,7 +1492,7 @@
   {
    "text": "Parce que ses pensées lui répètent qu'elle n'y arrivera pas.",
    "start": 89.51,
-   "end": 91.94,
+   "end": 91.97,
    "words": [
     {
      "word": "Parce",
@@ -1542,18 +1542,18 @@
     {
      "word": "pas",
      "start": 91.74,
-     "end": 91.94
+     "end": 91.97
     }
    ]
   },
   {
    "text": "Et parce que tout cela tourne en rond, jusqu'à ce que quelque chose ouvre le cercle.",
-   "start": 91.94,
+   "start": 92.53,
    "end": 96.62,
    "words": [
     {
      "word": "Et",
-     "start": 91.94,
+     "start": 92.53,
      "end": 92.6
     },
     {
@@ -1614,11 +1614,11 @@
     {
      "word": "chose",
      "start": 94.72,
-     "end": 95.12
+     "end": 95.2
     },
     {
      "word": "ouvre",
-     "start": 95.12,
+     "start": 95.55,
      "end": 95.82
     },
     {
@@ -1696,11 +1696,11 @@
     {
      "word": "évier",
      "start": 99.44,
-     "end": 99.82
+     "end": 99.94
     },
     {
      "word": "chez",
-     "start": 99.82,
+     "start": 100.24,
      "end": 100.36
     },
     {
@@ -1773,11 +1773,11 @@
     {
      "word": "la",
      "start": 103.38,
-     "end": 103.5
+     "end": 103.56
     },
     {
      "word": "volonté",
-     "start": 103.5,
+     "start": 103.82,
      "end": 104.16
     },
     {

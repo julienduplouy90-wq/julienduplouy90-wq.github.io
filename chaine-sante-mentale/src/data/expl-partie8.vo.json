@@ -454,11 +454,11 @@
     {
      "word": "attend",
      "start": 30.58,
-     "end": 30.9
+     "end": 31.05
     },
     {
      "word": "d'avoir",
-     "start": 30.9,
+     "start": 31.3,
      "end": 31.68
     },
     {
@@ -536,7 +536,7 @@
   {
    "text": "Alors on commence par l'action, en tout petit, et on laisse à l'envie le temps de revenir.",
    "start": 36.39,
-   "end": 40.94,
+   "end": 41.94,
    "words": [
     {
      "word": "Alors",
@@ -621,18 +621,18 @@
     {
      "word": "revenir",
      "start": 40.58,
-     "end": 40.94
+     "end": 41.94
     }
    ]
   },
   {
    "text": "Et quand je dis petit, c'est vraiment petit.",
-   "start": 41.8,
+   "start": 42.17,
    "end": 44.2,
    "words": [
     {
      "word": "Et",
-     "start": 41.8,
+     "start": 42.17,
      "end": 42.24
     },
     {
@@ -1144,11 +1144,11 @@
     {
      "word": "d'autres",
      "start": 74.95,
-     "end": 75.22
+     "end": 75.24
     },
     {
      "word": "peu",
-     "start": 75.22,
+     "start": 75.44,
      "end": 75.56
     },
     {
@@ -1280,7 +1280,7 @@
   {
    "text": "Ils mettent en général plusieurs semaines à agir.",
    "start": 84.43,
-   "end": 86.56,
+   "end": 86.59,
    "words": [
     {
      "word": "Ils",
@@ -1320,18 +1320,18 @@
     {
      "word": "agir",
      "start": 86.22,
-     "end": 86.56
+     "end": 86.59
     }
    ]
   },
   {
    "text": "On les poursuit souvent six mois à un an après être allé mieux, pour éviter la rechute.",
-   "start": 86.56,
+   "start": 87.06,
    "end": 92.06,
    "words": [
     {
      "word": "On",
-     "start": 86.56,
+     "start": 87.06,
      "end": 87.12
     },
     {
@@ -1386,7 +1386,7 @@
     },
     {
      "word": "allé",
-     "start": 90.14,
+     "start": 90.38,
      "end": 90.58
     },
     {
@@ -1454,11 +1454,11 @@
     {
      "word": "seul",
      "start": 93.46,
-     "end": 93.78
+     "end": 93.89
     },
     {
      "word": "ni",
-     "start": 93.78,
+     "start": 94.13,
      "end": 94.24
     },
     {
@@ -1989,11 +1989,11 @@
     {
      "word": "n'efface",
      "start": 127.56,
-     "end": 128.1
+     "end": 128.15
     },
     {
      "word": "pas",
-     "start": 128.1,
+     "start": 128.38,
      "end": 128.46
     },
     {
@@ -2155,7 +2155,7 @@
   {
    "text": "Le savoir, ça sert à quelque chose.",
    "start": 137.58,
-   "end": 139.32,
+   "end": 139.41,
    "words": [
     {
      "word": "Le",
@@ -2190,18 +2190,18 @@
     {
      "word": "chose",
      "start": 139.02,
-     "end": 139.32
+     "end": 139.41
     }
    ]
   },
   {
    "text": "Quand on connaît ses premiers signes, on peut demander de l'aide plus tôt.",
-   "start": 139.32,
+   "start": 139.76,
    "end": 143.8,
    "words": [
     {
      "word": "Quand",
-     "start": 139.32,
+     "start": 139.76,
      "end": 139.84
     },
     {
@@ -2252,11 +2252,11 @@
     {
      "word": "l'aide",
      "start": 143.1,
-     "end": 143.36
+     "end": 143.38
     },
     {
      "word": "plus",
-     "start": 143.36,
+     "start": 143.58,
      "end": 143.68
     },
     {

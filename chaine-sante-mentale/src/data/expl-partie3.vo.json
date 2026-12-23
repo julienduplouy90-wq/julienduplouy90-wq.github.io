@@ -130,11 +130,11 @@
     {
      "word": "l'index",
      "start": 7.78,
-     "end": 8.27
+     "end": 8.33
     },
     {
      "word": "en",
-     "start": 8.27,
+     "start": 8.55,
      "end": 8.64
     },
     {
@@ -269,11 +269,11 @@
     {
      "word": "main",
      "start": 16.46,
-     "end": 16.68
+     "end": 16.76
     },
     {
      "word": "la",
-     "start": 16.68,
+     "start": 16.98,
      "end": 17.1
     },
     {
@@ -338,7 +338,7 @@
   {
    "text": "À chaque essai, tu choisis.",
    "start": 21.9,
-   "end": 23.42,
+   "end": 23.91,
    "words": [
     {
      "word": "À",
@@ -353,28 +353,28 @@
     {
      "word": "essai",
      "start": 22.26,
-     "end": 22.58
+     "end": 22.76
     },
     {
      "word": "tu",
-     "start": 22.76,
+     "start": 23.01,
      "end": 23.08
     },
     {
      "word": "choisis",
      "start": 23.08,
-     "end": 23.42
+     "end": 23.91
     }
    ]
   },
   {
    "text": "En 2012, des chercheurs américains ont proposé ce choix à des personnes en dépression, et à un groupe de comparaison.",
-   "start": 23.87,
+   "start": 24.13,
    "end": 30.64,
    "words": [
     {
      "word": "En",
-     "start": 23.87,
+     "start": 24.13,
      "end": 24.24
     },
     {
@@ -1047,11 +1047,11 @@
     {
      "word": "coûter",
      "start": 70.84,
-     "end": 71.31
+     "end": 71.44
     },
     {
      "word": "et",
-     "start": 71.31,
+     "start": 71.82,
      "end": 71.88
     },
     {
@@ -1283,11 +1283,11 @@
     {
      "word": "si",
      "start": 82.36,
-     "end": 82.6
+     "end": 82.69
     },
     {
      "word": "cette",
-     "start": 82.6,
+     "start": 83.0,
      "end": 83.18
     },
     {
@@ -1362,11 +1362,11 @@
     {
      "word": "légère",
      "start": 87.4,
-     "end": 87.84
+     "end": 87.86
     },
     {
      "word": "ou",
-     "start": 87.84,
+     "start": 88.2,
      "end": 88.34
     },
     {
@@ -1880,11 +1880,11 @@
     {
      "word": "elle",
      "start": 117.92,
-     "end": 118.5
+     "end": 118.73
     },
     {
      "word": "n'a",
-     "start": 118.68,
+     "start": 119.01,
      "end": 119.12
     },
     {
@@ -1979,11 +1979,11 @@
     {
      "word": "bureau",
      "start": 125.46,
-     "end": 125.8
+     "end": 125.95
     },
     {
      "word": "et",
-     "start": 125.8,
+     "start": 126.26,
      "end": 126.34
     },
     {
@@ -2093,11 +2093,11 @@
     {
      "word": "choses",
      "start": 131.86,
-     "end": 132.18
+     "end": 132.2
     },
     {
      "word": "par",
-     "start": 132.18,
+     "start": 132.6,
      "end": 132.66
     },
     {
@@ -2365,11 +2365,11 @@
     {
      "word": "aussi",
      "start": 150.06,
-     "end": 150.28
+     "end": 150.43
     },
     {
      "word": "le",
-     "start": 150.28,
+     "start": 150.65,
      "end": 150.74
     },
     {
