@@ -34,6 +34,7 @@
 - **Version 36** : bacs de culture distincts des planches au sol (rectangulaires ou ronds, avec profondeur) ; protections posées sur les planches (voile d'hivernage, voile de forçage, tunnel nantais, filet anti-insectes) et conseils selon le légume, la saison et le climat ; historique précis (quantité, variété, planche, nombre de pièces) ; placement logique des éléments ajoutés ; mètre (distances et surfaces) et tableau des surfaces du jardin. Mise en ligne validée le 2026-12-23.
 - **Version 37** : bouton « Parler » dans « Dire » sur ordinateur (Chrome, Edge, Safari) ; ailleurs, le raccourci de dictée du système est indiqué. Mise en ligne validée le 2026-12-23.
 - **Version 38** : bouton « Parler » retiré à la demande de l'utilisateur, remplacé par un mode d'emploi de la dictée selon l'ordinateur. Mise en ligne validée le 2026-12-23.
+- **Version 39** : onglet Récoltes en deux vues, « À venir » et « Déjà récolté » (par mois, par légume et par variété, avec les dates) ; toutes les variétés proposées en notant une récolte. Mise en ligne validée le 2026-12-23.
 
 ## Reste à faire
 

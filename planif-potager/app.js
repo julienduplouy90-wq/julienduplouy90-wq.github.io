@@ -479,7 +479,21 @@ function rendreCalendrier(B) {
       : '<p class="note">Placez des légumes sur le plan pour voir leur calendrier.</p>');
 }
 
+let recVue = "venir";
+// Barres par mois : [[{ kg, c (couleur), info }]]. Échelle à gauche : 2 à 5 graduations rondes, la dernière dépasse la plus haute barre.
+function tracerGraph(mois, cur) {
+  const tot = mois.map((x) => x.reduce((a, y) => a + y.kg, 0)), max = Math.max(...tot) || 1;
+  const dix = 10 ** Math.floor(Math.log10(max / 4)), pas = [1, 2, 5, 10].map((n) => n * dix).find((n) => max / n <= 4.001);
+  const haut = Math.ceil(max / pas - 0.001) * pas, nbPas = Math.round(haut / pas);
+  $("#graph").innerHTML = `<div class="echelle" aria-hidden="true">${Array.from({ length: nbPas + 1 }, (_, i) => `<span style="bottom:${(i / nbPas) * 100}%">${fmt(i * pas, pas < 0.1 ? 2 : pas < 1 ? 1 : 0)}${i === nbPas ? " kg" : ""}</span>`).join("")}</div>` + tot.map((t, i) => `<div class="col" aria-label="${MOIS_LONG[i]} : ${fmt(t, 1)} kg"><div class="pile">${mois[i].map((x) => `<i style="height:${(x.kg / haut) * 100}%;--c:${x.c}" data-info="${x.info}"></i>`).join("")}</div><span class="m ${i === cur ? "cur" : ""}"><span class="l">${MOIS[i]}</span><span class="c">${MOIS[i][0]}</span></span></div>`).join("");
+}
+const lignesVar = (l) => `<ul class="par-var">${l.map(([v, d, kg]) => `<li><span>${v ? esc(v) : "Variété non précisée"}<small>${d}</small></span><b>${kg}</b></li>`).join("")}</ul>`;
 function rendreRecoltes(B) {
+  for (const b of document.querySelectorAll("[data-rec]")) b.setAttribute("aria-pressed", b.dataset.rec === recVue);
+  const fait = recVue === "fait"; $("#recAnnees").innerHTML = "";
+  $("#graphTitre").textContent = fait ? "Kilos récoltés chaque mois" : "Kilos à récolter chaque mois";
+  $("#recNote").textContent = fait ? "Pour corriger ou supprimer une récolte : « Mon carnet de récolte », dans « Au jardin »." : "Estimations moyennes d'un potager amateur ; valeur au prix des légumes bio au marché. Le poids par variété est réparti selon le nombre de plants.";
+  if (fait) return rendreFaites(B);
   const tot = B.mois.map((x) => x.reduce((a, y) => a + y.kg, 0));
   const max = Math.max(...tot) || 1;
   // Les meilleurs mois : un seul, ou plusieurs qui se suivent. Sinon on ne dit rien.
@@ -488,18 +502,38 @@ function rendreRecoltes(B) {
   const forts = tot.filter((x) => x >= max * 0.15).length;
   $("#resume").innerHTML = B.kg ? `Environ <b>${fmt(B.kg / Math.max(1, forts * 4.3), 1)} kg par semaine</b> pendant ${forts} mois${quand.replace(/de (?=[ao])/, "d'")}.` : "Placez des légumes sur le plan pour estimer vos récoltes.";
   $("#graph").hidden = $("#graphTitre").hidden = !B.kg; // potager vide : pas de grand cadre blanc
-  // Échelle à gauche : 2 à 5 graduations rondes (0,5 – 1 – 2 – 5 – 10 kg…), la dernière dépasse la plus haute barre.
-  const dix = 10 ** Math.floor(Math.log10(max / 4)), pas = [1, 2, 5, 10].map((n) => n * dix).find((n) => max / n <= 4.001);
-  const haut = Math.ceil(max / pas - 0.001) * pas, nbPas = Math.round(haut / pas);
-  $("#graph").innerHTML = `<div class="echelle" aria-hidden="true">${Array.from({ length: nbPas + 1 }, (_, i) => `<span style="bottom:${(i / nbPas) * 100}%">${fmt(i * pas, pas < 0.1 ? 2 : pas < 1 ? 1 : 0)}${i === nbPas ? " kg" : ""}</span>`).join("")}</div>` + tot.map((t, i) => `<div class="col" aria-label="${MOIS_LONG[i]} : ${fmt(t, 1)} kg"><div class="pile">${B.mois[i].sort((a, b) => b.kg - a.kg).map((x) => `<i style="height:${(x.kg / haut) * 100}%;--c:${x.l.c.c}" data-info="${x.l.c.e} ${esc(x.l.c.nom)}${x.l.serre ? " (serre)" : ""} : ${fmt(x.kg, 1)} kg"></i>`).join("")}</div><span class="m ${i === new Date().getMonth() ? "cur" : ""}"><span class="l">${MOIS[i]}</span><span class="c">${MOIS[i][0]}</span></span></div>`).join("");
+  tracerGraph(B.mois.map((m) => m.sort((a, b) => b.kg - a.kg).map((x) => ({ kg: x.kg, c: x.l.c.c, info: `${x.l.c.e} ${esc(x.l.c.nom)}${x.l.serre ? " (serre)" : ""} : ${fmt(x.kg, 1)} kg` }))), new Date().getMonth());
   const an = String(new Date().getFullYear()), reel = {};
   for (const r of S.recoltes || []) if (r.d.startsWith(an)) reel[r.c] = (reel[r.c] || 0) + r.g / 1000;
   const vus = new Set();
   $("#liste").innerHTML = B.lignes.map((l) => {
     const r = !vus.has(l.c.idb) && reel[l.c.idb]; vus.add(l.c.idb); // récolte réelle affichée une fois par légume
-    return `<li><i style="--c:${l.c.c}">${ico(l.c)}</i><div><b>${nomL(l)}</b><small>${fmt(l.plants)} plant${l.plants > 1 ? "s" : ""} · ${periode(cal(l.c, l.serre).rec)}${abri(l.c, l.serre) ? " · sous abri conseillé" : ""}</small>${Object.keys(l.vars).some(Boolean) ? `<small class="vars">${Object.entries(l.vars).sort((a, b) => !a[0] - !b[0] || b[1] - a[1]).map(([v, n]) => `${v ? esc(v) : "sans variété"}\u00a0×\u00a0${n}`).join(", ")}</small>` : ""}${r ? `<small class="reel">déjà récolté : ${fmt(r, 1)} kg</small>` : ""}</div><strong>${fmt(l.kg, 1)} kg</strong></li>`;
+    const vs = Object.entries(l.vars).sort((a, b) => !a[0] - !b[0] || b[1] - a[1]), n = vs.reduce((a, [, x]) => a + x, 0) || 1;
+    return `<li><i style="--c:${l.c.c}">${ico(l.c)}</i><div><b>${nomL(l)}</b><small>${fmt(l.plants)} plant${l.plants > 1 ? "s" : ""} · ${periode(cal(l.c, l.serre).rec)}${abri(l.c, l.serre) ? " · sous abri conseillé" : ""}</small>${r ? `<small class="reel">déjà récolté : ${fmt(r, 1)} kg</small>` : ""}</div><strong>${fmt(l.kg, 1)} kg</strong>${vs.some(([v]) => v) ? lignesVar(vs.map(([v, x]) => [v, `${fmt(x)} plant${x > 1 ? "s" : ""}`, fmt((l.kg * x) / n, 1) + " kg"])) : ""}</li>`;
   }).join("");
 }
+// Ce qui a vraiment été cueilli, par légume puis par variété.
+function rendreFaites(B) {
+  const { annees, an, ici } = anneesRec(), liste = recoltes().filter((r) => r.d.startsWith(an)).sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
+  $("#recAnnees").innerHTML = boutonsAn(annees, an);
+  const kg = liste.reduce((a, r) => a + r.g / 1000, 0), eur = liste.reduce((a, r) => a + (r.g / 1000) * CULTURE[r.c].prix, 0);
+  $("#resume").innerHTML = liste.length ? `<b>${kgTxt(Math.round(kg * 1000))}</b> récoltés en ${an}, soit environ ${fmt(eur)} € au marché.` : `Rien de noté en ${an}. Dans « Au jardin », touchez « J'ai récolté » à chaque cueillette.`;
+  $("#graph").hidden = $("#graphTitre").hidden = !liste.length;
+  const par = {}; for (const r of liste) { const x = (par[r.c] ||= { c: CULTURE[r.c], g: 0, vars: {}, l: [] }), v = (x.vars[r.v || ""] ||= { g: 0, n: 0, fois: 0 }); x.g += r.g; x.l.push(r); v.g += r.g; v.n += r.n || 0; v.fois++; }
+  const L = Object.values(par).sort((a, b) => b.g - a.g), rangV = (x) => Object.entries(x.vars).sort((a, b) => !a[0] - !b[0] || b[1].g - a[1].g);
+  // Même couleur par légume, de plus en plus claire d'une variété à l'autre
+  tracerGraph(MOIS.map((_, m) => L.flatMap((x) => rangV(x).map(([v], i) => ({ kg: x.l.filter((r) => +r.d.slice(5, 7) === m + 1 && (r.v || "") === v).reduce((a, r) => a + r.g / 1000, 0), c: i ? `color-mix(in srgb, ${x.c.c} ${Math.max(30, 100 - i * 25)}%, white)` : x.c.c, v }))
+    .filter((y) => y.kg).map((y) => ({ ...y, info: `${x.c.e} ${esc(x.c.nom)}${y.v ? " " + esc(y.v) : ""} : ${kgTxt(Math.round(y.kg * 1000))}` })))), an === ici ? new Date().getMonth() : -1);
+  const prevu = {}; if (an === ici && !S.exemple) for (const l of B.lignes) prevu[l.c.idb] = (prevu[l.c.idb] || 0) + l.kg;
+  const det = (n, fois) => `${fois} cueillette${fois > 1 ? "s" : ""}${n ? ` · ${n} pièce${n > 1 ? "s" : ""}` : ""}`;
+  $("#liste").innerHTML = L.map((x) => {
+    const vs = rangV(x), n = vs.reduce((a, [, v]) => a + v.n, 0);
+    return `<li><i style="--c:${x.c.c}">${ico(x.c)}</i><div><b>${esc(x.c.nom)}</b><small>${det(n, x.l.length)}${prevu[x.c.idb] ? ` · ${fmt(prevu[x.c.idb], 1)} kg prévus` : ""}</small></div><strong>${kgTxt(x.g)}</strong>${vs.some(([v]) => v) ? lignesVar(vs.map(([v, y]) => [v, det(y.n, y.fois), kgTxt(y.g)])) : ""}
+      <details class="dates"><summary>Voir les dates</summary>${x.l.map((r) => `<p><span>${jourTxt(r.d)}${r.v ? ` · ${esc(r.v)}` : ""}</span><b>${kgTxt(r.g)}</b></p>`).join("")}</details></li>`;
+  }).join("");
+}
+$(".deux-vues").addEventListener("click", (e) => { const b = e.target.closest("[data-rec]"); if (b) { recVue = b.dataset.rec; rendreRecoltes(bilan()); } });
+$("#recAnnees").addEventListener("click", (e) => { const b = e.target.closest("[data-an]"); if (b) { anVu = b.dataset.an; toutVoir = false; const B = bilan(); rendreRecoltes(B); rendreCarnet(B); } });
 
 /* ---------- Jardin entier (jardin.js) et planche ouverte ---------- */
 const nouvellePlanche = (rond, bac) => (rond ? { id: uid(), nom: nomLibre("Bac"), cols: 4, rows: 4, rond: true, cases: {} } : bac ? { id: uid(), nom: nomLibre("Bac"), cols: 8, rows: 4, bac: true, cases: {} } : { id: uid(), nom: nomLibre("Planche"), cols: 16, rows: 4, cases: {} });
@@ -866,10 +900,13 @@ function rendreChoixLegumes() {
 function choisirRecolte(id) {
   rId = id; rG = 0; majPoids();
   $("#titrePoids").innerHTML = `<span class="mini">${ico(CULTURE[id])}</span>${esc(CULTURE[id].nom)}`;
-  // variété : seulement si le plan ou le carnet en connaît déjà pour ce légume
+  // variétés du plan et du carnet d'abord, puis les variétés courantes ; une seule au plan : déjà choisie
   const vs = [...new Set([...S.planches.flatMap((p) => casesValides(p).map(([, x]) => x)).filter((x) => base(x) === id).map((x) => CULTURE[x].variete), ...recoltes().filter((r) => r.c === id).map((r) => r.v)].filter(Boolean))].sort();
-  $("#varRecolte").innerHTML = `<option value="">Sans préciser</option>` + vs.map((v) => `<option>${esc(v)}</option>`).join("");
-  $("#varRecolteL").hidden = !vs.length;
+  const autres = (VARIETES[id] || []).map((x) => x.n).filter((n) => !vs.includes(n)).sort((a, b) => a.localeCompare(b, "fr")), opt = (l) => l.map((v) => `<option>${esc(v)}</option>`).join("");
+  $("#varRecolte").innerHTML = `<option value="">Sans préciser</option>` + (vs.length ? `<optgroup label="Dans mon jardin">${opt(vs)}</optgroup>` : "") + (autres.length ? `<optgroup label="${vs.length ? "Autres variétés" : "Variétés courantes"}">${opt(autres)}</optgroup>` : "");
+  const auPlan = [...new Set(S.planches.flatMap((p) => casesValides(p).map(([, x]) => x)).filter((x) => base(x) === id).map((x) => CULTURE[x].variete || ""))];
+  $("#varRecolte").value = auPlan.length === 1 ? auPlan[0] : "";
+  $("#varRecolteL").hidden = !vs.length && !autres.length;
   etapeRecolte("poids");
 }
 const kgTxt = (g) => (g >= 1000 ? fmt(g / 1000, g % 1000 ? (g % 100 ? 2 : 1) : 0) + " kg" : fmt(g) + " g");
@@ -944,16 +981,19 @@ $("#notes").addEventListener("click", (e) => {
 });
 
 let anVu = null, toutVoir = false;
+function anneesRec() {
+  const ici = String(auj().getFullYear()), annees = [...new Set([ici, ...recoltes().map((r) => r.d.slice(0, 4))])].sort().reverse();
+  return { ici, annees, an: annees.includes(anVu) ? anVu : ici };
+}
+const boutonsAn = (annees, an) => (annees.length > 1 ? `<div class="annees">${annees.map((a) => `<button type="button" class="${a === an ? "sel" : ""}" data-an="${a}" aria-pressed="${a === an}">${a}</button>`).join("")}</div>` : "");
 function rendreCarnet(B) {
-  const ici = String(auj().getFullYear());
-  const annees = [...new Set([ici, ...recoltes().map((r) => r.d.slice(0, 4))])].sort().reverse();
-  const an = annees.includes(anVu) ? anVu : ici;
+  const { annees, an, ici } = anneesRec();
   const liste = recoltes().filter((r) => r.d.startsWith(an)).sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
   const kg = liste.reduce((a, r) => a + r.g / 1000, 0), eur = liste.reduce((a, r) => a + (r.g / 1000) * CULTURE[r.c].prix, 0);
   const pct = B.kg && !S.exemple && an === ici ? Math.round((kg / B.kg) * 100) : null;
   const vus = toutVoir ? liste : liste.slice(0, 5);
   $("#carnet").innerHTML = `<h2>Mon carnet de récolte</h2>` +
-    (annees.length > 1 ? `<div class="annees">${annees.map((a) => `<button type="button" class="${a === an ? "sel" : ""}" data-an="${a}" aria-pressed="${a === an}">${a}</button>`).join("")}</div>` : "") + (liste.length
+    boutonsAn(annees, an) + (liste.length
     ? `<div class="compteurs"><div><b>${fmt(kg, kg < 10 ? 1 : 0)}<small> kg</small></b><span>récoltés en ${an}</span></div><div><b>${fmt(eur)}<small> €</small></b><span>économisés</span></div>${pct === null ? "" : `<div><b>${pct}<small> %</small></b><span>du prévu</span></div>`}</div>
       <ul class="journal">${vus.map((r) => `<li><span class="mini">${ico(CULTURE[r.c])}</span><span class="qui">${esc(CULTURE[r.c].nom)}${r.v ? `<small>${esc(r.v)}</small>` : ""}</span><span class="quand">${jourTxt(r.d)}</span><b>${kgTxt(r.g)}</b><button type="button" class="suppr-r" data-r="${r.id}" aria-label="Supprimer cette récolte">✕</button></li>`).join("")}</ul>
       ${liste.length > 5 ? `<button type="button" class="lien" id="toutVoir">${toutVoir ? "Réduire" : `Voir les ${liste.length} récoltes`}</button>` : ""}`
@@ -961,7 +1001,7 @@ function rendreCarnet(B) {
 }
 $("#carnet").addEventListener("click", async (e) => {
   const a = e.target.closest("[data-an]");
-  if (a) { anVu = a.dataset.an; toutVoir = false; return rendreCarnet(bilan()); }
+  if (a) { anVu = a.dataset.an; toutVoir = false; const B = bilan(); rendreRecoltes(B); return rendreCarnet(B); }
   if (e.target.closest("#toutVoir")) { toutVoir = !toutVoir; return rendreCarnet(bilan()); }
   const b = e.target.closest("[data-r]");
   if (!b) return;
