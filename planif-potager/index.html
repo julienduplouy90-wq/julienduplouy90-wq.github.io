@@ -10,11 +10,11 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/tomate-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=43">
+  <link rel="stylesheet" href="style.css?v=44">
 </head>
 <body>
   <header class="top">
-    <div class="marque"><img src="icon.svg" alt="" width="34" height="34"><span>Mon potager <b id="annee"></b><button type="button" id="zoneNom" title="Changer de climat"></button></span></div>
+    <div class="marque"><img src="icon.svg" alt="" width="34" height="34"><span><button type="button" id="potNom" title="Mes potagers"><span id="potTitre">Mon potager</span> <b id="annee"></b> <small aria-hidden="true">▾</small></button><button type="button" id="zoneNom" title="Changer de climat"></button></span></div>
     <nav class="onglets">
       <button class="onglet" data-v="aujardin">Au jardin</button>
       <button class="onglet actif" data-v="plan">Plan</button>
@@ -49,6 +49,7 @@
       <div class="carte" id="carnet"></div>
       <div class="carte plus">
         <h2>Aller plus loin</h2>
+        <button type="button" id="plusPotagers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="13" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3M6.500 14h6"/></svg><span><b>Mes potagers</b><small id="plusPotagersD"></small></span></button>
         <button type="button" id="plusFaire"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12C12 7 9 5 4 5c0 5 3 7 8 7M12 14c0-4 3-6 8-6 0 4-3 6-8 6"/></svg><span><b>Fais-moi mon potager</b><small>Un plan complet selon vos goûts et votre place</small></span></button>
         <button type="button" id="plusSuite" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span><b id="plusSuiteT">Préparer l'année suivante</b><small id="plusSuiteD">Chaque légume change de place tout seul</small></span></button>
         <button type="button" id="plusEau"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11zM9.5 14.5A2.6 2.6 0 0 0 12 17"/></svg><span><b>Combien d'eau prévoir ?</b><small>Le stock qu'il faut pour tout votre jardin</small></span></button>
@@ -305,6 +306,16 @@
     </form>
   </dialog>
 
+  <dialog id="potDlg">
+    <form method="dialog" class="dlg">
+      <div class="tete-dlg"><h2>Mes potagers</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
+      <ul id="potListe"></ul>
+      <h3>Ajouter un potager</h3>
+      <div class="actions colonne"><button type="button" class="btn plein" id="potFaire">Fais-moi mon potager</button><button type="button" class="btn" id="potVide">Partir d'un terrain vide</button></div>
+      <p class="note">Chaque potager garde son plan, son carnet de récolte et ses notes. « Sauvegarder », dans les réglages, enregistre celui qui est affiché.</p>
+    </form>
+  </dialog>
+
   <dialog id="eauDlg">
     <form method="dialog" class="dlg">
       <div class="tete-dlg"><h2>Combien d'eau prévoir ?</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
@@ -317,7 +328,7 @@
     <form method="dialog" class="dlg">
       <div class="tete-dlg"><h2>Fais-moi mon potager</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
       <div id="faireQ"></div>
-      <div id="faireR" hidden><div id="faireAvis"></div><figure id="faireJardin"><div id="faireMois"><button type="button" id="faireJouer" aria-label="Faire défiler les mois">▶</button><input type="range" id="faireCurseur" min="0" max="11" step="1" aria-label="Mois de l'année"><b id="faireMoisNom"></b></div><canvas id="faireVue" role="img"></canvas><figcaption id="faireActions"></figcaption></figure><h3>Chaque planche en détail</h3><div id="fairePlan" class="plans-prevus"></div></div>
+      <div id="faireR" hidden><div id="faireAvis"></div><div id="faireDans"></div><figure id="faireJardin"><div id="faireMois"><button type="button" id="faireJouer" aria-label="Faire défiler les mois">▶</button><input type="range" id="faireCurseur" min="0" max="11" step="1" aria-label="Mois de l'année"><b id="faireMoisNom"></b></div><canvas id="faireVue" role="img"></canvas><figcaption id="faireActions"></figcaption></figure><h3>Chaque planche en détail</h3><div id="fairePlan" class="plans-prevus"></div></div>
       <div class="actions fin collant"><button type="button" class="btn" id="faireRetour">Modifier</button><button type="button" class="btn" id="faireAutre">Autre idée</button><button type="button" class="btn plein" id="faireOk"></button></div>
     </form>
   </dialog>
@@ -357,19 +368,20 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=43"></script>
-  <script src="varietes.js?v=43"></script>
-  <script src="credits.js?v=43"></script>
-  <script src="jardin.js?v=43"></script>
-  <script src="voix.js?v=43"></script>
-  <script src="sol.js?v=43"></script>
-  <script src="journal.js?v=43"></script>
-  <script src="protege.js?v=43"></script>
-  <script src="poules.js?v=43"></script>
-  <script src="eau.js?v=43"></script>
-  <script src="ranger.js?v=43"></script>
-  <script src="suite.js?v=43"></script>
-  <script src="dossier.js?v=43"></script>
-  <script src="app.js?v=43"></script>
+  <script src="data.js?v=44"></script>
+  <script src="varietes.js?v=44"></script>
+  <script src="credits.js?v=44"></script>
+  <script src="jardin.js?v=44"></script>
+  <script src="voix.js?v=44"></script>
+  <script src="sol.js?v=44"></script>
+  <script src="journal.js?v=44"></script>
+  <script src="protege.js?v=44"></script>
+  <script src="poules.js?v=44"></script>
+  <script src="eau.js?v=44"></script>
+  <script src="potagers.js?v=44"></script>
+  <script src="ranger.js?v=44"></script>
+  <script src="suite.js?v=44"></script>
+  <script src="dossier.js?v=44"></script>
+  <script src="app.js?v=44"></script>
 </body>
 </html>

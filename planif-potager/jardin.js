@@ -1081,5 +1081,5 @@ function creerJardin(app) {
     dessinerBientot();
   }
   document.fonts?.ready.then(dessinerBientot);
-  return { image, photosPretes, placer: placerTout, dessinPlanche: (p) => imagePlanche({ ...p, id: "v", rot: 0 }), poserPres, reperes, nomDe: (o) => o.nom || espece(o) || T(o).nom, ouvrir: (o) => { if (trouver(o.id)) choisir(o); }, rendre, preparer, toutVoir, demanderTaille: () => $("#btnTerrain").onclick(), enAttente: () => !!attente, abandonner: () => { if (!attente) return false; choisir(null); return true; }, essais: { choisir, ecran, tous, passages, vue: () => vue, choisi: () => choisi, dessiner, placer } };
+  return { vignette, poserObjet: (o) => placeLogique(o, true), image, photosPretes, placer: placerTout, dessinPlanche: (p) => imagePlanche({ ...p, id: "v", rot: 0 }), poserPres, reperes, nomDe: (o) => o.nom || espece(o) || T(o).nom, ouvrir: (o) => { if (trouver(o.id)) choisir(o); }, rendre, preparer, toutVoir, demanderTaille: () => $("#btnTerrain").onclick(), enAttente: () => !!attente, abandonner: () => { if (!attente) return false; choisir(null); return true; }, essais: { choisir, ecran, tous, passages, vue: () => vue, choisi: () => choisi, dessiner, placer } };
 }
