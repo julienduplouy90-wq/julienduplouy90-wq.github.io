@@ -59,7 +59,7 @@ function nettoyer(s) {
     grille: 25, terrain: J.terrain, objets: J.objets,
     climat: ["string", "number"].includes(typeof s.climat) ? s.climat : "par",
     planches: s.planches.filter((p) => p && typeof p === "object").map((p) => ({
-      id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols * k, 120), rows: ent(p.rows * k, 40), serre: !!p.serre, ...(p.rond ? { rond: true, rows: ent(p.cols * k, 40), cols: ent(p.cols * k, 40) } : {}), ...J.place(p), ...(p.abri ? { abri: true } : {}), ...(p.note ? { note: String(p.note).slice(0, 1000) } : {}),
+      id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols * k, 120), rows: ent(p.rows * k, 40), serre: !!p.serre, ...(p.rond ? { rond: true, rows: ent(p.cols * k, 40), cols: ent(p.cols * k, 40) } : {}), ...J.place(p), ...(p.abri ? { abri: true } : {}), ...(p.note ? { note: String(p.note).slice(0, 1000) } : {}), ...(Object.hasOwn(EXPOS, p.expo) ? { expo: p.expo } : {}), ...(nettoyerSol(p.sol) ? { sol: nettoyerSol(p.sol) } : {}),
       // v1 : une case était un objet { p: culture }
       cases: Object.fromEntries(Object.entries(p.cases || {}).map(([k, v]) => [k, v && typeof v === "object" ? v.p : v]).filter(([k, v]) => /^\d+,\d+$/.test(k) && connue(v))),
     })),
@@ -452,7 +452,7 @@ function rendreJardin() {
         <button class="suppr" data-a="suppr" aria-label="Supprimer la planche">✕</button>
       </header>
       <div class="bac"><div class="grille" style="grid-template-columns:repeat(${p.cols},var(--case))">${cells}</div></div>
-      <footer><span>≈ ${fmt(kg, 1)} kg</span><label class="interrupteur"><input type="checkbox" data-a="serre" ${p.serre ? "checked" : ""}><span>Sous serre</span></label></footer>
+      <footer><span>≈ ${fmt(kg, 1)} kg</span><button type="button" class="btn-sol" data-a="sol">Sol et soleil</button><label class="interrupteur"><input type="checkbox" data-a="serre" ${p.serre ? "checked" : ""}><span>Sous serre</span></label></footer>${sol.resume(q) ? `<p class="sol-resume">${esc(sol.resume(q))}</p>` : ""}
     </article>`;
   }).join("") + (S.terrain ? "" : `<button class="ajout" id="ajout"><span>＋</span>Ajouter une planche</button>`);
 }
@@ -500,7 +500,8 @@ function rendreRecoltes(B) {
 
 /* ---------- Jardin entier (jardin.js) et planche ouverte ---------- */
 const nouvellePlanche = (rond) => (rond ? { id: uid(), nom: nomLibre("Bac"), cols: 4, rows: 4, rond: true, cases: {} } : { id: uid(), nom: nomLibre("Planche"), cols: 16, rows: 4, cases: {} });
-const jardin = creerJardin({ etat: () => S, culture: (id) => CULTURE[id], plants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin, noter: (el) => ouvrirNote({ el }),
+const sol = creerSol({ $, esc, isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), memo, rendre, info: (t) => info(t), ouvrirDlg: (d) => ouvrirDlg(d) });
+const jardin = creerJardin({ etat: () => S, culture: (id) => CULTURE[id], plants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin, noter: (el) => ouvrirNote({ el }), ouvrirSol: (p) => sol.ouvrir(p),
   nouvellePlanche: (rond) => nouvellePlanche(rond) });
 if (location.hostname === "localhost") window.__J = jardin; // essais
 function ouvrirPlanche(p) { ouverte = p.id; choix = ""; pris.clear(); rendre(); scrollTo(0, 0); majFondu(); }
@@ -668,6 +669,7 @@ J.addEventListener("click", async (e) => {
     S.planches.push({ id: uid(), nom: nomLibre("Planche"), cols: 16, rows: 4, cases: {} });
     return rendre();
   }
+  const so = e.target.closest('[data-a="sol"]'); if (so) return sol.ouvrir(S.planches.find((p) => p.id === so.closest(".planche").dataset.id));
   const b = e.target.closest('[data-a="suppr"]');
   if (!b) return;
   const p = S.planches.find((x) => x.id === b.closest(".planche").dataset.id);
@@ -1138,7 +1140,7 @@ $("#btnPlusTard").onclick = () => { try { localStorage.setItem(CLE_INSTALL, "1")
 const allerA = (v) => document.querySelector(`.onglet[data-v="${v}"]`).click();
 rendre();
 majInstaller();
-creerVoix({ etat: () => S, $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg, nomBas, plants, casesDe, nouvellePlanche, reperes: jardin.reperes, poserPres: jardin.poserPres,
+creerVoix({ etat: () => S, ouverte: () => (document.body.dataset.vue === "plan" && ouverte) || "", $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg, nomBas, plants, casesDe, nouvellePlanche, reperes: jardin.reperes, poserPres: jardin.poserPres,
   montrerPlanche: (p) => { allerA("plan"); if (S.terrain) { versJardin(); jardin.ouvrir(p); } } });
 allerA(mobile.matches ? "aujardin" : "plan"); // sur téléphone, on ouvre directement sur « Au jardin »
 if (premiereVisite) ouvrirAccueil(true);

@@ -1,0 +1,69 @@
+"use strict";
+/* Le sol d'une planche ou d'un bac : de quoi il est fait (terre, lasagne en couches…) et ce qu'on y apporte
+   (compost, engrais…), daté. Simple mémoire du jardinier : ne change ni les dates, ni les kilos estimés.
+   planche.sol = { type, couches: [{ m, e: cm }] du fond vers le haut, apports: [{ m, d, q }] } */
+const SOLS = { terre: "Terre", lasagne: "Lasagne", melange: "Terre + compost", terreau: "Terreau" };
+const EXPOS = { soleil: "Plein soleil", matin: "Soleil le matin", aprem: "Soleil l'après-midi", ombre: "Ombre" }; // planche.expo
+const MATIERES = {
+  carton: ["Carton", "#b08a5a"], bois: ["Bois", "#6d4a2c"], broyat: ["Broyat", "#a67c4e"], herbe: ["Herbe", "#7fa548"], feuilles: ["Feuilles mortes", "#b9742f"], paille: ["Paille", "#dcc06a"],
+  fumier: ["Fumier", "#5b4630"], compost: ["Compost", "#3d2c1e"], terre: ["Terre", "#7a5638"], terreau: ["Terreau", "#4b382a"],
+  engrais: ["Engrais", "#5f8f3c"], corne: ["Corne broyée", "#cfc7b4"], sang: ["Sang séché", "#7b2d26"], cendre: ["Cendre", "#a9a9a4"], purin: ["Purin d'ortie", "#6f7f3a"], engraisvert: ["Engrais vert", "#4f9a4a"], autre: ["Autre", "#9a958a"],
+};
+const COUCHES_SOL = ["carton", "bois", "broyat", "herbe", "feuilles", "paille", "fumier", "compost", "terre", "terreau"];
+const APPORTS_SOL = ["compost", "fumier", "engrais", "corne", "sang", "cendre", "purin", "engraisvert", "terreau", "broyat", "paille", "autre"];
+function nettoyerSol(s) {
+  if (!s || typeof s !== "object") return null;
+  const liste = (l) => (Array.isArray(l) ? l : []).filter((x) => x && Object.hasOwn(MATIERES, x.m)).slice(0, 200);
+  const net = {
+    ...(Object.hasOwn(SOLS, s.type) ? { type: s.type } : {}),
+    couches: liste(s.couches).slice(0, 30).map((x) => ({ m: x.m, ...(+x.e > 0 ? { e: Math.min(200, Math.round(+x.e)) } : {}) })),
+    apports: liste(s.apports).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x.d)).map((x) => ({ m: x.m, d: x.d, ...(x.q ? { q: String(x.q).slice(0, 60) } : {}) })),
+  };
+  return net.type || net.couches.length || net.apports.length ? net : null;
+}
+function creerSol({ $, esc, isoJour, jourTxt, memo, rendre, info, ouvrirDlg }) {
+  let p = null, b = null; // planche ouverte, brouillon (rien n'est gardé sans « Garder »)
+  const nomM = (m) => MATIERES[m][0], annee = (d) => (d.slice(0, 4) === isoJour().slice(0, 4) ? "" : " " + d.slice(0, 4));
+  function dessiner() {
+    $("#solTypes").innerHTML = Object.entries(SOLS).map(([k, t]) => `<button type="button" class="puce-sol" data-type="${k}" aria-pressed="${b.type === k}">${t}</button>`).join("");
+    $("#solExpo").innerHTML = Object.entries(EXPOS).map(([k, t]) => `<button type="button" class="puce-sol" data-expo="${k}" aria-pressed="${b.expo === k}">${t}</button>`).join("");
+    const L = b.type === "lasagne"; $("#solCouches").hidden = !L;
+    if (L) $("#solCouches").innerHTML = `<h3>Les couches</h3><p class="note">Touchez-les dans l'ordre, en partant du fond.</p><div class="puces-sol">${COUCHES_SOL.map((m) => `<button type="button" class="puce-sol" data-couche="${m}"><i style="background:${MATIERES[m][1]}"></i>${nomM(m)}</button>`).join("")}</div>` +
+      (b.couches.length ? `<div class="pile-sol"><small>Dessus</small>${b.couches.map((x, i) => `<div style="border-left-color:${MATIERES[x.m][1]}"><b>${nomM(x.m)}</b><label><input type="number" inputmode="numeric" min="0" max="200" data-e="${i}" value="${x.e || ""}" placeholder="cm" aria-label="Épaisseur de ${nomM(x.m)} en centimètres"><span> cm</span></label>${i < b.couches.length - 1 ? `<button type="button" data-monte="${i}" aria-label="Monter ${nomM(x.m)}">↑</button>` : "<span></span>"}<button type="button" data-ote="${i}" aria-label="Enlever ${nomM(x.m)}">✕</button></div>`).reverse().join("")}<small>Fond</small></div>` : "");
+    $("#solApports").innerHTML = [...b.apports.keys()].sort((x, y) => (b.apports[x].d < b.apports[y].d ? 1 : -1)).map((i) => { const x = b.apports[i]; return `<li><i style="background:${MATIERES[x.m][1]}"></i><span><b>${nomM(x.m)}</b>${x.q ? ` ${esc(x.q)}` : ""}<small>${jourTxt(x.d)}${annee(x.d)}</small></span><button type="button" data-retire="${i}" aria-label="Enlever cet apport">✕</button></li>`; }).join("");
+  }
+  const lireApport = () => { const m = $("#solQuoi").value; if (!m) return; b.apports.push({ m, d: $("#solDate").value || isoJour(), ...($("#solQte").value.trim() ? { q: $("#solQte").value.trim() } : {}) }); $("#solQuoi").value = ""; $("#solQte").value = ""; $("#solAjout").disabled = true; };
+  $("#solQuoi").innerHTML = `<option value="">Compost, engrais…</option>` + APPORTS_SOL.map((m) => `<option value="${m}">${m === "paille" ? "Paillage" : nomM(m)}</option>`).join("");
+  $("#solQuoi").onchange = () => { $("#solAjout").disabled = !$("#solQuoi").value; };
+  $("#solAjout").onclick = () => { lireApport(); dessiner(); };
+  $("#solDlg form").addEventListener("submit", (e) => e.preventDefault());
+  $("#solDlg").addEventListener("input", (e) => { const i = e.target.dataset.e; if (i !== undefined) b.couches[i].e = Math.max(0, Math.min(200, Math.round(+e.target.value || 0))); });
+  $("#solDlg").addEventListener("click", (e) => {
+    const d = e.target.closest("button")?.dataset; if (!d) return;
+    if (d.type) b.type = b.type === d.type ? "" : d.type;
+    else if (d.expo) b.expo = b.expo === d.expo ? "" : d.expo;
+    else if (d.couche) b.couches.push({ m: d.couche });
+    else if (d.monte) { const i = +d.monte; [b.couches[i], b.couches[i + 1]] = [b.couches[i + 1], b.couches[i]]; }
+    else if (d.ote) b.couches.splice(+d.ote, 1);
+    else if (d.retire) b.apports.splice(+d.retire, 1);
+    else return;
+    dessiner();
+  });
+  $("#solFermer").onclick = () => $("#solDlg").close();
+  $("#solOk").onclick = () => {
+    lireApport(); // choisi mais pas encore ajouté : on ne le perd pas
+    const net = nettoyerSol(b); $("#solDlg").close();
+    if (JSON.stringify(net) === JSON.stringify(nettoyerSol(p.sol)) && (p.expo || "") === (b.expo || "")) return;
+    memo(); if (net) p.sol = net; else delete p.sol; if (b.expo) p.expo = b.expo; else delete p.expo;
+    rendre(); info("Gardé ✔");
+  };
+  return {
+    ouvrir(q) {
+      p = q; b = { type: "", couches: [], apports: [], ...JSON.parse(JSON.stringify(q.sol || {})), expo: q.expo || "" };
+      $("#solTitre").textContent = q.nom; $("#solDate").value = $("#solDate").max = isoJour(); $("#solQuoi").value = ""; $("#solQte").value = ""; $("#solAjout").disabled = true;
+      dessiner(); ouvrirDlg("#solDlg");
+    },
+    // « Lasagne, compost le 12 mars »
+    resume(q) { const s = q.sol, d = s?.apports.reduce((a, x) => (!a || x.d >= a.d ? x : a), null); return s || q.expo ? [EXPOS[q.expo], s?.type && SOLS[s.type], d && `${nomM(d.m).toLowerCase()} le ${jourTxt(d.d)}${annee(d.d)}`].filter(Boolean).join(", ") : ""; },
+  };
+}
