@@ -729,3 +729,28 @@ button { touch-action: manipulation; } /* deux touchers rapides sur + ou − : p
 .dit-taille input { width: 64px !important; flex: none; text-align: center; } .dit-taille em { flex: 1; }
 /* Annuler et refaire, sur la carte */
 .retours { position: absolute; left: 8px; top: 54px; display: flex; gap: 6px; z-index: 2; } .retours .outil { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 0 10px; } .retours .outil[hidden] { display: none; }
+/* La liste des éléments à ajouter, dépliable sur téléphone */
+.tout-voir { display: none; }
+@media (max-width: 820px) and (orientation: portrait) {
+  .panneau:not(.ouvert) .mot { display: flex; align-items: center; gap: 8px; } .mot > span { flex: 1; }
+  .tout-voir { display: block; flex: none; border: 1.5px solid var(--vert); background: var(--blanc); color: var(--vert); font-weight: 600; font-size: 14px; min-height: 38px; padding: 0 12px; border-radius: 12px; }
+  .panneau.deplie .ajouts { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px 2px; max-height: 46vh; overflow: hidden auto; } .panneau.deplie .ajouts button { white-space: normal; }
+}
+/* Le micro, sur la carte et dans une planche */
+#planDire { position: absolute; right: 8px; top: 54px; z-index: 2; display: inline-flex; align-items: center; gap: 5px; }
+.haut-planche { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; } #plancheDire { display: inline-flex; align-items: center; gap: 5px; margin-bottom: 8px; color: var(--vert); }
+/* Sol, couches et apports */
+.puces-sol { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.puce-sol { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 5px 12px; border: 1.5px solid var(--ligne); border-radius: 12px; background: var(--blanc); color: var(--encre); font-size: 15px; } .puce-sol[aria-pressed="true"] { background: var(--vert); border-color: var(--vert); color: #fff; }
+.puce-sol i, .apports i { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+#solDlg h3 { margin: 12px 0 2px; font-size: 16px; } #solDlg .note { margin: 0; }
+.pile-sol { margin-bottom: 12px; } .pile-sol small { color: var(--gris); font-size: 12.5px; }
+.pile-sol div { display: grid; grid-template-columns: 1fr auto 34px 34px; align-items: center; gap: 4px; border: 1px solid var(--ligne); border-left: 12px solid; padding: 3px 4px 3px 10px; } .pile-sol div + div { border-top: 0; } .pile-sol b { font-weight: 500; font-size: 15px; overflow-wrap: anywhere; } .pile-sol label { display: flex; align-items: center; gap: 4px; font-size: 14px; color: var(--gris); }
+.pile-sol input, .sol-ajout input { border: 1px solid var(--ligne); border-radius: 10px; background: var(--fond); color: var(--encre); font-family: inherit; } .sol-ajout input { padding: 6px 12px; } .pile-sol input { width: 46px; min-height: 34px; padding: 2px; text-align: center; font-size: 16px; } .pile-sol button, .apports button { width: 34px; height: 36px; border: 0; background: none; color: var(--gris); font-size: 16px; }
+.apports { list-style: none; margin: 6px 0; padding: 0; } .apports li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--ligne); padding: 4px 0; } .apports span { flex: 1; font-size: 15px; } .apports b { font-weight: 600; } .apports small { display: block; color: var(--gris); font-size: 13px; }
+.sol-ajout { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 12px; } .sol-ajout > * { min-width: 0; width: 100%; box-sizing: border-box; min-height: 44px; font-size: 16px; } @media (max-width: 420px) { .sol-ajout { grid-template-columns: 1fr; } }
+.btn-sol, .btn-terre.btn-note { border: 1px solid #b99b7c; background: #f5ebe0; color: #5b3f26; border-radius: 10px; min-height: 34px; padding: 0 10px; font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+.planche footer { flex-wrap: wrap; } .sol-resume { margin: 4px 6px 0; font-size: 13px; color: #5b3f26; }
+@media (max-height: 500px) and (orientation: landscape) { .panneau .ligne-nom .btn-note { flex: 1 0 40%; } }
+@media (max-width: 420px) { .pile-sol div { grid-template-columns: 1fr auto 28px 28px; gap: 2px; padding-left: 6px; border-left-width: 9px; } .pile-sol button { width: 28px; } .pile-sol label span { display: none; } .pile-sol input { width: 42px; } .pile-sol b { font-size: 14px; } .puce-sol { padding: 4px 10px; font-size: 14px; } }
+#solDlg h3:first-of-type { margin-top: 4px; }

@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/tomate-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=33">
+  <link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
   <header class="top">
@@ -58,6 +58,7 @@
       <div class="carte-jardin" id="carte">
         <canvas id="toile" tabindex="0" role="img" aria-label="Plan du jardin vu du dessus, à l'échelle"></canvas>
         <button type="button" class="outil" id="btnTerrain">Terrain</button>
+        <button type="button" class="outil" id="planDire"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Dire</button>
         <div class="retours"><button type="button" class="outil" id="planAnnuler" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5"/><path d="M4 10h10a5.5 5.5 0 0 1 0 11h-3"/></svg>Annuler</button><button type="button" class="outil" id="planRefaire" aria-label="Refaire ce qui vient d'être annulé" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 5 5-5 5"/><path d="M20 10H10a5.5 5.5 0 0 0 0 11h3"/></svg></button></div>
         <div class="zooms"><button type="button" class="outil" id="zoomMoins" aria-label="Voir plus large">−</button><button type="button" class="outil" id="zoomPlus" aria-label="Voir de plus près">＋</button><button type="button" class="outil" id="zoomTout" aria-label="Voir tout le jardin">⤢</button></div>
         <p class="avis-jardin" id="avisJardin" hidden></p>
@@ -71,7 +72,7 @@
         <div class="fiche" id="fiche"></div>
       </aside>
       <div class="terrain">
-        <button type="button" class="btn" id="retour" hidden>‹ Mon jardin</button>
+        <div class="haut-planche"><button type="button" class="btn" id="retour" hidden>‹ Mon jardin</button><button type="button" class="btn" id="plancheDire"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg> Dire</button></div>
         <div class="invite" id="terrainVide" hidden><p><b>Dessinez votre vrai jardin</b><br>Maison, allées, arbres et planches, tout à l'échelle.</p><button type="button" class="btn plein" id="terCreer">Commencer</button></div>
         <div class="aide" id="aide" hidden>
           <ol>
@@ -214,12 +215,27 @@
     </form>
   </dialog>
 
+  <dialog id="solDlg">
+    <form class="dlg" novalidate>
+      <h2 id="solTitre">Sol</h2>
+      <h3>Exposition</h3>
+      <div class="puces-sol" id="solExpo"></div>
+      <h3>De quoi est fait le sol ?</h3>
+      <div class="puces-sol" id="solTypes"></div>
+      <div id="solCouches" hidden></div>
+      <h3>Compost, engrais et amendements</h3>
+      <ul class="apports" id="solApports"></ul>
+      <div class="sol-ajout"><select id="solQuoi" aria-label="Quel apport ?"></select><input type="date" id="solDate" aria-label="Date"><input type="text" id="solQte" maxlength="60" placeholder="Quantité (facultatif)" aria-label="Quantité" autocomplete="off"><button type="button" class="btn" id="solAjout" disabled>+ Ajouter</button></div>
+      <div class="actions fin collant"><button type="button" class="btn" id="solFermer">Annuler</button><button type="button" class="btn plein" id="solOk">Garder</button></div>
+    </form>
+  </dialog>
+
   <dialog id="ditDlg">
     <form class="dlg" novalidate>
-      <h2>Qu'avez-vous fait ?</h2>
+      <h2>Dites-le, je m'en occupe</h2>
       <p class="note">Touchez le micro du clavier <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-label="micro"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>, puis parlez.</p>
       <div class="dit-saisie"><textarea id="ditTexte" rows="3" aria-label="Ce que vous avez fait" autocomplete="off"></textarea><button type="button" class="suppr-r" id="ditEffacer" aria-label="Effacer le texte">✕</button></div>
-      <p class="note" id="ditExemples">Par exemple :<br>« J'ai récolté 2 kilos de tomates »<br>« J'ai planté 4 courgettes dans la planche 2 »<br>« J'ai semé les carottes »<br>« Nouvelle planche de 2 m sur 1 m à côté de la maison »</p>
+      <p class="note" id="ditExemples">Par exemple :<br>« J'ai récolté 2 kilos de tomates »<br>« J'ai planté 4 courgettes dans la planche 2 »<br>« Remplace la mâche de la planche 1 par un concombre »<br>« J'ai mis du compost dans la planche 1 »<br>« Nouvelle planche de 2 m sur 1 m à côté de la maison »</p>
       <div id="ditListe" aria-live="polite"></div>
       <div class="actions fin collant"><button type="button" class="btn" id="ditFermer">Annuler</button><button type="button" class="btn plein" id="ditOk" disabled>Valider</button></div>
     </form>
@@ -251,11 +267,12 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=33"></script>
-  <script src="varietes.js?v=33"></script>
-  <script src="credits.js?v=33"></script>
-  <script src="jardin.js?v=33"></script>
-  <script src="voix.js?v=33"></script>
-  <script src="app.js?v=33"></script>
+  <script src="data.js?v=34"></script>
+  <script src="varietes.js?v=34"></script>
+  <script src="credits.js?v=34"></script>
+  <script src="jardin.js?v=34"></script>
+  <script src="voix.js?v=34"></script>
+  <script src="sol.js?v=34"></script>
+  <script src="app.js?v=34"></script>
 </body>
 </html>
