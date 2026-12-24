@@ -351,7 +351,7 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
   function commencerTrace() { if (!trace) return; const c = $("#faireCarte"), f = document.createElement("canvas"); clearTimeout(attente); f.width = c.width; f.height = c.height; f.getContext("2d").drawImage(c, 0, 0); trace.fond = f; trace.actif = true; c.classList.add("trace"); if (trace.doigt) navigator.vibrate?.(12); montrerTrace(); }
   function finirTrace(garde) {
     if (!trace) return; clearTimeout(trace.minuteur); const { actif, bouge, q } = trace, z = zoneTracee(); trace = null; $("#faireCarte")?.classList.remove("trace"); if (!actif) return; finTrace = performance.now();
-    if (garde && !bouge) return toucherCarte(q); if (garde && z[2] - z[0] >= 50 && z[3] - z[1] >= 50) F.libres.push(z); dessinerCarte();
+    if (garde && !bouge) { toucherCarte(q); finTrace = performance.now(); return; } if (garde && z[2] - z[0] >= 50 && z[3] - z[1] >= 50) F.libres.push(z); dessinerCarte(); finTrace = performance.now(); // compté après le calcul, qui peut être long sur un grand terrain
   }
   $("#faireQ").addEventListener("pointerdown", (e) => {
     if (trace) return finirTrace(false); if (e.target.id !== "faireCarte" || !carte || !enGrand() || e.button > 0) return; const q = surCarte(e), doigt = e.pointerType !== "mouse"; trace = { id: e.pointerId, q, fin: q, x: e.clientX, y: e.clientY, doigt };
