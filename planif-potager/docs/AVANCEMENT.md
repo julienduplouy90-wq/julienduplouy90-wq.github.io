@@ -77,6 +77,11 @@
 - Version 66, revêtement : paillage (foin et feuilles), bâche noire, bâche verte et toile tissée, aussi à la voix.
 - Version 66, plan : arbres, arbustes et petits fruits transparents seulement s'ils passent vraiment au-dessus d'un autre élément (`survole`, formes exactes) ; en pleine couleur sinon.
 - Version 66, nouveau potager : toucher le nom en haut, puis « ＋ Nouveau potager » ; trois façons de commencer, dont « Mon terrain vu du ciel » en direct (le potager n'est créé qu'une fois le terrain choisi). Même raccourci sur un plan vide, et « C'est un autre terrain » dans la fenêtre Terrain.
+- Version 67, coins : « Forme libre » s'appelle « Modifier les coins » ; le plan s'approche d'un petit élément (cabanon sur un grand terrain), sinon ses ronds se touchaient (`approcher`).
+- Version 67, cabanon : toit en tôle, aussi à la voix.
+- Version 67, poulailler : « Placer la cabane dans le parc », en la glissant ou en touchant sa place (`cabanePoules`, `o.cabane`) ; elle reste entière dans le parc, même de forme libre.
+- Version 67, revêtement : contour en rondins, planches, parpaings, pierres ou briques (`BORDS`, `o.bord`), sur toutes les formes, aussi à la voix (« entoure le gravier de rondins »).
+- Version 67, treillis : droit, en arche (au-dessus d'une allée), ou d'un bac à l'autre : il trouve seul deux bacs ou planches face à face, à 3 m au plus (`relier`). À la voix : « un treillis entre le bac 1 et le bac 2 ».
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 

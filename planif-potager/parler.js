@@ -5,6 +5,7 @@ const ELEMENTS_VOIX = [ // [type, aspect, mots, nom à garder : 1 = le mot dit]
   ["compost", "", "bac a compost|bac de compost|silo a compost|tas de compost|composteur|compost"], ["autre", "", "bac a sable|table de jardin|table de rempotage|table|salon de jardin|balancoire|trampoline|piscine|barbecue|ruche|hamac|portique|toboggan|fontaine|statue|garage|parking|voiture|etendoir|pergola|tonnelle|jacuzzi|spa|four a pain|four a pizza|toilettes seches|hotel a insectes|niche|clapier|brasero|cuisine d ete|panneau solaire", 1],
   ["maison", "", "maison|pavillon|habitation"], ["cabanon", "", "cabanon|cabane|abri de jardin|abri a outils|abri a velo|remise|chalet|abri"], ["serre", "", "serre tunnel|tunnel maraicher|tunnel de culture|serre"],
   ["terrasse", "", "terrasse|patio"], ["revetement", "", "revetement de sol|revetement au sol|revetement|sol"], ["revetement", "toile", "toile de paillage|toile tissee|bache tissee|toile hors sol|toile anti herbe|toile anti herbes|toile geotextile|geotextile"], ["revetement", "bacheverte", "bache verte|bache de couleur verte"], ["revetement", "bache", "bache d occultation|bache d ensilage|bache plastique|bache en plastique|bache noire|bache"], ["revetement", "paillage", "zone de paillage|zone de paillis|surface de paillage|paillage|paillis"], ["revetement", "herbe", "pelouse|gazon|zone d herbe|carre d herbe|coin d herbe"], ...["cailloux|galets", "gravier", "brf", "ecorces", "copeaux", "paille", "sable", "pouzzolane"].map((x) => ["revetement", { ecorces: "ecorce", copeaux: "ecorce" }[x] || x.split("|")[0], x.split("|").flatMap((y) => ["zone", "surface", "lit", "tapis", "sol", "coin"].flatMap((z) => [`${z} de ${y}`, `${z} d ${y}`])).join("|")]), ["allee", "", "allee|chemin|sentier|passage|passerelle"], ["haie", "", "haie"], ["cloture", "", "cloture|grillage|barriere|palissade|ganivelle|brise vue"], ["cloture", "", "muret|mur", 1],
+  ["treillis", "pont", "treillispont"], ["treillis", "arche", "treillis en arche|treillis arche|treillage en arche|arche de jardin|arche a grimpante|arche"], ["treillis", "droit", "treillis droit|treillis|treillage"],
   ["portillon", "", "portillon|petit portail|porte de jardin|porte du jardin"], ["portail", "coulissant", "portail coulissant"], ["portail", "battant", "portail battant"], ["portail", "", "grand portail|portail"],
   ["poulailler", "", "poulailler|parc a poules|enclos a poules|enclos des poules|parc des poules"], ["eau", "", "recuperateur d eau de pluie|recuperateur d eau|recuperateur|recup d eau|cuve d eau|cuve a eau|cuve|citerne|tonneau|reserve d eau|bidon"],
   ["puits", "", "puit|puits|forage"], ["mare", "bassin", "bassin"], ["mare", "", "mare aux canards|mare|etang|point d eau naturel"], ["robinet", "", "robinet|point d eau|arrivee d eau|eau de ville"],
@@ -21,7 +22,8 @@ const elementVoixA = (M, i) => { for (const e of ELEMENTS_VOIX) if (e.m.every((x
 // Matières et formes, selon l'élément
 const MATIERE_VOIX = { maison: [["tuile", /^tuiles?$/], ["ardoise", /^ardoises?$/], ["plat", /^plat|^plate$/], ["brun", /^(brune?|bois)$/]], terrasse: [["pave", /^(paves?|pavage|pavee?)$/], ["dalles", /^(dalles?|carrelage|carrelee|dallee)$/], ["beton", /^(beton|ciment|betonnee)$/], ["gravier", /^(graviers?|gravillons?)$/], ["cailloux", /^(cailloux|caillou|galets?)$/], ["bois", /^(bois|lames?)$/], ["terre", /^terre$/], ["herbe", /^(herbe|gazon|pelouse)$/]], banc: [["bois", /^bois$/], ["pierre", /^pierres?$/], ["metal", /^(metal|fer|alu|aluminium|acier)$/]], vigne: [["noir", /^(noire?|rouge)$/], ["blanc", /^(blanc|blanche)$/]], eau: [["carree", /^(carree?|rectangulaire)$/], ["ronde", /^ronde?$/]] };
 MATIERE_VOIX.portail = [["coulissant", /^coulissante?$/], ["battant", /^battants?$/]]; MATIERE_VOIX.portillon = [["bois", /^bois$/], ["metal", /^(metal|fer|alu|aluminium|acier)$/]];
-MATIERE_VOIX.cabanon = MATIERE_VOIX.maison; MATIERE_VOIX.allee = [...MATIERE_VOIX.terrasse, ["brf", /^brf$/], ["ecorce", /^(ecorces?|copeaux?)$/], ["sable", /^sable$/]];
+MATIERE_VOIX.cabanon = [...MATIERE_VOIX.maison, ["tole", /^toles?$/]]; MATIERE_VOIX.allee = [...MATIERE_VOIX.terrasse, ["brf", /^brf$/], ["ecorce", /^(ecorces?|copeaux?)$/], ["sable", /^sable$/]];
+const BORD_VOIX = /^bord(rondins|planches|parpaings|pierres|briques)$/; // un mot fabriqué par mots() (voix.js)
 MATIERE_VOIX.revetement = [...MATIERE_VOIX.allee.filter(([a]) => !/^(dalles|pave|beton|bois)$/.test(a)), ["paille", /^(paille|foin)$/], ["pouzzolane", /^pouzzolane$/], ["ardoise", /^ardoises?$/], ["paillage", /^(paillage|paillis)$/], ["bache", /^baches?$/], ["toile", /^toiles?$/]];
 const RONDS = new Set(["arbre", "arbuste", "puits", "robinet", "elec", "eau"]);
 const MAUVAIS_GESTE = /^(supprim|enlev|retir|effac|vire|degag|elimin|ote|jet|arrach|abat|demol|demont|detrui|deterr|ras(e|er|ee)$|coup|vide|remplac|recolt|cueill|ramass|annul|deplac|arros|taill|tond|nettoy)/, BON_GESTE = /^(cree|crea|ajout|rajout|construi|fabriqu|fai[tsr]|mont|prepar|install|amenag|mis|met|mets|mettre|mettons|pos|plac|plant|repiqu|dessin|trac|implant|veux|voudr|aimer|faut|prevo|ai|avons|a|fera|ajoute)/;
@@ -55,6 +57,8 @@ function detailsElement(M, at, o) {
     if (o.el === "arbre" && u && /^(ans?|annees?)$/.test(u)) { while (/^(age|agee|a|ayant|plante|il|y)$/.test(M[i - 1]) && i - 1 > at) { M.splice(--i, 1); } o.age = Math.round(N.v); ote(i, N.n + 1); continue; }
     if (o.el === "poulailler" && u && /^(poules?|poulettes?|gallines?|cocottes?)$/.test(u)) { o.poules = Math.round(N.v); ote(i, N.n + 1); continue; }
     if (o.el === "poulailler" && /^coqs?$/.test(M[i])) { o.coq = true; ote(i, 1); continue; }
+    if (o.el === "treillis" && /^entre[bp][c-n]+[bp][c-n]+$/.test(M[i])) { o.entre = M[i].slice(5).match(/[bp][c-n]+/g).map((q) => `${q[0] === "b" ? "bac" : "planche"} ${[...q.slice(1)].map((c) => "cdfghjklmn".indexOf(c)).join("")}`); ote(i, 1); continue; }
+    if (o.el === "revetement" && BORD_VOIX.test(M[i])) { o.bord = M[i].slice(4); ote(i, 1); continue; }
     if (u === "metrecarre") { o.surf = N.v; ote(i, N.n + 1); continue; }
     const x = (MATIERE_VOIX[o.el] || []).find(([, r]) => r.test(M[i])); if (x && !(M[i] === "terre" && !/^(en|de)$/.test(M[i - 1]))) { o.aspect = x[0]; ote(i, 1); continue; }
     if (o.el === "haie" && i === at + 1 && /^(de|d)$/.test(M[i]) && M[i + 1] && !nombreA(M, i + 1)) { M.splice(i, 2); i--; continue; } // « une haie de thuyas »
@@ -228,9 +232,10 @@ function fondreReglages(R, objets) {
     if (a.quoi !== "regle") return true;
     const r = a.els[0], o = r[0] === "@" ? R.creees[+r.slice(1)] : null, s = a.set, t = o ? o.el : objets.find((x) => x.id === r)?.type;
     if (s.matiere) { const m = (MATIERE_VOIX[t] || []).find(([, x]) => x.test(s.matiere)); if (m) s.aspect = m[0]; else R.inconnus.push("en " + s.matiere); delete s.matiere; if (!Object.keys(s).length) return false; }
-    const B = s.bouge, simple = Object.keys(s).every((k) => /^(l|w|prof|nom|aspect|litres|poules|coq|serre|age|bouge)$/.test(k)) && !(B && (B.dx || B.centre || B.dans));
+    if (s.bord && t !== "revetement") { R.inconnus.push("contour en " + s.bord); delete s.bord; if (!Object.keys(s).length) return false; }
+    const B = s.bouge, simple = Object.keys(s).every((k) => /^(l|w|prof|nom|aspect|bord|litres|poules|coq|serre|age|bouge)$/.test(k)) && !(B && (B.dx || B.centre || B.dans));
     if (!o || a.tu || o.tu || !simple || lourds.has(r)) { lourds.add(r); return true; }
-    const rond = o.rond || RONDS.has(o.el); for (const k of ["l", "w", "prof", "aspect", "litres", "poules", "coq", "serre", "age"]) if (s[k] !== undefined) o[k] = s[k]; if (rond && (s.l || s.w)) o.l = o.w = s.l || s.w;
+    const rond = o.rond || RONDS.has(o.el); for (const k of ["l", "w", "prof", "aspect", "bord", "litres", "poules", "coq", "serre", "age"]) if (s[k] !== undefined) o[k] = s[k]; if (rond && (s.l || s.w)) o.l = o.w = s.l || s.w;
     if (s.nom) { if (o.el) o.nom = s.nom; else o.nomme = s.nom; }
     if (B) { delete o.pres; delete o.presN; delete o.cote; delete o.vers; if (B.pres) { if (B.pres[0] === "@") o.presN = +B.pres.slice(1); else o.pres = B.pres; if (B.cote) o.cote = B.cote; } else o.vers = B.vers; }
     return false;
@@ -351,7 +356,7 @@ function etatA(M, k, V0) {
   if (/^ronde?s?$/.test(m)) return { n: n(1), set: { rond: true } }; if (/^(sol|planches?)$/.test(m) && /^(au|en|une?|a|le)$/.test(M[j - 1] || "")) return { n: n(1), set: { genre: "sol" } }; if (m === "pleine" && M[j + 1] === "terre") return { n: n(2), set: { genre: "sol" } };
   const N = nombreA(M, j), u = N && (M[j + N.n] || ""); if (u && /^(poules?|poulettes?)$/.test(u)) return { n: n(N.n + 1), set: { poules: Math.round(N.v) } }; if (u && /^(litres?|l)$/.test(u)) return { n: n(N.n + 1), set: { litres: Math.round(N.v) } }; if (u === "metrecube") return { n: n(N.n + 1), set: { litres: N.v * 1000 } };
   if (u && /^(ans?|annees?)$/.test(u)) return { n: n(N.n + 1), set: { age: Math.round(N.v) } };
-  if (/^coqs?$/.test(m)) return { n: n(1), set: { coq: true } };
+  if (/^coqs?$/.test(m)) return { n: n(1), set: { coq: true } }; if (BORD_VOIX.test(m)) return { n: n(1), set: { bord: m.slice(4) } };
   for (const l of Object.values(MATIERE_VOIX)) if (l.some(([a, r]) => r.test(m) && (!/^(brf|ecorce|sable|paille|pouzzolane|paillage|bache|toile)$/.test(a) || M[j - 1] === "en"))) return { n: n(1), set: { matiere: m } };
   return null;
 }
