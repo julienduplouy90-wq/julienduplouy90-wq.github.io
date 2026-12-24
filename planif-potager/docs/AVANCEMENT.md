@@ -59,6 +59,7 @@
 - **Version 60**, demande de l'utilisateur : la dictée crée en direct. Une petite barre en bas, le plan au-dessus qui se centre sur la planche touchée ; chaque demande se crée environ une seconde après avoir été comprise, sans valider. « Modifier », « Annuler » ou « Remettre » par demande ; « Annuler » les enlève une à une, la dernière d'abord, même la barre fermée. À la voix : « annule », « annule les tomates », « non, plutôt huit ». Seule la suppression d'un élément demande un oui. Aussi : plus d'écran « Plan » qui passe en un éclair à l'ouverture. Mise en ligne validée le 2026-12-24.
 - **Version 61**, demande de l'utilisateur : une planche ouverte se montre dans le même sens que sur le plan, même si elle ou le terrain a été tourné (la gauche reste la gauche) ; debout sur le plan, elle indique où est le haut.
 - Version 62 : la voix comprend quelle planche est désignée (« la deuxième », « chaque planche », « la suivante »…) et passe à la planche suivante quand c'est plein ; tous les éléments du plan se créent à la voix (`parler.js`), avec taille, matière et place ; « annule… » vise ce qui est dit, le bouton « Tout annuler » annule toute la dictée ; le plan zoome tout près de ce qui vient de changer.
+- Version 63 : la voix règle ce qui existe (taille, place, nom, sens, matière, copie : « la première fait 3 m sur 1, la deuxième 2 m sur 1 »), sans rien créer en plus ; le plan reste proche des planches quand le panneau ou le clavier prend la place.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
