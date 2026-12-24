@@ -145,6 +145,9 @@ function creationsA(M, reperes, valeur, avant = [], planches = []) {
   for (let i = 0; i < M.length; i++) {
     if (/^(milieu|centre)$/.test(M[i])) { let a = i; while (/^(au|en|plein|dans|le|a)$/.test(M[a - 1] || "")) a--; const f = /^(du|de)$/.test(M[i + 1] || "") && /^(jardin|potager|terrain)$/.test(M[i + 2] || "") ? 3 : 1; rang(i).centre = true; M.splice(a, i + f - a); i = a - 1; continue; }
     if (M[i] === "autour" && /^(jardin|potager|terrain|parcelle)$/.test(M[i + 2] || "")) continue;
+    // « une planche dans la serre », « une serre avec deux planches dedans »
+    { const la = M[i] === "dans" && /^(la|ma|une|notre|cette)$/.test(M[i + 1] || "") && M[i + 2] === "serre" ? 3 : M[i] === "dedans" ? 1 : 0; let k = i - 1; while (k >= 0 && M[k][0] !== "@" && !legumeA(M, k)) k--;
+      const o = la && k >= 0 && M[k][0] === "@" ? C[+M[k].slice(1)] : null, s = la === 3 || C.some((x) => x.el === "serre"); if (o && !o.el && s) { o.dans = true; M.splice(i, la); i--; continue; } }
     if (!Object.hasOwn(COTES, M[i]) || (M[i] === "sous" && M[i + 1] === "serre")) continue;
     let k = i + 1, cote = COTES[M[i]]; while (/^(de|du|des|d|la|le|les|l|a|au|ma|mon|mes|notre|tout|juste|droit|gauche|droite|cote|petit|petite|grand|grande|gros|vieux)$/.test(M[k] || "")) { cote ||= COTES[M[k]] || ""; k++; }
     if (k === i + 1 && !/^(derriere|devant|contre)$/.test(M[i])) continue;
@@ -263,12 +266,12 @@ function gesteA(M, i, quoi, q) {
    calc : le calcul en clair (« 3 × 50 g »), u : contenant
    planches : [{ id, nom }] */
 function comprendre(texte, planches = [], jour = new Date(), objets = [], avantC = []) {
-  let M = Array.isArray(texte) ? [...texte] : mots(texte.replace(/(premi[eè]re?|deuxi[eè]me|seconde?|troisi[eè]me|quatri[eè]me|cinqui[eè]me|sixi[eè]me)\s+(planche|bac|carr[ée])(?![a-zà-ÿ])/gi, (_, o, p) => `nieme ${{ p: 1, d: 2, s: /^si/i.test(o) ? 6 : 2, t: 3, q: 4, c: 5 }[o[0].toLowerCase()]} ${p}`)); const actions = [], inconnus = [], autres = [];
+  let M = Array.isArray(texte) ? [...texte] : motsRang(texte); const actions = [], inconnus = [], autres = [];
   const valeur = (m) => { const q = nombreA([m], 0); return q ? String(q.v) : singulier(m); };
   const remplacer = (M) => { for (let i = 0; i < M.length; i++) if (REMPLACER.test(M[i]) || CHANGER.test(M[i])) { let k = i + 1; while (/^(la|le|les|l|mon|ma|mes)$/.test(M[k] || "")) k++; const j = M.findIndex((x, y) => y > k && /^(par|avec|en|contre)$/.test(x)); if (elementVoixA(M, k) && !legumeA(M, k) && j > 0) { M[i] = "supprime"; M[j] = "ajoute"; } } }; // « remplace la haie par une clôture »
   const REPERES = [...planches.map((p) => ({ id: p.id, noms: [mots(p.nom).map(valeur)] })), ...objets.map((o) => ({ id: o.id, noms: o.noms.map((x) => mots(x).map(valeur)) }))].map((p) => ({ ...p, noms: p.noms.filter((n) => n.length) }));
   const nPlanches = (C) => [...avantC, ...C].filter((o) => !o.el && !o.tu).length, creer = () => { remplacer(M); return creationsA(M, REPERES, valeur, avantC, planches); };
-  let creees = creer(); if (nPlanches(creees) < 2 && !Array.isArray(texte) && /premi|deuxi|second|trois|quatri|cinqui|sixi/i.test(texte)) { M = mots(texte); creees = creer(); }
+  let creees = creer(); if (nPlanches(creees) < 2 && DEVOIX.recentes.length < 2 && (Array.isArray(texte) ? texte : motsRang(texte)).includes("nieme")) { M = sansRang(Array.isArray(texte) ? [...texte] : motsRang(texte)); creees = creer(); }
   const dC = avantC.length, CC = [...avantC, ...creees]; for (let i = 0; i < M.length; i++) if (M[i][0] === "@") M[i] = "@" + (+M[i].slice(1) + dC); for (const o of creees) if (o.presN !== undefined && o.presN < 0) delete o.presN;
   lieuxDits(M, planches, CC, M.some((m) => OTER.test(m) || VIDER.test(m) || REMPLACER.test(m)));
   const phrase = M.join(" "), intention = INTENTION.test(phrase), remplace = M.some((m) => REMPLACER.test(m)) || /\b(a la place|au lieu) d/.test(phrase), retire = remplace || M.some((m) => OTER.test(m) || VIDER.test(m));
@@ -541,7 +544,7 @@ const qTxt = (q) => (q.part ? "la moitié" : q.g ? (q.g >= 1000 ? String(q.g / 1
 const estimer = (a) => (a.v || !a.n ? 0 : a.petit ? 12 : a.u === "botte" ? BOTTE[a.id] || 0 : a.u ? 0 : PIECE[a.id] || 0);
 
 /* Branché par app.js, qui prête ses fonctions (comme creerJardin). */
-function creerVoix({ etat, $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, nomBas, plants, casesDe, nouvellePlanche, reperes, poserPres, nouvelObjet, placerObjet, mettreTerrain, nomType, preciser, montrerPlanche, ouverte, avec, remettre, suivre, histo, poserHisto, allerA, versJardin, ouvrirPlanche, viser, gain }) {
+function creerVoix({ etat, $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, nomBas, plants, casesDe, nouvellePlanche, reperes, poserPres, nouvelObjet, placerObjet, mettreTerrain, nomType, preciser, montrerPlanche, ouverte, avec, remettre, suivre, histo, poserHisto, allerA, versJardin, ouvrirPlanche, viser, gain, regler, tailleDite, choisi, genre, dansLaSerre, contour, tourDuTerrain }) {
 /* ---------- Placer sur une planche ---------- */
 // Cherche la place de n plants (ou de rangs entiers) ; renvoie les cases à remplir et ce qui tient.
 // dans : si donné, seulement sur ces cases (la place libérée).
@@ -579,7 +582,7 @@ const vifs = () => dits.filter((a) => !a.non);
 const carreaux = (cm, max) => Math.max(1, Math.min(max, Math.round(cm / 25)));
 const metres = (c) => String(c / 4).replace(".", ",");
 let dits = [], ditTexte = null, ditInconnus = [], ditAutres = [], ditRefus = "";
-const VERBES = { rec: "Récolté", pla: "Planté", sem: "Semé" }, TITRES = { ...VERBES, ote: "À enlever", prevu: "À prévoir", apport: "Apporté", sol: "Sol", expo: "Exposition", prof: "Profondeur", prot: "Protection", supp: "À supprimer" };
+const VERBES = { rec: "Récolté", pla: "Planté", sem: "Semé" }, TITRES = { ...VERBES, ote: "À enlever", prevu: "À prévoir", apport: "Apporté", sol: "Sol", expo: "Exposition", prof: "Profondeur", prot: "Protection", supp: "À supprimer", regle: "Réglé" };
 const auSol = (a) => a.quoi === "apport" || a.quoi === "sol" || a.quoi === "expo" || a.quoi === "prof" || a.quoi === "prot";
 const surPlan = (a) => a.quoi === "ote" || a.quoi === "prevu" || a.quoi === "supp"; // prépare le plan : ni date, ni « fait »
 const source = (a) => a.pour && dits.find((x) => x.grp === a.pour); // ce qui est remplacé par a
@@ -616,18 +619,20 @@ function comprendreDit(t) {
     if (o.el) return { ...o, p: { id: v ? v.p.id : uid() }, k: uid() };
     const p = nouvellePlanche(o.rond, o.bac); if (o.pieds) p.pieds = true; if (o.prof) p.prof = o.prof;
     if (o.l || o.w) { p.cols = carreaux(o.l || Math.max(o.w, p.cols * 25), p.rond ? 40 : 120); p.rows = p.rond ? p.cols : carreaux(o.w || p.rows * 25, 40); }
-    if (o.serre) p.serre = true;
+    if (o.serre || o.dans) p.serre = true;
     if (v) p.id = v.p.id;
     return { ...o, p, k: uid() };
   }); });
   let reste = 0, d = null;
   neuves.forEach((x, i) => { // les numéros dans l'ordre dit ; « trois planches » : l'une sous l'autre
-    const o = R.creees[i]; if (o.el) return; x.p.nom = o.numero; x.suit = o.lot > 1 ? null : reste > 0 && !o.pres && o.presN === undefined && !o.vers ? d : null; if (o.lot > 1) reste = o.lot; reste--; d = x.p.id;
+    const o = R.creees[i]; if (o.el) return; x.p.nom = o.nomme || o.numero; x.suit = o.lot > 1 ? null : reste > 0 && !o.pres && o.presN === undefined && !o.vers ? d : null; if (o.lot > 1) reste = o.lot; reste--; d = x.p.id;
   });
+  const vrai = (x) => (x?.[0] === "@" ? neuves[+x.slice(1)]?.p.id : x);
   const lus = R.actions.map((a) => [a, cle(a)]);
   dits = lus.map(([a, c]) => reprendre(a, c, () => {
     if (a.planche?.[0] === "@") a.planche = neuves[+a.planche.slice(1)].p.id;
     if (a.parmi) a.parmi = a.parmi.map((x) => neuves[+x.slice(1)].p.id);
+    if (a.quoi === "regle") { const s = { ...a.set }, B = s.bouge; for (const k of ["comme", "echange"]) if (s[k]) s[k] = vrai(s[k]); if (B) s.bouge = { ...B, ...(B.pres ? { pres: vrai(B.pres) } : {}), ...(B.dans ? { dans: vrai(B.dans) } : {}) }; return { ...a, k: uid(), els: a.els.map(vrai), set: s }; }
     if (a.quoi === "supp") return { ...a, k: uid(), flou: a.els.length > 1 && a.els[0].endsWith("?"), els: a.els.map((x) => x.replace("?", "")) };
     if (auSol(a)) return { ...a, k: uid(), ou: a.planche || planche0 || "" };
     if (a.v) { a.id = avecVariete(a.id, a.v); connue(a.id); }
@@ -649,7 +654,8 @@ function comprendreDit(t) {
 }
 // Rejoue les plantations l'une après l'autre, sur une copie, pour savoir ce qui tient.
 function simulerVoix() {
-  const etats = {}, de = (id) => (etats[id] ||= ((p) => ({ ...p, cases: { ...p.cases } }))(toutes().find((x) => x.id === id)));
+  const tailles = vifs().filter((a) => a.quoi === "regle"), regles = (p) => { const v = { ...p, cases: { ...p.cases } }; for (const a of tailles) if (a.els[0] === p.id) { if (a.set.rond) v.rond = true; const q = tailleDite(v, a.set, a.set.comme && elVoix(a.set.comme)); if (q) { v.cols = carreaux(q.l, v.rond ? 40 : 120); v.rows = v.rond ? v.cols : carreaux(q.w, 40); } if (a.set.serre) v.serre = true; } return v; };
+  const etats = {}, de = (id) => (etats[id] ||= regles(toutes().find((x) => x.id === id)));
   for (const a of vifs()) if (a.quoi === "ote") {
     a.ote = null; a.libre = {};
     for (const id of a.ou === "tout" ? ouOter(a).map((p) => p.id) : a.ou ? [a.ou] : []) {
@@ -657,7 +663,7 @@ function simulerVoix() {
       a.libre[id] = new Set(o.cles); a.ote = { cles: (a.ote?.cles || 0) + o.cles.length, plants: (a.ote?.plants || 0) + o.plants, total: (a.ote?.total || 0) + (o.total || 0) };
     }
   }
-  for (const a of vifs()) if (a.quoi === "ote" || a.quoi === "supp" || auSol(a)) continue; else if (a.ou === "place") { // là où quelque chose vient d'être enlevé ; sans nombre dit : toute la place libérée
+  for (const a of vifs()) if (a.quoi === "ote" || a.quoi === "supp" || a.quoi === "regle" || auSol(a)) continue; else if (a.ou === "place") { // là où quelque chose vient d'être enlevé ; sans nombre dit : toute la place libérée
     const x = source(a), freres = vifs().filter((y) => y.pour === a.pour && y.ou === "place" && !y.n && !y.rangs); let reste = a.n || Infinity; a.place = { mis: 0, plants: 0, voulu: a.n || 0, neuves: {} };
     for (const [id, cles] of Object.entries(x?.libre || {})) {
       let dans = cles; if (freres.length > 1 && !a.n) { const l = [...cles].sort((p, q) => p.split(",")[1] - q.split(",")[1] || p.split(",")[0] - q.split(",")[0]), i = freres.indexOf(a), t = Math.ceil(l.length / freres.length); dans = new Set(l.slice(i * t, (i + 1) * t)); } // deux remplaçants : moitié-moitié
@@ -686,7 +692,21 @@ function repartir(a, de) {
   }
 }
 const elDe = (id) => reperes().find((o) => o.id === id) || etat().planches.find((p) => p.id === id);
-const pretVoix = (a) => (!a.quoi ? false : a.quoi === "supp" ? !a.flou && !!a.oui : auSol(a) ? !!a.ou : a.quoi === "ote" ? !!a.ote?.cles : a.quoi === "rec" ? a.g > 0 : a.ou === "deja" || (a.place && a.place.mis > 0));
+// L'élément du plan, ou celui qui vient d'être dit
+const elVoix = (id) => etat().planches.find((p) => p.id === id) || (etat().objets || []).find((o) => o.id === id) || ((x) => x && (x.el ? { id, type: x.el, l: nomType(x).l, w: nomType(x).w, aspect: x.aspect, nom: nomType(x).nom } : x.p))(neuves.find((x) => x.p.id === id && !x.non));
+const nomEl = (id) => { const o = elVoix(id); return o ? (o.cols ? o.nom : reperes().find((x) => x.id === id)?.nom || o.nom || nomType({ el: o.type }).nom) : ""; };
+const enMetres = (q, o) => { const m = (cm) => String(Math.round(cm) / 100).replace(".", ","), c = (cm, max) => (o.cols ? carreaux(cm, max) * 25 : cm); return o.rond || nomType({ el: o.type || "maison" }).rond ? `Ø ${m(c(q.l, 40))} m` : `${m(c(q.l, 120))} × ${m(c(q.w, 40))} m`; };
+// La taille d'un élément après ce réglage (et ceux dits avant lui)
+function tailleApres(a) { let o = elVoix(a.els[0]); if (!o) return null; o = { ...o }; for (const x of dits) { if (x !== a && (x.non || x.quoi !== "regle" || x.els[0] !== a.els[0])) continue; if (x.set.rond) o.rond = true; const q = tailleDite(o, x.set, x.set.comme && elVoix(x.set.comme)); if (x === a) return q && { q, o }; if (q) { if (o.cols) { o.cols = carreaux(q.l, 120); o.rows = carreaux(q.w, 40); } else { o.l = q.l; o.w = q.w; } } } return null; }
+const OU_VERS = { h: "en haut", b: "en bas", g: "à gauche", d: "à droite", N: "au nord", S: "au sud", E: "à l'est", O: "à l'ouest", c: "dans un coin" }, BOUGE = { h: "vers le haut", b: "vers le bas", g: "vers la gauche", d: "vers la droite", N: "vers le nord", S: "vers le sud", E: "vers l'est", O: "vers l'ouest" };
+function resumeRegle(a) {
+  const s = a.set, B = s.bouge, t = tailleApres(a), cm = (v) => (v >= 100 ? String(v / 100).replace(".", ",") + " m" : v + " cm");
+  return [t && enMetres(t.q, t.o), s.rond && "rond", s.genre && { sol: "au sol", bac: "en bac", pieds: "en bac surélevé" }[s.genre], s.prof && `${s.prof} cm de profondeur`, s.aspect && (ASPECTS_JARDIN[s.aspect] || "").toLowerCase(), s.litres && `${s.litres.toLocaleString("fr-FR")} L`, s.poules && `${s.poules} poules`, s.coq && "un coq", Number.isFinite(s.age) && `${s.age} ans`, s.serre && "sous serre", s.nom && `s'appelle « ${esc(s.nom)} »`, s.tourne && `tourné de ${Math.abs(s.tourne)}°`, s.sens && (s.sens === "v" ? "à la verticale" : "à l'horizontale"), s.echange && `échangé avec ${esc(nomEl(s.echange))}`,
+    B && (B.pres ? `près de : ${esc(nomEl(B.pres))}` : B.dans ? "dans la serre" : B.centre ? "au milieu" : B.dx ? `${cm(B.cm)} ${BOUGE[B.dx]}` : [...B.vers].map((v) => OU_VERS[v]).join(" "))].filter(Boolean).join(" · ") || "Rien à changer";
+}
+const surTerrain = (a) => !!(a.set.bouge || a.set.tourne || a.set.sens || a.set.echange);
+const pretRegle = (a) => !!elVoix(a.els[0]) && Object.keys(a.set).some((k) => k !== "perdu") && (!surTerrain(a) || avecTerrain() || !!terrainDit());
+const pretVoix = (a) => (!a.quoi ? false : a.quoi === "regle" ? pretRegle(a) : a.quoi === "supp" ? !a.flou && !!a.oui : auSol(a) ? !!a.ou : a.quoi === "ote" ? !!a.ote?.cles : a.quoi === "rec" ? a.g > 0 : a.ou === "deja" || (a.place && a.place.mis > 0));
 function rendreVoix() {
   orphelins(); simulerVoix();
   const htmls = [...neuves.map((x) => {
@@ -696,7 +716,11 @@ function rendreVoix() {
       <div class="dit-champ dit-taille"><input type="text" inputmode="decimal" data-t="cols" value="${metres(p.cols)}" aria-label="${p.rond ? "Diamètre" : "Longueur"} en mètres">${p.rond ? "" : `<span>×</span><input type="text" inputmode="decimal" data-t="rows" value="${metres(p.rows)}" aria-label="Largeur en mètres">`}<em>m</em></div>
       ${etat().terrain ? `<label class="dit-champ"><span class="ou">Où ?</span><select data-t="pres" aria-label="Où ?"><option value="">Au milieu</option>${reperes().map((o) => `<option value="${o.id}" ${o.id === x.pres ? "selected" : ""}>Près de : ${esc(o.nom)}</option>`).join("")}</select></label>` : ""}
       ${x.perdu ? `<p class="alerte">« ${esc(x.perdu)} » n'est pas sur votre plan.</p>` : ""}<p class="note">${dit(x.l, p.cols) || dit(x.w, p.rows) ? "Arrondi : le plan avance par carrés de 25 cm. " : ""}${etat().terrain ? "Vous pourrez la glisser avec le doigt." : ""}</p></div>`];
-  }), ...dits.map((a) => {
+  }), ...dits.filter((a) => a.quoi !== "regle" || elVoix(a.els[0])).map((a) => {
+    if (a.quoi === "regle") {
+      const tete = teteDit(a, "", esc(nomEl(a.els[0])), resumeRegle(a)), t = tailleApres(a), cm = (v) => String(Math.round(v) / 100).replace(".", ","), rond = t && /^Ø/.test(enMetres(t.q, t.o)); if (a.non) return [a, tete];
+      return [a, `${tete}<div class="dit-corps">${t ? `<div class="dit-champ dit-taille"><input type="text" inputmode="decimal" data-t="l" value="${cm(t.q.l)}" aria-label="${rond ? "Diamètre" : "Longueur"} en mètres">${rond ? "" : `<span>×</span><input type="text" inputmode="decimal" data-t="w" value="${cm(t.q.w)}" aria-label="Largeur en mètres">`}<em>m</em></div>${t.o.cols && (Math.abs(t.q.l % 25) > 1 || (!rond && Math.abs(t.q.w % 25) > 1)) ? '<p class="note">Arrondi : le plan avance par carrés de 25 cm.</p>' : ""}` : ""}${a.set.perdu ? `<p class="alerte">« ${esc(a.set.perdu)} » n'est pas sur votre plan.</p>` : ""}${surTerrain(a) && !avecTerrain() && !terrainDit() ? '<p class="alerte">Dites d\'abord la taille du terrain : « mon terrain fait 20 mètres sur 15 ».</p>' : ""}</div>`];
+    }
     const c = a.quoi === "supp" ? { nom: a.flou || a.els.length > 1 ? `${elDe(a.els[0]).nom} × ${a.els.length}` : elDe(a.els[0]).nom } : a.tout ? { nom: "Tout" } : a.quoi === "apport" ? { nom: MATIERES[a.m][0] } : a.quoi === "sol" ? { nom: "Lasagne" } : a.quoi === "expo" ? { nom: EXPOS[a.x] } : a.quoi === "prof" ? { nom: a.cm + " cm" } : a.quoi === "prot" ? { nom: PROTECS[a.t].nom } : CULTURE[a.id], tete = teteDit(a, a.tout || a.quoi === "supp" || auSol(a) ? "" : ico(c), `${esc(c.court || c.nom.split(" (")[0])}${c.variete ? ` ${esc(c.variete)}` : ""}`, esc(resumeDit(a)));
     if (a.non) return [a, tete];
     let corps;
@@ -735,7 +759,7 @@ function rendreVoix() {
 function carteElement(x) {
   const T = x.el === "terrain" ? { nom: "Terrain", l: x.l, w: x.w } : nomType(x), cm = (v) => String(Math.round(v) / 100).replace(".", ","), l = x.l || T.l, w = T.rond ? l : x.w || T.w, dim = T.point ? "" : T.rond ? `Ø ${cm(l)} m` : x.tour ? "tout le côté" : `${cm(l)} × ${cm(w)} m`, champ = (t, v, n) => `<input type="text" inputmode="decimal" data-t="${t}" value="${cm(v)}" aria-label="${n} en mètres">`;
   const cotes = { h: "en haut", b: "en bas", g: "à gauche", d: "à droite" }, sansPlan = !neuvePrete(x);
-  return `${teteDit(x, "", esc(T.nom), [x.non ? "" : "Créé", dim, x.tour ? cotes[x.tour] : "", x.litres ? `${x.litres.toLocaleString("fr-FR")} L` : "", x.poules ? `${x.poules} poules` : ""].filter(Boolean).join(" · "))}<div class="dit-corps">${sansPlan ? '<p class="alerte">Dites d\'abord la taille du terrain : « mon terrain fait 20 mètres sur 15 ».</p>' : ""}
+  return `${teteDit(x, "", esc(T.nom), [x.non ? "" : "Créé", dim, x.tour ? cotes[x.tour] : "", x.litres ? `${x.litres.toLocaleString("fr-FR")} L` : "", x.poules ? `${x.poules} poules` : "", Number.isFinite(x.age) ? `${x.age} ans` : ""].filter(Boolean).join(" · "))}<div class="dit-corps">${sansPlan ? '<p class="alerte">Dites d\'abord la taille du terrain : « mon terrain fait 20 mètres sur 15 ».</p>' : ""}
     ${T.point || x.tour ? "" : `<div class="dit-champ dit-taille">${champ("l", l, T.rond ? "Diamètre" : "Longueur")}${T.rond ? "" : `<span>×</span>${champ("w", w, "Largeur")}`}<em>m</em></div>`}
     ${etat().terrain && x.el !== "terrain" && !x.tour ? `<label class="dit-champ"><span class="ou">Où ?</span><select data-t="pres" aria-label="Où ?"><option value="">Place conseillée</option>${reperes().map((o) => `<option value="${o.id}" ${o.id === x.pres ? "selected" : ""}>Près de : ${esc(o.nom)}</option>`).join("")}</select></label>` : ""}
     ${x.perdu ? `<p class="alerte">« ${esc(x.perdu)} » n'est pas sur votre plan.</p>` : ""}<p class="note">Vous pourrez ${x.el === "terrain" ? "le changer avec « Terrain »" : "le glisser avec le doigt"}.</p></div>`;
@@ -776,8 +800,8 @@ function suite(vite) {
 function creer(vite) {
   if (JSON.stringify(etat()) !== vivant) return figer();
   const mur = (x) => vite === "tout" || estFaite(x) || Date.now() - x.vu >= DELAI - 5;
-  const L = unites().map((u) => u.membres.filter((x) => !x.non && (x.p ? neuvePrete(x) : pretVoix(x)) && mur(x) && (!x.el || x.el === "terrain" || avecTerrain() || mur(terrainDit())) && !neuves.some((n) => n.p.id === x.ou && !mur(n)))).filter((l) => l.length && !l.some((a) => a.pour && !l.some((y) => y.grp === a.pour) && a.ou === "place"));
-  const cle = JSON.stringify(L.map((l) => l.map(({ vu, ouvert, pos, sig, sorte, touche, tuDit, place, ote, libre, ouAvant, ...x }) => x)));
+  const L = unites().map((u) => u.membres.filter((x) => !x.non && (x.p ? neuvePrete(x) : pretVoix(x)) && mur(x) && (!x.el || x.el === "terrain" || avecTerrain() || mur(terrainDit())) && !neuves.some((n) => (n.p.id === x.ou || x.els?.includes(n.p.id)) && !mur(n)))).filter((l) => l.length && !l.some((a) => a.pour && !l.some((y) => y.grp === a.pour) && a.ou === "place"));
+  const cle = JSON.stringify(L.map((l) => l.map(({ vu, ouvert, pos, sig, sorte, touche, tuDit, dire, place, ote, libre, ouAvant, ...x }) => x)));
   if (cle === faite) return;
   const avantS = JSON.parse(vivant), avant = dernierFait, vieux = faite ? JSON.parse(faite).flat() : []; faite = cle; dernierFait = L.flat().map((x) => x.k);
   const photos = []; let r = null;
@@ -790,21 +814,22 @@ function creer(vite) {
   rendre(); if (etat().terrain && !avantS.terrain) versJardin(); vivant = JSON.stringify(etat());
   surDepart(rendreVoix);
   // Montrer ce qui vient de changer
-  const neufs = L.flat().filter((x) => !avant.includes(x.k)), change = neufs.length ? neufs : L.flat().filter((x) => { const y = vieux.find((z) => z.k === x.k); return y && JSON.stringify([y.ou, y.n, y.p?.cols, y.p?.rows, y.pres]) !== JSON.stringify([x.ou, x.n, x.p?.cols, x.p?.rows, x.pres]); }), x = change[change.length - 1] || vieux.filter((y) => !dernierFait.includes(y.k)).pop();
+  const neufs = L.flat().filter((x) => !avant.includes(x.k)), change = neufs.length ? neufs : L.flat().filter((x) => { const y = vieux.find((z) => z.k === x.k); return y && JSON.stringify([y.ou, y.n, y.p?.cols, y.p?.rows, y.pres, y.set]) !== JSON.stringify([x.ou, x.n, x.p?.cols, x.p?.rows, x.pres, x.set]); }), x = change[change.length - 1] || vieux.filter((y) => !dernierFait.includes(y.k)).pop();
+  const g = gain(B); $("#ditGain").textContent = g; $("#ditGain").hidden = !g;
   const Z = zones(avantS), plantes = Z.filter((z) => z.cases); // les plants posés d'abord, sinon les éléments neufs
   if (Z.length) { cible = plantes.length ? plantes : Z; viser(cible); }
-  else if (x) { const id = x.p?.id || (x.ou === "deja" ? auPlanVoix(x.id)[0]?.id : x.ou === "place" ? Object.keys(source(x)?.libre || {})[0] : x.ou === "tout" || x.quoi === "supp" ? "" : x.ou); cible = id ? [{ id, cases: null }] : null; if (x.quoi !== "rec") viser(cible); }
-  const g = gain(B); $("#ditGain").textContent = g; $("#ditGain").hidden = !g;
+  else if (x) { const id = x.p?.id || (x.quoi === "regle" ? x.els[0] : x.ou === "deja" ? auPlanVoix(x.id)[0]?.id : x.ou === "place" ? Object.keys(source(x)?.libre || {})[0] : x.ou === "tout" || x.quoi === "supp" ? "" : x.ou); cible = id ? [{ id, cases: null }] : null; if (x.quoi !== "rec") viser(cible); }
 }
 // Ce qui a changé sur le plan depuis l'état d'avant : [{ id, cases: [[r, c]] ou null pour tout l'élément }]
 function zones(avant) {
   const V = new Map([...avant.planches, ...(avant.objets || [])].map((o) => [o.id, o])), L = [];
-  for (const o of [...etat().planches, ...(etat().objets || [])]) { const v = V.get(o.id); if (!v) { L.push({ id: o.id, cases: null, neuf: true }); continue; } if (!o.cols) continue; const c = [...new Set([...Object.keys(o.cases), ...Object.keys(v.cases)])].filter((k) => o.cases[k] !== v.cases[k]); if (c.length) L.push({ id: o.id, cases: c.map((k) => k.split(",").map(Number)) }); }
+  for (const o of [...etat().planches, ...(etat().objets || [])]) { const v = V.get(o.id); if (!v) { L.push({ id: o.id, cases: null, neuf: true }); continue; } const change = ["x", "y", "rot", "l", "w", "cols", "rows", "aspect", "nom", "rond", "bac", "pieds", "poules", "litres", "coq"].some((k) => (o[k] || 0) !== (v[k] || 0)); if (!o.cols) { if (change) L.push({ id: o.id, cases: null }); continue; } const c = [...new Set([...Object.keys(o.cases), ...Object.keys(v.cases)])].filter((k) => o.cases[k] !== v.cases[k]); if (change) L.push({ id: o.id, cases: null }); else if (c.length) L.push({ id: o.id, cases: c.map((k) => k.split(",").map(Number)) }); }
   return L;
 }
 let faits = [];
 // Le potager a changé autrement (autre onglet, au doigt) : on repart de là, sans rien défaire.
-function figer() { depart = vivant = JSON.stringify(etat()); B = JSON.parse(depart); histoAvant = histo(); neuves = []; dits = []; dernierFait = []; faite = ""; faits = []; $("#ditTexte").value = ""; ditTexte = null; surDepart(() => comprendreDit("")); }
+const retenir = () => { const l = neuves.filter((x) => estFaite(x) && !x.el).map((x) => x.p.id); if (l.length) { DEVOIX.recentes = l; DEVOIX.quand = Date.now(); } }; // « la première » dira la première de celles-là
+function figer() { retenir(); depart = vivant = JSON.stringify(etat()); B = JSON.parse(depart); histoAvant = histo(); neuves = []; dits = []; dernierFait = []; faite = ""; faits = []; $("#ditTexte").value = ""; ditTexte = null; surDepart(() => comprendreDit("")); }
 function annulerDit() { // la dernière demande encore là
   const u = unites().filter((y) => y.membres.some((x) => !x.non)).pop(); if (!u) return false;
   for (const x of u.membres) x.non = true; redire(); return true;
@@ -812,6 +837,7 @@ function annulerDit() { // la dernière demande encore là
 /* La barre se pose au-dessus du clavier, et le plan prend toute la place qui reste. */
 function placer() {
   const d = $("#ditDlg"), v = window.visualViewport, H = v ? v.height : innerHeight, haut = v ? v.offsetTop : 0; if (!d.open) return;
+  d.classList.toggle("clavier", innerHeight - H > 90);
   d.style.bottom = Math.max(0, Math.round(innerHeight - H - haut)) + "px"; d.style.setProperty("--vu", Math.round(H) + "px");
   const r = d.getBoundingClientRect(), cote = r.width < innerWidth * 0.7 && H < 480, R = document.documentElement.style, h = Math.round(cote ? H : r.top - haut), l = Math.round(cote ? r.left : innerWidth), etait = R.getPropertyValue("--plan-h") + R.getPropertyValue("--plan-l");
   R.setProperty("--plan-t", Math.round(haut) + "px"); R.setProperty("--plan-h", Math.max(60, h) + "px"); R.setProperty("--plan-l", l + "px");
@@ -821,19 +847,19 @@ new ResizeObserver(placer).observe($("#ditDlg"));
 for (const c of [window.visualViewport, window]) for (const t of ["resize", "scroll"]) c?.addEventListener(t, placer);
 function ouvrirDit() {
   const d = $("#ditDlg"); if (d.open) return $("#ditTexte").focus();
-  vueAvant = document.body.dataset.vue; planche0 = ouverte();
-  d.show(); document.body.classList.add("dicte"); cible = planche0 ? [{ id: planche0, cases: null }] : null;
+  vueAvant = document.body.dataset.vue; planche0 = ouverte(); if (Date.now() - (DEVOIX.quand || 0) > 9e5) DEVOIX.recentes = []; const sur = planche0 || choisi(); DEVOIX.choisie = sur;
+  d.show(); document.body.classList.add("dicte"); cible = sur ? [{ id: sur, cases: null }] : null;
   if (vueAvant !== "plan") allerA("plan"); if (etat().terrain) versJardin();
   $("#ditGain").hidden = true; figer(); placer(); viser(cible, true);
   $("#ditTexte").focus({ preventScroll: true }); // le clavier, et donc son micro, s'ouvre tout de suite
 }
 function fermerDit() {
   lireVoix(); suite("tout"); clearTimeout(tCreer);
-  const attend = dits.filter((a) => !a.non && !estFaite(a)).length, fait = faits, posee = neuves.filter((x) => estFaite(x) && !x.el).pop()?.p.id, plan = L0().some((x) => x.p || x.quoi !== "rec"), id = planche0;
-  $("#ditDlg").close(); document.body.classList.remove("dicte"); neuves = []; dits = []; dernierFait = []; depart = null; $("#ditTexte").blur();
+  const attend = dits.filter((a) => !a.non && !estFaite(a)).length, fait = faits, plan = L0().some((x) => x.p || x.quoi !== "rec"), id = planche0;
+  retenir(); $("#ditDlg").close(); document.body.classList.remove("dicte"); neuves = []; dits = []; dernierFait = []; depart = null; $("#ditTexte").blur();
   if (etat().planches.some((p) => p.id === id) && etat().terrain) ouvrirPlanche(etat().planches.find((p) => p.id === id));
   else if (!plan && vueAvant !== "plan") allerA(vueAvant);
-  else { rendre(); montrerPlanche(etat().planches.find((p) => p.id === posee) || null); }
+  else { rendre(); montrerPlanche(null); if (cible) viser(cible, true); }
   if (fait.length || attend) info([fait.length > 4 ? `${fait.length} demandes notées ✔` : fait.length ? `Noté : ${fait.join(", ")} ✔` : "", attend ? `${attend > 1 ? `${attend} demandes incomplètes n'ont` : "Une demande incomplète n'a"} pas été ${attend > 1 ? "créées" : "créée"}.` : ""].filter(Boolean).join(" "));
 }
 const L0 = () => [...neuves, ...dits].filter(estFaite);
@@ -878,7 +904,8 @@ $("#ditListe").addEventListener("input", (e) => {
 $("#ditListe").addEventListener("change", (e) => {
   const a = demandeDe(e), v = e.target.dataset.v, t = e.target.dataset.t; if (!a || dedans) return;
   a.touche = true;
-  if (t === "pres") { a.pres = e.target.value; a.cote = ""; a.perdu = ""; a.vers = ""; delete a.presN; }
+  if (a.quoi === "regle") { const m = parseFloat(e.target.value.replace(",", ".")), q = surDepart(() => tailleApres(a))?.q; if (m > 0 && q) { const s = { ...a.set, l: q.l, w: q.w, [t]: m * 100 }; for (const k of ["dl", "dw", "fl", "fw", "surf", "comme"]) delete s[k]; a.set = s; } }
+  else if (t === "pres") { a.pres = e.target.value; a.cote = ""; a.perdu = ""; a.vers = ""; delete a.presN; }
   else if (t) { const m = parseFloat(e.target.value.replace(",", ".")); if (m > 0 && a.el) a[t] = Math.round(m * 100); else if (m > 0) { a.p[t] = carreaux(m * 100, t === "rows" || a.p.rond ? 40 : 120); if (a.p.rond) a.p.rows = a.p.cols; } if (!a.el) a.l = a.w = 0; }
   if (v === "g" && a.g > 0) a.unite = a.g < 1000 ? 1 : 1000;
   if (v === "ou") { a.ou = e.target.value; a.choix = false; a.suite = null; }
@@ -893,13 +920,15 @@ function appliquer(L) {
   try { return inscrire(); } finally { [dits, neuves] = garde; }
 }
 function inscrire() {
+  for (const a of dits) if (a.quoi === "regle") a.dire = resumeRegle(a);
   const etats = simulerVoix(), fait = [], posees = neuves, precis = [];
   neuves = [];
   for (const x of posees) {
     const pres = x.presN !== undefined ? garde2[x.presN]?.p.id : x.pres;
     if (x.el === "terrain") { mettreTerrain(x.l, x.w); fait.push("terrain"); continue; }
+    if (x.tour && contour() && posees.filter((y) => y.tour && y.el === x.el).length >= 4) { if (x.tour === "h") { etat().objets.push(...tourDuTerrain(nouvelObjet(x, x.p.id))); fait.push(`${nomType(x).nom.toLowerCase()} (créé)`); } continue; }
     if (x.el) { const o = nouvelObjet(x, x.p.id); (etat().objets ||= []).push(o); placerObjet(o, { pres, cote: x.cote, vers: x.vers, tour: x.tour }); if (!x.tour || x.tour === "h") fait.push(`${nomType(x).nom.toLowerCase()} (créé)`); continue; }
-    etat().planches.push(x.p); if (etat().terrain) placerObjet(x.p, x.suit && etat().planches.some((p) => p.id === x.suit) ? { pres: x.suit, cote: "b" } : { pres, cote: x.cote, vers: x.vers }); fait.push(`${x.p.nom} créée`.replace(/^(Bac.*)e$/, "$1")); }
+    etat().planches.push(x.p); if (etat().terrain && !(x.dans && dansLaSerre(x.p, "", !!(x.l || x.w)))) placerObjet(x.p, x.suit && etat().planches.some((p) => p.id === x.suit) ? { pres: x.suit, cote: "b" } : { pres, cote: x.cote, vers: x.vers }); fait.push(`${x.p.nom} créée`.replace(/^(Bac.*)e$/, "$1")); }
 
   etat().faits ||= {};
   for (const a of dits) {
@@ -913,6 +942,11 @@ function inscrire() {
       const p = toutes().find((x) => x.id === a.ou), s = (p.sol ||= { couches: [], apports: [] });
       if (a.quoi === "apport") s.apports.push({ m: a.m, d: a.d, ...(a.q ? { q: a.q } : {}) }); else { s.type = "lasagne"; if (a.couches.length) s.couches = a.couches; }
       fait.push(`${a.quoi === "sol" ? "lasagne" : MATIERES[a.m][0].toLowerCase()} (${p.nom})`); continue;
+    }
+    if (a.quoi === "regle") {
+      const id = a.els[0], p = etat().planches.find((x) => x.id === id), nom = nomEl(id); if (p && a.set.genre) genre(p, { sol: "sol", bac: "bac", pieds: "haut" }[a.set.genre]);
+      if (p && a.set.prof) { p.prof = a.set.prof; if (!p.rond) p.bac = true; }
+      fait.push(`${esc(nom)} : ${a.dire}`); regler(id, a.set); continue;
     }
     if (a.quoi === "supp") { fait.push(`${esc(elDe(a.els[0]).nom)}${a.els.length > 1 ? " × " + a.els.length : ""} (supprimé)`); continue; }
     if (a.quoi === "ote") { fait.push(`${a.tout ? "tout" : nomBas(CULTURE[a.id])} (enlevé)`); continue; }

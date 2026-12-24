@@ -38,7 +38,7 @@ function creerJournal({ $, etat, esc, plants, nbPlants, isoJour, jourTxt, kgTxt,
     // k : une même retouche répétée le même jour (déplacer, agrandir…) ne fait qu'une ligne
     const dire = (t, k) => { if (k) { const i = J.findIndex((x) => x.k === k && x.d === jour); if (i >= 0) J.splice(i, 1); } J.push({ d: jour, t, ...(k ? { k } : {}) }); };
     const plus = (x) => J.push(x), moins = (x) => { const i = J.findLastIndex ? J.findLastIndex((y) => y.d === x.d && (x.k ? y.k === x.k : y.t === x.t)) : J.map((y) => y.d + (x.k ? y.k : y.t)).lastIndexOf(x.d + (x.k || x.t)); if (i >= 0) J.splice(i, 1); };
-    if (JSON.stringify(T) !== JSON.stringify(s.terrain) && s.terrain) dire(`Terrain : ${m(s.terrain.l)} × ${m(s.terrain.w)} m`, "terrain");
+    if (JSON.stringify(T) !== JSON.stringify(s.terrain) && s.terrain) dire(`Terrain : ${m(s.terrain.l)} × ${m(s.terrain.w)} m${s.terrain.pts ? `, ${s.terrain.pts.length} coins` : ""}`, "terrain");
     for (const [av, ap] of [[P || [], s.planches], [O || [], s.objets || []]]) {
       for (const a of av) if (!ap.some((b) => b.id === a.id)) { const n = a.cols ? liste(compte(a)) : ""; dire(`Supprimé : ${nomEl(a)}${n ? ` (${n})` : ""}`); }
       for (const b of ap) {

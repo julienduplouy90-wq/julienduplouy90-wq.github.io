@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const SERVIS = ["index.html", "style.css", "app.js", "parler.js", "voix.js", "sol.js", "journal.js", "protege.js", "poules.js", "eau.js", "potagers.js", "quantites.js", "ranger.js", "suite.js", "dossier.js", "complete.js", "meteo.js", "meteo.php", "attente.php", "jardin.js", "data.js", "varietes.js", "credits.js", "sw.js", "manifest.webmanifest", "icon.svg", "icones", "polices", "img"];
+const SERVIS = ["index.html", "style.css", "app.js", "parler.js", "voix.js", "sol.js", "journal.js", "protege.js", "poules.js", "eau.js", "potagers.js", "quantites.js", "ranger.js", "suite.js", "dossier.js", "complete.js", "meteo.js", "meteo.php", "attente.php", "forme.js", "jardin.js", "data.js", "varietes.js", "credits.js", "sw.js", "manifest.webmanifest", "icon.svg", "icones", "polices", "img"];
 const API = "https://developers.hostinger.com/api/hosting/v1";
 const TOKEN = process.env.HOSTINGER_API_TOKEN ?? "proxy-injected";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

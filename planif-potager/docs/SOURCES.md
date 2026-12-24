@@ -30,6 +30,10 @@ Lues à travers les résumés de recherche, pas document par document. Sans sour
 rendement de la courge, du melon et du haricot à rames sur treillis, écartement du haricot à rames, largeur adulte du figuier,
 du noyer, du noisetier, de l'amandier, de l'olivier et du kaki, taille des groseilliers, myrtilliers et de la vigne, mois de récolte des fruits.
 Tailles d'arbres : demi-tige adulte, modifiables par l'utilisateur.
+Largeur d'un arbre selon son âge (v63, `ANS_ADULTE` dans `jardin.js`) : la RHS donne 10 à 20 ans pour la taille adulte d'un figuier
+(https://www.rhs.org.uk/plants/7199/ficus-carica-f/details) et d'un petit pommier (https://www.rhs.org.uk/plants/101805/malus-domestica-slack-ma-girdle-(cider)/details),
+20 à 50 ans pour un grand pommier (https://www.rhs.org.uk/plants/202338/malus-domestica-2/details), lu à travers les résumés de recherche. La durée retenue
+pour chaque espèce dans ces fourchettes, et la courbe entre la plantation et l'âge adulte, sont un choix de l'app sans source précise : l'app dit « estimée », et le réglage à la main l'emporte.
 Arbustes, fraisier et rhubarbe hors planche : tailles, floraisons et récoltes de connaissance générale, sans source.
 
 ## Variétés (v33)
