@@ -33,6 +33,19 @@ function mots(t) {
   return t.toLowerCase().replace(/œ/g, "oe").replace(/½|\b1\/2\b/g, " demi ").replace(/¼|\b1\/4\b/g, " un quart ").replace(/¾|\b3\/4\b/g, " trois quarts ").replace(/(\d) ?[x×*] ?(?=\d)/g, "$1 fois ").replace(/[x×] ?(?=\d)/g, " fois ").replace(/(\d) ?m(?:²|2\b)|\bm[eè]tres? carr[ée]s?/g, "$1 metrecarre ").replace(/(\d) ?m(?:³|3\b)|\bm[eè]tres? cubes?/g, "$1 metrecube ").replace(/ma[iï]s(?= doux)|maïs/g, "maiss").replace(/\b(du|de|le|les|des) mais\b/g, "$1 maiss").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/\b(?:mini |petits? )?tun+(?:el|elle|e)?s? (?:nantais\w*|nante[sz]?)\b/g, "protection tunnelnantais")
     .replace(/\bsous (?:un |le |la |l |mon |ma )?(?:tunnel|abri|chassis|verriere)\b/g, "sous serre").replace(/\b(dans|sous) (?:mon |le |un )(?:tunnel|chassis)\b/g, "sous serre")
+    .replace(/\b(?:packs?|pacs?|backs?|bacques?|bags?)\b(?= (?:numero |n |no )?(?:\d|un\b|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize))/g, "bac") // mal entendu
+    .replace(/\b(planche|bac|carre)s? (?:de |du |numeros? )+(?=(\d+|une?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze) (?:a|au|jusqu a|jusqu au) (?:la |le )?(?:\d+|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize)\b(?! ?(?:m|metres?|cm)\b))/g, "$1s ") // « les planches de 1 à 3 »
+    .replace(/\ble (\d{1,2})\/(0?[1-9]|1[0-2])(?:\/(?:20)?\d\d)?\b(?! ?c?m\b)/g, (t, j, m) => `le ${+j} ${MOIS_VOIX[m - 1]}`) // « le 12/05 »
+    // « 120/80 » : 120 sur 80 ; une date (12/05) ou une fraction reste telle quelle
+    .replace(/(^|[^\d\/.,])(\d+(?:[.,]\d+)?)( ?c?m)? ?\/ ?(\d+(?:[.,]\d+)?)(?![\d\/]|[.,]\d)/g, (t, a, x, u, y, k, T) => (u || /^ ?(c?m|(?:centi)?metres?)\b/.test(T.slice(k + t.length)) || /[.,]/.test(x + y) || (+x > 31 && +y < 1900) || (+y > 12 && +y < 1900) ? `${a}${x}${u || ""} sur ${y}` : t))
+    // « bac de culture », « carré potager » : un bac, une planche ; « zone de culture » : une planche
+    .replace(/\b(?:zone|parcelle|espace|surface|rangee)(s?) (?:de |a )?(?:cultures?|potager|potagere|maraichere?)s?\b/g, "planche$1").replace(/\b(planche|bac|carre)(s?) (?:de |a |pour (?:la |les |mes )?)?(?:cultures?|cultiver|jardinage|jardiner|potagers?|potageres?|maraicher(?:e?s?))\b(?! (?:de |des |du )(?!\d|une?\b|deux|trois|quatre|cinq|dix)[a-z])/g, "$1$2")
+    .replace(/\b(planche|bac|carre)(s?) (?:de |pour )(?:la |les )?cultures? (?:de |des |du )(?=[a-z])/g, "$1$2 pour des ")
+    .replace(/\b((?:sur|par|fois) \d+(?:[.,]\d+)?)( ?c?m| centimetres?| metres?)?[ ,]+(?:et )?(?:de |en |d une )?(?:hauteur|haut|profondeur) (?:de |d )?(?=\d)/g, "$1$2 sur ") // « 120 sur 80, hauteur 40 »
+    // « sept bacs » s'écrit souvent « cette bacs », « cet bac », « set bacs »
+    .replace(/\b((?:cree|creer|ajoute|ajouter|rajoute|rajouter|mets|met|mettre|fais|faire|installe|installer|pose|poser|place|placer|construis|construire|veux|voudrais|faut|dessine)(?: (?:moi|nous|y))?)[ -](?:moi |nous )?(cette|cet|set|sept) (bacs?|planches?|carres?)\b/g, (t, g, c, m) => `${g} ${c === "cette" && m === "planche" ? "une" : "sept"} ${m}`)
+    .replace(/\bset (?=(?:bacs?|planches?|carres?)\b)/g, "sept ")
+    .replace(/\b(cree|creer|ajoute|ajouter|rajoute|rajouter|installe|installer|construis|construire|dessine|mets|mettre|fais|faire|veux|voudrais)((?:[ -](?:moi|nous|y))?) (?:des|quelques|plusieurs) (?=(?:nouve\w+ )?(?:bacs|planches|carres)\b(?! \d))/g, "$1$2 deux ") // sans nombre : deux, à corriger ensuite
     // « planche numéro un », « planche n° 1 », « la première planche » → planche 1
     .replace(/\bnumeros?\b|\bn ?[°º]|\bno\.? ?(?=\d)|#(?= ?\d)/g, " ")
     .replace(/\b(premiere?|deuxieme|seconde?|troisieme|quatrieme|cinquieme|sixieme|septieme|huitieme|neuvieme|dixieme) (planche|bac|carre)\b/g, (_, r, l) => l + " " + { pr: 1, de: 2, se: r[2] === "p" ? 7 : 2, tr: 3, qu: 4, ci: 5, si: 6, hu: 8, ne: 9, di: 10 }[r.slice(0, 2)])
@@ -111,6 +124,7 @@ const COTES = { cote: "", cotes: "", pres: "", proche: "", colle: "", collee: ""
    et renvoie [{ l, w (cm), rond, serre, pres: id, cote, perdu: élément introuvable }]. reperes : [{ id, noms: [[mots]] }] */
 function creationsA(M, reperes, valeur, avant = [], planches = []) {
   const C = [], copie = (n, k) => { if (n > 1) { C[k].lot = n; for (let q = 1; q < n; q++) C.push({ copie: k }); } };
+  planchesSerre(M, C, reperes);
   for (let i = 0; i < M.length; i++) {
     if (M[i] === "plate" && /^bandes?$/.test(M[i + 1] || "")) M.splice(i, 2, "planche");
     if (/^(terrain|jardin|potager)$/.test(M[i])) { // « mon terrain fait 20 m sur 15 »
@@ -143,6 +157,10 @@ function creationsA(M, reperes, valeur, avant = [], planches = []) {
   const rang = (i) => { let k = -1; for (let j = 0; j < M.length; j++) if (M[j][0] === "@" && (j <= i || k < 0)) k = +M[j].slice(1); return C[k]; };
   // l'endroit
   for (let i = 0; i < M.length; i++) {
+    { // « un portail dans la clôture », « au milieu de la haie »
+      const k = M[i] === "milieu" && M[i + 1] === "de" ? i + 2 : M[i] === "dans" ? i + 1 : 0, e = k && /^(la|ma|cette|l|une)$/.test(M[k] || "") && elementVoixA(M, k + 1);
+      if (e && /^(cloture|haie)$/.test(e.t) && /^(portail|portillon)$/.test(rang(i)?.el || "")) { const a = M[i] === "milieu" && M[i - 1] === "au" ? i - 1 : i; M.splice(a, k - a, "contre"); i = a; }
+    }
     if (/^(milieu|centre)$/.test(M[i])) { let a = i; while (/^(au|en|plein|dans|le|a)$/.test(M[a - 1] || "")) a--; const f = /^(du|de)$/.test(M[i + 1] || "") && /^(jardin|potager|terrain)$/.test(M[i + 2] || "") ? 3 : 1; rang(i).centre = true; M.splice(a, i + f - a); i = a - 1; continue; }
     if (M[i] === "autour" && /^(jardin|potager|terrain|parcelle)$/.test(M[i + 2] || "")) continue;
     // « une planche dans la serre », « une serre avec deux planches dedans »
@@ -269,7 +287,7 @@ function comprendre(texte, planches = [], jour = new Date(), objets = [], avantC
   let M = Array.isArray(texte) ? [...texte] : motsRang(texte); const actions = [], inconnus = [], autres = [];
   const valeur = (m) => { const q = nombreA([m], 0); return q ? String(q.v) : singulier(m); };
   const remplacer = (M) => { for (let i = 0; i < M.length; i++) if (REMPLACER.test(M[i]) || CHANGER.test(M[i])) { let k = i + 1; while (/^(la|le|les|l|mon|ma|mes)$/.test(M[k] || "")) k++; const j = M.findIndex((x, y) => y > k && /^(par|avec|en|contre)$/.test(x)); if (elementVoixA(M, k) && !legumeA(M, k) && j > 0) { M[i] = "supprime"; M[j] = "ajoute"; } } }; // « remplace la haie par une clôture »
-  const REPERES = [...planches.map((p) => ({ id: p.id, noms: [mots(p.nom).map(valeur)] })), ...objets.map((o) => ({ id: o.id, noms: o.noms.map((x) => mots(x).map(valeur)) }))].map((p) => ({ ...p, noms: p.noms.filter((n) => n.length) }));
+  const REPERES = [...planches.map((p) => ({ id: p.id, noms: [mots(p.nom).map(valeur)] })), ...objets.map((o) => ({ id: o.id, ...(o.rangs ? { rangs: o.rangs } : {}), noms: o.noms.map((x) => mots(x).map(valeur)) }))].map((p) => ({ ...p, noms: p.noms.filter((n) => n.length) }));
   const nPlanches = (C) => [...avantC, ...C].filter((o) => !o.el && !o.tu).length, creer = () => { remplacer(M); return creationsA(M, REPERES, valeur, avantC, planches); };
   let creees = creer(); if (nPlanches(creees) < 2 && DEVOIX.recentes.length < 2 && (Array.isArray(texte) ? texte : motsRang(texte)).includes("nieme")) { M = sansRang(Array.isArray(texte) ? [...texte] : motsRang(texte)); creees = creer(); }
   const dC = avantC.length, CC = [...avantC, ...creees]; for (let i = 0; i < M.length; i++) if (M[i][0] === "@") M[i] = "@" + (+M[i].slice(1) + dC); for (const o of creees) if (o.presN !== undefined && o.presN < 0) delete o.presN;
@@ -544,7 +562,7 @@ const qTxt = (q) => (q.part ? "la moitié" : q.g ? (q.g >= 1000 ? String(q.g / 1
 const estimer = (a) => (a.v || !a.n ? 0 : a.petit ? 12 : a.u === "botte" ? BOTTE[a.id] || 0 : a.u ? 0 : PIECE[a.id] || 0);
 
 /* Branché par app.js, qui prête ses fonctions (comme creerJardin). */
-function creerVoix({ etat, $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, nomBas, plants, casesDe, nouvellePlanche, reperes, poserPres, nouvelObjet, placerObjet, mettreTerrain, nomType, preciser, montrerPlanche, ouverte, avec, remettre, suivre, histo, poserHisto, allerA, versJardin, ouvrirPlanche, viser, gain, regler, tailleDite, choisi, genre, dansLaSerre, contour, tourDuTerrain }) {
+function creerVoix({ etat, $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, nomBas, plants, casesDe, nouvellePlanche, reperes, poserPres, nouvelObjet, placerObjet, mettreTerrain, nomType, preciser, montrerPlanche, ouverte, avec, remettre, suivre, histo, poserHisto, allerA, versJardin, ouvrirPlanche, viser, gain, regler, tailleDite, choisi, genre, dansLaSerre, agencerSerre, contour, tourDuTerrain }) {
 /* ---------- Placer sur une planche ---------- */
 // Cherche la place de n plants (ou de rangs entiers) ; renvoie les cases à remplir et ce qui tient.
 // dans : si donné, seulement sur ces cases (la place libérée).
@@ -922,13 +940,13 @@ function appliquer(L) {
 function inscrire() {
   for (const a of dits) if (a.quoi === "regle") a.dire = resumeRegle(a);
   const etats = simulerVoix(), fait = [], posees = neuves, precis = [];
-  neuves = [];
+  neuves = []; let serreFaite = null; // les planches dites ensemble dans une serre se rangent ensemble
   for (const x of posees) {
     const pres = x.presN !== undefined ? garde2[x.presN]?.p.id : x.pres;
     if (x.el === "terrain") { mettreTerrain(x.l, x.w); fait.push("terrain"); continue; }
     if (x.tour && contour() && posees.filter((y) => y.tour && y.el === x.el).length >= 4) { if (x.tour === "h") { etat().objets.push(...tourDuTerrain(nouvelObjet(x, x.p.id))); fait.push(`${nomType(x).nom.toLowerCase()} (créé)`); } continue; }
     if (x.el) { const o = nouvelObjet(x, x.p.id); (etat().objets ||= []).push(o); placerObjet(o, { pres, cote: x.cote, vers: x.vers, tour: x.tour }); if (!x.tour || x.tour === "h") fait.push(`${nomType(x).nom.toLowerCase()} (créé)`); continue; }
-    etat().planches.push(x.p); if (etat().terrain && !(x.dans && dansLaSerre(x.p, "", !!(x.l || x.w)))) placerObjet(x.p, x.suit && etat().planches.some((p) => p.id === x.suit) ? { pres: x.suit, cote: "b" } : { pres, cote: x.cote, vers: x.vers }); fait.push(`${x.p.nom} créée`.replace(/^(Bac.*)e$/, "$1")); }
+    etat().planches.push(x.p); if (etat().terrain && !(x.ds !== undefined && (serreFaite ||= agencerSerre(posees.filter((y) => y.ds !== undefined).map((y) => ({ p: y.p, ou: y.ds, l: y.l, w: y.w })))).has(x.p.id)) && !(x.dans && dansLaSerre(x.p, "", !!(x.l || x.w)))) placerObjet(x.p, x.suit && etat().planches.some((p) => p.id === x.suit) ? { pres: x.suit, cote: "b" } : { pres, cote: x.cote, vers: x.vers }); fait.push(`${x.p.nom} créée`.replace(/^(Bac.*)e$/, "$1")); }
 
   etat().faits ||= {};
   for (const a of dits) {
