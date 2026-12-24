@@ -227,6 +227,47 @@ function creerJardin(app) {
   }
   // Comment on peut appeler chaque élément posé, pour la voix.
   const APPELS = { maison: ["maison", "mur"], cabanon: ["cabanon", "cabane", "abri de jardin", "abri"], serre: ["serre"], allee: ["allee", "chemin"], terrasse: ["terrasse"], arbre: ["arbre"], haie: ["haie"], mare: ["mare", "bassin", "etang"], puits: ["puits"], robinet: ["robinet", "point d'eau", "eau"], elec: ["prise", "prise electrique", "point electrique", "electricite"], banc: ["banc"], vigne: ["vigne"], arbuste: ["arbuste"], compost: ["compost", "composteur"], poulailler: ["poulailler", "parc a poules", "enclos a poules", "enclos des poules", "parc des poules"], eau: ["cuve", "recuperateur", "recuperateur d'eau", "citerne"] };
+  /* ---------- Éléments dits à voix haute ---------- */
+  const TAILLE_AUTRE = { Piscine: [800, 400], Garage: [600, 300], Parking: [500, 250], Voiture: [450, 200], Trampoline: [300, 300], Balançoire: [300, 200], Portique: [350, 200], Table: [180, 90], Barbecue: [100, 60], Brasero: [80, 80], Ruche: [50, 50], Niche: [100, 80], Clapier: [150, 70], Pergola: [400, 300], Tonnelle: [300, 300], Muret: [300, 20], Mur: [500, 20], Portail: [300, 20], Hamac: [300, 100], Fontaine: [100, 100], Statue: [50, 50] };
+  // Nom et taille d'un élément dit : { el, aspect, nom, l, w, surf }
+  function nomType(x) {
+    const o = { type: x.el, aspect: x.aspect }, D = T(o), E = ESPECES[x.aspect], A = x.el === "autre" && TAILLE_AUTRE[x.nom], b = E ? [E.d || E.l, E.d || E.w] : A || [D.l, D.w], c = x.surf ? Math.sqrt((x.surf * 1e4 * b[0]) / b[1]) : 0, l = x.l || c || b[0];
+    return { nom: x.nom || espece(o) || D.nom, rond: D.rond, point: D.point, l, w: D.rond ? l : x.w || (x.surf ? (x.surf * 1e4) / l : b[1]) };
+  }
+  function nouvelObjet(x, id) {
+    const t = S().terrain, D = TYPES_JARDIN[x.el], N = nomType(x), o = { id, type: x.el, rot: 0, l: Math.max(10, Math.min(N.l, Math.max(t.l, t.w))), w: Math.max(5, Math.min(N.w, Math.max(t.l, t.w))), aspect: x.aspect || D.aspects?.[0] };
+    if (N.point) { o.l = D.l; o.w = D.w; } if (N.rond) o.w = o.l; if (x.nom) o.nom = x.nom; if (x.litres && litresCuve(x.litres)) o.litres = litresCuve(x.litres);
+    if (x.el === "poulailler") { o.poules = nbPoules(x.poules || 3); if (x.coq) o.coq = true; if (!x.l) Object.assign(o, parcConseille(o.poules, t)); }
+    return o;
+  }
+  // La place demandée : près d'un repère, vers un côté du terrain (h b g d vus à l'écran, N S E O, c : un coin), le long d'un bord, sinon la plus logique.
+  const placesVues = new Map(); // la dictée rejoue tout à chaque mot : une place déjà cherchée n'est pas recherchée
+  function placerObjet(o, ou) {
+    const cle = JSON.stringify([type(o), long(o), larg(o), o.poules, ou, S().terrain, S().nord, ang, tous().filter((x) => x !== o).map((x) => [x.id, type(x), x.x, x.y, x.rot, long(x), larg(x)])]), v = placesVues.get(cle);
+    if (v) return void Object.assign(o, v);
+    chercherPlace(o, ou); if (placesVues.size > 300) placesVues.clear(); placesVues.set(cle, { x: o.x, y: o.y, rot: o.rot, ...(o.cols ? {} : { l: o.l, w: o.w }) });
+  }
+  function chercherPlace(o, { pres, cote, vers, tour }) {
+    const t = S().terrain;
+    if (tour) { const debout = tour === "g" || tour === "d", e = larg(o) / 2; o.l = debout ? t.w : t.l; o.rot = debout ? 90 : 0; o.x = tour === "g" ? e : tour === "d" ? t.l - e : t.l / 2; o.y = tour === "h" ? e : tour === "b" ? t.w - e : t.w / 2; return; }
+    if (pres && trouver(pres)) return poserPres(o, pres, cote);
+    if (!vers) { if (o.type === "poulailler" && !placeLogique(o, true)) parcPour(o, true); else if (!placeLogique(o)) { o.x = t.l / 2; o.y = t.w / 2; } return; }
+    let dx = 0, dy = 0; const N = ((S().nord || 0) * Math.PI) / 180, c = Math.cos(ang), s = Math.sin(ang);
+    for (const v of vers) { const e = { h: [0, -1], b: [0, 1], g: [-1, 0], d: [1, 0] }[v], n = { N: 0, E: 1, S: 2, O: 3 }[v]; if (e) { dx += e[0] * c + e[1] * s; dy += e[1] * c - e[0] * s; } else if (n !== undefined) { dx += Math.sin(N + (n * Math.PI) / 2); dy -= Math.cos(N + (n * Math.PI) / 2); } }
+    if (Math.abs(dx) < 0.01) dx = 0; if (Math.abs(dy) < 0.01) dy = 0;
+    const autres = tous().filter((x) => x !== o && Number.isFinite(x.x)).map(cadre), rots = o.cols && o.rond ? [0] : ["haie", "cloture"].includes(o.type) && Math.abs(dx) > Math.abs(dy) ? [90, 0] : [0, 90], pas = Math.max(10, Math.ceil(Math.max(t.l, t.w) / 100 / 5) * 5);
+    for (const e of [PASSAGE_MIN, 9, -1]) for (const rot of rots) {
+      const L = rot ? larg(o) : long(o), W = rot ? long(o) : larg(o), X = t.l - L, Y = t.w - W; if (X < 0 || Y < 0) continue; let m = Infinity, pris = null;
+      for (let i = 0; ; i += pas) { const x = Math.min(i, X); for (let j = 0; ; j += pas) { const y = Math.min(j, Y); const cx = X ? x / X - 0.5 : 0, cy = Y ? y / Y - 0.5 : 0;
+        let n = dx || dy ? -(cx * dx * X + cy * dy * Y) + 0.12 * ((dx ? 0 : Math.abs(cx) * X) + (dy ? 0 : Math.abs(cy) * Y)) : Math.min(x, X - x) + Math.min(y, Y - y);
+        if (e < 0) for (const a of autres) n += 0.2 * Math.max(0, Math.min(x + L, a.x2) - Math.max(x, a.x1)) * Math.max(0, Math.min(y + W, a.y2) - Math.max(y, a.y1));
+        if (n < m && (e < 0 || autres.every((a) => x + L + e <= a.x1 + 0.01 || x - e >= a.x2 - 0.01 || y + W + e <= a.y1 + 0.01 || y - e >= a.y2 - 0.01))) { m = n; pris = [x + L / 2, y + W / 2]; }
+        if (y >= Y) break; } if (x >= X) break; }
+      if (pris) { [o.x, o.y] = pris; o.rot = rot; return; }
+    }
+    o.x = t.l / 2; o.y = t.w / 2;
+  }
+  function mettreTerrain(l, w) { const s = S(), b = (v) => Math.max(200, Math.min(10000, Math.round(v))); s.terrain = { l: b(l), w: b(w) }; s.objets ||= []; for (const o of tous()) if (Number.isFinite(o.x)) dansTerrain(o); preparer(); vue = null; }
   const reperes = () => poses().map((o) => { const e = !o.cols && espece(o), n = o.nom || e || T(o).nom; return { id: o.id, nom: n, noms: o.cols ? [n] : [...new Set([n, e, ...T(o).nom.split(/, | ou /), ...(APPELS[type(o)] || [])].filter(Boolean))] }; });
   function majSerres() {
     const serres = (S().objets || []).filter((o) => o.type === "serre");
@@ -582,6 +623,17 @@ function creerJardin(app) {
   const ancrer = (x, y, px, py) => { const [dx, dy] = versSol(px - LW / 2, py - LH / 2); vue.x = x - dx; vue.y = y - dy; borner(); dessinerBientot(); };
   // Tourne le plan autour d'un point de l'écran : seule la vue change, pas les mesures ni les places.
   function pivoter(da, px, py) { const [x, y] = monde(px, py); ang = ((ang + da + 3 * Math.PI) % (2 * Math.PI)) - Math.PI; ancrer(x, y, px, py); boussole(); }
+  /* Comment montrer une planche ouverte pour que sa gauche soit celle du plan : elle a pu être tournée, et le terrain aussi.
+     envers : la grille se montre à l'envers ; quart : la planche est debout sur le plan, sa gauche est alors le haut du plan. */
+  function sensVu(p, a = ((S().sens || 0) * Math.PI) / 180) {
+    if (!S().terrain) return { envers: false, quart: false };
+    const s = Math.sin(rad(p) + a), c = Math.cos(rad(p) + a), quart = Math.abs(s) > Math.abs(c) + 0.01;
+    return { quart, envers: (quart ? s : c) < 0 };
+  }
+  function dessinDroit(p) { // l'image d'une planche seule, dans le même sens que sur le plan imprimé
+    const e = sensVu(p, 0).envers, i = imagePlanche({ ...p, id: "v", rot: e ? 180 : 0 }); if (!e) return i;
+    const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const g = c.getContext("2d"); g.translate(c.width, c.height); g.rotate(Math.PI); g.drawImage(i, 0, 0); return c;
+  }
   function finPivot() { // presque droit : on le met droit ; puis on garde le sens choisi
     const q = Math.PI / 2, d = Math.round(ang / q) * q; if (Math.abs(ang - d) < 0.09) { const v = visible(); pivoter(d - ang, (LW + v.gauche) / 2, (v.haut + LH - v.bas) / 2); if (Math.abs(ang) < 1e-6) ang = 0; }
     const g = Math.round((ang * 180) / Math.PI); if (g) S().sens = g; else delete S().sens; angI = ang; app.sauver(); boussole(); dessinerBientot();
@@ -617,19 +669,24 @@ function creerJardin(app) {
     const t = S().terrain, v = visible(), [dx, dy] = versSol(v.gauche / 2, (v.haut - v.bas) / 2);
     vue.x = Math.max(Math.min(0, -dx), Math.min(Math.max(t.l, t.l - dx), vue.x)); vue.y = Math.max(Math.min(0, -dy), Math.min(Math.max(t.w, t.w - dy), vue.y));
   };
-  /* Pendant la dictée : la vue glisse vers la planche qui vient de changer, et un halo la désigne. Sans planche : tout le terrain. */
+  /* Pendant la dictée : la vue glisse tout près de ce qui vient de changer (des cases, une planche, un élément) et un halo le désigne.
+     Z : [{ id, cases }], cases : null pour tout l'élément. Rien : tout le terrain. */
+  const coinsZone = (o, cases) => { if (!cases?.length || !o.cols) return coins(o); const R = cases.map((c) => c[0]), C = cases.map((c) => c[1]), X = -long(o) / 2, Y = -larg(o) / 2, x1 = X + Math.min(...C) * 25, x2 = X + (Math.max(...C) + 1) * 25, y1 = Y + Math.min(...R) * 25, y2 = Y + (Math.max(...R) + 1) * 25; return [[x1, y1], [x2, y1], [x2, y2], [x1, y2]].map((p) => versMonde(o, ...p)); };
   let halo = null, vol = 0;
-  function viser(o, vite) {
-    cancelAnimationFrame(vol); if (!S().terrain || !mesurer()) return; const p = o && trouver(o.id), de = vue; toutVoir(); let vers = vue;
-    if (p) { const v = visible(), c = Math.abs(Math.cos(ang + rad(p))), s = Math.abs(Math.sin(ang + rad(p))), L = long(p) * c + larg(p) * s, W = long(p) * s + larg(p) * c; vue = { k: Math.max(vue.k, Math.min(1.1, (LW - 36) / (L + 50), (LH - v.haut - v.bas - 8) / (W + 40))), x: p.x, y: p.y }; decaler(0, -(v.haut - v.bas) / 2); vers = vue; }
-    const calme = matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = performance.now(), d = vite || calme || !de ? 0 : 550; if (!vite) halo = p && { id: p.id, t: t0, calme };
+  function viser(Z, vite) {
+    cancelAnimationFrame(vol); if (!S().terrain || !mesurer()) return; const de = vue; let L = (Z || []).map((z) => ({ ...z, o: trouver(z.id) })).filter((z) => z.o); toutVoir(); let vers = vue;
+    if (L.length) {
+      const v = visible(), c = Math.cos(ang), s = Math.sin(ang), cadrer = (l) => { const P = l.flatMap((z) => coinsZone(z.o, z.cases)).map(([x, y]) => [x * c - y * s, x * s + y * c]), X = P.map((q) => q[0]), Y = P.map((q) => q[1]), x1 = Math.min(...X), x2 = Math.max(...X), y1 = Math.min(...Y), y2 = Math.max(...Y), a = (x1 + x2) / 2, b = (y1 + y2) / 2; return { k: Math.min(2.4, (LW - 24) / (x2 - x1 + 44), (LH - v.haut - v.bas - 4) / (y2 - y1 + 34)), x: a * c + b * s, y: b * c - a * s }; };
+      let q = cadrer(L); if (L.length > 1 && q.k < 0.8) { const d = cadrer(L.slice(-1)); if (d.k > q.k * 1.3) { q = d; L = L.slice(-1); } } // plusieurs endroits trop loin les uns des autres : le dernier
+      vue = { ...q, k: Math.max(vue.k, q.k) }; decaler(0, -(v.haut - v.bas) / 2); vers = vue; }
+    const calme = matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = performance.now(), d = vite || calme || !de ? 0 : 550; if (!vite) halo = L.length ? { L: L.map((z) => ({ id: z.id, cases: z.cases })), t: t0, calme } : null;
     let fini = false, der = ""; const ou = () => [vue.k, vue.x, vue.y].join(); if (de && d) vue = { ...de }; if (!vue) return; der = ou();
     const pas = (t) => { if (!vue) { halo = null; return; } /* le plan a changé de taille ou s'est fermé */ if (ou() !== der) fini = true; /* un doigt ou un aperçu a bougé la vue : on la lui laisse */ const a = d ? Math.min(1, Math.max(0, (t - t0) / d)) : 1, e = 1 - (1 - a) ** 3; if (!fini) vue = a < 1 ? { k: de.k * (vers.k / de.k) ** e, x: de.x + (vers.x - de.x) * e, y: de.y + (vers.y - de.y) * e } : { ...vers }; if (a >= 1) fini = true; der = ou(); dessiner(); if (a < 1 || (halo && t - halo.t < 1900)) vol = requestAnimationFrame(pas); else if (halo) { halo = null; dessiner(); } };
     pas(t0);
   }
   function dessinerHalo() {
-    const o = halo && trouver(halo.id); if (!o) return; const a = (performance.now() - halo.t) / 1800; if (a >= 1) return; const P = coins(o).map((p) => ecran(...p)), e = halo.calme ? 6 : 5 + 5 * Math.abs(Math.sin(a * 7));
-    ctx.save(); ctx.globalAlpha = Math.min(1, 2 - 2 * a); ctx.strokeStyle = "#ffd84d"; ctx.lineWidth = e; ctx.lineJoin = "round"; ctx.beginPath(); if (T(o).rond) ctx.arc(...ecran(o.x, o.y), (long(o) / 2) * vue.k + 4, 0, 7); else { P.forEach((p, i) => (i ? ctx.lineTo(...p) : ctx.moveTo(...p))); ctx.closePath(); } ctx.stroke(); ctx.restore();
+    const a = halo && (performance.now() - halo.t) / 1800; if (!halo || a >= 1) return; for (const z of halo.L) { const o = trouver(z.id); if (!o) continue; const P = coinsZone(o, z.cases).map((p) => ecran(...p)), e = halo.calme ? 6 : 5 + 5 * Math.abs(Math.sin(a * 7));
+    ctx.save(); ctx.globalAlpha = Math.min(1, 2 - 2 * a); ctx.strokeStyle = "#ffd84d"; ctx.lineWidth = e; ctx.lineJoin = "round"; ctx.beginPath(); if (T(o).rond && !z.cases) ctx.arc(...ecran(o.x, o.y), (long(o) / 2) * vue.k + 4, 0, 7); else { P.forEach((p, i) => (i ? ctx.lineTo(...p) : ctx.moveTo(...p))); ctx.closePath(); } ctx.stroke(); ctx.restore(); }
   }
   // Si l'élément choisi passe sous le panneau, on le ramène à l'écran.
   const NEUTRES = new Set(["fruitier", "feuillu", "sapin", "arbuste"]);
@@ -1092,5 +1149,5 @@ function creerJardin(app) {
     dessinerBientot();
   }
   document.fonts?.ready.then(dessinerBientot);
-  return { passages, vignette, poserObjet: (o) => placeLogique(o, true), image, photosPretes, placer: placerTout, dessinPlanche: (p) => imagePlanche({ ...p, id: "v", rot: 0 }), poserPres, reperes, nomDe: (o) => o.nom || espece(o) || T(o).nom, ouvrir: (o) => { if (trouver(o.id)) choisir(o); }, rendre, preparer, viser, toutVoir, recadrer() { vue = null; dessinerBientot(); }, demanderTaille: () => { ouvrirTerrain(true); app.ouvrirDlg("#terrainDlg"); }, enAttente: () => !!attente, abandonner: () => { if (!attente) return false; choisir(null); return true; }, essais: { choisir, ecran, tous, passages, vue: () => vue, choisi: () => choisi, dessiner, placer } };
+  return { passages, vignette, poserObjet: (o) => placeLogique(o, true), image, photosPretes, placer: placerTout, sensVu, dessinPlanche: dessinDroit, poserPres, nouvelObjet, placerObjet, mettreTerrain, nomType, reperes, nomDe: (o) => o.nom || espece(o) || T(o).nom, ouvrir: (o) => { if (trouver(o.id)) choisir(o); }, rendre, preparer, viser, toutVoir, recadrer() { vue = null; dessinerBientot(); }, demanderTaille: () => { ouvrirTerrain(true); app.ouvrirDlg("#terrainDlg"); }, enAttente: () => !!attente, abandonner: () => { if (!attente) return false; choisir(null); return true; }, essais: { choisir, ecran, tous, passages, vue: () => vue, choisi: () => choisi, dessiner, placer } };
 }
