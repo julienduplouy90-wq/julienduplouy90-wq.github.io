@@ -181,10 +181,15 @@ function creerJardin(app) {
   }
   // La planche en travers au bout de la serre touche les autres exprès : on y va par les passages entre elles.
   const enTravers = (a, b) => !a.rond && !b.rond && Math.abs(Math.cos(rad(a) - rad(b))) < 0.09 && tous().some((r) => r.type === "serre" && contient(r, a.x, a.y) && contient(r, b.x, b.y));
-  function passages(tous1) { // tous1 : même ceux que l'on a choisi d'ignorer
-    const P = tous().filter((p) => p.cols), out = [];
-    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = distance(P[i], P[j]); if (d[0] > 3 && d[0] < PASSAGE_MIN - 0.5 && !(d[0] < 32 && enTravers(P[i], P[j])) && (tous1 || !P[i].tu?.includes("p:" + P[j].nom))) out.push([P[i], P[j], ...d]); }
-    return out;
+  let passVus = ["", []]; // gardé tant que rien ne bouge : le plan se redessine à chaque image
+  function passages(tous1) {
+    const P = tous().filter((p) => p.cols), cle = !!tous1 + P.map((p) => [p.id, p.nom, p.x, p.y, p.rot, p.cols, p.rows, p.rond, p.tu].join()).join(";"); if (passVus[0] === cle && passVus[1].every((q) => P.includes(q[0]) && P.includes(q[1]))) return passVus[1];
+    const out = [], C = P.map(cadre), loin = (i, j) => { // trop loin pour gêner : pas de calcul exact
+      const a = C[i], b = C[j], m = PASSAGE_MIN; if (a.x1 > b.x2 + m || b.x1 > a.x2 + m || a.y1 > b.y2 + m || b.y1 > a.y2 + m) return true; const p = P[i], q = P[j]; if (p.rond || q.rond || (p.rot || 0) % 180 !== (q.rot || 0) % 180) return false;
+      const [u, v] = versLocal(p, q.x, q.y); return Math.abs(u) - (long(p) + long(q)) / 2 >= m || Math.abs(v) - (larg(p) + larg(q)) / 2 >= m;
+    };
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { if (loin(i, j)) continue; const d = distance(P[i], P[j]); if (d[0] > 3 && d[0] < PASSAGE_MIN - 0.5 && !(d[0] < 32 && enTravers(P[i], P[j])) && (tous1 || !P[i].tu?.includes("p:" + P[j].nom))) out.push([P[i], P[j], ...d]); }
+    passVus = [cle, out]; return out;
   }
   // Terrain qui n'est pas un rectangle : ce rectangle tient-il dedans ? Et un point au milieu.
   const tient = (x, y, L, W) => { const P = S().terrain.pts; return !P || rectDansForme(P, x, y, x + L, y + W); };
@@ -276,10 +281,16 @@ function creerJardin(app) {
   const emporter = (r) => { if (groupe?.r === r) for (const [q, x, y, a] of groupe.L) { [q.x, q.y] = versMonde(r, x, y); q.rot = (a + (r.rot || 0) + 720) % 360; } };
   // Une planche posée dans une serre dessinée suit les dates « sous serre » ; ressortie, elle repasse en plein air.
   // Au plus près d'un élément (cote : d, g, h, b), sinon au milieu du terrain, sans rien recouvrir et avec de quoi passer.
-  function poserPres(o, ref, cote) {
+  function poserPres(o, ref, cote, rot) { // rot : cet angle-là, sans le changer
     const t = S().terrain, r = ref && trouver(ref), R = r && cadre(r); if (!r && placeLogique(o)) return;
-    o.rot = r && r.cols && !r.rond && (r.rot || 0) % 90 === 0 ? r.rot % 180 : 0; // parallèle à la planche voisine
-    const droit = o.rot === 90, L = droit ? larg(o) : long(o), W = droit ? long(o) : larg(o), autres = genants(o).map((x) => ({ ...cadre(x), colle: ["allee", "terrasse"].includes(type(x)) }));
+    if (rot % 90 && r) { // de biais : à côté, dans le même alignement
+      o.rot = rot; const G = genants(o), F = t.pts || [[0, 0], [t.l, 0], [t.l, t.w], [0, t.w]], l = (long(r) + long(o)) / 2, w = (larg(r) + larg(o)) / 2;
+      for (const e of [PASSAGE_MIN, 9]) for (let n = 1; n < 9; n++) for (const [u, v] of [[0, w + e + (n - 1) * (larg(o) + e)], [0, -w - e - (n - 1) * (larg(o) + e)], [l + e + (n - 1) * (long(o) + e), 0], [-l - e - (n - 1) * (long(o) + e), 0]]) {
+        [o.x, o.y] = versMonde(r, u, v); if (coins(o).every(([x, y]) => dansForme(F, x, y)) && G.every((g) => distance(o, g)[0] >= e - 1)) return;
+      }
+    }
+    o.rot = rot !== undefined ? rot : r && r.cols && !r.rond && (r.rot || 0) % 90 === 0 ? r.rot % 180 : 0; // parallèle à la planche voisine
+    const B = rot === undefined ? null : cadre({ ...o, x: 0, y: 0 }), droit = o.rot === 90, L = B ? B.x2 - B.x1 : droit ? larg(o) : long(o), W = B ? B.y2 - B.y1 : droit ? long(o) : larg(o), autres = genants(o).map((x) => ({ ...cadre(x), colle: ["allee", "terrasse"].includes(type(x)) }));
     const pas = Math.max(10, Math.ceil(Math.max(t.l, t.w) / 150 / 5) * 5), serie = (max, plus) => { const s = plus.filter((v) => v >= 0 && v <= max); for (let v = 0; v <= max; v += pas) s.push(v); return s; };
     for (const e of [PASSAGE_MIN, 9]) {
       const X = serie(t.l - L, R ? [R.x1, R.x2 - L, R.x2 + e, R.x1 - L - e] : [(t.l - L) / 2]), Y = serie(t.w - W, R ? [R.y1, R.y2 - W, R.y2 + e, R.y1 - W - e] : [(t.w - W) / 2]);
@@ -294,7 +305,7 @@ function creerJardin(app) {
         if (pris) { [o.x, o.y] = pris; return; }
       }
     }
-    o.rot = 0; placer(o);
+    o.rot = 0; placer(o); if (rot !== undefined) { o.rot = rot; dansTerrain(o); }
   }
   /* La place la plus logique pour un nouvel élément ; on le glisse ensuite où l'on veut.
      pres : [types, distance voulue, poids] ; loin : [types, distance minimale, poids] ; bord : attiré par la limite du terrain ;
@@ -637,9 +648,9 @@ function creerJardin(app) {
   function imagePlanche(p) {
     const inc = p.id === "v" ? 0 : angI;
     const cle = "p" + (p.rond ? "o" : p.bac ? "b" : "") + p.cols + "x" + p.rows + "r" + (p.rot || 0) + (inc ? "a" + inc.toFixed(3) : "") + (moisVu === null ? "" : "m" + moisVu + (p.serre ? "s" : "")) + (nu(p) ? "nu" : JSON.stringify([p.cases, p.sous]));
-    if (!cache.has(cle) && cache.size > 160) for (const k of cache.keys()) if (k[0] === "p") cache.delete(k);
+    if (!cache.has(cle) && cache.size > Math.max(160, S().planches.length * 2 + 60)) for (const k of cache.keys()) if (k[0] === "p") cache.delete(k);
     return memoire(cle, () => {
-      const l = long(p), w = larg(p), e = Math.min(2.4, 1800 / (Math.max(l, w) + 2 * BORD)), [c, g] = feuille((l + 2 * BORD) * e, (w + 2 * BORD) * e);
+      const l = long(p), w = larg(p), e = Math.min(2.4, (S().planches.length > 120 ? 1300 : 1800) / (Math.max(l, w) + 2 * BORD)), [c, g] = feuille((l + 2 * BORD) * e, (w + 2 * BORD) * e);
       g.scale(e, e); g.translate(BORD, BORD);
       if (p.rond) {
         const R = l / 2, disque = (q, c) => { g.fillStyle = c; g.beginPath(); g.arc(R, R, q, 0, 7); g.fill(); };
@@ -1076,16 +1087,17 @@ function creerJardin(app) {
     const sel = choisi && trouver(choisi);
     // Arbre, arbuste ou petit fruit : transparent s'il passe au-dessus d'un autre élément, en pleine couleur sinon.
     const caches = etapes.map(([, o, q], i) => FEUILLES.has(q) && etapes.some(([, x, z], j) => j < i && z !== q && z !== "revetement" && z !== "vitres" && Number.isFinite(x.x) && survole(o, x)));
-    for (const [i, [, o, q]] of etapes.entries()) { if (caches[i] && o !== attente && !coinsP.enPhoto()) ctx.globalAlpha = 0.42; else if (o === attente) ctx.globalAlpha = 0.62; else if (calque) ctx.globalAlpha = coinsP.enPhoto() ? 0.35 : o === sel || o === coinsP.elt() ? 0.55 : 0.8; else if (q === "arbre" && sel && sel !== o && survole(o, sel)) ctx.globalAlpha = 0.5; peindre(ctx, o, q); ctx.globalAlpha = 1; }
+    const cE = new Map(), cadreV = (o) => cE.get(o) || (cE.set(o, cadreE(o)), cE.get(o)), dehors = (o) => { const c = cadreV(o); return c.x2 < -40 || c.y2 < -40 || c.x1 > LW + 40 || c.y1 > LH + 40; };
+    for (const [i, [, o, q]] of etapes.entries()) { if (o.cols && dehors(o)) continue; if (caches[i] && o !== attente && !coinsP.enPhoto()) ctx.globalAlpha = 0.42; else if (o === attente) ctx.globalAlpha = 0.62; else if (calque) ctx.globalAlpha = coinsP.enPhoto() ? 0.35 : o === sel || o === coinsP.elt() ? 0.55 : 0.8; else if (q === "arbre" && sel && sel !== o && survole(o, sel)) ctx.globalAlpha = 0.5; peindre(ctx, o, q); ctx.globalAlpha = 1; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     // Noms, quand il y a la place
     ctx.font = '600 11.5px "Outfit", system-ui, sans-serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
     for (const o of liste) {
-      if (o === sel || !(o.nom || espece(o) || o.litres || o.type === "autre")) continue;
-      const n = o.nom || espece(o) || (o.litres ? o.litres.toLocaleString("fr-FR") + " L" : T(o).nom), c = cadreE(o), lt = ctx.measureText(n).width + 4;
+      if (o === sel || !(o.nom || espece(o) || o.litres || o.type === "autre") || (o.cols && dehors(o))) continue;
+      const n = o.nom || espece(o) || (o.litres ? o.litres.toLocaleString("fr-FR") + " L" : T(o).nom), c = cadreV(o), lt = ctx.measureText(n).width + 4;
       if (c.x2 - c.x1 < lt && !(ang && o.cols && c.y2 - c.y1 > lt)) continue;
       const droit = Math.abs(Math.sin(2 * ang)) < 0.01, debout = c.x2 - c.x1 < lt, pl = !!o.cols && droit && !debout, x = (c.x1 + c.x2) / 2, yy = pl ? c.y2 + 9 : (c.y1 + c.y2) / 2;
-      if (pl && liste.some((q) => { if (q === o || !q.cols) return false; const b = cadreE(q); return b.x1 < c.x2 && b.x2 > c.x1 && b.y1 >= c.y2 - 1 && b.y1 - c.y2 < 15; })) continue; // pas la place
+      if (pl && liste.some((q) => { if (q === o || !q.cols) return false; const b = cadreV(q); return b.x1 < c.x2 && b.x2 > c.x1 && b.y1 >= c.y2 - 1 && b.y1 - c.y2 < 15; })) continue; // pas la place
       ctx.strokeStyle = "rgba(30,50,20,.75)"; ctx.lineWidth = 3; ctx.save(); ctx.translate(x, yy); if (debout) ctx.rotate(-Math.PI / 2); ctx.strokeText(n, 0, 0); ctx.fillStyle = "#fff"; ctx.fillText(n, 0, 0); ctx.restore(); // planche debout : son nom aussi
     }
     for (const o of liste) if (o.note && o !== sel) { // petit papier jaune sur les éléments annotés
@@ -1457,7 +1469,7 @@ function creerJardin(app) {
       ${T(o).aspects ? `<div class="aspects">${T(o).aspects.map((a) => `<button type="button" data-aspect="${a}" class="${a === o.aspect ? "sel" : ""}" aria-pressed="${a === o.aspect}"><img src="${vignette(t, a)}" alt="">${ASPECTS_JARDIN[a]}</button>`).join("")}</div>` : ""}
       ${ESPECES[o.aspect]?.re ? `<p class="mot recolte">Récolte : ${ESPECES[o.aspect].re}</p>` : ESPECES[o.aspect]?.fl ? `<p class="mot recolte">Floraison : ${ESPECES[o.aspect].fl}</p>` : ""}
       ${o.cols && o !== attente && app.manque(o) ? `<p class="mot manque">${esc(app.manque(o))}</p>` : ""}
-      ${t === "poulailler" ? lignePoules(o) : ""}${t === "serre" ? (o === attente ? '<p class="mot">Une fois posée, vous y ajouterez des planches.</p>' : ligneSerre(o)) : ""}
+      ${t === "poulailler" ? lignePoules(o) : ""}${t === "serre" ? (o === attente ? `<p class="mot">${o.dedans?.length ? "Ce qu'elle contient sera copié aussi." : "Une fois posée, vous y ajouterez des planches."}</p>` : ligneSerre(o)) : ""}
       ${t === "eau" ? `<div class="ligne-eau"><label><span>Capacité</span><input type="number" inputmode="numeric" min="1" max="100000" step="any" data-champ="litres" value="${o.litres || ""}" placeholder="?" aria-label="Capacité en litres"><em>litres</em></label>${o === attente ? "" : '<button type="button" class="lien" data-act="eau">Combien en faut-il ?</button>'}</div>` : ""}
       <div class="actes">${o === attente ? '<button type="button" class="btn" data-act="fermer">Annuler</button><button type="button" class="btn plein" data-act="poser">Poser ici</button></div>' : `${o.cols ? '<button type="button" class="btn plein" data-act="planter">Planter</button>' : ""}<button type="button" class="btn" data-act="copier">Copier</button><button type="button" class="btn danger" data-act="supprimer">Supprimer</button></div>`}`;
     const A = panneau.querySelector(".aspects"); if (A) A.scrollLeft = defile;
@@ -1494,9 +1506,23 @@ function creerJardin(app) {
     if (o.cols && Object.keys(o.cases).length && !(await app.demander(`Supprimer « ${o.nom} » et ses légumes ?`))) return;
     app.memo(); const s = S(); s.planches = s.planches.filter((x) => x.id !== o.id); s.objets = s.objets.filter((x) => x.id !== o.id); choisi = null; majSerres(); app.rendre();
   }
+  // Une copie fidèle : légumes, terre, protection, angle, forme, note. Pas le passé de la planche, ni son plan de l'an prochain.
+  const jumeau = (o) => { const n = JSON.parse(JSON.stringify(o)); n.id = app.uid(); delete n.suiv; delete n.hist; delete n.tu; delete n.abri; return n; };
+  // Ce qu'il y a dans une serre, à recopier avec elle : [copie, place dans la serre, angle].
+  function contenu(r) {
+    prendre(r); const L = groupe.L.map(([q, ...ou]) => [jumeau(q), ...ou]), plus = {}; groupe = null;
+    for (const [q] of L) if (q.cols) { const [m, i] = app.nouvellePlanche(q.rond, q.bac).nom.split(" "); q.nom = `${m} ${+i + (plus[m] = (plus[m] ?? -1) + 1)}`; } return L;
+  }
+  function installer(o, D) { const s = S(); for (const [q, x, y, a] of D) { [q.x, q.y] = versMonde(o, x, y); q.rot = (a + (o.rot || 0) + 720) % 360; if (q.cols) s.planches.push(q); else s.objets.push(q); } }
+  // À la voix, « copie la planche 2 » : tout ce qu'a l'original, à la place demandée.
+  function recopier(o, id, ou) {
+    const r = trouver(id); if (!r) return placerObjet(o, ou); const { id: i, nom, x, y, ...tout } = jumeau(r); Object.assign(o, tout, o.cols || !nom ? {} : { nom });
+    if (ou.vers) { placerObjet(o, ou); o.rot = r.rot || 0; dansTerrain(o); } else { o.x = o.y = NaN; poserPres(o, ou.pres || id, ou.cote, r.rot || 0); } if (r.type === "serre") installer(o, contenu(r));
+  }
   function poser() {
-    const o = attente; if (!o) return;
+    const o = attente; if (!o) return; const D = o.dedans || []; delete o.dedans;
     attente = null; app.memo(); const s = S(); if (o.cols) s.planches.push(o); else (s.objets ||= []).push(o);
+    installer(o, D);
     majSerres(); app.rendre(); choisir(o.type === "serre" ? o : null); app.info(`Ajouté : ${(o.nom || T(o).nom)} ✔`);
   }
   function essayer(o) { attente = o; app.majAnnuler(); choisir(o); const c = vue ? cadreE(o) : cadre(o), v = visible(); if (vue && c.y2 - c.y1 > LH - v.haut - v.bas) toutVoir(true); } // trop grand pour la vue : on recule
@@ -1592,8 +1618,8 @@ function creerJardin(app) {
     if (a === "sol") return app.ouvrirSol(o);
     if (a === "proteger") return app.proteger(o);
     if (a === "copier") {
-      const n = JSON.parse(JSON.stringify(o)); n.id = app.uid(); delete n.note; if (n.sol) { n.sol.apports = []; if (!n.sol.type && !n.sol.couches.length) delete n.sol; } /* la copie garde le sol, pas ses apports datés */ if (o.cols) n.nom = app.nouvellePlanche(o.rond, o.bac).nom;
-      delete n.abri; delete n.protec; delete n.suiv; delete n.hist; n.x = n.y = NaN; const rot = o.rot || 0; poserPres(n, o.id); if (n.rot !== rot && !o.cols) { n.rot = rot; dansTerrain(n); } // à côté de l'original
+      const n = jumeau(o); if (o.type === "serre") n.dedans = contenu(o); else if (o.cols) n.nom = app.nouvellePlanche(o.rond, o.bac).nom;
+      n.x = n.y = NaN; poserPres(n, o.id, "", o.rot || 0); // à côté de l'original, même angle
       essayer(n);
     }
   });
@@ -1662,5 +1688,5 @@ function creerJardin(app) {
   document.fonts?.ready.then(dessinerBientot);
   function versZone(z) { if (!S().terrain || !mesurer()) return; const v = visible(), c = Math.abs(Math.cos(ang)), s = Math.abs(Math.sin(ang)); vue = { k: Math.min(2, (LW - v.gauche - 16) / (z.l * c + z.w * s), (LH - v.haut - v.bas) / (z.l * s + z.w * c)), x: z.x + z.l / 2, y: z.y + z.w / 2 }; vue.k = Math.max(vue.k, zoomTout()); decaler(-v.gauche / 2, -(v.haut - v.bas) / 2); dessinerBientot(); }
   const cadreDe = (o) => { const c = cadre(o); return [c.x1, c.y1, c.x2, c.y2]; };
-  return { cadreDe, versZone, attendPhoto: () => !!S().calque && !coinsP.chargee(), parLeCiel: ciel.ouvrir, passages, vignette, poserObjet: (o) => placeLogique(o, true), image, photosPretes, placer: placerTout, sensVu, dessinPlanche: dessinDroit, poserPres, regler, dansLaSerre, agencerSerre, contour: () => S().terrain?.pts, tourDuTerrain, tailleDite, choisi: () => choisi || "", nouvelObjet, placerObjet, mettreTerrain, nomType, reperes, nomDe: (o) => o.nom || espece(o) || T(o).nom, ouvrir: (o) => { if (trouver(o.id)) choisir(o); }, rendre, preparer, viser, toutVoir, recadrer() { vue = null; dessinerBientot(); }, demanderTaille: () => { ouvrirTerrain(true); app.ouvrirDlg("#terrainDlg"); }, enAttente: () => !!attente, abandonner: () => { if (!attente) return false; choisir(null); return true; }, essais: { lot: () => lot && [...lot], choisir, ecran, tous, passages, vue: () => vue, choisi: () => choisi, dessiner, placer } };
+  return { cadreDe, versZone, attendPhoto: () => !!S().calque && !coinsP.chargee(), parLeCiel: ciel.ouvrir, passages, vignette, poserObjet: (o) => placeLogique(o, true), image, photosPretes, placer: placerTout, sensVu, dessinPlanche: dessinDroit, poserPres, recopier, regler, dansLaSerre, agencerSerre, contour: () => S().terrain?.pts, tourDuTerrain, tailleDite, choisi: () => choisi || "", nouvelObjet, placerObjet, mettreTerrain, nomType, reperes, nomDe: (o) => o.nom || espece(o) || T(o).nom, ouvrir: (o) => { if (trouver(o.id)) choisir(o); }, rendre, preparer, viser, toutVoir, recadrer() { vue = null; dessinerBientot(); }, demanderTaille: () => { ouvrirTerrain(true); app.ouvrirDlg("#terrainDlg"); }, enAttente: () => !!attente, abandonner: () => { if (!attente) return false; choisir(null); return true; }, essais: { lot: () => lot && [...lot], choisir, ecran, tous, passages, vue: () => vue, choisi: () => choisi, dessiner, placer } };
 }
