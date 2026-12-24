@@ -1411,7 +1411,7 @@ function creerJardin(app) {
   const etroits = (o) => (o.cols ? passages().filter((p) => p[0] === o || p[1] === o) : []);
   const ligneAvis = (o) => { if (o === attente) return ""; /* en aperçu, l'étiquette rouge du plan suffit */ const P = etroits(o); if (!P.length) return ""; const [a, b, d] = P.reduce((x, y) => (y[2] < x[2] ? y : x)); return `<p class="avis-jardin" id="avisJardin"><span>Passage étroit : ${mt(d)} avec ${esc((a === o ? b : a).nom)}</span><button type="button" data-act="ignorer">Ignorer</button></p>`; };
   // Le panneau a grandi : l'élément choisi ne doit pas se retrouver caché derrière.
-  // Fiche ouverte et peu de place : seuls le zoom et « Annuler » restent sur le plan
+  // Fiche ouverte et peu de place : seuls le zoom, le micro et « Annuler » restent sur le plan
   const serrer = () => boite.classList.toggle("serree", !grand.matches && !epure() && !document.body.classList.contains("dicte") && !!choisi && panneau.classList.contains("ouvert") && boite.clientHeight - panneau.scrollHeight < 260);
   function rendrePanneau() { remplirPanneau(); serrer(); }
   function remplirPanneau() {

@@ -101,7 +101,7 @@
 - Version 75, « Tout le terrain » : formes au choix (au sol, bac, bac carré, rond, surélevé, mélangeables, avec leurs tailles) ; « Cultiver le plus possible » (allées de 1,20 m, bords plus près, petits coins remplis par un second passage) ou « Larges allées » (3 m). Terrain d'essai de 32 × 26 m avec maison : 223 m² au lieu de 134.
 - Version 76, nouveau nom « Mister Potager » et nouveau logo (tomate à lunettes, `icones/mister-*`) : titre, icônes, dossier PDF, tableau de bord. Le dossier du dépôt et les clés enregistrées sur le téléphone ne changent pas.
 - Version 76, écran de bienvenue (`#bienvenue`) : dicter, créer pas à pas ou voir un exemple. Le département est demandé ensuite (`demanderLieu`), et aussi quand on quitte l'exemple. À la voix, on part d'un plan sans planche.
-- Version 77, correction sur iPhone : après la fermeture du clavier, le plan restait écrasé et la fiche d'une planche passait sous les boutons. Le plan reprend toute la hauteur (`ajuster`), et quand la place manque seuls le zoom et « Annuler » restent au-dessus de la fiche (`.serree`).
+- Version 77, correction sur iPhone : après la fermeture du clavier, le plan restait écrasé et la fiche d'une planche passait sous les boutons. Le plan reprend toute la hauteur (`ajuster`), et quand la place manque seuls le zoom, le micro et « Annuler » restent au-dessus de la fiche (`.serree`).
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
