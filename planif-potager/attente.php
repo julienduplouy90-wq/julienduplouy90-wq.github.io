@@ -1,6 +1,6 @@
 <?php
 /* Liste d'attente de la « Version complète » de Planif'Potager.
-   POST (JSON) { quoi: "ouverture" | "clic" }        compte du jour, sans rien sur la personne
+   POST (JSON) { quoi: "ouverture" | "clic", moi? }  compte du jour, sans rien sur la personne
                { quoi: "inscrit", email, accord }     ajoute l'adresse
                { quoi: "retrait", email }             l'efface
                { quoi: "essai" }                      dit si le serveur peut enregistrer
@@ -32,6 +32,7 @@ header { max-width: 980px; margin: 0 auto; display: flex; align-items: center; g
 .graph { position: relative; display: grid; gap: 12px; touch-action: pan-y; border-radius: 8px; } .rang header { padding: 0 0 4px; margin: 0; display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 500; } .rang header small { font-weight: 400; }
 .bars { display: flex; align-items: flex-end; height: 76px; border-bottom: 1px solid #cfd6c8; } .bars i { flex: 1 1 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; } .bars i::before { content: ""; width: calc(100% - 2px); max-width: 24px; height: var(--h); background: var(--feuille); border-radius: 4px 4px 0 0; } .bars i.la { background: #eef2e8; } .bars i.la::before { background: var(--vert); }
 .dates { display: flex; justify-content: space-between; margin-top: -6px; font-size: 13.5px; color: var(--gris); } .bulle { position: absolute; z-index: 2; top: -8px; transform: translate(-50%, -100%); background: var(--encre); color: #fff; border-radius: 12px; padding: 9px 13px; font-size: 14.5px; pointer-events: none; white-space: nowrap; line-height: 1.4; } .bulle b { display: block; } .bulle[hidden] { display: none; }
+.moi { grid-template-columns: 1fr auto; align-items: center; } .moi p { margin-top: 4px; } @media (max-width: 480px) { .moi { grid-template-columns: 1fr; } }
 ul { list-style: none; margin: 0; padding: 0; } #adr li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid var(--ligne); } #adr li span { overflow-wrap: anywhere; } #adr small { flex: none; } .tete { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .vide { background: var(--fond); border-radius: 14px; padding: 16px; text-align: center; color: var(--gris); } details summary { cursor: pointer; padding: 6px 0; font-weight: 500; } table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th, td { text-align: right; padding: 8px 4px; border-top: 1px solid var(--ligne); font-weight: 400; } th { color: var(--gris); font-size: 14px; } th:first-child, td:first-child { text-align: left; }
 .deux { display: grid; gap: 14px; }
@@ -48,8 +49,9 @@ ul { list-style: none; margin: 0; padding: 0; } #adr li { display: flex; justify
     <section class="carte"><h2>De la visite à l'inscription</h2><div id="ent" style="display:grid;gap:16px"></div></section>
     <section class="carte"><h2>Jour par jour</h2><div class="graph" id="graph" tabindex="0" role="group" aria-label="Chiffres par jour. Flèches gauche et droite pour changer de jour."></div><p class="doux" id="lire" role="status">Touchez un jour pour voir ses chiffres.</p></section>
   </div>
+  <section class="carte moi"><div><h2>Vos visites à vous</h2><p id="moiN"></p><p class="doux" id="moiE" role="status"></p></div><button type="button" class="btn" id="moiB"></button></section>
   <section class="carte"><div class="tete"><h2 id="adrT"></h2><button type="button" class="btn" id="copier">Copier tout</button></div><ul id="adr"></ul></section>
-  <section class="carte"><details><summary>Voir le tableau des chiffres</summary><table><thead><tr><th>Jour<th>Visites<th>Clics<th>Inscrits</tr></thead><tbody id="tab"></tbody></table></details><p class="doux">Une visite ou un clic compte une fois par jour et par appareil, les vôtres aussi. Gardez l'adresse de cette page pour vous : elle montre les e-mails.</p></section>
+  <section class="carte"><details><summary>Voir le tableau des chiffres</summary><table><thead><tr><th>Jour<th>Visites<th>Clics<th>Inscrits<th>Vous</tr></thead><tbody id="tab"></tbody></table></details><p class="doux">Une visite ou un clic compte une fois par jour et par appareil, les vôtres à part. Gardez l'adresse de cette page pour vous : elle montre les e-mails.</p></section>
 </main>
 <script>
 "use strict";
@@ -59,23 +61,24 @@ const NOMS = ["Visites", "Clics", "Inscrits"]; let per = 30, L = [], ici = -1;
 function periode() {
   const auj = jour(DON.auj), prem = Object.keys(DON.jours).sort()[0] || DON.auj, d = per ? new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() - per + 1) : jour(prem), out = [];
   if (!per) { const m = new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() - 6); if (d > m) d.setTime(m.getTime()); }
-  for (; d <= auj; d.setDate(d.getDate() + 1)) { const k = cle(d); out.push({ k, v: DON.jours[k] || [0, 0, 0] }); }
+  for (; d <= auj; d.setDate(d.getDate() + 1)) { const k = cle(d); out.push({ k, v: DON.jours[k] || [0, 0, 0, 0, 0] }); }
   return out;
 }
 // Longue période : une barre par semaine, sinon elles deviennent illisibles.
-function grouper(l) { if (l.length <= 62) return l.map((x) => ({ ...x, n: court(x.k) })); const g = []; for (let i = l.length; i > 0; i -= 7) { const t = l.slice(Math.max(0, i - 7), i); g.unshift({ k: t[0].k, n: `${court(t[0].k)} au ${court(t.at(-1).k)}`, v: [0, 1, 2].map((q) => t.reduce((a, x) => a + x.v[q], 0)) }); } return g; }
+function grouper(l) { if (l.length <= 62) return l.map((x) => ({ ...x, n: court(x.k) })); const g = []; for (let i = l.length; i > 0; i -= 7) { const t = l.slice(Math.max(0, i - 7), i); g.unshift({ k: t[0].k, n: `${court(t[0].k)} au ${court(t.at(-1).k)}`, v: [0, 1, 2, 3, 4].map((q) => t.reduce((a, x) => a + x.v[q], 0)) }); } return g; }
 function dessiner() {
-  const T = periode(), [v, c, i] = [0, 1, 2].map((q) => T.reduce((a, x) => a + x.v[q], 0)); L = grouper(T); ici = -1;
+  const T = periode(), [v, c, i, mv, mc] = [0, 1, 2, 3, 4].map((q) => T.reduce((a, x) => a + x.v[q], 0)); L = grouper(T); ici = -1;
   document.querySelectorAll("[data-p]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.p === per));
   $("#maj").textContent = `Mis à jour à ${DON.heure}`; $("#nI").textContent = f(i); $("#nIt").textContent = `personne${s(i)} inscrite${s(i)}${per ? ` en ${per} jours` : ""}`;
   $("#avis").innerHTML = !v ? "<strong>Pas encore de visite sur cette période.</strong> Les chiffres arriveront avec vos premières vidéos." : v < 100 ? `<strong>Trop tôt pour conclure.</strong> Vous avez ${f(v)} visite${s(v)}\u00a0: attendez-en au moins 100 avant de juger l'offre.` : i / v >= 0.03 ? `<strong>Bon signe.</strong> ${pct(i, v)} des visites laissent un e-mail.` : c / v >= 0.05 ? `<strong>L'offre attire l'œil, sans convaincre.</strong> ${pct(c, v)} de clics, mais peu d'inscriptions.` : "<strong>L'offre attire peu pour l'instant.</strong> Essayez d'en parler dans une vidéo, ou de changer la promesse.";
+  $("#moiN").innerHTML = `<b>${f(mv)}</b> visite${s(mv)} et <b>${f(mc)}</b> clic${s(mc)} de votre part, mis à part.`;
   const max = Math.max(v, c, i, 1); $("#ent").innerHTML = [[v, "Visites", "l'app a été ouverte"], [c, "Clics", v ? `${pct(c, v)} des visites` : "sur « Version complète »"], [i, "Inscrits", c ? `${pct(i, c)} des clics` : "ont laissé leur e-mail"]].map(([n, t, q]) => `<div class="etape"><span>${t}</span><b>${f(n)}</b><div class="rail"><i style="width:${(100 * n) / max}%"></i></div><small>${q}</small></div>`).join("");
   $("#graph").innerHTML = NOMS.map((t, q) => { const m = Math.max(...L.map((x) => x.v[q])); return `<div class="rang"><header><span>${t}</span><small>${m ? `au plus ${f(m)} ${L.length < T.length ? "par semaine" : "par jour"}` : "aucun"}</small></header><div class="bars" aria-hidden="true">${L.map((x) => `<i style="--h:${m ? (100 * x.v[q]) / m : 0}%"></i>`).join("")}</div></div>`; }).join("") + `<div class="dates"><span>${court(T[0].k)}</span><span>aujourd'hui</span></div><div class="bulle" id="bulle" hidden></div>`;
-  $("#tab").innerHTML = [...T].reverse().filter((x) => x.v.some(Boolean)).map((x) => `<tr><td>${court(x.k)}${x.v.map((n) => `<td>${f(n)}`).join("")}</tr>`).join("") || '<tr><td colspan="4">Rien sur cette période.</tr>';
+  $("#tab").innerHTML = [...T].reverse().filter((x) => x.v.some(Boolean)).map((x) => `<tr><td>${court(x.k)}${x.v.slice(0, 4).map((n) => `<td>${f(n)}`).join("")}</tr>`).join("") || '<tr><td colspan="5">Rien sur cette période.</tr>';
 }
 function montrer(i) {
   if (i === ici) return; ici = i; const g = $("#graph"), b = $("#bulle"); g.querySelectorAll(".bars").forEach((r) => [...r.children].forEach((x, j) => x.classList.toggle("la", j === i))); b.hidden = i < 0; if (i < 0) return;
-  const x = L[i], t = x.v.map((n, q) => `${f(n)} ${NOMS[q].toLowerCase().slice(0, n > 1 ? undefined : -1)}`); b.innerHTML = `<b>${x.n}</b>${t.join(" · ")}`; $("#lire").textContent = `${x.n} : ${t.join(", ")}.`;
+  const x = L[i], t = x.v.slice(0, 3).map((n, q) => `${f(n)} ${NOMS[q].toLowerCase().slice(0, n > 1 ? undefined : -1)}`); b.innerHTML = `<b>${x.n}</b>${t.join(" · ")}`; $("#lire").textContent = `${x.n} : ${t.join(", ")}.`;
   const w = g.clientWidth, d = b.offsetWidth / 2; b.style.left = Math.max(d, Math.min(w - d, ((i + 0.5) * w) / L.length)) + "px";
 }
 const G = $("#graph"), viser = (e) => { const r = G.getBoundingClientRect(); montrer(Math.max(0, Math.min(L.length - 1, Math.floor(((e.clientX - r.left) * L.length) / r.width)))); };
@@ -85,6 +88,10 @@ document.querySelector(".per").addEventListener("click", (e) => { const b = e.ta
 const A = [...DON.liste].reverse(); $("#adrT").textContent = A.length ? `${f(A.length)} e-mail${s(A.length)} au total` : "E-mails"; $("#copier").hidden = !A.length;
 if (A.length) for (const [m, d] of A) { const li = document.createElement("li"), a = document.createElement("span"), q = document.createElement("small"); a.textContent = m; q.textContent = court(d); li.append(a, q); $("#adr").append(li); } else $("#adr").innerHTML = '<li class="vide" style="display:block;border:0">Les adresses des inscrits apparaîtront ici.</li>';
 $("#copier").onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(A.map((x) => x[0]).join("\n")); } catch { ok = false; } $("#copier").textContent = ok ? "Copié ✔" : "Copie impossible"; setTimeout(() => ($("#copier").textContent = "Copier tout"), 2000); };
+// Ouvrir ce tableau suffit : l'app, sur ce navigateur, se déclare alors « à moi » (complete.js).
+const MOI = "planif-potager-moi"; let moi = "1"; try { moi = localStorage.getItem(MOI) ?? "1"; localStorage.setItem(MOI, moi); } catch { moi = "0"; }
+const direMoi = () => { $("#moiE").textContent = moi === "1" ? "Cet appareil est reconnu comme le vôtre." : "Cet appareil est compté comme un visiteur."; $("#moiB").textContent = moi === "1" ? "Ce n'est pas le mien" : "C'est le mien"; };
+$("#moiB").onclick = () => { moi = moi === "1" ? "0" : "1"; try { localStorage.setItem(MOI, moi); } catch {} direMoi(); }; direMoi();
 dessiner();
 </script>
 </body>
@@ -126,8 +133,8 @@ if ($methode === 'GET') {
   $x = ($d && is_file("$d/attente.json") ? json_decode(file_get_contents("$d/attente.json"), true) : null) ?: [];
   $jours = $x['jours'] ?? []; $liste = $x['liste'] ?? [];
   $don = ['auj' => date('Y-m-d'), 'heure' => date('H:i'), 'jours' => (object)[], 'liste' => array_map(null, array_map('strval', array_keys($liste)), array_values($liste))];
-  $t = []; foreach ($jours as $j => $v) $t[$j] = [(int)($v['ouverture'] ?? 0), (int)($v['clic'] ?? 0), 0];
-  foreach ($liste as $j) { $t[$j] ??= [0, 0, 0]; $t[$j][2]++; }
+  $t = []; foreach ($jours as $j => $v) $t[$j] = [(int)($v['ouverture'] ?? 0), (int)($v['clic'] ?? 0), 0, (int)($v['ouverture_moi'] ?? 0), (int)($v['clic_moi'] ?? 0)];
+  foreach ($liste as $j) { $t[$j] ??= [0, 0, 0, 0, 0]; $t[$j][2]++; }
   if ($t) $don['jours'] = $t;
   header('Content-Type: text/html; charset=utf-8');
   echo str_replace('"%DON%"', json_encode($don, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE), PAGE);
@@ -143,7 +150,7 @@ $jour = date('Y-m-d');
 
 if ($quoi === 'essai') repondre(200, ['ok' => true]);
 if ($quoi === 'ouverture' || $quoi === 'clic') {
-  modifier($d, function (&$x) use ($quoi, $jour) { $x['jours'][$jour][$quoi] = ($x['jours'][$jour][$quoi] ?? 0) + 1; return true; });
+  modifier($d, function (&$x) use ($quoi, $jour, $q) { $k = $quoi . (($q['moi'] ?? false) === true ? '_moi' : ''); $x['jours'][$jour][$k] = ($x['jours'][$jour][$k] ?? 0) + 1; return true; });
   repondre(200, ['ok' => true]);
 }
 if ($quoi === 'inscrit' || $quoi === 'retrait') {
