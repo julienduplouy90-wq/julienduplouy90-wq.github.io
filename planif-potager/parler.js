@@ -70,6 +70,49 @@ function endroitTerrain(M, rang) {
     M.splice(a, i + n - a); i = a - 1;
   }
 }
+/* « Supprime le bac 14, 15 16 » : la dictée oublie les virgules et les « et ». Un nombre continue la liste
+   s'il n'annonce pas autre chose (« 2 laitues », « 3 m », « deux planches »). */
+const finListe = (M, k) => !legumeA(M, k) && !/^(m|metres?|cm|centimetres?|kg|kilos?|g|grammes?|litres?|rangs?|plants?|pieds?|poules?|autres?|ans?|jours?|semaines?|nouve\w*|planches?|bacs?|carres?|petite?s?|grande?s?|sur|par|fois)$/.test(M[k] || "") && !elementVoixA(M, k);
+const oteAvant = (M, i) => { for (let k = i - 1; k >= 0; k--) { if (OTER.test(M[k]) || VIDER.test(M[k])) return true; if (BON_GESTE.test(M[k]) && !/^(j|ai|je|avons|faut|veux)$/.test(M[k])) return false; } return false; };
+/* Les planches d'une serre, dites d'un coup : « dans la serre, deux planches de 5 m sur 80 le long des murs, une au milieu et une au fond ».
+   Retire ces mots de M, y laisse « @n » et ajoute à C une planche par planche : { dans, ds: place dans la serre, l, w }.
+   ds : c (un grand côté), g d h b (ce côté-là), m (milieu), f (au bout, en travers), e (l'autre bout), "" (l'appli choisit). */
+const SERRE_NOM = /^(planches?|bacs?|rangees?|lignes?)$/, SERRE_MOTS = /^(je|j|il|me|moi|nous|on|y|la|le|les|l|un|une|de|d|du|des|dans|dedans|sous|a|au|aux|en|et|avec|puis|aussi|dont|chacune?|meme|taille|autres?|chaque|cotes?|murs?|bords?|parois?|longs?|longues?|longueur|larges?|largeur|gauche|droite|droit|haut|bas|milieu|centre|fond|bouts?|extremites?|entree|porte|travers|rangees?|lignes?|planches?|bacs?|serre|m|metres?|cm|centimetres?|sur|par|fois|fait|fasse|fassent|font|qui|que|soit|environ|toute?|petite?s?|grande?s?|juste|contre|interieur|ma|notre|remplis|remplir|rempli[ts]?|remplisse[sz]?|veux|voudrais|aimerais|souhaite|faut|faudrait|avoir|ai|plac\w*|dispos\w*|repart\w*)$/;
+function planchesSerre(M, C, reperes) {
+  const bon = (i) => i >= 0 && i < M.length && (SERRE_MOTS.test(M[i]) || CREER.test(M[i]) || !!nombreA(M, i)); let r = -1, nr = 0;
+  for (let i = 0; i < M.length && r < 0; i++) if (/^(dans|sous|de)$/.test(M[i])) { const k = /^(la|ma|notre|cette)$/.test(M[i + 1] || "") ? i + 2 : M[i] === "sous" ? i + 1 : -1; if (k > 0 && M[k] === "serre" && (M[i] !== "de" || /^(cotes?|murs?|bouts?|interieur|fond|milieu|bords?|long)$/.test(M[i - 1] || ""))) { r = i; nr = k + 1 - i; } } else if (M[i] === "dedans" && M.includes("serre")) { r = i; nr = 1; }
+  if (r < 0) { const i = M.findIndex((m) => /^rempli/.test(m)); if (i >= 0 && /^(la|ma)$/.test(M[i + 1] || "") && M[i + 2] === "serre") { r = i + 1; nr = 2; } } if (r < 0) return;
+  let a = r, z = r + nr; while (bon(a - 1) && !(M[r] === "dedans" && (M[a - 1] === "avec" || M[a - 1] === "serre"))) a--; while (bon(z)) z++;
+  const num = (i, j) => { for (; i < j; i++) if (/^(planches?|bacs?)$/.test(M[i]) && nombreA(M, i + 1) && !/^(m|metres?|cm|sur|par|fois|centimetres?)$/.test(M[i + 1 + nombreA(M, i + 1).n] || "") && !SERRE_NOM.test(M[i + 1 + nombreA(M, i + 1).n] || "") && /^\d/.test(M[i + 1])) return true; return false; };
+  if (num(r + nr, z + 1)) z = r + nr; // « à côté de la planche 1 » : un repère, lu plus loin
+  if (oteAvant(M, a) || num(a, r)) { let k = r - 1; while (k > a && !CREER.test(M[k])) k--; if (k > a) a = k; } // « supprime la planche 1 et ajoute deux planches dans la serre »
+  if ((oteAvant(M, a) && !CREER.test(M[a])) || M.slice(0, a).some((m) => /^(deplac|decal|tourn|recolt|cueill|arros)/.test(m)) && !CREER.test(M[a])) return;
+  const utile = (m) => /^(planches?|bacs?|rangees?|lignes?|cotes?|murs?|bords?|parois?|gauche|droite|haut|bas|milieu|centre|fond|bouts?|extremites?|entree|porte|travers|serre|dedans|m|metres?|cm|centimetres?|larges?|largeur|longs?|longueur|chacune?|taille)$/.test(m) || /^\d/.test(m); while (z > r + nr && !(utile(M[z - 1]) && !(/^\d/.test(M[z - 1]) && !/^(sur|par|fois)$/.test(M[z - 2] || "")))) z--;
+  if (/^(de|d)$/.test(M[z] || "") && legumeA(M, z + 1)) return; if (legumeA(M, z)) return;
+  while (a < r && !(CREER.test(M[a]) || /^(rempli|plac|dispos|repart|veux|voudrais|aimerais|souhaite|faut|faudrait|un$|une$|des$|chaque$)/.test(M[a]) || nombreA(M, a))) a++;
+  const T = [...M.slice(a, r), ...(M[r - 1] && /^(cotes?|murs?|bouts?|fond|milieu|bords?|long)$/.test(M[r - 1]) ? [] : ["|"]), ...M.slice(r + nr, z)], G = [], tout = T.some((m) => /^rempli/.test(m)); let c = null, attend = "", dont = false;
+  if (T.some((m, i) => /^(planches?|bacs?)$/.test(m) && nombreA(T, i + 1) && /^\d+$/.test(T[i + 1]) && !/^(m|metres?|cm|sur|par|fois|centimetres?)$/.test(T[i + 2] || ""))) return; // « la planche 1 » : une planche qui existe
+  const place = (p) => { if (!c || (c.ds && c.fini)) attend += p; else c.ds += p; }, groupe = (n, bac) => { c = { n, ds: attend, bac, dont, D: [], deux: false }; attend = ""; dont = false; G.push(c); };
+  for (let i = 0; i < T.length; i++) {
+    const m = T[i], x = mesureA(T, i), u = T[i + (x?.n || 0)] === "de" ? i + x?.n + 1 : i + (x?.n || 0);
+    if (x && c && (!x.nu || /^(sur|par|fois)$/.test(T[i - 1] || "") || /^(sur|par|fois|large|largeur)$/.test(T[u] || "")) && !SERRE_NOM.test(T[i + x.n] || "")) { const t = /^(larges?|largeur)$/.test(T[u] || "") ? "w" : /^(longs?|longueur)$/.test(T[u] || "") ? "l" : ""; if (t) c[t] = x.cm; else c.D.push(x.cm); i = t ? u : i + x.n - 1; continue; }
+    const q = nombreA(T, i), des = m === "des" || m === "les"; if (q || des) {
+      let k = i + (q ? q.n : 1); while (/^(petite?s?|grande?s?|autres?|longues?|belles?)$/.test(T[k] || "")) k++;
+      if (SERRE_NOM.test(T[k] || "")) { if (m === "les") return; const bac = /^bac/.test(T[k]); if (/^(rangee|ligne)/.test(T[k]) && T[k + 1] === "de" && SERRE_NOM.test(T[k + 2] || "")) k += 2; groupe(q ? q.v : 0, bac); i = k; continue; }
+      if (/^(cotes?|murs?|bords?|parois?|longs?|bouts?|extremites?)$/.test(T[k] || "")) { if (q && q.v > 1 && c) c.deux = true; i = k - 1; continue; }
+      if (q && c) { groupe(q.v, c.bac); i = k - 1; continue; } if (q) return; continue;
+    }
+    if (m === "dont") { dont = true; if (c) c.fini = true; } else if (m === "et" || m === "|" || m === "puis") { if (c) c.fini = true; if (m === "|" && c && !c.ds) c.fini = false; }
+    else if (m === "chaque") { if (c) c.deux = true; else attend += "2"; }
+    else if (/^(cotes?|murs?|bords?|parois?)$/.test(m) || (m === "long" && /^(de|du|des|d)$/.test(T[i + 1] || ""))) place("c"); else if (/^(gauche|droite|haut|bas)$/.test(m)) place(m[0]); else if (/^(milieu|centre)$/.test(m)) place("m"); else if (/^(fond|bouts?|extremites?|travers)$/.test(m)) place("f"); else if (/^(entree|porte)$/.test(m)) place("e");
+  }
+  if (!G.length && tout) groupe(0, false); if (attend && c && !c.ds) c.ds = attend; if (!G.length) return;
+  for (const g of G) { if (/2/.test(g.ds)) { g.deux = true; g.ds = g.ds.replace("2", ""); } const [d1, d2] = g.D; if (d2) { g.l ??= Math.max(d1, d2); g.w ??= Math.min(d1, d2); } else if (d1) { if (d1 >= 150) g.l ??= d1; else g.w ??= d1; } if (g.deux && g.n === 1) g.n = 2; }
+  // « quatre planches : deux le long des côtés, une au milieu et une au fond » : le premier nombre est le total
+  const [t, ...R] = G, s = R.reduce((n, g) => n + g.n, 0); if (R.length && !t.ds && (s === t.n || !t.n)) { G.shift(); for (const g of R) { g.l ??= t.l; g.w ??= t.w; } } else for (let i = 1; i < G.length; i++) if (G[i].dont || (i > 1 && G[1].dont)) { t.n = Math.max(0, t.n - G[i].n); G[i].l ??= t.l; G[i].w ??= t.w; if (!t.n) t.vide = true; }
+  const K = []; for (const g of G) { if (g.vide) continue; const n = g.n || Math.max(1, reperes.find((p) => p.rangs)?.rangs || 2), ou = /[fe]/.test(g.ds) ? (/e/.test(g.ds) ? "e" : "f") + (/[gdhb]/.exec(g.ds)?.[0] || "") : /m/.test(g.ds) ? "m" : n > 1 && /[cgdhb]/.test(g.ds) ? "c" : /[gdhb]/.exec(g.ds)?.[0] || (/c/.test(g.ds) ? "c" : ""); for (let i = 0; i < Math.min(12, n) && C.length < 12; i++) { K.push("@" + C.length); C.push({ dans: true, ds: ou, ...(g.l ? { l: g.l } : {}), ...(g.w ? { w: g.w } : {}), ...(g.bac ? { bac: true } : {}) }); } }
+  M.splice(a, z - a, ...K);
+}
 const MOT_BAC = /^(planches?|bacs?|carres?|parcelles?)$/;
 // Un rang (« la première », « deuxième », « dernière ») à partir de i → { v, n } ; v négatif : depuis la fin.
 function ordinalA(M, i) {
@@ -108,8 +151,11 @@ function lieuxDits(M, planches, C, retire) {
       if (!L.length) { M.splice(i, j - i); i--; continue; } // on ne sait pas laquelle : l'appli prend la première qui a de la place
     } else if (w(j) && nombreA(M, j + 1) && !(nombreA(M, j + 1).n && legumeA(M, j + 1 + nombreA(M, j + 1).n) && !/s$/.test(M[j]))) { // « la planche 2 », « les planches 1, 2 et 4 », « planches 1 à 3 »
       const b = w(j), V = []; j++; let x = nombreA(M, j);
-      if (/^(planches|bacs|carres)$/.test(b)) { for (;;) { V.push(x.v); j += x.n; const k = /^(et|a)$/.test(M[j] || "") ? j + 1 : j, y = nombreA(M, k); if (!y || legumeA(M, k + y.n) || LIENS.has(M[k + y.n] || "")) break; if (M[j] === "a") for (let v = x.v + 1; v < y.v; v++) V.push(v); j = k; x = y; } } else { V.push(x.v); j += x.n; }
+      if (/^(planches|bacs|carres)$/.test(b) || oteAvant(M, i)) { for (;;) { V.push(x.v); j += x.n; let k = /^(et|a|au)$/.test(M[j] || "") ? j + 1 : j; if (/^(la|le)$/.test(M[k] || "")) k++; const y = nombreA(M, k); if (!y || !finListe(M, k + y.n) || (LIENS.has(M[k + y.n] || "") && !(/^(la|le)$/.test(M[k + y.n]) && nombreA(M, k + y.n + 1)) && !oteAvant(M, i))) break; if (/^au?$/.test(M[j] || "")) for (let v = x.v + 1; v < y.v; v++) V.push(v); j = k; x = y; } } else { V.push(x.v); j += x.n; }
       L = V.map((v) => parNom(b, v)).filter(Boolean); if (!L.length) continue;
+    } else if (/^(la|le|les)$/.test(M[i]) && i && OTER.test(M[i - 1]) && nombreA(M, i + 1) && finListe(M, i + 1 + nombreA(M, i + 1).n)) { // « enlève la 1, la 2 et la 3 »
+      const V = [], b = M[i] === "le" ? "bac" : "planche"; j = i + 1; let x = nombreA(M, j); for (;;) { V.push(x.v); j += x.n; let k = /^(et|a|au)$/.test(M[j] || "") ? j + 1 : j; if (/^(la|le)$/.test(M[k] || "")) k++; const y = nombreA(M, k); if (!y || !finListe(M, k + y.n)) break; if (/^au?$/.test(M[j] || "")) for (let v = x.v + 1; v < y.v; v++) V.push(v); j = k; x = y; }
+      L = V.map((v) => parNom(b, v) || parNom(b === "bac" ? "planche" : "bac", v)).filter(Boolean); if (!L.length) continue;
     } else if (dans && /^(la|le)$/.test(M[i]) && nombreA(M, i + 1)) { const x = nombreA(M, i + 1), k = i + 1 + x.n; if (!GRAMMES[M[k]] && !/^(kilos?|rangs?|plants?|pieds?)$/.test(M[k] || "")) { const y = parNom("planche", x.v); if (y?.neuf) { L = [y]; j = k; } } }
     else if (w(j) && /^(du|au)$/.test(M[j + 1] || "") && /^(milieu|centre)$/.test(M[j + 2] || "")) { const P = parmi(w(j)); L = [P[Math.floor((P.length - 1) / 2)]].filter(Boolean); j += 3; }
     else if (!retire) { // plusieurs à la fois
@@ -222,7 +268,7 @@ function cibleA(M, i, V0, seule) {
         const w = M[j++]; let rond = false; if (/^ronde?s?$/.test(M[j] || "")) { rond = true; j++; } if (/^(sureleves?|potagers?)$/.test(M[j] || "")) j++;
         const V1 = []; let x = nombreA(M, j);
         if (x && !legumeA(M, j + x.n) && !/^(m|metres?|cm|centimetres?|kg|kilos?)$/.test(M[j + x.n] || "")) {
-          for (;;) { V1.push(x.v); j += x.n; const k = /^(et|a)$/.test(M[j] || "") ? j + 1 : j, y = nombreA(M, k); if (!y || /^(m|metres?|cm|centimetres?|metrecarre|fois|sur|par)$/.test(M[k + y.n] || "") || (k === j && !pluriel(w)) || (M[j] === "a" && !pluriel(w))) break; if (M[j] === "a") for (let v = x.v + 1; v < y.v; v++) V1.push(v); j = k; x = y; }
+          for (;;) { V1.push(x.v); j += x.n; const k = /^(et|a|au)$/.test(M[j] || "") ? j + 1 : j, y = nombreA(M, k); if (!y || /^(m|metres?|cm|centimetres?|metrecarre|fois|sur|par)$/.test(M[k + y.n] || "") || (k === j && !pluriel(w)) || (M[j] === "a" && !pluriel(w))) break; if (/^au?$/.test(M[j] || "")) for (let v = x.v + 1; v < y.v; v++) V1.push(v); j = k; x = y; }
           r = { plusieurs: V1.length > 1, trouve: (V) => V1.map((v) => parNum(V, w, v)).filter(Boolean), dit: `${singulier(w)} ${V1.join(", ")}` };
         } else if (tous || plur) r = { plusieurs: true, trouve: (V) => { let L = genreMot(w)(neuve ? V.neufs : tous && !V.neufs.length ? V.pls : V.portee); if (autres) L = L.filter((y) => !V.mem.vus.has(y.r)); return bout === "p" ? L.slice(0, nb?.v || 1) : bout === "d" ? L.slice(-(nb?.v || 1)) : nb && nb.v < L.length ? L.slice(-nb.v) : L; } };
         else r = { trouve: (V) => { let L = V.pls; if (rond) L = L.filter((y) => y.rond); else if (noms(V, w).length) L = noms(V, w); const c = L.filter((y) => V.mem.cours?.includes(y.r)), d = L.find((y) => y.r === DEVOIX.choisie); return c.length ? c : V.neufs.some((y) => L.includes(y)) ? un(L.filter((y) => y.neuf).pop()) : d ? [d] : L.length === 1 ? L : []; }, dit: `quelle ${w}` };

@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/tomate-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=63">
+  <link rel="stylesheet" href="style.css?v=64">
 </head>
 <body>
   <header class="top">
@@ -156,9 +156,9 @@
         <button type="button" class="btn rouge" id="btnReset">Effacer le plan</button>
       </div>
       <button type="button" class="lien" id="btnRevoirAide">Revoir le mode d'emploi</button>
-      <p class="note">Votre potager et votre carnet restent sur cet appareil : ils ne sont pas envoyés. L'app compte seulement les visites et les clics sur « Version complète », sans savoir qui vous êtes. « Sauvegarder » crée un fichier à garder ou à recharger sur un autre appareil.</p>
+      <p class="note">Votre potager et votre carnet restent sur cet appareil : ils ne sont pas envoyés. L'app compte seulement les visites et les clics sur « Version complète », sans savoir qui vous êtes. « Trouver mon terrain vu du ciel » envoie l'adresse ou la position à l'IGN, service public. « Sauvegarder » crée un fichier à garder ou à recharger sur un autre appareil.</p>
       <details class="credits"><summary>Crédits photos</summary>
-        <p class="note">Photos de Wikimedia Commons sous licence libre. Les photos de tomate, courgette, laitue, ail, betterave, blette, échalote, pomme de terre, pois, chou-fleur, courge, concombre, aubergine, poivron et haricot sont fournies par l'auteur de l'app. Police Outfit, licence SIL OFL 1.1.</p>
+        <p class="note">Photos de Wikimedia Commons sous licence libre. Les photos de tomate, courgette, laitue, ail, betterave, blette, échalote, pomme de terre, pois, chou-fleur, courge, concombre, aubergine, poivron et haricot sont fournies par l'auteur de l'app. Vue du ciel : IGN, BD ORTHO. Parcelles et bâtiments : cadastre, IGN et DGFiP, Parcellaire Express. Licence ouverte 2.0. Police Outfit, licence SIL OFL 1.1.</p>
         <ul id="credits"></ul>
       </details>
       <button class="btn plein" value="ok">Fermer</button>
@@ -346,7 +346,9 @@
     <form class="dlg" id="terrainForm" novalidate>
       <h2 id="terTitre">Mon terrain</h2>
       <p>À peu près suffit : vous pourrez changer plus tard.</p>
-      <button type="button" class="btn" id="terPhoto">Partir d'une photo vue du ciel</button><input type="file" id="terFichier" accept="image/*" hidden>
+      <button type="button" class="btn plein" id="terCiel">Trouver mon terrain vu du ciel</button>
+      <p class="note">Avec votre adresse : forme, surface et bâtiments se placent tout seuls.</p>
+      <button type="button" class="lien" id="terPhoto">Utiliser ma propre photo</button><input type="file" id="terFichier" accept="image/*" hidden>
       <p class="note">Une capture d'écran de Google Earth ou de Géoportail, avec sa barre d'échelle. Elle reste sur cet appareil.</p>
       <button type="button" class="lien" id="terSansPhoto" hidden>Retirer la photo du plan</button>
       <div class="ter-formes" id="terFormes" role="group" aria-label="Forme du terrain"></div>
@@ -360,6 +362,20 @@
       <button type="button" class="lien" id="terCoins" hidden>Déplacer les coins du terrain</button>
       <button type="button" class="lien" id="terNord">Indiquer où est le nord</button>
       <div class="actions fin"><button type="button" class="btn" id="terFermer">Plus tard</button><button class="btn plein" id="terOk">Valider</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="cielDlg">
+    <form class="dlg" id="cielForm" novalidate>
+      <div class="tete-dlg"><h2>Mon terrain vu du ciel</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
+      <div class="ciel-q"><input type="search" id="cielQ" aria-label="Votre adresse" placeholder="Exemple : 12 rue des Lilas, Albi" autocomplete="off" maxlength="180"><button type="button" class="btn" id="cielIci">Je suis ici</button></div>
+      <ul id="cielListe"></ul>
+      <p id="cielAide" role="status"></p>
+      <div id="cielVue" hidden>
+        <div class="ciel-carte"><canvas id="cielToile" tabindex="0" role="application" aria-label="Photo aérienne : flèches pour se déplacer, Entrée pour choisir le terrain au centre"></canvas><span class="ciel-zoom"><button type="button" id="cielPlus" aria-label="Se rapprocher">＋</button><button type="button" id="cielMoins" aria-label="S'éloigner">−</button></span><b id="cielSurface"></b></div>
+        <div class="actions fin"><button type="button" class="btn" id="cielSeul">Tracer moi-même</button><button type="button" class="btn plein" id="cielOk" disabled>Utiliser ce terrain</button></div>
+      </div>
+      <p class="note">L'adresse ou la position est envoyée à l'IGN, service public, seulement pour trouver la photo. Photo : IGN. Contours : cadastre.</p>
     </form>
   </dialog>
 
@@ -438,25 +454,26 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=63"></script>
-  <script src="varietes.js?v=63"></script>
-  <script src="credits.js?v=63"></script>
-  <script src="forme.js?v=63"></script>
-  <script src="jardin.js?v=63"></script>
-  <script src="parler.js?v=63"></script>
-  <script src="voix.js?v=63"></script>
-  <script src="sol.js?v=63"></script>
-  <script src="journal.js?v=63"></script>
-  <script src="protege.js?v=63"></script>
-  <script src="poules.js?v=63"></script>
-  <script src="eau.js?v=63"></script>
-  <script src="potagers.js?v=63"></script>
-  <script src="quantites.js?v=63"></script>
-  <script src="ranger.js?v=63"></script>
-  <script src="suite.js?v=63"></script>
-  <script src="dossier.js?v=63"></script>
-  <script src="meteo.js?v=63"></script>
-  <script src="complete.js?v=63"></script>
-  <script src="app.js?v=63"></script>
+  <script src="data.js?v=64"></script>
+  <script src="varietes.js?v=64"></script>
+  <script src="credits.js?v=64"></script>
+  <script src="forme.js?v=64"></script>
+  <script src="ciel.js?v=64"></script>
+  <script src="jardin.js?v=64"></script>
+  <script src="parler.js?v=64"></script>
+  <script src="voix.js?v=64"></script>
+  <script src="sol.js?v=64"></script>
+  <script src="journal.js?v=64"></script>
+  <script src="protege.js?v=64"></script>
+  <script src="poules.js?v=64"></script>
+  <script src="eau.js?v=64"></script>
+  <script src="potagers.js?v=64"></script>
+  <script src="quantites.js?v=64"></script>
+  <script src="ranger.js?v=64"></script>
+  <script src="suite.js?v=64"></script>
+  <script src="dossier.js?v=64"></script>
+  <script src="meteo.js?v=64"></script>
+  <script src="complete.js?v=64"></script>
+  <script src="app.js?v=64"></script>
 </body>
 </html>

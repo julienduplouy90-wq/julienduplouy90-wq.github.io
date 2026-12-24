@@ -127,3 +127,8 @@ Règles dans `meteo.js`. Seuils tirés de résumés de recherche, pages non lues
 - Trois familles face au gel (sensibles dès la première gelée ; demi-rustiques vers -2 à -4 °C ; rustiques vers -6 °C) : [Purdue Extension](https://extension.purdue.edu/county/marion/_docs/coldtemperaturetoleranceflowersvegetables.pdf). Pomme de terre rangée avec les sensibles (feuillage), les sources divergent : [HPJ](https://hpj.com/?p=66530).
 - Choix de l'app, sans source précise : alerte dès 1 °C pour les légumes d'été (il peut geler au sol quand l'air est encore positif), mâche, poireau, ail et fraisier à -12 °C, échalote à -10 °C, 2 °C gagnés sous serre ou sous voile, forte chaleur à 33 °C, serre à ouvrir à 25 °C, robinet à -2 °C.
 - Arrosage : besoins de `eau.js`, du bas de la fourchette à 18 °C au haut à 32 °C, moins la pluie prévue (1 mm = 1 L par m²), sauf sous serre.
+
+## Terrain vu du ciel (v64)
+
+- Adresses, photo (BD ORTHO) et parcelles et bâtiments (Parcellaire Express, cadastre) : Géoplateforme de l'IGN, `data.geopf.fr`, gratuit et sans clé, licence ouverte 2.0 (source citée dans l'app).
+- Limites : 50 recherches d'adresse, 40 photos et 30 demandes de contours par seconde et par adresse IP (https://cartes.gouv.fr/cgu/). Le contour du cadastre n'est pas un bornage ; toits décalés d'environ un mètre par rapport à la photo sur trois exemples regardés.
