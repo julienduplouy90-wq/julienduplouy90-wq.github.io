@@ -63,6 +63,8 @@
 - Version 64, demande de l'utilisateur : « Trouver mon terrain vu du ciel » (`ciel.js`) : une adresse ou « Je suis ici », on touche sa parcelle (ou plusieurs) sur la photo aérienne, et le plan reçoit la forme, la surface, les bâtiments, le nord et la photo à l'échelle ; on ajuste ensuite les coins. Services gratuits et sans clé de l'IGN (cadastre, BD ORTHO), pas d'IA. « Utiliser ma propre photo » reste possible.
 - Version 64, voix : une liste de numéros se supprime en une phrase, même sans virgules (« supprime le bac 14, 15 16 », « bacs 14 à 16 », « pack » compris comme « bac ») ; les planches d'une serre se disent en une seule phrase (« dans la serre, une planche de chaque côté, une au milieu et une au fond »), avec leurs tailles, et se rangent sans se toucher (`planchesSerre` dans `parler.js`, `agencerSerre` dans `jardin.js`).
 - Version 64, plan : « Mettre dessus » / « Mettre dessous » quand deux éléments se chevauchent (`ordre`, gardé avec l'élément) ; angle au degré près, ou au dixième en l'écrivant ; « Forme libre » (ancien « Coins ») dès l'aperçu, et aussi pour mare, haie, vigne, petits fruits et compost. Les planches et bacs restent rectangulaires ou ronds : leurs cultures sont comptées par cases.
+- Version 64, plan : portail (battant ou coulissant) et portillon (bois ou métal), à la main ou à la voix. Ils se mettent d'eux-mêmes dans la clôture, la haie ou le bord du terrain le plus proche, dans le même sens (`enfiler` dans `jardin.js`) ; ↻ 90° deux fois les ouvre de l'autre côté.
+- Version 64, plan avec une photo : trois vues, « Dessin », « Les deux », « Photo ». En « Photo » seule, le dessin revient pendant qu'on règle, pose ou dicte un élément.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 

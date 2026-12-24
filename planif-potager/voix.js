@@ -146,6 +146,10 @@ function creationsA(M, reperes, valeur, avant = [], planches = []) {
   const rang = (i) => { let k = -1; for (let j = 0; j < M.length; j++) if (M[j][0] === "@" && (j <= i || k < 0)) k = +M[j].slice(1); return C[k]; };
   // l'endroit
   for (let i = 0; i < M.length; i++) {
+    { // « un portail dans la clôture », « au milieu de la haie »
+      const k = M[i] === "milieu" && M[i + 1] === "de" ? i + 2 : M[i] === "dans" ? i + 1 : 0, e = k && /^(la|ma|cette|l|une)$/.test(M[k] || "") && elementVoixA(M, k + 1);
+      if (e && /^(cloture|haie)$/.test(e.t) && /^(portail|portillon)$/.test(rang(i)?.el || "")) { const a = M[i] === "milieu" && M[i - 1] === "au" ? i - 1 : i; M.splice(a, k - a, "contre"); i = a; }
+    }
     if (/^(milieu|centre)$/.test(M[i])) { let a = i; while (/^(au|en|plein|dans|le|a)$/.test(M[a - 1] || "")) a--; const f = /^(du|de)$/.test(M[i + 1] || "") && /^(jardin|potager|terrain)$/.test(M[i + 2] || "") ? 3 : 1; rang(i).centre = true; M.splice(a, i + f - a); i = a - 1; continue; }
     if (M[i] === "autour" && /^(jardin|potager|terrain|parcelle)$/.test(M[i + 2] || "")) continue;
     // « une planche dans la serre », « une serre avec deux planches dedans »
