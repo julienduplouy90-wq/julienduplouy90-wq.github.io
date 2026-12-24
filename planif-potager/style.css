@@ -1081,3 +1081,5 @@ body.epure .panneau:not(.leger) .ligne-nom { flex-wrap: wrap; } body.epure .pann
 @keyframes mtombe { 0% { transform: translateY(-120vh); animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 45% { transform: none; } 55% { transform: scale(1.09, .87); } 72% { transform: scale(.97, 1.04); } 86% { transform: scale(1.015, .985); } 100% { transform: none; } }
 @keyframes mlunettes { 0% { transform: translateY(-46%); opacity: 0; } 25% { opacity: 1; } 100% { transform: none; opacity: 1; } }
 @keyframes mparait { from { opacity: 0; } to { opacity: 1; } }
+/* Fiche ouverte et peu de place : on garde le zoom et « Annuler » sur une ligne, le reste s'efface pour voir la planche */
+.carte-jardin.serree > :is(.outils-g, #planDire, #planNord, #planDroit, #planPhoto) { display: none; } .carte-jardin.serree > .retours { top: 8px; } .carte-jardin.serree > .panneau { max-height: calc(100% - 92px); overflow-y: auto; overscroll-behavior: contain; }

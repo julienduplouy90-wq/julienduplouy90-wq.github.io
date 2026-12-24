@@ -1411,7 +1411,10 @@ function creerJardin(app) {
   const etroits = (o) => (o.cols ? passages().filter((p) => p[0] === o || p[1] === o) : []);
   const ligneAvis = (o) => { if (o === attente) return ""; /* en aperçu, l'étiquette rouge du plan suffit */ const P = etroits(o); if (!P.length) return ""; const [a, b, d] = P.reduce((x, y) => (y[2] < x[2] ? y : x)); return `<p class="avis-jardin" id="avisJardin"><span>Passage étroit : ${mt(d)} avec ${esc((a === o ? b : a).nom)}</span><button type="button" data-act="ignorer">Ignorer</button></p>`; };
   // Le panneau a grandi : l'élément choisi ne doit pas se retrouver caché derrière.
-  function rendrePanneau() {
+  // Fiche ouverte et peu de place : seuls le zoom et « Annuler » restent sur le plan
+  const serrer = () => boite.classList.toggle("serree", !grand.matches && !epure() && !document.body.classList.contains("dicte") && !!choisi && panneau.classList.contains("ouvert") && boite.clientHeight - panneau.scrollHeight < 260);
+  function rendrePanneau() { remplirPanneau(); serrer(); }
+  function remplirPanneau() {
     const id = choisi, h = panneau.offsetHeight; ecrirePanneau(); if (choisi && choisi === id && panneau.offsetHeight > h && !geste && !coinsP.actif() && !document.body.classList.contains("dicte")) { const o = trouver(choisi); if (o) montrer(o); }
   }
   /* Plein écran : le plan prend tout l'écran, avec une barre en bas. L'élément choisi montre l'essentiel ; « Réglages » ouvre le reste. */
@@ -1686,6 +1689,18 @@ function creerJardin(app) {
   });
   $("#terFermer").onclick = () => $("#terrainDlg").close();
 
+  // La carte occupe tout ce qui reste de l'écran. Clavier ouvert : on n'y touche pas. Sur iPhone, innerHeight reste raccourci un moment
+  // après la fermeture du clavier : on prend la plus grande des deux hauteurs, et on remesure une fois le clavier parti.
+  const saisie = () => panneau.contains(document.activeElement) && document.activeElement.matches("input");
+  function ajuster() {
+    const E = Math.max(innerHeight, document.documentElement.clientHeight);
+    if (!saisie()) boite.style.height = Math.max(E < 500 ? 170 : 330, E - boite.getBoundingClientRect().top - scrollY - (innerWidth > 820 && E > 500 ? 24 : 0)) + "px";
+    serrer();
+  }
+  let tAjuste = 0;
+  const ajusterBientot = () => { clearTimeout(tAjuste); tAjuste = setTimeout(() => { if (!S().terrain || !boite.offsetParent || saisie()) return; ajuster(); if (mesurer()) dessinerBientot(); }, 350); };
+  panneau.addEventListener("focusout", ajusterBientot); window.visualViewport?.addEventListener("resize", ajusterBientot);
+
   function rendre() {
     const t = S().terrain; $("#terrainVide").hidden = !!t;
     if (!t) { choisi = attente = saison = null; vue = null; document.body.classList.remove("epure"); return; }
@@ -1694,8 +1709,7 @@ function creerJardin(app) {
     if (document.body.dataset.vue !== "plan" || document.body.dataset.plan !== "jardin") return;
     rendrePanneau();
    
-    // La carte occupe tout ce qui reste de l'écran. Clavier ouvert : on n'y touche pas.
-    if (!panneau.contains(document.activeElement) || !document.activeElement.matches("input")) boite.style.height = Math.max(innerHeight < 500 ? 170 : 330, innerHeight - boite.getBoundingClientRect().top - scrollY - (innerWidth > 820 && innerHeight > 500 ? 24 : 0)) + "px";
+    ajuster();
     const l = LW, k = grand.matches; mesurer(); if (l !== LW || k !== cote) vue = null; cote = k; // écran tourné : on recadre
     boutonPhoto(); dessinerBientot();
   }
