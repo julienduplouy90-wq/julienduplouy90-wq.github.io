@@ -569,7 +569,7 @@ const qTxt = (q) => (q.part ? "la moitié" : q.g ? (q.g >= 1000 ? String(q.g / 1
 const estimer = (a) => (a.v || !a.n ? 0 : a.petit ? 12 : a.u === "botte" ? BOTTE[a.id] || 0 : a.u ? 0 : PIECE[a.id] || 0);
 
 /* Branché par app.js, qui prête ses fonctions (comme creerJardin). */
-function creerVoix({ etat, $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, nomBas, plants, casesDe, nouvellePlanche, reperes, poserPres, nouvelObjet, placerObjet, mettreTerrain, nomType, preciser, montrerPlanche, ouverte, avec, remettre, suivre, histo, poserHisto, allerA, versJardin, ouvrirPlanche, viser, gain, regler, tailleDite, choisi, genre, dansLaSerre, agencerSerre, contour, tourDuTerrain }) {
+function creerVoix({ etat, $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, nomBas, plants, casesDe, nouvellePlanche, reperes, poserPres, nouvelObjet, placerObjet, recopier, mettreTerrain, nomType, preciser, montrerPlanche, ouverte, avec, remettre, suivre, histo, poserHisto, allerA, versJardin, ouvrirPlanche, viser, gain, regler, tailleDite, choisi, genre, dansLaSerre, agencerSerre, contour, tourDuTerrain }) {
 /* ---------- Placer sur une planche ---------- */
 // Cherche la place de n plants (ou de rangs entiers) ; renvoie les cases à remplir et ce qui tient.
 // dans : si donné, seulement sur ces cases (la place libérée).
@@ -952,8 +952,8 @@ function inscrire() {
     const pres = x.presN !== undefined ? garde2[x.presN]?.p.id : x.pres;
     if (x.el === "terrain") { mettreTerrain(x.l, x.w); fait.push("terrain"); continue; }
     if (x.tour && contour() && posees.filter((y) => y.tour && y.el === x.el).length >= 4) { if (x.tour === "h") { etat().objets.push(...tourDuTerrain(nouvelObjet(x, x.p.id))); fait.push(`${nomType(x).nom.toLowerCase()} (créé)`); } continue; }
-    if (x.el) { const o = nouvelObjet(x, x.p.id); (etat().objets ||= []).push(o); placerObjet(o, { pres, cote: x.cote, vers: x.vers, tour: x.tour }); if (!x.tour || x.tour === "h") fait.push(`${nomType(x).nom.toLowerCase()} (créé)`); continue; }
-    etat().planches.push(x.p); if (etat().terrain && !(x.ds !== undefined && (serreFaite ||= agencerSerre(posees.filter((y) => y.ds !== undefined).map((y) => ({ p: y.p, ou: y.ds, l: y.l, w: y.w })))).has(x.p.id)) && !(x.dans && dansLaSerre(x.p, "", !!(x.l || x.w)))) placerObjet(x.p, x.suit && etat().planches.some((p) => p.id === x.suit) ? { pres: x.suit, cote: "b" } : { pres, cote: x.cote, vers: x.vers }); fait.push(`${x.p.nom} créée`.replace(/^(Bac.*)e$/, "$1")); }
+    if (x.el) { const o = nouvelObjet(x, x.p.id); (etat().objets ||= []).push(o); (x.clone ? (y, ou) => recopier(y, x.clone, ou) : placerObjet)(o, { pres, cote: x.cote, vers: x.vers, tour: x.tour }); if (!x.tour || x.tour === "h") fait.push(`${nomType(x).nom.toLowerCase()} (créé)`); continue; }
+    etat().planches.push(x.p); if (etat().terrain && !(x.ds !== undefined && (serreFaite ||= agencerSerre(posees.filter((y) => y.ds !== undefined).map((y) => ({ p: y.p, ou: y.ds, l: y.l, w: y.w })))).has(x.p.id)) && !(x.dans && dansLaSerre(x.p, "", !!(x.l || x.w)))) (x.clone ? (y, ou) => recopier(y, x.clone, ou) : placerObjet)(x.p, x.suit && etat().planches.some((p) => p.id === x.suit) ? { pres: x.suit, cote: "b" } : { pres, cote: x.cote, vers: x.vers }); fait.push(`${x.p.nom} créée`.replace(/^(Bac.*)e$/, "$1")); }
 
   etat().faits ||= {};
   for (const a of dits) {

@@ -79,7 +79,7 @@ function creerRangeur({ hors, forme, plants, ennemis, amis, ETE }) {
   }
   const aire = (L, p) => { const f = forme(CULTURE[L.id], p); return CULTURE[L.id].place || !L.unites ? L.n * f[0] * f[1] : L.unites.reduce((a, u) => a + u[0] * u[1], 0); };
   return {
-    lotsDe, remplir,
+    lotsDe, remplir, forme,
     // Plan de l'année suivante : les mêmes légumes, ailleurs. Le fraisier ne bouge pas.
     rotation(liste, graine) {
       const planches = liste.map(({ p, passe }) => ({ p, passe: [p.cases, ...passe], fixes: Object.fromEntries(Object.entries(p.cases).filter(([, id]) => CULTURE[id]?.idb === "fraisier")) }));
