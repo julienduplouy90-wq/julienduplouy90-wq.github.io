@@ -648,7 +648,7 @@ function creerJardin(app) {
   }
   const NOMS_MOIS = "Janvier Février Mars Avril Mai Juin Juillet Août Septembre Octobre Novembre Décembre".split(" ");
   function majSaison() {
-    const q = (s) => panneau.querySelector(s); if (!saison || !q("#saisonT")) return; const { t, kg, G } = saison, m = Math.floor(t), dit = (l) => l.slice(0, 3).join(", ") + (l.length > 3 ? ` et ${l.length - 3} autre${l.length > 4 ? "s" : ""}` : "");
+    const q = (s) => panneau.querySelector(s); if (!saison || !q("#saisonT")) return; const { t, kg, G } = saison, m = Math.floor(t), N = panneau.clientWidth < 340 ? 2 : 3, dit = (l) => l.slice(0, N).join(", ") + (l.length > N ? ` et ${l.length - N} autre${l.length > N + 1 ? "s" : ""}` : "");
     q("#saisonT").value = t; q("#saisonT").setAttribute("aria-valuetext", NOMS_MOIS[m]);
     const n = kg.reduce((a, x, i) => a + (i < m ? x : i === m ? x * (t - m) : 0), 0); q("#saisonKg").innerHTML = n >= 0.5 ? `${Math.round(n).toLocaleString("fr-FR")} kg<span> récolté${n >= 1.5 ? "s" : ""}</span>` : "";
     if (saison.vu !== saison.joue) { saison.vu = saison.joue; q("#saisonJoue").textContent = saison.joue ? "❚❚" : "▶"; q("#saisonJoue").setAttribute("aria-label", saison.joue ? "Pause" : "Lire"); }

@@ -1029,3 +1029,6 @@ body.epure .panneau:not(.leger) .fermer[data-act="fermer"]:not(:only-child) { di
 /* Un seul bouton pour la vue, à côté d'« Annuler » */
 .retours { flex-wrap: wrap; max-width: calc(100% - 104px); pointer-events: none; } .retours .outil { pointer-events: auto; } .retours #planPhoto { min-width: 78px; }
 .saison-temps { display: flex; align-items: center; gap: 10px; } .saison-temps #saisonT { flex: 1; min-width: 0; } #saisonVite { flex: none; width: 46px; min-height: 38px; padding: 0; justify-content: center; font-weight: 600; }
+#saisonMois { min-width: max-content; } @media (max-width: 360px) { body #saisonKg span { display: none; } }
+@media (min-width: 821px) { body:not(.epure) #saisonKg span { display: none; } }
+@media (max-height: 500px) and (orientation: landscape) { body:not(.epure) .saison-tete { flex-wrap: wrap; row-gap: 0; } body:not(.epure) .saison-tete .fermer { margin-left: auto; } body:not(.epure) #saisonKg { order: 1; flex: 1 0 100%; } body:not(.epure) #saisonKg span { display: inline; } body:not(.epure) #saisonT { margin: 2px 0; } }

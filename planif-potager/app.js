@@ -576,25 +576,29 @@ function rendreJardin() {
   compter();
 }
 
-let moisVu = new Date().getMonth();
+// Le mois montré est un vrai mois : année × 12 + mois. On part d'aujourd'hui, même si le plan porte déjà sur l'an prochain.
+const ceMoisN = () => { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); };
+let moisN = ceMoisN();
+const bornesMois = () => { const a = new Date().getFullYear(); return [a * 12, (Math.max(a, anPlan()) + 1) * 12 + 11]; };
+function changerMois(n) { moisN += n; rendreCalendrier(bilan()); }
 function rendreCalendrier(B) {
   const an = anPlan(), tard = B.lignes.filter((l) => tropTard(l.c, l.serre)), nomsTard = [...new Set(tard.map((l) => nomC(l.c).toLowerCase()))];
   const tot = {}; for (const l of B.lignes) if (!tard.includes(l)) (tot[l.c.idb + (l.c.treillis ? "-v" : "")] ||= { c: l.c, n: 0 }).n += l.plants;
   $("#prevoir").hidden = !Object.keys(tot).length; $("#prevoirListe").innerHTML = Object.values(tot).sort((x, y) => x.c.nom.localeCompare(y.c.nom)).map(({ c, n }) => `<li><span class="mini">${ico(c)}</span><b>${nomC(c)}</b><span>${aPrevoir(c, n)}</span></li>`).join("");
-  const m = moisVu;
-  $("#titreMois").textContent = (m === new Date().getMonth() && (!S.debut || an === new Date().getFullYear()) ? "Ce mois-ci, en " : "En ") + MOIS_LONG[m] + (S.debut ? " " + an : "");
+  const [premier, dernier] = bornesMois(); moisN = Math.max(premier, Math.min(dernier, moisN)); const m = moisN % 12, anM = Math.floor(moisN / 12);
+  $("#titreMois").textContent = `${moisN === ceMoisN() ? "Ce mois-ci, en " : "En "}${MOIS_LONG[m]} ${anM}`; $("#moisAvant").disabled = moisN === premier; $("#moisApres").disabled = moisN === dernier;
   const t = [];
   for (const l of B.lignes) {
-    const C = cal(l.c, l.serre);
+    const C = cal(l.c, l.serre, anM);
     for (const [k, coul, titre] of ACTIONS) if (poids(C[k])[m] > 0.1) t.push([k, coul, titre, l]);
   }
-  $("#mois").innerHTML = t.length ? ACTIONS.map(([k, coul, titre]) => { const x = t.filter((y) => y[0] === k); return x.length ? `<div class="groupe"><h3>${titre}</h3><div class="chips">${x.map((y) => puce(y[3], coul, k)).join("")}</div></div>` : ""; }).join("") : `<p class="note">${B.lignes.length ? (S.debut && m < posDebut(an) ? `Votre potager démarre en ${debutLong(S.debut)}.` : "Rien à faire pour vos cultures ce mois-là.") : "Placez des légumes sur le plan pour voir quoi faire."}</p>`;
+  $("#mois").innerHTML = t.length ? ACTIONS.map(([k, coul, titre]) => { const x = t.filter((y) => y[0] === k); return x.length ? `<div class="groupe"><h3>${titre}</h3><div class="chips">${x.map((y) => puce(y[3], coul, k)).join("")}</div></div>` : ""; }).join("") : `<p class="note">${B.lignes.length ? (S.debut && m < posDebut(anM) ? `Votre potager démarre en ${debutLong(S.debut)}.` : "Rien à faire pour vos cultures ce mois-là.") : "Placez des légumes sur le plan pour voir quoi faire."}</p>`;
   const now = new Date(), pos = ((now.getMonth() + (now.getDate() - 1) / 31) / 12) * 100;
   const bar = (k, segs) => segs.map(([a, b]) => `<i class="${k}" style="left:${(a / 12) * 100}%;width:${((b - a) / 12) * 100}%"></i>`).join("");
   const lignes = [...B.lignes].sort((a, b) => a.c.nom.localeCompare(b.c.nom) || a.serre - b.serre);
   $(".legende").hidden = !B.lignes.length;
   $("#frise").innerHTML = (B.lignes.length ? `<div class="ligne tete"><span></span><div class="axe">${MOIS.map((x) => `<em><span class="l">${x}</span><span class="c">${x[0]}</span></em>`).join("")}</div></div>` : "") +
-    (lignes.length ? lignes.map((l) => { const C = cal(l.c, l.serre); return `<div class="ligne"><span><i style="--c:${l.c.c}">${ico(l.c)}</i><span>${nomL(l)}</span></span><div class="axe">${bar("sem", C.sem)}${bar("pla", C.pla)}${bar("rec", C.rec)}<b style="left:${pos}%"></b></div></div>`; }).join("")
+    (lignes.length ? lignes.map((l) => { const C = cal(l.c, l.serre); return `<div class="ligne"><span><i style="--c:${l.c.c}">${ico(l.c)}</i><span>${nomL(l)}</span></span><div class="axe">${bar("sem", C.sem)}${bar("pla", C.pla)}${bar("rec", C.rec)}${S.debut && an !== now.getFullYear() ? "" : `<b style="left:${pos}%"></b>`}</div></div>`; }).join("")
       : '<p class="note">Placez des légumes sur le plan pour voir leur calendrier.</p>') +
     (nomsTard.length ? `<p class="note">Potager démarré en ${debutLong(S.debut)} : trop tard en ${an} pour ${nomsTard.join(", ")}. Ce sera pour ${an + 1}.</p>` : "");
 }
@@ -1269,8 +1273,8 @@ $("#carnet").addEventListener("click", async (e) => {
   rendre();
 });
 
-$("#moisAvant").onclick = () => { moisVu = (moisVu + 11) % 12; rendreCalendrier(bilan()); };
-$("#moisApres").onclick = () => { moisVu = (moisVu + 1) % 12; rendreCalendrier(bilan()); };
+$("#moisAvant").onclick = () => changerMois(-1);
+$("#moisApres").onclick = () => changerMois(1);
 
 /* ---------- Variétés ---------- */
 let varId = null, varSuite = null;
@@ -1476,7 +1480,7 @@ allerA(mobile.matches ? "aujardin" : "plan"); // sur téléphone, on ouvre direc
 if (premiereVisite) ouvrirAccueil(true);
 // L'app reste ouverte des jours sur un téléphone : on remet la date à jour au retour.
 let jourVu = isoJour();
-document.addEventListener("visibilitychange", () => { if (!document.hidden && isoJour() !== jourVu) { jourVu = isoJour(); moisVu = auj().getMonth(); rendre(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && isoJour() !== jourVu) { jourVu = isoJour(); moisN = ceMoisN(); rendre(); } });
 navigator.storage?.persist?.().catch(() => {}); // demande au navigateur de ne pas effacer le potager
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
