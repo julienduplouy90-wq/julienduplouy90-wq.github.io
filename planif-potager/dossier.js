@@ -32,7 +32,7 @@ function creerDossier({ demarrage, quandRec, $, etat, avecPlanches, jardin, bila
     return o;
   }
   async function fabriquer(annee) {
-    const S = etat(), P = annee === anPlan() ? S.planches : S.planches.map((p) => ({ ...p, cases: p.suiv || p.cases, ...(p.suiv ? { sous: undefined } : {}) })), B = bilan(P), K = carnet(`Planif'Potager · Mon potager ${annee}`), pleines = P.filter((p) => casesValides(p).length);
+    const S = etat(), P = annee === anPlan() ? S.planches : S.planches.map((p) => ({ ...p, cases: p.suiv || p.cases, ...(p.suiv ? { sous: undefined } : {}) })), B = bilan(P), K = carnet(`Mister Potager · Mon potager ${annee}`), pleines = P.filter((p) => casesValides(p).length);
     await Promise.all([document.fonts?.ready, jardin.photosPretes(P.flatMap((p) => Object.values(p.cases).map((id) => CULTURE[id].idb)))]);
     /* 1. Le plan */
     K.page(); let g = K.g; police(g, 64, 700); g.fillStyle = VERT; g.fillText(`${etat().titre || "Mon potager"} ${annee}`, M, 150); K.y = 172; K.texte(`${zone().nom.replace(/ \(.*/, "")} · dernières gelées ${zone().gel}, premières gelées ${zone().gelA}${demarrage()}`, { coul: GRIS, taille: 24 });

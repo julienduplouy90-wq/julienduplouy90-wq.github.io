@@ -1050,3 +1050,34 @@ body.epure .panneau:not(.leger) .fermer[data-act="fermer"]:not(:only-child) { di
 /* Plein écran, fiche ouverte : la ligne du nom reste dans son cadre */
 body.epure .panneau:not(.leger) .ligne-nom { flex-wrap: wrap; } body.epure .panneau:not(.leger) .ligne-nom .nom { flex: 1 1 84px; min-width: 0; } body.epure .panneau:not(.leger) .ligne-nom :is(.btn-note, .ep-regle) { flex: 0 0 auto; padding-inline: 10px; }
 .actes.lot .btn { flex: 1 1 auto; min-width: 0; padding-inline: 6px; } .actes.lot .btn:disabled { opacity: .5; }
+
+/* ---------- Bienvenue : Mister Potager ---------- */
+@font-face { font-family: "Mister"; src: url("polices/mister.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+.marque img { border-radius: 24%; }
+#accueil > [hidden] { display: none !important; }
+#accueil.ecran { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; border-radius: 0; background: #f4e9d2; color: #14382a; }
+.dlg.bienvenue { zoom: 1; min-height: 100%; max-width: 430px; margin: 0 auto; justify-content: center; gap: clamp(14px, 3.4vh, 34px); padding: calc(18px + env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); }
+.mister { position: relative; width: min(76%, 38vh, 100dvh - 462px); min-width: 108px; aspect-ratio: 1; margin: 0 auto; flex: none; }
+.mister img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 100%; }
+.bienvenue h1 { margin: 0; font: 800 clamp(44px, 17.5vw, 74px)/.9 "Mister", "Outfit", sans-serif; letter-spacing: -.045em; }
+.bienvenue h1 span { display: block; color: #d3201c; }
+.bienvenue p { margin: clamp(10px, 2.2vh, 20px) 0 clamp(16px, 3.4vh, 30px); font-size: clamp(17px, 5.2vw, 22px); line-height: 1.3; }
+.bienvenue .actions { gap: 12px; }
+.bienvenue .btn { min-height: 58px; border-radius: 18px; font-size: 18px; font-weight: 600; gap: 10px; background: transparent; border: 2px solid #14382a; color: #14382a; }
+.bienvenue .btn.plein { background: #14382a; color: #fff; }
+.bienvenue .lien { align-self: center; padding: 0 14px; background: none; border: 0; color: inherit; font: 500 17px Outfit, sans-serif; text-decoration: underline; text-underline-offset: 3px; min-height: 46px; cursor: pointer; }
+@media (orientation: landscape) and (max-height: 620px), (min-width: 860px) {
+  .dlg.bienvenue { flex-direction: row; align-items: center; max-width: 980px; gap: clamp(18px, 6vw, 80px); }
+  .mister { width: min(42%, 78vh, 430px); margin: 0; } .bienvenue .mot { flex: 1; max-width: 430px; }
+  .bienvenue h1 { font-size: clamp(34px, 13vh, 88px); }
+}
+@media (max-width: 340px) and (orientation: portrait) { .bienvenue .btn { font-size: 16px; min-height: 48px; padding: 8px; } .bienvenue p { font-size: 16px; } .dlg.bienvenue { padding-left: 18px; padding-right: 18px; } }
+@media (max-height: 480px) { .dlg.bienvenue { padding-top: 8px; padding-bottom: 8px; } .bienvenue h1 { font-size: clamp(30px, 11vh, 46px); } .bienvenue h1 span { display: inline; } .bienvenue p { font-size: 16px; margin: 6px 0 10px; } .bienvenue .actions { gap: 7px; } .bienvenue .btn { min-height: 44px; font-size: 16px; border-radius: 14px; } .bienvenue .lien { min-height: 44px; font-size: 15px; } }
+@media (prefers-reduced-motion: no-preference) {
+  #accueil.ecran:not(.deja) .mister img { animation: mtombe .95s both; }
+  #accueil.ecran:not(.deja) .mister img:nth-child(2) { animation: mlunettes .5s .95s cubic-bezier(.2, .8, .3, 1) both; }
+  #accueil.ecran:not(.deja) .mister img:nth-child(3) { animation: mparait .3s 1.55s both; }
+}
+@keyframes mtombe { 0% { transform: translateY(-120vh); animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 45% { transform: none; } 55% { transform: scale(1.09, .87); } 72% { transform: scale(.97, 1.04); } 86% { transform: scale(1.015, .985); } 100% { transform: none; } }
+@keyframes mlunettes { 0% { transform: translateY(-46%); opacity: 0; } 25% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes mparait { from { opacity: 0; } to { opacity: 1; } }

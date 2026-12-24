@@ -775,6 +775,7 @@ function rendreVoix() {
     return [a, `${tete}<div class="dit-corps">${corps}</div>`];
   })].sort((x, y) => x[0].pos - y[0].pos).map(([x, h]) => `<div class="dit ${classeDit(x)}" ${x.p ? `data-n="${x.p.id}"` : `data-k="${x.k}"`}>${h}</div>`);
   $("#ditListe").innerHTML = htmls.join("") + (ditRefus ? `<p class="alerte">${ditRefus}</p>` : "") + (ditAutres.length ? `<p class="alerte">Arroser, tailler, pailler… ne se comptent pas ici : écrivez-le plutôt dans « Mes notes ».</p>` : "") + (ditInconnus.length ? `<p class="alerte">Pas compris, donc pas ajouté : ${ditInconnus.map((x) => `« ${esc(x)} »`).join(", ")}.</p>` : "") +
+    (!ditTexte.trim() && !etat().terrain && !etat().planches.length ? '<p class="note">Commencez par la taille : « Mon terrain fait 10 mètres sur 8 ». Puis : « Ajoute trois planches, avec des tomates dans la première ».</p>' : "") +
     (!dits.length && !neuves.length && !ditRefus && !ditAutres.length && !ditInconnus.length && ditTexte.trim().length > 8 ? '<p class="note">Je n\'ai pas encore reconnu de légume.</p>' : "");
   $("#ditDlg").classList.toggle("parle", !!ditTexte.trim());
   if (!$("#ditListe .dit.ouvert")) $("#ditListe").scrollTop = 1e5; // la dernière demande dite
