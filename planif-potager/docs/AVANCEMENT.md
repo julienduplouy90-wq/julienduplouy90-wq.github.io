@@ -67,6 +67,7 @@
 - Version 64, plan avec une photo : trois vues, « Dessin », « Les deux », « Photo ». En « Photo » seule, le dessin revient pendant qu'on règle, pose ou dicte un élément.
 - Version 64, plan agrandi : un nouvel élément arrive là où l'on regarde (`placerIci`), à la place libre la plus proche du milieu de l'écran, sans que la vue bouge. Terrain entier à l'écran : place la plus logique, comme avant.
 - Version 64, voix : « bac de culture », « carré potager », « zone de culture » ; « cette bacs » entendu pour « sept bacs » ; « 120/80 » ; « des bacs » sans nombre en crée deux ; « 120 sur 80, hauteur 40 » ; dates « le 12/05 ».
+- Version 64, plan : « Revêtement » (cailloux, gravier, herbe, BRF, écorces, paille, sable, pouzzolane, ardoise, terre), toujours sous le reste et jamais compté comme un obstacle (`auSol`, `genants`) ; les allées et terrasses ont aussi plus de matières.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
