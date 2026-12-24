@@ -548,20 +548,20 @@ function rendreJardin() {
   rendreBarre();
   $("#jardin").innerHTML = planches.map((q) => {
     const p = vuDe(q);
-    const D = dessin(p, K);
+    const D = dessin(p, K), sens = jardin.sensVu(q);
     let cells = "";
     for (let r = 0; r < p.rows; r++) for (let c = 0; c < p.cols; c++) {
       const k = r + "," + c, d = D[k];
       cells += hors(p, r, c) ? "<div></div>" : `<div class="case" data-p="${p.id}" data-k="${k}" ${d ? `title="${esc(d.nom)}"` : ""}>${d ? d.html : ""}</div>`;
     }
-    return `<article class="planche${p.serre ? " serre" : ""}${p.rond ? " circulaire" : ""}${estBac(p) ? "" : " ausol"}${(p.protec || []).map((x) => " pro-" + x.t).join("")}" data-id="${p.id}" style="--case:${tailleCase(p)}px">
+    return `<article class="planche${p.serre ? " serre" : ""}${p.rond ? " circulaire" : ""}${estBac(p) ? "" : " ausol"}${sens.envers ? " envers" : ""}${(p.protec || []).map((x) => " pro-" + x.t).join("")}" data-id="${p.id}" style="--case:${tailleCase(p)}px">
       <header>
         <input class="nom" value="${esc(p.nom)}" data-a="nom" aria-label="Nom">
         <span class="taille"><input type="number" min="0.5" max="30" step="0.5" value="${p.cols / PAS}" data-a="l" aria-label="${p.rond ? "Diamètre" : "Longueur"} en mètres">${p.rond ? "" : "×"}<input ${p.rond ? "hidden" : ""} type="number" min="0.5" max="10" step="0.5" value="${p.rows / PAS}" data-a="w" aria-label="Largeur en mètres">m</span>
         <button class="suppr" data-a="suppr" aria-label="Supprimer la planche">✕</button>
       </header>
       ${boutonsGenre(p)}
-      <div class="bac"><div class="grille" style="grid-template-columns:repeat(${p.cols},var(--case))">${cells}</div></div>
+      <div class="bac"><div class="grille" style="grid-template-columns:repeat(${p.cols},var(--case))">${cells}</div></div>${sens.quart ? '<p class="sens-plan"><span>← haut du plan</span><span>bas du plan →</span></p>' : ""}
       <footer><span class="kg-p">≈ ${kgEst(kgDe(p))}</span><button type="button" class="btn-sol" data-a="sol">Sol et soleil</button><button type="button" class="btn-sol btn-pro${protege.signal(q) ? " signal" : ""}" data-a="proteger">Protéger</button><label class="interrupteur"><input type="checkbox" data-a="serre" ${p.serre ? "checked" : ""}><span>Sous serre</span></label></footer>${sol.resume(q) ? `<p class="sol-resume">${esc(sol.resume(q))}</p>` : ""}${protege.resume(q) ? `<p class="sol-resume">${esc(protege.resume(q))}</p>` : ""}
     </article>`;
   }).join("") + (S.terrain ? "" : `<button class="ajout" id="ajout"><span>＋</span>Ajouter une planche</button>`);
@@ -806,7 +806,7 @@ function poser(el, toucher) {
       const t = { r: i, c: j, w, h };
       if (p.rond && casesDe(t).some((x) => hors(p, ...x.split(",").map(Number)))) continue;
       const cout = casesDe(t).reduce((a, x) => a + (!de[x] ? 0 : de[x].id !== id ? 100 : cu.place && !de[x].etroit ? 100 : 0.3), 0)
-        + (i % h ? 0.2 : 0) + (j % w ? 0.2 : 0) + (r - i + c - j) / 100;
+        + (i % h ? 0.2 : 0) + (j % w ? 0.2 : 0) + ((r - i + c - j) * (jardin.sensVu(p).envers ? -1 : 1)) / 100;
       if (!mieux || cout < mieux.cout) mieux = { ...t, cout };
     }
     if (!mieux || mieux.cout >= 100) {
@@ -826,7 +826,7 @@ function poserRangs(p, r, c, de) {
   for (let i = Math.max(0, r - h + 1); i <= Math.min(r, p.rows - h); i++) for (let j = Math.max(0, c - w + 1); j <= Math.min(c, p.cols - w); j++) {
     const ks = L.flatMap(([id, y, x, l, k]) => casesDe({ r: i + y, c: j + x, w: l, h: k }).map((q) => [q, id]));
     if (!ks.some(([q]) => q === r + "," + c) || ks.some(([q]) => de[q] || hors(p, ...q.split(",").map(Number)))) continue;
-    const cout = (i % h ? 0.2 : 0) + (j % w ? 0.2 : 0) + (r - i + c - j) / 100;
+    const cout = (i % h ? 0.2 : 0) + (j % w ? 0.2 : 0) + ((r - i + c - j) * (jardin.sensVu(p).envers ? -1 : 1)) / 100;
     if (!mieux || cout < mieux.cout) mieux = { ks, cout };
   }
   if (!mieux) return false;
@@ -1456,8 +1456,13 @@ const allerA = (v) => document.querySelector(`.onglet[data-v="${v}"]`).click();
 rendre();
 majInstaller();
 voix = creerVoix({ etat: () => S, avec: (s, f) => { const x = S; S = s; try { return f(); } finally { S = x; } }, remettre: (s) => { S = s; }, suivre: () => journal.suivre(), histo: () => [...histo], poserHisto: (l) => { histo.length = 0; histo.push(...l.slice(-50)); refaits = []; majAnnuler(); }, allerA: (v) => allerA(v), versJardin, ouvrirPlanche,
-  viser: (p, vite) => { if (S.terrain) jardin.viser(p, vite); else if (p) document.querySelector(`#jardin [data-id="${p.id}"]`)?.scrollIntoView({ block: "start", behavior: vite || calme.matches ? "auto" : "smooth" }); },
-  gain: (s) => { const av = ((x) => { S = s; try { return bilan(); } finally { S = x; } })(S), ap = bilan(), kg = ap.kg - av.kg, eur = ap.eur - av.eur; const l = [kg > 0.004 && (kg < 1 ? Math.round(kg * 1000) + " g" : kgBandeau(kg) + " kg"), eur >= 0.5 && `${eurEst(eur)} €`].filter(Boolean); return l.length ? "+ " + l.join(" · ") : ""; }, ouverte: () => (document.body.dataset.vue === "plan" && ouverte) || "", $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg, nomBas, plants, casesDe, nouvellePlanche, reperes: jardin.reperes, poserPres: jardin.poserPres, preciser: (l) => journal.preciser(l),
+  viser: (Z, vite) => {
+    if (S.terrain) return jardin.viser(Z, vite); const z = Z?.[Z.length - 1], P = z && document.querySelector(`#jardin [data-id="${z.id}"]`), p = z && S.planches.find((x) => x.id === z.id); if (!P || !p) return;
+    const c = z.cases?.length ? z.cases[Math.floor(z.cases.length / 2)] : null, g = P.querySelector(".grille"), behavior = vite || calme.matches ? "auto" : "smooth"; if (!c || !g) return P.scrollIntoView({ block: "start", behavior });
+    const e = g.getBoundingClientRect(), haut = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--plan-h")) || innerHeight / 2; scrollBy({ top: e.top + ((c[0] + 0.5) / p.rows) * e.height - haut / 2 - 30, behavior });
+    for (let b = g; b && b !== P.parentElement; b = b.parentElement) if (b.scrollWidth > b.clientWidth + 2) { b.scrollTo({ left: ((c[1] + 0.5) / p.cols) * g.offsetWidth - b.clientWidth / 2, behavior }); break; }
+  },
+  gain: (s) => { const av = ((x) => { S = s; try { return bilan(); } finally { S = x; } })(S), ap = bilan(), kg = ap.kg - av.kg, eur = ap.eur - av.eur; const l = [kg > 0.004 && (kg < 1 ? Math.round(kg * 1000) + " g" : kgBandeau(kg) + " kg"), eur >= 0.5 && `${eurEst(eur)} €`].filter(Boolean); return l.length ? "+ " + l.join(" · ") : ""; }, ouverte: () => (document.body.dataset.vue === "plan" && ouverte) || "", $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg, nomBas, plants, casesDe, nouvellePlanche, reperes: jardin.reperes, poserPres: jardin.poserPres, nouvelObjet: jardin.nouvelObjet, placerObjet: jardin.placerObjet, mettreTerrain: jardin.mettreTerrain, nomType: jardin.nomType, preciser: (l) => journal.preciser(l),
   montrerPlanche: (p) => { allerA("plan"); if (S.terrain) { versJardin(); if (p) jardin.ouvrir(p); } } });
 allerA(mobile.matches ? "aujardin" : "plan"); // sur téléphone, on ouvre directement sur « Au jardin »
 if (premiereVisite) ouvrirAccueil(true);
