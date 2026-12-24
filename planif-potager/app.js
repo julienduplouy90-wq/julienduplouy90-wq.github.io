@@ -693,7 +693,7 @@ function gestes(planches, m) {
 }
 const eau = creerEau({ $, etat: () => S, culture: (id) => CULTURE[id], casesValides, enTerre: (id, serre, m) => pousse(CULTURE[id], serre, m) > 0, chaud: () => !!zone().ete, memo, rendre, ouvrirDlg, MOIS_LONG, versPlan: () => $('.onglet[data-v="plan"]').click() });
 $("#plusEau").onclick = eau.ouvrir;
-const meteo = creerMeteo({ $, esc, etat: () => S, culture: (id) => CULTURE[id], casesValides, enTerre: (id, serre, m) => pousse(CULTURE[id], serre, m) > 0, nomBas: (c) => nomBas(c), memo, rendre, ouvrirDlg, ouvrirPlanche: (p) => { $('.onglet[data-v="plan"]').click(); if (S.terrain) ouvrirPlanche(p); else document.querySelector(`#jardin [data-id="${p.id}"]`)?.scrollIntoView({ block: "center" }); } });
+const meteo = creerMeteo({ signaler: (l) => signaler("meteo", l), isoJour: () => isoJour(), $, esc, etat: () => S, culture: (id) => CULTURE[id], casesValides, enTerre: (id, serre, m) => pousse(CULTURE[id], serre, m) > 0, nomBas: (c) => nomBas(c), memo, rendre, ouvrirDlg, ouvrirPlanche: (p) => { $('.onglet[data-v="plan"]').click(); if (S.terrain) ouvrirPlanche(p); else document.querySelector(`#jardin [data-id="${p.id}"]`)?.scrollIntoView({ block: "center" }); } });
 creerComplete({ $, info: (t) => info(t), ouvrirDlg, isoJour: () => isoJour() });
 function montrerPotager(s, meme) { S = s; if (!meme) { histo.length = 0; refaits = []; refaitsAvant = []; essais = {}; ouverte = null; jardin.abandonner(); majAnnuler(); } if (!meme) $("#toast").hidden = true; rendre(); if (!meme) jardin.recadrer(); }
 const potagers = creerPotagers({ ...demarrage, repartir() { const n = exemple(); n.climat = S.climat; montrerPotager(n); allerA("plan"); ouvrirAccueil(true); }, montrer: montrerPotager, $, esc, etat: () => S, nettoyer, surface, planVide, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, composer: () => suite.ouvrirFaire(true), versPlan: () => { $('.onglet[data-v="plan"]').click(); jardin.demanderTaille(); }, parLeCiel: (creer) => jardin.parLeCiel(creer) });
@@ -981,7 +981,7 @@ document.querySelectorAll(".onglet").forEach((b) => b.addEventListener("click", 
   if (document.body.dataset.vue !== b.dataset.v) scrollTo(0, 0);
   document.querySelectorAll(".vue").forEach((v) => v.classList.toggle("active", v.id === "v-" + b.dataset.v));
   if (b.dataset.v === "plan" && document.body.dataset.vue === "plan" && ouverte) versJardin(); // retoucher « Plan » ramène au jardin
-  document.body.dataset.vue = b.dataset.v;
+  document.body.dataset.vue = b.dataset.v; if (b.dataset.v === "aujardin") for (const q of ["plan", "meteo"]) signaler(q, aFaire[q].map((x) => x.slice(x.indexOf(":") + 1)));
   majFondu(); jardin.rendre();
 }));
 
@@ -1051,22 +1051,32 @@ function faitLe(l, quoi) {
   const jours = (new Date(isoJour()) - new Date(d)) / 864e5;
   return jours <= (FRAIS.has(l.c.idb) ? 21 : 120) ? d : null;
 }
+// Un point sur l'onglet « Au jardin » : quelque chose à faire (semis, plantation, gel…) que l'on n'a pas encore vu.
+const CLE_VU = "planif-potager-vu", aFaire = { plan: [], meteo: [] };
+function signaler(quoi, l) {
+  aFaire[quoi] = l.map((x) => S.pid + ":" + x); const tout = [...aFaire.plan, ...aFaire.meteo], b = document.querySelector('.onglet[data-v="aujardin"]'); let vu = []; try { vu = JSON.parse(localStorage.getItem(CLE_VU)) || []; } catch { /* rien */ }
+  if (document.body.dataset.vue === "aujardin") { vu = tout; try { localStorage.setItem(CLE_VU, JSON.stringify(tout)); } catch { /* mémoire pleine : le point reviendra */ } }
+  const neuf = !S.exemple && tout.some((x) => !vu.includes(x)); b.classList.toggle("neuf", neuf); if (neuf) b.setAttribute("aria-label", "Au jardin, du nouveau à faire"); else b.removeAttribute("aria-label");
+}
 function rendreAuJardin(B) {
   meteo.dessiner();
   const d = auj();
   $("#titreSemaine").textContent = `Cette semaine · ${jourTxt(isoJour(d))}`;
   const dansPlan = new Set(B.lignes.map((l) => l.c.idb));
   let html = "", autresHtml = "", nAutres = 0; const avant = avantDebut();
-  const faits = new Map();
+  const faits = new Map(), signes = [];
   for (const [k, coul, titre, , quoi] of ACTIONS) {
     const saison = B.lignes.filter((l) => cetteSemaine(calAuj(l.c, l.serre)[k]));
     const miens = saison.filter((l) => !faitLe(l, quoi));
     for (const l of saison) if (faitLe(l, quoi)) faits.set(cleL(l) + quoi, [l, coul, quoi]);
     const autres = k === "rec" ? [] : CULTURES.filter((c) => !dansPlan.has(c.idb) && cetteSemaine(calAuj(c)[k])).map((c) => ({ c, serre: false }));
     const aide = AIDE_ACTION[k] ? `<p class="aussi">${AIDE_ACTION[k]}</p>` : "";
+    if (k !== "rec") signes.push(...miens.map((l) => k + cleL(l)));
     if (miens.length) html += `<div class="groupe"><h3>${titre}</h3>${aide}<div class="chips">${miens.map((l) => puce(l, coul, k)).join("")}</div></div>`;
     if (autres.length) { nAutres += autres.length; autresHtml += `<div class="groupe"><h3>${titre}</h3><div class="chips autres">${autres.map((l) => puce(l, coul)).join("")}</div></div>`; }
   }
+  for (const [titre, l] of protege.semaine()) signes.push(...l.map(([p]) => titre + p.nom));
+  signaler("plan", signes);
   for (const [titre, l] of protege.semaine()) html += `<div class="groupe"><h3>${titre}</h3><ul class="pro-liste">${l.map(([p, t]) => `<li><button type="button" data-protege="${p.id}"><b>${esc(p.nom)}</b> ${esc(t)}</button></li>`).join("")}</ul></div>`;
   const ouvert = $("#semaine details")?.open ?? !B.lignes.length;
   $("#semaine").innerHTML = (avant && B.lignes.length ? `<p class="note">Votre potager démarre en ${debutLong(S.debut)}.${html ? "" : " Rien à faire d'ici là pour vos légumes."}</p>` : "") + (avant && B.lignes.length && !html ? "" : html ? html + `<p class="note">Touchez un légume pour voir comment faire, jusqu'à quand, ou cocher ce qui est fait.</p>`
@@ -1476,7 +1486,7 @@ voix = creerVoix({ etat: () => S, avec: (s, f) => { const x = S; S = s; try { re
   },
   gain: (s) => { const av = ((x) => { S = s; try { return bilan(); } finally { S = x; } })(S), ap = bilan(), kg = ap.kg - av.kg, eur = ap.eur - av.eur; const l = [kg > 0.004 && (kg < 1 ? Math.round(kg * 1000) + " g" : kgBandeau(kg) + " kg"), eur >= 0.5 && `${eurEst(eur)} €`].filter(Boolean); return l.length ? "+ " + l.join(" · ") : ""; }, ouverte: () => (document.body.dataset.vue === "plan" && ouverte) || "", $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg, nomBas, plants, casesDe, nouvellePlanche, reperes: jardin.reperes, poserPres: jardin.poserPres, nouvelObjet: jardin.nouvelObjet, placerObjet: jardin.placerObjet, recopier: jardin.recopier, mettreTerrain: jardin.mettreTerrain, regler: jardin.regler, dansLaSerre: jardin.dansLaSerre, agencerSerre: jardin.agencerSerre, contour: jardin.contour, tourDuTerrain: jardin.tourDuTerrain, tailleDite: jardin.tailleDite, choisi: jardin.choisi, genre: (p, g) => sol.genre(p, g), nomType: jardin.nomType, preciser: (l) => journal.preciser(l),
   montrerPlanche: (p) => { allerA("plan"); if (S.terrain) { versJardin(); if (p) jardin.ouvrir(p); } } });
-allerA(mobile.matches ? "aujardin" : "plan"); // sur téléphone, on ouvre directement sur « Au jardin »
+allerA("plan"); // partout, on ouvre sur le plan ; un point sur « Au jardin » dit s'il y a du nouveau à y faire
 if (premiereVisite) ouvrirAccueil(true);
 // L'app reste ouverte des jours sur un téléphone : on remet la date à jour au retour.
 let jourVu = isoJour();

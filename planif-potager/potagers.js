@@ -16,6 +16,22 @@ function creerPotagers({ optionsDebut, ceMois, debutLong, $, esc, etat, montrer,
     const titre = nomLibre(); s.pid = Math.max(Date.now(), ...liste().map((x) => x.pid + 1)); if (titre) s.titre = titre; else delete s.titre;
     montrer(s); ranger(); return true;
   }
+  /* Copier : tout le plan (terrain, photo, éléments, planches, légumes, terre, notes), pour essayer autre chose sans toucher à l'original.
+     Pas les récoltes ni l'historique : ils racontent ce qui s'est passé dans le vrai. */
+  const photo = (pid) => "planif-potager-photo-" + pid;
+  function copier(pid) {
+    const L = liste(), x = L.find((q) => q.pid === pid), s = x && nettoyer(JSON.parse(JSON.stringify(x.etat))); if (!s) return;
+    if (L.length >= MAX_POTAGERS) return info(`${MAX_POTAGERS} potagers au maximum.`);
+    const N = new Set(L.map((q) => nomDe(q.etat).toLowerCase())), racine = "Copie de " + nomDe(x.etat).replace(/^Copie de /, "").replace(/^(.*) \(\d+\)$/, N.has(nomDe(x.etat).toLowerCase()) && /^Copie de /.test(nomDe(x.etat)) ? "$1" : "$&"); let i = 1, titre;
+    do { const fin = i > 1 ? ` (${i})` : ""; titre = racine.slice(0, 30 - fin.length).trim() + fin; i++; } while (N.has(titre.toLowerCase()));
+    s.pid = Math.max(Date.now(), ...L.map((q) => q.pid + 1)); s.titre = titre; s.recoltes = []; delete s.journal; let sans = false;
+    if (!ecrire([...L, { pid: s.pid, etat: s }])) return;
+    if (s.calque) { // la photo, s'il reste assez de place pour continuer à travailler ensuite
+      let ok = false; try { const d = localStorage.getItem(photo(pid)); if (d) { localStorage.setItem(photo(s.pid), d); localStorage.setItem("planif-potager-essai", "x".repeat(4e5)); } ok = true; sans = !d; } catch { try { localStorage.removeItem(photo(s.pid)); } catch { /* rien */ } }
+      try { localStorage.removeItem("planif-potager-essai"); } catch { /* rien */ } if (!ok || sans) { delete s.calque; sans = !ok; }
+    }
+    montrer(s); ranger(); if ($("#potDlg").open) $("#potDlg").close(); info(`« ${titre} » est créé et affiché. L'original n'a pas changé.${sans ? " La photo n'a pas pu être copiée : plus assez de place sur cet appareil." : ""}`);
+  }
   function aller(pid, muet) {
     if (pid === etat().pid || !ranger()) return; const x = lire().find((q) => q.pid === pid), s = x && nettoyer(x.etat); if (!s) return info("Ce potager n'a pas pu être ouvert.");
     s.pid = pid; montrer(s); $("#potDlg").close(); if (!muet) info(`${nomDe(s)} ✔`);
@@ -30,13 +46,13 @@ function creerPotagers({ optionsDebut, ceMois, debutLong, $, esc, etat, montrer,
   }
   function choisir(b) {
     const L = liste(), ici = etat().pid; if (!M.hidden) return fermerMenu(); ancre = b;
-    M.innerHTML = L.map(({ pid, etat: s }) => `<button type="button" data-pot="${pid}"${pid === ici ? ' aria-current="true"' : ""}><span>${esc(nomDe(s))}</span></button>`).join("") + '<button type="button" class="neuf">＋ Nouveau potager</button><button type="button" class="tous">Gérer mes potagers</button>';
+    M.innerHTML = L.map(({ pid, etat: s }) => `<button type="button" data-pot="${pid}"${pid === ici ? ' aria-current="true"' : ""}><span>${esc(nomDe(s))}</span></button>`).join("") + (etat().exemple ? "" : '<button type="button" class="copie">Dupliquer ce potager</button>') + '<button type="button" class="neuf">＋ Nouveau potager</button><button type="button" class="tous">Gérer mes potagers</button>';
     M.hidden = false; b.setAttribute("aria-expanded", true); const r = b.getBoundingClientRect(), w = M.offsetWidth;
     M.style.top = r.bottom + 6 + "px"; M.style.left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - w - 8)) + "px"; M.style.maxHeight = innerHeight - r.bottom - 16 + "px";
     const c = M.querySelector("[aria-current]") || M.firstElementChild; c.focus({ preventScroll: true }); M.scrollTop = c.offsetTop - 60;
   }
   N.onclick = () => choisir(N); O.onclick = () => choisir(O);
-  M.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; fermerMenu(true); if (b.classList.contains("tous")) ouvrir(); else if (b.classList.contains("neuf")) ouvrir(true); else aller(+b.dataset.pot, true); });
+  M.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; fermerMenu(true); if (b.classList.contains("tous")) ouvrir(); else if (b.classList.contains("copie")) copier(etat().pid); else if (b.classList.contains("neuf")) ouvrir(true); else aller(+b.dataset.pot, true); });
   M.addEventListener("keydown", (e) => { const l = [...M.children], k = l.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); l[(k + d + l.length) % l.length].focus(); } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !M.hidden) { e.stopPropagation(); fermerMenu(true); } }, true);
   document.addEventListener("pointerdown", (e) => { if (!M.hidden && !M.contains(e.target) && !N.contains(e.target) && !O.contains(e.target)) fermerMenu(); }, true);
@@ -48,7 +64,7 @@ function creerPotagers({ optionsDebut, ceMois, debutLong, $, esc, etat, montrer,
     $("#potListe").innerHTML = L.map(({ pid, etat: s }) => {
       const n = s.planches.length, m = s.planches.reduce((a, p) => a + surface(p), 0) / 16, deb = s.debut ? ` · depuis ${debutLong(s.debut)}` : "", sous = `${n} planche${n > 1 ? "s" : ""} · ${m.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} m²${s.debut && s.debut > ceMois() ? ` · démarre en ${debutLong(s.debut)}` : deb}`;
       if (renomme === pid) return `<li class="pot"><input id="potSaisie" maxlength="30" value="${esc(nomDe(s))}" aria-label="Nom du potager"><button type="button" class="btn plein" data-pot-ok="${pid}">OK</button></li>`;
-      return `<li class="pot${pid === ici ? " ici" : ""}"><button type="button" class="pot-nom" data-pot="${pid}"${pid === ici ? ' aria-current="true"' : ""}><b>${esc(nomDe(s))}</b><small>${pid === ici ? "Affiché · " : ""}${sous}</small></button><button type="button" class="lien" data-pot-nom="${pid}" aria-label="Renommer ${esc(nomDe(s))}">Renommer</button><button type="button" class="lien rouge" data-pot-sup="${pid}" aria-label="Supprimer ${esc(nomDe(s))}">Supprimer</button></li>`;
+      return `<li class="pot${pid === ici ? " ici" : ""}"><button type="button" class="pot-nom" data-pot="${pid}"${pid === ici ? ' aria-current="true"' : ""}><b>${esc(nomDe(s))}</b><small>${pid === ici ? "Affiché · " : ""}${sous}</small></button><button type="button" class="lien" data-pot-nom="${pid}" aria-label="Renommer ${esc(nomDe(s))}">Renommer</button><button type="button" class="lien" data-pot-copie="${pid}" aria-label="Dupliquer ${esc(nomDe(s))}">Dupliquer</button><button type="button" class="lien rouge" data-pot-sup="${pid}" aria-label="Supprimer ${esc(nomDe(s))}">Supprimer</button></li>`;
     }).join("") || "<li>Pour l'instant, vous regardez le potager d'exemple.</li>"; $("#potTous").hidden = L.length < 2;
     $("#potDebutL").hidden = !!etat().exemple; $("#potDebutQ").textContent = `Démarrage de « ${nomDe(etat())} »`; $("#potDebut").innerHTML = optionsDebut(etat().debut);
   }
@@ -69,6 +85,7 @@ function creerPotagers({ optionsDebut, ceMois, debutLong, $, esc, etat, montrer,
     const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
     if (d.pot) return +d.pot === etat().pid ? $("#potDlg").close() : aller(+d.pot);
     if (d.potNom) { renomme = +d.potNom; dessiner(); $("#potSaisie").focus(); $("#potSaisie").select(); return; }
+    if (d.potCopie) return copier(+d.potCopie);
     if (d.potOk) return renommer(+d.potOk);
     if (d.potSup) { const x = liste().find((q) => q.pid === +d.potSup); if (!x || !(await demander(`Supprimer « ${nomDe(x.etat)} » avec son carnet de récolte et ses notes ? C'est définitif.`))) return; supprimer([x.pid]); }
   });
