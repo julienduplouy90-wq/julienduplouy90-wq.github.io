@@ -9,7 +9,7 @@ const RACINES = new Set(["carotte", "panais", "betterave", "pdt"]), A_OMBRER = n
 const CHAUD = 33, SERRE_CHAUDE = 25, ABRI = 2; // °C : forte chaleur, serre à ouvrir, degrés gagnés sous abri fermé
 const nettoyerLieu = (l) => (l && typeof l === "object" && l.nom && Number.isFinite(l.lat) && Number.isFinite(l.lon) ? { nom: String(l.nom).slice(0, 60), lat: l.lat, lon: l.lon } : null);
 
-function creerMeteo({ $, esc, etat, culture, casesValides, enTerre, nomBas, memo, rendre, ouvrirDlg, ouvrirPlanche }) {
+function creerMeteo({ signaler, isoJour, $, esc, etat, culture, casesValides, enTerre, nomBas, memo, rendre, ouvrirDlg, ouvrirPlanche }) {
   const CLE = "planif-potager-complete", GARDE = "planif-potager-meteo", LIEU = "planif-potager-lieu", H = 3600e3;
   // Aperçu réservé : ouvrir l'app avec ?complete=1 (et ?complete=0 pour l'enlever).
   const q = new URLSearchParams(location.search).get("complete"); try { if (q === "1") localStorage.setItem(CLE, "1"); if (q === "0") localStorage.removeItem(CLE); } catch {}
@@ -80,6 +80,7 @@ function creerMeteo({ $, esc, etat, culture, casesValides, enTerre, nomBas, memo
     if (!lieu && !essai) { b.innerHTML = `<div class="met-vide"><i aria-hidden="true">⛅</i><div><h2>La météo de votre potager</h2><p>Gel, canicule, arrosage : quoi faire, planche par planche.</p></div></div><button type="button" class="btn plein gros" data-met="lieu">Choisir ma commune</button>${choixEssai()}`; return; }
     if (lieu && !essai) charger();
     const P = previsions(); if (!P || !P.jours.length) { b.innerHTML = `<h2>Météo · ${esc(lieu.nom)}</h2><p class="note" role="status">${etatM === "ko" ? "Prévisions indisponibles pour le moment. Vérifiez votre connexion." : "Recherche des prévisions…"}</p>${etatM === "ko" ? '<button type="button" class="btn" data-met="encore">Réessayer</button> ' : ""}<button type="button" class="lien" data-met="lieu">Changer de commune</button>`; return; }
+    if (!essai) signaler(conseils(P).filter((x) => x.r <= 1).map((x) => x.g + isoJour())); // gel, canicule : à revoir chaque jour
     const L = conseils(P), un = L[0], vieux = !essai && donnees && Date.now() - donnees.maj * 1000 > 6 * H, voir = (x) => (x.l?.length ? `<ul class="met-pl">${x.l.map((y) => `<li><button type="button" data-met-p="${y.p.id}"><b>${esc(y.p.nom)}</b><span>${y.t}</span></button></li>`).join("")}</ul>` : "");
     b.innerHTML = `<div class="met-tete"><h2>Météo · ${essai ? "exemple" : esc(lieu.nom)}</h2>${essai ? "" : '<button type="button" class="lien" data-met="lieu">Changer</button>'}</div>
       ${essai ? `<p class="met-ex"><b>${EXEMPLES[essai].nom}.</b> C'est un exemple avec votre potager, pas la vraie météo.</p>` : ""}

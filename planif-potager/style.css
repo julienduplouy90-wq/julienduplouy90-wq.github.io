@@ -35,7 +35,7 @@ h2 { font-size: 20px; margin: 0 0 12px; font-weight: 600; }
 .marque b { color: var(--feuille); font-weight: 600; }
 .onglets { margin: 0 auto; display: flex; gap: 4px; background: var(--fond); border-radius: 999px; padding: 4px; }
 .onglet { border: 0; background: none; padding: 8px 20px; border-radius: 999px; font-weight: 500; color: var(--gris); }
-.onglet.actif { background: var(--vert); color: #fff; }
+.onglet.actif { background: var(--vert); color: #fff; } .onglet.neuf { position: relative; } .onglet.neuf::after { content: ""; position: absolute; top: 5px; right: 7px; width: 8px; height: 8px; border-radius: 50%; background: #d9480f; }
 .rond { border: 1px solid var(--ligne); background: var(--blanc); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--gris); }
 .rond:hover:not(:disabled) { color: var(--vert); border-color: var(--vert); }
 .rond:disabled { opacity: .35; cursor: default; }
@@ -859,7 +859,7 @@ dialog #toast { top: calc(14px + env(safe-area-inset-top)); bottom: auto; }
 @media (max-height: 500px) and (orientation: landscape) and (max-width: 820px) { #potRond:not([hidden]) { display: grid; place-items: center; } }
 @media print { #potMenu { display: none; } }
 #potTous { display: block; min-height: 44px; margin: 4px 0 0; color: #b3261e; } #potTous[hidden] { display: none; }
-@media (max-width: 480px) { .pot-nom { flex-basis: 100%; } .pot .lien { margin-right: 10px; } }
+.pot-nom { flex-basis: 100%; } .pot .lien { margin-right: 10px; }
 /* Quantités à semer ou à planter */
 .chip .combien { font-weight: 600; margin-left: 4px; } .etats .comment { grid-column: 1 / -1; margin: 0; font-size: 15px; color: var(--encre); line-height: 1.4; } .etats .comment:empty { display: none; }
 #prevoirListe { list-style: none; margin: 10px 0 0; padding: 0; } #prevoirListe li { display: grid; grid-template-columns: 30px minmax(110px, 1fr) minmax(0, 1.6fr); gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--ligne); } #prevoirListe b { font-weight: 600; }
@@ -1035,7 +1035,7 @@ body.epure .panneau:not(.leger) .fermer[data-act="fermer"]:not(:only-child) { di
 /* Nouveau potager : trois façons de commencer */
 .pot-neuf { display: grid; gap: 8px; } .pot-neuf button { display: grid; gap: 2px; min-height: 56px; padding: 10px 14px; border: 2px solid var(--ligne); border-radius: 14px; background: var(--blanc); color: var(--encre); font: inherit; text-align: left; cursor: pointer; } .pot-neuf b { font-weight: 600; } .pot-neuf small { color: var(--gris); font-size: 14px; line-height: 1.3; } .pot-neuf button:hover, .pot-neuf #potCiel { border-color: var(--vert); } .pot-neuf #potCiel { background: #e9f3e3; }
 #potDlg.neuf :is(#potListe, #potDebutL, #potTous, h3, #potNote) { display: none; }
-#potMenu .neuf { margin-top: 6px; border-top: 1px solid var(--ligne); border-radius: 0 0 10px 10px; color: var(--vert); font-weight: 600; } #potMenu .neuf:first-child { margin-top: 0; border-top: 0; } #potMenu .neuf + .tous { margin-top: 0; border-top: 0; }
+#potMenu .copie { margin-top: 6px; border-top: 1px solid var(--ligne); border-radius: 0 0 10px 10px; } #potMenu .copie + .neuf { margin-top: 0; border-top: 0; } #potMenu .neuf { margin-top: 6px; border-top: 1px solid var(--ligne); border-radius: 0 0 10px 10px; color: var(--vert); font-weight: 600; } #potMenu .neuf:first-child { margin-top: 0; border-top: 0; } #potMenu .neuf + .tous { margin-top: 0; border-top: 0; }
 #terrainVide .actions { flex: none; flex-wrap: wrap; } @media (max-width: 820px) { #terrainVide { flex-direction: column; align-items: stretch; } #terrainVide .actions { display: grid; } #terrainVide .btn { justify-content: center; } }
 .ligne-bord { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 14px; } .ligne-bord span { color: var(--gris); } .ligne-bord select { flex: 1; min-width: 0; min-height: 40px; padding: 0 10px; border: 1.5px solid var(--ligne); border-radius: 10px; background: var(--blanc); color: var(--encre); font: inherit; font-size: 16px; }
 .angle button { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
