@@ -35,6 +35,17 @@ function mots(t) {
     .replace(/\bsous (?:un |le |la |l |mon |ma )?(?:tunnel|abri|chassis|verriere)\b/g, "sous serre").replace(/\b(dans|sous) (?:mon |le |un )(?:tunnel|chassis)\b/g, "sous serre")
     .replace(/\b(?:packs?|pacs?|backs?|bacques?|bags?)\b(?= (?:numero |n |no )?(?:\d|un\b|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize))/g, "bac") // mal entendu
     .replace(/\b(planche|bac|carre)s? (?:de |du |numeros? )+(?=(\d+|une?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze) (?:a|au|jusqu a|jusqu au) (?:la |le )?(?:\d+|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize)\b(?! ?(?:m|metres?|cm)\b))/g, "$1s ") // « les planches de 1 à 3 »
+    .replace(/\ble (\d{1,2})\/(0?[1-9]|1[0-2])(?:\/(?:20)?\d\d)?\b(?! ?c?m\b)/g, (t, j, m) => `le ${+j} ${MOIS_VOIX[m - 1]}`) // « le 12/05 »
+    // « 120/80 » : 120 sur 80 ; une date (12/05) ou une fraction reste telle quelle
+    .replace(/(^|[^\d\/.,])(\d+(?:[.,]\d+)?)( ?c?m)? ?\/ ?(\d+(?:[.,]\d+)?)(?![\d\/]|[.,]\d)/g, (t, a, x, u, y, k, T) => (u || /^ ?(c?m|(?:centi)?metres?)\b/.test(T.slice(k + t.length)) || /[.,]/.test(x + y) || (+x > 31 && +y < 1900) || (+y > 12 && +y < 1900) ? `${a}${x}${u || ""} sur ${y}` : t))
+    // « bac de culture », « carré potager » : un bac, une planche ; « zone de culture » : une planche
+    .replace(/\b(?:zone|parcelle|espace|surface|rangee)(s?) (?:de |a )?(?:cultures?|potager|potagere|maraichere?)s?\b/g, "planche$1").replace(/\b(planche|bac|carre)(s?) (?:de |a |pour (?:la |les |mes )?)?(?:cultures?|cultiver|jardinage|jardiner|potagers?|potageres?|maraicher(?:e?s?))\b(?! (?:de |des |du )(?!\d|une?\b|deux|trois|quatre|cinq|dix)[a-z])/g, "$1$2")
+    .replace(/\b(planche|bac|carre)(s?) (?:de |pour )(?:la |les )?cultures? (?:de |des |du )(?=[a-z])/g, "$1$2 pour des ")
+    .replace(/\b((?:sur|par|fois) \d+(?:[.,]\d+)?)( ?c?m| centimetres?| metres?)?[ ,]+(?:et )?(?:de |en |d une )?(?:hauteur|haut|profondeur) (?:de |d )?(?=\d)/g, "$1$2 sur ") // « 120 sur 80, hauteur 40 »
+    // « sept bacs » s'écrit souvent « cette bacs », « cet bac », « set bacs »
+    .replace(/\b((?:cree|creer|ajoute|ajouter|rajoute|rajouter|mets|met|mettre|fais|faire|installe|installer|pose|poser|place|placer|construis|construire|veux|voudrais|faut|dessine)(?: (?:moi|nous|y))?)[ -](?:moi |nous )?(cette|cet|set|sept) (bacs?|planches?|carres?)\b/g, (t, g, c, m) => `${g} ${c === "cette" && m === "planche" ? "une" : "sept"} ${m}`)
+    .replace(/\bset (?=(?:bacs?|planches?|carres?)\b)/g, "sept ")
+    .replace(/\b(cree|creer|ajoute|ajouter|rajoute|rajouter|installe|installer|construis|construire|dessine|mets|mettre|fais|faire|veux|voudrais)((?:[ -](?:moi|nous|y))?) (?:des|quelques|plusieurs) (?=(?:nouve\w+ )?(?:bacs|planches|carres)\b(?! \d))/g, "$1$2 deux ") // sans nombre : deux, à corriger ensuite
     // « planche numéro un », « planche n° 1 », « la première planche » → planche 1
     .replace(/\bnumeros?\b|\bn ?[°º]|\bno\.? ?(?=\d)|#(?= ?\d)/g, " ")
     .replace(/\b(premiere?|deuxieme|seconde?|troisieme|quatrieme|cinquieme|sixieme|septieme|huitieme|neuvieme|dixieme) (planche|bac|carre)\b/g, (_, r, l) => l + " " + { pr: 1, de: 2, se: r[2] === "p" ? 7 : 2, tr: 3, qu: 4, ci: 5, si: 6, hu: 8, ne: 9, di: 10 }[r.slice(0, 2)])
