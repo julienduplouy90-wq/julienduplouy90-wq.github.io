@@ -366,7 +366,7 @@ function creerJardin(app) {
   // Nom et taille d'un élément dit : { el, aspect, nom, l, w, surf }
   function nomType(x) {
     const o = { type: x.el, aspect: x.aspect }, D = T(o), E = ESPECES[x.aspect], A = x.el === "autre" && TAILLE_AUTRE[x.nom], b = E ? [E.d || E.l, E.d || E.w] : A || [D.l, D.w], c = x.surf ? Math.sqrt((x.surf * 1e4 * b[0]) / b[1]) : 0, l = x.l || c || b[0];
-    return { nom: x.nom || espece(o) || D.nom, rond: D.rond, point: D.point, l, w: D.rond ? l : x.w || (x.surf ? (x.surf * 1e4) / l : b[1]) };
+    return { nom: x.nom || espece(o) || nomSol(o) || D.nom, rond: D.rond, point: D.point, l, w: D.rond ? l : x.w || (x.surf ? (x.surf * 1e4) / l : b[1]) };
   }
   function nouvelObjet(x, id) {
     if (PORTES.has(x.el) && x.w > 40 && !x.l) x = { ...x, l: x.w, w: undefined }; // « un portail de 3 m de large » : son ouverture
@@ -435,7 +435,8 @@ function creerJardin(app) {
   }
   // Une clôture ou une haie tout autour d'un terrain qui n'est pas un rectangle : un morceau par côté.
   const tourDuTerrain = (o) => cotesForme(S().terrain.pts).map(([a, b], i) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [-(b[1] - a[1]) / L, (b[0] - a[0]) / L], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], s = dansForme(S().terrain.pts, m[0] + n[0] * 5, m[1] + n[1] * 5, 0) ? 1 : -1; return { ...o, id: o.id + "-" + i, l: Math.round(L), x: m[0] + (n[0] * s * o.w) / 2, y: m[1] + (n[1] * s * o.w) / 2, rot: (Math.round((Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI) + 360) % 360 }; });
-  const reperes = () => poses().map((o) => { const e = !o.cols && espece(o), n = o.nom || e || T(o).nom; return { id: o.id, nom: n, ...(o.type === "serre" ? { rangs: libresSerre(o).length || 1 } : {}), ...(o.cols ? {} : { type: o.type, l: o.l, w: o.w, aspect: o.aspect, propre: o.nom }), noms: o.cols ? [n] : [...new Set([n, e, ...T(o).nom.split(/, | ou /), ...(APPELS[type(o)] || []), ...(type(o) === "revetement" && { bache: ["bache noire", "bache"], bacheverte: ["bache verte", "bache"], toile: ["toile tissee", "toile de paillage", "toile", "bache"], paillage: ["paillage"], paille: ["paille"], brf: ["brf"] }[o.aspect] || [])].filter(Boolean))] }; });
+  const nomSol = (o) => type(o) === "revetement" && ASPECTS_JARDIN[o.aspect]; // « Bâche noire » plutôt que « Revêtement »
+  const reperes = () => poses().map((o) => { const e = !o.cols && espece(o), n = o.nom || e || T(o).nom; return { id: o.id, nom: o.nom || nomSol(o) || n, ...(o.type === "serre" ? { rangs: libresSerre(o).length || 1 } : {}), ...(o.cols ? {} : { type: o.type, l: o.l, w: o.w, aspect: o.aspect, propre: o.nom }), noms: o.cols ? [n] : [...new Set([n, e, ...T(o).nom.split(/, | ou /), ...(APPELS[type(o)] || []), ...(type(o) === "revetement" && { bache: ["bache noire", "bache"], bacheverte: ["bache verte", "bache"], toile: ["toile tissee", "toile de paillage", "toile", "bache"], paillage: ["paillage"] }[o.aspect] || [])].filter(Boolean))] }; });
   function majSerres() {
     const serres = (S().objets || []).filter((o) => o.type === "serre");
     for (const p of S().planches) {
