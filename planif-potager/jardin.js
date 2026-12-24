@@ -1246,6 +1246,18 @@ function creerJardin(app) {
   }
   function essayer(o) { attente = o; app.majAnnuler(); choisir(o); avis(); const c = vue ? cadreE(o) : cadre(o), v = visible(); if (vue && c.y2 - c.y1 > LH - v.haut - v.bas) toutVoir(true); } // trop grand pour la vue : on recule
   let auto = ""; // place choisie par l'appli, tant qu'on n'a pas déplacé l'élément
+  /* Plan agrandi : le nouvel élément arrive là où l'on regarde, à la place libre la plus proche du milieu de l'écran, et la vue ne bouge pas.
+     Terrain entier à l'écran : la place la plus logique (placeLogique). */
+  const agrandi = () => !!vue && vue.k > zoomTout() * 1.2;
+  function placerIci(o) {
+    const v0 = visible(), [cx, cy] = monde((v0.gauche + LW) / 2, (v0.haut + LH - v0.bas) / 2); attente = o; choisi = o.id; o.x = o.y = 0; o.rot = 0; rendrePanneau(); // le panneau de l'aperçu, pour savoir ce qui reste visible
+    const v = visible(), W = LW - v.gauche, H = LH - v.haut - v.bas, voisine = o.cols && !o.rond && S().planches.filter((p) => !p.rond && Number.isFinite(p.x)).sort((a, b) => Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy))[0]; if (voisine) o.rot = (voisine.rot || 0) % 180;
+    o.x = cx; o.y = cy; if (PORTES.has(o.type)) { neufs.add(o.id); if (!enfiler(o, Math.min(W, H) / 2 / vue.k)) dansTerrain(o); neufs.delete(o.id); return; }
+    const A = tous().filter((x) => x !== o && Number.isFinite(x.x)), pas = Math.max(10, Math.min(W, H) / vue.k / 24), bon = (dur) => { const e = cadreE(o); return e.x1 >= v.gauche && e.x2 <= LW && e.y1 >= v.haut && e.y2 <= LH - v.bas && coins(o).every(([x, y]) => dansContour(x, y)) && dur.every((x) => distance(o, x)[0] > 9); };
+    const surDalle = ["banc", "robinet", "elec", "eau", "autre"].includes(o.type) || (o.cols && genreDe(o) !== "sol"); // sur une terrasse, oui ; une planche ou un arbre, non
+    for (const dur of [...(surDalle ? [] : [A]), A.filter((x) => !["allee", "terrasse"].includes(type(x)))]) for (let r = 0; r <= 24; r++) for (let i = 0, n = r ? r * 6 : 1; i < n; i++) { const a = (i / n) * 6.2832; o.x = Math.round((cx + r * pas * Math.cos(a)) / 5) * 5; o.y = Math.round((cy + r * pas * Math.sin(a)) / 5) * 5; if (bon(dur)) return; }
+    [o.x, o.y] = monde(v.gauche + W / 2, v.haut + H / 2); dansTerrain(o); // plus de place libre à l'écran : au milieu, à glisser
+  }
   function auCentre(o) {
     const v = visible(), t = S().terrain, [x, y] = monde((LW + v.gauche) / 2, (v.haut + LH - v.bas) / 2);
     o.x = Math.max(0, Math.min(t.l, x)); o.y = Math.max(0, Math.min(t.w, y));
@@ -1258,10 +1270,10 @@ function creerJardin(app) {
     if (b.dataset.tout) { const o = panneau.classList.toggle("deplie"); b.textContent = o ? "Réduire" : "Tout voir"; b.setAttribute("aria-expanded", o); return; }
     if (b.dataset.ajout) {
       const t = b.dataset.ajout, D = TYPES_JARDIN[t]; if ((s.objets || []).length >= 200) return app.info("200 éléments au maximum.");
-      let o;
-      if (t === "planche" || t === "bac" || t === "bacrect") { o = app.nouvellePlanche(t === "bac", t === "bacrect"); if (!placeLogique(o)) placer(o); }
-      else { o = { id: app.uid(), type: t, rot: 0, l: Math.min(D.l, s.terrain.l), w: Math.min(D.w, s.terrain.w), aspect: D.aspects?.[0] }; if (D.rond) o.w = o.l; tailleAdulte(o); if (t === "poulailler") { o.poules = 3; parcPour(o, true); } else if (!placeLogique(o)) auCentre(o); }
-      auto = [o.x, o.y].join(); essayer(o); return;
+      const ici = agrandi(); let o;
+      if (t === "planche" || t === "bac" || t === "bacrect") { o = app.nouvellePlanche(t === "bac", t === "bacrect"); if (!ici && !placeLogique(o)) placer(o); }
+      else { o = { id: app.uid(), type: t, rot: 0, l: Math.min(D.l, s.terrain.l), w: Math.min(D.w, s.terrain.w), aspect: D.aspects?.[0] }; if (D.rond) o.w = o.l; tailleAdulte(o); if (t === "poulailler") { o.poules = 3; if (ici) Object.assign(o, parcConseille(3, s.terrain)); else parcPour(o, true); } else if (!ici && !placeLogique(o)) auCentre(o); }
+      if (ici) placerIci(o); auto = ici ? "" : [o.x, o.y].join(); essayer(o); return;
     }
     if (metre) { const a = b.dataset.act; if (a === "fermer") sortirMetre(false); if (a === "moins") metre.pop(); if (a === "zero") metre = []; if (a !== "fermer") { rendrePanneau(); dessinerBientot(); } return; }
     const o = choisi && trouver(choisi); if (!o) return;

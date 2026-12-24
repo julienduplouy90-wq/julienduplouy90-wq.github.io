@@ -65,6 +65,7 @@
 - Version 64, plan : « Mettre dessus » / « Mettre dessous » quand deux éléments se chevauchent (`ordre`, gardé avec l'élément) ; angle au degré près, ou au dixième en l'écrivant ; « Forme libre » (ancien « Coins ») dès l'aperçu, et aussi pour mare, haie, vigne, petits fruits et compost. Les planches et bacs restent rectangulaires ou ronds : leurs cultures sont comptées par cases.
 - Version 64, plan : portail (battant ou coulissant) et portillon (bois ou métal), à la main ou à la voix. Ils se mettent d'eux-mêmes dans la clôture, la haie ou le bord du terrain le plus proche, dans le même sens (`enfiler` dans `jardin.js`) ; ↻ 90° deux fois les ouvre de l'autre côté.
 - Version 64, plan avec une photo : trois vues, « Dessin », « Les deux », « Photo ». En « Photo » seule, le dessin revient pendant qu'on règle, pose ou dicte un élément.
+- Version 64, plan agrandi : un nouvel élément arrive là où l'on regarde (`placerIci`), à la place libre la plus proche du milieu de l'écran, sans que la vue bouge. Terrain entier à l'écran : place la plus logique, comme avant.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
