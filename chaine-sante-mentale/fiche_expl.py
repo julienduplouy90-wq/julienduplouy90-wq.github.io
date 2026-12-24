@@ -69,12 +69,12 @@ Avant : importer `depression-expliquee.mp4` dans YouTube Studio (il reste en bro
 Tu as accès à mon navigateur Chrome. Ouvre YouTube Studio (studio.youtube.com) sur ma chaîne « Le cerveau expliqué », onglet Contenu → Vidéos.
 
 1. Trouve le brouillon « depression-expliquee » (environ 15 min 08). S'il n'y est pas ou s'il y en a deux, dis-le-moi et arrête-toi.
-2. Regarde ce qui est déjà programmé le jeudi 24 décembre 2026. Si une autre vidéo sort entre 16 h et 18 h, dis-le-moi et attends ma réponse.
+2. Regarde ce qui est déjà programmé le jeudi 24 décembre 2026. Si une autre vidéo sort entre 16 h 30 et 18 h 15, dis-le-moi et attends ma réponse.
 3. Remplis le brouillon avec les textes de cette page, mot pour mot (sections Titre [première ligne], Description, Tags) :
 https://raw.githubusercontent.com/julienduplouy90-wq/julienduplouy90-wq.github.io/claude/brave-bell-xbmxl6/chaine-sante-mentale/shorts/video-longue-depression-expliquee.md
 4. Miniature : « miniature-depression-expliquee.png », dans Téléchargements. Si tu ne peux pas l'importer, demande-moi de le faire.
 5. Audience : « Non, elle n'est pas conçue pour les enfants ». Catégorie : Éducation. Langue : français. Contenu modifié ou synthétique : Non (vraie voix, dessins animés). Pas de promotion rémunérée.
-6. Visibilité : Programmer, jeudi 24 décembre 2026 à 17:00, heure de Paris. Vérifie que la vidéo apparaît « Programmé » à cette date.
+6. Visibilité : Programmer, jeudi 24 décembre 2026 à 17:30, heure de Paris. Vérifie que la vidéo apparaît « Programmé » à cette date.
 
 Ne publie rien tout de suite en public, et ne modifie ni ne supprime aucune autre vidéo. À la fin, dis-moi le statut, la date et l'heure affichés.
 ```
