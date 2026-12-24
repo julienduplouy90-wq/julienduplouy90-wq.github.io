@@ -1028,3 +1028,4 @@ body.epure .panneau:not(.leger) .fermer[data-act="fermer"]:not(:only-child) { di
 @media (max-width: 340px) { .ep-barre { gap: 4px; } .ep-barre .btn { padding: 6px 7px; font-size: 14px; } .tout-voir { font-size: 13px; } }
 @media (max-height: 500px) and (orientation: landscape) { body.epure .panneau.en-saison { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; align-items: center; } body.epure .en-saison #saisonDit { grid-column: 1 / -1; min-height: 34px; columns: 2; } }
 @media (max-height: 500px) and (orientation: landscape) { body:not(.epure) #saisonKg span { display: none; } }
+@media (max-width: 300px) { .panneau:not(.ouvert) .mot { gap: 4px; } .panneau:not(.ouvert) .mot.mot button.tout-voir { padding: 0 3px; font-size: 11.5px; } }
