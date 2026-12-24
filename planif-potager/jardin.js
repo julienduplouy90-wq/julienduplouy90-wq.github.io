@@ -118,7 +118,7 @@ function creerJardin(app) {
   const poses = () => [...S().objets || [], ...S().planches.filter((p) => Number.isFinite(p.x))];
   const tous = () => (attente ? [...poses(), attente] : poses());
   const changer = (o) => { if (o !== attente) app.memo(); };
-  const fini = (o) => { if (o === attente) { rendrePanneau(); avis(); dessinerBientot(); } else { majSerres(); app.finMemo(); app.rendre(); } };
+  const fini = (o) => { if (o === attente) { rendrePanneau(); dessinerBientot(); } else { majSerres(); app.finMemo(); app.rendre(); } };
   const trouver = (id) => tous().find((o) => o.id === id);
   const rad = (o) => ((o.rot || 0) * Math.PI) / 180;
   const versLocal = (o, x, y) => { const a = -rad(o), dx = x - o.x, dy = y - o.y; return [dx * Math.cos(a) - dy * Math.sin(a), dx * Math.sin(a) + dy * Math.cos(a)]; };
@@ -952,7 +952,9 @@ function creerJardin(app) {
     ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = (t.pts ? 3 : 2) / vue.k; contour(); if (papier || !coinsP.regle()) ctx.stroke(); if (!papier && coinsP.regle()) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); coinsP.dessiner(ctx); return echelleCachee(); }
     const liste = tous(), etapes = liste.flatMap((o) => (type(o) === "serre" ? [[rangBas(o), o, "serre"], [rangHaut(o), o, "vitres"]] : [[rangBas(o), o, type(o)]])).sort((a, b) => a[0] - b[0]);
     const sel = choisi && trouver(choisi);
-    for (const [, o, q] of etapes) { if (o === attente) ctx.globalAlpha = 0.62; else if (calque) ctx.globalAlpha = coinsP.enPhoto() ? 0.35 : o === sel || o === coinsP.elt() ? 0.55 : 0.8; else if (q === "arbre" && sel && sel !== o && distanceOuverte(o, sel)) ctx.globalAlpha = 0.5; peindre(ctx, o, q); ctx.globalAlpha = 1; }
+    // Un arbre qui passe au-dessus d'un bac, d'une planche ou d'un petit élément le laisse voir.
+    const caches = etapes.map(([, o, q], i) => FEUILLES.has(q) && etapes.some(([, x, z], j) => j < i && !SOLS.has(z) && z !== "vitres" && !FEUILLES.has(z) && Number.isFinite(x.x) && distanceOuverte(o, x)));
+    for (const [i, [, o, q]] of etapes.entries()) { if (caches[i] && o !== attente && o !== sel && !coinsP.enPhoto()) ctx.globalAlpha = 0.42; else if (o === attente) ctx.globalAlpha = 0.62; else if (calque) ctx.globalAlpha = coinsP.enPhoto() ? 0.35 : o === sel || o === coinsP.elt() ? 0.55 : 0.8; else if (q === "arbre" && sel && sel !== o && distanceOuverte(o, sel)) ctx.globalAlpha = 0.5; peindre(ctx, o, q); ctx.globalAlpha = 1; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     // Noms, quand il y a la place
     ctx.font = '600 11.5px "Outfit", system-ui, sans-serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
@@ -993,6 +995,7 @@ function creerJardin(app) {
   function placerTout(liste, seules) {
     const s = S(), av = s.planches, ok = []; try { s.planches = seules ? [] : [...av]; for (const p of liste) { s.planches.push(p); if (placer(p, true)) ok.push(p); else s.planches.pop(); } } finally { s.planches = av; } return ok;
   }
+  const FEUILLES = new Set(["arbre", "arbuste"]), SOLS = new Set(["allee", "terrasse", "revetement", "haie", "cloture", "maison"]);
   const distanceOuverte = (arbre, o) => { const c = cadre(o); return Math.hypot(Math.max(c.x1 - arbre.x, 0, arbre.x - c.x2), Math.max(c.y1 - arbre.y, 0, arbre.y - c.y2)) < arbre.l / 2; };
   // La poignée s'écarte des petits éléments : au milieu, le doigt doit déplacer, pas agrandir.
   function poignee(o) {
@@ -1207,6 +1210,9 @@ function creerJardin(app) {
     });
   }
   const esc = app.esc;
+  // L'avertissement de passage, dans le panneau : rien ne se pose sur le plan. Seulement pour l'élément choisi ; le reste est dans « À vérifier ».
+  const etroits = (o) => (o.cols ? passages().filter((p) => p[0] === o || p[1] === o) : []);
+  const ligneAvis = (o) => { const P = etroits(o); if (!P.length) return ""; const [a, b, d] = P.reduce((x, y) => (y[2] < x[2] ? y : x)); return `<p class="avis-jardin" id="avisJardin"><span>Passage étroit : ${mt(d)} avec ${esc((a === o ? b : a).nom)}</span><button type="button" data-act="ignorer">Ignorer</button></p>`; };
   // Le panneau a grandi : l'élément choisi ne doit pas se retrouver caché derrière.
   function rendrePanneau() {
     const id = choisi, h = panneau.offsetHeight; ecrirePanneau(); if (choisi && choisi === id && panneau.offsetHeight > h && !geste && !coinsP.actif() && !document.body.classList.contains("dicte")) { const o = trouver(choisi); if (o) montrer(o); }
@@ -1224,7 +1230,7 @@ function creerJardin(app) {
     }
     const o = choisi && trouver(choisi); if (choisi && !o) choisi = null;
     panneau.classList.toggle("apercu", !!attente);
-    const cle = o ? (o === attente ? "a" : "o") + o.id + (o === attente ? "" : ligneOrdre(o)) + JSON.stringify([long(o), larg(o), o.rot, o.aspect, o.nom, o.litres, o.abri, o.note, o.ne, o.auto, o.prof, o.bac, o.pieds, genreVu === o.id && o.cols ? app.autresGenre(o).length : 0, o.poules, o.coq, o.type === "poulailler" ? recouvertes(o).map((p) => p.nom) : o.type === "serre" ? dansSerre(o).map((p) => [p.id, p.nom, p.cols, p.rows, Object.keys(p.cases).length > 0]) : 0, !!o.pts, o.cols ? app.manque(o) : "", o.cols ? app.aProteger(o) : 0]) : "liste";
+    const cle = o ? (o === attente ? "a" : "o") + o.id + (o === attente ? "" : ligneOrdre(o)) + ligneAvis(o) + JSON.stringify([long(o), larg(o), o.rot, o.aspect, o.nom, o.litres, o.abri, o.note, o.ne, o.auto, o.prof, o.bac, o.pieds, genreVu === o.id && o.cols ? app.autresGenre(o).length : 0, o.poules, o.coq, o.type === "poulailler" ? recouvertes(o).map((p) => p.nom) : o.type === "serre" ? dansSerre(o).map((p) => [p.id, p.nom, p.cols, p.rows, Object.keys(p.cases).length > 0]) : 0, !!o.pts, o.cols ? app.manque(o) : "", o.cols ? app.aProteger(o) : 0]) : "liste";
     if (panneau.dataset.cle === cle) return;
     const defile = panneau.querySelector(".aspects")?.scrollLeft || 0; // la liste des espèces reste où elle était
     panneau.dataset.cle = cle; panneau.classList.toggle("ouvert", !!o); panneau.classList.remove("deplie");
@@ -1236,7 +1242,7 @@ function creerJardin(app) {
     const champ = (q, n, txt) => `<label><span>${txt}</span><input type="number" inputmode="decimal" data-champ="${q}" min="0.05" max="100" step="any" value="${v(n)}" aria-label="${txt} en mètres"></label>`;
     panneau.innerHTML = `${o === attente ? '<p class="mot"><b>Aperçu :</b> glissez-le à sa place.</p>' : ""}
       <div class="ligne-nom"><input class="nom" data-champ="nom" value="${esc(o.nom || "")}" placeholder="${ESPECES[o.aspect]?.re || ESPECES[o.aspect]?.fl ? espece(o) + " : quelle variété ?" : T(o).nom}" maxlength="40" aria-label="Nom">${o === attente ? "" : `<button type="button" class="btn-note" data-act="note">${o.note ? "Voir la note" : "+ Note"}</button>${o.cols ? '<button type="button" class="btn-note btn-terre" data-act="sol">Sol</button>' + `<button type="button" class="btn-note btn-pro${app.aProteger(o) ? " signal" : ""}" data-act="proteger">Protéger</button>` : ""}`}<button type="button" class="fermer" data-act="fermer" aria-label="Fermer">✕</button></div>
-      ${o.cols ? boutonsGenre(o) + lienGenre(o) : ""}
+      ${ligneAvis(o)}${o.cols ? boutonsGenre(o) + lienGenre(o) : ""}
       ${T(o).point ? "" : `<div class="mesures">${T(o).rond ? champ("l", long(o), t === "arbre" ? "Largeur" : "Diamètre") : champ("l", long(o), PORTES.has(t) ? "Largeur" : "Longueur") + champ("w", larg(o), t === "cloture" || PORTES.has(t) ? "Épaisseur" : "Largeur")}<em>m</em>${o.cols && estBac(o) ? `<label class="prof"><span>Prof. cm</span><input type="number" inputmode="numeric" data-champ="prof" min="5" max="200" value="${o.prof || ""}" placeholder="?" aria-label="Profondeur du bac en centimètres"></label>` : ""}${t === "arbre" ? `<label class="age"><span>Âge</span><input type="number" inputmode="numeric" data-champ="age" min="0" max="150" value="${Number.isFinite(o.ne) ? ageArbre(o) : ""}" placeholder="?" aria-label="Âge de l'arbre en années"><em>ans</em></label>` : ""}
         ${T(o).rond || !A_COINS.has(t) ? "" : '<button type="button" data-act="coins">Forme libre</button>'}</div>
       ${T(o).rond ? "" : `<div class="angle"><span>Angle</span><button type="button" data-act="tourne-1" aria-label="Un degré de moins">−</button><label><input type="text" inputmode="decimal" data-champ="rot" value="${String(angleNet(o.rot || 0)).replace(".", ",")}" maxlength="6" aria-label="Angle en degrés"><em>°</em></label><button type="button" data-act="tourne1" aria-label="Un degré de plus">+</button><button type="button" data-act="tourne15" aria-label="Tourner de 15 degrés">↻ 15°</button><button type="button" data-act="tourne90" aria-label="Tourner d'un quart de tour">↻ 90°</button></div>`}`}
@@ -1277,7 +1283,7 @@ function creerJardin(app) {
     const c = cadre(o); o.x += Math.max(0, -c.x1) - Math.max(0, c.x2 - t.l); o.y += Math.max(0, -c.y1) - Math.max(0, c.y2 - t.w); dansTerrain(o); // il reste dans le terrain
   }
   const tailleAdulte = (o) => { const E = ESPECES[o.aspect]; if (E) { o.l = Math.min(E.d || E.l, S().terrain.l); o.w = E.d ? o.l : Math.min(E.w, S().terrain.w); } suivreAge(o); };
-  function choisir(o) { if (coinsP.actif()) coinsP.fermer(); if (metre && o) { metre = null; $("#planMetre").setAttribute("aria-pressed", false); } if (attente && o !== attente) { attente = null; app.majAnnuler(); avis(); } choisi = o ? o.id : null; rendrePanneau(); if (o) montrer(o); dessinerBientot(); }
+  function choisir(o) { if (coinsP.actif()) coinsP.fermer(); if (metre && o) { metre = null; $("#planMetre").setAttribute("aria-pressed", false); } if (attente && o !== attente) { attente = null; app.majAnnuler(); } choisi = o ? o.id : null; rendrePanneau(); if (o) montrer(o); dessinerBientot(); }
   async function supprimer(o) {
     if (o.cols && Object.keys(o.cases).length && !(await app.demander(`Supprimer « ${o.nom} » et ses légumes ?`))) return;
     app.memo(); const s = S(); s.planches = s.planches.filter((x) => x.id !== o.id); s.objets = s.objets.filter((x) => x.id !== o.id); choisi = null; majSerres(); app.rendre();
@@ -1287,13 +1293,13 @@ function creerJardin(app) {
     attente = null; app.memo(); const s = S(); if (o.cols) s.planches.push(o); else (s.objets ||= []).push(o);
     majSerres(); app.rendre(); choisir(o.type === "serre" ? o : null); app.info(`Ajouté : ${(o.nom || T(o).nom)} ✔`);
   }
-  function essayer(o) { attente = o; app.majAnnuler(); choisir(o); avis(); const c = vue ? cadreE(o) : cadre(o), v = visible(); if (vue && c.y2 - c.y1 > LH - v.haut - v.bas) toutVoir(true); } // trop grand pour la vue : on recule
+  function essayer(o) { attente = o; app.majAnnuler(); choisir(o); const c = vue ? cadreE(o) : cadre(o), v = visible(); if (vue && c.y2 - c.y1 > LH - v.haut - v.bas) toutVoir(true); } // trop grand pour la vue : on recule
   let auto = ""; // place choisie par l'appli, tant qu'on n'a pas déplacé l'élément
   /* Plan agrandi : le nouvel élément arrive là où l'on regarde, à la place libre la plus proche du milieu de l'écran, et la vue ne bouge pas.
      Terrain entier à l'écran : la place la plus logique (placeLogique). */
   const agrandi = () => !!vue && vue.k > zoomTout() * 1.2;
   function placerIci(o) {
-    const v0 = visible(), [cx, cy] = monde((v0.gauche + LW) / 2, (v0.haut + LH - v0.bas) / 2); attente = o; choisi = o.id; o.x = o.y = 0; o.rot = 0; rendrePanneau(); // le panneau de l'aperçu, pour savoir ce qui reste visible
+    const v0 = visible(), [cx, cy] = monde((v0.gauche + LW) / 2, (v0.haut + LH - v0.bas) / 2); attente = o; choisi = o.id; o.x = o.y = 0; o.rot = 0; ecrirePanneau(); // le panneau de l'aperçu, pour savoir ce qui reste visible
     const v = visible(), W = LW - v.gauche, H = LH - v.haut - v.bas, voisine = o.cols && !o.rond && S().planches.filter((p) => !p.rond && Number.isFinite(p.x)).sort((a, b) => Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy))[0]; if (voisine) o.rot = (voisine.rot || 0) % 180;
     o.x = cx; o.y = cy; if (PORTES.has(o.type)) { neufs.add(o.id); if (!enfiler(o, Math.min(W, H) / 2 / vue.k)) dansTerrain(o); neufs.delete(o.id); return; }
     if (auSol(o)) return dansTerrain(o); // sous ce qui est déjà là
@@ -1328,6 +1334,7 @@ function creerJardin(app) {
     const a = b.dataset.act;
     if (a === "fermer") choisir(null);
     if (a === "poser") poser();
+    if (a === "ignorer") { if (o !== attente) app.memo(); for (const [x, y] of etroits(o)) (x.tu ||= []).push("p:" + y.nom); app.rendre(); rendrePanneau(); return dessinerBientot(); }
     if (a === "planter") app.planter(o);
     if (a === "supprimer") supprimer(o);
     if (/^tourne-?\d+$/.test(a)) return tournerDe(o, (o.rot || 0) + +a.slice(6));
@@ -1400,10 +1407,6 @@ function creerJardin(app) {
   });
   $("#terFermer").onclick = () => $("#terrainDlg").close();
 
-  function avis() {
-    const P = passages(); $("#avisJardin").hidden = !P.length || !choisi; // pendant qu'on place un élément ; sinon, c'est dans « À vérifier »
-    if (P.length) $("#avisJardin").textContent = P.length === 1 ? `Passage de ${mt(P[0][2])} entre ${P[0][0].nom} et ${P[0][1].nom} : trop étroit pour circuler` : `${P.length} passages de moins de ${PASSAGE_MIN} cm : trop étroits pour circuler`;
-  }
   function rendre() {
     const t = S().terrain; $("#terrainVide").hidden = !!t;
     if (!t) { choisi = attente = null; vue = null; return; }
@@ -1411,7 +1414,7 @@ function creerJardin(app) {
     preparer();
     if (document.body.dataset.vue !== "plan" || document.body.dataset.plan !== "jardin") return;
     rendrePanneau();
-    avis();
+   
     // La carte occupe tout ce qui reste de l'écran. Clavier ouvert : on n'y touche pas.
     if (!panneau.contains(document.activeElement) || !document.activeElement.matches("input")) boite.style.height = Math.max(innerHeight < 500 ? 170 : 330, innerHeight - boite.getBoundingClientRect().top - scrollY - (innerWidth > 820 && innerHeight > 500 ? 24 : 0)) + "px";
     const l = LW, k = grand.matches; mesurer(); if (l !== LW || k !== cote) vue = null; cote = k; // écran tourné : on recadre
