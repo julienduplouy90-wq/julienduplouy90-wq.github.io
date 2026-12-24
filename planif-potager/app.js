@@ -65,7 +65,7 @@ function nettoyer(s) {
     ...(s.an > 2000 && s.an < 2200 ? { an: Math.round(s.an) } : {}), ...(/^20\d\d-(0[1-9]|1[0-2])$/.test(s.debut) ? { debut: s.debut } : {}), pid: s.pid > 0 ? Math.round(s.pid) : Date.now(), ...(s.titre ? { titre: String(s.titre).slice(0, 30) } : {}), grille: 25, terrain: J.terrain, objets: J.objets, ...(typeof s.nord === "number" && Number.isFinite(s.nord) ? { nord: ((Math.round(s.nord) % 360) + 360) % 360 } : {}), ...(Number.isFinite(+s.sens) && Math.round(s.sens) % 360 ? { sens: Math.round(s.sens) % 360 } : {}),
     ...(nettoyerEau(s.eau) ? { eau: nettoyerEau(s.eau) } : {}), ...(nettoyerLieu(s.lieu) ? { lieu: nettoyerLieu(s.lieu) } : {}), climat: ["string", "number"].includes(typeof s.climat) ? s.climat : "par",
     planches: s.planches.filter((p) => p && typeof p === "object").map((p) => ({
-      id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols * k, 120), rows: ent(p.rows * k, 40), serre: !!p.serre, ...(p.rond ? { rond: true, rows: ent(p.cols * k, 40), cols: ent(p.cols * k, 40) } : {}), ...J.place(p), ...(p.bac && !p.rond ? { bac: true } : {}), ...((p.bac || p.rond) && p.pieds ? { pieds: true } : {}), ...((p.bac || p.rond) && profBac(p.prof) ? { prof: profBac(p.prof) } : {}), ...(p.abri ? { abri: true } : {}), ...(nettoyerProtec(p.protec).length ? { protec: nettoyerProtec(p.protec) } : {}), ...(p.note ? { note: String(p.note).slice(0, 1000) } : {}), ...(Object.hasOwn(EXPOS, p.expo) ? { expo: p.expo } : {}), ...(nettoyerSol(p.sol) ? { sol: nettoyerSol(p.sol) } : {}),
+      id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols * k, 120), rows: ent(p.rows * k, 40), serre: !!p.serre, ...(p.rond ? { rond: true, rows: ent(p.cols * k, 40), cols: ent(p.cols * k, 40) } : {}), ...J.place(p), ...(p.bac && !p.rond ? { bac: true } : {}), ...((p.bac || p.rond) && p.pieds ? { pieds: true } : {}), ...((p.bac || p.rond) && profBac(p.prof) ? { prof: profBac(p.prof) } : {}), ...(p.abri ? { abri: true } : {}), ...(nettoyerProtec(p.protec).length ? { protec: nettoyerProtec(p.protec) } : {}), ...(p.note ? { note: String(p.note).slice(0, 1000) } : {}), ...(Array.isArray(p.tu) && p.tu.length ? { tu: p.tu.slice(-60).map((x) => String(x).slice(0, 200)) } : {}), ...(Object.hasOwn(EXPOS, p.expo) ? { expo: p.expo } : {}), ...(nettoyerSol(p.sol) ? { sol: nettoyerSol(p.sol) } : {}),
       // v1 : une case était un objet { p: culture }
       cases: cases(p.cases), ...(p.sous && typeof p.sous === "object" && Object.keys(cases(p.sous)).length ? { sous: cases(p.sous) } : {}), ...(p.suiv && typeof p.suiv === "object" ? { suiv: cases(p.suiv) } : {}),
       ...(Array.isArray(p.hist) && p.hist.length ? { hist: p.hist.filter((h) => h && h.an > 2000 && h.an < 2200).slice(0, 5).map((h) => ({ an: Math.round(h.an), cases: cases(h.cases) })) } : {}),
@@ -338,13 +338,15 @@ function bilan(planches = S.planches) {
 const base = (id) => CULTURE[id]?.idb;
 const ennemis = (x, y) => { const a = base(x), b = base(y); return a !== b && !!a && !!b && (CULTURE[a].ennemis.includes(b) || CULTURE[b].ennemis.includes(a)); };
 const amis = (x, y) => { const a = base(x), b = base(y); return !!a && !!b && (CULTURE[a].amis.includes(b) || CULTURE[b].amis.includes(a)); };
-function conflits(planches = S.planches) {
+// Les avertissements que l'on a choisi d'ignorer, gardés avec la planche (p.tu) : « c:ail,pois », « e:tomate », « s:… », « p:Planche 2 ».
+const cleC = (a, b) => "c:" + [base(a), base(b)].sort().join(), estTu = (p, cle) => !!p.tu?.includes(cle);
+function conflits(planches = S.planches, tous = false) {
   const cases = new Set(), paires = new Map();
   for (const p of planches) for (const [k, a] of casesValides(p)) {
     const [r, c] = k.split(",").map(Number);
     for (const [dr, dc] of [[0, 1], [1, 0]]) {
       const b = p.cases[(r + dr) + "," + (c + dc)];
-      if (r + dr < p.rows && c + dc < p.cols && ennemis(a, b)) {
+      if (r + dr < p.rows && c + dc < p.cols && ennemis(a, b) && (tous || !estTu(p, cleC(a, b)))) {
         cases.add(p.id + k); cases.add(p.id + (r + dr) + "," + (c + dc));
         paires.set([a, b].sort().join("|"), [a, b]);
       }
@@ -352,7 +354,7 @@ function conflits(planches = S.planches) {
   }
   for (const p of planches) for (const [k, a] of Object.entries(sousDe(p))) {
     const [r, c] = k.split(",").map(Number);
-    for (const v of [k, r + "," + (c + 1), r + "," + (c - 1), r + 1 + "," + c, r - 1 + "," + c]) if (ennemis(a, p.cases[v])) { cases.add(p.id + k); cases.add(p.id + v); paires.set([a, p.cases[v]].sort().join("|"), [a, p.cases[v]]); }
+    for (const v of [k, r + "," + (c + 1), r + "," + (c - 1), r + 1 + "," + c, r - 1 + "," + c]) if (ennemis(a, p.cases[v]) && (tous || !estTu(p, cleC(a, p.cases[v])))) { cases.add(p.id + k); cases.add(p.id + v); paires.set([a, p.cases[v]].sort().join("|"), [a, p.cases[v]]); }
   }
   return { cases, paires: [...paires.values()] };
 }
@@ -366,21 +368,26 @@ const m2 = (n) => n.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
    Pour tout le potager : la carte « À vérifier » de « Au jardin ». */
 function verifsDe(p) {
   const bas = (id) => nomBas(CULTURE[racine(id)]), maj = (t) => t[0].toUpperCase() + t.slice(1), L = [], m = sol.manque(p);
-  if (m) L.push({ p, i: "☀️", t: m, q: "Choisissez une place plus ensoleillée, ou changez l'exposition dans « Sol et soleil »." });
+  if (m) L.push({ p, cle: "s:" + m, i: "☀️", t: m, q: "Choisissez une place plus ensoleillée, ou changez l'exposition dans « Sol et soleil »." });
   const vus = new Set();
-  for (const [a, b] of conflits([p]).paires) { const k = [base(a), base(b)].sort().join(); if (vus.has(k)) continue; vus.add(k); L.push({ p, i: ico(CULTURE[a]), t: `${maj(bas(a))} et ${bas(b)} se gênent.`, q: "Éloignez-les : ils sont marqués d'un point rouge." }); }
-  for (const id of new Set(plants(p).filter((t) => t.etroit).map((t) => racine(t.id)))) L.push({ p, i: ico(CULTURE[id]), t: `${maj(bas(id))} à l'étroit.`, q: `${espace(CULTURE[id])}. Enlevez le plant entouré de pointillés orange, ou agrandissez.` });
+  for (const [a, b] of conflits([p], true).paires) { const k = cleC(a, b); if (vus.has(k)) continue; vus.add(k); L.push({ p, cle: k, i: ico(CULTURE[a]), t: `${maj(bas(a))} et ${bas(b)} se gênent.`, q: "Éloignez-les : ils sont marqués d'un point rouge." }); }
+  for (const id of new Set(plants(p).filter((t) => t.etroit).map((t) => racine(t.id)))) L.push({ p, cle: "e:" + id, i: ico(CULTURE[id]), t: `${maj(bas(id))} à l'étroit.`, q: `${espace(CULTURE[id])}. Enlevez le plant entouré de pointillés orange, ou agrandissez.` });
   return L;
 }
 function rendreVerifs() {
-  const ligne = (x, lieu, voir) => `<li><i>${x.i}</i><div>${lieu ? `<small>${esc(lieu)}</small>` : ""}<b>${x.t}</b><span>${x.q}</span></div>${voir ? `<button type="button" class="btn" data-voir="${x.p ? x.p.id : ""}" aria-label="Voir : ${esc(lieu)}">Voir</button>` : ""}</li>`;
-  const tout = S.planches.flatMap(verifsDe), ici = S.terrain ? tout.filter((x) => x.p.id === ouverte) : tout, seule = S.terrain || S.planches.length < 2, bloc = $("#alerte");
+  const ligne = (x, lieu, voir) => `<li><i>${x.i}</i><div>${lieu ? `<small>${esc(lieu)}</small>` : ""}<b>${x.t}</b><span>${x.q}</span></div><div class="verif-b">${voir ? `<button type="button" class="btn" data-voir="${x.lieu ? "" : x.p.id}" aria-label="Voir : ${esc(lieu)}">Voir</button>` : ""}<button type="button" class="lien" data-tait="${x.p.id}" data-cle="${esc(x.cle)}" aria-label="Ignorer : ${esc(x.t.replace(/<[^>]+>/g, ""))}">Ignorer</button></div></li>`;
+  const vus = S.planches.flatMap(verifsDe), tout = vus.filter((x) => !estTu(x.p, x.cle)), ici = S.terrain ? tout.filter((x) => x.p.id === ouverte) : tout, seule = S.terrain || S.planches.length < 2, bloc = $("#alerte");
   bloc.hidden = !ici.length;
   bloc.innerHTML = ici.length ? `<h3>À vérifier${S.terrain ? ` dans ${esc(ici[0].p.nom)}` : ""}</h3><ul>${ici.map((x) => ligne(x, seule ? "" : x.p.nom)).join("")}</ul>` : "";
-  const P = S.terrain ? jardin.passages() : [], l = S.exemple ? [] : [...tout, ...P.map(([a, b, d]) => ({ i: "↔️", lieu: "Plan du jardin", t: `Passage étroit entre ${esc(a.nom)} et ${esc(b.nom)} : ${Math.round(d)} cm.`, q: "Écartez-les un peu pour pouvoir circuler." }))];
-  $("#verifs").hidden = !l.length;
-  $("#verifs").innerHTML = l.length ? `<h2>À vérifier</h2><ul class="verifs">${l.map((x) => ligne(x, x.lieu || x.p.nom, true)).join("")}</ul>` : "";
+  const P = S.terrain ? jardin.passages(true) : [], couloirs = P.map(([a, b, d]) => ({ p: a, cle: "p:" + b.nom, i: "↔️", lieu: "Plan du jardin", t: `Passage étroit entre ${esc(a.nom)} et ${esc(b.nom)} : ${Math.round(d)} cm.`, q: "Écartez-les un peu pour pouvoir circuler." })), l = S.exemple ? [] : [...tout, ...couloirs.filter((x) => !estTu(x.p, x.cle))], nTus = S.exemple ? 0 : [...vus, ...couloirs].filter((x) => estTu(x.p, x.cle)).length;
+  $("#verifs").hidden = !l.length && !nTus; $("#verifs").classList.toggle("discret", !l.length);
+  $("#verifs").innerHTML = (l.length ? `<h2>À vérifier</h2><ul class="verifs">${l.map((x) => ligne(x, x.lieu || x.p.nom, true)).join("")}</ul>` : "") + (nTus ? `<p class="tus">${nTus > 1 ? `${nTus} avertissements ignorés` : "1 avertissement ignoré"} <button type="button" class="lien" data-revoir="1">${nTus > 1 ? "Les revoir" : "Le revoir"}</button></p>` : "");
 }
+for (const z of ["#verifs", "#alerte"]) $(z).addEventListener("click", (e) => {
+  if (e.target.closest("[data-revoir]")) { memo(); for (const p of S.planches) delete p.tu; return rendre(); }
+  const b = e.target.closest("[data-tait]"), p = b && S.planches.find((x) => x.id === b.dataset.tait); if (!p) return;
+  memo(); p.tu = [...(p.tu || []), b.dataset.cle]; rendre(); info("Avertissement ignoré");
+});
 $("#verifs").addEventListener("click", (e) => {
   const b = e.target.closest("[data-voir]"); if (!b) return;
   const p = S.planches.find((x) => x.id === b.dataset.voir); $('.onglet[data-v="plan"]').click();
@@ -520,7 +527,7 @@ function dessin(p, K) {
     let cls = "plante" + (emprise(cu) > 6 ? " grande" : "");
     if (cs.some((k) => K.cases.has(p.id + k))) cls += " mal";
     if (cu.treillis) cls += " treillis";
-    if (t.etroit) cls += " etroit";
+    if (t.etroit && !estTu(p, "e:" + racine(t.id))) cls += " etroit";
     if (essais[p.id] && cs.some((k) => essais[p.id].base[k] !== t.id)) cls += " attente";
     if (pris.has(p.id + "|" + t.r + "," + t.c)) cls += " pris";
     if (CULTURE[choix] && t.id !== choix) cls += amis(choix, t.id) ? " ami" : ennemis(choix, t.id) ? " ennemi" : "";
