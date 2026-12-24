@@ -1479,7 +1479,29 @@ function creerJardin(app) {
     o.x = Math.max(0, Math.min(t.l, x)); o.y = Math.max(0, Math.min(t.w, y));
     aimanter(o); guides = [];
   }
+  // − et + de l'angle : rester appuyé tourne en continu, de plus en plus vite ; un seul « Annuler » pour tout le geste.
+  let appui = null;
+  function finAppui() {
+    if (!appui) return; const { o, minuteur, tourne } = appui; clearTimeout(minuteur); appui = null; if (!tourne) return;
+    finiAppui = performance.now(); panneau.dataset.cle = ""; fini(o); // le clic qui suit le relâchement ne compte pas
+  }
+  let finiAppui = -1e9;
+  panneau.addEventListener("pointerdown", (e) => {
+    const b = e.target.closest('[data-act="tourne1"], [data-act="tourne-1"]'), o = b && choisi && trouver(choisi); if (!o || e.button > 0) return; finAppui();
+    const sens = b.dataset.act === "tourne1" ? 1 : -1, A = appui = { o, tourne: false };
+    const pas = () => {
+      if (appui !== A) return; if (trouver(o.id) !== o || choisi !== o.id) { appui = null; return; }
+      if (!A.tourne) { A.tourne = true; A.t = A.vu = performance.now(); A.reste = 1; changer(o); prendre(o); }
+      const t = performance.now(), v = Math.min(120, 25 + (t - A.t) * 0.03); A.reste += ((t - A.vu) / 1000) * v; A.vu = t; const n = Math.floor(A.reste); A.reste -= n; // degrés par seconde
+      if (n) { o.rot = angleNet((o.rot || 0) + sens * n); emporter(o); const z = panneau.querySelector("[data-champ=rot]"); if (z) z.value = String(o.rot).replace(".", ","); dessinerBientot(); }
+      A.minuteur = setTimeout(pas, 30);
+    };
+    A.minuteur = setTimeout(pas, 350);
+  });
+  for (const x of ["pointerup", "pointercancel", "blur"]) window.addEventListener(x, finAppui);
+  panneau.addEventListener("contextmenu", (e) => { if (e.target.closest('[data-act^="tourne"]')) e.preventDefault(); });
   panneau.addEventListener("click", (e) => {
+    if (performance.now() - finiAppui < 80) return;
     const b = e.target.closest("button"); if (!b) return;
     const s = S();
     if (coinsP.actif()) return coinsP.clic(b);
