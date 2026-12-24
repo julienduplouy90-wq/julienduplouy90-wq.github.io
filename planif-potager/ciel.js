@@ -32,7 +32,7 @@ function reunirContours(L, cadre) {
 // De combien de degrés tourner le plan pour que le plus long côté soit bien droit (45° au plus : le nord reste plutôt en haut).
 function angleDroit(P) { const [a, b] = cotesForme(P).reduce((m, q) => (Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]) > Math.hypot(m[1][0] - m[0][0], m[1][1] - m[0][1]) ? q : m)), d = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI; return Math.round(((((-d + 45) % 90) + 90) % 90) - 45); }
 
-const COTE_MAX = 98; // m : le plan va jusqu'à 100 m ; d'un terrain plus grand, on garde un carré de ce côté
+const COTE_MAX = 198; // m : le plan va jusqu'à 200 m ; d'un terrain plus grand, on garde un carré de ce côté
 
 function creerCiel({ $, esc, m2, ouvrirDlg, poserVue, aMaison }) {
   const toile = $("#cielToile"), g = toile.getContext("2d"); let O = null, V = null, img = null, parcelles = new Map(), batis = new Map(), pris = new Set(), trouve = [], tempo = 0, tour = 0, tourV = 0, demande = 0, occupe = false, refus = "", attend = null, garde = null; // refus : à laisser affiché ; attend : touché avant l'arrivée des contours ; garde : ce qui ira sur le plan
@@ -68,10 +68,10 @@ function creerCiel({ $, esc, m2, ouvrirDlg, poserVue, aMaison }) {
   }
   const plusTard = () => { clearTimeout(demande); demande = setTimeout(() => { if (garde?.grand) { suivi(); dessiner(); } charger(); }, 200); };
   const contour = () => { const L = [...pris].flatMap((id) => parcelles.get(id)?.P || []); return !L.length ? null : L.length === 1 ? { P: L[0], seul: true } : reunirContours(L); };
-  /* Ce qui ira sur le plan. Au-delà de 100 m, seulement le carré au milieu de la photo : on glisse la photo pour le placer. */
+  /* Ce qui ira sur le plan. Au-delà de 200 m, seulement le carré au milieu de la photo : on glisse la photo pour le placer. */
   const tourne = ([x, y], [cx, cy], a) => { const c = Math.cos(a), s = Math.sin(a); return [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]; };
   function aGarder() {
-    const c = contour(); if (!c) return null; const rot = angleDroit(contourSimple(c.P, 14) || c.P), a = (rot * Math.PI) / 180, m = [V.x, V.y], T = c.P.map((q) => tourne(q, m, a)), K = cadreForme(T); if (K.l <= 100 && K.w <= 100) return { ...c, rot };
+    const c = contour(); if (!c) return null; const rot = angleDroit(contourSimple(c.P, 14) || c.P), a = (rot * Math.PI) / 180, m = [V.x, V.y], T = c.P.map((q) => tourne(q, m, a)), K = cadreForme(T); if (K.l <= PLAN_MAX / 100 && K.w <= PLAN_MAX / 100) return { ...c, rot };
     const d = COTE_MAX / 2, R = reunirContours([...pris].flatMap((id) => parcelles.get(id).P.map((P) => P.map((q) => tourne(q, m, a)))), { x: V.x - d, y: V.y - d, l: COTE_MAX, w: COTE_MAX });
     return { P: R && R.P.length > 2 ? R.P.map((q) => tourne(q, m, -a)) : null, seul: true, rot, grand: true };
   }
@@ -95,7 +95,7 @@ function creerCiel({ $, esc, m2, ouvrirDlg, poserVue, aMaison }) {
     refus = ""; if (!parcelles.size) { attend = [x, y]; return dire("Un instant, les contours arrivent…"); }
     const f = [...parcelles.values()].find((q) => q.P.some((P) => dansForme(P, x, y, 0))), avant = garde?.grand; if (!f) return dire("Pas de terrain à cet endroit : touchez l'intérieur d'un contour blanc.");
     if (!pris.delete(f.id)) pris.add(f.id); suivi();
-    if (garde?.grand && !avant) { V = { x, y, k: Math.max(V.k, (COTE_MAX * 1.45) / Math.min(...taille())) }; suivi(); plusTard(); } // on prend du recul, le carré là où l'on a touché
+    if (garde?.grand && !avant) { V = { x, y, k: Math.max(V.k, Math.min((COTE_MAX * 1.45) / Math.min(...taille()), 470 / Math.max(...taille()))) }; suivi(); plusTard(); } // on prend du recul, le carré là où l'on a touché
     dessiner();
   }
   function zoomer(f, px, py) { const [l, h] = taille(), k = Math.max(0.03, Math.min(1.5, V.k * f)), a = (px ?? l / 2) - l / 2, b = (py ?? h / 2) - h / 2; V.x += a * (V.k - k); V.y += b * (V.k - k); V.k = k; refus = ""; dessiner(); plusTard(); }
@@ -114,7 +114,7 @@ function creerCiel({ $, esc, m2, ouvrirDlg, poserVue, aMaison }) {
   async function utiliser(P0, rot0) {
     const fini = (t) => { occupe = false; suivi(); if (t) refuser(t); }, P = contourSimple(P0, 14); if (!P) return refuser("Ce contour est trop compliqué : tracez votre terrain vous-même."); if (occupe) return;
     const rot = rot0 ?? angleDroit(P), a = (rot * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), F = cadreForme(P), mx = F.x + F.l / 2, my = F.y + F.w / 2, plan = ([x, y]) => [((x - mx) * c - (y - my) * s) * 100, ((x - mx) * s + (y - my) * c) * 100], T = P.map(plan), K = cadreForme(T);
-    if (K.l > 1e4 || K.w > 1e4) return refuser("Ce terrain dépasse 100 m. Approchez-vous de la partie à cultiver, puis touchez « Tracer moi-même »."); if (K.l < 200 || K.w < 200) return refuser("Ce morceau est trop petit. Touchez votre terrain.");
+    if (K.l > PLAN_MAX || K.w > PLAN_MAX) return refuser("Ce terrain dépasse 200 m. Approchez-vous de la partie à cultiver, puis touchez « Tracer moi-même »."); if (K.l < 200 || K.w < 200) return refuser("Ce morceau est trop petit. Touchez votre terrain.");
     occupe = true; $("#cielOk").disabled = true; dire("Je prépare votre terrain…"); const marge = Math.max(6, Math.max(F.l, F.w) * 0.12), L = F.l + 2 * marge, H = F.w + 2 * marge, e = Math.min(12, 1600 / Math.max(L, H)), moi = ++tour; let i;
     try { i = await photo(mx - L / 2, my - H / 2, mx + L / 2, my + H / 2, Math.round(L * e), Math.round(H * e)); } catch { return fini("La photo n'arrive pas. Vérifiez votre connexion et recommencez."); } if (moi !== tour || !$("#cielDlg").open) return fini();
     const B = [...batis.values()].flatMap((b) => b.P.map((Q) => ({ leger: b.leger, Q, S: aireForme(Q), m: milieuForme(Q.map((q) => [q[0] - cadreForme(Q).x, q[1] - cadreForme(Q).y]), cadreForme(Q).l, cadreForme(Q).w), C: cadreForme(Q) }))).filter((b) => b.S >= 3 && dansForme(P, b.C.x + b.m[0], b.C.y + b.m[1], 0)).sort((x, y) => x.leger - y.leger || y.S - x.S).slice(0, 12), bats = B.flatMap((b, n) => { const Q = contourSimple(b.Q, 14, 0.2); return Q ? [{ type: !n && !b.leger && b.S > 25 ? "maison" : "cabanon", P: Q.map(plan) }] : []; });
