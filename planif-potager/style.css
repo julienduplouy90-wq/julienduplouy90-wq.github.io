@@ -957,8 +957,6 @@ body:not([data-vue]) > * { visibility: hidden; } /* rien ne se montre avant le b
 .ter-formes button { border: 2px solid var(--ligne); background: var(--blanc); border-radius: 12px; padding: 7px 4px; font: 500 13px/1.2 "Outfit", system-ui, sans-serif; color: var(--encre); display: grid; justify-items: center; align-content: start; gap: 4px; min-height: 64px; }
 .ter-formes svg { width: 40px; height: 30px; } .ter-formes polygon { fill: var(--herbe); stroke: var(--vert); stroke-width: 1.6; stroke-linejoin: round; } .ter-formes button[aria-pressed="true"] { border-color: var(--vert); background: #f0f6ec; }
 #terPhoto { width: 100%; }
-#planPhoto { position: absolute; right: 8px; top: 148px; z-index: 2; display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,.95); box-shadow: 0 2px 8px rgba(20,40,15,.2); } #planPhoto[hidden] { display: none; }
-#planPhoto button { border: 0; background: none; min-height: 38px; padding: 0 9px; font-size: 13px; font-weight: 600; color: var(--vert); white-space: nowrap; } #planPhoto button[aria-pressed="true"] { background: var(--vert); color: #fff; }
 .ligne-cote { display: flex; align-items: center; gap: 8px; margin: 8px 0; } .ligne-cote label { display: flex; align-items: center; gap: 8px; font-size: 14.5px; } .ligne-cote input { width: 92px; min-height: 42px; border: 1px solid var(--ligne); border-radius: 10px; background: var(--fond); font: 600 17px "Outfit", system-ui, sans-serif; text-align: center; color: var(--encre); } .ligne-cote em { font-style: normal; color: var(--gris); }
 .panneau .aire { font-weight: 600; color: var(--vert); white-space: nowrap; }
 /* Pendant qu'on place les coins : seulement le zoom, et toute la place */
@@ -968,7 +966,6 @@ body:not([data-vue]) > * { visibility: hidden; } /* rien ne se montre avant le b
 .serre-dedans { margin: 6px 0; } .serre-dedans .tete { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; } .serre-dedans .tete > b { flex: 1 0 auto; white-space: nowrap; } @media (max-width: 340px) { .serre-dedans .tete:has(.btn + .btn) > b { flex-basis: 100%; } .serre-dedans .tete:has(.btn + .btn) .btn { flex: 1 1 0; } } .serre-dedans .tete > span { color: var(--gris); font-size: 14px; } .serre-dedans .tete .btn { flex: 0 1 auto; white-space: nowrap; min-height: 40px; padding: 4px 14px; }
 .serre-dedans ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; max-height: 118px; overflow-y: auto; } .serre-dedans li button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 48px; padding: 4px 10px; border: 1px solid var(--ligne); border-radius: 12px; background: var(--fond); font: 500 14.5px/1.2 "Outfit", system-ui, sans-serif; color: var(--encre); text-align: left; } .serre-dedans li b { color: var(--vert); font-weight: 600; } .serre-dedans small { display: block; color: var(--gris); font-size: 12.5px; }
 @media (max-width: 820px) and (orientation: portrait) { .mesures:has([data-act="coins"]) { align-items: flex-end; } .mesures:has(.age) { align-items: center; } .mesures:has(.age) label { flex-direction: row; align-items: center; font-size: 13px; } .mesures:has([data-act="coins"]) label { flex-direction: column; align-items: stretch; gap: 1px; font-size: 11.5px; line-height: 1.15; } .mesures:has([data-act="coins"]) em { display: none; } }
-@media (max-height: 500px) and (orientation: landscape) { #planPhoto { top: 136px; flex-direction: row; } #planPhoto button { min-height: 34px; font-size: 12.5px; } }
 
 /* Trouver son terrain vu du ciel */
 #cielDlg { width: min(720px, calc(100% - 24px)); } #cielForm { gap: 12px; } #cielAide { min-height: 1.4em; font-weight: 500; }
@@ -995,7 +992,7 @@ body:not([data-vue]) > * { visibility: hidden; } /* rien ne se montre avant le b
 @media (min-width: 821px), (max-height: 500px) and (orientation: landscape) { .angle, .ordre { flex-wrap: wrap; } .angle > span { display: none; } .angle [data-act="tourne15"], .angle [data-act="tourne90"] { flex: 1 0 40%; } .ordre button { flex: 1 0 40%; padding: 0 4px; } }
 @media (max-height: 500px) and (orientation: landscape) { .angle button, .ordre button { min-height: 36px; min-width: 34px; font-size: 13px; } .angle input { min-height: 34px; } }
 /* Téléphone debout : le choix de la vue est en ligne en haut, le panneau du bas ne le touche jamais */
-@media (max-width: 820px) and (orientation: portrait) { #planPhoto { left: 8px; right: auto; top: 98px; flex-direction: row; } #planPhoto button { min-height: 36px; } .retours, #planDire { z-index: 3; } }
+@media (max-width: 820px) and (orientation: portrait) { .retours, #planDire { z-index: 3; } }
 .serre-dedans .tete .btn { justify-content: center; text-align: center; } @media (max-height: 500px) and (orientation: landscape) { .ordre button { padding: 4px; font-size: 12px; } }
 /* Plein écran : le plan partout, une barre en bas */
 #epFin { display: none; }
@@ -1029,3 +1026,9 @@ body.epure .panneau:not(.leger) .fermer[data-act="fermer"]:not(:only-child) { di
 @media (max-height: 500px) and (orientation: landscape) { body.epure .panneau.en-saison { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; align-items: center; } body.epure .en-saison #saisonDit { grid-column: 1 / -1; min-height: 34px; columns: 2; } }
 @media (max-height: 500px) and (orientation: landscape) { body:not(.epure) #saisonKg span { display: none; } }
 @media (max-width: 300px) { .panneau:not(.ouvert) .mot { gap: 4px; } .panneau:not(.ouvert) .mot.mot button.tout-voir { padding: 0 3px; font-size: 11.5px; } }
+/* Un seul bouton pour la vue, à côté d'« Annuler » */
+.retours { flex-wrap: wrap; max-width: calc(100% - 104px); pointer-events: none; } .retours .outil { pointer-events: auto; } .retours #planPhoto { min-width: 78px; }
+.saison-temps { display: flex; align-items: center; gap: 10px; } .saison-temps #saisonT { flex: 1; min-width: 0; } #saisonVite { flex: none; width: 46px; min-height: 38px; padding: 0; justify-content: center; font-weight: 600; }
+#saisonMois { min-width: max-content; } @media (max-width: 360px) { body #saisonKg span { display: none; } }
+@media (min-width: 821px) { body:not(.epure) #saisonKg span { display: none; } }
+@media (max-height: 500px) and (orientation: landscape) { body:not(.epure) .saison-tete { flex-wrap: wrap; row-gap: 0; } body:not(.epure) .saison-tete .fermer { margin-left: auto; } body:not(.epure) #saisonKg { order: 1; flex: 1 0 100%; } body:not(.epure) #saisonKg span { display: inline; } body:not(.epure) #saisonT { margin: 2px 0; } }

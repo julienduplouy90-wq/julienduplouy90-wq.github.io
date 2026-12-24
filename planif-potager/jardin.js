@@ -638,23 +638,23 @@ function creerJardin(app) {
     rendrePanneau(); if (av) { toutVoir(true); saison.vue1 = { ...vue }; } requestAnimationFrame(avancer); // le panneau est plus haut : on recule pour garder tout le jardin en vue
   }
   function finirSaison() { if (!saison) return; const { av, vue1 } = saison; saison = null; if (av && vue && vue1 && vue.k === vue1.k && vue.x === vue1.x && vue.y === vue1.y) vue = av; panneau.dataset.cle = ""; rendrePanneau(); dessinerBientot(); }
-  let instant = 0;
+  let instant = 0, vitesse = 1; // 1, 2 ou 4 fois
   function avancer(h) {
     if (!saison?.joue) { instant = 0; return; }
     if (!boite.offsetParent && getComputedStyle(boite).position !== "fixed" || document.hidden) { saison.joue = false; instant = 0; return majSaison(); }
-    if (instant) saison.t += Math.min(100, h - instant) / 1700; instant = h;
+    if (instant) saison.t += (Math.min(100, h - instant) / 1700) * vitesse; instant = h;
     if (saison.t >= 11.99) { saison.t = 11.99; saison.joue = false; instant = 0; }
     majSaison(); dessinerBientot(); if (saison.joue) requestAnimationFrame(avancer);
   }
   const NOMS_MOIS = "Janvier Février Mars Avril Mai Juin Juillet Août Septembre Octobre Novembre Décembre".split(" ");
   function majSaison() {
-    const q = (s) => panneau.querySelector(s); if (!saison || !q("#saisonT")) return; const { t, kg, G } = saison, m = Math.floor(t), dit = (l) => l.slice(0, 3).join(", ") + (l.length > 3 ? ` et ${l.length - 3} autre${l.length > 4 ? "s" : ""}` : "");
+    const q = (s) => panneau.querySelector(s); if (!saison || !q("#saisonT")) return; const { t, kg, G } = saison, m = Math.floor(t), N = panneau.clientWidth < 340 ? 2 : 3, dit = (l) => l.slice(0, N).join(", ") + (l.length > N ? ` et ${l.length - N} autre${l.length > N + 1 ? "s" : ""}` : "");
     q("#saisonT").value = t; q("#saisonT").setAttribute("aria-valuetext", NOMS_MOIS[m]);
     const n = kg.reduce((a, x, i) => a + (i < m ? x : i === m ? x * (t - m) : 0), 0); q("#saisonKg").innerHTML = n >= 0.5 ? `${Math.round(n).toLocaleString("fr-FR")} kg<span> récolté${n >= 1.5 ? "s" : ""}</span>` : "";
     if (saison.vu !== saison.joue) { saison.vu = saison.joue; q("#saisonJoue").textContent = saison.joue ? "❚❚" : "▶"; q("#saisonJoue").setAttribute("aria-label", saison.joue ? "Pause" : "Lire"); }
     if (saison.mois !== m) { saison.mois = m; q("#saisonMois").textContent = NOMS_MOIS[m]; const g = G[m], L = [[g.semer, "Semer"], [g.planter, "Planter"], [g.recolter, "Récolter"]].filter(([l]) => l.length); q("#saisonDit").innerHTML = L.length ? L.map(([l, n]) => `<span><b>${n}</b> ${esc(dit(l.map((x) => x.replace(/ \(.*\)$/, ""))))}</span>`).join("") : "<span>Rien à faire ce mois-ci.</span>"; }
   }
-  const panneauSaison = () => `<div class="ligne-nom saison-tete"><button type="button" class="btn plein" id="saisonJoue" data-ep="jouer"></button><b id="saisonMois"></b><span id="saisonKg"></span><button type="button" class="fermer" data-ep="finsaison" aria-label="Fermer">✕</button></div><input type="range" id="saisonT" min="0" max="11.99" step="0.01" aria-label="Moment de l'année"><div id="saisonDit"></div>`;
+  const panneauSaison = () => `<div class="ligne-nom saison-tete"><button type="button" class="btn plein" id="saisonJoue" data-ep="jouer"></button><b id="saisonMois"></b><span id="saisonKg"></span><button type="button" class="fermer" data-ep="finsaison" aria-label="Fermer">✕</button></div><div class="saison-temps"><input type="range" id="saisonT" min="0" max="11.99" step="0.01" aria-label="Moment de l'année"><button type="button" class="btn" id="saisonVite" data-ep="vite" aria-label="Vitesse : ${vitesse} fois">×${vitesse}</button></div><div id="saisonDit"></div>`;
   panneau.addEventListener("input", (e) => { if (e.target.id !== "saisonT" || !saison) return; saison.joue = false; saison.t = +e.target.value; majSaison(); dessinerBientot(); });
   // Petits fruits et vigne : touffes de feuilles et fruits, gardées en image.
   function rhubarbe(g, l, w, E, r) {
@@ -1271,11 +1271,12 @@ function creerJardin(app) {
     if (q === "ouvrir") return pleinEcran(true);
     if (q === "saison") return lancerSaison();
     if (q === "finsaison") return finirSaison();
+    if (q === "vite") { vitesse = vitesse === 4 ? 1 : vitesse * 2; const b = $("#saisonVite"); b.textContent = "×" + vitesse; b.setAttribute("aria-label", `Vitesse : ${vitesse} fois`); return; }
     if (q === "jouer") { if (!saison) return; saison.joue = !saison.joue; if (saison.joue && saison.t > 11.85) saison.t = saison.de; instant = 0; majSaison(); if (saison.joue) requestAnimationFrame(avancer); return; }
     if (q === "ajout") epAjout = !epAjout;
     if (q === "dire") return $("#planDire").click();
     if (q === "tout") return toutVoir(true);
-    if (q === "vue") { const V = Object.keys(NOMS_VUES); coinsP.voir(V[(V.indexOf(coinsP.vues()) + 1) % 3]); boutonPhoto(); }
+    if (q === "vue") { coinsP.voir(vueSuivante()); boutonPhoto(); }
     if (q === "regle") epRegle = epRegle === choisi ? null : choisi;
     panneau.dataset.cle = ""; rendrePanneau(); dessinerBientot();
   }
@@ -1451,8 +1452,9 @@ function creerJardin(app) {
 
   /* ---------- Coins libres et photo vue du ciel ---------- */
   const coinsP = creerCoins({ $, app: { ...app, fini, versJardin: () => app.versJardin(), deplacerTout(dx, dy) { for (const o of tous()) if (Number.isFinite(o.x)) { o.x += dx; o.y += dy; dansTerrain(o); } majSerres(); } }, S, tous, ecran, versSol, versMonde, versLocal, pastille, mt, m2, esc, coins, k: () => vue?.k || 1, nom: (o) => o.nom || T(o).nom, nouveau: (type) => ({ id: app.uid(), type, rot: 0, l: 100, w: 100, aspect: TYPES_JARDIN[type].aspects[0] }), redessiner: () => { boutonPhoto(); dessinerBientot(); }, panneau: () => rendrePanneau(), recadrer: () => { if (S().terrain && mesurer()) toutVoir(true); } });
-  function boutonPhoto() { const b = $("#planPhoto"); b.hidden = !S().calque || !coinsP.aPhoto() || coinsP.enPhoto(); for (const x of b.children) x.setAttribute("aria-pressed", x.dataset.voir === coinsP.vues()); }
-  $("#planPhoto").onclick = (e) => { const v = e.target.dataset.voir; if (!v) return; if (v === "photo" && choisi && !attente) choisir(null); coinsP.voir(v); boutonPhoto(); };
+  function boutonPhoto() { const b = $("#planPhoto"); b.hidden = !S().calque || !coinsP.aPhoto() || coinsP.enPhoto(); const v = coinsP.vues(); b.dataset.vue = v; b.textContent = NOMS_VUES[v]; b.setAttribute("aria-label", `Vue : ${NOMS_VUES[v]}. Toucher pour changer`); b.title = "Dessin, les deux ou photo"; }
+  const vueSuivante = () => { const V = Object.keys(NOMS_VUES); return V[(V.indexOf(coinsP.vues()) + 1) % 3]; };
+  $("#planPhoto").onclick = () => { const v = vueSuivante(); if (v === "photo" && choisi && !attente) choisir(null); coinsP.voir(v); boutonPhoto(); };
   $("#terPhoto").onclick = () => $("#terFichier").click();
   $("#terFichier").addEventListener("change", (e) => { const f = e.target.files[0]; e.target.value = ""; if (f) { $("#terrainDlg").close(); if (choisi) choisir(null); coinsP.choisirPhoto(f); } });
   const ciel = creerCiel({ $, esc, m2, ouvrirDlg: app.ouvrirDlg, poserVue: (x) => { if (choisi) choisir(null); coinsP.poserVue(x); }, aMaison: () => (S().objets || []).some((o) => o.type === "maison") });
