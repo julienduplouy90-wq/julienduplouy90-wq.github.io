@@ -85,6 +85,10 @@
 - Version 68, angle : rester appuyé sur − ou + tourne l'élément en continu, de plus en plus vite, jusqu'au relâchement ; un seul « Annuler » pour tout le geste.
 - Version 69, terrain vu du ciel : un terrain de plus de 100 m n'est plus refusé, on place un carré de 98 m sur la partie à cultiver ; toucher avant l'arrivée des contours compte ; une explication de refus reste affichée ; le cadastre est redemandé une fois s'il ne répond pas.
 - Version 70, plan jusqu'à 200 m de côté (`PLAN_MAX`, au lieu de 100 m), pour le terrain et les éléments ; dans la vue du ciel, le carré à placer ne sert plus qu'au-delà.
+- Version 71, « Fais-moi mon potager » sur son terrain : planches, serre et composteur restent groupés en un seul bloc (`rangements`, `placerCoin`), près de la maison ou à l'endroit touché sur le petit plan ; l'ancienne pose reste en secours s'il n'y a pas la place.
+- Version 71, proposition : ouverte de près sur le potager, zoom (＋ −, molette, deux doigts), glisser, et retour au terrain entier ; le plan s'ouvre ensuite sur le potager.
+- Version 71, plusieurs éléments à la fois (`lot`) : bouton « Plusieurs », ou Maj + clic ; toucher ou entourer, puis glisser, tourner ou supprimer le groupe ; un seul « Annuler ».
+- Version 71, plein écran : la ligne du nom ne dépasse plus de la fiche.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 

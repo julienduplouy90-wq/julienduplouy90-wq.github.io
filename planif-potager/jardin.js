@@ -1068,8 +1068,8 @@ function creerJardin(app) {
     const k = vue.k * dpr;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#cfdabd"; ctx.fillRect(0, 0, toileW.width, toileW.height);
     const co = k * Math.cos(ang), si = k * Math.sin(ang); ctx.setTransform(co, si, -si, co, (LW / 2) * dpr - vue.x * co + vue.y * si, (LH / 2) * dpr - vue.x * si - vue.y * co);
-    const F = (!papier && coinsP.contour()) || t.pts, calque = !papier && coinsP.montree(), contour = () => { ctx.beginPath(); if (F) { F.forEach((p) => ctx.lineTo(...p)); ctx.closePath(); } else ctx.rect(0, 0, t.l, t.w); };
-    ctx.save(); contour(); ctx.fillStyle = M.herbe(); if (!calque) ctx.fill(); ctx.restore(); if (calque) coinsP.dessinerPhoto(ctx);
+    const F = (!papier && coinsP.contour()) || t.pts, calque = papier ? photoV : coinsP.montree(), contour = () => { ctx.beginPath(); if (F) { F.forEach((p) => ctx.lineTo(...p)); ctx.closePath(); } else ctx.rect(0, 0, t.l, t.w); };
+    ctx.save(); contour(); ctx.fillStyle = M.herbe(); if (!calque) ctx.fill(); ctx.restore(); if (calque) coinsP.dessinerPhoto(ctx, papier);
     if (!papier && photoSeule()) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return echelle(); }
     ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = (t.pts ? 3 : 2) / vue.k; contour(); if (papier || !coinsP.regle()) ctx.stroke(); if (!papier && coinsP.regle()) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); coinsP.dessiner(ctx); return echelleCachee(); }
     const liste = tous(), etapes = liste.flatMap((o) => (type(o) === "serre" ? [[rangBas(o), o, "serre"], [rangHaut(o), o, "vitres"]] : [[rangBas(o), o, type(o)]])).sort((a, b) => a[0] - b[0]);
@@ -1101,15 +1101,17 @@ function creerJardin(app) {
       const yh = Math.min(...P.map((p) => p[1])), [xc, yc] = ecran(sel.x, sel.y); pastille(T(sel).point ? T(sel).nom : `${mesures(sel)} · ${m2(surface(sel))}`, xc, yh - 16 > 60 ? yh - 16 : yc, "#1f4d2b", "#fff");
     }
     if (papier) { petiteBoussole(); return echelle(); }
+    if (lot) dessinerLot();
     dessinerHalo();
     for (const [, , d, a, b] of passages()) { trait(a, b, "#d9472b", 3); if (vue.k > 0.18) { const [x, y] = ecran((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pastille(mt(d), x, y, "#d9472b", "#fff"); } }
     dessinerMetre(); echelle();
   }
-  // Tout le terrain sur une image, pour le dossier à imprimer.
-  function image(lMax, hMax, mois = null) {
-    const t = S().terrain, av = [ctx, LW, LH, dpr, vue, ang, angI, choisi, attente, guides, papierV], l0 = 640, h0 = (l0 * hMax) / lMax, k = Math.min((l0 - 12) / t.l, (h0 - 12) / t.w); let c;
-    try { LW = t.l * k + 12; LH = t.w * k + 12; dpr = lMax / l0; papierV = true; moisVu = mois; [c, ctx] = feuille(LW * dpr, LH * dpr); toileW = c; vue = { k, x: t.l / 2, y: t.w / 2 }; ang = angI = 0; choisi = attente = null; guides = []; composer(t, true); }
-    finally { [ctx, LW, LH, dpr, vue, ang, angI, choisi, attente, guides, papierV] = av; toileW = toile; moisVu = null; }
+  // Tout le terrain sur une image, pour le dossier à imprimer. zone : seulement ce rectangle ; photo : avec la vue du ciel dessous, s'il y en a une.
+  let photoV = false;
+  function image(lMax, hMax, mois = null, { zone, photo } = {}) {
+    const T0 = S().terrain, t = zone || T0, av = [ctx, LW, LH, dpr, vue, ang, angI, choisi, attente, guides, papierV], l0 = 640, h0 = (l0 * hMax) / lMax, k = Math.min((l0 - 12) / t.l, (h0 - 12) / t.w); let c;
+    try { LW = t.l * k + 12; LH = t.w * k + 12; dpr = lMax / l0; papierV = true; moisVu = mois; [c, ctx] = feuille(LW * dpr, LH * dpr); toileW = c; vue = { k, x: (t.x || 0) + t.l / 2, y: (t.y || 0) + t.w / 2 }; ang = angI = 0; choisi = attente = null; guides = []; photoV = !!photo && coinsP.chargee(); composer(T0, true); const r = dpr; c.vers = (px, py) => [((px / c.width) * (t.l * k + 12) - 6) / k + (t.x || 0), ((py / c.height) * (t.w * k + 12) - 6) / k + (t.y || 0)]; c.de = (x, y) => [((x - (t.x || 0)) * k + 6) * r, ((y - (t.y || 0)) * k + 6) * r]; }
+    finally { [ctx, LW, LH, dpr, vue, ang, angI, choisi, attente, guides, papierV] = av; toileW = toile; moisVu = null; photoV = false; }
     return c;
   }
   const photosPretes = (ids) => Promise.all([...new Set(ids)].filter((id) => id).map((id) => { photo(id); const i = images[id]; return i.complete ? 0 : new Promise((r) => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); setTimeout(r, 6000); }); }));
@@ -1180,6 +1182,28 @@ function creerJardin(app) {
       <details class="surfaces"${n || !grand.matches ? "" : " open"}><summary>Surfaces du jardin</summary><dl>${surfaces().map(([k, v]) => `<div><dt>${k}</dt><dd>${m2(v)}</dd></div>`).join("")}</dl></details>`;
   }
 
+  /* ---------- Plusieurs éléments à la fois ---------- */
+  let lot = null; // les éléments choisis ensemble (leurs id), ou rien
+  const duLot = () => (lot ? tous().filter((o) => lot.has(o.id) && Number.isFinite(o.x)) : []);
+  function avecContenu(L) { const A = new Set(L); for (const r of L) if (r.type === "serre") for (const q of tous()) if (q !== r && Number.isFinite(q.x) && contient(r, q.x, q.y) && long(q) * larg(q) < long(r) * larg(r)) A.add(q); return [...A]; } // une serre emmène ce qu'elle abrite
+  function choisirLot(ids) { if (ids) choisir(null); lot = ids ? new Set(ids) : null; if (lot && metre) sortirMetre(false); $("#planLot").setAttribute("aria-pressed", !!lot); panneau.dataset.cle = ""; rendrePanneau(); dessinerBientot(); }
+  const cadreLot = (L) => { const C = L.map(cadre); return { x1: Math.min(...C.map((c) => c.x1)), x2: Math.max(...C.map((c) => c.x2)), y1: Math.min(...C.map((c) => c.y1)), y2: Math.max(...C.map((c) => c.y2)) }; };
+  const dansBornes = (d, a, b, T) => (b - a > T ? d : Math.max(-a, Math.min(T - b, d))); // le groupe garde sa forme : c'est lui, entier, qui s'arrête au bord
+  function glisserLot(g) { const t = S().terrain, [u, v] = versSol(g.fx - g.px, g.fy - g.py), C = g.cadre, dx = Math.round(dansBornes(u + vue.x - g.vx, C.x1, C.x2, t.l) / 5) * 5, dy = Math.round(dansBornes(v + vue.y - g.vy, C.y1, C.y2, t.w) / 5) * 5; for (const [o, x, y] of g.L) { o.x = x + dx; o.y = y + dy; } }
+  function finLot() { majSerres(); app.finMemo(); app.rendre(); }
+  function tournerLot() { const L = avecContenu(duLot()); if (!L.length) return; app.memo(); const C = cadreLot(L), t = S().terrain, a = (C.x1 + C.x2) / 2, b = (C.y1 + C.y2) / 2; for (const o of L) { [o.x, o.y] = [a - (o.y - b), b + (o.x - a)]; if (!T(o).rond) o.rot = angleNet((o.rot || 0) + 90); } const N = cadreLot(L), dx = dansBornes(0, N.x1, N.x2, t.l), dy = dansBornes(0, N.y1, N.y2, t.w); for (const o of L) { o.x += dx; o.y += dy; } finLot(); }
+  async function supprimerLot() {
+    const L = duLot(), n = L.length; if (!n) return; if (!(await app.demander(`Supprimer ${n > 1 ? `ces ${n} éléments` : "cet élément"}${L.some((o) => o.cols && Object.keys(o.cases).length) ? ", avec les légumes" : ""} ?`))) return;
+    const D = new Set(L.map((o) => o.id)); app.memo(); const s = S(); s.planches = s.planches.filter((x) => !D.has(x.id)); s.objets = (s.objets || []).filter((x) => !D.has(x.id)); majSerres(); app.finMemo(); choisirLot(null); app.rendre(); app.info(`${n} élément${n > 1 ? "s" : ""} supprimé${n > 1 ? "s" : ""}. « Annuler » pour revenir en arrière.`);
+  }
+  function panneauLot() { const n = duLot().length; return `<div class="ligne-nom"><strong class="nom">${n ? `${n} élément${n > 1 ? "s" : ""} choisi${n > 1 ? "s" : ""}` : "Choisir plusieurs éléments"}</strong><button type="button" class="fermer" data-lot="fin" aria-label="Fermer">✕</button></div><p class="mot">${n ? "Glissez l'un d'eux : tous suivent." : "Touchez-les un par un, ou entourez-les en glissant sur le plan."}</p><div class="actes lot"><button type="button" class="btn" data-lot="tout">Tout</button><button type="button" class="btn" data-lot="tourne"${n ? "" : " disabled"}>↻ 90°</button><button type="button" class="btn danger" data-lot="oter"${n ? "" : " disabled"}>Supprimer</button></div>`; }
+  function clicLot(a) { if (a === "fin") return choisirLot(null); if (a === "tout") return choisirLot(duLot().length === tous().length ? [] : tous().map((o) => o.id)); if (a === "tourne") return tournerLot(); if (a === "oter") supprimerLot(); }
+  function dessinerLot() {
+    ctx.lineJoin = "round"; for (const o of duLot()) for (const [c, e] of [["rgba(20,40,20,.55)", 5], ["#ffd84d", 2.5]]) { ctx.strokeStyle = c; ctx.lineWidth = e; ctx.beginPath(); if (T(o).rond) ctx.arc(...ecran(o.x, o.y), ((T(o).point ? taillePoint(o) : long(o)) / 2) * vue.k + 2, 0, 7); else { (o.pts ? o.pts.map((p) => versMonde(o, ...p)) : coins(o)).forEach((p) => ctx.lineTo(...ecran(...p))); ctx.closePath(); } ctx.stroke(); }
+    if (geste?.mode === "cadre" && geste.bouge) { const g = geste; ctx.fillStyle = "rgba(255,216,77,.2)"; ctx.fillRect(g.px, g.py, g.fx - g.px, g.fy - g.py); ctx.strokeStyle = "#ffd84d"; ctx.lineWidth = 2; ctx.setLineDash([6, 4]); ctx.strokeRect(g.px, g.py, g.fx - g.px, g.fy - g.py); ctx.setLineDash([]); }
+  }
+  $("#planLot").onclick = () => choisirLot(lot ? null : []);
+
   /* ---------- Gestes ---------- */
   const doigts = new Map(); let geste = null, pince = null;
   const pos = (e) => { const r = toile.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
@@ -1194,7 +1218,7 @@ function creerJardin(app) {
     if (!S().terrain || e.button > 0) return;
     e.preventDefault(); toile.focus({ preventScroll: true }); try { toile.setPointerCapture(e.pointerId); } catch { /* pointeur déjà parti */ }
     if (document.activeElement?.matches?.("input")) document.activeElement.blur();
-    doigts.set(e.pointerId, pos(e));
+    doigts.set(e.pointerId, pos(e)); if ((e.shiftKey || e.ctrlKey || e.metaKey) && !lot && !attente && !metre && !coinsP.actif() && doigts.size === 1) choisirLot(choisi ? [choisi] : []); // Maj + clic : un de plus
     commencer();
   });
   // La cabane des poules se prend à part dès qu'elle est assez grande à l'écran ; sinon le doigt déplace le parc entier.
@@ -1210,6 +1234,7 @@ function creerJardin(app) {
     if (doigts.size !== 1) return;
     if (coinsP.actif()) { const [px, py] = [...doigts.values()][0], h = coinsP.toucher(px, py); geste = { mode: h ? "coin" : "vue", h, px, py, bouge: false, vx: vue.x, vy: vue.y }; dessinerBientot(); return; }
     if (metre) { const [px, py] = [...doigts.values()][0]; let i = -1, m = 24; metre.forEach((p, j) => { const q = ecran(...p), d = Math.hypot(q[0] - px, q[1] - py); if (d < m) { m = d; i = j; } }); geste = { mode: i < 0 ? "vue" : "point", i, avant: metre[i], px, py, bouge: false, vx: vue.x, vy: vue.y }; return; }
+    if (lot) { const [px, py] = [...doigts.values()][0], [x, y] = monde(px, py), sur = duLot().some((o) => contient(o, x, y, 8 / vue.k)), A = sur ? avecContenu(duLot()) : []; geste = { mode: sur ? "lot" : "cadre", px, py, fx: px, fy: py, bouge: false, vx: vue.x, vy: vue.y, L: A.map((o) => [o, o.x, o.y]), cadre: sur && cadreLot(A) }; return; }
     const [px, py] = [...doigts.values()][0], o = choisi && trouver(choisi), h = o && poignee(o), [x, y] = monde(px, py);
     const mode = o && cabaneP === o.id ? (surCabane(o, x, y) ? "cabane" : "vue") : o && !T(o).point && Math.hypot(h[0] - px, h[1] - py) < 20 ? "taille" : o && surCabane(o, x, y) ? "cabane" : o && contient(o, x, y, 14 / vue.k) ? "bouge" : "vue";
     geste = { mode, px, py, bouge: false, vx: vue.x, vy: vue.y, o, x0: o?.x, y0: o?.y, l0: o && long(o), w0: o && larg(o), c0: mode === "cabane" && cabanePoules(o), cab: o?.cabane };
@@ -1236,14 +1261,14 @@ function creerJardin(app) {
     const g = geste; if (!g) return;
     const [px, py] = pos(e), dx = px - g.px, dy = py - g.py;
     g.fx = px; g.fy = py;
-    if (!g.bouge) { if (Math.hypot(dx, dy) < 6) return; g.bouge = true; if (choisi) panneau.classList.add("discret"); if (g.mode !== "vue" && g.mode !== "point" && g.mode !== "coin") { changer(g.o); prendre(g.o); } if (g.mode === "bouge") requestAnimationFrame(() => suivreBord(g)); }
+    if (!g.bouge) { if (Math.hypot(dx, dy) < 6) return; g.bouge = true; if (choisi) panneau.classList.add("discret"); if (g.mode === "lot") app.memo(); if (!["vue", "point", "coin", "lot", "cadre"].includes(g.mode)) { changer(g.o); prendre(g.o); } if (g.mode === "bouge" || g.mode === "lot") requestAnimationFrame(() => suivreBord(g)); }
     if (g.mode === "vue") { const [x, y] = versSol(dx, dy); vue.x = g.vx - x; vue.y = g.vy - y; borner(); }
     if (g.mode === "point") metre[g.i] = coller(px, py); if (g.mode === "coin") g.h.bouger(dx, dy);
-    if (g.mode === "bouge") glisser(g); if (g.mode === "cabane") bougerCabane(g, dx, dy);
+    if (g.mode === "bouge" || g.mode === "lot") glisser(g); if (g.mode === "cabane") bougerCabane(g, dx, dy);
     if (g.mode === "taille") etirer(g, ...versSol(dx, dy), (dx + dy) / vue.k);
     dessinerBientot();
   });
-  const glisser = (g) => { const [dx, dy] = versSol(g.fx - g.px, g.fy - g.py); g.o.x = g.x0 + dx + vue.x - g.vx; g.o.y = g.y0 + dy + vue.y - g.vy; aimanter(g.o); emporter(g.o); };
+  const glisser = (g) => { if (g.mode === "lot") return glisserLot(g); const [dx, dy] = versSol(g.fx - g.px, g.fy - g.py); g.o.x = g.x0 + dx + vue.x - g.vx; g.o.y = g.y0 + dy + vue.y - g.vy; aimanter(g.o); emporter(g.o); };
   // Un élément tenu près du bord fait avancer la carte.
   function suivreBord(g) {
     if (geste !== g) return;
@@ -1267,6 +1292,11 @@ function creerJardin(app) {
       if (!annule && !g.bouge && g.mode === "vue" && metre.length < 60) metre.push(coller(g.px, g.py));
       rendrePanneau(); dessinerBientot(); return;
     }
+    if (g.mode === "lot" || g.mode === "cadre") {
+      if (!g.bouge) { const o = !annule && sous(g.px, g.py); if (o) { if (!lot.delete(o.id)) lot.add(o.id); } }
+      else if (g.mode === "lot") finLot(); else if (!annule) { const [a, b] = [g.px, g.fx].sort((x, y) => x - y), [c, d] = [g.py, g.fy].sort((x, y) => x - y); for (const o of tous()) if (Number.isFinite(o.x)) { const [x, y] = ecran(o.x, o.y); if (x >= a && x <= b && y >= c && y <= d) lot.add(o.id); } }
+      rendrePanneau(); dessinerBientot(); return;
+    }
     if (!g.bouge) { 
       if (annule) return;
       if (attente) { [attente.x, attente.y] = monde(g.px, g.py); aimanter(attente); guides = []; fini(attente); } // toucher ailleurs : l'aperçu y va
@@ -1282,6 +1312,7 @@ function creerJardin(app) {
   function annulerGeste() {
     const g = geste; geste = null; guides = []; panneau.classList.remove("discret");
     if (g?.mode === "coin") { g.h.annuler(); return; }
+    if (g?.mode === "lot" || g?.mode === "cadre") { if (g.bouge && g.mode === "lot") { for (const [o, x, y] of g.L) { o.x = x; o.y = y; } app.finMemo(); } return; }
     if (g?.mode === "point") { if (g.bouge && metre) metre[g.i] = g.avant; return; }
     if (g?.bouge && g.mode !== "vue") { g.o.x = g.x0; g.o.y = g.y0; if (g.mode === "bouge") emporter(g.o); else if (g.mode === "cabane") { if (g.cab) g.o.cabane = g.cab; else delete g.o.cabane; } else donnerTaille(g.o, g.l0, g.w0); if (g.o !== attente) app.finMemo(); }
   }
@@ -1289,6 +1320,12 @@ function creerJardin(app) {
   toile.addEventListener("keydown", (e) => {
     if (coinsP.actif()) { if (e.key === "Escape") { coinsP.fermer(); app.rendre(); } return; }
     if (metre && e.key === "Escape") return sortirMetre(false);
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a" && !attente && tous().length) { e.preventDefault(); return choisirLot(tous().map((x) => x.id)); }
+    if (lot) {
+      const f = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key], L = avecContenu(duLot());
+      if (f && L.length) { e.preventDefault(); app.memo(); const t = S().terrain, C = cadreLot(L), [x, y] = versSol(f[0] * vue.k, f[1] * vue.k), dx = dansBornes(x, C.x1, C.x2, t.l), dy = dansBornes(y, C.y1, C.y2, t.w); for (const q of L) { q.x += dx; q.y += dy; } finLot(); }
+      if (e.key === "Escape") choisirLot(null); if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); supprimerLot(); } return;
+    }
     const o = choisi && trouver(choisi); if (!o) return;
     const d = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
     if (d) { e.preventDefault(); changer(o); prendre(o); const [x, y] = versSol(d[0] * vue.k, d[1] * vue.k); o.x += x; o.y += y; dansTerrain(o); emporter(o); fini(o); }
@@ -1359,13 +1396,14 @@ function creerJardin(app) {
   }
   $("#epFin").onclick = () => pleinEcran(false);
   const NOMS_VUES = { dessin: "Dessin", deux: "Les deux", photo: "Photo" };
-  const barreEpure = () => `<div class="ep-barre"><button type="button" class="btn plein" data-ep="ajout" aria-expanded="${epAjout}">${epAjout ? "Fermer" : "＋ Ajouter"}</button><button type="button" class="btn" data-ep="dire">Dire</button>${S().calque && coinsP.aPhoto() ? `<button type="button" class="btn" data-ep="vue" aria-label="Changer la vue : ${NOMS_VUES[coinsP.vues()]}">${NOMS_VUES[coinsP.vues()]}</button>` : ""}${cultivees().length ? '<button type="button" class="btn" data-ep="saison" aria-label="Voir la saison en mouvement">▶</button>' : ""}<button type="button" class="btn" data-ep="tout" aria-label="Voir tout le jardin">⤢</button></div>`;
+  const barreEpure = () => `<div class="ep-barre"><button type="button" class="btn plein" data-ep="ajout" aria-expanded="${epAjout}">${epAjout ? "Fermer" : "＋ Ajouter"}</button><button type="button" class="btn" data-ep="dire">Dire</button><button type="button" class="btn" data-ep="lot" aria-label="Choisir plusieurs éléments"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M12 4h4M20 8V5.500A1.500 1.500 0 0 0 18.500 4M4 12v4M4 20h4M12 20h2" /><path d="m13 12 7.500 3-3.300 1.200L16 19.500z" fill="currentColor"/></svg></button>${S().calque && coinsP.aPhoto() ? `<button type="button" class="btn" data-ep="vue" aria-label="Changer la vue : ${NOMS_VUES[coinsP.vues()]}">${NOMS_VUES[coinsP.vues()]}</button>` : ""}${cultivees().length ? '<button type="button" class="btn" data-ep="saison" aria-label="Voir la saison en mouvement">▶</button>' : ""}<button type="button" class="btn" data-ep="tout" aria-label="Voir tout le jardin">⤢</button></div>`;
   function clicEpure(q) {
     if (q === "ouvrir") return pleinEcran(true);
     if (q === "saison") return lancerSaison();
     if (q === "finsaison") return finirSaison();
     if (q === "vite") { vitesse = vitesse === 4 ? 1 : vitesse * 2; const b = $("#saisonVite"); b.textContent = "×" + vitesse; b.setAttribute("aria-label", `Vitesse : ${vitesse} fois`); return; }
     if (q === "jouer") { if (!saison) return; saison.joue = !saison.joue; if (saison.joue && saison.t > 11.85) saison.t = saison.de; instant = 0; majSaison(); if (saison.joue) requestAnimationFrame(avancer); return; }
+    if (q === "lot") return choisirLot([]);
     if (q === "ajout") epAjout = !epAjout;
     if (q === "dire") return $("#planDire").click();
     if (q === "tout") return toutVoir(true);
@@ -1374,6 +1412,8 @@ function creerJardin(app) {
     panneau.dataset.cle = ""; rendrePanneau(); dessinerBientot();
   }
   function ecrirePanneau() {
+    if (lot && (choisi || saison || metre || coinsP.actif())) { lot = null; $("#planLot").setAttribute("aria-pressed", false); panneau.dataset.cle = ""; }
+    if (lot) { const c = "lot" + duLot().length; if (panneau.dataset.cle !== c) { panneau.dataset.cle = c; panneau.classList.remove("apercu", "deplie", "leger", "ep-ajout", "en-saison"); panneau.classList.add("ouvert"); panneau.innerHTML = panneauLot(); } return; }
     if (choisi !== epRegle && choisi) epRegle = null; if (saison && (choisi || metre || coinsP.actif())) { saison = null; panneau.dataset.cle = ""; }
     panneau.classList.toggle("en-saison", !!saison);
     if (saison) { if (panneau.dataset.cle !== "saison") { panneau.dataset.cle = "saison"; panneau.classList.remove("apercu", "deplie", "leger", "ep-ajout"); panneau.classList.add("ouvert"); saison.mois = -1; delete saison.vu; panneau.innerHTML = panneauSaison(); majSaison(); } return; }
@@ -1505,6 +1545,7 @@ function creerJardin(app) {
     const b = e.target.closest("button"); if (!b) return;
     const s = S();
     if (coinsP.actif()) return coinsP.clic(b);
+    if (b.dataset.lot) return clicLot(b.dataset.lot);
     if (b.dataset.ep) return clicEpure(b.dataset.ep);
     if (b.dataset.tout) { const o = panneau.classList.toggle("deplie"); b.textContent = o ? "Réduire" : "Tout voir"; b.setAttribute("aria-expanded", o); return; }
     if (b.dataset.ajout) {
@@ -1619,5 +1660,7 @@ function creerJardin(app) {
     boutonPhoto(); dessinerBientot();
   }
   document.fonts?.ready.then(dessinerBientot);
-  return { parLeCiel: ciel.ouvrir, passages, vignette, poserObjet: (o) => placeLogique(o, true), image, photosPretes, placer: placerTout, sensVu, dessinPlanche: dessinDroit, poserPres, regler, dansLaSerre, agencerSerre, contour: () => S().terrain?.pts, tourDuTerrain, tailleDite, choisi: () => choisi || "", nouvelObjet, placerObjet, mettreTerrain, nomType, reperes, nomDe: (o) => o.nom || espece(o) || T(o).nom, ouvrir: (o) => { if (trouver(o.id)) choisir(o); }, rendre, preparer, viser, toutVoir, recadrer() { vue = null; dessinerBientot(); }, demanderTaille: () => { ouvrirTerrain(true); app.ouvrirDlg("#terrainDlg"); }, enAttente: () => !!attente, abandonner: () => { if (!attente) return false; choisir(null); return true; }, essais: { choisir, ecran, tous, passages, vue: () => vue, choisi: () => choisi, dessiner, placer } };
+  function versZone(z) { if (!S().terrain || !mesurer()) return; const v = visible(), c = Math.abs(Math.cos(ang)), s = Math.abs(Math.sin(ang)); vue = { k: Math.min(2, (LW - v.gauche - 16) / (z.l * c + z.w * s), (LH - v.haut - v.bas) / (z.l * s + z.w * c)), x: z.x + z.l / 2, y: z.y + z.w / 2 }; vue.k = Math.max(vue.k, zoomTout()); decaler(-v.gauche / 2, -(v.haut - v.bas) / 2); dessinerBientot(); }
+  const cadreDe = (o) => { const c = cadre(o); return [c.x1, c.y1, c.x2, c.y2]; };
+  return { cadreDe, versZone, attendPhoto: () => !!S().calque && !coinsP.chargee(), parLeCiel: ciel.ouvrir, passages, vignette, poserObjet: (o) => placeLogique(o, true), image, photosPretes, placer: placerTout, sensVu, dessinPlanche: dessinDroit, poserPres, regler, dansLaSerre, agencerSerre, contour: () => S().terrain?.pts, tourDuTerrain, tailleDite, choisi: () => choisi || "", nouvelObjet, placerObjet, mettreTerrain, nomType, reperes, nomDe: (o) => o.nom || espece(o) || T(o).nom, ouvrir: (o) => { if (trouver(o.id)) choisir(o); }, rendre, preparer, viser, toutVoir, recadrer() { vue = null; dessinerBientot(); }, demanderTaille: () => { ouvrirTerrain(true); app.ouvrirDlg("#terrainDlg"); }, enAttente: () => !!attente, abandonner: () => { if (!attente) return false; choisir(null); return true; }, essais: { lot: () => lot && [...lot], choisir, ecran, tous, passages, vue: () => vue, choisi: () => choisi, dessiner, placer } };
 }

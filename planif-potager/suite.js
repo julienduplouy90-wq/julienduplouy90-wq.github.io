@@ -110,17 +110,17 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
       <h3>Quand démarre ce potager ?</h3><select class="debut-sel" id="faireDebut" aria-label="Quand démarre ce potager ?">${optionsDebut(F.debut)}</select><p class="note">Déjà commencé ? Indiquez le mois où vous l'avez démarré.</p>
       <h3>Où ?</h3>${tot ? seg("ou", [["la", `Mes planches (${fmt(tot, tot % 1 ? 1 : 0)} m²)`], ["neuf", "De nouvelles"]], F.ou) : ""}
       ${F.ou === "la" && plantees ? seg("garder", [["true", "Compléter"], ["false", "Tout refaire"]], F.garder) : ""}
-      ${F.ou === "neuf" ? `${S.terrain && !S.exemple ? seg("lieu", [["carre", "Un jardin carré"], ["mien", "Mon terrain"]], F.lieu) : ""}${pas("surf", F.surf, "m² à cultiver", 1, "surface")}
+      ${F.ou === "neuf" ? `${S.terrain && !S.exemple ? seg("lieu", [["carre", "Un jardin carré"], ["mien", "Mon terrain"]], F.lieu) : ""}${auCarre() ? "" : `<canvas id="faireCarte" role="img" aria-label="Votre terrain : touchez l'endroit du potager"></canvas><p class="note" id="faireCarteTxt" role="status"></p>`}${pas("surf", F.surf, "m² à cultiver", 1, "surface")}
       <h3>Quelles planches ou quels bacs ?</h3><p class="note">Vous pouvez en choisir plusieurs.</p><div class="gouts formes">${Object.entries(FORMES).map(([k, f]) => `<button type="button" data-forme="${k}" aria-pressed="${F.formes.has(k)}"><i><svg viewBox="0 0 48 36" width="48" height="36" fill="none" aria-hidden="true">${f[3]}</svg></i><span>${f[0]}</span></button>`).join("")}</div>
       ${Object.keys(FORMES).filter((k) => F.formes.has(k)).map((k) => { const T = F.t[k], u = k === "carre" || k === "rond"; return `${F.formes.size > 1 ? `<p class="titre-forme">${FORMES[k][0]}</p>` : ""}${pas(k + ".l", T.l, k === "rond" ? "m de diamètre" : u ? "m de côté" : "m de long", u ? 0.25 : 0.5, u ? "taille" : "longueur")}${u ? "" : pas(k + ".w", T.w, "m de large", 0.25, "largeur")}`; }).join("")}<p class="note" id="faireSoit">${soit()}</p>
       <h3>Quelle façon de cultiver ?</h3>${seg("tech", Object.entries(TECHNIQUES).map(([k, x]) => [k, x[0]]), F.tech)}<p class="note">${TECHNIQUES[F.tech][1]}</p>
       <h3>Faire grimper les légumes ?</h3>${seg("grimpe", [["false", "Non"], ["true", "Oui, sur un treillis"]], F.grimpe)}<p class="note">Concombre, courge, melon et haricot prennent alors moins de place au sol.</p>
       <h3>Que voulez-vous d'autre au jardin ?</h3><div class="gouts">${Object.entries(AMENAGEMENTS).map(([k, [n, t]]) => `<button type="button" data-amen="${k}" aria-pressed="${amen().has(k)}"><i><img src="${jardin.vignette(t)}" alt=""></i><span>${n}</span></button>`).join("")}</div>` : ""}
-      <h3>Qu'aimez-vous manger ?</h3><p class="note">Touchez pour choisir ou enlever.</p><div class="gouts">${CULTURES.map((c) => `<button type="button" data-gout="${c.id}" aria-pressed="${F.gouts.has(c.id)}"><i>${ico(c)}</i><span>${esc(c.nom.split(" (")[0].split(" / ")[0])}</span></button>`).join("")}</div>`;
+      <h3>Qu'aimez-vous manger ?</h3><p class="note">Touchez pour choisir ou enlever.</p><div class="gouts">${CULTURES.map((c) => `<button type="button" data-gout="${c.id}" aria-pressed="${F.gouts.has(c.id)}"><i>${ico(c)}</i><span>${esc(c.nom.split(" (")[0].split(" / ")[0])}</span></button>`).join("")}</div>`; dessinerCarte();
   }
   $("#faireQ").addEventListener("click", (e) => {
     const b = e.target.closest("button"), d = b?.dataset; if (!d) return;
-    if (d.amen) { const A = amen(); A.has(d.amen) ? A.delete(d.amen) : A.add(d.amen); b.setAttribute("aria-pressed", A.has(d.amen)); $("#faireSoit").textContent = soit(); return; }
+    if (d.amen) { const A = amen(); A.has(d.amen) ? A.delete(d.amen) : A.add(d.amen); b.setAttribute("aria-pressed", A.has(d.amen)); $("#faireSoit").textContent = soit(); dessinerCarte(); return; }
     if (d.gout) { F.gouts.has(d.gout) ? F.gouts.delete(d.gout) : F.gouts.add(d.gout); b.setAttribute("aria-pressed", F.gouts.has(d.gout)); return; } // sans redessiner : la liste ne bouge pas sous le doigt
     if (d.pas) F.n = Math.max(1, Math.min(10, F.n + +d.pas));
     if (d.forme) { if (!F.formes.has(d.forme)) F.formes.add(d.forme); else if (F.formes.size > 1) F.formes.delete(d.forme); }
@@ -130,7 +130,7 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
   });
   // Un nouveau potager démarre ce mois-ci, sauf avis contraire ; sur le mien, sa propre date.
   function debutPropose() { const S = etat(), plein = !S.exemple && S.planches.some((p) => casesValides(p).length); return F.ou === "la" || (plein && F.lieu === "mien") ? S.debut || (plein ? "" : ceMois()) : (!plein && !S.exemple && S.debut) || ceMois(); }
-  $("#faireQ").addEventListener("change", (e) => { if (e.target.id === "faireDebut") { F.debutVoulu = e.target.value; F.debut = F.debutVoulu; return; } const q = e.target.dataset.saisie; if (!q) return; const v = parseFloat(e.target.value.replace(",", ".")); if (v > 0) regler(q, v); e.target.value = nb2(valeur(q)); $("#faireSoit").textContent = soit(); });
+  $("#faireQ").addEventListener("change", (e) => { if (e.target.id === "faireDebut") { F.debutVoulu = e.target.value; F.debut = F.debutVoulu; return; } const q = e.target.dataset.saisie; if (!q) return; const v = parseFloat(e.target.value.replace(",", ".")); if (v > 0) regler(q, v); e.target.value = nb2(valeur(q)); $("#faireSoit").textContent = soit(); dessinerCarte(); });
   $("#faireQ").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.dataset.saisie) { e.preventDefault(); e.target.blur(); } });
   const BORNES = { surf: [1, 100, 1], l: [0.5, 20, 0.25], w: [0.5, 3, 0.25] }, valeur = (q) => { const [k, c] = q.split("."); return c ? F.t[k][c] : F[q]; };
   function regler(q, v) { const [k, c] = q.split("."), [a, b, p] = BORNES[c || q]; v = Math.max(a, Math.min(k === "rond" || k === "carre" ? 3 : b, Math.round(v / p) * p)); if (!c) F[q] = v; else { F.t[k][c] = v; if (k === "rond" || k === "carre") F.t[k].w = v; } }
@@ -186,8 +186,54 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
     const allees = []; for (let k = 1; k < B.c; k++) allees.push({ id: uid(), type: "allee", x: x0 + k * (l + B.g) - B.g / 2, y: y0 + B.h / 2, rot: 90, l: B.h, w: 80, aspect: "gravier" });
     return { terrain: { l: C, w: C }, objets: [...allees, ...(serre ? [serre] : []), ...E.map(nue)] };
   }
-  // Sur le terrain de l'utilisateur : chaque élément à sa place logique, sans rien recouvrir. Renvoie ce qui est posé et ce qui ne tient pas.
+  /* Un coin potager d'un seul tenant : au nord, ce qui est grand (haie, arbres, serre, cabanon…) ; en dessous, les planches en lignes, celles de même forme ensemble.
+     Renvoie plusieurs façons de le ranger, de la mieux proportionnée à la moins bonne : { l, w, L: [[élément, x, y]] }. */
+  function rangements(liste, E, serre) {
+    const m = 50, haie = E.find((o) => o.type === "haie"), blocs = [...(serre ? [serre] : []), ...E.filter((o) => o !== haie)].sort((a, b) => b.w - a.w || b.l - a.l), genre = (p) => [p.rows, !!p.rond, !!p.bac, !!p.pieds].join();
+    const P = [...liste].sort((a, b) => b.rows - a.rows || genre(a).localeCompare(genre(b)) || b.cols - a.cols), min = Math.max(200, ...blocs.map((o) => o.l), ...P.map((p) => p.cols * 25)), out = new Map();
+    for (let C = min; C <= Math.max(min, 4000); C += 50) {
+      const L = []; let y = m + (haie ? 140 : 0), large = 0, x = 0, h = 0, g = null, n = 0, avant = 0, seuls = 0; // seuls : planches seules sur leur ligne, sous une ligne pleine
+      const ligne = (ecart) => { if (h) y += h + ecart; if (n === 1 && avant > 1) seuls++; avant = n; n = x = h = 0; }, mettre = (o, a, b, ecart, saut) => { if (x && x + a > C) ligne(saut); n++; L.push([o, m + x + a / 2, y + b / 2]); large = Math.max(large, x + a); x += a + ecart; h = Math.max(h, b); };
+      for (const o of blocs) mettre(o, o.l, o.w, 100, 100); ligne(100);
+      for (const p of P) { if (g !== null && g !== genre(p)) { ligne(70); avant = 0; } g = genre(p); mettre(p, p.cols * 25, p.rows * 25, 60, 60); } ligne(0);
+      const l = large + 2 * m, w = y + m; if (haie) L.push([Object.assign(haie, { l: 500 }), l / 2, m + haie.w / 2]); if (!out.has(l + "x" + w)) out.set(l + "x" + w, { l, w, L, haie: haie && Math.max(200, large), note: l * w * (1 + Math.abs(Math.log(l / w / 1.4))) * (1 + seuls * 0.12) });
+    }
+    return [...out.values()].sort((a, b) => a.note - b.note).slice(0, 14);
+  }
+  // Où mettre ce coin potager : au plus près de l'endroit touché, sinon des planches déjà cultivées, sinon de la maison (pas du côté de son ombre), sinon au milieu.
+  const centreDe = (c) => [(c[0] + c[2]) / 2, (c[1] + c[3]) / 2];
+  function placerCoin(R, vides) {
+    const S = etat(), t = S.terrain, P = t.pts, nord = Number.isFinite(S.nord) ? S.nord : 0, q = (((Math.round(nord / 90) % 4) + 4) % 4), a = (nord * Math.PI) / 180, N = [Math.sin(a), -Math.cos(a)];
+    const O = [...(S.objets || []).filter((o) => Number.isFinite(o.x) && !["revetement", "treillis"].includes(o.type)), ...(vides ? [] : S.planches.filter((p) => Number.isFinite(p.x)))].map((o) => { const c = jardin.cadreDe(o), e = o.type === "maison" ? 200 : 70; return [c[0] - e, c[1] - e, c[2] + e, c[3] + e]; });
+    const maison = (S.objets || []).filter((o) => o.type === "maison").map(jardin.cadreDe)[0], miennes = vides ? [] : S.planches.filter((p) => Number.isFinite(p.x)), but = F.point || (miennes.length ? [0, 1].map((i) => miennes.reduce((s, p) => s + (i ? p.y : p.x), 0) / miennes.length) : maison ? centreDe(maison) : P ? milieuForme(P, t.l, t.w) : [t.l / 2, t.w / 2]);
+    let m = null; const pas = Math.max(25, Math.max(t.l, t.w) / 120);
+    R.forEach((r, i) => {
+      const [L, W] = q % 2 ? [r.w, r.l] : [r.l, r.w]; if (L > t.l || W > t.w) return;
+      const essai = (x, y) => {
+        x = Math.max(L / 2, Math.min(t.l - L / 2, x)); y = Math.max(W / 2, Math.min(t.w - W / 2, y)); let c = Math.hypot(x - but[0], y - but[1]) + i * 40; if (maison && !F.point) { const [hx, hy] = centreDe(maison), d = (x - hx) * N[0] + (y - hy) * N[1]; if (d > 0) c += Math.min(800, d * 2); } if (m && c >= m.c) return;
+        const x1 = x - L / 2, y1 = y - W / 2, x2 = x + L / 2, y2 = y + W / 2; if (O.some((o) => o[0] < x2 && o[2] > x1 && o[1] < y2 && o[3] > y1) || (P && !rectDansForme(P, x1, y1, x2, y2))) return; m = { c, r, q, x: Math.round(x), y: Math.round(y), L, W };
+      };
+      essai(...but); for (let x = L / 2; x <= t.l - L / 2 + pas; x += pas) for (let y = W / 2; y <= t.w - W / 2 + pas; y += pas) essai(x, y);
+    });
+    return m;
+  }
+  // Le coin potager entier, ou sans ses plus grands aménagements s'il ne tient pas. Rien si même les planches ne tiennent pas ensemble.
+  function coinPotager(liste, V, vides) {
+    let E = elements(etat().terrain); const serre = V && { id: uid(), type: "serre", x: 0, y: 0, rot: 0, l: V.l, w: V.w }, rate = [];
+    for (;;) {
+      const m = placerCoin(rangements(liste, E, serre), vides); if (m) return { ...m, serre, rate };
+      if (!E.length) return null; const g = E.reduce((a, b) => (b.l * b.w > a.l * a.w ? b : a)); rate.push(g.k); E = E.filter((o) => o !== g);
+    }
+  }
+  // Sur le terrain de l'utilisateur : tout ensemble si possible ; sinon chaque élément à sa place logique, sans rien recouvrir. Renvoie ce qui est posé et ce qui ne tient pas.
   function surMonTerrain(liste, dedans, V, vides) {
+    const G = coinPotager(liste, V, vides);
+    if (G) {
+      const [c, s] = [[1, 0], [0, 1], [-1, 0], [0, -1]][G.q], plus = [];
+      for (const [o, x, y] of G.r.L) { const u = x - G.r.l / 2, v = y - G.r.w / 2; o.x = Math.round(G.x + u * c - v * s); o.y = Math.round(G.y + u * s + v * c); o.rot = o.cols ? (o.rond ? 0 : (G.q % 2) * 90) : G.q * 90; if (o.type === "haie") o.l = G.r.haie; if (!o.cols) plus.push(nue(o)); }
+      if (G.serre) meubler(plus.find((o) => o.id === G.serre.id), dedans, V);
+      const mis = new Set(G.r.L.map(([o]) => o.k)); return { ok: [...dedans, ...liste], plus, rate: [...new Set(G.rate)].filter((k) => !mis.has(k)), zone: zoneDe(G) };
+    }
     const S = etat(), E = { ...S, planches: vides ? [] : [...S.planches], objets: [...(S.objets || [])] }, plus = [], rate = new Set(), mis = new Set(); let ok = [];
     avecEtat(E, () => {
       const poser = (o) => { if (!jardin.poserObjet(o)) return false; const n = nue(o); E.objets.push(n); plus.push(n); return true; };
@@ -197,13 +243,52 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
     });
     return { ok, plus, rate: [...rate].filter((k) => !mis.has(k)) };
   }
+  // Ce qu'on montre de près : le coin potager, et un peu de ce qu'il y a autour. Rien si c'est presque tout le terrain.
+  function zoneDe(G) { const t = etat().terrain, e = 300, x = Math.max(0, G.x - G.L / 2 - e), y = Math.max(0, G.y - G.W / 2 - e), l = Math.min(t.l, G.x + G.L / 2 + e) - x, w = Math.min(t.w, G.y + G.W / 2 + e) - y; return l * w < t.l * t.w * 0.6 ? { x, y, l, w } : null; }
+  /* Le petit plan où l'on touche l'endroit voulu : le terrain, sa photo s'il y en a une, et le coin potager à sa vraie taille. */
+  let carte = null, attente = 0;
+  function dessinerCarte() {
+    const c = $("#faireCarte"); if (!c) return; const S = etat(), t = S.terrain, vides = S.planches.every((p) => !casesValides(p).length), vu = { ...S, planches: vides ? [] : S.planches };
+    clearTimeout(attente); if (avecEtat(vu, jardin.attendPhoto) && dessinerCarte.essais++ < 12) attente = setTimeout(dessinerCarte, 250);
+    carte = avecEtat(vu, () => jardin.image(900, Math.min(1000, Math.round((900 * t.w) / t.l)), null, { photo: true })); c.width = carte.width; c.height = carte.height; const g = c.getContext("2d"); g.drawImage(carte, 0, 0);
+    const G = coinPotager(decoupe().map((x) => ({ cols: x.cols, rows: x.rows, ...(x.k === "rond" ? { rond: true } : {}), ...(x.k === "sol" ? {} : { bac: true }), ...(x.k === "haut" ? { pieds: true } : {}) })), serreDe(), vides), e = c.width / 640;
+    if (G) { const [x1, y1] = carte.de(G.x - G.L / 2, G.y - G.W / 2), [x2, y2] = carte.de(G.x + G.L / 2, G.y + G.W / 2); g.fillStyle = "rgba(255,216,77,.45)"; g.fillRect(x1, y1, x2 - x1, y2 - y1); g.lineWidth = 4 * e; g.strokeStyle = "#1f4d2b"; g.strokeRect(x1, y1, x2 - x1, y2 - y1); g.lineWidth = 2 * e; g.strokeStyle = "#ffd84d"; g.strokeRect(x1, y1, x2 - x1, y2 - y1); }
+    const maison = (S.objets || []).some((o) => o.type === "maison"); $("#faireCarteTxt").textContent = !G ? "Pas la place pour tout garder ensemble : chaque chose ira où elle tient. Essayez une surface plus petite." : F.point ? `En jaune, votre potager : ${nb2(Math.round(G.L / 10) / 10)} × ${nb2(Math.round(G.W / 10) / 10)} m. Touchez ailleurs pour le déplacer.` : maison ? "En jaune, votre potager, près de la maison. Touchez le plan pour le mettre ailleurs." : "En jaune, votre potager. Touchez l'endroit voulu, par exemple près de votre maison.";
+  }
+  dessinerCarte.essais = 0;
+  $("#faireQ").addEventListener("click", (e) => { if (e.target.id !== "faireCarte" || !carte) return; const r = e.target.getBoundingClientRect(), t = etat().terrain, [x, y] = carte.vers(((e.clientX - r.left) / r.width) * carte.width, ((e.clientY - r.top) / r.height) * carte.height); F.point = [Math.max(0, Math.min(t.l, x)), Math.max(0, Math.min(t.w, y))]; dessinerCarte(); });
   /* Le jardin proposé, mois par mois */
   let vueJ = null, moisJ = 6, minuterie = 0;
   const arreter = () => { clearInterval(minuterie); minuterie = 0; $("#faireJouer").textContent = "▶"; $("#faireJouer").setAttribute("aria-label", "Faire défiler les mois"); };
   function montrerMois(m) {
-    moisJ = (m + 12) % 12; $("#faireCurseur").value = moisJ; const n = MOIS_LONG[moisJ], N = n[0].toUpperCase() + n.slice(1), G = avecEtat(vueJ, () => gestes(compo.liste, moisJ)), t = vueJ.terrain, i = avecEtat(vueJ, () => jardin.image(1000, Math.min(1400, Math.round((1000 * t.w) / t.l)), moisJ)), c = $("#faireVue"); c.width = i.width; c.height = i.height; c.getContext("2d").drawImage(i, 0, 0);
+    moisJ = (m + 12) % 12; $("#faireCurseur").value = moisJ; const n = MOIS_LONG[moisJ], N = n[0].toUpperCase() + n.slice(1), G = avecEtat(vueJ, () => gestes(compo.liste, moisJ)), c = $("#faireVue"); peindreVue();
     $("#faireMoisNom").textContent = compo.debut ? `${N} ${avecEtat(vueJ, anPlan)}` : N; $("#faireCurseur").setAttribute("aria-valuetext", n); c.setAttribute("aria-label", `Votre jardin en ${n}`);
     $("#faireActions").innerHTML = [["À récolter", G.recolter], ["À planter", G.planter], ["À semer en place", G.semer], ["À semer au chaud", G.chaud]].filter((x) => x[1].length).map(([a, l]) => `<p><b>${a} :</b> ${esc(et(l))}</p>`).join("") || "<p>Rien à semer ni à récolter ce mois-ci.</p>";
+  }
+  /* L'image de la proposition se regarde de près : boutons, molette, deux doigts, et on la glisse. Z : le morceau de terrain montré, toujours dans les mêmes proportions. */
+  let Z = null, tirage = 0;
+  function cadrer(z) {
+    const t = vueJ.terrain, A = compo.zone ? Math.max(0.9, Math.min(1.7, compo.zone.l / compo.zone.w)) : t.l / t.w, max = Math.max(t.l, t.w * A), l = Math.max(Math.min(300, max), Math.min(max, z ? Math.max(z.l, z.w * A) : max)), w = l / A;
+    const b = (c, d, T) => (d >= T ? T / 2 : Math.max(d / 2, Math.min(T - d / 2, c))); Z = { l, w, x: b(z ? z.x + z.l / 2 : 0, l, t.l) - l / 2, y: b(z ? z.y + z.w / 2 : 0, w, t.w) - w / 2, max };
+  }
+  const deLoin = () => Z.l > Z.max * 0.98;
+  function peindreVue() {
+    tirage = 0; if (!compo || !Z) return; const i = avecEtat(vueJ, () => jardin.image(1000, Math.min(1400, Math.round((1000 * Z.w) / Z.l)), moisJ, { zone: Z, photo: !compo.carre })), c = $("#faireVue"); if (c.width !== i.width || c.height !== i.height) { c.width = i.width; c.height = i.height; } c.getContext("2d").drawImage(i, 0, 0);
+    $("#faireLoin").hidden = !compo.zone && deLoin(); $("#faireLoin").textContent = compo.zone && deLoin() ? "Voir le potager de près" : compo.zone ? "Voir tout le terrain" : "Voir tout le jardin"; $("#faireMoins").disabled = deLoin();
+  }
+  const repeindre = () => { if (!tirage) tirage = requestAnimationFrame(peindreVue); };
+  function zoomerVue(f, u = 0.5, v = 0.5) { if (!Z) return; const x = Z.x + Z.l * u, y = Z.y + Z.w * v, l = Math.max(Math.min(300, Z.max), Math.min(Z.max, Z.l / f)), w = (l * Z.w) / Z.l; cadrer({ x: x - l * u, y: y - w * v, l, w }); repeindre(); }
+  $("#fairePlus").onclick = () => zoomerVue(1.6); $("#faireMoins").onclick = () => zoomerVue(1 / 1.6);
+  $("#faireLoin").onclick = () => { cadrer(deLoin() ? compo.zone : null); peindreVue(); };
+  {
+    const c = $("#faireVue"), D = new Map(), ou = (e) => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }, m = (L, i) => L.reduce((s, q) => s + q[i], 0) / L.length, d = (L) => Math.hypot((L[0][0] - L[1][0]) * Z.l, (L[0][1] - L[1][1]) * Z.w) || 1;
+    c.addEventListener("wheel", (e) => { if (!Z || (e.deltaY > 0 && deLoin())) return; e.preventDefault(); zoomerVue(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016)), ...ou(e)); }, { passive: false });
+    c.addEventListener("pointerdown", (e) => { if (e.button > 0) return; try { c.setPointerCapture(e.pointerId); } catch { /* déjà parti */ } D.set(e.pointerId, ou(e)); });
+    c.addEventListener("pointermove", (e) => {
+      if (!D.has(e.pointerId) || !Z) return; const A = [...D.values()], f = [...D.keys()].length === 2; D.set(e.pointerId, ou(e)); const B = [...D.values()];
+      cadrer({ ...Z, x: Z.x - (m(B, 0) - m(A, 0)) * Z.l, y: Z.y - (m(B, 1) - m(A, 1)) * Z.w }); if (f) zoomerVue(d(B) / d(A), m(B, 0), m(B, 1)); else repeindre();
+    });
+    for (const x of ["pointerup", "pointercancel"]) c.addEventListener(x, (e) => D.delete(e.pointerId));
   }
   $("#faireCurseur").addEventListener("input", (e) => { arreter(); montrerMois(+e.target.value); });
   $("#faireJouer").onclick = () => { if (minuterie) return arreter(); $("#faireJouer").textContent = "❚❚"; $("#faireJouer").setAttribute("aria-label", "Arrêter"); montrerMois(moisJ + 1); minuterie = setInterval(() => (compo && $("#faireDlg").open ? montrerMois(moisJ + 1) : arreter()), 1100); };
@@ -228,14 +313,14 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
   const sansRecolte = (c, serre) => tropTard(c, serre) || (!part(c, serre) && !["ail", "fraisier"].includes(c.idb));
   async function composer() {
     const S = etat(); if (!F.gouts.size) return info("Choisissez au moins un légume.");
-    let planches, neuves = false, note = "", carre = null, plus = [], rates = ""; arreter();
+    let planches, neuves = false, note = "", carre = null, plus = [], rates = "", zone = null; arreter();
     if (F.ou === "la") planches = S.planches.map((p) => ({ p, passe: passe(p, anPlan()), fixes: F.garder ? Object.fromEntries(casesValides(p)) : {} }));
     else {
       neuves = true; const C = auCarre(), V = serreDe(), vides = C || S.exemple || S.planches.every((p) => !casesValides(p).length), l = [];
       const sol = F.tech === "lasagne" ? () => ({ sol: { type: "lasagne", couches: COUCHES_LASAGNE.map(([m, e]) => ({ m, ...(e ? { e } : {}) })), apports: [] } }) : () => ({});
       for (const x of decoupe()) l.push({ id: uid(), nom: nomLibre(x.k === "sol" ? "Planche" : "Bac", [...(vides ? [] : S.planches), ...l]), cols: x.cols, rows: x.rows, cases: {}, ...(x.k === "rond" ? { rond: true } : x.k === "sol" ? {} : { bac: true }), ...(x.k === "haut" ? { pieds: true } : sol()) });
       const dedans = []; if (V) for (const _ of V.dy) dedans.push({ id: uid(), nom: nomLibre("Planche", [...(vides ? [] : S.planches), ...l, ...dedans]), cols: V.cols, rows: 4, cases: {}, serre: true, abri: true, ...sol() });
-      let ok = [...l, ...dedans]; if (C) carre = jardinCarre(l, dedans, V); else { const m = surMonTerrain(l, dedans, V, vides); ok = m.ok; plus = m.plus; l.push(...dedans); if (m.rate.length) rates = `Pas la place sur votre terrain pour : ${et(m.rate.map((k) => AMENAGEMENTS[k][0].toLowerCase()))}.`; } if (!ok.length) return info("Plus de place sur votre terrain pour une nouvelle planche.");
+      let ok = [...l, ...dedans]; if (C) carre = jardinCarre(l, dedans, V); else { const m = surMonTerrain(l, dedans, V, vides); ok = m.ok; plus = m.plus; zone = m.zone || null; l.push(...dedans); if (m.rate.length) rates = `Pas la place sur votre terrain pour : ${et(m.rate.map((k) => AMENAGEMENTS[k][0].toLowerCase()))}.`; } if (!ok.length) return info("Plus de place sur votre terrain pour une nouvelle planche.");
       if (ok.length < l.length) note = `Votre terrain n'a la place que pour ${fmt(ok.reduce((a, p) => a + p.cols * p.rows, 0) / 16)} m² de plus, en gardant de quoi passer.`;
       planches = ok.map((p) => ({ p, passe: [], fixes: {} })); planches.vides = vides;
     }
@@ -243,7 +328,7 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
     const D = { ...S, debut: F.debut || undefined }, tard = avecEtat(D, () => CULTURES.filter((c) => F.gouts.has(c.id) && sansRecolte(c) && (!serreDe() || sansRecolte(c, true))).map((c) => c.id)), anD = avecEtat(D, anPlan); if (tard.length === F.gouts.size) return info(`Trop tard en ${anD} pour ces légumes : choisissez-en d'autres, ou changez le démarrage.`);
     const Q = quantites(libres, tard), r = rangeur.composer(planches, Q.lots, graine()), poses = new Set(r.planches.flatMap((c) => Object.values(c)));
     if (!neuves && !S.terrain) carre = {};
-    const enPlace = [...new Set(r.planches.flatMap((c) => Object.values(c)))].filter((id) => CULTURE[id].sd && !CULTURE[id].pl); compo = { carre, plus, conseil: neuves ? TECHNIQUES[F.tech][2] : "", neuves, vides: planches.vides, liste: planches.map((x, i) => ({ ...x.p, cases: r.planches[i] })) };
+    const enPlace = [...new Set(r.planches.flatMap((c) => Object.values(c)))].filter((id) => CULTURE[id].sd && !CULTURE[id].pl); compo = { carre, plus, zone, conseil: neuves ? TECHNIQUES[F.tech][2] : "", neuves, vides: planches.vides, liste: planches.map((x, i) => ({ ...x.p, cases: r.planches[i] })) };
     if (carre && !carre.terrain) compo.carre = jardinCarre(compo.liste);
     const pleinS = !S.exemple && S.planches.some((p) => casesValides(p).length); compo.choix = pleinS; F.dans = !pleinS ? "actuel" : compo.auto = neuves && carre ? "neuf" : "actuel"; if (F.voulu && pleinS) F.dans = "neuf";
     const base = compo.vides || !neuves ? [] : S.planches; compo.debut = F.debut; vueJ = compo.carre ? { ...D, nord: undefined, ...compo.carre, planches: compo.liste } : { ...D, objets: [...(S.objets || []), ...plus], planches: [...base, ...compo.liste] };
@@ -252,7 +337,7 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
     $("#faireAvis").innerHTML = `<p class="avis-suite bien"><b>Environ ${fmt(B.kg)} kg de légumes</b> ${x0 > 0 ? `en ${anD}, première année` : "dans l'année"}, soit ${fmt(B.kg / F.n)} kg par personne et ${fmt(B.eur)} € au marché.</p>` +
       [tard.length && `Avec un démarrage en ${debutLong(F.debut)}, c'est trop tard en ${anD} pour : ${et(tard.map(nom))}. Vous pourrez les ajouter pour ${anD + 1}.`, note, rates, compo.conseil, neuves && F.tech === "lasagne" && enPlace.length && `La première année, une lasagne va mal aux graines semées directement (${et(enPlace.slice(0, 4).map(nom))}) : semez-les dans une bande de terreau fin.`, carre && neuves && (amen().has("arbres") || amen().has("haie") || amen().has("serre")) && "Ce qui est grand est en haut du plan : mettez ce côté au nord, il fera moins d'ombre aux légumes.", Q.part < 0.75 && `Un peu de tout, en petites quantités. Pour en avoir largement pour ${F.n}, il faudrait plutôt ${Q.ideal} m².`, rien.length && `Pas la place pour : ${et(rien.map(nom))}.`, vide > Math.max(1, B.total * 0.12) && `Il reste ${fmt(vide, 1)} m² libres${vide > 8 ? ` : pour ${F.n} personne${F.n > 1 ? "s" : ""} et ces légumes, ${Q.ideal} m² suffisent. Ajoutez d'autres légumes, ou gardez de la place` : " : vous pourrez y ajouter ce que vous voulez"}.`, sousAbri.length && `Dans votre climat, mieux vaut une serre ou un tunnel pour : ${et(sousAbri)}.`].filter(Boolean).map((t) => `<p class="note">${esc(t)}</p>`).join("");
     ouGarder();
-    await montrer($("#fairePlan"), compo.liste.map((p) => ({ p }))); await jardin.photosPretes(vueJ.planches.flatMap((p) => Object.values(p.cases).map(idb))); montrerMois(moisJ); $("#faireDlg").scrollTop = 0;
+    await montrer($("#fairePlan"), compo.liste.map((p) => ({ p }))); await jardin.photosPretes(vueJ.planches.flatMap((p) => Object.values(p.cases).map(idb))); cadrer(zone); montrerMois(moisJ); $("#faireDlg").scrollTop = 0;
   }
   $("#faireOk").onclick = async (e) => {
     if (!compo) return occupe(e.target, composer);
@@ -262,19 +347,20 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
     if (L.choix && F.dans === "neuf") { // un potager de plus : le premier n'est pas touché
       const n = JSON.parse(JSON.stringify({ ...S, ...jard, debut: L.debut || undefined, planches: faites.map(({ suiv, ...p }) => p), recoltes: [], notes: note, faits: {}, journal: [{ d: isoJour(), t: `Potager composé pour ${F.n} personne${F.n > 1 ? "s" : ""}` }] }));
       const avant = potagers.nomDe(S); if (!potagers.ajouter(n)) return;
-      arreter(); compo = null; F.voulu = false; $("#faireDlg").close(); allerPlan(); return info(`« ${potagers.nomDe(etat())} » est créé ✔ « ${avant} » n'a pas bougé.`);
+      arreter(); compo = null; F.voulu = false; $("#faireDlg").close(); allerPlan(); return info((L.zone && jardin.versZone(L.zone), `« ${potagers.nomDe(etat())} » est créé ✔ « ${avant} » n'a pas bougé.`));
     }
     if (L.neuves && L.carre && !S.exemple && (S.terrain || S.planches.some((p) => casesValides(p).length)) && !(await demander("Ce jardin carré remplacera votre plan actuel, avec tout ce qui est dessus. Vous pourrez revenir en arrière avec « Annuler »."))) return;
     memo();
     finir({ ...(S.exemple ? planVide() : S), ...jard, debut: L.debut || undefined, planches: faites, notes: [...(S.exemple ? [] : S.notes || []), ...note] }, `Potager composé pour ${F.n} personne${F.n > 1 ? "s" : ""}`);
-    arreter(); compo = null; $("#faireDlg").close(); allerPlan(); jardin.toutVoir(); info("Votre potager est prêt ✔ « Annuler » pour revenir en arrière.");
+    arreter(); compo = null; $("#faireDlg").close(); allerPlan(); if (L.zone) jardin.versZone(L.zone); else jardin.toutVoir(); info("Votre potager est prêt ✔ « Annuler » pour revenir en arrière.");
   };
   $("#faireAutre").onclick = (e) => occupe(e.target, composer);
   $("#faireRetour").onclick = () => { arreter(); compo = null; dessinerFaire(); $("#faireDlg").scrollTop = 0; };
   for (const d of ["#suiteDlg", "#faireDlg"]) $(d + " form").addEventListener("submit", (e) => { if (e.submitter?.value !== "ok") e.preventDefault(); });
   return {
     ouvrirSuite() { prop = null; ouvrirDlg("#suiteDlg"); dessinerSuite(); },
-    ouvrirFaire(neuf) { compo = null; F.debutVoulu = undefined; F.voulu = !!neuf; if (neuf) F.ou = "neuf"; dessinerFaire(); ouvrirDlg("#faireDlg"); },
+    ouvrirFaire(neuf) { compo = null; F.debutVoulu = undefined; F.voulu = !!neuf; F.point = null; dessinerCarte.essais = 0; if (neuf) F.ou = "neuf"; { const S = etat(); if (S.terrain && !S.exemple && (S.terrain.pts || S.calque)) F.lieu = "mien"; } // un terrain dessiné ou photographié : c'est là qu'on jardine
+       dessinerFaire(); ouvrirDlg("#faireDlg"); },
     pret: garde,
   };
 }

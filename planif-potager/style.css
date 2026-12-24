@@ -618,7 +618,7 @@ body[data-plan="jardin"] #v-plan.active { display: block; }
   body[data-vue="plan"][data-plan="jardin"] .bandeau b { font-size: 24px; }
   body[data-vue="plan"][data-plan="jardin"] main { max-width: none; padding: 14px 24px 0; }
   .panneau { left: 12px; right: auto; top: 60px; bottom: auto; width: 306px; margin: 0; border-radius: 18px; padding: 12px; box-shadow: 0 4px 16px rgba(20,40,15,.22); max-height: calc(100% - 72px); overflow-y: auto; }
-  .outils-g { left: 12px; top: 12px; } .retours.retours { left: 200px; top: 12px; }
+  .outils-g { left: 12px; top: 12px; } .retours.retours { left: 318px; top: 12px; }
   .ajouts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 2px; }
   .mesures { flex-wrap: wrap; } .mesures label { flex: 1 0 40%; flex-direction: column; align-items: stretch; gap: 2px; } .mesures em { display: none; } .mesures button { flex: 1 0 40%; }
   .aspects { flex-wrap: wrap; }
@@ -780,11 +780,11 @@ button { touch-action: manipulation; } /* deux touchers rapides sur + ou − : p
 .planche.pro-filet .bac::before { background: repeating-linear-gradient(0deg, rgba(255,255,255,.55) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 1px, transparent 1px 6px); } .planche.pro-forcage .bac::before { background: rgba(255,255,255,.28); } .planche.pro-tunnel .bac::before { background: repeating-linear-gradient(90deg, rgba(255,255,255,.9) 0 3px, rgba(215,234,242,.3) 3px 60px); } .planche.pro-hiver .bac::before { background: rgba(255,255,255,.42); }
 @media (max-width: 420px) { .panneau .ligne-nom:has(.btn-pro) { flex-wrap: wrap; row-gap: 5px; } .panneau .ligne-nom:has(.btn-pro) .nom { flex: 1 0 70%; } .panneau .ligne-nom:has(.btn-pro) .fermer { order: 1; } .panneau .ligne-nom:has(.btn-pro) .btn-note { order: 2; flex: 1 1 26%; padding: 0 4px; } }
 /* Mètre et surfaces */
-#planMetre { display: inline-flex; align-items: center; justify-content: center; gap: 5px; } #planMetre[aria-pressed="true"] { background: #ffd84d; color: #3d3000; }
+:is(#planMetre, #planLot) { display: inline-flex; align-items: center; justify-content: center; gap: 5px; } :is(#planMetre, #planLot)[aria-pressed="true"] { background: #ffd84d; color: #3d3000; }
 .metre-titre { flex: 1; font-size: 17px; } .metre-res { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin: 4px 0 8px; } .metre-res b { font-size: 26px; color: var(--vert); } .metre-res small { color: var(--gris); font-size: 14px; }
 .surfaces summary { padding: 8px 0; font-weight: 500; font-size: 15px; cursor: pointer; } .surfaces dl { margin: 0; font-size: 14.5px; } .surfaces dl div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-top: 1px solid var(--ligne); } .surfaces dd { margin: 0; font-weight: 600; white-space: nowrap; }
 @media (max-width: 340px), (orientation: landscape) and (max-height: 300px) { .metre-res b { font-size: 22px; } .surfaces dl { font-size: 13.5px; } .surfaces dl div { padding: 2px 0; } .surfaces summary { padding: 6px 0; } }
-@media (max-width: 500px), (orientation: landscape) and (max-height: 500px) { #planMetre { padding: 0; } #planMetre span { display: none; } }
+@media (max-width: 500px), (orientation: landscape) and (max-height: 500px) { :is(#planMetre, #planLot) { padding: 0; } :is(#planMetre, #planLot) span { display: none; } }
 @media (max-width: 820px) and (orientation: portrait) { .mesures:has(.prof) { align-items: flex-end; } .mesures:has(.prof) label { flex-direction: column; align-items: stretch; gap: 1px; font-size: 11.5px; line-height: 1.15; } .mesures:has(.prof) em { display: none; } }
 /* Mode d'emploi de la dictée sur ordinateur */
 #ditOrdi { background: var(--fond); border-radius: 14px; padding: 10px 14px; color: var(--encre); font-size: 14.5px; line-height: 1.45; } #ditOrdi[hidden] { display: none; } #ditOrdi ol { margin: 4px 0; padding-left: 20px; } #ditOrdi small { color: var(--gris); font-size: 13px; }
@@ -1039,3 +1039,10 @@ body.epure .panneau:not(.leger) .fermer[data-act="fermer"]:not(:only-child) { di
 #terrainVide .actions { flex: none; flex-wrap: wrap; } @media (max-width: 820px) { #terrainVide { flex-direction: column; align-items: stretch; } #terrainVide .actions { display: grid; } #terrainVide .btn { justify-content: center; } }
 .ligne-bord { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 14px; } .ligne-bord span { color: var(--gris); } .ligne-bord select { flex: 1; min-width: 0; min-height: 40px; padding: 0 10px; border: 1.5px solid var(--ligne); border-radius: 10px; background: var(--blanc); color: var(--encre); font: inherit; font-size: 16px; }
 .angle button { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+#faireCarte { display: block; max-width: 100%; max-height: 46dvh; margin: 10px auto 6px; border-radius: 12px; cursor: pointer; touch-action: manipulation; } #faireLoin { display: block; margin: 6px auto 0; min-height: 40px; } #faireLoin[hidden] { display: none; }
+.faire-cadre { position: relative; width: fit-content; max-width: 100%; margin: 6px auto 0; } .faire-cadre #faireVue { margin: 0; touch-action: pan-y; cursor: grab; } .faire-cadre .ciel-zoom { top: auto; bottom: 8px; } .faire-cadre .ciel-zoom button:disabled { opacity: .45; }
+@media (max-width: 345px) { .outils-g, .zooms { gap: 4px; } .outils-g .outil, .zooms .outil { min-width: 38px; width: auto; } .outils-g #btnTerrain { padding: 0 8px; } :is(#planMetre, #planLot) { width: 38px; } }
+@media (max-width: 300px) { #planLot { display: none; } }
+/* Plein écran, fiche ouverte : la ligne du nom reste dans son cadre */
+body.epure .panneau:not(.leger) .ligne-nom { flex-wrap: wrap; } body.epure .panneau:not(.leger) .ligne-nom .nom { flex: 1 1 84px; min-width: 0; } body.epure .panneau:not(.leger) .ligne-nom :is(.btn-note, .ep-regle) { flex: 0 0 auto; padding-inline: 10px; }
+.actes.lot .btn { flex: 1 1 auto; min-width: 0; padding-inline: 6px; } .actes.lot .btn:disabled { opacity: .5; }
