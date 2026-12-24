@@ -94,6 +94,7 @@
 - Version 72, plan : fluide avec plus de 200 planches (`passages` gardé en mémoire, planches hors de l'écran non dessinées).
 - Version 72, copier : copie entière (`jumeau`), avec l'angle, les légumes, la terre, la protection et la note ; une serre emmène ses planches ; aussi à la voix (`recopier`). Le passé de la planche n'est pas copié.
 - Version 72, ordinateur : le plan tourne librement (clic droit maintenu et glisser, ou ↻ maintenu) ; un clic sur ↻ garde le quart de tour. Le sens choisi est gardé, un bouton remet droit.
+- Version 73, « Tout le terrain » : l'endroit à laisser libre est un rectangle que l'on trace (rester appuyé et glisser, mesures affichées), au lieu d'un rond ; toucher une zone la remet en culture ; au doigt, un glissé rapide fait toujours défiler la page.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
