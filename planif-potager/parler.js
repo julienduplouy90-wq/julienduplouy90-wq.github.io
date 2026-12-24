@@ -48,6 +48,7 @@ function detailsElement(M, at, o) {
     const N = nombreA(M, i), u = N && M[i + N.n], ote = (a, n) => { while (a - 1 > at && /^(de|d|avec|une?|en|et|environ|contenance|capacite|surface|fait|du|toit|au|a|la|le|les|sol|couleur|raisin)$/.test(M[a - 1])) { a--; n++; } M.splice(a, n); i = a - 1; };
     if (o.el === "eau" && u && /^(l|litres?)$/.test(u)) { o.litres = Math.round(N.v); ote(i, N.n + 1); continue; }
     if (o.el === "eau" && u && (u === "metrecube" || (/^m(etres?)?$/.test(u) && /^cubes?$/.test(M[i + N.n + 1] || "")))) { o.litres = Math.round(N.v * 1000); ote(i, N.n + (u === "metrecube" ? 1 : 2)); continue; }
+    if (o.el === "arbre" && u && /^(ans?|annees?)$/.test(u)) { while (/^(age|agee|a|ayant|plante|il|y)$/.test(M[i - 1]) && i - 1 > at) { M.splice(--i, 1); } o.age = Math.round(N.v); ote(i, N.n + 1); continue; }
     if (o.el === "poulailler" && u && /^(poules?|poulettes?|gallines?|cocottes?)$/.test(u)) { o.poules = Math.round(N.v); ote(i, N.n + 1); continue; }
     if (o.el === "poulailler" && /^coqs?$/.test(M[i])) { o.coq = true; ote(i, 1); continue; }
     if (u === "metrecarre") { o.surf = N.v; ote(i, N.n + 1); continue; }
@@ -177,9 +178,9 @@ function fondreReglages(R, objets) {
     if (a.quoi !== "regle") return true;
     const r = a.els[0], o = r[0] === "@" ? R.creees[+r.slice(1)] : null, s = a.set, t = o ? o.el : objets.find((x) => x.id === r)?.type;
     if (s.matiere) { const m = (MATIERE_VOIX[t] || []).find(([, x]) => x.test(s.matiere)); if (m) s.aspect = m[0]; else R.inconnus.push("en " + s.matiere); delete s.matiere; if (!Object.keys(s).length) return false; }
-    const B = s.bouge, simple = Object.keys(s).every((k) => /^(l|w|prof|nom|aspect|litres|poules|coq|serre|bouge)$/.test(k)) && !(B && (B.dx || B.centre || B.dans));
+    const B = s.bouge, simple = Object.keys(s).every((k) => /^(l|w|prof|nom|aspect|litres|poules|coq|serre|age|bouge)$/.test(k)) && !(B && (B.dx || B.centre || B.dans));
     if (!o || a.tu || o.tu || !simple || lourds.has(r)) { lourds.add(r); return true; }
-    const rond = o.rond || RONDS.has(o.el); for (const k of ["l", "w", "prof", "aspect", "litres", "poules", "coq", "serre"]) if (s[k] !== undefined) o[k] = s[k]; if (rond && (s.l || s.w)) o.l = o.w = s.l || s.w;
+    const rond = o.rond || RONDS.has(o.el); for (const k of ["l", "w", "prof", "aspect", "litres", "poules", "coq", "serre", "age"]) if (s[k] !== undefined) o[k] = s[k]; if (rond && (s.l || s.w)) o.l = o.w = s.l || s.w;
     if (s.nom) { if (o.el) o.nom = s.nom; else o.nomme = s.nom; }
     if (B) { delete o.pres; delete o.presN; delete o.cote; delete o.vers; if (B.pres) { if (B.pres[0] === "@") o.presN = +B.pres.slice(1); else o.pres = B.pres; if (B.cote) o.cote = B.cote; } else o.vers = B.vers; }
     return false;
@@ -226,7 +227,7 @@ function cibleA(M, i, V0, seule) {
         } else if (tous || plur) r = { plusieurs: true, trouve: (V) => { let L = genreMot(w)(neuve ? V.neufs : tous && !V.neufs.length ? V.pls : V.portee); if (autres) L = L.filter((y) => !V.mem.vus.has(y.r)); return bout === "p" ? L.slice(0, nb?.v || 1) : bout === "d" ? L.slice(-(nb?.v || 1)) : nb && nb.v < L.length ? L.slice(-nb.v) : L; } };
         else r = { trouve: (V) => { let L = V.pls; if (rond) L = L.filter((y) => y.rond); else if (noms(V, w).length) L = noms(V, w); const c = L.filter((y) => V.mem.cours?.includes(y.r)), d = L.find((y) => y.r === DEVOIX.choisie); return c.length ? c : V.neufs.some((y) => L.includes(y)) ? un(L.filter((y) => y.neuf).pop()) : d ? [d] : L.length === 1 ? L : []; }, dit: `quelle ${w}` };
       } else {
-        const e = nommeA(j); if (!e || (!ap && !V0.T.some((x) => x.noms.some((N) => N.length === e.n && N.length > 1 && N.every((y, z) => V0.val(M[j + z]) === y))))) return null; const p = pluriel(M[j]) || tous; j += e.n; const nu = !p && nombreA(M, j), k = nu && !/^(m|metres?|cm|centimetres?|metrecarre|litres?|l|poules?|fois|sur|par)$/.test(M[j + nu.n] || "") ? nu : null; if (k) j += k.n;
+        const e = nommeA(j); if (!e || (!ap && !V0.T.some((x) => x.noms.some((N) => N.length === e.n && N.length > 1 && N.every((y, z) => V0.val(M[j + z]) === y))))) return null; const p = pluriel(M[j]) || tous; j += e.n; const nu = !p && nombreA(M, j), k = nu && !/^(m|metres?|cm|centimetres?|metrecarre|litres?|l|poules?|ans?|annees?|fois|sur|par)$/.test(M[j + nu.n] || "") ? nu : null; if (k) j += k.n;
         r = { plusieurs: p, el: e.e, trouve: (V) => { const L = e.tous(V), d = L.find((x) => x.r === DEVOIX.choisie || V.mem.cours?.includes(x.r)); return p ? L : k ? un(L[k.v - 1]) : d ? [d] : un(L[L.length - 1]); }, dit: M.slice(j - e.n, j).join(" ") };
       }
     }
@@ -255,7 +256,7 @@ function tailleA(M, k, { hint = "", signe = 0, large = false, rel = false } = {}
     { const N = nombreA(M, s); if (N && M[s + N.n] === "fois" && /^(plus|moins)$/.test(M[s + N.n + 1] || "")) { const q = M[s + N.n + 2] || "", f = /^(petit|court|etroit)/.test(q) || M[s + N.n + 1] === "moins" ? 1 / N.v : N.v; if (/^(larg|etroit)/.test(q)) set.fw = f; else set.fl = f; fin = j = s + N.n + 3; continue; } }
     if (/^(moitie)$/.test(M[s] || "") && signe < 0) { set.fl = 0.5; fin = j = s + 1; continue; }
     if (role(M[s])) { let e = s + 1; while (/^(de|d|est|fait|a|sera|environ|du|egale?|c)$/.test(M[e] || "")) e++; const x = mesureA(M, e); if (!x || legumeA(M, e + x.n)) break; mettre(role(M[s]), x.cm); lib = 9; unite = true; fin = j = e + x.n; continue; }
-    const A = mesureA(M, s); if (!A || legumeA(M, s + A.n) || GRAMMES[M[s + A.n]] || /^(plants?|pieds?|rangs?|rangees?|poules?|litres?|l|degres?|fois|jours?|couches?|planches?|bacs?)$/.test(A.nu && !(/^planche|^bac/.test(M[s + A.n] || "") && /^(sur|par|fois)$/.test(sep)) ? M[s + A.n] || "" : "") && !(M[s + A.n] === "fois" && mesureA(M, s + A.n + 1))) break;
+    const A = mesureA(M, s); if (!A || legumeA(M, s + A.n) || GRAMMES[M[s + A.n]] || /^(plants?|pieds?|rangs?|rangees?|poules?|litres?|l|ans?|annees?|degres?|fois|jours?|couches?|planches?|bacs?)$/.test(A.nu && !(/^planche|^bac/.test(M[s + A.n] || "") && /^(sur|par|fois)$/.test(sep)) ? M[s + A.n] || "" : "") && !(M[s + A.n] === "fois" && mesureA(M, s + A.n + 1))) break;
     if (M[s + A.n] === "metrecarre") { set.surf = nombreA(M, s).v; lib = 9; unite = true; fin = j = s + A.n + 1; continue; }
     let e = s + A.n, t = e; while (/^(de|d|en|dans|la|sa|le)$/.test(M[t] || "")) t++;
     if (/^(plus|moins|supplementaires?)$/.test(M[t] || "") && !/^(long|larg)/.test(M[t + 1] || "")) { let u = t + 1; while (/^(en|de|dans|sur|la|sa)$/.test(M[u] || "") && role(M[u + 1]) || /^(en|sur|dans)$/.test(M[u] || "") && /^(la|sa)$/.test(M[u + 1] || "")) u++; const ro = role(M[u]); set[ro === "w" || (!ro && (large || hint === "w")) ? "dw" : "dl"] = (M[t] === "moins" ? -1 : 1) * A.cm; fin = j = ro ? u + 1 : t + 1; lib = 9; continue; }
@@ -291,7 +292,7 @@ function placeA(M, k, V0, glisse) {
 }
 // Ce qu'un élément devient : « un bac surélevé », « au sol », « en bois », « 1000 litres », « 6 poules », « 40 cm de profondeur »
 function etatA(M, k, V0) {
-  let j = k; while (/^(un|une|en|au|a|aux|de|d|sur|comme|du|des|avec|toute?|et|le|la|l|toits?|murs?|couleur)$/.test(M[j] || "") && !(nombreA(M, j) && /^(poules?|litres?|l)$/.test(M[j + 1] || ""))) j++;
+  let j = k; while (/^(un|une|en|au|a|aux|de|d|sur|comme|du|des|avec|toute?|et|le|la|l|toits?|murs?|couleur)$/.test(M[j] || "") && !(nombreA(M, j) && /^(poules?|litres?|l|ans?|annees?)$/.test(M[j + 1] || ""))) j++;
   const n = (x) => j + x - k, m = M[j] || "";
   if (m === "bac" && /^(suree?leve|sur|hors)$/.test(M[j + 1] || "")) return { n: n(M[j + 1][3] === "e" ? 2 : 3), set: { genre: "pieds" } };
   if (/^(verticale?|horizontale?|debout)$/.test(m)) return { n: n(1), set: { sens: /^[vd]/.test(m) ? "v" : "h" } };
@@ -299,6 +300,7 @@ function etatA(M, k, V0) {
   if (/^bacs?$/.test(m)) return /^ronde?s?$/.test(M[j + 1] || "") ? { n: n(2), set: { rond: true } } : { n: n(1), set: { genre: "bac" } };
   if (/^ronde?s?$/.test(m)) return { n: n(1), set: { rond: true } }; if (/^(sol|planches?)$/.test(m) && /^(au|en|une?|a|le)$/.test(M[j - 1] || "")) return { n: n(1), set: { genre: "sol" } }; if (m === "pleine" && M[j + 1] === "terre") return { n: n(2), set: { genre: "sol" } };
   const N = nombreA(M, j), u = N && (M[j + N.n] || ""); if (u && /^(poules?|poulettes?)$/.test(u)) return { n: n(N.n + 1), set: { poules: Math.round(N.v) } }; if (u && /^(litres?|l)$/.test(u)) return { n: n(N.n + 1), set: { litres: Math.round(N.v) } }; if (u === "metrecube") return { n: n(N.n + 1), set: { litres: N.v * 1000 } };
+  if (u && /^(ans?|annees?)$/.test(u)) return { n: n(N.n + 1), set: { age: Math.round(N.v) } };
   if (/^coqs?$/.test(m)) return { n: n(1), set: { coq: true } };
   for (const l of Object.values(MATIERE_VOIX)) if (l.some(([, r]) => r.test(m))) return { n: n(1), set: { matiere: m } };
   return null;

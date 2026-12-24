@@ -54,7 +54,7 @@ function creerPotagers({ optionsDebut, ceMois, debutLong, $, esc, etat, montrer,
   }
   // Tout peut être supprimé, même le potager affiché : on passe alors au voisin. Plus aucun : on repart de l'accueil.
   function supprimer(pids) {
-    const L = liste(), i = L.findIndex((x) => x.pid === etat().pid), reste = L.filter((x) => !pids.includes(x.pid)); if (!ecrire(reste)) return;
+    const L = liste(), i = L.findIndex((x) => x.pid === etat().pid), reste = L.filter((x) => !pids.includes(x.pid)); if (!ecrire(reste)) return; for (const p of pids) try { localStorage.removeItem("planif-potager-photo-" + p); } catch { /* rien */ }
     if (i < 0 || !pids.includes(etat().pid)) { dessiner(); return montrer(etat(), true); }
     for (const x of [...L.slice(i + 1), ...L.slice(0, i).reverse()].filter((x) => reste.includes(x))) { const s = nettoyer(x.etat); if (s) { s.pid = x.pid; montrer(s); dessiner(); return info(`Supprimé ✔ Vous voyez maintenant « ${nomDe(s)} ».`); } }
     $("#potDlg").close(); repartir();

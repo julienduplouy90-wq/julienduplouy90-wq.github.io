@@ -78,6 +78,7 @@
         <button type="button" class="outil" id="planDire"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Dire</button>
         <div class="retours"><button type="button" class="outil" id="planAnnuler" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5"/><path d="M4 10h10a5.5 5.5 0 0 1 0 11h-3"/></svg>Annuler</button><button type="button" class="outil" id="planRefaire" aria-label="Refaire ce qui vient d'être annulé" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 5 5-5 5"/><path d="M20 10H10a5.5 5.5 0 0 0 0 11h3"/></svg></button></div>
         <button type="button" class="outil" id="planDroit" aria-label="Remettre le plan droit" title="Remettre le plan droit" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="9" width="12" height="11" rx="1.5"/><path d="M3.5 12.5A8 8 0 0 1 11 4M8 1.8 11.2 4 9 7.2"/></svg></button>
+        <button type="button" class="outil" id="planPhoto" aria-pressed="false" hidden>Photo</button>
         <button type="button" class="outil" id="planNord" aria-label="Indiquer où est le nord" title="Où est le nord ?"><i><b>N</b></i></button>
         <div class="zooms"><button type="button" class="outil" id="planTourner" aria-label="Tourner le plan d'un quart de tour" title="Tourner le plan">↻</button><button type="button" class="outil" id="zoomMoins" aria-label="Voir plus large">−</button><button type="button" class="outil" id="zoomPlus" aria-label="Voir de plus près">＋</button><button type="button" class="outil" id="zoomTout" aria-label="Voir tout le jardin">⤢</button></div>
         <p class="avis-jardin" id="avisJardin" hidden></p>
@@ -345,12 +346,18 @@
     <form class="dlg" id="terrainForm" novalidate>
       <h2 id="terTitre">Mon terrain</h2>
       <p>À peu près suffit : vous pourrez changer plus tard.</p>
+      <button type="button" class="btn" id="terPhoto">Partir d'une photo vue du ciel</button><input type="file" id="terFichier" accept="image/*" hidden>
+      <p class="note">Une capture d'écran de Google Earth ou de Géoportail, avec sa barre d'échelle. Elle reste sur cet appareil.</p>
+      <button type="button" class="lien" id="terSansPhoto" hidden>Retirer la photo du plan</button>
+      <div class="ter-formes" id="terFormes" role="group" aria-label="Forme du terrain"></div>
+      <p class="note" id="terAide" hidden>Vous ajusterez les coins sur le plan juste après.</p>
       <div class="lieu">
         <label>Longueur (m)<input id="terL" inputmode="decimal" autocomplete="off" placeholder="ex. 20"></label>
         <label>Largeur (m)<input id="terW" inputmode="decimal" autocomplete="off" placeholder="ex. 12"></label>
       </div>
       <label class="debut-l">Quand démarre ce potager ?<select id="terDebut" class="debut-sel"></select></label>
       <p class="erreur" id="terErreur" role="alert" hidden>Indiquez deux nombres entre 2 et 100 mètres.</p>
+      <button type="button" class="lien" id="terCoins" hidden>Déplacer les coins du terrain</button>
       <button type="button" class="lien" id="terNord">Indiquer où est le nord</button>
       <div class="actions fin"><button type="button" class="btn" id="terFermer">Plus tard</button><button class="btn plein" id="terOk">Valider</button></div>
     </form>
@@ -434,6 +441,7 @@
   <script src="data.js?v=63"></script>
   <script src="varietes.js?v=63"></script>
   <script src="credits.js?v=63"></script>
+  <script src="forme.js?v=63"></script>
   <script src="jardin.js?v=63"></script>
   <script src="parler.js?v=63"></script>
   <script src="voix.js?v=63"></script>
