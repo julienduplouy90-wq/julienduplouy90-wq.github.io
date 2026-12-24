@@ -1226,7 +1226,20 @@ function creerJardin(app) {
     for (const marge of [0, 12 / vue.k]) { const l = tous().filter((o) => contient(o, x, y, marge)).sort((a, b) => aire(a) - aire(b)); if (l[0]) return l.reduce((c, o) => ((o.ordre !== undefined || c.ordre !== undefined) && !loge(o, c) && !loge(c, o) && rangBas(o) > rangBas(c) ? o : c)); } // un ordre choisi : celui qu'on voit
     return null;
   }
+  // À la souris : clic droit maintenu, puis glisser, tourne le plan librement ; ↻ maintenu le tourne en continu.
+  const milieu = () => { const v = visible(); return [(LW + v.gauche) / 2, (v.haut + LH - v.bas) / 2]; };
+  let volant = null, tours = null, finTours = -1e9, astuce = false;
+  toile.addEventListener("contextmenu", (e) => e.preventDefault());
+  function lacherVolant() { if (volant?.bouge) finPivot(); if (volant) toile.style.cursor = ""; volant = null; }
+  function arreterTours() { if (!tours) return; clearTimeout(tours.minuteur); const { tourne } = tours; tours = null; if (tourne) { finTours = performance.now(); finPivot(); } }
+  $("#planTourner").addEventListener("pointerdown", (e) => {
+    if (e.button > 0 || !S().terrain) return; arreterTours(); const A = tours = { tourne: false };
+    const pas = () => { if (tours !== A) return; const n = performance.now(); if (!A.tourne) { A.tourne = true; A.t = A.vu = n; } pivoter((((n - A.vu) / 1000) * Math.min(80, 20 + (n - A.t) * 0.025) * Math.PI) / 180, ...milieu()); A.vu = n; dessinerBientot(); A.minuteur = setTimeout(pas, 16); };
+    A.minuteur = setTimeout(pas, 350);
+  });
+  for (const x of ["pointerup", "pointercancel", "blur"]) window.addEventListener(x, () => { arreterTours(); lacherVolant(); });
   toile.addEventListener("pointerdown", (e) => {
+    if (e.button === 2 && S().terrain && !doigts.size) { e.preventDefault(); try { toile.setPointerCapture(e.pointerId); } catch { /* pointeur déjà parti */ } volant = { x: e.clientX, bouge: false }; return; }
     if (!S().terrain || e.button > 0) return;
     e.preventDefault(); toile.focus({ preventScroll: true }); try { toile.setPointerCapture(e.pointerId); } catch { /* pointeur déjà parti */ }
     if (document.activeElement?.matches?.("input")) document.activeElement.blur();
@@ -1262,6 +1275,7 @@ function creerJardin(app) {
   }
   for (const t of ["touchstart", "touchmove", "touchend", "touchcancel"]) toile.addEventListener(t, compter, { passive: false });
   toile.addEventListener("pointermove", (e) => {
+    if (volant) { const dx = e.clientX - volant.x; if (!volant.bouge && Math.abs(dx) < 5) return; if (!volant.bouge) toile.style.cursor = "ew-resize"; volant.bouge = true; volant.x = e.clientX; pivoter((dx * 0.4 * Math.PI) / 180, ...milieu()); dessinerBientot(); return; }
     if (!doigts.has(e.pointerId)) return;
     doigts.set(e.pointerId, pos(e));
     if (pince && doigts.size >= 2) {
@@ -1641,7 +1655,7 @@ function creerJardin(app) {
   });
   panneau.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("input")) e.target.blur(); });
   $("#planMetre").onclick = () => sortirMetre(!metre);
-  $("#planTourner").onclick = () => tournerVue(Math.PI / 2); $("#planDroit").onclick = () => tournerVue(-ang);
+  $("#planTourner").onclick = () => { if (performance.now() - finTours < 400) return; tournerVue(Math.PI / 2); if (!astuce) { astuce = true; app.info("Pour tourner librement : restez appuyé sur ↻, ou glissez sur le plan avec le clic droit."); } }; $("#planDroit").onclick = () => tournerVue(-ang);
   $("#zoomPlus").onclick = () => zoomer(1.5); $("#zoomMoins").onclick = () => zoomer(1 / 1.5); $("#zoomTout").onclick = toutVoir;
 
   /* ---------- Coins libres et photo vue du ciel ---------- */

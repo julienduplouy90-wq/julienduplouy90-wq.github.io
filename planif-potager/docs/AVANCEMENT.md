@@ -93,6 +93,7 @@
 - Version 72, « Tout le terrain » (`maraicher`, `culturesEnGrand`) : jardin maraîcher en planches de 75 cm ou 1 m, longues de 10 à 30 m, passe-pieds de 50 cm et allées de 3 m ; évite les bords, ce qui est posé et les endroits touchés sur le petit plan ; un légume par planche ou demi-planche. Au plus 5000 m² et 250 planches par potager (`GRAND`).
 - Version 72, plan : fluide avec plus de 200 planches (`passages` gardé en mémoire, planches hors de l'écran non dessinées).
 - Version 72, copier : copie entière (`jumeau`), avec l'angle, les légumes, la terre, la protection et la note ; une serre emmène ses planches ; aussi à la voix (`recopier`). Le passé de la planche n'est pas copié.
+- Version 72, ordinateur : le plan tourne librement (clic droit maintenu et glisser, ou ↻ maintenu) ; un clic sur ↻ garde le quart de tour. Le sens choisi est gardé, un bouton remet droit.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
