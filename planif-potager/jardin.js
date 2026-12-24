@@ -14,7 +14,7 @@ const TYPES_JARDIN = {
   vigne: { nom: "Vigne", l: 300, w: 60, rang: 5, aspects: ["noir", "blanc", "kiwi"] },
   serre: { nom: "Serre", l: 600, w: 300, rang: 2 },
   terrasse: { nom: "Terrasse", l: 400, w: 300, rang: 0, aspects: ["dalles", "pave", "beton", "bois", "gravier", "cailloux"] },
-  revetement: { nom: "Revêtement", l: 300, w: 200, rang: -1, aspects: ["cailloux", "gravier", "herbe", "brf", "ecorce", "paille", "sable", "pouzzolane", "ardoise", "terre"] },
+  revetement: { nom: "Revêtement", l: 300, w: 200, rang: -1, aspects: ["cailloux", "gravier", "herbe", "paillage", "paille", "brf", "ecorce", "bache", "bacheverte", "toile", "sable", "pouzzolane", "ardoise", "terre"] },
   haie: { nom: "Haie", l: 500, w: 80, rang: 7 },
   cloture: { nom: "Clôture", l: 500, w: 10, rang: 5 },
   portail: { nom: "Portail", l: 350, w: 12, rang: 7.5, aspects: ["battant", "coulissant"] },
@@ -34,7 +34,7 @@ const PALETTE = ["planche", "bacrect", "bac", "arbre", "arbuste", "petitfruit", 
 const EAU_CARREE = { ...TYPES_JARDIN.eau, rond: false }; // le récupérateur peut être carré
 const PORTES = new Set(["portail", "portillon"]); // ils se posent dans une clôture ou une haie
 const auSol = (o) => o.type === "revetement"; // il se met sous tout le reste et ne gêne rien
-const ASPECTS_JARDIN = { cailloux: "Cailloux", brf: "BRF", ecorce: "Écorces", paille: "Paille", sable: "Sable", pouzzolane: "Pouzzolane", pave: "Pavés", battant: "Battant", coulissant: "Coulissant", ronde: "Rond", carree: "Carré", beton: "Béton", dalles: "Dalles", gravier: "Gravier", bois: "Bois", pierre: "Pierre", metal: "Métal", autre: "Autre", terre: "Terre", herbe: "Herbe rase", tuile: "Tuiles", ardoise: "Ardoise", brun: "Brun", plat: "Toit plat", fruitier: "Autre fruitier", pommier: "Pommier", poirier: "Poirier", cerisier: "Cerisier", prunier: "Prunier", pecher: "Pêcher", abricotier: "Abricotier", figuier: "Figuier", cognassier: "Cognassier", noyer: "Noyer", noisetier: "Noisetier", amandier: "Amandier", olivier: "Olivier", kaki: "Kaki", framboisier: "Framboisier", groseillier: "Groseillier", maquereau: "Groseille maquereau", cassissier: "Cassissier", myrtillier: "Myrtillier", murier: "Mûrier (ronce)", fraisier: "Fraisier", rhubarbe: "Rhubarbe", mare: "Mare naturelle", bassin: "Bassin en pierre", rosier: "Rosier", hortensia: "Hortensia", lavande: "Lavande", romarin: "Romarin", lilas: "Lilas", forsythia: "Forsythia", laurierrose: "Laurier-rose", buis: "Buis", arbuste: "Autre arbuste", noir: "Raisin noir", blanc: "Raisin blanc", kiwi: "Kiwi", feuillu: "Feuillu", sapin: "Sapin" };
+const ASPECTS_JARDIN = { cailloux: "Cailloux", brf: "BRF", ecorce: "Écorces", paille: "Paille", paillage: "Paillage", bache: "Bâche noire", bacheverte: "Bâche verte", toile: "Toile tissée", sable: "Sable", pouzzolane: "Pouzzolane", pave: "Pavés", battant: "Battant", coulissant: "Coulissant", ronde: "Rond", carree: "Carré", beton: "Béton", dalles: "Dalles", gravier: "Gravier", bois: "Bois", pierre: "Pierre", metal: "Métal", autre: "Autre", terre: "Terre", herbe: "Herbe rase", tuile: "Tuiles", ardoise: "Ardoise", brun: "Brun", plat: "Toit plat", fruitier: "Autre fruitier", pommier: "Pommier", poirier: "Poirier", cerisier: "Cerisier", prunier: "Prunier", pecher: "Pêcher", abricotier: "Abricotier", figuier: "Figuier", cognassier: "Cognassier", noyer: "Noyer", noisetier: "Noisetier", amandier: "Amandier", olivier: "Olivier", kaki: "Kaki", framboisier: "Framboisier", groseillier: "Groseillier", maquereau: "Groseille maquereau", cassissier: "Cassissier", myrtillier: "Myrtillier", murier: "Mûrier (ronce)", fraisier: "Fraisier", rhubarbe: "Rhubarbe", mare: "Mare naturelle", bassin: "Bassin en pierre", rosier: "Rosier", hortensia: "Hortensia", lavande: "Lavande", romarin: "Romarin", lilas: "Lilas", forsythia: "Forsythia", laurierrose: "Laurier-rose", buis: "Buis", arbuste: "Autre arbuste", noir: "Raisin noir", blanc: "Raisin blanc", kiwi: "Kiwi", feuillu: "Feuillu", sapin: "Sapin" };
 // Par espèce : taille adulte courante en cm (diamètre, ou longueur × largeur), mois de récolte, feuillage du sombre au clair, couleur, grosseur et nombre de fruits.
 const VERT = ["#3f6b2c", "#4f8036", "#629542", "#79aa52", "#93bf68"], SOMBRE = ["#2c5528", "#386730", "#477b3a", "#5a9048", "#73a75a"], GRIS = ["#56694f", "#6a7d61", "#809276", "#99a98d", "#b4c1a6"], CLAIR = ["#4c7a2c", "#639338", "#7cab48", "#97c05d", "#b2d37a"];
 const ESPECES = {
@@ -435,7 +435,7 @@ function creerJardin(app) {
   }
   // Une clôture ou une haie tout autour d'un terrain qui n'est pas un rectangle : un morceau par côté.
   const tourDuTerrain = (o) => cotesForme(S().terrain.pts).map(([a, b], i) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [-(b[1] - a[1]) / L, (b[0] - a[0]) / L], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], s = dansForme(S().terrain.pts, m[0] + n[0] * 5, m[1] + n[1] * 5, 0) ? 1 : -1; return { ...o, id: o.id + "-" + i, l: Math.round(L), x: m[0] + (n[0] * s * o.w) / 2, y: m[1] + (n[1] * s * o.w) / 2, rot: (Math.round((Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI) + 360) % 360 }; });
-  const reperes = () => poses().map((o) => { const e = !o.cols && espece(o), n = o.nom || e || T(o).nom; return { id: o.id, nom: n, ...(o.type === "serre" ? { rangs: libresSerre(o).length || 1 } : {}), ...(o.cols ? {} : { type: o.type, l: o.l, w: o.w, aspect: o.aspect, propre: o.nom }), noms: o.cols ? [n] : [...new Set([n, e, ...T(o).nom.split(/, | ou /), ...(APPELS[type(o)] || [])].filter(Boolean))] }; });
+  const reperes = () => poses().map((o) => { const e = !o.cols && espece(o), n = o.nom || e || T(o).nom; return { id: o.id, nom: n, ...(o.type === "serre" ? { rangs: libresSerre(o).length || 1 } : {}), ...(o.cols ? {} : { type: o.type, l: o.l, w: o.w, aspect: o.aspect, propre: o.nom }), noms: o.cols ? [n] : [...new Set([n, e, ...T(o).nom.split(/, | ou /), ...(APPELS[type(o)] || []), ...(type(o) === "revetement" && { bache: ["bache noire", "bache"], bacheverte: ["bache verte", "bache"], toile: ["toile tissee", "toile de paillage", "toile", "bache"], paillage: ["paillage"], paille: ["paille"], brf: ["brf"] }[o.aspect] || [])].filter(Boolean))] }; });
   function majSerres() {
     const serres = (S().objets || []).filter((o) => o.type === "serre");
     for (const p of S().planches) {
@@ -465,6 +465,9 @@ function creerJardin(app) {
   });
   const grains = (g, r, coudre, n, tons, t1, t2) => { for (let i = 0; i < n; i++) { g.fillStyle = tons[(r() * tons.length) | 0]; const t = t1 + r() * (t2 - t1); coudre(r() * 512, r() * 512, (x, y) => { g.beginPath(); g.ellipse(x, y, t, t * 0.8, i, 0, 7); g.fill(); }); } };
   const batons = (g, r, coudre, n, tons, t1, t2, e) => { for (let i = 0; i < n; i++) { const L = t1 + r() * (t2 - t1), h = e * (0.7 + r() * 0.6), a = r() * 3.14, b = tons[(r() * tons.length) | 0]; coudre(r() * 512, r() * 512, (x, y) => { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = "rgba(25,15,5,.3)"; g.fillRect(-L / 2 + 1.5, -h / 2 + 2, L, h); g.fillStyle = b; g.fillRect(-L / 2, -h / 2, L, h); g.restore(); }); } }; // copeaux, brins
+  // Bâche : de grands plis clairs et sombres
+  const plis = (nom, fond, clair, sombre) => matiere(nom, 260, (g, r) => { g.fillStyle = fond; g.fillRect(0, 0, 512, 512); g.lineCap = "round";
+    for (let i = 0; i < 26; i++) { const x = r() * 512, y = r() * 512, a = r() * 3.14, L = 70 + r() * 130, e = 3 + r() * 7, b = (r() - 0.5) * 50; for (const [q, d] of [[sombre, e * 0.8], [clair, 0]]) for (const X of [-512, 0, 512]) for (const Y of [-512, 0, 512]) { g.save(); g.translate(x + X + d, y + Y + d); g.rotate(a); g.strokeStyle = q; g.lineWidth = e; g.beginPath(); g.moveTo(-L / 2, 0); g.quadraticCurveTo(0, b, L / 2, 0); g.stroke(); g.restore(); } } });
   const M = {
     herbe: () => matiere("herbe", 420, (g, r, coudre) => {
       g.fillStyle = "#77a052"; g.fillRect(0, 0, 512, 512);
@@ -479,6 +482,10 @@ function creerJardin(app) {
     brf: () => matiere("brf", 150, (g, r, c) => { g.fillStyle = "#6b4e35"; g.fillRect(0, 0, 512, 512); batons(g, r, c, 1500, ["#8d6a49", "#a98660", "#5b4029", "#c2a27a", "#775638", "#7c7a4a"], 9, 26, 5); }),
     ecorce: () => matiere("ecorce", 170, (g, r, c) => { g.fillStyle = "#5a3222"; g.fillRect(0, 0, 512, 512); batons(g, r, c, 900, ["#8a4e33", "#a4623f", "#6e3c28", "#4a291c", "#935a3c"], 14, 34, 13); }),
     paille: () => matiere("paille", 150, (g, r, c) => { g.fillStyle = "#c9ab62"; g.fillRect(0, 0, 512, 512); batons(g, r, c, 1700, ["#e3cc8a", "#d6b96f", "#b3924c", "#efdca6", "#c4a45b"], 24, 60, 3); }),
+    paillage: () => matiere("paillage", 170, (g, r, c) => { g.fillStyle = "#7a5a35"; g.fillRect(0, 0, 512, 512); batons(g, r, c, 700, ["#c9a968", "#a98a4e", "#8f7140", "#d8bf85"], 18, 44, 3); // foin et feuilles mortes
+      for (let i = 0; i < 520; i++) { const t = 11 + r() * 11, a = r() * 6.3, b = ["#9a5a2a", "#b9742f", "#7d4a26", "#c98f45", "#8a6a35", "#a3683a"][(r() * 6) | 0]; c(r() * 512, r() * 512, (x, y) => { g.save(); g.translate(x, y); g.rotate(a); for (const [q, d] of [["rgba(30,18,6,.35)", 2], [b, 0]]) { g.fillStyle = q; g.beginPath(); g.moveTo(-t, d); g.quadraticCurveTo(0, d - t * 0.8, t, d); g.quadraticCurveTo(0, d + t * 0.8, -t, d); g.fill(); } g.strokeStyle = "rgba(60,35,12,.45)"; g.lineWidth = 1; g.beginPath(); g.moveTo(-t, 0); g.lineTo(t, 0); g.stroke(); g.restore(); }); } }),
+    bache: () => plis("bache", "#2b2d30", "rgba(190,200,210,.13)", "rgba(0,0,0,.28)"), bacheverte: () => plis("bacheverte", "#2f6b4c", "rgba(210,240,215,.15)", "rgba(5,35,20,.25)"),
+    toile: () => matiere("toile", 100, (g) => { g.fillStyle = "#2c2e2d"; g.fillRect(0, 0, 512, 512); for (let y = 0; y < 512; y += 16) for (let x = 0; x < 512; x += 16) { g.fillStyle = (x + y) % 32 ? "rgba(255,255,255,.09)" : "rgba(0,0,0,.25)"; g.fillRect(x + 1, y + 1, 14, 14); } g.fillStyle = "rgba(105,175,110,.75)"; for (const q of [120, 376]) g.fillRect(q, 0, 6, 512); }),
     sable: () => matiere("sable", 160, (g, r, c) => { g.fillStyle = "#e2cf9f"; g.fillRect(0, 0, 512, 512); grains(g, r, c, 30, ["rgba(255,248,220,.12)", "rgba(170,140,85,.09)"], 25, 60); grains(g, r, c, 3600, ["#d1bb86", "#efdfb6", "#c4ab74", "#f4e8c8"], 0.8, 2); }),
     pouzzolane: () => matiere("pouzzolane", 130, (g, r, c) => { g.fillStyle = "#4d2b26"; g.fillRect(0, 0, 512, 512); grains(g, r, c, 1900, ["#7b4237", "#8f5145", "#63352d", "#3f2320", "#a06052"], 5, 11); }),
     paillettes: () => matiere("paillettes", 150, (g, r, c) => { g.fillStyle = "#454c54"; g.fillRect(0, 0, 512, 512); batons(g, r, c, 1100, ["#5f6872", "#737d88", "#525a63", "#3a4047", "#87919b"], 12, 26, 12); }),
@@ -503,7 +510,12 @@ function creerJardin(app) {
       for (let y = 0; y < w; y += 14) { g.fillStyle = ton("#a87b50", 0.88 + r() * 0.24); g.fillRect(-l / 2, y - w / 2, l, Math.min(13, w - y)); }
       return;
     }
-    g.fillStyle = { beton: M.beton, gravier: M.gravier, terre: M.chemin, herbe: M.ras, cailloux: M.cailloux, brf: M.brf, ecorce: M.ecorce, paille: M.paille, sable: M.sable, pouzzolane: M.pouzzolane, ardoise: M.paillettes }[a]?.() || "#bbb"; g.fillRect(-l / 2, -w / 2, l, w);
+    g.fillStyle = { beton: M.beton, gravier: M.gravier, terre: M.chemin, herbe: M.ras, cailloux: M.cailloux, brf: M.brf, ecorce: M.ecorce, paille: M.paille, sable: M.sable, pouzzolane: M.pouzzolane, ardoise: M.paillettes, paillage: M.paillage, bache: M.bache, bacheverte: M.bacheverte, toile: M.toile }[a]?.() || "#bbb"; g.fillRect(-l / 2, -w / 2, l, w);
+    if (/^(bache|toile)/.test(a) && !o.pts) { // ourlet et œillets, comme une vraie bâche
+      g.strokeStyle = "rgba(255,255,255,.16)"; g.lineWidth = 2; g.strokeRect(-l / 2 + 9, -w / 2 + 9, Math.max(0, l - 18), Math.max(0, w - 18));
+      const nx = Math.max(1, Math.round(l / 100)), ny = Math.max(1, Math.round(w / 100)), P = []; for (let i = 0; i <= nx; i++) for (const y of [0, 1]) P.push([i / nx, y]); for (let i = 1; i < ny; i++) for (const x of [0, 1]) P.push([x, i / ny]);
+      if (l > 40 && w > 40) for (const [x, y] of P) { g.beginPath(); g.arc((x - 0.5) * (l - 14), (y - 0.5) * (w - 14), 3.2, 0, 7); g.fillStyle = "#c9ced2"; g.fill(); g.beginPath(); g.arc((x - 0.5) * (l - 14), (y - 0.5) * (w - 14), 1.4, 0, 7); g.fillStyle = "#3a3a36"; g.fill(); }
+    }
     if (a === "beton") {
       g.strokeStyle = "rgba(95,97,92,.6)"; g.lineWidth = 1.8; g.beginPath();
       for (let x = 200; x < l - 40; x += 200) { g.moveTo(x - l / 2, -w / 2); g.lineTo(x - l / 2, w / 2); }
@@ -993,9 +1005,9 @@ function creerJardin(app) {
     ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = (t.pts ? 3 : 2) / vue.k; contour(); if (papier || !coinsP.regle()) ctx.stroke(); if (!papier && coinsP.regle()) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); coinsP.dessiner(ctx); return echelleCachee(); }
     const liste = tous(), etapes = liste.flatMap((o) => (type(o) === "serre" ? [[rangBas(o), o, "serre"], [rangHaut(o), o, "vitres"]] : [[rangBas(o), o, type(o)]])).sort((a, b) => a[0] - b[0]);
     const sel = choisi && trouver(choisi);
-    // Un arbre qui passe au-dessus d'un bac, d'une planche ou d'un petit élément le laisse voir.
-    const caches = etapes.map(([, o, q], i) => FEUILLES.has(q) && etapes.some(([, x, z], j) => j < i && !SOLS.has(z) && z !== "vitres" && !FEUILLES.has(z) && Number.isFinite(x.x) && distanceOuverte(o, x)));
-    for (const [i, [, o, q]] of etapes.entries()) { if (caches[i] && o !== attente && o !== sel && !coinsP.enPhoto()) ctx.globalAlpha = 0.42; else if (o === attente) ctx.globalAlpha = 0.62; else if (calque) ctx.globalAlpha = coinsP.enPhoto() ? 0.35 : o === sel || o === coinsP.elt() ? 0.55 : 0.8; else if (q === "arbre" && sel && sel !== o && distanceOuverte(o, sel)) ctx.globalAlpha = 0.5; peindre(ctx, o, q); ctx.globalAlpha = 1; }
+    // Arbre, arbuste ou petit fruit : transparent s'il passe au-dessus d'un autre élément, en pleine couleur sinon.
+    const caches = etapes.map(([, o, q], i) => FEUILLES.has(q) && etapes.some(([, x, z], j) => j < i && z !== q && z !== "revetement" && z !== "vitres" && Number.isFinite(x.x) && survole(o, x)));
+    for (const [i, [, o, q]] of etapes.entries()) { if (caches[i] && o !== attente && !coinsP.enPhoto()) ctx.globalAlpha = 0.42; else if (o === attente) ctx.globalAlpha = 0.62; else if (calque) ctx.globalAlpha = coinsP.enPhoto() ? 0.35 : o === sel || o === coinsP.elt() ? 0.55 : 0.8; else if (q === "arbre" && sel && sel !== o && survole(o, sel)) ctx.globalAlpha = 0.5; peindre(ctx, o, q); ctx.globalAlpha = 1; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     // Noms, quand il y a la place
     ctx.font = '600 11.5px "Outfit", system-ui, sans-serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
@@ -1036,8 +1048,13 @@ function creerJardin(app) {
   function placerTout(liste, seules) {
     const s = S(), av = s.planches, ok = []; try { s.planches = seules ? [] : [...av]; for (const p of liste) { s.planches.push(p); if (placer(p, true)) ok.push(p); else s.planches.pop(); } } finally { s.planches = av; } return ok;
   }
-  const FEUILLES = new Set(["arbre", "arbuste"]), SOLS = new Set(["allee", "terrasse", "revetement", "haie", "cloture", "maison"]);
-  const distanceOuverte = (arbre, o) => { const c = cadre(o); return Math.hypot(Math.max(c.x1 - arbre.x, 0, arbre.x - c.x2), Math.max(c.y1 - arbre.y, 0, arbre.y - c.y2)) < arbre.l / 2; };
+  const FEUILLES = new Set(["arbre", "arbuste", "petitfruit"]), vols = new Map();
+  // Le feuillage passe-t-il vraiment au-dessus ? Formes exactes, même de biais ; un simple contact au bord ne compte pas. Gardé en mémoire : on redessine souvent.
+  function survole(a, b) {
+    if (Math.hypot(a.x - b.x, a.y - b.y) > (Math.hypot(long(a), larg(a)) + Math.hypot(long(b), larg(b))) / 2) return false;
+    const cle = [a, b].map((o) => [type(o), o.x, o.y, long(o), larg(o), o.rot || 0, o.pts || ""].join()).join("|"); if (vols.size > 2000) vols.clear();
+    if (!vols.has(cle)) vols.set(cle, chevauche(a.pts ? a : { ...a, l: a.l * 0.92, w: a.w * 0.92 }, b)); return vols.get(cle);
+  }
   // La poignée s'écarte des petits éléments : au milieu, le doigt doit déplacer, pas agrandir.
   function poignee(o) {
     const [hx, hy] = coinPoignee(o), [cx, cy] = ecran(o.x, o.y), d = Math.hypot(hx - cx, hy - cy) || 1, m = Math.max(1, 38 / d);
