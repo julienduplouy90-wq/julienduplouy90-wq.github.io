@@ -14,6 +14,15 @@ function parcConseille(n, t, forme = 1.5) {
   if (l * w < S - 0.05) l = Math.min(t.l / 100, dm(S / w));
   return { l: Math.round(l * 100), w: Math.round(w * 100) };
 }
+/* La cabane dans son parc : { x, y (son coin, depuis le milieu du parc), l, w }, en cm. o.cabane = [0 à 1, 0 à 1] : sa place entre deux bords opposés,
+   ainsi elle garde sa place quand le parc change de taille. Sans choix : dans l'angle. Parc de forme libre : toujours entière dedans. */
+function cabanePoules(o, place = o.cabane) {
+  const { l, w } = o, A = abriPoules(nbPoules(o.poules)) * 1e4, h = Math.min(Math.min(l, w) * 0.72, Math.sqrt(A / 1.4)), b = Math.min(l * 0.6, A / h), m = 12, dx = Math.max(0, l - b - 2 * m), dy = Math.max(0, w - h - 2 * m);
+  const en = ([u, v]) => ({ x: -l / 2 + m + u * dx, y: -w / 2 + m + v * dy, l: b, w: h, dx, dy, place: [u, v] });
+  const tient = (c) => !o.pts || [[c.x, c.y], [c.x + b, c.y], [c.x + b, c.y + h], [c.x, c.y + h], [c.x + b / 2, c.y + h / 2]].every(([x, y]) => dansForme(o.pts, x, y, 0));
+  const voulu = Array.isArray(place) ? place : [0, 0], c = en(voulu); if (tient(c)) return c;
+  let r = null, d = 1e9; for (let i = 0; i <= 20; i++) for (let j = 0; j <= 20; j++) { const q = en([i / 20, j / 20]), e = Math.hypot(q.x - c.x, q.y - c.y); if (e < d && tient(q)) { d = e; r = q; } } return r || c;
+}
 function creerPoules({ $, ouvrirDlg }) {
   const f = (n, d = 1) => n.toLocaleString("fr-FR", { maximumFractionDigits: d });
   return {
