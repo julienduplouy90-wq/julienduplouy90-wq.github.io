@@ -226,16 +226,16 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
   }
   /* Jardin maraîcher : tout le terrain en planches de même largeur, séparées de passe-pieds, par blocs séparés d'allées.
      Repères (75 cm de large, 10 à 30 m de long) : docs/SOURCES.md. Évite les bords, ce qui est posé et les endroits que l'on touche. */
-  const GRAND = { passe: 52 /* 50 cm, même après arrondi */, allee: 300, bord: 200, touche: 700, m2: 5000, nb: 250 };
+  const GRAND = { passe: 52 /* 50 cm, même après arrondi */, allee: 300, bord: 200, touche: 1000, m2: 5000, nb: 250 };
   const rangDe = () => { const t = etat().terrain, m = Math.min(t.l, t.w); return F.rang || (m > 7000 ? 30 : m > 3500 ? 20 : 10); };
   function placeLibre(vides) { // le terrain en carrés de 50 cm : 1 = on peut y cultiver
     const S = etat(), t = S.terrain, P = t.pts || [[0, 0], [t.l, 0], [t.l, t.w], [0, t.w]], C = Math.ceil(t.l / 50), R = Math.ceil(t.w / 50), G = new Uint8Array(C * R);
     const O = [...(S.objets || []).filter((o) => !(o.type === "revetement" && o.aspect === "herbe")), ...(vides ? [] : S.planches)].filter((o) => Number.isFinite(o.x)).map((o) => { const a = (-(o.rot || 0) * Math.PI) / 180, l = o.cols ? o.cols * 25 : o.l, w = o.cols ? o.rows * 25 : o.w, m = o.type === "maison" ? 300 : 100; return { x: o.x, y: o.y, c: Math.cos(a), s: Math.sin(a), l: l / 2 + m, w: w / 2 + m, d: (Math.hypot(l, w) / 2 + m) ** 2 }; });
-    const B = P.map((p, i) => { const q = P[(i + 1) % P.length], dx = q[0] - p[0], dy = q[1] - p[1]; return [p[0], p[1], dx, dy, dx * dx + dy * dy || 1]; }), b2 = Math.min(GRAND.bord, Math.min(t.l, t.w) / 20) ** 2, z2 = GRAND.touche ** 2;
+    const B = P.map((p, i) => { const q = P[(i + 1) % P.length], dx = q[0] - p[0], dy = q[1] - p[1]; return [p[0], p[1], dx, dy, dx * dx + dy * dy || 1]; }), b2 = Math.min(GRAND.bord, Math.min(t.l, t.w) / 20) ** 2;
     for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
       const x = c * 50 + 25, y = r * 50 + 25; if (!dansForme(P, x, y, 0)) continue;
       if (B.some(([a, b, dx, dy, n]) => { const k = Math.max(0, Math.min(1, ((x - a) * dx + (y - b) * dy) / n)); return (x - a - k * dx) ** 2 + (y - b - k * dy) ** 2 < b2; })) continue;
-      if (O.some((o) => { const u = x - o.x, v = y - o.y; return u * u + v * v < o.d && Math.abs(u * o.c - v * o.s) < o.l && Math.abs(u * o.s + v * o.c) < o.w; }) || F.libres.some(([a, b]) => (x - a) ** 2 + (y - b) ** 2 < z2)) continue;
+      if (O.some((o) => { const u = x - o.x, v = y - o.y; return u * u + v * v < o.d && Math.abs(u * o.c - v * o.s) < o.l && Math.abs(u * o.s + v * o.c) < o.w; }) || F.libres.some(([a, b, c, d]) => x + 25 > a && x - 25 < c && y + 25 > b && y - 25 < d)) continue;
       G[r * C + c] = 1;
     }
     return { P, libre: (x, y) => x >= 0 && y >= 0 && x < C * 50 && y < R * 50 && G[Math.floor(y / 50) * C + Math.floor(x / 50)] === 1 };
@@ -301,15 +301,48 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
     if (enGrand()) {
       const M = maraicher(vides), e = c.width / 640; g.fillStyle = "rgba(255,216,77,.6)"; g.strokeStyle = "#5b4a00"; g.lineWidth = 0.7 * e;
       for (const p of M?.l || []) { const a = (p.rot * Math.PI) / 180, u = p.cols * 12.5, v = p.rows * 12.5; g.beginPath(); for (const [i, j] of [[-u, -v], [u, -v], [u, v], [-u, v]]) g.lineTo(...carte.de(p.x + i * Math.cos(a) - j * Math.sin(a), p.y + i * Math.sin(a) + j * Math.cos(a))); g.closePath(); g.fill(); g.stroke(); }
-      for (const q of F.libres) { const [x, y] = carte.de(...q), [x2] = carte.de(q[0] + GRAND.touche, q[1]); g.beginPath(); g.arc(x, y, x2 - x, 0, 7); g.setLineDash([8 * e, 5 * e]); g.lineWidth = 2.5 * e; g.strokeStyle = "#fff"; g.stroke(); g.setLineDash([]); }
-      $("#faireCarteTxt").textContent = !M ? "Pas la place pour des planches d'au moins 4 m. Essayez « Mon terrain »." : `En jaune : ${M.l.length} planches, ${fmt(M.aire)} m² cultivés.${M.reste > 20 ? ` L'application s'arrête là : ${fmt(GRAND.m2)} m² et ${GRAND.nb} planches au maximum par potager.` : ""} Touchez un endroit à laisser libre, par exemple une maison visible seulement sur la photo ; retouchez-le pour le remettre.`; return;
+      for (const z of F.libres) peindreZone(g, z, e);
+      $("#faireCarteTxt").textContent = !M ? "Pas la place pour des planches d'au moins 4 m. Essayez « Mon terrain »." : `En jaune : ${M.l.length} planches, ${fmt(M.aire)} m² cultivés.${M.reste > 20 ? ` L'application s'arrête là : ${fmt(GRAND.m2)} m² et ${GRAND.nb} planches au maximum par potager.` : ""} ${F.libres.length ? "Touchez une zone blanche pour la remettre en culture, ou tracez-en une autre." : "Pour laisser un endroit libre, une maison par exemple : restez appuyé sur le plan et glissez."}`; return;
     }
     const G = coinPotager(decoupe().map((x) => ({ cols: x.cols, rows: x.rows, ...(x.k === "rond" ? { rond: true } : {}), ...(x.k === "sol" ? {} : { bac: true }), ...(x.k === "haut" ? { pieds: true } : {}) })), serreDe(), vides), e = c.width / 640;
     if (G) { const [x1, y1] = carte.de(G.x - G.L / 2, G.y - G.W / 2), [x2, y2] = carte.de(G.x + G.L / 2, G.y + G.W / 2); g.fillStyle = "rgba(255,216,77,.45)"; g.fillRect(x1, y1, x2 - x1, y2 - y1); g.lineWidth = 4 * e; g.strokeStyle = "#1f4d2b"; g.strokeRect(x1, y1, x2 - x1, y2 - y1); g.lineWidth = 2 * e; g.strokeStyle = "#ffd84d"; g.strokeRect(x1, y1, x2 - x1, y2 - y1); }
     const maison = (S.objets || []).some((o) => o.type === "maison"); $("#faireCarteTxt").textContent = !G ? "Pas la place pour tout garder ensemble : chaque chose ira où elle tient. Essayez une surface plus petite." : F.point ? `En jaune, votre potager : ${nb2(Math.round(G.L / 10) / 10)} × ${nb2(Math.round(G.W / 10) / 10)} m. Touchez ailleurs pour le déplacer.` : maison ? "En jaune, votre potager, près de la maison. Touchez le plan pour le mettre ailleurs." : "En jaune, votre potager. Touchez l'endroit voulu, par exemple près de votre maison.";
   }
   dessinerCarte.essais = 0;
-  $("#faireQ").addEventListener("click", (e) => { if (e.target.id !== "faireCarte" || !carte) return; const r = e.target.getBoundingClientRect(), t = etat().terrain, [x, y] = carte.vers(((e.clientX - r.left) / r.width) * carte.width, ((e.clientY - r.top) / r.height) * carte.height); const q = [Math.max(0, Math.min(t.l, x)), Math.max(0, Math.min(t.w, y))]; if (enGrand()) { const i = F.libres.findIndex((z) => Math.hypot(z[0] - q[0], z[1] - q[1]) < GRAND.touche); if (i < 0) F.libres.push(q); else F.libres.splice(i, 1); } else F.point = q; dessinerCarte(); });
+  /* « Tout le terrain » : une zone à laisser libre, [x1, y1, x2, y2] en cm. On reste appuyé et on glisse ; toucher une zone l'enlève. */
+  function peindreZone(g, z, e, mesure) {
+    const [x1, y1] = carte.de(z[0], z[1]), [x2, y2] = carte.de(z[2], z[3]), l = x2 - x1, w = y2 - y1, x = x1 + l / 2, y = y1 + w / 2; g.save(); g.fillStyle = "rgba(255,255,255,.35)"; g.fillRect(x1, y1, l, w);
+    for (const [c, n, d] of [["#1f4d2b", 5, []], ["#fff", 2.5, [9 * e, 5 * e]]]) { g.strokeStyle = c; g.lineWidth = n * e; g.setLineDash(d); g.strokeRect(x1, y1, l, w); } g.setLineDash([]);
+    if (mesure) { const m = `${nb2(Math.round((z[2] - z[0]) / 10) / 10)} × ${nb2(Math.round((z[3] - z[1]) / 10) / 10)} m`, k = Math.max(15 * e, (14 * g.canvas.width) / ($("#faireCarte").clientWidth || 640)); g.font = `600 ${k}px Outfit, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; const L = g.measureText(m).width + k, X = Math.max(L / 2 + 4, Math.min(g.canvas.width - L / 2 - 4, x)), Y = y1 > k * 2.4 ? y1 - k * 1.3 : Math.min(g.canvas.height - k, y2 + k * 1.3); g.fillStyle = "#1f4d2b"; g.fillRect(X - L / 2, Y - k * 0.85, L, k * 1.7); g.fillStyle = "#fff"; g.fillText(m, X, Y); }
+    else { const k = Math.min(9 * e, Math.abs(l) / 4, Math.abs(w) / 4); for (const [c, n] of [["#1f4d2b", 5], ["#fff", 2.5]]) { g.strokeStyle = c; g.lineWidth = n * e; g.lineCap = "round"; g.beginPath(); g.moveTo(x - k, y - k); g.lineTo(x + k, y + k); g.moveTo(x + k, y - k); g.lineTo(x - k, y + k); g.stroke(); } } g.restore();
+  }
+  const surCarte = (e) => { const r = $("#faireCarte").getBoundingClientRect(), t = etat().terrain, [x, y] = carte.vers(((e.clientX - r.left) / r.width) * carte.width, ((e.clientY - r.top) / r.height) * carte.height); return [Math.max(0, Math.min(t.l, x)), Math.max(0, Math.min(t.w, y))]; };
+  function toucherCarte(q) {
+    if (!enGrand()) F.point = q; else { const i = F.libres.findLastIndex((z) => q[0] >= z[0] && q[0] <= z[2] && q[1] >= z[1] && q[1] <= z[3]), t = etat().terrain, m = Math.min(GRAND.touche, Math.min(t.l, t.w) / 4) / 2; if (i < 0) F.libres.push([Math.max(0, q[0] - m), Math.max(0, q[1] - m), Math.min(t.l, q[0] + m), Math.min(t.w, q[1] + m)]); else F.libres.splice(i, 1); }
+    dessinerCarte();
+  }
+  let trace = null, finTrace = -1e9;
+  const zoneTracee = () => { const [a, b] = trace.q, [c, d] = trace.fin; return [Math.min(a, c), Math.min(b, d), Math.max(a, c), Math.max(b, d)]; };
+  function montrerTrace() { const c = $("#faireCarte"), g = c?.getContext("2d"); if (!g || !trace) return; g.drawImage(trace.fond, 0, 0); peindreZone(g, zoneTracee(), c.width / 640, true); }
+  function commencerTrace() { if (!trace) return; const c = $("#faireCarte"), f = document.createElement("canvas"); clearTimeout(attente); f.width = c.width; f.height = c.height; f.getContext("2d").drawImage(c, 0, 0); trace.fond = f; trace.actif = true; c.classList.add("trace"); if (trace.doigt) navigator.vibrate?.(12); montrerTrace(); }
+  function finirTrace(garde) {
+    if (!trace) return; clearTimeout(trace.minuteur); const { actif, bouge, q } = trace, z = zoneTracee(); trace = null; $("#faireCarte")?.classList.remove("trace"); if (!actif) return; finTrace = performance.now();
+    if (garde && !bouge) return toucherCarte(q); if (garde && z[2] - z[0] >= 50 && z[3] - z[1] >= 50) F.libres.push(z); dessinerCarte();
+  }
+  $("#faireQ").addEventListener("pointerdown", (e) => {
+    if (trace) return finirTrace(false); if (e.target.id !== "faireCarte" || !carte || !enGrand() || e.button > 0) return; const q = surCarte(e), doigt = e.pointerType !== "mouse"; trace = { id: e.pointerId, q, fin: q, x: e.clientX, y: e.clientY, doigt };
+    if (doigt) trace.minuteur = setTimeout(commencerTrace, 260); try { e.target.setPointerCapture(e.pointerId); } catch { /* pointeur déjà parti */ }
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!trace || e.pointerId !== trace.id) return; const loin = Math.hypot(e.clientX - trace.x, e.clientY - trace.y) > (trace.doigt ? 8 : 4);
+    if (!trace.actif) { if (!loin) return; if (trace.doigt) return finirTrace(false); commencerTrace(); } // au doigt, un glissé rapide fait défiler la page
+    trace.bouge ||= loin; trace.fin = surCarte(e); montrerTrace();
+  });
+  window.addEventListener("pointerup", (e) => { if (trace && e.pointerId === trace.id) finirTrace(true); }); window.addEventListener("pointercancel", () => finirTrace(false));
+  $("#faireQ").addEventListener("touchmove", (e) => { if (trace?.actif && e.cancelable) e.preventDefault(); }, { passive: false });
+  $("#faireQ").addEventListener("contextmenu", (e) => { if (e.target.id === "faireCarte") e.preventDefault(); });
+  window.addEventListener("click", (e) => { if (performance.now() - finTrace < 350) { finTrace = -1e9; e.stopPropagation(); e.preventDefault(); } }, true); // le clic qui suit un tracé ne compte pas
+  $("#faireQ").addEventListener("click", (e) => { if (e.target.id === "faireCarte" && carte) toucherCarte(surCarte(e)); });
   /* Le jardin proposé, mois par mois */
   let vueJ = null, moisJ = 6, minuterie = 0;
   const arreter = () => { clearInterval(minuterie); minuterie = 0; $("#faireJouer").textContent = "▶"; $("#faireJouer").setAttribute("aria-label", "Faire défiler les mois"); };
@@ -418,7 +451,7 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
   for (const d of ["#suiteDlg", "#faireDlg"]) $(d + " form").addEventListener("submit", (e) => { if (e.submitter?.value !== "ok") e.preventDefault(); });
   return {
     ouvrirSuite() { prop = null; ouvrirDlg("#suiteDlg"); dessinerSuite(); },
-    ouvrirFaire(neuf) { compo = null; F.debutVoulu = undefined; F.voulu = !!neuf; F.point = null; dessinerCarte.essais = 0; if (neuf) F.ou = "neuf"; { const S = etat(); if (S.terrain && !S.exemple && (S.terrain.pts || S.calque)) F.lieu = "mien"; } // un terrain dessiné ou photographié : c'est là qu'on jardine
+    ouvrirFaire(neuf) { compo = null; F.debutVoulu = undefined; F.voulu = !!neuf; F.point = null; { const k = JSON.stringify(etat().terrain); if (F.pour !== k) { F.pour = k; F.libres = []; } } dessinerCarte.essais = 0; if (neuf) F.ou = "neuf"; { const S = etat(); if (S.terrain && !S.exemple && (S.terrain.pts || S.calque)) F.lieu = "mien"; } // un terrain dessiné ou photographié : c'est là qu'on jardine
        dessinerFaire(); ouvrirDlg("#faireDlg"); },
     pret: garde,
   };
