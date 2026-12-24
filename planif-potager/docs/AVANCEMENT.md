@@ -56,6 +56,7 @@
 - **Tableau de bord privé** (`attente.php?bilan=<clé>`), demande de l'utilisateur : refait aux couleurs de l'app, avec période, entonnoir visites → clics → inscrits, barres jour par jour, avis en clair et adresses à copier. Mise en ligne validée le 2026-12-24.
 - **Version 58**, demande de l'utilisateur : ses propres visites ne sont pas comptées dans le tableau de bord. Nouveaux visiteurs et retours sont séparés : l'appareil dit seulement s'il est déjà venu. Un appareil est « à lui » dès qu'il y ouvre le tableau, ou après cinq touchers sur le titre « Réglages » (app de l'écran d'accueil, séparée de Safari). Mise en ligne validée le 2026-12-24.
 - **Version 59**, demande de l'utilisateur : chaque avertissement de « À vérifier » a un bouton « Ignorer » (gardé avec la planche) ; les repères sur le plan partent aussi. « Les revoir » les fait revenir. Mise en ligne validée le 2026-12-24.
+- **Version 60**, demande de l'utilisateur : la dictée crée en direct. Une petite barre en bas, le plan au-dessus qui se centre sur la planche touchée ; chaque demande se crée environ une seconde après avoir été comprise, sans valider. « Modifier », « Annuler » ou « Remettre » par demande ; « Annuler » les enlève une à une, la dernière d'abord, même la barre fermée. À la voix : « annule », « annule les tomates », « non, plutôt huit ». Seule la suppression d'un élément demande un oui. Aussi : plus d'écran « Plan » qui passe en un éclair à l'ouverture. Mise en ligne validée le 2026-12-24.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
