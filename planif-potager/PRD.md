@@ -1,4 +1,4 @@
-# Planif'Potager — cahier des charges (PRD)
+# Mister Potager (ex-Planif'Potager) — cahier des charges (PRD)
 
 > Problème à résoudre : **voir d'un coup d'œil ce que mon potager va donner cette saison** (quoi planter où, quand semer, combien récolter), sans compte, sans réglage, sur téléphone comme sur ordinateur.
 

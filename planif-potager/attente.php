@@ -14,7 +14,7 @@ const PAGE = <<<'HTML'
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tableau de bord · Planif'Potager</title><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Tableau de bord · Mister Potager</title><link rel="icon" href="icones/mister-64.png" type="image/png">
 <style>
 @font-face { font-family: "Outfit"; src: url("polices/outfit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 :root { color-scheme: light; --vert: #1f4d2b; --feuille: #5f9a4a; --herbe: #dfe9d3; --fond: #f6f7f2; --encre: #1d2a1f; --gris: #5f6a60; --ligne: #e3e7dd; }
@@ -41,7 +41,7 @@ ul { list-style: none; margin: 0; padding: 0; } #adr li { display: flex; justify
 </style>
 </head>
 <body>
-<header><img src="icon.svg" alt=""><div><h1>Tableau de bord</h1><small id="maj"></small></div><button type="button" class="btn rond" id="re" aria-label="Actualiser" title="Actualiser"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></header>
+<header><img src="icones/mister-192.png" alt=""><div><h1>Tableau de bord</h1><small id="maj"></small></div><button type="button" class="btn rond" id="re" aria-label="Actualiser" title="Actualiser"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></header>
 <main>
   <div class="per" role="group" aria-label="Période"><button type="button" data-p="7">7 jours</button><button type="button" data-p="30">30 jours</button><button type="button" data-p="0">Tout</button></div>
   <section class="heros"><div class="n"><b id="nI"></b><span><span id="nIt"></span><small>pour la version complète à 29 €/an</small></span></div><p class="avis" id="avis"></p></section>

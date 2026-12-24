@@ -99,6 +99,8 @@
 - Version 74, l'application s'ouvre toujours sur le plan, premier onglet. Un point sur « Au jardin » (`signaler`) dit qu'il y a du nouveau : semis, plantation, protection, gel ou canicule ; il part quand on a ouvert la page (`planif-potager-vu`). Téléphone couché : le bandeau « exemple » est posé en bas du plan.
 - Version 75, affichage très agrandi : les choix côte à côte (`.genres`) passent sur deux lignes au lieu de se chevaucher ; noms de la palette jamais plus larges que leur case.
 - Version 75, « Tout le terrain » : formes au choix (au sol, bac, bac carré, rond, surélevé, mélangeables, avec leurs tailles) ; « Cultiver le plus possible » (allées de 1,20 m, bords plus près, petits coins remplis par un second passage) ou « Larges allées » (3 m). Terrain d'essai de 32 × 26 m avec maison : 223 m² au lieu de 134.
+- Version 76, nouveau nom « Mister Potager » et nouveau logo (tomate à lunettes, `icones/mister-*`) : titre, icônes, dossier PDF, tableau de bord. Le dossier du dépôt et les clés enregistrées sur le téléphone ne changent pas.
+- Version 76, écran de bienvenue (`#bienvenue`) : dicter, créer pas à pas ou voir un exemple. Le département est demandé ensuite (`demanderLieu`), et aussi quand on quitte l'exemple. À la voix, on part d'un plan sans planche.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 

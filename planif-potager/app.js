@@ -1395,6 +1395,7 @@ $("#btnReset").onclick = async () => {
 
 /* ---------- Potager d'exemple : le vider ou le garder ---------- */
 $("#btnVider").onclick = () => {
+  if (S.climat === "par" && !$("#inDep").value.trim()) { demanderLieu("vide"); return ouvrirDlg("#accueil"); } // le climat de l'exemple n'est pas forcément le sien
   memo();
   S = planVide();
   rendre(); allerA("plan"); jardin.demanderTaille();
@@ -1437,19 +1438,32 @@ $("#inDep").addEventListener("input", () => { if (depDe($("#inDep").value).lengt
 $("#inDep").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
 $("#inAlt").addEventListener("change", majTrouve);
 function ouvrirAccueil(debut) {
-  $("#accueilTitre").textContent = debut ? "Bienvenue au potager" : "Mon climat";
-  $("#accueilDebut").hidden = !debut; $("#accueilOk").hidden = debut;
-  majTrouve();
+  $("#bienvenue").hidden = !debut; $("#accueilLieu").hidden = debut; $("#accueil").classList.toggle("ecran", debut);
+  if (!debut) demanderLieu("");
   ouvrirDlg("#accueil");
 }
-$("#accueilDebut").addEventListener("click", (e) => {
+/* Le lieu, sans lequel les dates sont fausses. pour : "vide" ou "dire" (on commence un potager), "" (réglage du climat). */
+let pourLieu = "", retourLieu = false;
+function demanderLieu(pour, retour = false) {
+  pourLieu = pour; retourLieu = retour;
+  $("#bienvenue").hidden = true; $("#accueilLieu").hidden = false; $("#accueil").classList.remove("ecran");
+  $("#accueilTitre").textContent = pour ? "Où est votre jardin ?" : "Mon climat";
+  $("#accueilDebut").hidden = !pour; $("#accueilOk").hidden = !!pour;
+  majTrouve();
+}
+for (const b of document.querySelectorAll("#bienvenue [data-lieu]")) b.onclick = () => demanderLieu(b.dataset.lieu, true);
+$("#accueilRetour").onclick = () => { if (retourLieu) revenirBienvenue(); else $("#accueil").close(); };
+function revenirBienvenue() { $("#bienvenue").hidden = false; $("#accueilLieu").hidden = true; $("#accueil").classList.add("ecran", "deja"); }
+$("#accueil").addEventListener("click", (e) => {
   const b = e.target.closest("[data-debut]");
   if (!b) return;
-  const z = climatTrouve();
-  if (z) S.climat = z.id;
-  if (b.dataset.debut === "vide") S = planVide();
+  const z = climatTrouve(), neuf = b.dataset.debut === "vide";
+  if (neuf && S.exemple && !retourLieu) memo(); // on venait de l'exemple : « Annuler » le retrouve
+  if (z && neuf) S.climat = z.id;
+  if (neuf) { S = planVide(); if (pourLieu === "dire") S.planches = []; } // à la voix, on part de rien : « trois planches » en fait trois
   $("#accueil").close(); rendre();
-  if (b.dataset.debut === "vide") { allerA("plan"); jardin.demanderTaille(); }
+  if (!neuf) return;
+  allerA("plan"); if (pourLieu === "dire") $("#planDire").click(); else jardin.demanderTaille();
 });
 $("#accueilOk").onclick = () => { const z = climatTrouve(); if (!z) return; memo(); S.climat = z.id; $("#accueil").close(); rendre(); $("#inClimat").value = z.id; aideZone(); info("Dates recalées : " + z.nom); };
 $("#btnTrouver").onclick = () => ouvrirAccueil(false);

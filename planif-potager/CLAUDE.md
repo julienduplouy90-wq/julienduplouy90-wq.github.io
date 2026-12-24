@@ -1,4 +1,6 @@
-# Règles du projet Planif'Potager
+# Règles du projet Mister Potager (ex-Planif'Potager)
+
+Le nom public est « Mister Potager » depuis la version 76. Le dossier `planif-potager/` et les clés `planif-potager-*` du téléphone gardent l'ancien nom : les changer ferait perdre les potagers enregistrés.
 
 Lire `PRD.md` avant toute modification : c'est la référence du périmètre. Avancement dans `docs/AVANCEMENT.md`, idées repoussées et retours dans `docs/BACKLOG.md`. Redéploiement : `NODE_USE_ENV_PROXY=1 node planif-potager/deploy-hostinger.mjs`.
 

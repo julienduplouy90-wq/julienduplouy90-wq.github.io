@@ -3,18 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Planif'Potager</title>
+  <title>Mister Potager</title>
+  <meta name="application-name" content="Mister Potager">
+  <meta name="apple-mobile-web-app-title" content="Mister Potager">
   <meta name="claude:search" content="Planificateur de potager en français : on place ses légumes case par case sur des planches ou dans des bacs, et l'app donne le calendrier des semis, plantations et récoltes et les kilos attendus sur la saison. Signale les légumes qui se gênent côte à côte. Interface épurée aux couleurs du jardin, façon plan de potager en carrés.">
   <meta name="theme-color" content="#1f4d2b">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icones/mister-64.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="icones/mister-192.png" type="image/png" sizes="192x192">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icones/tomate-180.png">
+  <link rel="apple-touch-icon" href="icones/mister-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=75">
+  <link rel="stylesheet" href="style.css?v=76">
 </head>
 <body>
   <header class="top">
-    <div class="marque"><img src="icon.svg" alt="" width="34" height="34"><span><button type="button" id="potNom" title="Mes potagers"><span id="potTitre">Mon potager</span> <b id="annee"></b> <small aria-hidden="true">▾</small></button><button type="button" id="zoneNom" title="Changer de climat"></button></span></div>
+    <div class="marque"><img src="icones/mister-192.png" alt="" width="34" height="34"><span><button type="button" id="potNom" title="Mes potagers"><span id="potTitre">Mon potager</span> <b id="annee"></b> <small aria-hidden="true">▾</small></button><button type="button" id="zoneNom" title="Changer de climat"></button></span></div>
     <nav class="onglets">
       <button class="onglet actif" data-v="plan">Plan</button>
       <button class="onglet" data-v="aujardin">Au jardin</button>
@@ -157,7 +160,7 @@
       <button type="button" class="lien" id="btnRevoirAide">Revoir le mode d'emploi</button>
       <p class="note">Votre potager et votre carnet restent sur cet appareil : ils ne sont pas envoyés. L'app compte seulement les visites et les clics sur « Version complète », sans savoir qui vous êtes. « Trouver mon terrain vu du ciel » envoie l'adresse ou la position à l'IGN, service public. « Sauvegarder » crée un fichier à garder ou à recharger sur un autre appareil.</p>
       <details class="credits"><summary>Crédits photos</summary>
-        <p class="note">Photos de Wikimedia Commons sous licence libre. Les photos de tomate, courgette, laitue, ail, betterave, blette, échalote, pomme de terre, pois, chou-fleur, courge, concombre, aubergine, poivron et haricot sont fournies par l'auteur de l'app. Vue du ciel : IGN, BD ORTHO. Parcelles et bâtiments : cadastre, IGN et DGFiP, Parcellaire Express. Licence ouverte 2.0. Police Outfit, licence SIL OFL 1.1.</p>
+        <p class="note">Photos de Wikimedia Commons sous licence libre. Les photos de tomate, courgette, laitue, ail, betterave, blette, échalote, pomme de terre, pois, chou-fleur, courge, concombre, aubergine, poivron et haricot sont fournies par l'auteur de l'app. Vue du ciel : IGN, BD ORTHO. Parcelles et bâtiments : cadastre, IGN et DGFiP, Parcellaire Express. Licence ouverte 2.0. Polices Outfit et Bricolage Grotesque, licence SIL OFL 1.1.</p>
         <ul id="credits"></ul>
       </details>
       <button class="btn plein" value="ok">Fermer</button>
@@ -165,17 +168,29 @@
   </dialog>
 
   <dialog id="accueil">
-    <form method="dialog" class="dlg">
-      <h2 id="accueilTitre">Bienvenue au potager</h2>
-      <p>Les dates de semis changent selon l'endroit. Où est votre jardin ?</p>
+    <form method="dialog" class="dlg bienvenue" id="bienvenue" hidden>
+      <div class="mister" aria-hidden="true"><img src="icones/mister-tomate.webp" alt="" width="600" height="601"><img src="icones/mister-lunettes.webp" alt="" width="600" height="601"><img src="icones/mister.webp" alt="" width="600" height="601"></div>
+      <div class="mot">
+        <h1>Mister <span>Potager</span></h1>
+        <p>Dites ce que vous voulez planter, votre potager se dessine.</p>
+        <div class="actions colonne">
+          <button type="button" class="btn plein" data-lieu="dire"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Dicter mon potager</button>
+          <button type="button" class="btn" data-lieu="vide">Le créer pas à pas</button>
+          <button type="button" class="lien" data-debut="exemple">Voir un exemple</button>
+        </div>
+      </div>
+    </form>
+    <form method="dialog" class="dlg" id="accueilLieu">
+      <h2 id="accueilTitre">Où est votre jardin ?</h2>
+      <p>Les dates de semis changent selon l'endroit.</p>
       <div class="lieu">
         <label>Département<input id="inDep" inputmode="text" maxlength="5" autocomplete="off" placeholder="ex. 65"></label>
         <label>Altitude<select id="inAlt"><option value="0">Moins de 500 m</option><option value="1">500 à 1 000 m</option><option value="2">Plus de 1 000 m</option></select></label>
       </div>
       <p class="climat-trouve" id="climatTrouve" aria-live="polite"></p>
       <div class="actions colonne" id="accueilDebut">
-        <button type="button" class="btn plein" data-debut="vide">Créer mon potager</button>
-        <button type="button" class="btn" data-debut="exemple">Voir un exemple d'abord</button>
+        <button type="button" class="btn plein" data-debut="vide">Continuer</button>
+        <button type="button" class="btn" id="accueilRetour">Retour</button>
       </div>
       <button type="button" class="btn plein" id="accueilOk" hidden>Utiliser ce climat</button>
     </form>
@@ -458,26 +473,26 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=75"></script>
-  <script src="varietes.js?v=75"></script>
-  <script src="credits.js?v=75"></script>
-  <script src="forme.js?v=75"></script>
-  <script src="ciel.js?v=75"></script>
-  <script src="jardin.js?v=75"></script>
-  <script src="parler.js?v=75"></script>
-  <script src="voix.js?v=75"></script>
-  <script src="sol.js?v=75"></script>
-  <script src="journal.js?v=75"></script>
-  <script src="protege.js?v=75"></script>
-  <script src="poules.js?v=75"></script>
-  <script src="eau.js?v=75"></script>
-  <script src="potagers.js?v=75"></script>
-  <script src="quantites.js?v=75"></script>
-  <script src="ranger.js?v=75"></script>
-  <script src="suite.js?v=75"></script>
-  <script src="dossier.js?v=75"></script>
-  <script src="meteo.js?v=75"></script>
-  <script src="complete.js?v=75"></script>
-  <script src="app.js?v=75"></script>
+  <script src="data.js?v=76"></script>
+  <script src="varietes.js?v=76"></script>
+  <script src="credits.js?v=76"></script>
+  <script src="forme.js?v=76"></script>
+  <script src="ciel.js?v=76"></script>
+  <script src="jardin.js?v=76"></script>
+  <script src="parler.js?v=76"></script>
+  <script src="voix.js?v=76"></script>
+  <script src="sol.js?v=76"></script>
+  <script src="journal.js?v=76"></script>
+  <script src="protege.js?v=76"></script>
+  <script src="poules.js?v=76"></script>
+  <script src="eau.js?v=76"></script>
+  <script src="potagers.js?v=76"></script>
+  <script src="quantites.js?v=76"></script>
+  <script src="ranger.js?v=76"></script>
+  <script src="suite.js?v=76"></script>
+  <script src="dossier.js?v=76"></script>
+  <script src="meteo.js?v=76"></script>
+  <script src="complete.js?v=76"></script>
+  <script src="app.js?v=76"></script>
 </body>
 </html>
