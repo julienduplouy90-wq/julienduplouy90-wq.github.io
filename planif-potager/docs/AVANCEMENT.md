@@ -97,6 +97,8 @@
 - Version 73, « Tout le terrain » : l'endroit à laisser libre est un rectangle que l'on trace (rester appuyé et glisser, mesures affichées), au lieu d'un rond ; toucher une zone la remet en culture ; au doigt, un glissé rapide fait toujours défiler la page.
 - Version 74, dupliquer un potager (`copier`, potagers.js) : depuis le menu du nom ou « Gérer mes potagers » ; tout le plan et sa photo, mais ni le carnet de récoltes ni l'historique. Sans place pour la photo, le plan est copié seul et c'est dit. Le bouton « Copier » des éléments du plan s'appelle aussi « Dupliquer ».
 - Version 74, l'application s'ouvre toujours sur le plan, premier onglet. Un point sur « Au jardin » (`signaler`) dit qu'il y a du nouveau : semis, plantation, protection, gel ou canicule ; il part quand on a ouvert la page (`planif-potager-vu`). Téléphone couché : le bandeau « exemple » est posé en bas du plan.
+- Version 75, affichage très agrandi : les choix côte à côte (`.genres`) passent sur deux lignes au lieu de se chevaucher ; noms de la palette jamais plus larges que leur case.
+- Version 75, « Tout le terrain » : formes au choix (au sol, bac, bac carré, rond, surélevé, mélangeables, avec leurs tailles) ; « Cultiver le plus possible » (allées de 1,20 m, bords plus près, petits coins remplis par un second passage) ou « Larges allées » (3 m). Terrain d'essai de 32 × 26 m avec maison : 223 m² au lieu de 134.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
