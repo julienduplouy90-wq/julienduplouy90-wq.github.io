@@ -804,7 +804,7 @@ function creerJardin(app) {
 
   /* ---------- Vue ---------- */
   const grand = matchMedia("(min-width: 821px), (max-height: 500px) and (orientation: landscape)"); // panneau à gauche sur grand écran ou téléphone couché, en bas sinon
-  const visible = () => (papierV ? { haut: 0, bas: 6, gauche: 0 } : document.body.classList.contains("dicte") ? { haut: $("#ditGain").hidden ? 14 : 44, bas: 14, gauche: 0 } : grand.matches ? { haut: 12, bas: 12, gauche: panneau.offsetLeft + panneau.offsetWidth + 10 } : { haut: 52, bas: panneau.offsetHeight + 8, gauche: 0 }); // zone non couverte
+  const visible = () => (papierV ? { haut: 0, bas: 6, gauche: 0 } : document.body.classList.contains("dicte") ? { haut: $("#ditGain").hidden ? 14 : 44, bas: 14, gauche: 0 } : epure() ? { haut: LH < 500 && LW > LH ? 8 : $("#epFin").offsetTop + $("#epFin").offsetHeight + 6, bas: LH - panneau.offsetTop + 8, gauche: 0 } : grand.matches ? { haut: 12, bas: 12, gauche: panneau.offsetLeft + panneau.offsetWidth + 10 } : { haut: 52, bas: panneau.offsetHeight + 8, gauche: 0 }); // zone non couverte
   const ecran = (x, y) => { const X = (x - vue.x) * vue.k, Y = (y - vue.y) * vue.k, c = Math.cos(ang), s = Math.sin(ang); return [X * c - Y * s + LW / 2, X * s + Y * c + LH / 2]; };
   const versSol = (dx, dy) => { const c = Math.cos(ang), s = Math.sin(ang); return [(dx * c + dy * s) / vue.k, (dy * c - dx * s) / vue.k]; }; // un déplacement à l'écran, en cm sur le terrain
   const monde = (px, py) => { const [x, y] = versSol(px - LW / 2, py - LH / 2); return [x + vue.x, y + vue.y]; };
@@ -1159,7 +1159,7 @@ function creerJardin(app) {
     const d = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
     if (d) { e.preventDefault(); changer(o); prendre(o); const [x, y] = versSol(d[0] * vue.k, d[1] * vue.k); o.x += x; o.y += y; dansTerrain(o); emporter(o); fini(o); }
     if (e.key === "Enter" && attente) poser();
-    if (e.key === "Escape") choisir(null);
+    if (e.key === "Escape") { if (!choisi && epure()) return pleinEcran(false); choisir(null); }
     if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); if (o === attente) choisir(null); else supprimer(o); }
   });
   const dansTerrain = (o) => { const t = S().terrain; o.x = Math.max(0, Math.min(t.l, Math.round(o.x * 2) / 2)); o.y = Math.max(0, Math.min(t.w, Math.round(o.y * 2) / 2)); if (t.pts && !dansForme(t.pts, o.x, o.y)) [o.x, o.y] = bordForme(t.pts, o.x, o.y).map((v) => Math.round(v * 2) / 2); };
@@ -1217,7 +1217,27 @@ function creerJardin(app) {
   function rendrePanneau() {
     const id = choisi, h = panneau.offsetHeight; ecrirePanneau(); if (choisi && choisi === id && panneau.offsetHeight > h && !geste && !coinsP.actif() && !document.body.classList.contains("dicte")) { const o = trouver(choisi); if (o) montrer(o); }
   }
+  /* Plein écran : le plan prend tout l'écran, avec une barre en bas. L'élément choisi montre l'essentiel ; « Réglages » ouvre le reste. */
+  const epure = () => document.body.classList.contains("epure"); let epAjout = false, epRegle = null;
+  function pleinEcran(oui) {
+    document.body.classList.toggle("epure", oui); epAjout = false; epRegle = null; if (choisi) choisir(null);
+    panneau.dataset.cle = ""; rendrePanneau(); dessiner(); toutVoir(true); (oui ? $("#epFin") : panneau.querySelector("[data-ep]"))?.focus({ preventScroll: true });
+  }
+  $("#epFin").onclick = () => pleinEcran(false);
+  const NOMS_VUES = { dessin: "Dessin", deux: "Les deux", photo: "Photo" };
+  const barreEpure = () => `<div class="ep-barre"><button type="button" class="btn plein" data-ep="ajout" aria-expanded="${epAjout}">${epAjout ? "Fermer" : "＋ Ajouter"}</button><button type="button" class="btn" data-ep="dire">Dire</button>${S().calque && coinsP.aPhoto() ? `<button type="button" class="btn" data-ep="vue" aria-label="Changer la vue : ${NOMS_VUES[coinsP.vues()]}">${NOMS_VUES[coinsP.vues()]}</button>` : ""}<button type="button" class="btn" data-ep="tout" aria-label="Voir tout le jardin">⤢</button></div>`;
+  function clicEpure(q) {
+    if (q === "ouvrir") return pleinEcran(true);
+    if (q === "ajout") epAjout = !epAjout;
+    if (q === "dire") return $("#planDire").click();
+    if (q === "tout") return toutVoir(true);
+    if (q === "vue") { const V = Object.keys(NOMS_VUES); coinsP.voir(V[(V.indexOf(coinsP.vues()) + 1) % 3]); boutonPhoto(); }
+    if (q === "regle") epRegle = epRegle === choisi ? null : choisi;
+    panneau.dataset.cle = ""; rendrePanneau(); dessinerBientot();
+  }
   function ecrirePanneau() {
+    if (choisi !== epRegle && choisi) epRegle = null;
+    panneau.classList.toggle("leger", epure() && !!choisi && epRegle !== choisi && !metre && !coinsP.actif());
     if (coinsP.actif() && coinsP.perdu()) coinsP.oublier();
     $(".carte-jardin").classList.toggle("coins", coinsP.actif());
     if (coinsP.actif()) {
@@ -1230,18 +1250,19 @@ function creerJardin(app) {
     }
     const o = choisi && trouver(choisi); if (choisi && !o) choisi = null;
     panneau.classList.toggle("apercu", !!attente);
-    const cle = o ? (o === attente ? "a" : "o") + o.id + (o === attente ? "" : ligneOrdre(o)) + ligneAvis(o) + JSON.stringify([long(o), larg(o), o.rot, o.aspect, o.nom, o.litres, o.abri, o.note, o.ne, o.auto, o.prof, o.bac, o.pieds, genreVu === o.id && o.cols ? app.autresGenre(o).length : 0, o.poules, o.coq, o.type === "poulailler" ? recouvertes(o).map((p) => p.nom) : o.type === "serre" ? dansSerre(o).map((p) => [p.id, p.nom, p.cols, p.rows, Object.keys(p.cases).length > 0]) : 0, !!o.pts, o.cols ? app.manque(o) : "", o.cols ? app.aProteger(o) : 0]) : "liste";
+    const cle = o ? (o === attente ? "a" : "o") + o.id + (o === attente ? "" : ligneOrdre(o)) + ligneAvis(o) + JSON.stringify([long(o), larg(o), o.rot, o.aspect, o.nom, o.litres, o.abri, o.note, o.ne, o.auto, o.prof, o.bac, o.pieds, genreVu === o.id && o.cols ? app.autresGenre(o).length : 0, o.poules, o.coq, o.type === "poulailler" ? recouvertes(o).map((p) => p.nom) : o.type === "serre" ? dansSerre(o).map((p) => [p.id, p.nom, p.cols, p.rows, Object.keys(p.cases).length > 0]) : 0, !!o.pts, o.cols ? app.manque(o) : "", o.cols ? app.aProteger(o) : 0]) : "liste" + epure();
     if (panneau.dataset.cle === cle) return;
     const defile = panneau.querySelector(".aspects")?.scrollLeft || 0; // la liste des espèces reste où elle était
     panneau.dataset.cle = cle; panneau.classList.toggle("ouvert", !!o); panneau.classList.remove("deplie");
+    panneau.classList.toggle("ep-ajout", !o && epAjout);
     if (!o) {
-      panneau.innerHTML = `<p class="mot"><span>Touchez un élément pour le régler, ou choisissez-en un à ajouter.</span><button type="button" class="tout-voir" data-tout="1" aria-expanded="false">Tout voir</button></p><div class="ajouts">${[...new Set([...PALETTE, ...Object.keys(TYPES_JARDIN)])].map((t) => [t, TYPES_JARDIN[t]]).map(([t, D]) => `<button type="button" data-ajout="${t}"><img src="${vignette(t)}" alt=""><span>${D.nom}</span></button>`).join("")}</div>`;
+      panneau.innerHTML = `${epure() ? barreEpure() : ""}<p class="mot"><span>Touchez un élément, ou ajoutez-en un.</span><button type="button" class="tout-voir" data-ep="ouvrir">Plein écran</button><button type="button" class="tout-voir" data-tout="1" aria-expanded="false">Tout voir</button></p><div class="ajouts">${[...new Set([...PALETTE, ...Object.keys(TYPES_JARDIN)])].map((t) => [t, TYPES_JARDIN[t]]).map(([t, D]) => `<button type="button" data-ajout="${t}"><img src="${vignette(t)}" alt=""><span>${D.nom}</span></button>`).join("")}</div>`;
       return;
     }
     const t = type(o), v = (n) => +(n / 100).toFixed(2), pas = o.cols ? 0.25 : 0.1;
     const champ = (q, n, txt) => `<label><span>${txt}</span><input type="number" inputmode="decimal" data-champ="${q}" min="0.05" max="100" step="any" value="${v(n)}" aria-label="${txt} en mètres"></label>`;
     panneau.innerHTML = `${o === attente ? '<p class="mot"><b>Aperçu :</b> glissez-le à sa place.</p>' : ""}
-      <div class="ligne-nom"><input class="nom" data-champ="nom" value="${esc(o.nom || "")}" placeholder="${ESPECES[o.aspect]?.re || ESPECES[o.aspect]?.fl ? espece(o) + " : quelle variété ?" : T(o).nom}" maxlength="40" aria-label="Nom">${o === attente ? "" : `<button type="button" class="btn-note" data-act="note">${o.note ? "Voir la note" : "+ Note"}</button>${o.cols ? '<button type="button" class="btn-note btn-terre" data-act="sol">Sol</button>' + `<button type="button" class="btn-note btn-pro${app.aProteger(o) ? " signal" : ""}" data-act="proteger">Protéger</button>` : ""}`}<button type="button" class="fermer" data-act="fermer" aria-label="Fermer">✕</button></div>
+      <div class="ligne-nom"><input class="nom" data-champ="nom" value="${esc(o.nom || "")}" placeholder="${ESPECES[o.aspect]?.re || ESPECES[o.aspect]?.fl ? espece(o) + " : quelle variété ?" : T(o).nom}" maxlength="40" aria-label="Nom">${o === attente ? "" : `<button type="button" class="btn-note" data-act="note">${o.note ? "Voir la note" : "+ Note"}</button>${o.cols ? '<button type="button" class="btn-note btn-terre" data-act="sol">Sol</button>' + `<button type="button" class="btn-note btn-pro${app.aProteger(o) ? " signal" : ""}" data-act="proteger">Protéger</button>` : ""}`}<button type="button" class="btn ep-regle" data-ep="regle" aria-expanded="${epRegle === o.id}">${epRegle === o.id ? "Réduire" : "Réglages"}</button><button type="button" class="fermer" data-act="fermer" aria-label="Fermer">✕</button></div>
       ${ligneAvis(o)}${o.cols ? boutonsGenre(o) + lienGenre(o) : ""}
       ${T(o).point ? "" : `<div class="mesures">${T(o).rond ? champ("l", long(o), t === "arbre" ? "Largeur" : "Diamètre") : champ("l", long(o), PORTES.has(t) ? "Largeur" : "Longueur") + champ("w", larg(o), t === "cloture" || PORTES.has(t) ? "Épaisseur" : "Largeur")}<em>m</em>${o.cols && estBac(o) ? `<label class="prof"><span>Prof. cm</span><input type="number" inputmode="numeric" data-champ="prof" min="5" max="200" value="${o.prof || ""}" placeholder="?" aria-label="Profondeur du bac en centimètres"></label>` : ""}${t === "arbre" ? `<label class="age"><span>Âge</span><input type="number" inputmode="numeric" data-champ="age" min="0" max="150" value="${Number.isFinite(o.ne) ? ageArbre(o) : ""}" placeholder="?" aria-label="Âge de l'arbre en années"><em>ans</em></label>` : ""}
         ${T(o).rond || !A_COINS.has(t) ? "" : '<button type="button" data-act="coins">Forme libre</button>'}</div>
@@ -1317,9 +1338,10 @@ function creerJardin(app) {
     const b = e.target.closest("button"); if (!b) return;
     const s = S();
     if (coinsP.actif()) return coinsP.clic(b);
+    if (b.dataset.ep) return clicEpure(b.dataset.ep);
     if (b.dataset.tout) { const o = panneau.classList.toggle("deplie"); b.textContent = o ? "Réduire" : "Tout voir"; b.setAttribute("aria-expanded", o); return; }
     if (b.dataset.ajout) {
-      const t = b.dataset.ajout, D = TYPES_JARDIN[t]; if ((s.objets || []).length >= 200) return app.info("200 éléments au maximum.");
+      epAjout = false; const t = b.dataset.ajout, D = TYPES_JARDIN[t]; if ((s.objets || []).length >= 200) return app.info("200 éléments au maximum.");
       const ici = agrandi(); let o;
       if (t === "planche" || t === "bac" || t === "bacrect") { o = app.nouvellePlanche(t === "bac", t === "bacrect"); if (!ici && !placeLogique(o)) placer(o); }
       else { o = { id: app.uid(), type: t, rot: 0, l: Math.min(D.l, s.terrain.l), w: Math.min(D.w, s.terrain.w), aspect: D.aspects?.[0] }; if (D.rond) o.w = o.l; tailleAdulte(o); if (t === "poulailler") { o.poules = 3; if (ici) Object.assign(o, parcConseille(3, s.terrain)); else parcPour(o, true); } else if (!ici && !placeLogique(o)) auCentre(o); }
@@ -1409,7 +1431,7 @@ function creerJardin(app) {
 
   function rendre() {
     const t = S().terrain; $("#terrainVide").hidden = !!t;
-    if (!t) { choisi = attente = null; vue = null; return; }
+    if (!t) { choisi = attente = null; vue = null; document.body.classList.remove("epure"); return; }
     if (!pince) { const a = ((S().sens || 0) * Math.PI) / 180; if (Math.abs(a - ang) > 0.01) { ang = a; vue = null; } angI = ang; boussole(); }
     preparer();
     if (document.body.dataset.vue !== "plan" || document.body.dataset.plan !== "jardin") return;

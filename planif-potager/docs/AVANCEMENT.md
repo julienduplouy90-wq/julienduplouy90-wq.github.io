@@ -70,6 +70,7 @@
 - Version 64, plan : « Revêtement » (cailloux, gravier, herbe, BRF, écorces, paille, sable, pouzzolane, ardoise, terre), toujours sous le reste et jamais compté comme un obstacle (`auSol`, `genants`) ; les allées et terrasses ont aussi plus de matières.
 - Version 64, serre : « ＋ Au bout » ajoute une planche en travers quand la serre est pleine dans la longueur ; les autres raccourcissent, avec demande si des légumes sont plantés au bout (`boutSerre`). Sur téléphone, le choix Dessin / Les deux / Photo est en ligne en haut et le plan se recale quand le panneau grandit.
 - Version 64, plan : un arbre ou un arbuste au-dessus d'un bac devient transparent ; l'avertissement « Passage étroit » est dans le panneau de l'élément choisi, avec « Ignorer » : il ne couvre plus le plan.
+- Version 64, « Plein écran » (panneau du plan) : le plan occupe tout l'écran, une barre Ajouter / Dire / vue / ⤢ en bas ; l'élément choisi n'affiche que son nom et ses actions, « Réglages » ouvre le reste (`body.epure`).
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
