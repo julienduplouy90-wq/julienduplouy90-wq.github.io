@@ -82,6 +82,7 @@
 - Version 67, poulailler : « Placer la cabane dans le parc », en la glissant ou en touchant sa place (`cabanePoules`, `o.cabane`) ; elle reste entière dans le parc, même de forme libre.
 - Version 67, revêtement : contour en rondins, planches, parpaings, pierres ou briques (`BORDS`, `o.bord`), sur toutes les formes, aussi à la voix (« entoure le gravier de rondins »).
 - Version 67, treillis : droit, en arche (au-dessus d'une allée), ou d'un bac à l'autre : il trouve seul deux bacs ou planches face à face, à 3 m au plus (`relier`). À la voix : « un treillis entre le bac 1 et le bac 2 ».
+- Version 68, angle : rester appuyé sur − ou + tourne l'élément en continu, de plus en plus vite, jusqu'au relâchement ; un seul « Annuler » pour tout le geste.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
