@@ -176,9 +176,11 @@ function creerJardin(app) {
     }
     return m;
   }
+  // La planche en travers au bout de la serre touche les autres exprès : on y va par les passages entre elles.
+  const enTravers = (a, b) => !a.rond && !b.rond && Math.abs(Math.cos(rad(a) - rad(b))) < 0.09 && tous().some((r) => r.type === "serre" && contient(r, a.x, a.y) && contient(r, b.x, b.y));
   function passages(tous1) { // tous1 : même ceux que l'on a choisi d'ignorer
     const P = tous().filter((p) => p.cols), out = [];
-    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = distance(P[i], P[j]); if (d[0] > 3 && d[0] < PASSAGE_MIN - 0.5 && (tous1 || !P[i].tu?.includes("p:" + P[j].nom))) out.push([P[i], P[j], ...d]); }
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = distance(P[i], P[j]); if (d[0] > 3 && d[0] < PASSAGE_MIN - 0.5 && !(d[0] < 32 && enTravers(P[i], P[j])) && (tous1 || !P[i].tu?.includes("p:" + P[j].nom))) out.push([P[i], P[j], ...d]); }
     return out;
   }
   // Terrain qui n'est pas un rectangle : ce rectangle tient-il dedans ? Et un point au milieu.
@@ -228,17 +230,42 @@ function creerJardin(app) {
     const pas = (x) => Math.max(25, Math.round(x / 25) * 25), T = [c1, ...rangs, c2].filter(Boolean), larges = (g) => { const fixe = T.reduce((s, x) => s + (x.w ? pas(x.w) : 0), 0), n = T.filter((x) => !x.w).length, reste = W - 16 - fixe - (T.length - 1) * g; return reste < 25 * n ? null : n ? Math.min(100, Math.floor(reste / n / 25) * 25) : 25; };
     let g = PASSAGE_MIN, lar = larges(g); if (T.length > 1 && (!lar || lar < 50)) for (const h of [40, 30]) { const z = larges(h); if (z && z > (lar || 0)) { lar = z; g = h; if (z >= 50) break; } } if (!lar) return mis;
     const P = dansSerre(r).filter((p) => !L.some((x) => x.p.id === p.id)), poser = (x, s, t, l, w, travers) => { const b = { cols: Math.max(2, Math.min(120, Math.floor(l / 25))), rows: Math.max(1, Math.min(40, Math.round(w / 25))), x: r.x + s * u[0] + t * v[0], y: r.y + s * u[1] + t * v[1], rot: ((r.rot || 0) + (debout ? 90 : 0) + (travers ? 90 : 0)) % 360 }; if (P.some((p) => distance(p, b)[0] <= 5) || !coins(b).every((z) => contient(r, ...z, 1))) return; Object.assign(x.p, b); mis.add(x.p.id); };
-    let d0 = -Lg / 2 + 5, d1 = Lg / 2 - 5; for (const s of [1, -1]) for (const x of bouts[s]) { const w = Math.min(pas(x.w || 75), Lg / 2), t = s > 0 ? d1 - w / 2 : d0 + w / 2; poser(x, t, 0, Math.min(x.l || W, W - 16), w, true); if (s > 0) d1 -= w + 5; else d0 += w + 5; }
+    let d0 = -Lg / 2 + 5, d1 = Lg / 2 - 5; for (const s of [1, -1]) for (const x of bouts[s]) { const B = P.length && !mis.size && L.length === 1 && boutSerre(r, s, x.w, x.l); if (B && !B.perdus) { B.rac.forEach(raccourcir); Object.assign(x.p, B.b); mis.add(x.p.id); continue; } const w = Math.min(pas(x.w || 75), Lg / 2), t = s > 0 ? d1 - w / 2 : d0 + w / 2; poser(x, t, 0, Math.min(x.l || W, W - 16), w, true); if (s > 0) d1 -= w + 5; else d0 += w + 5; }
     const l0 = d1 - d0; const lw = (x) => (x.w ? pas(x.w) : lar), long1 = (x) => Math.min(x.l || l0, l0), q = (x, t) => { const l = Math.floor(long1(x) / 25) * 25; poser(x, (d0 + d1) / 2, t, l, lw(x)); };
     const bas = c1 ? -W / 2 + 8 + lw(c1) : -W / 2 + 8, haut = c2 ? W / 2 - 8 - lw(c2) : W / 2 - 8; if (c1) q(c1, bas - lw(c1) / 2); if (c2) q(c2, haut + lw(c2) / 2); const vide = (haut - bas - rangs.reduce((s, x) => s + lw(x), 0)) / (rangs.length + 1); let t = bas + vide; for (const x of rangs) { q(x, t + lw(x) / 2); t += lw(x) + vide; }
     majSerres(); return mis;
+  }
+  /* Une planche en travers, au bout : celles qui sont en longueur raccourcissent pour lui laisser la place.
+     Renvoie { b : la place, rac : [planche, colonnes en moins, au début ?], perdus : cases plantées qui partent }, au bout où l'on perd le moins. */
+  function boutSerre(r, cote, cm, lg) {
+    const debout = larg(r) > long(r), Lg = Math.max(long(r), larg(r)), W = Math.min(long(r), larg(r)), a = rad(r) + (debout ? Math.PI / 2 : 0), u = [Math.cos(a), Math.sin(a)], P = dansSerre(r); let m = null;
+    const cols = Math.floor(Math.min(lg || W, W - 16) / 25); if (cols < 4 || r.pts) return null; // forme libre : à la main
+    for (const s of cote ? [cote] : [1, -1]) for (const rows of cm ? [Math.max(1, Math.round(cm / 25))] : [3, 2]) {
+      const t = s * (Lg / 2 - 5 - (rows * 25) / 2), b = { cols, rows, x: r.x + t * u[0], y: r.y + t * u[1], rot: ((r.rot || 0) + (debout ? 90 : 0) + 90) % 360 }, rac = []; let perdus = 0, bon = true;
+      for (const p of P) { if (distance(p, b)[0] > 4) continue; // celle-ci gêne : peut-on la raccourcir ?
+        const c = Math.cos(rad(p)) * u[0] + Math.sin(rad(p)) * u[1]; if (p.rond || Math.abs(c) < 0.996) { bon = false; break; }
+        const bout = s * ((p.x - r.x) * u[0] + (p.y - r.y) * u[1]) + long(p) / 2, n = Math.ceil((bout - (Lg / 2 - 5 - rows * 25) + 5) / 25 - 0.01), debut = s * c < 0; if (n < 1 || p.cols - n < 4) { bon = false; break; }
+        for (const k of Object.keys(p.cases || {})) { const [y, x] = k.split(",").map(Number); if (y < p.rows && x < p.cols && (debut ? x < n : x >= p.cols - n)) perdus++; } rac.push([p, n, debut]); }
+      if (bon && (!m || perdus < m.perdus)) m = { b, rac, perdus };
+    }
+    return m;
+  }
+  function raccourcir([p, n, debut]) {
+    const c = Math.cos(rad(p)), s = Math.sin(rad(p)), d = (n * 12.5) * (debut ? 1 : -1), garde = (l) => Object.fromEntries(Object.entries(l).map(([k, v]) => { const [y, x] = k.split(",").map(Number); return [y, debut ? x - n : x, v]; }).filter(([, x]) => x >= 0 && x < p.cols - n).map(([y, x, v]) => [y + "," + x, v]));
+    for (const k of ["cases", "sous", "suiv"]) if (p[k]) p[k] = garde(p[k]); if (p.hist) p.hist = p.hist.map((h) => ({ ...h, cases: garde(h.cases || {}) }));
+    p.cols -= n; p.x += d * c; p.y += d * s;
+  }
+  async function planterBout(r) {
+    let B = boutSerre(r); if (!B) return app.info("Pas la place au bout de cette serre.");
+    if (B.perdus && !(await app.demander("Raccourcir les planches pour faire de la place ? Les légumes plantés au bout seront enlevés."))) return; if (!trouver(r.id) || !(B = boutSerre(r))) return;
+    app.memo(); B.rac.forEach(raccourcir); const p = Object.assign(app.nouvellePlanche(), B.b); S().planches.push(p); majSerres(); app.rendre(); montrer(r); app.info(`${p.nom} ajoutée en travers, au bout ✔`);
   }
   function planterSerre(r, tout) {
     const L = tout ? libresSerre(r) : [libresSerre(r)[0] || placeSerre(r)].filter(Boolean); if (!L.length) return app.info("Plus de place dans cette serre.");
     app.memo(); const noms = []; for (const b of L) { const p = Object.assign(app.nouvellePlanche(), b); S().planches.push(p); noms.push(p.nom); } majSerres(); app.rendre(); montrer(r); app.info(`${noms.join(" et ")} ajoutée${noms.length > 1 ? "s" : ""} dans la serre ✔`);
   }
   const ligneOrdre = (o) => { const { dessus, dessous } = autour(o); return dessus.length || dessous.length ? `<div class="ordre">${dessus.length ? '<button type="button" data-act="dessus">Mettre dessus</button>' : ""}${dessous.length ? '<button type="button" data-act="dessous">Mettre dessous</button>' : ""}</div>` : ""; };
-  const ligneSerre = (r) => { const P = dansSerre(r), n = libresSerre(r).length, place = n || placeSerre(r); return `<div class="serre-dedans"><div class="tete"><b>Dans la serre</b>${place ? `<button type="button" class="btn${P.length ? "" : " plein"}" data-act="serre-une">＋ Planche</button>` : "<span>Elle est pleine</span>"}${n > 1 ? `<button type="button" class="btn" data-act="serre-tout">Remplir (${n})</button>` : ""}</div>${P.length ? `<ul>${P.map((p) => `<li><button type="button" data-planter="${p.id}" aria-label="Planter dans ${esc(p.nom)}"><span>${esc(p.nom)}<small>${mesures(p)}</small></span><b>Planter</b></button></li>`).join("")}</ul>` : ""}</div>`; };
+  const ligneSerre = (r) => { const P = dansSerre(r), n = libresSerre(r).length, place = n || placeSerre(r), bout = P.length && !n && boutSerre(r); return `<div class="serre-dedans"><div class="tete"><b>Dans la serre</b>${place ? `<button type="button" class="btn${P.length ? "" : " plein"}" data-act="serre-une">＋ Planche</button>` : bout ? "" : "<span>Elle est pleine</span>"}${bout ? '<button type="button" class="btn" data-act="serre-bout" aria-label="Ajouter une planche en travers, au bout">＋ Au bout</button>' : ""}${n > 1 ? `<button type="button" class="btn" data-act="serre-tout">Remplir (${n})</button>` : ""}</div>${P.length ? `<ul>${P.map((p) => `<li><button type="button" data-planter="${p.id}" aria-label="Planter dans ${esc(p.nom)}"><span>${esc(p.nom)}<small>${mesures(p)}</small></span><b>Planter</b></button></li>`).join("")}</ul>` : ""}</div>`; };
   // Ce qui est dans la serre la suit : on note sa place par rapport à elle, puis on la remet.
   let groupe = null;
   const prendre = (r) => { groupe = r.type === "serre" ? { r, L: tous().filter((q) => q !== r && Number.isFinite(q.x) && contient(r, q.x, q.y) && long(q) * larg(q) < long(r) * larg(r)).map((q) => [q, ...versLocal(r, q.x, q.y), (q.rot || 0) - (r.rot || 0)]) } : null; };
@@ -870,7 +897,7 @@ function creerJardin(app) {
     if (!vue) return; // carte jamais affichée : elle s'ouvrira sur tout le terrain
     const { x1, x2, y1, y2 } = cadreE(o), v = visible(), h = LH - v.bas; let sx = 0, sy = 0;
     if (x2 < v.gauche + 40 || x1 > LW - 40) sx = (x1 + x2) / 2 - (LW + v.gauche) / 2;
-    if (y2 > h || y1 < v.haut) { if (y2 - y1 < h - v.haut) sy = y2 > h ? y2 - h + 10 : y1 - v.haut - 26; else sy = (y1 + y2) / 2 - LH / 2; }
+    if (y2 > h || y1 < v.haut) { if (y2 - y1 < h - v.haut) sy = y2 > h ? y2 - h + 10 : y1 - v.haut - 26; else sy = (y1 + y2) / 2 - (v.haut + h) / 2; }
     decaler(sx, sy);
   }
   function mesurer() {
@@ -1180,7 +1207,11 @@ function creerJardin(app) {
     });
   }
   const esc = app.esc;
+  // Le panneau a grandi : l'élément choisi ne doit pas se retrouver caché derrière.
   function rendrePanneau() {
+    const id = choisi, h = panneau.offsetHeight; ecrirePanneau(); if (choisi && choisi === id && panneau.offsetHeight > h && !geste && !coinsP.actif() && !document.body.classList.contains("dicte")) { const o = trouver(choisi); if (o) montrer(o); }
+  }
+  function ecrirePanneau() {
     if (coinsP.actif() && coinsP.perdu()) coinsP.oublier();
     $(".carte-jardin").classList.toggle("coins", coinsP.actif());
     if (coinsP.actif()) {
@@ -1303,6 +1334,7 @@ function creerJardin(app) {
     if (a === "dessus" || a === "dessous") return empiler(o, a === "dessus");
     if (a === "age") { changer(o); o.auto = true; suivreAge(o); panneau.dataset.cle = ""; return fini(o); }
     if (a === "coins") { if (o === attente) { poser(); choisir(o); } return coinsP.ouvrir(o); } // depuis l'aperçu : on le pose, puis on place ses coins
+    if (a === "serre-bout") return void planterBout(o);
     if (a === "serre-une" || a === "serre-tout") return planterSerre(o, a === "serre-tout");
     if (a === "note") return app.noter(o);
     if (a === "eau") return app.eau();
