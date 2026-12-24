@@ -140,9 +140,9 @@ function creerJardin(app) {
     }
     return m;
   }
-  function passages() {
+  function passages(tous1) { // tous1 : même ceux que l'on a choisi d'ignorer
     const P = tous().filter((p) => p.cols), out = [];
-    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = distance(P[i], P[j]); if (d[0] > 3 && d[0] < PASSAGE_MIN - 0.5) out.push([P[i], P[j], ...d]); }
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = distance(P[i], P[j]); if (d[0] > 3 && d[0] < PASSAGE_MIN - 0.5 && (tous1 || !P[i].tu?.includes("p:" + P[j].nom))) out.push([P[i], P[j], ...d]); }
     return out;
   }
   // Première place libre, en rangées, avec 60 cm autour.
