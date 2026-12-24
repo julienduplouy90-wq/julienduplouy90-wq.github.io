@@ -1021,3 +1021,10 @@ body.epure[data-vue="plan"][data-plan="jardin"] .toast { bottom: auto; top: calc
 body.epure .panneau.apercu.leger .ligne-nom { display: none; } body.epure .panneau.leger .ligne-nom .nom { flex: 1 1 0; min-width: 0; } body.epure .panneau.leger .actes { margin-top: 6px; }
 body.epure .panneau:not(.leger) .fermer[data-act="fermer"]:not(:only-child) { display: none; } body.epure .panneau:not(.leger) .ligne-nom:has(.metre-titre) .fermer { display: block; } @media (max-width: 340px) { body.epure .panneau:not(.leger) .ligne-nom .nom { flex: 1 0 55%; } body.epure .panneau:not(.leger) .ligne-nom .btn-note { flex: 1 0 28%; padding: 4px 6px; } }
 @media (max-height: 500px) and (orientation: landscape) { body.epure[data-vue="plan"][data-plan="jardin"] .toast { top: 8px; } }
+/* La saison en mouvement */
+.saison-tete #saisonJoue { width: 44px; min-height: 40px; padding: 0; justify-content: center; flex: none; } #saisonMois { font-size: 19px; flex: 1; } #saisonKg { color: var(--vert); font-weight: 600; font-size: 14px; white-space: nowrap; }
+#saisonT { display: block; width: 100%; margin: 8px 0 4px; height: 28px; accent-color: var(--vert); } #saisonDit { min-height: 51px; font-size: 13px; line-height: 17px; color: var(--encre); } #saisonDit span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #saisonDit b { color: var(--vert); }
+.panneau.en-saison { overflow: hidden; } .panneau:not(.ouvert) .mot:not(:has(span)) button { flex: 1; padding: 0 6px; white-space: nowrap; }
+@media (max-width: 340px) { .ep-barre { gap: 4px; } .ep-barre .btn { padding: 6px 7px; font-size: 14px; } .tout-voir { font-size: 13px; } }
+@media (max-height: 500px) and (orientation: landscape) { body.epure .panneau.en-saison { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; align-items: center; } body.epure .en-saison #saisonDit { grid-column: 1 / -1; min-height: 34px; columns: 2; } }
+@media (max-height: 500px) and (orientation: landscape) { body:not(.epure) #saisonKg span { display: none; } }

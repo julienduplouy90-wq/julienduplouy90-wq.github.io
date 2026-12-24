@@ -572,9 +572,10 @@ function creerJardin(app) {
   }
   // Une planche avec ses légumes, chacun à sa taille ; gardée en image tant que son contenu ne change pas.
   const BORD = 20; let moisVu = null; // mois montré (0 = janvier) : seuls les légumes en terre, à leur taille du moment
+  const nu = (p) => !!saison && !papierV && p.id !== "v"; // pendant l'animation : la terre seule, les légumes sont dessinés par-dessus
   function imagePlanche(p) {
     const inc = p.id === "v" ? 0 : angI;
-    const cle = "p" + (p.rond ? "o" : p.bac ? "b" : "") + p.cols + "x" + p.rows + "r" + (p.rot || 0) + (inc ? "a" + inc.toFixed(3) : "") + (moisVu === null ? "" : "m" + moisVu + (p.serre ? "s" : "")) + JSON.stringify([p.cases, p.sous]);
+    const cle = "p" + (p.rond ? "o" : p.bac ? "b" : "") + p.cols + "x" + p.rows + "r" + (p.rot || 0) + (inc ? "a" + inc.toFixed(3) : "") + (moisVu === null ? "" : "m" + moisVu + (p.serre ? "s" : "")) + (nu(p) ? "nu" : JSON.stringify([p.cases, p.sous]));
     if (!cache.has(cle) && cache.size > 160) for (const k of cache.keys()) if (k[0] === "p") cache.delete(k);
     return memoire(cle, () => {
       const l = long(p), w = larg(p), e = Math.min(2.4, 1800 / (Math.max(l, w) + 2 * BORD)), [c, g] = feuille((l + 2 * BORD) * e, (w + 2 * BORD) * e);
@@ -592,11 +593,16 @@ function creerJardin(app) {
       }
       g.fillStyle = M.terre(); g.fillRect(0, 0, l, w); g.fillStyle = "rgba(0,0,0,.22)"; g.fillRect(0, 0, l, 4); g.fillRect(0, 0, 4, w);
       }
+      if (!nu(p)) poserPlants(g, p, inc, moisVu === null ? () => 1 : (t) => app.pousse(t.id, p.serre, moisVu));
+      return c;
+    });
+  }
+  function poserPlants(g, p, inc, taille) {
       // Les photos de plants sont vues un peu de face : elles restent droites à l'écran même si la planche est tournée,
       // et celles du bas de l'écran passent devant.
       const A = rad(p) + inc, pieds = [], fils = [];
       for (const t of app.plants(p)) {
-        const pousse = moisVu === null ? 1 : app.pousse(t.id, p.serre, moisVu); if (!pousse) continue;
+        const pousse = taille(t); if (!pousse) continue;
         const cu = app.culture(t.id), n = Math.min(25, app.nbPlants(cu, t.w * t.h)), L = t.w * 25, H = t.h * 25, im = photo(cu.idb);
         const gx = Math.max(1, Math.min(n, Math.round(Math.sqrt((n * L) / H) + 0.2))), gy = Math.ceil(n / gx), z = Math.min(L / gx, H / gy) * (n === 1 ? 1.12 : 1.22) * pousse;
         for (let i = 0; i < n; i++) {
@@ -616,9 +622,40 @@ function creerJardin(app) {
         g.restore();
       }
       for (const f of fils) f();
-      return c;
-    });
   }
+  /* ---------- La saison en mouvement ---------- */
+  let saison = null; // { t : le moment de l'année en mois (0 = 1er janvier), joue, de, B : récoltes par mois, G : gestes par mois }
+  // Taille d'un légume à ce moment : elle glisse d'un mois à l'autre, il sort de terre et part à la récolte en fin de mois.
+  function tailleSaison(id, serre, t) {
+    const m = Math.min(11, Math.floor(t)), f = t - m, a = app.pousse(id, serre, m), b = m < 11 ? app.pousse(id, serre, m + 1) : a, v = Math.max(0, (f - 0.7) / 0.3);
+    return a && b ? a + (b - a) * f : a ? a * (1 - v) : b * v;
+  }
+  const cultivees = () => S().planches.filter((p) => Number.isFinite(p.x) && Object.keys(p.cases).length);
+  function lancerSaison() {
+    if (choisi) choisir(null); const P = cultivees(); if (!P.length) return;
+    const premier = [...Array(12).keys()].find((m) => P.some((p) => app.plants(p).some((t) => app.pousse(t.id, p.serre, m)))); if (premier === undefined) return app.info("Rien ne pousse cette année-là : regardez le mois de démarrage du potager.");
+    const de = Math.max(0, premier - 0.4), av = vue && !agrandi() ? { ...vue } : null; saison = { av, t: de, de, joue: true, mois: -1, kg: app.kgMois(P), G: Array.from({ length: 12 }, (_, m) => app.gestes(P, m)) };
+    rendrePanneau(); if (av) { toutVoir(true); saison.vue1 = { ...vue }; } requestAnimationFrame(avancer); // le panneau est plus haut : on recule pour garder tout le jardin en vue
+  }
+  function finirSaison() { if (!saison) return; const { av, vue1 } = saison; saison = null; if (av && vue && vue1 && vue.k === vue1.k && vue.x === vue1.x && vue.y === vue1.y) vue = av; panneau.dataset.cle = ""; rendrePanneau(); dessinerBientot(); }
+  let instant = 0;
+  function avancer(h) {
+    if (!saison?.joue) { instant = 0; return; }
+    if (!boite.offsetParent && getComputedStyle(boite).position !== "fixed" || document.hidden) { saison.joue = false; instant = 0; return majSaison(); }
+    if (instant) saison.t += Math.min(100, h - instant) / 1700; instant = h;
+    if (saison.t >= 11.99) { saison.t = 11.99; saison.joue = false; instant = 0; }
+    majSaison(); dessinerBientot(); if (saison.joue) requestAnimationFrame(avancer);
+  }
+  const NOMS_MOIS = "Janvier Février Mars Avril Mai Juin Juillet Août Septembre Octobre Novembre Décembre".split(" ");
+  function majSaison() {
+    const q = (s) => panneau.querySelector(s); if (!saison || !q("#saisonT")) return; const { t, kg, G } = saison, m = Math.floor(t), dit = (l) => l.slice(0, 3).join(", ") + (l.length > 3 ? ` et ${l.length - 3} autre${l.length > 4 ? "s" : ""}` : "");
+    q("#saisonT").value = t; q("#saisonT").setAttribute("aria-valuetext", NOMS_MOIS[m]);
+    const n = kg.reduce((a, x, i) => a + (i < m ? x : i === m ? x * (t - m) : 0), 0); q("#saisonKg").innerHTML = n >= 0.5 ? `${Math.round(n).toLocaleString("fr-FR")} kg<span> récolté${n >= 1.5 ? "s" : ""}</span>` : "";
+    if (saison.vu !== saison.joue) { saison.vu = saison.joue; q("#saisonJoue").textContent = saison.joue ? "❚❚" : "▶"; q("#saisonJoue").setAttribute("aria-label", saison.joue ? "Pause" : "Lire"); }
+    if (saison.mois !== m) { saison.mois = m; q("#saisonMois").textContent = NOMS_MOIS[m]; const g = G[m], L = [[g.semer, "Semer"], [g.planter, "Planter"], [g.recolter, "Récolter"]].filter(([l]) => l.length); q("#saisonDit").innerHTML = L.length ? L.map(([l, n]) => `<span><b>${n}</b> ${esc(dit(l.map((x) => x.replace(/ \(.*\)$/, ""))))}</span>`).join("") : "<span>Rien à faire ce mois-ci.</span>"; }
+  }
+  const panneauSaison = () => `<div class="ligne-nom saison-tete"><button type="button" class="btn plein" id="saisonJoue" data-ep="jouer"></button><b id="saisonMois"></b><span id="saisonKg"></span><button type="button" class="fermer" data-ep="finsaison" aria-label="Fermer">✕</button></div><input type="range" id="saisonT" min="0" max="11.99" step="0.01" aria-label="Moment de l'année"><div id="saisonDit"></div>`;
+  panneau.addEventListener("input", (e) => { if (e.target.id !== "saisonT" || !saison) return; saison.joue = false; saison.t = +e.target.value; majSaison(); dessinerBientot(); });
   // Petits fruits et vigne : touffes de feuilles et fruits, gardées en image.
   function rhubarbe(g, l, w, E, r) {
     const n = Math.max(1, Math.round(Math.max(l, w) / Math.min(l, w))), R = Math.min(l, w) / 2; // un pied par largeur
@@ -694,9 +731,11 @@ function creerJardin(app) {
       g.rotate(a); barre(L); g.restore(); }
     for (const s of [-1, 1]) { const x = (s * l) / 2 - 11, y = -e / 2; g.fillStyle = "rgba(20,30,15,.35)"; g.fillRect(x + 4, y + 5, 22, e); g.fillStyle = bois ? "#5c3d22" : "#8f8a7e"; g.fillRect(x, y, 22, e); g.fillStyle = bois ? "#94683d" : "#c9c4b6"; g.fillRect(x + 3, y + 3, 16, e - 6); }
   }
+  // Pendant l'animation, les légumes sont dessinés un par un à leur taille du moment, par-dessus la terre nue.
+  const enSaison = (g, o) => { if (!nu(o) || !o.cases) return; g.save(); g.translate(-long(o) / 2, -(o.rond ? long(o) : larg(o)) / 2); poserPlants(g, o, angI, (t) => tailleSaison(t.id, o.serre, saison.t)); g.restore(); };
   const PEINDRE = {
     allee: sol, terrasse: sol, revetement: sol, maison: toit, cabanon: toit,
-    bac(g, o) { ombre(g, o, 12, true); const i = imagePlanche(o); g.drawImage(i, -long(o) / 2 - BORD, -long(o) / 2 - BORD, long(o) + 2 * BORD, long(o) + 2 * BORD); proteges(g, o); },
+    bac(g, o) { ombre(g, o, 12, true); const i = imagePlanche(o); g.drawImage(i, -long(o) / 2 - BORD, -long(o) / 2 - BORD, long(o) + 2 * BORD, long(o) + 2 * BORD); enSaison(g, o); proteges(g, o); },
     petitfruit(g, o) { g.drawImage(...massif(o)); },
     mare(g, o) {
       const l = o.l, w = o.w, r = hasard(graine(o.id)), B = Math.min(18, Math.min(l, w) * 0.12), nat = o.aspect !== "bassin";
@@ -725,7 +764,7 @@ function creerJardin(app) {
       for (let i = 0; i <= n; i++) { const x = -l / 2 + 4 + ((l - 8) * i) / n; g.fillStyle = "rgba(0,0,0,.3)"; g.beginPath(); g.arc(x + 2, 3, 5, 0, 7); g.fill(); g.fillStyle = "#b08a5c"; g.beginPath(); g.arc(x, 0, 5, 0, 7); g.fill(); }
     },
     bacrect(g, o) { PEINDRE.planche(g, o); },
-    planche(g, o) { if (o.bac) ombre(g, o, 8 + Math.min(80, o.prof || 30) * 0.15 + (o.pieds ? 22 : 0)); const i = imagePlanche(o); g.drawImage(i, -long(o) / 2 - BORD, -larg(o) / 2 - BORD, long(o) + 2 * BORD, larg(o) + 2 * BORD); proteges(g, o); },
+    planche(g, o) { if (o.bac) ombre(g, o, 8 + Math.min(80, o.prof || 30) * 0.15 + (o.pieds ? 22 : 0)); const i = imagePlanche(o); g.drawImage(i, -long(o) / 2 - BORD, -larg(o) / 2 - BORD, long(o) + 2 * BORD, larg(o) + 2 * BORD); enSaison(g, o); proteges(g, o); },
     serre(g, o) { ombre(g, o, 16); g.fillStyle = M.chemin(); g.fillRect(-o.l / 2, -o.w / 2, o.l, o.w); g.fillStyle = "rgba(235,240,225,.35)"; g.fillRect(-o.l / 2, -o.w / 2, o.l, o.w); },
     vitres(g, o) {
       const l = o.l, w = o.w, d = g.createLinearGradient(-l / 2, -w / 2, l / 2, w / 2);
@@ -935,13 +974,15 @@ function creerJardin(app) {
   const echelleCachee = () => {}; // tant que la photo n'est pas à l'échelle, celle du plan ne veut rien dire
   function dessinerBientot() { if (!prevu) prevu = requestAnimationFrame(() => { prevu = 0; dessiner(); }); }
   function dessiner() {
+    if (saison && enDictee()) { saison = null; panneau.dataset.cle = ""; rendrePanneau(); }
     const t = S().terrain; if (!t) return;
     const m = mesurer(); if (!m) return;
     if (!vue) { const o = choisi && trouver(choisi); if (o && Number.isFinite(o.x)) return viser([{ id: o.id, cases: null }], true); toutVoir(); } // un élément choisi se montre de près
     composer(t);
   }
   // « Photo » seule : le dessin est caché, sauf pendant qu'on règle, pose ou dicte quelque chose.
-  const photoSeule = () => coinsP.montree() && coinsP.vues() === "photo" && !choisi && !attente && !metre && !coinsP.actif() && !coinsP.enPhoto() && !document.body.classList.contains("dicte");
+  const enDictee = () => document.body.classList.contains("dicte");
+  const photoSeule = () => coinsP.montree() && coinsP.vues() === "photo" && !saison && !choisi && !attente && !metre && !coinsP.actif() && !coinsP.enPhoto() && !document.body.classList.contains("dicte");
   function composer(t, papier) {
     const k = vue.k * dpr;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#cfdabd"; ctx.fillRect(0, 0, toileW.width, toileW.height);
@@ -1159,7 +1200,7 @@ function creerJardin(app) {
     const d = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
     if (d) { e.preventDefault(); changer(o); prendre(o); const [x, y] = versSol(d[0] * vue.k, d[1] * vue.k); o.x += x; o.y += y; dansTerrain(o); emporter(o); fini(o); }
     if (e.key === "Enter" && attente) poser();
-    if (e.key === "Escape") { if (!choisi && epure()) return pleinEcran(false); choisir(null); }
+    if (e.key === "Escape") { if (saison) return finirSaison(); if (!choisi && epure()) return pleinEcran(false); choisir(null); }
     if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); if (o === attente) choisir(null); else supprimer(o); }
   });
   const dansTerrain = (o) => { const t = S().terrain; o.x = Math.max(0, Math.min(t.l, Math.round(o.x * 2) / 2)); o.y = Math.max(0, Math.min(t.w, Math.round(o.y * 2) / 2)); if (t.pts && !dansForme(t.pts, o.x, o.y)) [o.x, o.y] = bordForme(t.pts, o.x, o.y).map((v) => Math.round(v * 2) / 2); };
@@ -1220,14 +1261,17 @@ function creerJardin(app) {
   /* Plein écran : le plan prend tout l'écran, avec une barre en bas. L'élément choisi montre l'essentiel ; « Réglages » ouvre le reste. */
   const epure = () => document.body.classList.contains("epure"); let epAjout = false, epRegle = null;
   function pleinEcran(oui) {
-    document.body.classList.toggle("epure", oui); epAjout = false; epRegle = null; if (choisi) choisir(null);
+    document.body.classList.toggle("epure", oui); epAjout = false; epRegle = null; saison = null; if (choisi) choisir(null);
     panneau.dataset.cle = ""; rendrePanneau(); dessiner(); toutVoir(true); (oui ? $("#epFin") : panneau.querySelector("[data-ep]"))?.focus({ preventScroll: true });
   }
   $("#epFin").onclick = () => pleinEcran(false);
   const NOMS_VUES = { dessin: "Dessin", deux: "Les deux", photo: "Photo" };
-  const barreEpure = () => `<div class="ep-barre"><button type="button" class="btn plein" data-ep="ajout" aria-expanded="${epAjout}">${epAjout ? "Fermer" : "＋ Ajouter"}</button><button type="button" class="btn" data-ep="dire">Dire</button>${S().calque && coinsP.aPhoto() ? `<button type="button" class="btn" data-ep="vue" aria-label="Changer la vue : ${NOMS_VUES[coinsP.vues()]}">${NOMS_VUES[coinsP.vues()]}</button>` : ""}<button type="button" class="btn" data-ep="tout" aria-label="Voir tout le jardin">⤢</button></div>`;
+  const barreEpure = () => `<div class="ep-barre"><button type="button" class="btn plein" data-ep="ajout" aria-expanded="${epAjout}">${epAjout ? "Fermer" : "＋ Ajouter"}</button><button type="button" class="btn" data-ep="dire">Dire</button>${S().calque && coinsP.aPhoto() ? `<button type="button" class="btn" data-ep="vue" aria-label="Changer la vue : ${NOMS_VUES[coinsP.vues()]}">${NOMS_VUES[coinsP.vues()]}</button>` : ""}${cultivees().length ? '<button type="button" class="btn" data-ep="saison" aria-label="Voir la saison en mouvement">▶</button>' : ""}<button type="button" class="btn" data-ep="tout" aria-label="Voir tout le jardin">⤢</button></div>`;
   function clicEpure(q) {
     if (q === "ouvrir") return pleinEcran(true);
+    if (q === "saison") return lancerSaison();
+    if (q === "finsaison") return finirSaison();
+    if (q === "jouer") { if (!saison) return; saison.joue = !saison.joue; if (saison.joue && saison.t > 11.85) saison.t = saison.de; instant = 0; majSaison(); if (saison.joue) requestAnimationFrame(avancer); return; }
     if (q === "ajout") epAjout = !epAjout;
     if (q === "dire") return $("#planDire").click();
     if (q === "tout") return toutVoir(true);
@@ -1236,7 +1280,9 @@ function creerJardin(app) {
     panneau.dataset.cle = ""; rendrePanneau(); dessinerBientot();
   }
   function ecrirePanneau() {
-    if (choisi !== epRegle && choisi) epRegle = null;
+    if (choisi !== epRegle && choisi) epRegle = null; if (saison && (choisi || metre || coinsP.actif())) { saison = null; panneau.dataset.cle = ""; }
+    panneau.classList.toggle("en-saison", !!saison);
+    if (saison) { if (panneau.dataset.cle !== "saison") { panneau.dataset.cle = "saison"; panneau.classList.remove("apercu", "deplie", "leger", "ep-ajout"); panneau.classList.add("ouvert"); saison.mois = -1; delete saison.vu; panneau.innerHTML = panneauSaison(); majSaison(); } return; }
     panneau.classList.toggle("leger", epure() && !!choisi && epRegle !== choisi && !metre && !coinsP.actif());
     if (coinsP.actif() && coinsP.perdu()) coinsP.oublier();
     $(".carte-jardin").classList.toggle("coins", coinsP.actif());
@@ -1250,13 +1296,13 @@ function creerJardin(app) {
     }
     const o = choisi && trouver(choisi); if (choisi && !o) choisi = null;
     panneau.classList.toggle("apercu", !!attente);
-    const cle = o ? (o === attente ? "a" : "o") + o.id + (o === attente ? "" : ligneOrdre(o)) + ligneAvis(o) + JSON.stringify([long(o), larg(o), o.rot, o.aspect, o.nom, o.litres, o.abri, o.note, o.ne, o.auto, o.prof, o.bac, o.pieds, genreVu === o.id && o.cols ? app.autresGenre(o).length : 0, o.poules, o.coq, o.type === "poulailler" ? recouvertes(o).map((p) => p.nom) : o.type === "serre" ? dansSerre(o).map((p) => [p.id, p.nom, p.cols, p.rows, Object.keys(p.cases).length > 0]) : 0, !!o.pts, o.cols ? app.manque(o) : "", o.cols ? app.aProteger(o) : 0]) : "liste" + epure();
+    const cle = o ? (o === attente ? "a" : "o") + o.id + (o === attente ? "" : ligneOrdre(o)) + ligneAvis(o) + JSON.stringify([long(o), larg(o), o.rot, o.aspect, o.nom, o.litres, o.abri, o.note, o.ne, o.auto, o.prof, o.bac, o.pieds, genreVu === o.id && o.cols ? app.autresGenre(o).length : 0, o.poules, o.coq, o.type === "poulailler" ? recouvertes(o).map((p) => p.nom) : o.type === "serre" ? dansSerre(o).map((p) => [p.id, p.nom, p.cols, p.rows, Object.keys(p.cases).length > 0]) : 0, !!o.pts, o.cols ? app.manque(o) : "", o.cols ? app.aProteger(o) : 0]) : "liste" + epure() + cultivees().length;
     if (panneau.dataset.cle === cle) return;
     const defile = panneau.querySelector(".aspects")?.scrollLeft || 0; // la liste des espèces reste où elle était
     panneau.dataset.cle = cle; panneau.classList.toggle("ouvert", !!o); panneau.classList.remove("deplie");
     panneau.classList.toggle("ep-ajout", !o && epAjout);
     if (!o) {
-      panneau.innerHTML = `${epure() ? barreEpure() : ""}<p class="mot"><span>Touchez un élément, ou ajoutez-en un.</span><button type="button" class="tout-voir" data-ep="ouvrir">Plein écran</button><button type="button" class="tout-voir" data-tout="1" aria-expanded="false">Tout voir</button></p><div class="ajouts">${[...new Set([...PALETTE, ...Object.keys(TYPES_JARDIN)])].map((t) => [t, TYPES_JARDIN[t]]).map(([t, D]) => `<button type="button" data-ajout="${t}"><img src="${vignette(t)}" alt=""><span>${D.nom}</span></button>`).join("")}</div>`;
+      panneau.innerHTML = `${epure() ? barreEpure() : ""}<p class="mot">${cultivees().length ? '<button type="button" class="tout-voir" data-ep="saison">▶ Saison</button>' : "<span>Touchez un élément, ou ajoutez-en un.</span>"}<button type="button" class="tout-voir" data-ep="ouvrir">Plein écran</button><button type="button" class="tout-voir" data-tout="1" aria-expanded="false">Tout voir</button></p><div class="ajouts">${[...new Set([...PALETTE, ...Object.keys(TYPES_JARDIN)])].map((t) => [t, TYPES_JARDIN[t]]).map(([t, D]) => `<button type="button" data-ajout="${t}"><img src="${vignette(t)}" alt=""><span>${D.nom}</span></button>`).join("")}</div>`;
       return;
     }
     const t = type(o), v = (n) => +(n / 100).toFixed(2), pas = o.cols ? 0.25 : 0.1;
@@ -1431,7 +1477,7 @@ function creerJardin(app) {
 
   function rendre() {
     const t = S().terrain; $("#terrainVide").hidden = !!t;
-    if (!t) { choisi = attente = null; vue = null; document.body.classList.remove("epure"); return; }
+    if (!t) { choisi = attente = saison = null; vue = null; document.body.classList.remove("epure"); return; }
     if (!pince) { const a = ((S().sens || 0) * Math.PI) / 180; if (Math.abs(a - ang) > 0.01) { ang = a; vue = null; } angI = ang; boussole(); }
     preparer();
     if (document.body.dataset.vue !== "plan" || document.body.dataset.plan !== "jardin") return;

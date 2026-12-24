@@ -71,6 +71,7 @@
 - Version 64, serre : « ＋ Au bout » ajoute une planche en travers quand la serre est pleine dans la longueur ; les autres raccourcissent, avec demande si des légumes sont plantés au bout (`boutSerre`). Sur téléphone, le choix Dessin / Les deux / Photo est en ligne en haut et le plan se recale quand le panneau grandit.
 - Version 64, plan : un arbre ou un arbuste au-dessus d'un bac devient transparent ; l'avertissement « Passage étroit » est dans le panneau de l'élément choisi, avec « Ignorer » : il ne couvre plus le plan.
 - Version 64, « Plein écran » (panneau du plan) : le plan occupe tout l'écran, une barre Ajouter / Dire / vue / ⤢ en bas ; l'élément choisi n'affiche que son nom et ses actions, « Réglages » ouvre le reste (`body.epure`).
+- Version 64, « ▶ Saison » (plan et plein écran, dès qu'un légume est placé) : les légumes sortent de terre, grandissent et sont récoltés mois par mois sur le plan, avec pause, curseur, gestes du mois et kilos récoltés. Mêmes calculs que le calendrier (`pousse`, `gestes`, `bilan`).
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
