@@ -1451,7 +1451,7 @@ function demanderLieu(pour, retour = false) {
   $("#accueilDebut").hidden = !pour; $("#accueilOk").hidden = !!pour;
   majTrouve();
 }
-for (const b of document.querySelectorAll("#bienvenue [data-lieu]")) b.onclick = () => demanderLieu(b.dataset.lieu, true);
+for (const b of document.querySelectorAll("#bienvenue [data-commence]")) b.onclick = () => demanderLieu(b.dataset.commence, true);
 $("#accueilRetour").onclick = () => { if (retourLieu) revenirBienvenue(); else $("#accueil").close(); };
 function revenirBienvenue() { $("#bienvenue").hidden = false; $("#accueilLieu").hidden = true; $("#accueil").classList.add("ecran", "deja"); }
 $("#accueil").addEventListener("click", (e) => {
