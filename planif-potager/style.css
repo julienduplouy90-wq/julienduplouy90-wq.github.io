@@ -627,7 +627,11 @@ body[data-plan="jardin"] #v-plan.active { display: block; }
 .toast { pointer-events: none; }
 @media (max-width: 820px) { body[data-vue="plan"][data-plan="planche"]:has(#retour:not([hidden])) .exemple { display: none; } } /* planche ouverte : toute la place pour elle */
 @media (max-width: 820px) { .panneau.apercu .ligne-nom { display: none; } } /* aperçu : le plan d'abord, le nom se donne ensuite */
-@media (max-height: 500px) { body[data-vue="plan"][data-plan="jardin"] .bandeau, body[data-vue="plan"][data-plan="jardin"] .exemple { display: none; } }
+@media (max-height: 500px) { body[data-vue="plan"][data-plan="jardin"] .bandeau, body.epure[data-vue="plan"][data-plan="jardin"] .exemple { display: none; }
+  /* téléphone couché : posé sur le plan, en bas, pour pouvoir toujours créer le sien */
+  body[data-vue="plan"][data-plan="jardin"] .exemple .large { display: none; }
+  body[data-vue="plan"][data-plan="jardin"] .exemple:not([hidden]) { position: fixed; z-index: 4; right: calc(14px + env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom)); border-radius: 14px; padding: 5px 6px 5px 12px; box-shadow: 0 3px 12px rgba(20,40,20,.25); } }
+@media (max-height: 500px) and (max-width: 640px) { body[data-vue="plan"][data-plan="jardin"] .exemple { padding-left: 6px; } body[data-vue="plan"][data-plan="jardin"] .exemple p { display: none; } }
 button { touch-action: manipulation; } /* deux touchers rapides sur + ou − : pas de zoom de la page */
 
 /* Bac rond, légumes sur treillis */
