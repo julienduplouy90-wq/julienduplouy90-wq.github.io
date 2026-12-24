@@ -16,10 +16,10 @@ function simplifierContour(P, tol) {
 // Au plus `max` coins, en restant le plus fidèle possible.
 function contourSimple(P, max, tol = 0.12) { let Q = P; for (let t = tol; t < 20; t *= 1.35) { Q = simplifierContour(P, t); if (Q.length <= max && Q.length > 2 && !formeCroisee(Q)) return Q; } return Q.length > 2 && Q.length <= max ? Q : null; }
 /* Le contour de plusieurs parcelles qui se touchent : on les peint sur une grille, puis on suit le bord.
-   Renvoie le plus grand morceau, et si tout tenait en un seul. */
-function reunirContours(L) {
-  const C = cadreForme(L.flat()), pas = Math.max(0.1, Math.max(C.l, C.w) / 1200), c = document.createElement("canvas"); c.width = Math.ceil(C.l / pas) + 6; c.height = Math.ceil(C.w / pas) + 6;
-  const g = c.getContext("2d", { willReadFrequently: true }), W = c.width, H = c.height; g.lineWidth = 2; g.lineJoin = "round";
+   Renvoie le plus grand morceau, et si tout tenait en un seul. cadre : ne garder que ce rectangle. */
+function reunirContours(L, cadre) {
+  const C = cadre || cadreForme(L.flat()), pas = Math.max(cadre ? 0.2 : 0.1, Math.max(C.l, C.w) / 1200), c = document.createElement("canvas"); c.width = Math.ceil(C.l / pas) + 6; c.height = Math.ceil(C.w / pas) + 6;
+  const g = c.getContext("2d", { willReadFrequently: true }), W = c.width, H = c.height; g.lineWidth = 2; g.lineJoin = "round"; if (cadre) { g.beginPath(); g.rect(3, 3, C.l / pas, C.w / pas); g.clip(); }
   for (const P of L) { g.beginPath(); for (const [x, y] of P) g.lineTo((x - C.x) / pas + 3, (y - C.y) / pas + 3); g.closePath(); g.fill(); g.stroke(); }
   const D = g.getImageData(0, 0, W, H).data, M = new Uint8Array(W * H); for (let i = 0; i < M.length; i++) M[i] = D[i * 4 + 3] > 127 ? 1 : 0;
   let mieux = null, tailles = []; const N = new Uint8Array(W * H);
@@ -32,13 +32,15 @@ function reunirContours(L) {
 // De combien de degrés tourner le plan pour que le plus long côté soit bien droit (45° au plus : le nord reste plutôt en haut).
 function angleDroit(P) { const [a, b] = cotesForme(P).reduce((m, q) => (Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]) > Math.hypot(m[1][0] - m[0][0], m[1][1] - m[0][1]) ? q : m)), d = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI; return Math.round(((((-d + 45) % 90) + 90) % 90) - 45); }
 
+const COTE_MAX = 98; // m : le plan va jusqu'à 100 m ; d'un terrain plus grand, on garde un carré de ce côté
+
 function creerCiel({ $, esc, m2, ouvrirDlg, poserVue, aMaison }) {
-  const toile = $("#cielToile"), g = toile.getContext("2d"); let O = null, V = null, img = null, parcelles = new Map(), batis = new Map(), pris = new Set(), trouve = [], tempo = 0, tour = 0, tourV = 0, demande = 0, occupe = false;
+  const toile = $("#cielToile"), g = toile.getContext("2d"); let O = null, V = null, img = null, parcelles = new Map(), batis = new Map(), pris = new Set(), trouve = [], tempo = 0, tour = 0, tourV = 0, demande = 0, occupe = false, refus = "", attend = null, garde = null; // refus : à laisser affiché ; attend : touché avant l'arrivée des contours ; garde : ce qui ira sur le plan
   const dire = (t) => { $("#cielAide").textContent = t; }, versLL = (x, y) => [O.lon + x / O.kx, O.lat - y / O.ky], versM = ([lon, lat]) => [(lon - O.lon) * O.kx, (O.lat - lat) * O.ky], taille = () => [toile.clientWidth, toile.clientHeight];
   const aller = async (u) => { const a = new AbortController(), t = setTimeout(() => a.abort(), 15000); try { const r = await fetch(u, { signal: a.signal }); if (!r.ok) throw new Error("ign"); return await r.json(); } finally { clearTimeout(t); } };
   const cadreLL = (x1, y1, x2, y2) => { const [o, n] = versLL(x1, y1), [e, s] = versLL(x2, y2); return { o, n, e, s }; };
   const photo = (x1, y1, x2, y2, l, h) => new Promise((ok, non) => { const b = cadreLL(x1, y1, x2, y2), i = new Image(), t = setTimeout(() => { i.src = ""; non(new Error("ign")); }, 20000); i.crossOrigin = "anonymous"; i.onload = () => { clearTimeout(t); ok(i); }; i.onerror = () => { clearTimeout(t); non(new Error("ign")); }; i.src = `${IGN}wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:4326&FORMAT=image/jpeg&WIDTH=${l}&HEIGHT=${h}&BBOX=${[b.s, b.o, b.n, b.e].map((v) => v.toFixed(7))}`; });
-  const formes = async (couche, x1, y1, x2, y2) => { const b = cadreLL(x1, y1, x2, y2), r = await aller(`${IGN}wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=CADASTRALPARCELS.PARCELLAIRE_EXPRESS:${couche}&OUTPUTFORMAT=application/json&COUNT=1500&SRSNAME=EPSG:4326&BBOX=${[b.o, b.s, b.e, b.n].map((v) => v.toFixed(7))},EPSG:4326`); return (r.features || []).map((f) => ({ id: String(f.properties.idu || f.properties.gid), leger: /l[ée]g/i.test(f.properties.type || ""), P: (f.geometry?.type === "Polygon" ? [f.geometry.coordinates] : f.geometry?.coordinates || []).map((q) => q[0].slice(0, -1).map(versM)).filter((q) => q.length > 2) })).filter((f) => f.P.length); };
+  const formes = async (couche, x1, y1, x2, y2) => { const b = cadreLL(x1, y1, x2, y2), aller2 = (u) => aller(u).catch(() => aller(u)), r = await aller2(`${IGN}wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=CADASTRALPARCELS.PARCELLAIRE_EXPRESS:${couche}&OUTPUTFORMAT=application/json&COUNT=1500&SRSNAME=EPSG:4326&BBOX=${[b.o, b.s, b.e, b.n].map((v) => v.toFixed(7))},EPSG:4326`); return (r.features || []).map((f) => ({ id: String(f.properties.idu || f.properties.gid), leger: /l[ée]g/i.test(f.properties.type || ""), P: (f.geometry?.type === "Polygon" ? [f.geometry.coordinates] : f.geometry?.coordinates || []).map((q) => q[0].slice(0, -1).map(versM)).filter((q) => q.length > 2) })).filter((f) => f.P.length); };
   /* ---------- Chercher ---------- */
   let avant = null; // pour un nouveau potager : le créer juste avant de poser le terrain ; faux = impossible
   function ouvrir(creer) { avant = typeof creer === "function" ? creer : null; $("#cielT").textContent = avant ? "Mon nouveau terrain" : "Mon terrain vu du ciel"; $("#cielQ").value = ""; $("#cielListe").innerHTML = ""; $("#cielVue").hidden = true; O = null; dire("Écrivez votre adresse, ou au moins la rue et la ville."); ouvrirDlg("#cielDlg"); $("#cielQ").focus(); }
@@ -55,34 +57,52 @@ function creerCiel({ $, esc, m2, ouvrirDlg, poserVue, aMaison }) {
     navigator.geolocation.getCurrentPosition((p) => { if (moi === tour && $("#cielDlg").open) montrer(p.coords.longitude, p.coords.latitude); }, () => { if (moi === tour) dire("Position refusée ou introuvable. Écrivez votre adresse."); }, { enableHighAccuracy: true, timeout: 12000 });
   };
   function montrer(lon, lat, large = 0) {
-    const [kx, ky] = metresParDegre(lat); O = { lon, lat, kx, ky }; parcelles = new Map(); batis = new Map(); pris = new Set(); img = null; $("#cielListe").innerHTML = ""; $("#cielVue").hidden = false; $("#cielQ").blur();
+    const [kx, ky] = metresParDegre(lat); O = { lon, lat, kx, ky }; parcelles = new Map(); batis = new Map(); pris = new Set(); img = null; refus = ""; attend = garde = null; $("#cielListe").innerHTML = ""; $("#cielVue").hidden = false; $("#cielQ").blur();
     const [l, h] = taille(); V = { x: 0, y: 0, k: (large || 75) / Math.min(l, h) }; $("#cielDlg").scrollTop = 1e5; charger(); suivi();
   }
   /* ---------- La vue ---------- */
   async function charger() {
     const moi = ++tourV, [l, h] = taille(), dl = l * V.k * 0.7, dh = h * V.k * 0.7, B = [V.x - dl, V.y - dh, V.x + dl, V.y + dh], f = Math.min(2, 1500 / (Math.max(l, h) * 1.4)); if (!parcelles.size) dire("Je charge la photo…");
-    const un = photo(...B, Math.round(l * 1.4 * f), Math.round(h * 1.4 * f)).then((i) => { if (moi === tourV) { img = { i, B }; dessiner(); } }), deux = 2 * dl > 700 ? Promise.resolve() : Promise.all([formes("parcelle", ...B), formes("batiment", ...B)]).then(([p, b]) => { if (moi !== tourV) return; for (const q of p) parcelles.set(q.id, q); for (const q of b) batis.set(q.id, q); dessiner(); }), R = await Promise.allSettled([un, deux]);
-    if (moi !== tourV) return; if (R.some((r) => r.status === "rejected")) return dire(R[0].status === "rejected" ? "La photo n'arrive pas. Vérifiez votre connexion, puis touchez ＋." : "Le cadastre ne répond pas. Vous pouvez tracer votre terrain vous-même."); suivi();
+    const un = photo(...B, Math.round(l * 1.4 * f), Math.round(h * 1.4 * f)).then((i) => { if (moi === tourV) { img = { i, B }; dessiner(); } }), deux = 2 * dl > 700 ? Promise.resolve() : Promise.all([formes("parcelle", ...B), formes("batiment", ...B)]).then(([p, b]) => { if (moi !== tourV) return; for (const q of p) parcelles.set(q.id, q); for (const q of b) batis.set(q.id, q); if (attend && parcelles.size) { const [x, y] = attend; attend = null; toucher(x, y); } dessiner(); }), R = await Promise.allSettled([un, deux]);
+    if (moi !== tourV) return; if (R.some((r) => r.status === "rejected")) { attend = null; return dire(R[0].status === "rejected" ? "La photo n'arrive pas. Vérifiez votre connexion, puis touchez ＋." : "Le cadastre ne répond pas. Vous pouvez tracer votre terrain vous-même."); } suivi();
   }
-  const plusTard = () => { clearTimeout(demande); demande = setTimeout(charger, 350); };
+  const plusTard = () => { clearTimeout(demande); demande = setTimeout(() => { if (garde?.grand) { suivi(); dessiner(); } charger(); }, 200); };
   const contour = () => { const L = [...pris].flatMap((id) => parcelles.get(id)?.P || []); return !L.length ? null : L.length === 1 ? { P: L[0], seul: true } : reunirContours(L); };
+  /* Ce qui ira sur le plan. Au-delà de 100 m, seulement le carré au milieu de la photo : on glisse la photo pour le placer. */
+  const tourne = ([x, y], [cx, cy], a) => { const c = Math.cos(a), s = Math.sin(a); return [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]; };
+  function aGarder() {
+    const c = contour(); if (!c) return null; const rot = angleDroit(contourSimple(c.P, 14) || c.P), a = (rot * Math.PI) / 180, m = [V.x, V.y], T = c.P.map((q) => tourne(q, m, a)), K = cadreForme(T); if (K.l <= 100 && K.w <= 100) return { ...c, rot };
+    const d = COTE_MAX / 2, R = reunirContours([...pris].flatMap((id) => parcelles.get(id).P.map((P) => P.map((q) => tourne(q, m, a)))), { x: V.x - d, y: V.y - d, l: COTE_MAX, w: COTE_MAX });
+    return { P: R && R.P.length > 2 ? R.P.map((q) => tourne(q, m, -a)) : null, seul: true, rot, grand: true };
+  }
+  const carre = () => { const d = COTE_MAX / 2; return [[-d, -d], [d, -d], [d, d], [-d, d]].map(([x, y]) => tourne([V.x + x, V.y + y], [V.x, V.y], (-garde.rot * Math.PI) / 180)); };
+  const refuser = (q) => { refus = q; dire(q); };
   function suivi() {
-    const c = contour(), n = pris.size; $("#cielOk").disabled = !c || occupe; $("#cielSurface").textContent = c ? m2(Math.round(aireForme(c.P) * 1e4)) : "";
-    if (!O || occupe) return; dire(!n ? (V.k * Math.max(...taille()) > 480 ? "Rapprochez-vous avec ＋ pour voir les terrains." : "Touchez votre terrain sur la photo.") : !c.seul ? "Ces terrains ne se touchent pas : seul le plus grand sera gardé." : n > 1 ? `${n} terrains réunis.` : "C'est bien lui ? S'il y en a un autre à côté, touchez-le aussi.");
+    const c = (garde = V && aGarder()), n = pris.size, P = c?.P; $("#cielOk").disabled = !P || occupe; $("#cielSurface").textContent = P ? m2(Math.round(aireForme(P) * 1e4)) : "";
+    if (!O || occupe) return; if (refus) return dire(refus); if (attend) return;
+    dire(!n ? (V.k * Math.max(...taille()) > 480 ? "Rapprochez-vous avec ＋ pour voir les terrains." : "Touchez votre terrain sur la photo.") : c.grand ? (P ? "Grand terrain : glissez la photo pour placer le carré jaune sur votre potager." : "Le carré n'est plus sur votre terrain : glissez la photo pour y revenir.") : !c.seul ? "Ces terrains ne se touchent pas : seul le plus grand sera gardé." : n > 1 ? `${n} terrains réunis.` : "C'est bien lui ? S'il y en a un autre à côté, touchez-le aussi.");
   }
   function dessiner() {
     const [l, h] = taille(), d = Math.min(3, devicePixelRatio || 1); if (!V || !l) return; if (toile.width !== Math.round(l * d) || toile.height !== Math.round(h * d)) { toile.width = Math.round(l * d); toile.height = Math.round(h * d); }
     g.setTransform(d, 0, 0, d, 0, 0); g.fillStyle = "#4a5a44"; g.fillRect(0, 0, l, h); const X = (x) => (x - V.x) / V.k + l / 2, Y = (y) => (y - V.y) / V.k + h / 2; if (img) { const [a, b, c, e] = img.B; g.drawImage(img.i, X(a), Y(b), X(c) - X(a), Y(e) - Y(b)); }
     const trace = (F) => { g.beginPath(); for (const P of F.P) { P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); } }; g.lineJoin = "round";
-    if (l * V.k < 500) { for (const f of parcelles.values()) if (!pris.has(f.id)) { trace(f); g.lineWidth = 3; g.strokeStyle = "rgba(0,0,0,.35)"; g.stroke(); g.lineWidth = 1.5; g.strokeStyle = "#fff"; g.stroke(); } for (const id of pris) { const f = parcelles.get(id); if (!f) continue; trace(f); g.fillStyle = "rgba(255,216,77,.32)"; g.fill(); g.lineWidth = 4; g.strokeStyle = "#ffd84d"; g.stroke(); } }
+    if (l * V.k < 500) { for (const f of parcelles.values()) if (!pris.has(f.id)) { trace(f); g.lineWidth = 3; g.strokeStyle = "rgba(0,0,0,.35)"; g.stroke(); g.lineWidth = 1.5; g.strokeStyle = "#fff"; g.stroke(); } for (const id of pris) { const f = parcelles.get(id); if (!f) continue; trace(f); g.fillStyle = "rgba(255,216,77,.32)"; g.fill(); g.lineWidth = garde?.grand ? 2 : 4; g.strokeStyle = "#ffd84d"; g.stroke(); } }
+    if (garde?.grand) { const Q = carre(), bord = () => { Q.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); }; g.beginPath(); g.rect(0, 0, l, h); bord(); g.fillStyle = "rgba(15,25,12,.5)"; g.fill("evenodd"); g.beginPath(); bord(); g.lineWidth = 5; g.strokeStyle = "#ffd84d"; g.stroke(); }
     const [x, y] = [X(0), Y(0)]; g.fillStyle = "#d9472b"; g.strokeStyle = "#fff"; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); g.stroke();
   }
-  const choisir = (px, py) => { const [l, h] = taille(), x = V.x + (px - l / 2) * V.k, y = V.y + (py - h / 2) * V.k, f = [...parcelles.values()].find((q) => q.P.some((P) => dansForme(P, x, y, 0))); if (!f) return parcelles.size ? dire("Pas de terrain à cet endroit : touchez l'intérieur d'un contour blanc.") : 0; if (!pris.delete(f.id)) pris.add(f.id); dessiner(); suivi(); };
-  function zoomer(f, px, py) { const [l, h] = taille(), k = Math.max(0.03, Math.min(1.5, V.k * f)), a = (px ?? l / 2) - l / 2, b = (py ?? h / 2) - h / 2; V.x += a * (V.k - k); V.y += b * (V.k - k); V.k = k; dessiner(); plusTard(); }
+  const choisir = (px, py) => { const [l, h] = taille(); toucher(V.x + (px - l / 2) * V.k, V.y + (py - h / 2) * V.k); };
+  function toucher(x, y) {
+    refus = ""; if (!parcelles.size) { attend = [x, y]; return dire("Un instant, les contours arrivent…"); }
+    const f = [...parcelles.values()].find((q) => q.P.some((P) => dansForme(P, x, y, 0))), avant = garde?.grand; if (!f) return dire("Pas de terrain à cet endroit : touchez l'intérieur d'un contour blanc.");
+    if (!pris.delete(f.id)) pris.add(f.id); suivi();
+    if (garde?.grand && !avant) { V = { x, y, k: Math.max(V.k, (COTE_MAX * 1.45) / Math.min(...taille())) }; suivi(); plusTard(); } // on prend du recul, le carré là où l'on a touché
+    dessiner();
+  }
+  function zoomer(f, px, py) { const [l, h] = taille(), k = Math.max(0.03, Math.min(1.5, V.k * f)), a = (px ?? l / 2) - l / 2, b = (py ?? h / 2) - h / 2; V.x += a * (V.k - k); V.y += b * (V.k - k); V.k = k; refus = ""; dessiner(); plusTard(); }
   const doigts = new Map(); let geste = null; const ou = (e) => { const r = toile.getBoundingClientRect(), z = toile.clientWidth / r.width || 1; return [(e.clientX - r.left) * z, (e.clientY - r.top) * z]; }; // z : sur petit écran, la page est réduite
   toile.addEventListener("pointerdown", (e) => { if (!V) return; toile.setPointerCapture(e.pointerId); doigts.set(e.pointerId, ou(e)); if (doigts.size === 1) geste = { d: ou(e), bouge: false }; else geste.bouge = true; });
   toile.addEventListener("pointermove", (e) => {
-    if (!doigts.has(e.pointerId) || !geste) return; const A = [...doigts.values()].map((q) => [...q]), q = ou(e); if (!geste.bouge && Math.hypot(q[0] - geste.d[0], q[1] - geste.d[1]) < 8) return; geste.bouge = true; doigts.set(e.pointerId, q); const B = [...doigts.values()];
+    if (!doigts.has(e.pointerId) || !geste) return; const A = [...doigts.values()].map((q) => [...q]), q = ou(e); if (!geste.bouge && Math.hypot(q[0] - geste.d[0], q[1] - geste.d[1]) < 8) return; geste.bouge = true; refus = ""; doigts.set(e.pointerId, q); const B = [...doigts.values()];
     const m = (L) => L.reduce((s, p) => [s[0] + p[0] / L.length, s[1] + p[1] / L.length], [0, 0]), a = m(A), b = m(B); V.x -= (b[0] - a[0]) * V.k; V.y -= (b[1] - a[1]) * V.k; const u = (L) => Math.hypot(L[0][0] - L[1][0], L[0][1] - L[1][1]) || 1; if (B.length > 1) zoomer(u(A) / u(B), ...b); else { dessiner(); plusTard(); }
   });
   const leve = (e) => { if (!doigts.delete(e.pointerId)) return; if (!doigts.size) { if (geste && !geste.bouge && e.type === "pointerup") choisir(...ou(e)); geste = null; } }; toile.addEventListener("pointerup", leve); toile.addEventListener("pointercancel", leve);
@@ -91,16 +111,16 @@ function creerCiel({ $, esc, m2, ouvrirDlg, poserVue, aMaison }) {
   $("#cielPlus").onclick = () => V && zoomer(1 / 1.6); $("#cielMoins").onclick = () => V && zoomer(1.6);
   addEventListener("resize", () => { if ($("#cielDlg").open && V) { dessiner(); plusTard(); } });
   /* ---------- Poser sur le plan ---------- */
-  async function utiliser(P0) {
-    const fini = (t) => { occupe = false; suivi(); if (t) dire(t); }, P = contourSimple(P0, 14); if (!P) return dire("Ce contour est trop compliqué : tracez votre terrain vous-même."); if (occupe) return;
-    const rot = angleDroit(P), a = (rot * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), F = cadreForme(P), mx = F.x + F.l / 2, my = F.y + F.w / 2, plan = ([x, y]) => [((x - mx) * c - (y - my) * s) * 100, ((x - mx) * s + (y - my) * c) * 100], T = P.map(plan), K = cadreForme(T);
-    if (K.l > 1e4 || K.w > 1e4) return dire("Ce terrain dépasse 100 m. Approchez-vous de la partie à cultiver, puis touchez « Tracer moi-même »."); if (K.l < 200 || K.w < 200) return dire("Ce morceau est trop petit. Touchez votre terrain.");
+  async function utiliser(P0, rot0) {
+    const fini = (t) => { occupe = false; suivi(); if (t) refuser(t); }, P = contourSimple(P0, 14); if (!P) return refuser("Ce contour est trop compliqué : tracez votre terrain vous-même."); if (occupe) return;
+    const rot = rot0 ?? angleDroit(P), a = (rot * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), F = cadreForme(P), mx = F.x + F.l / 2, my = F.y + F.w / 2, plan = ([x, y]) => [((x - mx) * c - (y - my) * s) * 100, ((x - mx) * s + (y - my) * c) * 100], T = P.map(plan), K = cadreForme(T);
+    if (K.l > 1e4 || K.w > 1e4) return refuser("Ce terrain dépasse 100 m. Approchez-vous de la partie à cultiver, puis touchez « Tracer moi-même »."); if (K.l < 200 || K.w < 200) return refuser("Ce morceau est trop petit. Touchez votre terrain.");
     occupe = true; $("#cielOk").disabled = true; dire("Je prépare votre terrain…"); const marge = Math.max(6, Math.max(F.l, F.w) * 0.12), L = F.l + 2 * marge, H = F.w + 2 * marge, e = Math.min(12, 1600 / Math.max(L, H)), moi = ++tour; let i;
     try { i = await photo(mx - L / 2, my - H / 2, mx + L / 2, my + H / 2, Math.round(L * e), Math.round(H * e)); } catch { return fini("La photo n'arrive pas. Vérifiez votre connexion et recommencez."); } if (moi !== tour || !$("#cielDlg").open) return fini();
     const B = [...batis.values()].flatMap((b) => b.P.map((Q) => ({ leger: b.leger, Q, S: aireForme(Q), m: milieuForme(Q.map((q) => [q[0] - cadreForme(Q).x, q[1] - cadreForme(Q).y]), cadreForme(Q).l, cadreForme(Q).w), C: cadreForme(Q) }))).filter((b) => b.S >= 3 && dansForme(P, b.C.x + b.m[0], b.C.y + b.m[1], 0)).sort((x, y) => x.leger - y.leger || y.S - x.S).slice(0, 12), bats = B.flatMap((b, n) => { const Q = contourSimple(b.Q, 14, 0.2); return Q ? [{ type: !n && !b.leger && b.S > 25 ? "maison" : "cabanon", P: Q.map(plan) }] : []; });
     const z = document.createElement("canvas"); z.width = i.naturalWidth; z.height = i.naturalHeight; z.getContext("2d").drawImage(i, 0, 0); occupe = false; $("#cielDlg").close(); if (avant && !avant()) return; poserVue({ image: z, l: L * 100, w: H * 100, rot, P: T, bats, avec: bats.length > 0 && !aMaison() });
   }
-  $("#cielOk").onclick = () => { const c = contour(); if (c) utiliser(c.P); };
+  $("#cielOk").onclick = () => { suivi(); if (garde?.P) utiliser(garde.P, garde.rot); };
   $("#cielSeul").onclick = () => { const [l, h] = taille(), d = Math.min(45, Math.min(l, h) * V.k * 0.35); utiliser([[V.x - d, V.y - d], [V.x + d, V.y - d], [V.x + d, V.y + d], [V.x - d, V.y + d]]); };
   $("#cielDlg").addEventListener("close", () => { tour++; tourV++; clearTimeout(demande); clearTimeout(tempo); doigts.clear(); geste = null; occupe = false; img = null; });
   $("#cielForm").addEventListener("submit", (e) => { e.preventDefault(); if (e.submitter?.value === "ok") $("#cielDlg").close(); });
