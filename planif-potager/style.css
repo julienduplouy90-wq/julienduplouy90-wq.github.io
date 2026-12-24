@@ -668,7 +668,7 @@ button { touch-action: manipulation; } /* deux touchers rapides sur + ou − : p
   .panneau .mot { font-size: 11.5px; }
   .ajouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 2px; }
   .ajouts img { width: 38px; height: 38px; }
-  .outils-g { left: 216px; top: 8px; } .retours.retours { left: 216px; }
+  .outils-g { left: 216px; top: 8px; } .retours.retours { left: 216px; top: 54px; }
   .mesures { flex-wrap: wrap; } .mesures label { flex: 1 0 40%; flex-direction: column; align-items: stretch; gap: 1px; font-size: 11px; } .mesures em { display: none; } .mesures button { flex: 1 0 40%; min-height: 34px; }
   .mesures input { min-height: 34px; }
   .actes { flex-wrap: wrap; } .actes .btn { min-height: 36px; padding: 3px 4px; font-size: 13.5px; } .actes .btn.plein { flex: 1 0 100%; order: -1; }
