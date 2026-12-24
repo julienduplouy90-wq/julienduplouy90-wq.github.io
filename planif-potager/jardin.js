@@ -567,7 +567,7 @@ function creerJardin(app) {
 
   /* ---------- Vue ---------- */
   const grand = matchMedia("(min-width: 821px), (max-height: 500px) and (orientation: landscape)"); // panneau à gauche sur grand écran ou téléphone couché, en bas sinon
-  const visible = () => (papierV ? { haut: 0, bas: 6, gauche: 0 } : grand.matches ? { haut: 12, bas: 12, gauche: panneau.offsetLeft + panneau.offsetWidth + 10 } : { haut: 52, bas: panneau.offsetHeight + 8, gauche: 0 }); // zone non couverte
+  const visible = () => (papierV ? { haut: 0, bas: 6, gauche: 0 } : document.body.classList.contains("dicte") ? { haut: 44, bas: 14, gauche: 0 } : grand.matches ? { haut: 12, bas: 12, gauche: panneau.offsetLeft + panneau.offsetWidth + 10 } : { haut: 52, bas: panneau.offsetHeight + 8, gauche: 0 }); // zone non couverte
   const ecran = (x, y) => { const X = (x - vue.x) * vue.k, Y = (y - vue.y) * vue.k, c = Math.cos(ang), s = Math.sin(ang); return [X * c - Y * s + LW / 2, X * s + Y * c + LH / 2]; };
   const versSol = (dx, dy) => { const c = Math.cos(ang), s = Math.sin(ang); return [(dx * c + dy * s) / vue.k, (dy * c - dx * s) / vue.k]; }; // un déplacement à l'écran, en cm sur le terrain
   const monde = (px, py) => { const [x, y] = versSol(px - LW / 2, py - LH / 2); return [x + vue.x, y + vue.y]; };
@@ -617,6 +617,20 @@ function creerJardin(app) {
     const t = S().terrain, v = visible(), [dx, dy] = versSol(v.gauche / 2, (v.haut - v.bas) / 2);
     vue.x = Math.max(Math.min(0, -dx), Math.min(Math.max(t.l, t.l - dx), vue.x)); vue.y = Math.max(Math.min(0, -dy), Math.min(Math.max(t.w, t.w - dy), vue.y));
   };
+  /* Pendant la dictée : la vue glisse vers la planche qui vient de changer, et un halo la désigne. Sans planche : tout le terrain. */
+  let halo = null, vol = 0;
+  function viser(o, vite) {
+    cancelAnimationFrame(vol); if (!S().terrain || !mesurer()) return; const p = o && trouver(o.id), de = vue; toutVoir(); let vers = vue;
+    if (p) { const v = visible(), c = Math.abs(Math.cos(ang + rad(p))), s = Math.abs(Math.sin(ang + rad(p))), L = long(p) * c + larg(p) * s, W = long(p) * s + larg(p) * c; vue = { k: Math.max(vue.k, Math.min(1.1, (LW - 36) / (L + 50), (LH - v.haut - v.bas - 8) / (W + 40))), x: p.x, y: p.y }; decaler(0, -(v.haut - v.bas) / 2); vers = vue; }
+    const calme = matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = performance.now(), d = vite || calme || !de ? 0 : 550; if (!vite) halo = p && { id: p.id, t: t0, calme };
+    let fini = false, der = ""; const ou = () => [vue.k, vue.x, vue.y].join(); if (de && d) vue = { ...de }; if (!vue) return; der = ou();
+    const pas = (t) => { if (!vue) { halo = null; return; } /* le plan a changé de taille ou s'est fermé */ if (ou() !== der) fini = true; /* un doigt ou un aperçu a bougé la vue : on la lui laisse */ const a = d ? Math.min(1, Math.max(0, (t - t0) / d)) : 1, e = 1 - (1 - a) ** 3; if (!fini) vue = a < 1 ? { k: de.k * (vers.k / de.k) ** e, x: de.x + (vers.x - de.x) * e, y: de.y + (vers.y - de.y) * e } : { ...vers }; if (a >= 1) fini = true; der = ou(); dessiner(); if (a < 1 || (halo && t - halo.t < 1900)) vol = requestAnimationFrame(pas); else if (halo) { halo = null; dessiner(); } };
+    pas(t0);
+  }
+  function dessinerHalo() {
+    const o = halo && trouver(halo.id); if (!o) return; const a = (performance.now() - halo.t) / 1800; if (a >= 1) return; const P = coins(o).map((p) => ecran(...p)), e = halo.calme ? 6 : 5 + 5 * Math.abs(Math.sin(a * 7));
+    ctx.save(); ctx.globalAlpha = Math.min(1, 2 - 2 * a); ctx.strokeStyle = "#ffd84d"; ctx.lineWidth = e; ctx.lineJoin = "round"; ctx.beginPath(); if (T(o).rond) ctx.arc(...ecran(o.x, o.y), (long(o) / 2) * vue.k + 4, 0, 7); else { P.forEach((p, i) => (i ? ctx.lineTo(...p) : ctx.moveTo(...p))); ctx.closePath(); } ctx.stroke(); ctx.restore();
+  }
   // Si l'élément choisi passe sous le panneau, on le ramène à l'écran.
   const NEUTRES = new Set(["fruitier", "feuillu", "sapin", "arbuste"]);
   const espece = (o) => (ESPECES[o.aspect] && !NEUTRES.has(o.aspect) ? ASPECTS_JARDIN[o.aspect].replace(/ \(.*/, "") : "");
@@ -697,6 +711,7 @@ function creerJardin(app) {
       const yh = Math.min(...P.map((p) => p[1])), [xc, yc] = ecran(sel.x, sel.y); pastille(T(sel).point ? T(sel).nom : `${mesures(sel)} · ${m2(surface(sel))}`, xc, yh - 16 > 60 ? yh - 16 : yc, "#1f4d2b", "#fff");
     }
     if (papier) { petiteBoussole(); return echelle(); }
+    dessinerHalo();
     for (const [, , d, a, b] of passages()) { trait(a, b, "#d9472b", 3); if (vue.k > 0.18) { const [x, y] = ecran((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pastille(mt(d), x, y, "#d9472b", "#fff"); } }
     dessinerMetre(); echelle();
   }
@@ -1077,5 +1092,5 @@ function creerJardin(app) {
     dessinerBientot();
   }
   document.fonts?.ready.then(dessinerBientot);
-  return { passages, vignette, poserObjet: (o) => placeLogique(o, true), image, photosPretes, placer: placerTout, dessinPlanche: (p) => imagePlanche({ ...p, id: "v", rot: 0 }), poserPres, reperes, nomDe: (o) => o.nom || espece(o) || T(o).nom, ouvrir: (o) => { if (trouver(o.id)) choisir(o); }, rendre, preparer, toutVoir, recadrer() { vue = null; dessinerBientot(); }, demanderTaille: () => { ouvrirTerrain(true); app.ouvrirDlg("#terrainDlg"); }, enAttente: () => !!attente, abandonner: () => { if (!attente) return false; choisir(null); return true; }, essais: { choisir, ecran, tous, passages, vue: () => vue, choisi: () => choisi, dessiner, placer } };
+  return { passages, vignette, poserObjet: (o) => placeLogique(o, true), image, photosPretes, placer: placerTout, dessinPlanche: (p) => imagePlanche({ ...p, id: "v", rot: 0 }), poserPres, reperes, nomDe: (o) => o.nom || espece(o) || T(o).nom, ouvrir: (o) => { if (trouver(o.id)) choisir(o); }, rendre, preparer, viser, toutVoir, recadrer() { vue = null; dessinerBientot(); }, demanderTaille: () => { ouvrirTerrain(true); app.ouvrirDlg("#terrainDlg"); }, enAttente: () => !!attente, abandonner: () => { if (!attente) return false; choisir(null); return true; }, essais: { choisir, ecran, tous, passages, vue: () => vue, choisi: () => choisi, dessiner, placer } };
 }

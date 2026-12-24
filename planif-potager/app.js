@@ -846,10 +846,12 @@ function peindreCases(grille, vrai) {
 }
 /* ---------- Annuler : instantanés du potager avant chaque modification ---------- */
 const histo = [];
+let voix = null; // la dictée en direct (voix.js)
 let refaits = [], refaitsAvant = []; // ce qui a été annulé et peut être refait, jusqu'à la prochaine modification
 function memo() { histo.push(JSON.stringify(S)); if (histo.length > 50) histo.shift(); refaitsAvant = refaits; refaits = []; majAnnuler(); }
 function majAnnuler() { $("#btnAnnuler").disabled = $("#planAnnuler").hidden = !histo.length && !Object.keys(essais).length && !jardin.enAttente(); $("#planRefaire").hidden = !refaits.length; }
 function annuler() {
+  if (voix?.annuler()) return; // pendant la dictée : la dernière demande dite
   if (jardin.abandonner()) return;
   if (Object.keys(essais).length) { essais = {}; return rendreJardin(); } // d'abord l'aperçu en cours
   if (!histo.length) return;
@@ -1453,7 +1455,9 @@ $("#btnPlusTard").onclick = () => { try { localStorage.setItem(CLE_INSTALL, "1")
 const allerA = (v) => document.querySelector(`.onglet[data-v="${v}"]`).click();
 rendre();
 majInstaller();
-creerVoix({ etat: () => S, ouverte: () => (document.body.dataset.vue === "plan" && ouverte) || "", $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg, nomBas, plants, casesDe, nouvellePlanche, reperes: jardin.reperes, poserPres: jardin.poserPres, preciser: (l) => journal.preciser(l),
+voix = creerVoix({ etat: () => S, avec: (s, f) => { const x = S; S = s; try { return f(); } finally { S = x; } }, remettre: (s) => { S = s; }, suivre: () => journal.suivre(), histo: () => [...histo], poserHisto: (l) => { histo.length = 0; histo.push(...l.slice(-50)); refaits = []; majAnnuler(); }, allerA: (v) => allerA(v), versJardin, ouvrirPlanche,
+  viser: (p, vite) => { if (S.terrain) jardin.viser(p, vite); else if (p) document.querySelector(`#jardin [data-id="${p.id}"]`)?.scrollIntoView({ block: "start", behavior: vite || calme.matches ? "auto" : "smooth" }); },
+  gain: (s) => { const av = ((x) => { S = s; try { return bilan(); } finally { S = x; } })(S), ap = bilan(), kg = ap.kg - av.kg, eur = ap.eur - av.eur; const l = [kg > 0.004 && (kg < 1 ? Math.round(kg * 1000) + " g" : kgBandeau(kg) + " kg"), eur >= 0.5 && `${eurEst(eur)} €`].filter(Boolean); return l.length ? "+ " + l.join(" · ") : ""; }, ouverte: () => (document.body.dataset.vue === "plan" && ouverte) || "", $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg, nomBas, plants, casesDe, nouvellePlanche, reperes: jardin.reperes, poserPres: jardin.poserPres, preciser: (l) => journal.preciser(l),
   montrerPlanche: (p) => { allerA("plan"); if (S.terrain) { versJardin(); if (p) jardin.ouvrir(p); } } });
 allerA(mobile.matches ? "aujardin" : "plan"); // sur téléphone, on ouvre directement sur « Au jardin »
 if (premiereVisite) ouvrirAccueil(true);
