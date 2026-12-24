@@ -31,6 +31,7 @@ function milieuForme(P, l, w) {
 const cadreForme = (P) => { const X = P.map((p) => p[0]), Y = P.map((p) => p[1]); return { x: Math.min(...X), y: Math.min(...Y), l: Math.max(...X) - Math.min(...X), w: Math.max(...Y) - Math.min(...Y) }; };
 const estRectangle = (P, l, w) => P.length === 4 && P.every(([x, y]) => (Math.abs(x) < 1 || Math.abs(x - l) < 1) && (Math.abs(y) < 1 || Math.abs(y - w) < 1));
 // Ce qui vient d'un fichier : une forme bien fermée, dans son cadre, sinon rien (un rectangle).
+const PLAN_MAX = 20000; // cm : le plus grand côté d'un terrain ou d'un élément
 function nettoyerForme(pts, l, w, min = 1e4) { // min : plus petite surface admise, en cm²
   if (!Array.isArray(pts) || pts.length < 3 || pts.length > POINTS_MAX) return null;
   const P = pts.map((p) => (Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]) ? [Math.max(0, Math.min(l, Math.round(p[0]))), Math.max(0, Math.min(w, Math.round(p[1])))] : null));
@@ -89,7 +90,7 @@ function creerCoins(j) {
   function batir(type, P) { // un bâtiment du cadastre : tourné comme ses murs, et simple rectangle s'il en est presque un
     const o = j.nouveau(type); o.rot = (360 - angleDroit(P)) % 360; o.x = P[0][0]; o.y = P[0][1]; poserForme(o, P); if (P.length === 4 && aireForme(P) > o.l * o.w * 0.95) delete o.pts; S().objets.push(o);
   }
-  const bon = (P) => { const c = cadreForme(P), min = E.o ? 30 : 200; return P.length >= 3 && !formeCroisee(P) && aireForme(P) >= (E.o ? 1500 : 2e4) && c.l >= min && c.w >= min && c.l <= 10000 && c.w <= 10000; };
+  const bon = (P) => { const c = cadreForme(P), min = E.o ? 30 : 200; return P.length >= 3 && !formeCroisee(P) && aireForme(P) >= (E.o ? 1500 : 2e4) && c.l >= min && c.w >= min && c.l <= PLAN_MAX && c.w <= PLAN_MAX; };
   function tenter(P) { if (!bon(P)) return false; E.P = P; E.touche = true; if (E.o) poserForme(E.o, P); return true; }
   function ouvrir(o) { fermer(); E = { o: o || null, P: contourDe(o), sel: -1, cote: -1, avant: JSON.stringify(o || null), t: S().terrain }; panneau(); redessiner(); }
   function fermer() { // sans garder
@@ -148,7 +149,7 @@ function creerCoins(j) {
   }
   function change(z) {
     const a = z.dataset.coins; if (!E || !a) return; if (a === "m") { E.m = z.value; E.erreur = ""; return; } if (a === "bats") { E.avec = z.checked; return redessiner(); }
-    if (a === "cote") { const v = parseFloat(z.value.replace(",", ".")) * 100; E.erreur = v >= 10 && v <= 10000 && tenter(changerCote(E.P, E.cote, v)) ? "" : "Cette longueur ne va pas avec les autres côtés."; panneau(); redessiner(); }
+    if (a === "cote") { const v = parseFloat(z.value.replace(",", ".")) * 100; E.erreur = v >= 10 && v <= PLAN_MAX * 1.5 && tenter(changerCote(E.P, E.cote, v)) ? "" : "Cette longueur ne va pas avec les autres côtés."; panneau(); redessiner(); }
   }
   return { actif: () => !!E, enPhoto: () => !!(E && (E.regle || E.photo)), regle: () => !!E?.regle, elt: () => E?.o || null, contour: () => (E && !E.o && !E.regle ? E.P : null), cle: () => JSON.stringify([!!E.regle, E.o?.id, E.sel, E.cote, E.erreur, E.regle ? 0 : E.P]), html, clic, change, toucher, dessiner, ouvrir, fermer, perdu: () => !!E && (E.o ? !j.tous().includes(E.o) : S().terrain !== E.t || ((E.regle || E.photo) && !S().calque)), oublier() { E = null; }, vide() { E.sel = E.cote = -1; E.erreur = ""; }, ecrire: () => { const e = E?.ecrire; if (E) E.ecrire = false; return e; },
     choisirPhoto, poserVue, dessinerPhoto, montree, coinsPhoto, aPhoto: () => !!S().calque && !!image(), vues: () => { const q = S().calque; return !q?.vu ? "dessin" : q.seule ? "photo" : "deux"; }, voir(v) { const q = S().calque; if (!q) return; q.vu = v !== "dessin"; if (v === "photo") q.seule = true; else delete q.seule; app.sauver(); redessiner(); }, retirer() { try { localStorage.removeItem(cle()); } catch { /* rien */ } delete S().calque; app.sauver(); app.rendre(); redessiner(); } };

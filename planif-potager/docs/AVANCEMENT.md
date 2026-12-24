@@ -84,6 +84,7 @@
 - Version 67, treillis : droit, en arche (au-dessus d'une allée), ou d'un bac à l'autre : il trouve seul deux bacs ou planches face à face, à 3 m au plus (`relier`). À la voix : « un treillis entre le bac 1 et le bac 2 ».
 - Version 68, angle : rester appuyé sur − ou + tourne l'élément en continu, de plus en plus vite, jusqu'au relâchement ; un seul « Annuler » pour tout le geste.
 - Version 69, terrain vu du ciel : un terrain de plus de 100 m n'est plus refusé, on place un carré de 98 m sur la partie à cultiver ; toucher avant l'arrivée des contours compte ; une explication de refus reste affichée ; le cadastre est redemandé une fois s'il ne répond pas.
+- Version 70, plan jusqu'à 200 m de côté (`PLAN_MAX`, au lieu de 100 m), pour le terrain et les éléments ; dans la vue du ciel, le carré à placer ne sert plus qu'au-delà.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
