@@ -76,6 +76,7 @@
 - Version 65, calendrier : il s'ouvre sur le mois réel (décembre 2026) même quand le plan porte sur 2027, et les flèches changent d'année.
 - Version 66, revêtement : paillage (foin et feuilles), bâche noire, bâche verte et toile tissée, aussi à la voix.
 - Version 66, plan : arbres, arbustes et petits fruits transparents seulement s'ils passent vraiment au-dessus d'un autre élément (`survole`, formes exactes) ; en pleine couleur sinon.
+- Version 66, nouveau potager : toucher le nom en haut, puis « ＋ Nouveau potager » ; trois façons de commencer, dont « Mon terrain vu du ciel » en direct (le potager n'est créé qu'une fois le terrain choisi). Même raccourci sur un plan vide, et « C'est un autre terrain » dans la fenêtre Terrain.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 

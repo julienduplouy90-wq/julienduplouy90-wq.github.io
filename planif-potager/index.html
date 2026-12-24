@@ -92,7 +92,7 @@
       </aside>
       <div class="terrain">
         <div class="haut-planche"><button type="button" class="btn" id="retour" hidden>‹ Mon jardin</button><button type="button" class="btn" id="plancheDire"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg> Dire</button></div>
-        <div class="invite" id="terrainVide" hidden><p><b>Dessinez votre vrai jardin</b><br>Maison, allées, arbres et planches, tout à l'échelle.</p><button type="button" class="btn plein" id="terCreer">Commencer</button></div>
+        <div class="invite" id="terrainVide" hidden><p><b>Dessinez votre vrai jardin</b><br>Maison, allées, arbres et planches, tout à l'échelle.</p><div class="actions"><button type="button" class="btn plein" id="terCielVide">Mon terrain vu du ciel</button><button type="button" class="btn" id="terCreer">Donner les dimensions</button></div></div>
         <div class="aide" id="aide" hidden>
           <ol>
             <li><b>Choisissez un légume</b> dans la liste<span class="sur-mobile"> en bas de l'écran</span>.</li>
@@ -345,6 +345,7 @@
     <form class="dlg" id="terrainForm" novalidate>
       <h2 id="terTitre">Mon terrain</h2>
       <p>À peu près suffit : vous pourrez changer plus tard.</p>
+      <button type="button" class="lien" id="terAutre" hidden>C'est un autre terrain : créer un nouveau potager</button>
       <button type="button" class="btn plein" id="terCiel">Trouver mon terrain vu du ciel</button>
       <p class="note">Avec votre adresse : forme, surface et bâtiments se placent tout seuls.</p>
       <button type="button" class="lien" id="terPhoto">Utiliser ma propre photo</button><input type="file" id="terFichier" accept="image/*" hidden>
@@ -366,7 +367,7 @@
 
   <dialog id="cielDlg">
     <form class="dlg" id="cielForm" novalidate>
-      <div class="tete-dlg"><h2>Mon terrain vu du ciel</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
+      <div class="tete-dlg"><h2 id="cielT">Mon terrain vu du ciel</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
       <div class="ciel-q"><input type="search" id="cielQ" aria-label="Votre adresse" placeholder="Exemple : 12 rue des Lilas, Albi" autocomplete="off" maxlength="180"><button type="button" class="btn" id="cielIci">Je suis ici</button></div>
       <ul id="cielListe"></ul>
       <p id="cielAide" role="status"></p>
@@ -391,13 +392,17 @@
 
   <dialog id="potDlg">
     <form method="dialog" class="dlg">
-      <div class="tete-dlg"><h2>Mes potagers</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
+      <div class="tete-dlg"><h2 id="potDlgT">Mes potagers</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
       <ul id="potListe"></ul>
       <label id="potDebutL"><span id="potDebutQ"></span><select id="potDebut" class="debut-sel"></select></label>
       <button type="button" class="lien rouge" id="potTous" hidden>Supprimer tous mes potagers</button>
-      <h3>Ajouter un potager</h3>
-      <div class="actions colonne"><button type="button" class="btn plein" id="potFaire">Fais-moi mon potager</button><button type="button" class="btn" id="potVide">Partir d'un terrain vide</button></div>
-      <p class="note">Chaque potager garde son plan, son carnet de récolte et ses notes. « Sauvegarder », dans les réglages, enregistre celui qui est affiché.</p>
+      <h3>Nouveau potager</h3>
+      <div class="pot-neuf">
+        <button type="button" id="potCiel"><b>Mon terrain vu du ciel</b><small>Votre adresse, la photo aérienne, et le plan prend la forme du terrain</small></button>
+        <button type="button" id="potVide"><b>Un terrain vide</b><small>Vous donnez la longueur et la largeur</small></button>
+        <button type="button" id="potFaire"><b>Fais-moi mon potager</b><small>Un plan complet selon vos goûts et votre place</small></button>
+      </div>
+      <p class="note" id="potNote">Chaque potager garde son plan, son carnet de récolte et ses notes. « Sauvegarder », dans les réglages, enregistre celui qui est affiché.</p>
     </form>
   </dialog>
 
