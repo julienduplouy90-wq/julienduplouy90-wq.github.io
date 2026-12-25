@@ -14,8 +14,42 @@ Consultées le 2026-12-23.
 Quand les sources divergent, la valeur retenue est prudente. Arrondis : la grille fait 25 cm.
 
 **Sans source trouvée, valeurs de connaissance générale** : aneth, fraisier, rendement du basilic, du maïs et du persil,
-bonus de rendement sous serre (+40 %), dates par climat, prix au kilo, bons et mauvais voisins.
+bonus de rendement sous serre (+40 %), prix au kilo, bons et mauvais voisins.
 Courge : 1,5 m² convient aux variétés peu coureuses ; un potiron coureur demande jusqu'à 4 m².
+
+**Dates par climat** (`DATES` dans `data.js`, `ZONES` et `calSeg` dans `app.js`), revues le 2026-12-25 (version 80)
+
+Gelées : calculées à partir des relevés quotidiens de Météo-France (Licence Ouverte), températures minimales 1996-2025, stations ayant au moins 15 années complètes,
+regroupées par climat et par altitude : https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes
+
+| Climat | Stations | Dernière gelée, année moyenne | 9 années sur 10 : station moyenne | 9 années sur 10 : une station froide sur dix | Première gelée, année moyenne | Première gelée, 1 année sur 10 |
+|---|---|---|---|---|---|---|
+| Méditerranéen | 194 | 11 mars | 2 avril | 19 avril | 24 nov. | 8 nov. |
+| Littoral atlantique | 131 | 28 mars | 16 avril | 4 mai | 18 nov. | 25 oct. |
+| Sud-Ouest | 198 | 31 mars | 18 avril | 4 mai | 10 nov. | 21 oct. |
+| Vallée du Rhône | 163 | 7 avril | 19 avril | 4 mai | 7 nov. | 19 oct. |
+| Océanique | 279 | 11 avril | 28 avril | 14 mai | 14 nov. | 22 oct. |
+| Bassin parisien et Centre | 326 | 14 avril | 29 avril | 10 mai | 4 nov. | 19 oct. |
+| Semi-continental | 307 | 16 avril | 2 mai | 16 mai | 1er nov. | 16 oct. |
+| 500 à 1000 m | 327 | 17 avril | 6 mai | 28 mai | 30 oct. | 13 oct. |
+| Plus de 1000 m | 152 | 7 mai | 28 mai | 9 juin | 15 oct. | 27 sept. |
+
+Tableau calculé avec l'ancien découpage des départements ; ensuite l'Aveyron, l'Ain, la Loire et la Saône-et-Loire, dont les gelées durent plus tard
+que dans leur zone, sont passés dans « Bassin parisien et Centre ».
+Règle : un légume qui craint le gel ne sort qu'à la quinzaine qui suit la colonne « une station froide sur dix » (à quatre jours près dans la moitié sud).
+
+Contrôle sur les mêmes relevés : part des années (toutes stations) où il gèle encore après le premier jour de plantation conseillé, avant puis après la version 80.
+Méditerranée 20 % puis 6 % ; Atlantique 17 puis 5 ; Sud-Ouest 18 puis 5 ; Rhône 6 puis 2 ; Océanique 12 puis 2 ; Bassin parisien 11 puis 2 ;
+Semi-continental 8 puis 5 ; 500 à 1000 m 13 puis 2 ; 1000 à 1500 m 8 puis 2. Le risque n'est donc jamais nul : l'app renvoie à la météo.
+
+Calendriers comparés, légume par légume :
+- Écolothèque de Montpellier et Académie de Montpellier, *Calendrier des cultures potagères* (régions méditerranéennes, 2025) : https://www.ecolotheque.montpellier3m.fr/sites/default/files/documents/Calendrier%20des%20cultures%20potag%C3%A8res.pdf
+- CIVAM et DRAAF Auvergne-Rhône-Alpes, *Calendrier des semis, plantations et récoltes* : https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/FICHE_TECH_CALENDRIER_SEMIS_PLANTATIONS_RECOLTES-2_cle091634.pdf
+- Cycle en Terre, *Calendrier des semis 2022* (Belgique) : https://natpro.be/wp-content/uploads/2024/08/CET-CalendrierDesSemis-2022-Web.pdf
+- Calendrier-des-semis.fr, quatre zones à la quinzaine (site commercial, sert seulement à repérer les écarts) : https://calendrier-des-semis.fr/semis/calendrier-des-semis
+
+Moins sûr : montagne et haute montagne (déduites des gelées et des températures, sans calendrier local trouvé), et culture sous serre ou tunnel
+(écart d'environ un mois, connaissance générale). Les délais entre semis et récolte dépendent beaucoup de la variété.
 
 **Légumes sur treillis** (`GRIMPANTS` dans `data.js`), consultées le 2026-12-23
 - Concombre, 50 cm entre plants sur treillis au lieu de 80 cm au sol : https://www.letribunaldunet.fr/jardinage/concombres-treillis-culture-verticale-potager-espace.html

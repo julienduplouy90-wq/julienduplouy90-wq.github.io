@@ -14,7 +14,7 @@ function pdfDe(pages) { // pages : [{ jpg: Uint8Array, w, h }]
   const x = n, N = pos.length; ecrire(`xref\n0 ${N}\n0000000000 65535 f \n` + pos.slice(1).map((p) => String(p).padStart(10, "0") + " 00000 n \n").join("") + `trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
   return new Blob(bouts, { type: "application/pdf" });
 }
-function creerDossier({ demarrage, quandRec, $, etat, avecPlanches, jardin, bilan, cal, poids, periode, plants, nbPlants, casesValides, surface, resumeSol, zone, anPlan, fmt, info, ouvrirDlg, isoJour, mobile, MOIS, MOIS_LONG, actions }) {
+function creerDossier({ demarrage, quandRec, $, etat, avecPlanches, jardin, bilan, cal, poids, moitie, periode, plants, nbPlants, casesValides, surface, resumeSol, zone, anPlan, fmt, info, ouvrirDlg, isoJour, mobile, MOIS, MOIS_LONG, actions }) {
   const W = 1240, H = 1754, M = 90, VERT = "#1f4d2b", GRIS = "#5d685e", LIGNE = "#dfe5dc", FOND = "#f3f6f0"; let an = 0;
   const police = (g, t, gras = 400) => { g.font = `${gras} ${t}px "Outfit", system-ui, sans-serif`; };
   const nom = (c) => c.nom.split(" (")[0];
@@ -65,7 +65,7 @@ function creerDossier({ demarrage, quandRec, $, etat, avecPlanches, jardin, bila
     for (let m = 0; m < 12; m++) {
       const T = actions().map(([k, , t]) => [t, k, B.lignes.filter((l) => poids(cal(l.c, l.serre)[k])[m] > 0.1)]).map(([t, k, l]) => [t, l, k]).filter(([, l]) => l.length); K.place(60 + Math.max(1, T.length) * 64); g = K.g; K.sous(MOIS_LONG[m][0].toUpperCase() + MOIS_LONG[m].slice(1));
       if (!T.length) K.texte("Rien d'obligatoire : préparez la terre, nettoyez les outils.", { coul: GRIS, taille: 21 });
-      for (const [t, l, k] of T) { K.case(M, K.y + 5); const y = K.y; police(g, 21, 600); g.fillStyle = "#26302a"; g.fillText(t, M + 34, y + 21); K.texte(l.map((x) => { const q = combien(x.c, k, x.plants), d = [x.serre && "serre", q].filter(Boolean).join(", "); return nom(x.c).toLowerCase() + (d ? ` (${d})` : ""); }).join(", "), { x: M + 250, l: W - 2 * M - 250, taille: 21 }); K.y = Math.max(K.y, y + 30) + 5; }
+      for (const [t, l, k] of T) { K.case(M, K.y + 5); const y = K.y; police(g, 21, 600); g.fillStyle = "#26302a"; g.fillText(t, M + 34, y + 21); K.texte(l.map((x) => { const q = combien(x.c, k, x.plants), d = [x.serre && "serre", q, k !== "rec" && moitie(cal(x.c, x.serre)[k], m)].filter(Boolean).join(", "); return nom(x.c).toLowerCase() + (d ? ` (${d})` : ""); }).join(", "), { x: M + 250, l: W - 2 * M - 250, taille: 21 }); K.y = Math.max(K.y, y + 30) + 5; }
       K.y += 18;
     }
     /* 5. La liste de courses */
