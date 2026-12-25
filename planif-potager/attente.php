@@ -42,6 +42,7 @@ header { max-width: 980px; margin: 0 auto; display: flex; align-items: center; g
 ul { list-style: none; margin: 0; padding: 0; } #adr li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid var(--ligne); } #adr li span { overflow-wrap: anywhere; } #adr small { flex: none; } .tete { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 [hidden] { display: none !important; } .vide { background: var(--fond); border-radius: 14px; padding: 16px; text-align: center; color: var(--gris); } details summary { cursor: pointer; padding: 6px 0; font-weight: 500; } table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th, td { text-align: right; padding: 8px 4px; border-top: 1px solid var(--ligne); font-weight: 400; } th { color: var(--gris); font-size: 14px; } th:first-child, td:first-child { text-align: left; }
 .deux { display: grid; gap: 14px; }
+.mailf { display: grid; gap: 10px; max-width: 460px; } .mailf label { display: grid; gap: 4px; font-size: 15px; } .mailf input { font: inherit; min-height: 44px; border: 1.5px solid var(--ligne); border-radius: 10px; padding: 0 12px; }
 @media (min-width: 760px) { .deux { grid-template-columns: 2fr 3fr; } .heros { grid-template-columns: auto 1fr; align-items: center; gap: 28px; padding: 24px 28px; } }
 @media (max-width: 330px) { h1 { font-size: 19px; } .per button { font-size: 14.5px; padding: 4px 2px; white-space: nowrap; } .heros b { font-size: 52px; } .carte { padding: 14px; } }
 </style>
@@ -56,6 +57,8 @@ ul { list-style: none; margin: 0; padding: 0; } #adr li { display: flex; justify
     <section class="carte"><h2>Jour par jour</h2><div class="graph" id="graph" tabindex="0" role="group" aria-label="Chiffres par jour. Flèches gauche et droite pour changer de jour."></div><p class="doux" id="lire" role="status">Touchez un jour pour voir ses chiffres.</p></section>
   </div>
   <section class="carte moi"><div><h2>Vos visites</h2><p class="doux" id="moiE" role="status"></p></div><button type="button" class="btn" id="moiB"></button></section>
+  <section class="carte" id="mailC"><h2>E-mails de connexion</h2><p class="doux" id="mailE">…</p>
+    <form id="mailF" class="mailf"><label>Adresse de la boîte e-mail Hostinger<input type="email" id="mailA" autocomplete="username" placeholder="contact@mondomaine.fr" required></label><label>Son mot de passe<input type="password" id="mailM" autocomplete="current-password" required></label><button class="btn" id="mailB">Brancher et envoyer un e-mail d'essai</button><small>Le mot de passe est gardé sur le serveur, hors du site, jamais affiché ni envoyé ailleurs. Il ne sert qu'à envoyer les codes de connexion.</small></form></section>
   <section class="carte" id="usageC"><div class="tete"><h2>Votre potager, c'est pour…</h2><button type="button" class="btn" id="copierN">Copier les e-mails</button></div><p class="doux" id="usageT"></p><div id="usage"></div><p class="doux">Adresses laissées pour les nouvelles et conseils, avec la réponse choisie. Liste à part de celle de la version complète.</p></section>
   <section class="carte" id="adrC"><div class="tete"><h2 id="adrT"></h2><button type="button" class="btn" id="copier">Copier tout</button></div><ul id="adr"></ul></section>
   <section class="carte"><details><summary>Voir le tableau des chiffres</summary><table><thead><tr id="tabT"></tr></thead><tbody id="tab"></tbody></table></details><p class="doux">Chaque appareil compte une seule fois comme nouveau visiteur. S'il revient un autre jour, c'est un retour. Une personne avec un téléphone et un ordinateur compte donc deux fois. Avant le 24 décembre 2026, les retours n'étaient pas repérés. Vos appareils reconnus ne sont pas comptés. Gardez l'adresse de cette page pour vous : elle montre les e-mails.</p></section>
@@ -124,6 +127,19 @@ $("#moiB").onclick = () => { moi = moi === "1" ? "0" : "1"; try { localStorage.s
   }
   $("#copierN").hidden = !NV.length;
   $("#copierN").onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(["email;reponse;date", ...NV.map((x) => x.join(";"))].join("\n")); } catch { ok = false; } $("#copierN").textContent = ok ? "Copié ✔" : "Copie impossible"; setTimeout(() => ($("#copierN").textContent = "Copier les e-mails"), 2000); };
+}
+// E-mails de connexion : branchement de la boîte Hostinger (compte.php), avec la clé de cette page.
+{
+  const cle = new URLSearchParams(location.search).get("bilan") || "", api = (x) => fetch("compte.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cle, ...x }) }).then((r) => r.json()).catch(() => ({}));
+  const dire = (a) => { $("#mailE").textContent = a ? `Branché : les codes partent de ${a}. Pour changer d'adresse ou de mot de passe, remplissez à nouveau.` : "Pas encore branché : les codes de connexion ne partent pas. Indiquez une boîte e-mail Hostinger et son mot de passe."; };
+  api({ quoi: "etat-mail" }).then((r) => dire(r.adresse));
+  $("#mailF").addEventListener("submit", async (e) => {
+    e.preventDefault(); const b = $("#mailB"); b.disabled = true; b.textContent = "Essai en cours…";
+    const r = await api({ quoi: "reglage-mail", adresse: $("#mailA").value.trim(), mdp: $("#mailM").value });
+    b.disabled = false; b.textContent = "Brancher et envoyer un e-mail d'essai"; $("#mailM").value = "";
+    if (r.ok) { dire(r.adresse); $("#mailE").textContent += " Un e-mail d'essai vient de partir vers cette adresse."; }
+    else $("#mailE").textContent = r.erreur === "smtp" ? "La boîte a refusé : vérifiez l'adresse et le mot de passe (ceux de la boîte e-mail, pas du compte Hostinger)." : "Cela n'a pas marché. Vérifiez les deux champs, puis réessayez.";
+  });
 }
 dessiner();
 </script>

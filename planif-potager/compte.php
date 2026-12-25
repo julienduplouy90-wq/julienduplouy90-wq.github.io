@@ -16,9 +16,14 @@
    et un jeton n'ouvre que le fichier de son compte. Pas de base de données, donc pas de requêtes SQL.
    Créer un compte n'inscrit à aucune liste d'e-mails (attente.php s'en occupe, avec son propre accord).
 
-   Réglages facultatifs, dans donnees-planif-potager/config-compte.php (jamais dans le dépôt, public) :
-     <?php return ['expediteur' => 'bonjour@mondomaine.fr'];
-   Sans réglage, l'expéditeur est no-reply@<adresse du site>. */
+   Envoi des e-mails : Hostinger refuse l'envoi simple (mail()) depuis une adresse qui n'est pas une vraie boîte.
+   On passe donc par une boîte e-mail Hostinger (SMTP). Son adresse et son mot de passe sont saisis par le propriétaire
+   dans son tableau de bord (attente.php?bilan=…, carte « E-mails de connexion »), qui appelle :
+     { quoi: "reglage-mail", cle, adresse, mdp }   vérifie la clé du tableau de bord, essaie d'envoyer un e-mail
+                                                   d'essai à cette adresse, puis seulement enregistre le réglage
+     { quoi: "etat-mail", cle }                    dit quelle adresse envoie (jamais le mot de passe)
+   Le réglage est écrit dans donnees-planif-potager/config-compte.json, hors de public_html, jamais dans le dépôt. */
+const EMPREINTE_BILAN = '91705b60932a9ae02b70a4f098b172c4ec45df71ea120c4114b71478e5ac229a'; // même clé que le tableau de bord
 header('X-Robots-Tag: noindex');
 header('Cache-Control: no-store');
 header('Referrer-Policy: no-referrer');
@@ -44,10 +49,13 @@ function dossier($sous = '') {
   if ($racine === '' || (!is_dir($d) && !@mkdir($d, 0750, true)) || !is_writable($d)) repondre(500, ['ok' => false]);
   return $d;
 }
+// Réglages : config-compte.php (écrit à la main, facultatif) puis config-compte.json (écrit par le tableau de bord).
+// Le JSON est lu à chaque fois : un fichier PHP inclus peut rester en cache plusieurs minutes après sa modification.
 function reglages() {
-  $f = dossier() . '/config-compte.php';
+  $f = dossier() . '/config-compte.php'; $j = dossier() . '/config-compte.json';
   $c = is_file($f) ? include $f : [];
-  return is_array($c) ? $c : [];
+  $d = is_file($j) ? json_decode(file_get_contents($j), true) : [];
+  return array_merge(is_array($c) ? $c : [], is_array($d) ? $d : []);
 }
 // Lit, transforme et réécrit un fichier JSON sans qu'une autre requête passe au milieu. $faire rend [réponse, garder?].
 function modifier($fichier, $faire) {
@@ -76,6 +84,31 @@ function compteDuJeton($q) {
   $x = json_decode(file_get_contents($fichier), true) ?: [];
   if (($x['sessions'][$h] ?? 0) < time()) repondre(401, ['ok' => false, 'erreur' => 'jeton']);
   return [$fichier, $h];
+}
+// Envoie un e-mail en texte simple. Par la boîte Hostinger si elle est réglée (SMTP), sinon par mail().
+function envoyerMail($c, $a, $sujet, $texte) {
+  $de = $c['smtp_utilisateur'] ?? ($c['expediteur'] ?? '');
+  $hote = preg_replace('/[^a-z0-9.-]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
+  if (!filter_var($de, FILTER_VALIDATE_EMAIL)) $de = 'no-reply@' . preg_replace('/^www\./', '', $hote);
+  $s64 = '=?UTF-8?B?' . base64_encode($sujet) . '?=';
+  if (empty($c['smtp_mdp'])) return @mail($a, $s64, $texte, "From: Mister Potager <$de>\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\nAuto-Submitted: auto-generated", "-f$de");
+  return smtp($c['smtp_hote'] ?? 'smtp.hostinger.com', (int)($c['smtp_port'] ?? 465), $de, $c['smtp_mdp'], $a, $s64, $texte, !empty($c['smtp_sans_verif']));
+}
+// Petit client SMTP (SSL direct, AUTH LOGIN), sans dépendance. Rend true si le serveur a accepté le message.
+function smtp($hote, $port, $de, $mdp, $a, $sujet, $texte, $sansVerif = false) {
+  $ctx = stream_context_create(['ssl' => $sansVerif ? ['verify_peer' => false, 'verify_peer_name' => false] : []]);
+  $s = @stream_socket_client("ssl://$hote:$port", $en, $es, 15, STREAM_CLIENT_CONNECT, $ctx);
+  if (!$s) return false;
+  stream_set_timeout($s, 15);
+  $lire = function () use ($s) { $r = ''; while (($l = fgets($s, 515)) !== false) { $r .= $l; if (strlen($l) < 4 || $l[3] === ' ') break; } return $r; };
+  $dire = function ($t, $attendu) use ($s, $lire) { if ($t !== null) fwrite($s, $t . "\r\n"); return (int)substr($lire(), 0, 3) === $attendu; };
+  $id = bin2hex(random_bytes(12)) . '@' . substr(strrchr($de, '@'), 1);
+  $corps = str_replace("\n.", "\n..", str_replace(["\r\n", "\n"], ["\n", "\r\n"], $texte));
+  $msg = "From: Mister Potager <$de>\r\nTo: <$a>\r\nSubject: $sujet\r\nDate: " . date('r') . "\r\nMessage-ID: <$id>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\nAuto-Submitted: auto-generated\r\n\r\n$corps\r\n.";
+  $ok = $dire(null, 220) && $dire('EHLO ' . preg_replace('/[^a-z0-9.-]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost'), 250) && $dire('AUTH LOGIN', 334) && $dire(base64_encode($de), 334) && $dire(base64_encode($mdp), 235)
+    && $dire("MAIL FROM:<$de>", 250) && $dire("RCPT TO:<$a>", 250) && $dire('DATA', 354) && $dire($msg, 250);
+  @fwrite($s, "QUIT\r\n"); fclose($s);
+  return $ok;
 }
 function secret() { return rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '='); }
 
@@ -109,16 +142,12 @@ if ($quoi === 'code') {
   });
   if (!$ok) repondre(429, ['ok' => false, 'erreur' => 'trop']);
   $c = reglages();
-  $hote = preg_replace('/[^a-z0-9.-]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
-  $de = filter_var($c['expediteur'] ?? '', FILTER_VALIDATE_EMAIL) ?: 'no-reply@' . preg_replace('/^www\./', '', $hote);
   if (!empty($c['codes_dans_un_fichier'])) { // essais sur un ordinateur de test seulement, jamais en ligne
     file_put_contents(dossier() . '/codes-essai.log', "$mail $code\n", FILE_APPEND | LOCK_EX);
-    repondre(200, ['ok' => true]);
+    if (empty($c['smtp_mdp'])) repondre(200, ['ok' => true]);
   }
-  $sujet = '=?UTF-8?B?' . base64_encode("Votre code Mister Potager : $code") . '?=';
   $texte = "Bonjour,\r\n\r\nVotre code pour vous connecter à Mister Potager : $code\r\n\r\nIl est valable " . CODE_MINUTES . " minutes et ne sert qu'une fois.\r\nSi vous n'avez rien demandé, ignorez ce message : personne ne peut entrer sans ce code.\r\n\r\nMister Potager\r\n";
-  $entetes = "From: Mister Potager <$de>\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\nAuto-Submitted: auto-generated";
-  if (!@mail($mail, $sujet, $texte, $entetes, "-f$de")) repondre(502, ['ok' => false, 'erreur' => 'envoi']);
+  if (!envoyerMail($c, $mail, "Votre code Mister Potager : $code", $texte)) repondre(502, ['ok' => false, 'erreur' => 'envoi']);
   repondre(200, ['ok' => true]);
 }
 
@@ -180,6 +209,23 @@ if ($quoi === 'supprimer') {
   modifier($fichier, fn(&$x) => [true, 'effacer']);
   @unlink(dossier('codes') . '/' . basename($fichier));
   repondre(200, ['ok' => true]);
+}
+
+if ($quoi === 'reglage-mail' || $quoi === 'etat-mail') {
+  if (!is_string($q['cle'] ?? null) || !hash_equals(EMPREINTE_BILAN, hash('sha256', $q['cle']))) { sleep(1); repondre(403, ['ok' => false]); }
+  $c = reglages(); $f = dossier() . '/config-compte.json';
+  if ($quoi === 'etat-mail') repondre(200, ['ok' => true, 'adresse' => !empty($c['smtp_mdp']) ? $c['smtp_utilisateur'] : null]);
+  $adr = is_string($q['adresse'] ?? null) ? strtolower(trim($q['adresse'])) : '';
+  $mdp = is_string($q['mdp'] ?? null) ? $q['mdp'] : '';
+  if (!filter_var($adr, FILTER_VALIDATE_EMAIL) || $mdp === '' || strlen($mdp) > 200) repondre(422, ['ok' => false, 'erreur' => 'champs']);
+  $essai = $c + ['smtp_hote' => 'smtp.hostinger.com', 'smtp_port' => 465];
+  $essai['smtp_utilisateur'] = $adr; $essai['smtp_mdp'] = $mdp;
+  if (!envoyerMail($essai, $adr, 'Mister Potager : e-mails de connexion branchés', "Bonjour,\r\n\r\nCet e-mail d'essai confirme que Mister Potager peut envoyer les codes de connexion depuis $adr.\r\n\r\nMister Potager\r\n"))
+    repondre(502, ['ok' => false, 'erreur' => 'smtp']);
+  $ok = file_put_contents($f, json_encode(array_intersect_key($essai, array_flip(['smtp_hote', 'smtp_port', 'smtp_utilisateur', 'smtp_mdp', 'smtp_sans_verif']))), LOCK_EX);
+  if ($ok === false) repondre(500, ['ok' => false]);
+  @chmod($f, 0640);
+  repondre(200, ['ok' => true, 'adresse' => $adr]);
 }
 
 repondre(400, ['ok' => false]);
