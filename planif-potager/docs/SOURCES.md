@@ -38,6 +38,10 @@ Tableau calculé avec l'ancien découpage des départements ; ensuite l'Aveyron,
 que dans leur zone, sont passés dans « Bassin parisien et Centre ».
 Règle : un légume qui craint le gel ne sort qu'à la quinzaine qui suit la colonne « une station froide sur dix » (à quatre jours près dans la moitié sud).
 
+Contrôle sur les mêmes relevés : part des années (toutes stations) où il gèle encore après le premier jour de plantation conseillé, avant puis après la version 80.
+Méditerranée 20 % puis 6 % ; Atlantique 17 puis 5 ; Sud-Ouest 18 puis 5 ; Rhône 6 puis 2 ; Océanique 12 puis 2 ; Bassin parisien 11 puis 2 ;
+Semi-continental 8 puis 5 ; 500 à 1000 m 13 puis 2 ; 1000 à 1500 m 8 puis 2. Le risque n'est donc jamais nul : l'app renvoie à la météo.
+
 Calendriers comparés, légume par légume :
 - Écolothèque de Montpellier et Académie de Montpellier, *Calendrier des cultures potagères* (régions méditerranéennes, 2025) : https://www.ecolotheque.montpellier3m.fr/sites/default/files/documents/Calendrier%20des%20cultures%20potag%C3%A8res.pdf
 - CIVAM et DRAAF Auvergne-Rhône-Alpes, *Calendrier des semis, plantations et récoltes* : https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/FICHE_TECH_CALENDRIER_SEMIS_PLANTATIONS_RECOLTES-2_cle091634.pdf
