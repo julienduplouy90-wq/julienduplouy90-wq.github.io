@@ -5,28 +5,33 @@
 
 videos.tsv has a header and one video a line, separated by tabs or commas:
     channel   views   title   url
-Views can be written 12,400 or 12.4K or 1.2M. Every video is compared with the median of its own
+Views can be written 12,400 or 12.4K or 1.2M, or the French way: 12 400, 1,2 k vues, 1,2 M de vues. Every video is compared with the median of its own
 channel, so a big channel getting its normal numbers doesn't count and a small channel's breakout
 does. Channels with fewer than three videos in the file are left out (no fair median).
 Plain Python 3, no installs. Sends nothing anywhere.
 """
 import argparse
 import csv
+import re
 import statistics
 import sys
 
 
 def views(s):
-    s = str(s).strip().upper().replace(',', '').replace(' ', '').replace('VIEWS', '')
-    mult = 1
-    if s.endswith('K'):
-        mult, s = 1_000, s[:-1]
-    elif s.endswith('M'):
-        mult, s = 1_000_000, s[:-1]
-    elif s.endswith('B'):
-        mult, s = 1_000_000_000, s[:-1]
+    """12,400 / 12.4K / 1.2M, and as French YouTube writes them: 12 400 / 1,2 k vues / 1,2 M de vues / 1,2 Md."""
+    s = re.sub(r'\s+', '', str(s)).upper()
+    m = re.fullmatch(r'(\d[\d.,]*)(K|MD|M|B)?(?:DE)?(?:VIEWS?|VUES?)?', s)
+    if not m:
+        return None
+    num, mult = m.group(1), {'K': 1_000, 'M': 1_000_000, 'B': 1_000_000_000, 'MD': 1_000_000_000}.get(m.group(2), 1)
+    if re.fullmatch(r'\d{1,3}(?:([.,])\d{3})(?:\1\d{3})*', num) and (mult == 1 or ',' in num):
+        num = re.sub(r'[.,]', '', num)       # groups of three: 12,400 or 12.400
+    elif num.count(',') == 1 and '.' not in num:
+        num = num.replace(',', '.')          # a decimal comma: 1,2 k
+    else:
+        num = num.replace(',', '')
     try:
-        return int(float(s) * mult)
+        return round(float(num) * mult)
     except ValueError:
         return None
 

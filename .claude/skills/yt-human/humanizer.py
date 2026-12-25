@@ -6,6 +6,7 @@
   python3 humanizer.py score post.txt               the five checks and a verdict
   python3 humanizer.py score draft.txt post.txt     both, and how much it moved
 
+French is detected by itself (words-fr.json, French spacing kept); --lang fr or --lang en forces it.
 Use - instead of a file name to read from stdin. Plain Python 3, no installs, nothing leaves the machine.
 The word lists live in words.json next to this file: edit them.
 """
@@ -26,7 +27,10 @@ CURLY_SINGLE = '‘’‚‛′'
 CURLY_DOUBLE = '“”„‟″'
 EM, EN, ELLIPSIS = '—', '–', '…'
 URL = re.compile(r"(?:https?://|www\.)\S+|\b[\w-]+(?:\.[\w-]+)+/\S*")
-WORD = re.compile(r"[A-Za-z0-9][\w'-]*")
+WORD = re.compile(r"[^\W_][\w'-]*")
+FR_HINT = re.compile(r"\b(?:le|la|les|des|du|un|une|est|et|que|qui|dans|pour|pas|ce|vous|nous|je|sur|avec|mais|au|en|il|elle|on|se|sa|son|ton|ta|votre|pourquoi|comment|"
+                     r"\w*[àâçéèêëîïôùûœ]\w*)\b|«", re.I)
+EN_HINT = re.compile(r"\b(?:the|a|an|of|and|to|is|are|in|that|it|for|you|with|this|on|but|not|we|i|my|your)\b", re.I)
 MASK_OPEN, MASK_CLOSE, CAP = '', '', ''
 
 
@@ -39,15 +43,20 @@ def read(path):
         return f.read()
 
 
-def load_words():
-    with open(os.path.join(HERE, 'words.json'), encoding='utf-8') as f:
+def language(text):
+    """'fr' when French little words outnumber English ones, else 'en'."""
+    return 'fr' if len(FR_HINT.findall(text)) > len(EN_HINT.findall(text)) else 'en'
+
+
+def load_words(lang='en'):
+    with open(os.path.join(HERE, 'words-fr.json' if lang == 'fr' else 'words.json'), encoding='utf-8') as f:
         data = json.load(f)
     return data.get('swap', {}), data.get('cut', []), data.get('watch', [])
 
 
 def phrase_re(phrase):
     body = r'\s+'.join(re.escape(p) for p in phrase.split())
-    return r"(?<![\w'])" + body + r"(?![\w'])"
+    return r"(?<![\w'])" + body + ('' if phrase.endswith("'") else r"(?![\w'])")
 
 
 def line_of(text, pos):
@@ -84,6 +93,14 @@ def hidden_chars(text):
     return out
 
 
+def french_space(text, i):
+    """A no-break space where French typography wants one: before ? ! : ; % and », after «, inside 10 000."""
+    if text[i] not in '\u00a0\u202f':
+        return False
+    before, after = text[i - 1:i], text[i + 1:i + 2]
+    return (after != '' and after in '?!:;%»€') or before == '«' or (before.isdigit() and after.isdigit())
+
+
 def match_case(src, rep):
     if len(src) > 1 and src.isupper():
         return rep.upper()
@@ -94,8 +111,22 @@ def match_case(src, rep):
 
 # ---------------------------------------------------------------- the checks a person has to make
 
-def flags(text):
+FR_RULES = [
+    ('contrast', r"\bn(?:e |')(?:est|sont|était|étaient)\s+pas\s+(?:juste|seulement|simplement|uniquement)\b", 'dit ce que ce n\'est pas avant ce que c\'est ("pas seulement")'),
+    ('contrast', r"\b(?:ce|ça) n'est pas\b[^.!?\n]{1,60}[.!?]\s+c'est\b", 'une paire "Ce n\'est pas X. C\'est Y."'),
+    ('question', r"^\s*(?:et vous|qu'en pensez-vous|d'accord|vous êtes d'accord|qui d'autre)\s*\?\s*$", 'une question réflexe pour faire réagir'),
+    ('question', r"^\s*(?:(?:le|la|les)\s+|l')?[\w'-]+(?:\s+[\w'-]+)?\s*\?\s*$", 'une question d\'une ligne pour l\'effet ("Le résultat ?")'),
+    ('announce', r"\bvoici\s+(?:pourquoi|la vérité|le secret|ce que (?:j'ai appris|personne))", 'annonce l\'idée au lieu de la dire'),
+    ('announce', r"\bje suis\s+(?:ravie?|heureux|heureuse|fière?)\s+de\s+(?:vous\s+)?(?:annoncer|partager|présenter)", 'une annonce toute faite'),
+    ('preamble', r"\b(?:dans cette vidéo|dans la vidéo d'aujourd'hui|sans plus attendre|restez jusqu'(?:à la fin|au bout)|n'oubliez pas de (?:liker|vous abonner)|abonnez-vous)\b", 'un préambule de vidéo tout fait : dites la chose au lieu de l\'annoncer'),
+    ('three', r"[\w'-]+,\s+(?:\w+\s+)?[\w'-]+,?\s+(?:et|ou)\s+(?:\w+\s+)?[\w'-]+\s*[.!]?\s*$", 'finit sur une liste de trois : vérifier qu\'elle n\'est pas là pour le rythme'),
+]
+
+
+def flags(text, lang='en'):
     """Shapes that read as written by a model. Reported, never rewritten: fixing them needs judgement."""
+    if lang == 'fr':
+        text = text.replace('’', "'")
     found = []
     lines = text.split('\n')
     rules = [  # (group, pattern, why): one finding per group per line
@@ -108,6 +139,8 @@ def flags(text):
         ('preamble', r"\b(?:in (?:this|today'?s) (?:video|episode)|without further ado|watch (?:till|until|to) the end|wait for it|make sure to (?:like|subscribe)|smash (?:that|the) like)\b", 'a stock video preamble: say the thing instead of announcing it'),
         ('three', r"\b\w+,\s+\w+,?\s+(?:and|or)\s+\w+\b[.!]?\s*$", 'ends on a list of three, check it isn\'t there for rhythm'),
     ]
+    if lang == 'fr':
+        rules = FR_RULES
     for n, line in enumerate(lines, 1):
         done = set()
         for group, pattern, why in rules:
@@ -131,8 +164,9 @@ def flags(text):
 
 # ---------------------------------------------------------------- clean
 
-def clean(text):
-    swap, cut, _ = load_words()
+def clean(text, lang=None):
+    lang = lang or language(text)
+    swap, cut, _ = load_words(lang)
     report = {'hidden': 0, 'spaces': 0, 'dashes': 0, 'quotes': 0, 'other': 0, 'swaps': [], 'cuts': []}
 
     # 1. characters nobody types
@@ -141,6 +175,8 @@ def clean(text):
     for i, ch in enumerate(text):
         if i in drop:
             report['hidden'] += 1
+        elif lang == 'fr' and french_space(text, i):
+            out.append(ch)
         elif ch in ODD_SPACES:
             out.append(' ')
             report['spaces'] += 1
@@ -200,7 +236,7 @@ def clean(text):
     text = unmask(text, urls)
 
     # 4. tidy what the cuts and swaps left behind
-    text = re.sub(r'[ \t]+([,.;:!?])', r'\1', text)
+    text = re.sub(r'[ \t]+([,.])' if lang == 'fr' else r'[ \t]+([,.;:!?])', r'\1', text)
     text = re.sub(r',[ \t]*([,.;:!?])', r'\1', text)
     text = re.sub(r'([.!?])[ \t]*,', r'\1', text)
     text = re.sub(r'(?<=\S)[ \t]{2,}', ' ', text)
@@ -208,14 +244,14 @@ def clean(text):
     def capitalise(m):
         return m.group(1) + m.group(2).upper()
 
-    text = re.sub(r'((?:^|[.!?]\s+|\n)[ \t]*)' + CAP + r'[ \t]*([a-z])', capitalise, text)
+    text = re.sub(r'((?:^|[.!?]\s+|\n)[ \t]*)' + CAP + r'[ \t]*([^\W\d_])', capitalise, text)
     text = text.replace(CAP, '')
     text = '\n'.join(l.rstrip() for l in text.split('\n'))
     text = re.sub(r'\n{3,}', '\n\n', text).strip('\n') + '\n'
     return text, report
 
 
-def print_report(name, before, after, report, out=sys.stderr):
+def print_report(name, before, after, report, out=sys.stderr, lang='en'):
     p = lambda s='': print(s, file=out)
     p(f'CLEANED  {name}')
     bits = [f"{report['hidden']} hidden characters removed", f"{report['spaces']} odd spaces fixed",
@@ -232,7 +268,7 @@ def print_report(name, before, after, report, out=sys.stderr):
         p(f"  filler cut ({len(report['cuts'])}):")
         for line, old in sorted(report['cuts']):
             p(f'    line {line:<3} "{old}"')
-    found = flags(after)
+    found = flags(after, lang)
     if found:
         p(f'  rewrite these yourself ({len(found)}):')
         for line, why in found:
@@ -259,6 +295,19 @@ SPELLED_OUT = re.compile(r"\b(?:i am|i have|i will|you are|we are|they are|it is
 PERSON = re.compile(r"\b(?:i|me|my|we|our|us|you|your)\b", re.I)
 
 
+# French: what sounds spoken against what sounds written
+FR = {
+    'spelled': re.compile(r"\b(?:deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|quinze|vingt|trente|quarante|cinquante|"
+                          r"soixante|cent|cents|mille|million|millions|milliard|milliards|moitié|tiers|dizaine|centaine)\b", re.I),
+    'when': re.compile(r"\b(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|lundi|mardi|"
+                       r"mercredi|jeudi|vendredi|samedi|dimanche|hier|aujourd'hui|demain|ce soir|ce matin)\b", re.I),
+    'spoken': re.compile(r"\b(?:ça|c'est|on|y a|t'es|t'as|j'ai|du coup|quand)\b", re.I),
+    'written': re.compile(r"\b(?:cela|ceci|lorsque|lorsqu|celui-ci|celle-ci|ceux-ci|celles-ci|ainsi que|tel que|telle que|"
+                          r"il s'agit)\b", re.I),
+    'person': re.compile(r"\b(?:je|j'|me|m'|moi|mon|ma|mes|on|nous|notre|nos|tu|t'|te|toi|ton|ta|tes|vous|votre|vos)(?:\b|(?<='))", re.I),
+}
+
+
 def clamp(x):
     return max(0.0, min(100.0, x))
 
@@ -273,8 +322,10 @@ def sentence_lengths(text):
     return out
 
 
-def score(text):
-    swap, cut, watch = load_words()
+def score(text, lang=None):
+    lang = lang or language(text)
+    fr = lang == 'fr'
+    swap, cut, watch = load_words(lang)
     raw = text
     plain, _ = mask_urls(text.replace('’', "'").replace('‘', "'"))
     words = WORD.findall(plain)
@@ -291,10 +342,10 @@ def score(text):
         checks['BURSTINESS'] = (clamp((cv - 0.2) / 0.5 * 100), 'sentence lengths too even' if cv < 0.45 else '')
 
     # SPECIFICITY: numbers, names, days, things you could check
-    specifics = len(re.findall(r'\b\d', plain)) + len(SPELLED.findall(plain)) + len(WHEN.findall(plain))
+    specifics = len(re.findall(r'\b\d', plain)) + len((FR['spelled'] if fr else SPELLED).findall(plain)) + len((FR['when'] if fr else WHEN).findall(plain))
     for line in plain.split('\n'):
         for s in re.split(r'(?<=[.!?])\s+', line.strip()):
-            toks = re.findall(r"(?<![#\w])[A-Za-z][\w'-]*", s)
+            toks = re.findall(r"(?<![#\w])[^\W\d_][\w'-]*", s)
             for i, tok in enumerate(toks):
                 inner_caps = any(c.isupper() for c in tok[1:])
                 if tok == 'I' or tok.lower() in ('i', "i'm", "i've", "i'll", "i'd"):
@@ -321,7 +372,8 @@ def score(text):
     checks['SLOP DENSITY'] = (clamp(100 - per100 * 30), note)
 
     # FINGERPRINT: marks a keyboard doesn't make
-    hidden = len(hidden_chars(raw)) + sum(ch in ODD_SPACES or ch in LINE_BREAKS for ch in raw)
+    hidden = len(hidden_chars(raw)) + sum((ch in ODD_SPACES or ch in LINE_BREAKS) and not (fr and french_space(raw, i))
+                                          for i, ch in enumerate(raw))
     dashes = raw.count(EM) + len(re.findall(r'\s' + EN + r'\s', raw))
     curly = sum(raw.count(c) for c in CURLY_SINGLE + CURLY_DOUBLE)
     dots = raw.count(ELLIPSIS)
@@ -334,16 +386,16 @@ def score(text):
     checks['FINGERPRINT'] = (fp, ', '.join(parts))
 
     # VOICE: contractions, a person in the text, no staged shapes
-    c, f = len(CONTRACTION.findall(plain)), len(SPELLED_OUT.findall(plain))
+    c, f = len((FR['spoken'] if fr else CONTRACTION).findall(plain)), len((FR['written'] if fr else SPELLED_OUT).findall(plain))
     ratio = c / (c + f) if c + f else 0.6
-    person = 1.0 if PERSON.search(plain) else 0.0
-    shapes = len(flags(text))
+    person = 1.0 if (FR['person'] if fr else PERSON).search(plain) else 0.0
+    shapes = len(flags(text, lang))
     voice = clamp(30 + 45 * ratio + 25 * person - 10 * shapes)
     vnote = []
     if f > c:
-        vnote.append('more "do not" than "don\'t"')
+        vnote.append('plus de "cela, lorsque" que de "ça, quand"' if fr else 'more "do not" than "don\'t"')
     if not person:
-        vnote.append('no I, we or you')
+        vnote.append('ni je, ni on, ni vous' if fr else 'no I, we or you')
     if shapes:
         vnote.append(f"{shapes} shape{'s' if shapes > 1 else ''} to rewrite")
     checks['VOICE'] = (voice, ', '.join(vnote))
@@ -384,6 +436,14 @@ def main(argv):
         print(__doc__.strip())
         return 2
     cmd, args = argv[0], argv[1:]
+    lang = None
+    if '--lang' in args:
+        i = args.index('--lang')
+        lang = args[i + 1] if i + 1 < len(args) else ''
+        if lang not in ('fr', 'en'):
+            print('--lang takes fr or en')
+            return 2
+        args = args[:i] + args[i + 2:]
     if cmd == 'clean':
         out_path = None
         if '-o' in args:
@@ -391,17 +451,18 @@ def main(argv):
             out_path = args[i + 1]
             args = args[:i] + args[i + 2:]
         before = read(args[0])
-        after, report = clean(before)
+        lang = lang or language(before)
+        after, report = clean(before, lang)
         if out_path:
             with open(out_path, 'w', encoding='utf-8') as f:
                 f.write(after)
         else:
             sys.stdout.write(after)
-        print_report(args[0], before, after, report, out=sys.stdout if out_path else sys.stderr)
+        print_report(args[0], before, after, report, out=sys.stdout if out_path else sys.stderr, lang=lang)
         if out_path:
             print(f'  saved to {out_path}')
         return 0
-    results = [(a, score(read(a))) for a in args[:2]]
+    results = [(a, score(read(a), lang)) for a in args[:2]]
     for i, (name, res) in enumerate(results):
         if i:
             print()

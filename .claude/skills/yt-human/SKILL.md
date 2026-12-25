@@ -19,4 +19,7 @@ python3 ~/.claude/skills/yt-human/humanizer.py score draft.txt clean.txt
 
 Then read it once more as the user would say it out loud, against
 `~/.claude/youtube/voice.md`, and fix what still sounds written. The word
-lists are in `words.json`: edit them.
+lists are in `words.json` (English) and `words-fr.json` (French): edit them.
+
+French text is detected by itself: French word list, spaces before ? ! : ;
+kept. Force it with `--lang fr` on very short texts.
