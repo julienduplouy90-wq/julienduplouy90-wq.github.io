@@ -1,6 +1,8 @@
-# La Vague (nom provisoire) — document de conception
+# Tiens la vague — document de conception
 
 > Problème à résoudre : **passer le moment où l'envie de regarder du porno monte, puis comprendre ce qui la déclenche**, sans honte et sans livrer sa vie intime à un serveur.
+
+**Nom de l'app : « Tiens la vague » [décidé]**. « La Vague » désigne la fonction 1. Document validé le 2026-12-25.
 
 Légende : **[décidé]** = choisi par le porteur du projet ; **[proposé]** = choix de conception, à corriger à la relecture.
 
@@ -96,7 +98,7 @@ Le parcours n'est **jamais** proposé avant ou pendant une vague.
 | La Vague | l'accueil | non, jamais | le défi partagé, les vidéos « défi » |
 | Le parcours | une page à part, trouvable sur les moteurs de recherche après le lancement | oui, clairement | les vidéos sur le sujet, une recherche, la réponse « porno » |
 
-Partager le défi ne mène jamais à la page du parcours. En bas de l'accueil, un lien neutre « Mon carnet » sert à entrer son code, puis à rouvrir son carnet. 
+Partager le défi ne mène jamais à la page du parcours. En bas de l'accueil, un lien neutre « Mon carnet » sert à entrer son code, puis à rouvrir son carnet.
 
 **Vidéos [décidé] :** sur la chaîne « Le cerveau expliqué », des vidéos sur l'envie et le cerveau qui mènent au défi, et quelques-unes consacrées au porno qui mènent à la page du parcours. Les vidéos « défi » ne parlent pas du porno.
 
@@ -132,7 +134,7 @@ Les exercices s'inspirent des thérapies comportementales et cognitives et de l'
 
 1. Page du parcours : ce qu'il contient, ce qu'il n'est pas, le prix, un extrait (la première séance complète).
 2. La personne déclare être majeure et accepte les conditions de vente. Elle peut ajouter **un parcours offert** (19 € de plus) pour quelqu'un qui n'a pas les moyens **[décidé]**.
-3. Paiement sur la page de Stripe. Libellé, reçu et nom du produit neutres : « La Vague, parcours 6 semaines ».
+3. Paiement sur la page de Stripe. Libellé, reçu et nom du produit neutres : « Tiens la vague, parcours 6 semaines ».
 4. Le code s'affiche et part par e-mail, avec un objet neutre et les conditions de vente.
 5. La personne entre son code dans l'app, une fois par appareil.
 
