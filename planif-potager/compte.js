@@ -1,0 +1,208 @@
+"use strict";
+/* Compte facultatif et sauvegarde en ligne (compte.php). L'app marche toujours sans compte.
+   Ce qui part en ligne : tous les potagers de l'appareil (plan, carnet de récolte, historique, notes), tels qu'ils sont
+   enregistrés dans le navigateur. La photo vue du ciel reste sur l'appareil (trop lourde).
+   Synchronisation : rien n'est jamais écrasé sans prévenir. Si deux appareils ont changé, les deux versions sont gardées
+   (la seconde sous un nom « (version du …) ») et la personne choisit celle à supprimer. Hors ligne, l'app continue ;
+   l'envoi se fait au retour du réseau.
+   Déménagement : quand NOUVELLE_ADRESSE est remplie, l'ancienne adresse propose d'« emporter » ses potagers vers la nouvelle
+   (le navigateur garde les potagers par adresse : ils ne suivent pas d'eux-mêmes). */
+const NOUVELLE_ADRESSE = ""; // ex. "https://misterpotager.com/" : à remplir le jour du changement d'adresse
+
+function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
+  const CLE = "planif-potager-v2", CLE_TOUS = "planif-potager-tous", ETAT = "planif-potager-compte", FLASH = "planif-potager-compte-msg";
+  const lireJ = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch { return def; } };
+  const ecrireJ = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+  let st = lireJ(ETAT, null); // { email, jeton, version, signature, maj }
+  const garder = () => ecrireJ(ETAT, st);
+
+  /* ---------- Les potagers de l'appareil, en un seul paquet ---------- */
+  function paquet() {
+    const actif = lireJ(CLE, null), tous = (lireJ(CLE_TOUS, []) || []).filter((x) => x && x.pid && x.etat);
+    const m = new Map(tous.map((x) => [x.pid, x.etat]));
+    if (actif && actif.pid && !actif.exemple) m.set(actif.pid, actif); // l'enregistrement habituel fait foi pour le potager affiché
+    return { v: 1, actif: actif && !actif.exemple ? actif.pid : null, tous: [...m].sort((a, b) => a[0] - b[0]).map(([pid, etat]) => ({ pid, etat })) };
+  }
+  // Contenu comparable : l'app renumérote ses éléments (« id ») à chaque ouverture, sans que rien ne change pour la personne.
+  // L'ordre des champs peut aussi changer d'une ouverture à l'autre : on les range par ordre alphabétique.
+  const contenu = (x) => JSON.stringify(x, (k, v) => (k === "id" ? undefined : v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((c) => [c, v[c]])) : v));
+  // Empreinte courte du contenu, pour savoir si quelque chose a changé depuis la dernière synchronisation.
+  function signature(p) { const t = contenu(p.tous); let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + "." + t.length; }
+  const vide = (p) => !p || !p.tous || !p.tous.length;
+  // Pose un paquet sur l'appareil, puis recharge l'app (elle relit tout au démarrage).
+  function poser(p, message) {
+    const tous = p.tous || [], actif = tous.find((x) => x.pid === p.actif) || tous[tous.length - 1];
+    if (!actif) return;
+    if (!ecrireJ(CLE_TOUS, tous.filter((x) => x.pid !== actif.pid)) || !ecrireJ(CLE, { ...actif.etat, pid: actif.pid })) return info("Pas assez de place sur cet appareil : rien n'a été changé.");
+    if (message) try { sessionStorage.setItem(FLASH, message); } catch { /* rien */ }
+    if (st) { st.resigner = true; garder(); } // l'app peut réécrire ses données à sa façon au démarrage : l'empreinte se reprend après
+    location.reload();
+  }
+  // Deux versions ont changé : on garde tout. Même potager modifié des deux côtés : celui de l'autre côté devient une copie.
+  function fusion(a, b) {
+    const m = new Map((a.tous || []).map((x) => [x.pid, x.etat])); let n = 0, pid = Math.max(Date.now(), ...[...m.keys()].map((k) => k + 1));
+    const quand = new Date().toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    for (const x of b.tous || []) {
+      if (!m.has(x.pid)) { m.set(x.pid, x.etat); continue; }
+      if (contenu(m.get(x.pid)) === contenu(x.etat)) continue;
+      const nom = (x.etat.titre || "Mon potager").replace(/ \(version du [^)]*\)$/, "");
+      m.set(pid, { ...x.etat, pid, titre: `${nom} (version du ${quand})`.slice(0, 60) }); pid++; n++;
+    }
+    return { p: { v: 1, actif: b.actif ?? a.actif, tous: [...m].sort((x, y) => x[0] - y[0]).map(([pid, etat]) => ({ pid, etat })) }, doubles: n };
+  }
+
+  /* ---------- Serveur ---------- */
+  async function appel(x) {
+    const r = await fetch("compte.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(x) });
+    let j = {}; try { j = await r.json(); } catch { /* rien */ }
+    return { code: r.status, ...j };
+  }
+  function oublier(msg) { st = null; garder(); dessiner(); if (msg) info(msg); }
+
+  let enCours = false, etatTxt = "";
+  async function synchro(force) {
+    if (!st || enCours) return;
+    if (!navigator.onLine) { etatTxt = "Hors ligne : l'envoi se fera au retour du réseau."; return dessiner(); }
+    enCours = true;
+    try {
+      for (let essai = 0; essai < 2; essai++) {
+        const s = await appel({ quoi: "lire", jeton: st.jeton });
+        if (s.code === 401) return oublier("Vous avez été déconnecté. Reconnectez-vous dans les Réglages pour retrouver vos potagers.");
+        if (!s.ok) throw new Error(s.code);
+        const local = paquet(), sigL = signature(local), distant = s.donnees && Array.isArray(s.donnees.tous) ? s.donnees : null;
+        const premiere = st.version === undefined || st.version === null;
+        const localChange = premiere || sigL !== st.signature, distantChange = premiere ? !vide(distant) : s.version !== st.version;
+        let aEnvoyer = null, aPoser = null, message = "";
+        if (!distantChange && !localChange) { /* à jour */ }
+        else if (!distantChange) aEnvoyer = local;
+        else if (!localChange || vide(local)) { aPoser = distant; message = "Vos potagers sont à jour depuis votre compte ✔"; }
+        else if (distant && signature(distant) === sigL) { /* même contenu des deux côtés */ }
+        else { const f = fusion(distant, local); aEnvoyer = f.p; aPoser = f.doubles ? f.p : (vide(distant) ? null : f.p); message = f.doubles ? `Un potager avait changé sur deux appareils : les deux versions sont gardées (« version du … »). Supprimez celle dont vous ne voulez plus.` : "Vos potagers de cet appareil et ceux du compte sont réunis ✔"; }
+        let version = s.version;
+        if (aEnvoyer) {
+          const w = await appel({ quoi: "ecrire", jeton: st.jeton, donnees: aEnvoyer, base: s.version });
+          if (w.code === 409) continue; // un autre appareil vient d'écrire : on recommence avec sa version
+          if (w.code === 401) return oublier("Vous avez été déconnecté. Reconnectez-vous dans les Réglages.");
+          if (w.code === 413) { etatTxt = "Trop de données pour la sauvegarde en ligne."; return dessiner(); }
+          if (!w.ok) throw new Error(w.code);
+          version = w.version; st.maj = w.maj;
+        } else st.maj = s.maj;
+        st.version = version; st.signature = signature(aPoser || aEnvoyer || local); garder();
+        etatTxt = ""; dessiner();
+        if (aPoser) return attendreCalme(() => poser(aPoser, message));
+        if (force) info("Sauvegardé en ligne ✔");
+        return;
+      }
+    } catch { etatTxt = "La sauvegarde en ligne n'a pas répondu. Nouvel essai bientôt."; dessiner(); }
+    finally { enCours = false; }
+  }
+  // On ne recharge pas l'app sous les doigts de quelqu'un qui remplit une fenêtre.
+  function attendreCalme(f) { if (document.querySelector("dialog[open]:not(#reglages)") || document.hidden) return setTimeout(() => attendreCalme(f), 2000); f(); }
+
+  /* ---------- Réglages : le cadre « Mon compte » ---------- */
+  let etape = "adresse", adresseVue = "";
+  const quandTxt = (iso) => iso ? new Date(iso).toLocaleString("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "";
+  function dessiner() {
+    const Z = $("#compteZone"); if (!Z) return;
+    if (st) {
+      Z.innerHTML = `<p>Connecté : <b>${esc(st.email)}</b></p><p class="note" role="status">${esc(etatTxt || (st.maj ? "Sauvegardé en ligne le " + quandTxt(st.maj) + "." : "Première sauvegarde en cours…"))}</p>
+        <div class="actions"><button type="button" class="btn" data-c="synchro">Sauvegarder maintenant</button><button type="button" class="btn" data-c="exporter">Télécharger mes données</button><button type="button" class="btn" data-c="sortir">Me déconnecter</button></div>
+        <button type="button" class="lien rouge" data-c="supprimer">Supprimer mon compte et mes données en ligne</button>`;
+      return;
+    }
+    Z.innerHTML = etape === "code"
+      ? `<p class="note">Code envoyé à <b>${esc(adresseVue)}</b>. Il arrive en une minute ; regardez aussi dans les indésirables.</p>
+        <label>Code reçu par e-mail<input id="compteCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456"></label>
+        <p class="alerte" id="compteErreur" role="alert" hidden></p>
+        <div class="actions"><button type="button" class="btn plein" data-c="entrer">Me connecter</button><button type="button" class="lien" data-c="autre">Changer d'adresse ou renvoyer</button></div>`
+      : `<p class="note">Facultatif : retrouvez vos potagers sur votre téléphone et votre ordinateur. Pas de mot de passe : un code arrive par e-mail.</p>
+        <label>Votre e-mail<input type="email" id="compteMail" autocomplete="email" inputmode="email" maxlength="200" placeholder="vous@exemple.fr" value="${esc(adresseVue)}"></label>
+        <input type="text" id="compteSite" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="alerte" id="compteErreur" role="alert" hidden></p>
+        <button type="button" class="btn plein" data-c="code">Recevoir un code</button>
+        <p class="note">Créer un compte ne vous inscrit à aucune liste d'e-mails.</p>`;
+  }
+  const erreur = (t) => { const e = $("#compteErreur"); if (e) { e.textContent = t; e.hidden = false; } };
+  async function action(c, b) {
+    if (c === "code") {
+      const email = $("#compteMail").value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return erreur("Vérifiez votre adresse e-mail.");
+      b.disabled = true; let r; try { r = await appel({ quoi: "code", email, site: $("#compteSite").value }); } catch { r = { code: 0 }; } b.disabled = false;
+      if (r.ok) { adresseVue = email; etape = "code"; dessiner(); return $("#compteCode")?.focus(); }
+      return erreur(r.code === 429 ? "Trop de demandes : réessayez dans une heure." : r.code === 422 ? "Vérifiez votre adresse e-mail." : r.code === 0 ? "Pas de réseau : réessayez une fois connecté." : "L'e-mail n'a pas pu partir. Réessayez plus tard.");
+    }
+    if (c === "autre") { etape = "adresse"; return dessiner(); }
+    if (c === "entrer") {
+      const code = $("#compteCode").value.replace(/\D/g, "");
+      if (code.length !== 6) return erreur("Le code a 6 chiffres.");
+      b.disabled = true; let r; try { r = await appel({ quoi: "entrer", email: adresseVue, code }); } catch { r = { code: 0 }; } b.disabled = false;
+      if (!r.ok) return erreur(r.erreur === "expire" ? "Ce code a expiré : demandez-en un nouveau." : r.erreur === "essais" ? "Trop d'essais : demandez un nouveau code." : r.code === 0 ? "Pas de réseau : réessayez une fois connecté." : "Code incorrect.");
+      st = { email: adresseVue.toLowerCase(), jeton: r.jeton, version: null, signature: "" }; garder(); etape = "adresse";
+      etatTxt = "Première sauvegarde en cours…"; dessiner(); info(r.nouveau ? "Compte créé ✔ Vos potagers partent en ligne." : "Connecté ✔");
+      return synchro();
+    }
+    if (c === "synchro") return synchro(true);
+    if (c === "exporter") {
+      let r; try { r = await appel({ quoi: "exporter", jeton: st.jeton }); } catch { r = {}; }
+      if (!r.ok) return info("Pas de réseau : réessayez une fois connecté.");
+      const nom = `mister-potager-mes-donnees-${new Date().toISOString().slice(0, 10)}.json`, txt = JSON.stringify({ compte: r.compte, potagers: r.donnees }, null, 1);
+      try { const f = new File([txt], nom, { type: "application/json" }); if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [f] })) return await navigator.share({ files: [f] }); } catch (e) { if (e.name === "AbortError") return; }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "application/json" })); a.download = nom; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      return;
+    }
+    if (c === "sortir") {
+      try { await appel({ quoi: "sortir", jeton: st.jeton }); } catch { /* hors ligne : le jeton expirera */ }
+      return oublier("Déconnecté. Vos potagers restent sur cet appareil.");
+    }
+    if (c === "supprimer") {
+      $("#reglages").close();
+      if (!(await demander("Supprimer votre compte et toutes vos données en ligne ? Vos potagers restent sur cet appareil."))) return;
+      let r; try { r = await appel({ quoi: "supprimer", jeton: st.jeton }); } catch { r = {}; }
+      if (!r.ok) return info("La suppression n'a pas pu se faire : vérifiez votre connexion, puis réessayez.");
+      return oublier("Compte et données en ligne supprimés. Vos potagers restent sur cet appareil.");
+    }
+  }
+  $("#compteZone").addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (b) action(b.dataset.c, b); });
+  $("#compteZone").addEventListener("keydown", (e) => { if (e.key !== "Enter" || e.target.tagName !== "INPUT") return; e.preventDefault(); $(`#compteZone [data-c="${e.target.id === "compteCode" ? "entrer" : "code"}"]`)?.click(); });
+
+  /* ---------- Changement d'adresse : emporter ses potagers ---------- */
+  const b64 = { de: (u8) => btoa(String.fromCharCode(...u8)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), vers: (t) => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)) };
+  async function serrer(txt) {
+    if (typeof CompressionStream === "undefined") return "j" + b64.de(new TextEncoder().encode(txt));
+    const z = await new Response(new Blob([txt]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer(); const u = new Uint8Array(z);
+    let s = ""; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192));
+    return "z" + btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  async function desserrer(t) {
+    const u = b64.vers(t.slice(1));
+    if (t[0] === "j") return new TextDecoder().decode(u);
+    return await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  }
+  const ailleurs = NOUVELLE_ADRESSE && new URL(NOUVELLE_ADRESSE).origin !== location.origin;
+  $("#demenage").hidden = !ailleurs;
+  if (ailleurs) $("#btnEmporter").onclick = async () => {
+    const p = paquet(); if (vide(p)) return info("Pas de potager à emporter sur cet appareil.");
+    location.href = NOUVELLE_ADRESSE.replace(/#.*$/, "") + "#emporter=" + await serrer(JSON.stringify(p));
+  };
+  async function accueillir() {
+    const m = location.hash.match(/^#emporter=([jz][A-Za-z0-9_-]+)$/); if (!m) return;
+    history.replaceState(null, "", location.pathname + location.search);
+    let p; try { p = JSON.parse(await desserrer(m[1])); } catch { return info("Les potagers apportés n'ont pas pu être lus."); }
+    if (vide(p)) return;
+    if (!(await demander(`Ajouter ${p.tous.length > 1 ? `les ${p.tous.length} potagers apportés` : "le potager apporté"} de l'ancienne adresse ? Ceux déjà ici sont gardés.`))) return;
+    const f = fusion(paquet(), p); poser(f.p, "Potagers apportés ✔ Vous pouvez maintenant utiliser cette adresse.");
+  }
+
+  /* ---------- Démarrage ---------- */
+  dessiner();
+  addEventListener("load", () => {
+    try { const m = sessionStorage.getItem(FLASH); if (m) { sessionStorage.removeItem(FLASH); setTimeout(() => info(m), 600); } } catch { /* rien */ }
+    accueillir();
+    if (st?.resigner) { st.signature = signature(paquet()); delete st.resigner; garder(); }
+    if (st) setTimeout(synchro, 1500);
+  }, { once: true });
+  setInterval(() => { if (st && !document.hidden) synchro(); }, 30000);
+  addEventListener("online", () => synchro());
+  document.addEventListener("visibilitychange", () => { if (st) synchro(); });
+  return { synchro, connecte: () => !!st };
+}

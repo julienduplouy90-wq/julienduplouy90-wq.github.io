@@ -107,9 +107,15 @@
 - Version 79 : l'outil de mesure (le mètre) est masqué, à la demande de l'utilisateur. Pour le remettre : enlever `hidden` sur `#planMetre` dans `index.html`. Les dimensions et distances affichées quand on touche un élément restent.
 - Version 80 : toutes les dates de semis, plantation et récolte revues, légume par légume et climat par climat (`DATES` dans `data.js`), d'après 30 ans de gelées de Météo-France et quatre calendriers. Les légumes d'été sortaient une à deux semaines trop tôt. Aveyron, Ain, Loire et Saône-et-Loire changent de climat pour les nouveaux potagers (le climat déjà choisi n'est pas touché). Sources et limites dans `docs/SOURCES.md`. Tableau de bord recentré sur les nouveaux visiteurs et les retours, puisque le bouton « Version complète » est caché ; tout revient avec `OFFRE = true` dans `attente.php`.
 
+- Version 81 (en aperçu, pas encore en ligne), demandes de l'utilisateur du 2026-12-25 :
+  - question d'ouverture « Votre potager, c'est pour… » (`sondage.js`) : trois réponses ou « Passer », posée une fois par appareil, jamais par-dessus une autre fenêtre ; puis e-mail facultatif avec case non cochée (« Non merci » aussi visible qu'« Envoyer »). `attente.php` compte les réponses sans rien sur la personne et garde, pour qui la donne, l'adresse avec la réponse, la date et le texte exact de l'accord (liste `nouvelles`, à part de la liste d'attente). « Ne plus recevoir d'e-mails » dans les Réglages efface l'adresse des deux listes. Tableau de bord : part de chaque réponse, e-mails par réponse, copie de la liste ;
+  - compte facultatif et sauvegarde en ligne (`compte.js`, `compte.php`) : code à 6 chiffres par e-mail (15 min, 5 essais, usage unique), sans mot de passe ; tous les potagers, carnets, historiques et notes ; la photo vue du ciel reste sur l'appareil. Rien n'est écrasé : si deux appareils ont changé, les deux versions sont gardées (« version du … »). Hors ligne, envoi au retour du réseau. Télécharger ses données, se déconnecter, supprimer son compte. Un fichier par compte hors de `public_html`, sans base de données ;
+  - changement d'adresse préparé : remplir `NOUVELLE_ADRESSE` dans `compte.js` ; l'ancienne adresse propose alors « Emporter mes potagers » vers la nouvelle (ou il suffit de se connecter au compte sur la nouvelle adresse) ;
+  - liens « Mentions légales », « Conditions », « Vos données » prévus dans les Réglages (`#liensLegaux`, masqués tant que les pages n'existent pas). Paiement : plan seulement, `docs/PAIEMENT.md`.
+
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
-Une fonction à la fois, de la plus utile à la moins utile : 1. météo du potager (v57) ; 2. sauvegarde en ligne et compte ; 3. rappel de la semaine, avec l'alerte gel envoyée ; 4. plan partagé en famille ; 5. bilan de l'année en image ; 6. année suivante refaite.
+Une fonction à la fois, de la plus utile à la moins utile : 1. météo du potager (v57) ; 2. sauvegarde en ligne et compte (v81, en aperçu) ; 3. rappel de la semaine, avec l'alerte gel envoyée ; 4. plan partagé en famille ; 5. bilan de l'année en image ; 6. année suivante refaite.
 
 ## Reste à faire
 

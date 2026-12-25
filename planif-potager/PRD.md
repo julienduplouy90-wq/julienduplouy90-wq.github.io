@@ -20,12 +20,14 @@ Confort d'utilisation (sans nouvelle fonctionnalité) : mode d'emploi au démarr
 
 Ne pas l'ajouter, même si c'est rapide à coder :
 
-- comptes utilisateurs, synchronisation entre appareils, base de données en ligne ;
+- ~~comptes utilisateurs, synchronisation entre appareils~~ : décidé par l'utilisateur le 2026-12-25 (voir ci-dessous) ; toujours pas de base de données en ligne ;
 - météo en temps réel, notifications et rappels ;
 - journal des récoltes réelles, photos de son propre jardin ;
 - partage social, commentaires, marketplace de graines ;
 - ajout de variétés précises (on reste au niveau « tomate », « carotte », « pommier » ; la variété exacte se note dans le nom de l'élément) ;
 - application native iOS ou Android.
+
+Décisions de l'utilisateur du 2026-12-25 : l'app deviendra payante pour tous (paiement annuel sur le web, satisfait ou remboursé 30 jours, sans essai gratuit), et reste ouverte et gratuite tant que le paiement n'existe pas. Ajoutés : une question à l'ouverture (« Votre potager, c'est pour… ») avec e-mail facultatif, et un compte facultatif par e-mail (code à usage unique) pour retrouver ses potagers sur un autre appareil. L'app marche toujours sans compte. Paiement : plan dans `docs/PAIEMENT.md`, rien n'est construit ; aucun prix n'est affiché avant l'accord de l'utilisateur.
 
 Exception décidée par l'utilisateur (2026-12-23) : une liste d'attente pour une future version complète (`complete.js`, `attente.php`), afin de mesurer l'intérêt. Le même jour, l'utilisateur a demandé de développer cette version complète, une fonction à la fois (ordre dans `docs/AVANCEMENT.md`), en aperçu réservé (`?complete=1`). Le paiement reste hors cadre tant que l'intérêt n'est pas mesuré.
 
@@ -68,7 +70,7 @@ Exception décidée par l'utilisateur (2026-12-23) : une liste d'attente pour un
 | Besoin | Choix | Pourquoi |
 |---|---|---|
 | Code | HTML, CSS, JavaScript sans build ni dépendance | rien à installer, rien à casser |
-| Données | `localStorage` du navigateur (clé `planif-potager-v2`) | pas de compte, 0 € ; Supabase inutile tant qu'il n'y a pas de comptes (hors cadre) |
+| Données | `localStorage` du navigateur (clé `planif-potager-v2`) ; avec un compte facultatif, une copie en ligne : un fichier par compte sur l'hébergement Hostinger, hors de `public_html` (`compte.php`) | 0 € de plus, pas de base de données ni de nouveau service |
 | Sauvegarde du code | Git + GitHub (ce dépôt) | points de sauvegarde, retour arrière |
 | Aperçu avant validation | artifact Claude de l'app, mis à jour à chaque étape | équivalent du lien de preview |
 | Mise en ligne | Hostinger (hébergement déjà payé) ; GitHub Pages en secours | 0 € de plus ; Netlify non nécessaire |

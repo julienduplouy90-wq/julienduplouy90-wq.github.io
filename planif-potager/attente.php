@@ -2,13 +2,19 @@
 /* Tableau de bord des visites et liste d'attente de la « Version complète » de Mister Potager.
    POST (JSON) { quoi: "ouverture" | "clic", retour? } compte du jour, sans rien sur la personne
                { quoi: "inscrit", email, accord }     ajoute l'adresse
-               { quoi: "retrait", email }             l'efface
+               { quoi: "retrait", email }             l'efface, de la liste d'attente ET des nouvelles
+               { quoi: "usage", choix }               compte une réponse à « Votre potager, c'est pour… », sans rien sur la personne
+               { quoi: "nouvelles", email, choix, accord } garde l'adresse, la réponse, la date et le texte de l'accord
                { quoi: "essai" }                      dit si le serveur peut enregistrer
    GET ?bilan=<clé>                                   la page des résultats
    Les données sont rangées HORS de public_html : la mise en ligne vide ce dossier.
    Seule l'empreinte de la clé est ici : le dépôt est public. */
 const EMPREINTE = '91705b60932a9ae02b70a4f098b172c4ec45df71ea120c4114b71478e5ac229a';
 const MAX_PAR_JOUR = 500; // au-delà, un robot
+// Réponses possibles à la question d'ouverture ; « passe » : la personne n'a pas répondu.
+const CHOIX = ['plaisir' => 'Le plaisir et la table', 'surplus' => 'Manger et vendre un peu le surplus', 'revenu' => 'En tirer un revenu', 'passe' => 'Passé'];
+// Texte exact de la case cochée, gardé avec chaque adresse (preuve de l'accord). Le changer = nouvelle version.
+const ACCORD_NOUVELLES = "J'accepte de recevoir par e-mail des nouvelles et des conseils de Mister Potager. (v1)";
 const PAGE = <<<'HTML'
 <!DOCTYPE html>
 <html lang="fr">
@@ -50,6 +56,7 @@ ul { list-style: none; margin: 0; padding: 0; } #adr li { display: flex; justify
     <section class="carte"><h2>Jour par jour</h2><div class="graph" id="graph" tabindex="0" role="group" aria-label="Chiffres par jour. Flèches gauche et droite pour changer de jour."></div><p class="doux" id="lire" role="status">Touchez un jour pour voir ses chiffres.</p></section>
   </div>
   <section class="carte moi"><div><h2>Vos visites</h2><p class="doux" id="moiE" role="status"></p></div><button type="button" class="btn" id="moiB"></button></section>
+  <section class="carte" id="usageC"><div class="tete"><h2>Votre potager, c'est pour…</h2><button type="button" class="btn" id="copierN">Copier les e-mails</button></div><p class="doux" id="usageT"></p><div id="usage"></div><p class="doux">Adresses laissées pour les nouvelles et conseils, avec la réponse choisie. Liste à part de celle de la version complète.</p></section>
   <section class="carte" id="adrC"><div class="tete"><h2 id="adrT"></h2><button type="button" class="btn" id="copier">Copier tout</button></div><ul id="adr"></ul></section>
   <section class="carte"><details><summary>Voir le tableau des chiffres</summary><table><thead><tr id="tabT"></tr></thead><tbody id="tab"></tbody></table></details><p class="doux">Chaque appareil compte une seule fois comme nouveau visiteur. S'il revient un autre jour, c'est un retour. Une personne avec un téléphone et un ordinateur compte donc deux fois. Avant le 24 décembre 2026, les retours n'étaient pas repérés. Vos appareils reconnus ne sont pas comptés. Gardez l'adresse de cette page pour vous : elle montre les e-mails.</p></section>
 </main>
@@ -104,6 +111,20 @@ $("#copier").onclick = async () => { let ok = true; try { await navigator.clipbo
 const MOI = "planif-potager-moi"; let moi = "1"; try { moi = localStorage.getItem(MOI) ?? "1"; localStorage.setItem(MOI, moi); } catch { moi = "0"; }
 const direMoi = () => { $("#moiE").textContent = moi === "1" ? "Cet appareil est le vôtre : ses visites ne sont pas comptées." : "Cet appareil est compté comme un visiteur."; $("#moiB").textContent = moi === "1" ? "Ce n'est pas le mien" : "C'est le mien"; };
 $("#moiB").onclick = () => { moi = moi === "1" ? "0" : "1"; try { localStorage.setItem(MOI, moi); } catch {} direMoi(); }; direMoi();
+// Question d'ouverture : nombre et part de chaque réponse, e-mails laissés par réponse, export.
+{
+  const U = DON.usage || {}, NV = DON.nouvelles || [], L = [["plaisir", "Le plaisir et la table"], ["surplus", "Manger et vendre un peu le surplus"], ["revenu", "En tirer un revenu"]];
+  const rep = L.reduce((n, [k]) => n + (U[k] || 0), 0), passe = U.passe || 0;
+  $("#usageT").textContent = rep + passe ? `${f(rep)} réponse${s(rep)}, ${f(passe)} personne${s(passe)} ${passe > 1 ? "ont" : "a"} passé la question.` : "Les réponses apparaîtront ici.";
+  for (const [k, t] of L) {
+    const n = U[k] || 0, m = NV.filter((x) => x[1] === k).length, e = document.createElement("div");
+    e.className = "etape"; e.innerHTML = `<span></span><b></b><div class="rail"><i></i></div><small></small>`;
+    e.children[0].textContent = t; e.children[1].textContent = pct(n, rep); e.querySelector("i").style.width = rep ? (100 * n) / rep + "%" : "0";
+    e.children[3].textContent = `${f(n)} réponse${s(n)} · ${f(m)} e-mail${s(m)}`; $("#usage").append(e);
+  }
+  $("#copierN").hidden = !NV.length;
+  $("#copierN").onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(["email;reponse;date", ...NV.map((x) => x.join(";"))].join("\n")); } catch { ok = false; } $("#copierN").textContent = ok ? "Copié ✔" : "Copie impossible"; setTimeout(() => ($("#copierN").textContent = "Copier les e-mails"), 2000); };
+}
 dessiner();
 </script>
 </body>
@@ -131,7 +152,7 @@ function modifier($d, $faire) {
   $f = fopen($d . '/attente.json', 'c+');
   if (!$f || !flock($f, LOCK_EX)) return null;
   $x = json_decode(stream_get_contents($f), true) ?: [];
-  $x += ['jours' => [], 'liste' => []];
+  $x += ['jours' => [], 'liste' => [], 'usage' => [], 'nouvelles' => []];
   $r = $faire($x);
   $txt = json_encode($x);
   rewind($f); ftruncate($f, 0); fwrite($f, $txt); fflush($f); flock($f, LOCK_UN); fclose($f);
@@ -145,6 +166,8 @@ if ($methode === 'GET') {
   $x = ($d && is_file("$d/attente.json") ? json_decode(file_get_contents("$d/attente.json"), true) : null) ?: [];
   $jours = $x['jours'] ?? []; $liste = $x['liste'] ?? [];
   $don = ['auj' => date('Y-m-d'), 'heure' => date('H:i'), 'jours' => (object)[], 'liste' => array_map(null, array_map('strval', array_keys($liste)), array_values($liste))];
+  $don['usage'] = (object)($x['usage'] ?? []);
+  $don['nouvelles'] = array_map(fn($m, $v) => [(string)$m, $v['choix'] ?? '', $v['date'] ?? ''], array_keys($x['nouvelles'] ?? []), array_values($x['nouvelles'] ?? []));
   $t = []; foreach ($jours as $j => $v) { $r = (int)($v['ouverture_retour'] ?? 0); $t[$j] = [max(0, (int)($v['ouverture'] ?? 0) - $r), $r, max(0, (int)($v['clic'] ?? 0) - (int)($v['clic_retour'] ?? 0)), 0]; } // des personnes : celles qui reviennent sont à part
   foreach ($liste as $j) { $t[$j] ??= [0, 0, 0, 0]; $t[$j][3]++; }
   if ($t) $don['jours'] = $t;
@@ -165,13 +188,33 @@ if ($quoi === 'ouverture' || $quoi === 'clic') {
   modifier($d, function (&$x) use ($quoi, $jour, $q) { foreach (($q['retour'] ?? false) === true ? [$quoi, $quoi . '_retour'] : [$quoi] as $k) $x['jours'][$jour][$k] = ($x['jours'][$jour][$k] ?? 0) + 1; return true; });
   repondre(200, ['ok' => true]);
 }
+if ($quoi === 'usage') {
+  $c = $q['choix'] ?? '';
+  if (!is_string($c) || !isset(CHOIX[$c])) repondre(422, ['ok' => false]);
+  modifier($d, function (&$x) use ($c, $jour) { $x['usage'][$c] = ($x['usage'][$c] ?? 0) + 1; $x['jours'][$jour]['usage'] = ($x['jours'][$jour]['usage'] ?? 0) + 1; return true; });
+  repondre(200, ['ok' => true]);
+}
+if ($quoi === 'nouvelles') {
+  $mail = is_string($q['email'] ?? null) ? strtolower(trim($q['email'])) : '';
+  $c = $q['choix'] ?? '';
+  if (strlen($mail) > 200 || !filter_var($mail, FILTER_VALIDATE_EMAIL)) repondre(422, ['ok' => false, 'erreur' => 'email']);
+  if (($q['accord'] ?? false) !== true) repondre(422, ['ok' => false, 'erreur' => 'accord']);
+  if (!is_string($c) || !isset(CHOIX[$c]) || $c === 'passe') repondre(422, ['ok' => false]);
+  if (!empty($q['site'])) repondre(200, ['ok' => true]); // champ caché rempli : un robot
+  $ok = modifier($d, function (&$x) use ($mail, $c, $jour) {
+    if (!isset($x['nouvelles'][$mail]) && count(array_filter($x['nouvelles'], fn($v) => ($v['date'] ?? '') === $jour)) >= MAX_PAR_JOUR) return false;
+    $x['nouvelles'][$mail] = ['choix' => $c, 'date' => $jour, 'accord' => ACCORD_NOUVELLES];
+    return true;
+  });
+  repondre($ok ? 200 : 503, ['ok' => (bool)$ok]);
+}
 if ($quoi === 'inscrit' || $quoi === 'retrait') {
   $mail = is_string($q['email'] ?? null) ? strtolower(trim($q['email'])) : '';
   if (strlen($mail) > 200 || !filter_var($mail, FILTER_VALIDATE_EMAIL)) repondre(422, ['ok' => false, 'erreur' => 'email']);
   if ($quoi === 'inscrit' && ($q['accord'] ?? false) !== true) repondre(422, ['ok' => false, 'erreur' => 'accord']);
   if (!empty($q['site'])) repondre(200, ['ok' => true]); // champ caché rempli : un robot
   $ok = modifier($d, function (&$x) use ($quoi, $mail, $jour) {
-    if ($quoi === 'retrait') { unset($x['liste'][$mail]); return true; }
+    if ($quoi === 'retrait') { unset($x['liste'][$mail], $x['nouvelles'][$mail]); return true; }
     if (isset($x['liste'][$mail])) return true;
     if (count(array_filter($x['liste'], fn($j) => $j === $jour)) >= MAX_PAR_JOUR) return false;
     $x['liste'][$mail] = $jour; $x['jours'][$jour] ??= [];

@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/mister-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=80">
+  <link rel="stylesheet" href="style.css?v=81">
 </head>
 <body>
   <header class="top">
@@ -146,6 +146,7 @@
   <dialog id="reglages">
     <form method="dialog" class="dlg">
       <h2>Réglages</h2>
+      <div class="demenage" id="demenage" hidden><p><b>Mister Potager déménage.</b> Emportez vos potagers vers la nouvelle adresse : ils ne suivent pas d'eux-mêmes.</p><button type="button" class="btn plein" id="btnEmporter">Emporter mes potagers</button></div>
       <label>Mon climat
         <button type="button" class="btn" id="btnTrouver">Le trouver avec mon département</button>
         <select id="inClimat" aria-label="Choisir mon climat dans la liste"></select>
@@ -158,7 +159,13 @@
         <button type="button" class="btn rouge" id="btnReset">Effacer le plan</button>
       </div>
       <button type="button" class="lien" id="btnRevoirAide">Revoir le mode d'emploi</button>
-      <p class="note">Votre potager et votre carnet restent sur cet appareil : ils ne sont pas envoyés. L'app compte seulement les visites, sans savoir qui vous êtes. « Trouver mon terrain vu du ciel » envoie l'adresse ou la position à l'IGN, service public. « Sauvegarder » crée un fichier à garder ou à recharger sur un autre appareil.</p>
+      <section class="compte" aria-labelledby="compteTitre">
+        <h3 id="compteTitre">Mon compte</h3>
+        <div id="compteZone"></div>
+      </section>
+      <p class="note">Sans compte, votre potager et votre carnet restent sur cet appareil. Avec un compte, ils sont aussi gardés en ligne pour les retrouver sur un autre appareil ; la photo vue du ciel reste sur l'appareil. L'app compte les visites et les réponses à la question d'accueil, sans savoir qui vous êtes. Votre e-mail n'est gardé que si vous le donnez : pour votre compte, ou pour recevoir des nouvelles si vous avez coché la case. Il n'est ni vendu ni partagé. « Trouver mon terrain vu du ciel » envoie l'adresse ou la position à l'IGN, service public ; la météo envoie la position du potager à l'institut météorologique norvégien (MET Norway). « Sauvegarder » crée un fichier à garder ou à recharger sur un autre appareil.</p>
+      <button type="button" class="lien" id="btnRetraitMail">Ne plus recevoir d'e-mails de Mister Potager</button>
+      <p class="liens-legaux" id="liensLegaux" hidden><a href="mentions-legales.html" id="lienMentions">Mentions légales</a> · <a href="conditions.html" id="lienConditions">Conditions</a> · <a href="vos-donnees.html" id="lienDonnees">Vos données</a></p>
       <details class="credits"><summary>Crédits photos</summary>
         <p class="note">Photos de Wikimedia Commons sous licence libre. Les photos de tomate, courgette, laitue, ail, betterave, blette, échalote, pomme de terre, pois, chou-fleur, courge, concombre, aubergine, poivron et haricot sont fournies par l'auteur de l'app. Vue du ciel : IGN, BD ORTHO. Parcelles et bâtiments : cadastre, IGN et DGFiP, Parcellaire Express. Licence ouverte 2.0. Polices Outfit et Bricolage Grotesque, licence SIL OFL 1.1.</p>
         <ul id="credits"></ul>
@@ -269,6 +276,33 @@
         <button type="button" class="lien" id="compRetrait"></button>
       </div>
       <button type="button" class="btn" id="compFermer">Fermer</button>
+    </form>
+  </dialog>
+
+  <dialog id="sondDlg" aria-labelledby="sondTitre">
+    <form class="dlg" novalidate>
+      <div id="sondQ">
+        <h2 id="sondTitre">Votre potager, c'est pour…</h2>
+        <p class="note">Une seule question, pour savoir comment améliorer l'app. Votre réponse est comptée sans savoir qui vous êtes.</p>
+        <div class="sond-choix">
+          <button type="button" class="btn" data-choix="plaisir">Le plaisir et la table</button>
+          <button type="button" class="btn" data-choix="surplus">Manger et vendre un peu le surplus</button>
+          <button type="button" class="btn" data-choix="revenu">En tirer un revenu</button>
+        </div>
+        <button type="button" class="btn" id="sondPasser">Passer</button>
+      </div>
+      <div id="sondMail" hidden>
+        <h2 id="sondTitre2">Des nouvelles de temps en temps ?</h2>
+        <p class="note" id="sondTxt2">Facultatif. Laissez votre e-mail pour recevoir des nouvelles et des conseils de Mister Potager.</p>
+        <label>Votre e-mail<input type="email" id="sondEmail" autocomplete="email" inputmode="email" maxlength="200" enterkeyhint="send" placeholder="vous@exemple.fr"></label>
+        <input type="text" id="sondSite" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="accord" id="sondAccordL"><input type="checkbox" id="sondAccord"><span>J'accepte de recevoir par e-mail des nouvelles et des conseils de Mister Potager.</span></label>
+        <p class="alerte" id="sondErreur" role="alert" hidden></p>
+        <div class="sond-duo"><button type="button" class="btn" id="sondNon">Non merci</button><button class="btn plein" id="sondOk">Envoyer</button></div>
+        <p class="note">Votre adresse n'est ni vendue ni partagée. Vous pouvez vous retirer à tout moment, dans les Réglages.</p>
+      </div>
+      <div id="sondFini" class="fini" role="status" hidden></div>
+      <button type="button" class="btn" id="sondFermer" hidden>Fermer</button>
     </form>
   </dialog>
 
@@ -472,26 +506,28 @@
   <div class="bulle" id="bulle" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=80"></script>
-  <script src="varietes.js?v=80"></script>
-  <script src="credits.js?v=80"></script>
-  <script src="forme.js?v=80"></script>
-  <script src="ciel.js?v=80"></script>
-  <script src="jardin.js?v=80"></script>
-  <script src="parler.js?v=80"></script>
-  <script src="voix.js?v=80"></script>
-  <script src="sol.js?v=80"></script>
-  <script src="journal.js?v=80"></script>
-  <script src="protege.js?v=80"></script>
-  <script src="poules.js?v=80"></script>
-  <script src="eau.js?v=80"></script>
-  <script src="potagers.js?v=80"></script>
-  <script src="quantites.js?v=80"></script>
-  <script src="ranger.js?v=80"></script>
-  <script src="suite.js?v=80"></script>
-  <script src="dossier.js?v=80"></script>
-  <script src="meteo.js?v=80"></script>
-  <script src="complete.js?v=80"></script>
-  <script src="app.js?v=80"></script>
+  <script src="data.js?v=81"></script>
+  <script src="varietes.js?v=81"></script>
+  <script src="credits.js?v=81"></script>
+  <script src="forme.js?v=81"></script>
+  <script src="ciel.js?v=81"></script>
+  <script src="jardin.js?v=81"></script>
+  <script src="parler.js?v=81"></script>
+  <script src="voix.js?v=81"></script>
+  <script src="sol.js?v=81"></script>
+  <script src="journal.js?v=81"></script>
+  <script src="protege.js?v=81"></script>
+  <script src="poules.js?v=81"></script>
+  <script src="eau.js?v=81"></script>
+  <script src="potagers.js?v=81"></script>
+  <script src="quantites.js?v=81"></script>
+  <script src="ranger.js?v=81"></script>
+  <script src="suite.js?v=81"></script>
+  <script src="dossier.js?v=81"></script>
+  <script src="meteo.js?v=81"></script>
+  <script src="complete.js?v=81"></script>
+  <script src="sondage.js?v=81"></script>
+  <script src="compte.js?v=81"></script>
+  <script src="app.js?v=81"></script>
 </body>
 </html>
