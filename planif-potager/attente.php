@@ -1,5 +1,5 @@
 <?php
-/* Liste d'attente de la « Version complète » de Planif'Potager.
+/* Tableau de bord des visites et liste d'attente de la « Version complète » de Mister Potager.
    POST (JSON) { quoi: "ouverture" | "clic", retour? } compte du jour, sans rien sur la personne
                { quoi: "inscrit", email, accord }     ajoute l'adresse
                { quoi: "retrait", email }             l'efface
@@ -25,7 +25,7 @@ button { font: inherit; color: inherit; cursor: pointer; } :focus-visible { outl
 header { max-width: 980px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 16px 0 14px; } header img { width: 44px; height: 44px; border-radius: 12px; } header div { flex: 1; }
 .btn { border: 1.5px solid var(--ligne); background: #fff; border-radius: 12px; padding: 8px 14px; min-height: 42px; font-weight: 500; } .rond { width: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; }
 .per { display: flex; gap: 4px; background: #e9ede3; border-radius: 14px; padding: 4px; max-width: 420px; } .per button { flex: 1; border: 0; background: none; border-radius: 11px; min-height: 40px; padding: 4px 8px; } .per [aria-pressed="true"] { background: var(--vert); color: #fff; font-weight: 600; }
-.heros { background: var(--vert); color: #fff; border-radius: 22px; padding: 20px; display: grid; gap: 14px; } .heros .n { display: flex; align-items: center; gap: 14px; } .heros b { font-size: 68px; line-height: .95; font-weight: 700; letter-spacing: -.02em; } .heros .n span { font-size: 18px; line-height: 1.25; } .heros .n small { display: block; color: #cfe0c8; }
+.heros { background: var(--vert); color: #fff; border-radius: 22px; padding: 20px; display: grid; gap: 14px; } .heros .n { display: flex; align-items: center; gap: 14px; } .heros b { flex: none; font-size: 68px; line-height: .95; font-weight: 700; letter-spacing: -.02em; } .heros .n span { font-size: 18px; line-height: 1.25; } .heros .n small { display: block; color: #cfe0c8; }
 .avis { background: rgba(255,255,255,.12); border-radius: 14px; padding: 11px 14px; font-size: 15.5px; } .avis strong { font-weight: 650; }
 .carte { background: #fff; border-radius: 20px; padding: 18px; display: grid; gap: 14px; align-content: start; }
 .etape { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; align-items: baseline; } .etape b { font-size: 24px; line-height: 1.1; font-weight: 650; } .etape .rail { grid-column: 1 / -1; height: 14px; border-radius: 5px; background: #eef2e8; } .etape .rail i { display: block; height: 100%; min-width: 0; border-radius: 0 4px 4px 0; background: var(--feuille); } .etape small { grid-column: 1 / -1; }
@@ -34,7 +34,7 @@ header { max-width: 980px; margin: 0 auto; display: flex; align-items: center; g
 .dates { display: flex; justify-content: space-between; margin-top: -6px; font-size: 13.5px; color: var(--gris); } .bulle { position: absolute; z-index: 2; top: -8px; transform: translate(-50%, -100%); background: var(--encre); color: #fff; border-radius: 12px; padding: 9px 13px; font-size: 14.5px; pointer-events: none; width: max-content; max-width: 100%; line-height: 1.4; } .bulle b { display: block; } .bulle[hidden] { display: none; }
 .moi { grid-template-columns: 1fr auto; align-items: center; } .moi p { margin-top: 4px; } @media (max-width: 480px) { .moi { grid-template-columns: 1fr; } }
 ul { list-style: none; margin: 0; padding: 0; } #adr li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid var(--ligne); } #adr li span { overflow-wrap: anywhere; } #adr small { flex: none; } .tete { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.vide { background: var(--fond); border-radius: 14px; padding: 16px; text-align: center; color: var(--gris); } details summary { cursor: pointer; padding: 6px 0; font-weight: 500; } table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th, td { text-align: right; padding: 8px 4px; border-top: 1px solid var(--ligne); font-weight: 400; } th { color: var(--gris); font-size: 14px; } th:first-child, td:first-child { text-align: left; }
+[hidden] { display: none !important; } .vide { background: var(--fond); border-radius: 14px; padding: 16px; text-align: center; color: var(--gris); } details summary { cursor: pointer; padding: 6px 0; font-weight: 500; } table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th, td { text-align: right; padding: 8px 4px; border-top: 1px solid var(--ligne); font-weight: 400; } th { color: var(--gris); font-size: 14px; } th:first-child, td:first-child { text-align: left; }
 .deux { display: grid; gap: 14px; }
 @media (min-width: 760px) { .deux { grid-template-columns: 2fr 3fr; } .heros { grid-template-columns: auto 1fr; align-items: center; gap: 28px; padding: 24px 28px; } }
 @media (max-width: 330px) { h1 { font-size: 19px; } .per button { font-size: 14.5px; padding: 4px 2px; white-space: nowrap; } .heros b { font-size: 52px; } .carte { padding: 14px; } }
@@ -44,20 +44,22 @@ ul { list-style: none; margin: 0; padding: 0; } #adr li { display: flex; justify
 <header><img src="icones/mister-192.png" alt=""><div><h1>Tableau de bord</h1><small id="maj"></small></div><button type="button" class="btn rond" id="re" aria-label="Actualiser" title="Actualiser"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></header>
 <main>
   <div class="per" role="group" aria-label="Période"><button type="button" data-p="7">7 jours</button><button type="button" data-p="30">30 jours</button><button type="button" data-p="0">Tout</button></div>
-  <section class="heros"><div class="n"><b id="nI"></b><span><span id="nIt"></span><small>pour la version complète</small></span></div><p class="avis" id="avis"></p></section>
+  <section class="heros"><div class="n"><b id="nI"></b><span><span id="nIt"></span><small id="nIs"></small></span></div><p class="avis" id="avis"></p></section>
   <div class="deux">
-    <section class="carte"><h2>De la visite à l'inscription</h2><div id="ent" style="display:grid;gap:16px"></div></section>
+    <section class="carte"><h2 id="entT"></h2><div id="ent" style="display:grid;gap:16px"></div></section>
     <section class="carte"><h2>Jour par jour</h2><div class="graph" id="graph" tabindex="0" role="group" aria-label="Chiffres par jour. Flèches gauche et droite pour changer de jour."></div><p class="doux" id="lire" role="status">Touchez un jour pour voir ses chiffres.</p></section>
   </div>
   <section class="carte moi"><div><h2>Vos visites</h2><p class="doux" id="moiE" role="status"></p></div><button type="button" class="btn" id="moiB"></button></section>
-  <section class="carte"><div class="tete"><h2 id="adrT"></h2><button type="button" class="btn" id="copier">Copier tout</button></div><ul id="adr"></ul></section>
-  <section class="carte"><details><summary>Voir le tableau des chiffres</summary><table><thead><tr><th>Jour<th>Nouveaux<th>Retours<th>Clics<th>Inscrits</tr></thead><tbody id="tab"></tbody></table></details><p class="doux">Chaque appareil compte une seule fois comme nouveau visiteur. S'il revient un autre jour, c'est un retour. Une personne avec un téléphone et un ordinateur compte donc deux fois. Avant le 24 décembre 2026, les retours n'étaient pas repérés. Vos appareils reconnus ne sont pas comptés. Gardez l'adresse de cette page pour vous : elle montre les e-mails.</p></section>
+  <section class="carte" id="adrC"><div class="tete"><h2 id="adrT"></h2><button type="button" class="btn" id="copier">Copier tout</button></div><ul id="adr"></ul></section>
+  <section class="carte"><details><summary>Voir le tableau des chiffres</summary><table><thead><tr id="tabT"></tr></thead><tbody id="tab"></tbody></table></details><p class="doux">Chaque appareil compte une seule fois comme nouveau visiteur. S'il revient un autre jour, c'est un retour. Une personne avec un téléphone et un ordinateur compte donc deux fois. Avant le 24 décembre 2026, les retours n'étaient pas repérés. Vos appareils reconnus ne sont pas comptés. Gardez l'adresse de cette page pour vous : elle montre les e-mails.</p></section>
 </main>
 <script>
 "use strict";
 const DON = "%DON%", $ = (s) => document.querySelector(s), f = (n) => n.toLocaleString("fr-FR"), s = (n) => (n > 1 ? "s" : ""), pct = (a, b) => (b ? `${f(Math.round((100 * a) / b))} %` : "–");
 const jour = (k) => { const [a, m, j] = k.split("-").map(Number); return new Date(a, m - 1, j); }, cle = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, court = (k) => jour(k).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
 const NOMS = ["Nouveaux", "Retours", "Clics", "Inscrits"], TITRES = ["Nouveaux visiteurs", "Retours", "Clics", "Inscrits"], unite = (n, q) => (q ? NOMS[q].toLowerCase().slice(0, n > 1 ? undefined : -1) : n > 1 ? "nouveaux" : "nouveau"); let per = 30, L = [], ici = -1;
+// Le bouton « Version complète » est caché dans l'app : clics et inscriptions ne veulent plus rien dire. Remettre à true avec lui (index.html, #btnComplete).
+const OFFRE = false, COLS = OFFRE ? [0, 1, 2, 3] : [0, 1];
 function periode() {
   const auj = jour(DON.auj), prem = Object.keys(DON.jours).sort()[0] || DON.auj, d = per ? new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() - per + 1) : jour(prem), out = [];
   if (!per) { const m = new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() - 6); if (d > m) d.setTime(m.getTime()); }
@@ -69,22 +71,33 @@ function grouper(l) { if (l.length <= 62) return l.map((x) => ({ ...x, n: court(
 function dessiner() {
   const T = periode(), [v, r, c, i] = [0, 1, 2, 3].map((q) => T.reduce((a, x) => a + x.v[q], 0)); L = grouper(T); ici = -1;
   document.querySelectorAll("[data-p]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.p === per));
-  $("#maj").textContent = `Mis à jour à ${DON.heure}`; $("#nI").textContent = f(i); $("#nIt").textContent = `personne${s(i)} inscrite${s(i)}${per ? ` en ${per} jours` : ""}`;
-  $("#avis").innerHTML = !v ? "<strong>Pas encore de nouveau visiteur sur cette période.</strong> Les chiffres arriveront avec vos premières vidéos." : v < 100 ? `<strong>Trop tôt pour conclure.</strong> Vous avez ${f(v)} visiteur${s(v)}\u00a0: attendez-en au moins 100 avant de juger l'offre.` : i / v >= 0.03 ? `<strong>Bon signe.</strong> ${pct(i, v)} des visiteurs laissent un e-mail.` : c / v >= 0.05 ? `<strong>L'offre attire l'œil, sans convaincre.</strong> ${pct(c, v)} de clics, mais peu d'inscriptions.` : "<strong>L'offre attire peu pour l'instant.</strong> Essayez d'en parler dans une vidéo, ou de changer la promesse.";
-  const max = Math.max(v, c, i, 1); $("#ent").innerHTML = [[v, "Nouveaux visiteurs", r ? `et ${f(r)} retour${s(r)} de personnes déjà venues` : "aucun retour pour l'instant"], [c, "Clics", v && c <= v ? `${pct(c, v)} des visiteurs` : "sur « Version complète »"], [i, "Inscrits", c && i <= c ? `${pct(i, c)} des clics` : "ont laissé leur e-mail"]].map(([n, t, q]) => `<div class="etape"><span>${t}</span><b>${f(n)}</b><div class="rail"><i style="width:${(100 * n) / max}%"></i></div><small>${q}</small></div>`).join("");
-  $("#graph").innerHTML = TITRES.map((t, q) => { const m = Math.max(...L.map((x) => x.v[q])); return `<div class="rang"><header><span>${t}</span><small>${m ? `au plus ${f(m)} ${L.length < T.length ? "par semaine" : "par jour"}` : "aucun"}</small></header><div class="bars" aria-hidden="true">${L.map((x) => `<i style="--h:${m ? (100 * x.v[q]) / m : 0}%"></i>`).join("")}</div></div>`; }).join("") + `<div class="dates"><span>${court(T[0].k)}</span><span>aujourd'hui</span></div><div class="bulle" id="bulle" hidden></div>`;
-  $("#tab").innerHTML = [...T].reverse().filter((x) => x.v.some(Boolean)).map((x) => `<tr><td>${court(x.k)}${x.v.map((n) => `<td>${f(n)}`).join("")}</tr>`).join("") || '<tr><td colspan="5">Rien sur cette période.</tr>';
+  $("#maj").textContent = `Mis à jour à ${DON.heure}`; const sur = per ? ` en ${per} jours` : "", N = OFFRE ? i : v;
+  $("#nI").textContent = f(N); $("#nI").style.fontSize = N > 999 ? "44px" : ""; $("#nIt").textContent = OFFRE ? `personne${s(i)} inscrite${s(i)}${sur}` : `nouveau${v > 1 ? "x" : ""} visiteur${s(v)}${sur}`; $("#nIs").textContent = OFFRE ? "pour la version complète" : avant(v);
+  const rien = "<strong>Pas encore de visiteur sur cette période.</strong> Les chiffres arriveront avec vos premières vidéos.", tot = `<strong>Trop tôt pour conclure.</strong> Attendez au moins 100 nouveaux visiteurs avant de juger ${OFFRE ? "l'offre" : "l'app"}.`;
+  $("#avis").innerHTML = !v && !r ? rien : v < 100 ? tot : OFFRE ? (i / v >= 0.03 ? `<strong>Bon signe.</strong> ${pct(i, v)} des visiteurs laissent un e-mail.` : c / v >= 0.05 ? `<strong>L'offre attire l'œil, sans convaincre.</strong> ${pct(c, v)} de clics, mais peu d'inscriptions.` : "<strong>L'offre attire peu pour l'instant.</strong> Essayez d'en parler dans une vidéo, ou de changer la promesse.")
+    : r / (v + r) >= 0.2 ? `<strong>Bon signe : on revient sur l'app.</strong> ${pct(r, v + r)} des visites viennent de personnes déjà venues.` : `<strong>On vient, mais on revient peu.</strong> ${r ? `Seulement ${pct(r, v + r)} des visites sont des retours.` : "Aucun retour pour l'instant."}`;
+  const max = Math.max(v, r, ...(OFFRE ? [c, i] : []), 1); $("#entT").textContent = OFFRE ? "De la visite à l'inscription" : "Reviennent-ils ?";
+  $("#ent").innerHTML = (OFFRE ? [[v, "Nouveaux visiteurs", r ? `et ${f(r)} retour${s(r)} de personnes déjà venues` : "aucun retour pour l'instant"], [c, "Clics", v && c <= v ? `${pct(c, v)} des visiteurs` : "sur « Version complète »"], [i, "Inscrits", c && i <= c ? `${pct(i, c)} des clics` : "ont laissé leur e-mail"]]
+    : [[v, "Nouveaux visiteurs", "venus pour la première fois"], [r, "Retours", r ? "déjà venus un autre jour" : "personne n'est encore revenu"]]).map(([n, t, q]) => `<div class="etape"><span>${t}</span><b>${f(n)}</b><div class="rail"><i style="width:${(100 * n) / max}%"></i></div><small>${q}</small></div>`).join("");
+  $("#graph").innerHTML = COLS.map((q) => { const t = TITRES[q], m = Math.max(...L.map((x) => x.v[q])); return `<div class="rang"><header><span>${t}</span><small>${m ? `au plus ${f(m)} ${L.length < T.length ? "par semaine" : "par jour"}` : "aucun"}</small></header><div class="bars" aria-hidden="true">${L.map((x) => `<i style="--h:${m ? (100 * x.v[q]) / m : 0}%"></i>`).join("")}</div></div>`; }).join("") + `<div class="dates"><span>${court(T[0].k)}</span><span>aujourd'hui</span></div><div class="bulle" id="bulle" hidden></div>`;
+  $("#tabT").innerHTML = "<th>Jour" + COLS.map((q) => `<th>${NOMS[q]}`).join("");
+  $("#tab").innerHTML = [...T].reverse().filter((x) => COLS.some((q) => x.v[q])).map((x) => `<tr><td>${court(x.k)}${COLS.map((q) => `<td>${f(x.v[q])}`).join("")}</tr>`).join("") || '<tr><td colspan="${COLS.length + 1}">Rien sur cette période.</tr>';
+}
+// « contre 40 les 30 jours d'avant » : seulement si l'app était déjà en ligne pendant toute cette période.
+function avant(v) {
+  if (!per) return "depuis le début"; const a = jour(DON.auj), k = (n) => cle(new Date(a.getFullYear(), a.getMonth(), a.getDate() - n)), de = k(2 * per - 1), fin = k(per), J = Object.keys(DON.jours).sort();
+  return J.length && J[0] <= de ? `contre ${f(J.filter((x) => x >= de && x <= fin).reduce((n, x) => n + DON.jours[x][0], 0))} les ${per} jours d'avant` : "qui découvrent l'app";
 }
 function montrer(i) {
   if (i === ici) return; ici = i; const g = $("#graph"), b = $("#bulle"); g.querySelectorAll(".bars").forEach((r) => [...r.children].forEach((x, j) => x.classList.toggle("la", j === i))); b.hidden = i < 0; if (i < 0) return;
-  const x = L[i], t = x.v.map((n, q) => `${f(n)} ${unite(n, q)}`); b.innerHTML = `<b>${x.n}</b>${t.join(" · ")}`; $("#lire").textContent = `${x.n} : ${t.join(", ")}.`;
+  const x = L[i], t = COLS.map((q) => `${f(x.v[q])} ${unite(x.v[q], q)}`); b.innerHTML = `<b>${x.n}</b>${t.join(" · ")}`; $("#lire").textContent = `${x.n} : ${t.join(", ")}.`;
   const w = g.clientWidth, d = b.offsetWidth / 2; b.style.left = Math.max(d, Math.min(w - d, ((i + 0.5) * w) / L.length)) + "px";
 }
 const G = $("#graph"), viser = (e) => { const r = G.getBoundingClientRect(); montrer(Math.max(0, Math.min(L.length - 1, Math.floor(((e.clientX - r.left) * L.length) / r.width)))); };
 G.addEventListener("pointermove", viser); G.addEventListener("pointerdown", viser); G.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && montrer(-1)); G.addEventListener("blur", () => montrer(-1));
 G.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); montrer(ici < 0 ? L.length - 1 : Math.max(0, Math.min(L.length - 1, ici + d))); } });
 document.querySelector(".per").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (b) { per = +b.dataset.p; dessiner(); } }); $("#re").onclick = () => location.reload();
-const A = [...DON.liste].reverse(); $("#adrT").textContent = A.length ? `${f(A.length)} e-mail${s(A.length)} au total` : "E-mails"; $("#copier").hidden = !A.length;
+const A = [...DON.liste].reverse(); $("#adrT").textContent = A.length ? `${f(A.length)} e-mail${s(A.length)} au total` : "E-mails"; $("#copier").hidden = !A.length; $("#adrC").hidden = !OFFRE && !A.length;
 if (A.length) for (const [m, d] of A) { const li = document.createElement("li"), a = document.createElement("span"), q = document.createElement("small"); a.textContent = m; q.textContent = court(d); li.append(a, q); $("#adr").append(li); } else $("#adr").innerHTML = '<li class="vide" style="display:block;border:0">Les adresses des inscrits apparaîtront ici.</li>';
 $("#copier").onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(A.map((x) => x[0]).join("\n")); } catch { ok = false; } $("#copier").textContent = ok ? "Copié ✔" : "Copie impossible"; setTimeout(() => ($("#copier").textContent = "Copier tout"), 2000); };
 // Ouvrir ce tableau suffit : l'app, sur ce navigateur, ne compte alors plus rien (complete.js).
