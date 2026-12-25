@@ -44,7 +44,7 @@ ul { list-style: none; margin: 0; padding: 0; } #adr li { display: flex; justify
 <header><img src="icones/mister-192.png" alt=""><div><h1>Tableau de bord</h1><small id="maj"></small></div><button type="button" class="btn rond" id="re" aria-label="Actualiser" title="Actualiser"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></header>
 <main>
   <div class="per" role="group" aria-label="Période"><button type="button" data-p="7">7 jours</button><button type="button" data-p="30">30 jours</button><button type="button" data-p="0">Tout</button></div>
-  <section class="heros"><div class="n"><b id="nI"></b><span><span id="nIt"></span><small>pour la version complète à 29 €/an</small></span></div><p class="avis" id="avis"></p></section>
+  <section class="heros"><div class="n"><b id="nI"></b><span><span id="nIt"></span><small>pour la version complète</small></span></div><p class="avis" id="avis"></p></section>
   <div class="deux">
     <section class="carte"><h2>De la visite à l'inscription</h2><div id="ent" style="display:grid;gap:16px"></div></section>
     <section class="carte"><h2>Jour par jour</h2><div class="graph" id="graph" tabindex="0" role="group" aria-label="Chiffres par jour. Flèches gauche et droite pour changer de jour."></div><p class="doux" id="lire" role="status">Touchez un jour pour voir ses chiffres.</p></section>
