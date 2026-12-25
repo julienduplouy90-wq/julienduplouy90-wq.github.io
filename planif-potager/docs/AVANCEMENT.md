@@ -105,6 +105,7 @@
 - Version 78 : le prix de la version complète n'est plus affiché pour le moment (bouton, fenêtre, tableau de bord). Le bouton « Bientôt » et la liste d'attente restent.
 - Version 79 : le bouton « Version complète » est masqué pour le moment, à la demande de l'utilisateur. Pour le remettre : enlever `hidden` sur `#btnComplete` dans `index.html`, et redire dans les Réglages que les clics sont comptés.
 - Version 79 : l'outil de mesure (le mètre) est masqué, à la demande de l'utilisateur. Pour le remettre : enlever `hidden` sur `#planMetre` dans `index.html`. Les dimensions et distances affichées quand on touche un élément restent.
+- Version 80 : toutes les dates de semis, plantation et récolte revues, légume par légume et climat par climat (`DATES` dans `data.js`), d'après 30 ans de gelées de Météo-France et quatre calendriers. Les légumes d'été sortaient une à deux semaines trop tôt. Aveyron, Ain, Loire et Saône-et-Loire changent de climat pour les nouveaux potagers (le climat déjà choisi n'est pas touché). Sources et limites dans `docs/SOURCES.md`.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
