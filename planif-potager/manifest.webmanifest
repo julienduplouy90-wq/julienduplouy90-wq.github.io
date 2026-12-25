@@ -1,0 +1,17 @@
+{
+  "name": "Mister Potager",
+  "short_name": "Mister Potager",
+  "description": "Quoi semer, planter et récolter cette semaine, plan du potager et carnet de récolte",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4e9d2",
+  "theme_color": "#1f4d2b",
+  "lang": "fr",
+  "icons": [
+    { "src": "icones/mister-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/mister-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icones/mister-plein-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

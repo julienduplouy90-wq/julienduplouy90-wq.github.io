@@ -1,0 +1,43 @@
+/* Hors-ligne : tout est gardé dès la première visite (photos comprises).
+   Page : réseau d'abord, mais 3 s au plus (réseau faible au jardin). Le reste : cache d'abord.
+   V doit être égal au ?v= de index.html. */
+const V = "80";
+const CACHE = "planif-potager-v" + V;
+importScripts("data.js?v=" + V);
+const FICHIERS = ["./", "style.css?v=" + V, "data.js?v=" + V, "varietes.js?v=" + V, "credits.js?v=" + V, "forme.js?v=" + V, "ciel.js?v=" + V, "jardin.js?v=" + V, "app.js?v=" + V, "parler.js?v=" + V, "voix.js?v=" + V, "sol.js?v=" + V, "journal.js?v=" + V, "protege.js?v=" + V, "poules.js?v=" + V, "eau.js?v=" + V, "potagers.js?v=" + V, "quantites.js?v=" + V, "ranger.js?v=" + V, "suite.js?v=" + V, "dossier.js?v=" + V, "complete.js?v=" + V, "meteo.js?v=" + V, "icones/mister-64.png", "icones/mister-192.png", "icones/mister.webp", "icones/mister-tomate.webp", "icones/mister-lunettes.webp", "manifest.webmanifest", "polices/outfit.woff2", "polices/mister.woff2"];
+const PHOTOS = CULTURES.map((c) => `img/${c.id}.webp`);
+const neuf = (u) => new Request(u, { cache: "reload" });
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CACHE).then(async (c) => {
+    await c.addAll(FICHIERS.map(neuf));
+    await Promise.allSettled(PHOTOS.map((u) => c.add(neuf(u))));
+  }));
+  self.skipWaiting();
+});
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("planif-potager-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+async function page(req) {
+  const c = await caches.open(CACHE);
+  const garde = () => c.match("./");
+  const reseau = fetch(req).then((r) => { if (r.ok) c.put("./", r.clone()); return r; });
+  const attente = new Promise((res) => setTimeout(res, 3000)).then(garde);
+  try { return (await Promise.race([reseau, attente])) || (await reseau); }
+  catch { return (await garde()) || Response.error(); }
+}
+async function fichier(req) {
+  const c = await caches.open(CACHE);
+  const deja = await c.match(req);
+  if (deja) return deja;
+  try {
+    const r = await fetch(req);
+    if (r.ok) c.put(req, r.clone());
+    return r;
+  } catch { return (await c.match(req, { ignoreSearch: true })) || Response.error(); }
+}
+self.addEventListener("fetch", (e) => {
+  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin || /\.php$/.test(new URL(e.request.url).pathname)) return;
+  e.respondWith(e.request.mode === "navigate" ? page(e.request) : fichier(e.request));
+});

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mister Potager</title>
+  <meta name="application-name" content="Mister Potager">
+  <meta name="apple-mobile-web-app-title" content="Mister Potager">
+  <meta name="claude:search" content="Planificateur de potager en français : on place ses légumes case par case sur des planches ou dans des bacs, et l'app donne le calendrier des semis, plantations et récoltes et les kilos attendus sur la saison. Signale les légumes qui se gênent côte à côte. Interface épurée aux couleurs du jardin, façon plan de potager en carrés.">
+  <meta name="theme-color" content="#1f4d2b">
+  <link rel="icon" href="icones/mister-64.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="icones/mister-192.png" type="image/png" sizes="192x192">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icones/mister-180.png">
+  <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=80">
+</head>
+<body>
+  <header class="top">
+    <div class="marque"><img src="icones/mister-192.png" alt="" width="34" height="34"><span><button type="button" id="potNom" title="Mes potagers"><span id="potTitre">Mon potager</span> <b id="annee"></b> <small aria-hidden="true">▾</small></button><button type="button" id="zoneNom" title="Changer de climat"></button></span></div>
+    <nav class="onglets">
+      <button class="onglet actif" data-v="plan">Plan</button>
+      <button class="onglet" data-v="aujardin">Au jardin</button>
+      <button class="onglet" data-v="calendrier">Calendrier</button>
+      <button class="onglet" data-v="recoltes">Récoltes</button>
+    </nav>
+    <button class="rond" id="potRond" aria-label="Changer de potager" title="Changer de potager" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="12" height="11" rx="2"/><path d="M8 9V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-4"/></svg>
+    </button>
+    <button class="rond" id="btnAnnuler" aria-label="Annuler" title="Annuler (Ctrl+Z)" disabled>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+    </button>
+    <button class="rond" id="btnReglages" aria-label="Réglages">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
+
+  <nav id="potMenu" aria-label="Changer de potager" hidden></nav>
+
+  <section class="bandeau" id="bandeau"></section>
+
+  <main>
+    <div class="exemple" id="exemple" hidden>
+      <p><b>Potager d'exemple</b><span class="large"> : ce n'est pas encore le vôtre.</span></p>
+      <div class="actions">
+        <button class="btn plein" id="btnVider">Créer le mien</button>
+        <button class="btn" id="btnGarder">Garder<span class="large">&nbsp;celui-ci</span></button>
+      </div>
+    </div>
+    <section class="vue" id="v-aujardin">
+      <button class="btn plein gros" id="btnRecolte">＋ J'ai récolté</button>
+      <button class="btn gros dire" id="btnDire"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg> Dire ce que j'ai fait</button>
+      <div class="carte meteo" id="meteo" hidden></div>
+      <div class="carte">
+        <h2 id="titreSemaine">Cette semaine</h2>
+        <div id="semaine"></div>
+      </div>
+      <div class="carte" id="verifs" hidden></div>
+      <div class="carte" id="carnet"></div>
+      <button type="button" class="complete" id="btnComplete" hidden><span><b>Version complète</b><small>Bientôt disponible : soyez prévenu à la sortie</small></span><em>Bientôt</em></button>
+      <div class="carte plus">
+        <h2>Aller plus loin</h2>
+        <button type="button" id="plusPotagers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="13" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3M6.500 14h6"/></svg><span><b>Mes potagers</b><small id="plusPotagersD"></small></span></button>
+        <button type="button" id="plusFaire"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12C12 7 9 5 4 5c0 5 3 7 8 7M12 14c0-4 3-6 8-6 0 4-3 6-8 6"/></svg><span><b>Fais-moi mon potager</b><small>Un plan complet selon vos goûts et votre place</small></span></button>
+        <button type="button" id="plusSuite" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span><b id="plusSuiteT">Préparer l'année suivante</b><small id="plusSuiteD">Chaque légume change de place tout seul</small></span></button>
+        <button type="button" id="plusEau"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11zM9.5 14.5A2.6 2.6 0 0 0 12 17"/></svg><span><b>Combien d'eau prévoir ?</b><small>Le stock qu'il faut pour tout votre jardin</small></span></button>
+        <button type="button" id="plusDossier"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span><b>Mon dossier à imprimer</b><small>Plan, calendrier et liste de graines en PDF</small></span></button>
+      </div>
+      <div class="carte" id="notes"></div>
+      <div class="carte" id="journal"></div>
+      <div class="carte installer" id="installer" hidden>
+        <div><b>Gardez l'app sous la main</b><p class="note" id="installerTxt"></p></div>
+        <div class="actions"><button class="btn plein" id="btnInstaller" hidden>Installer</button><button class="btn" id="btnPlusTard">Masquer</button></div>
+      </div>
+    </section>
+
+    <section class="vue active" id="v-plan">
+      <div class="carte-jardin" id="carte">
+        <canvas id="toile" tabindex="0" role="img" aria-label="Plan du jardin vu du dessus, à l'échelle"></canvas>
+        <div class="outils-g"><button type="button" class="outil" id="btnTerrain">Terrain</button><button type="button" class="outil" id="planMetre" hidden aria-label="Mètre" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5 16.5 3 21 7.500 7.500 21z"/><path d="m7 12.500 2 2M10 9.500l2.500 2.500M13 6.500l2 2"/></svg><span>Mètre</span></button><button type="button" class="outil" id="planLot" aria-label="Choisir plusieurs éléments" title="Choisir plusieurs éléments (Maj + clic)" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M12 4h4M20 8V5.500A1.500 1.500 0 0 0 18.500 4M4 12v4M4 20h4M12 20h2"/><path d="m13 12 7.500 3-3.300 1.200L16 19.500z" fill="currentColor"/></svg><span>Plusieurs</span></button></div>
+        <button type="button" class="outil" id="planDire"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Dire</button>
+        <div class="retours"><button type="button" class="outil" id="planPhoto" hidden></button><button type="button" class="outil" id="planAnnuler" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5"/><path d="M4 10h10a5.5 5.5 0 0 1 0 11h-3"/></svg>Annuler</button><button type="button" class="outil" id="planRefaire" aria-label="Refaire ce qui vient d'être annulé" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 5 5-5 5"/><path d="M20 10H10a5.5 5.5 0 0 0 0 11h3"/></svg></button></div>
+        <button type="button" class="outil" id="planDroit" aria-label="Remettre le plan droit" title="Remettre le plan droit" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="9" width="12" height="11" rx="1.5"/><path d="M3.5 12.5A8 8 0 0 1 11 4M8 1.8 11.2 4 9 7.2"/></svg></button>
+        <button type="button" class="outil" id="planNord" aria-label="Indiquer où est le nord" title="Où est le nord ?"><i><b>N</b></i></button>
+        <div class="zooms"><button type="button" class="outil" id="planTourner" aria-label="Tourner le plan d'un quart de tour" title="Un clic : un quart de tour. Restez appuyé : le plan tourne en continu. Clic droit et glisser sur le plan : tourner librement.">↻</button><button type="button" class="outil" id="zoomMoins" aria-label="Voir plus large">−</button><button type="button" class="outil" id="zoomPlus" aria-label="Voir de plus près">＋</button><button type="button" class="outil" id="zoomTout" aria-label="Voir tout le jardin">⤢</button></div>
+        <button type="button" class="outil" id="epFin">✓ Terminé</button>
+        <div class="panneau" id="panneau"></div>
+      </div>
+      <aside class="palette">
+        <input type="search" class="cherche" id="cherche" placeholder="Chercher un légume…" aria-label="Chercher un légume" autocomplete="off" enterkeyhint="done">
+        <div class="barre" id="barre" role="status" hidden></div>
+        <div class="pastilles" id="pastilles"></div>
+        <div class="port" id="port" hidden></div>
+        <div class="fiche" id="fiche"></div>
+      </aside>
+      <div class="terrain">
+        <div class="haut-planche"><button type="button" class="btn" id="retour" hidden>‹ Mon jardin</button><button type="button" class="btn" id="plancheDire"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg> Dire</button></div>
+        <div class="invite" id="terrainVide" hidden><p><b>Dessinez votre vrai jardin</b><br>Maison, allées, arbres et planches, tout à l'échelle.</p><div class="actions"><button type="button" class="btn plein" id="terCielVide">Mon terrain vu du ciel</button><button type="button" class="btn" id="terCreer">Donner les dimensions</button></div></div>
+        <div class="aide" id="aide" hidden>
+          <ol>
+            <li><b>Choisissez un légume</b> dans la liste<span class="sur-mobile"> en bas de l'écran</span>.</li>
+            <li><b>Touchez une case</b> pour voir l'aperçu, ou glissez de côté pour en remplir plusieurs. Un poireau ou une laitue tient dans un seul carré de 25&nbsp;cm ; une tomate prend sa vraie place. Rien n'est ajouté avant <b>« Planter »</b>.</li>
+            <li><b>Touchez un plant déjà en place</b> pour le sélectionner : lire sa fiche ou l'enlever.</li>
+            <li><b>Mélangez deux légumes</b> avec « Associer » : un rang de chaque, ou le petit au pied du gros (basilic sous les tomates).</li>
+            <li><b>Regardez les bordures :</b> <span class="pt vert"></span>bons voisins du légume choisi, <span class="pt rouge"></span>mauvais voisins. Un point rouge signale deux légumes qui se gênent.</li>
+          </ol>
+          <button class="btn plein" id="btnAide">Compris</button>
+        </div>
+        <section class="verifs" id="alerte" hidden></section>
+        <div class="jardin" id="jardin"></div>
+      </div>
+    </section>
+
+    <section class="vue" id="v-calendrier">
+      <div class="carte">
+        <div class="tete-mois"><button class="rond" id="moisAvant" aria-label="Mois précédent">‹</button><h2 id="titreMois" aria-live="polite"></h2><button class="rond" id="moisApres" aria-label="Mois suivant">›</button></div>
+        <div class="chips" id="mois"></div>
+      </div>
+      <div class="carte">
+        <div class="legende"><span class="sem">Semis</span><span class="pla">Plantation</span><span class="rec">Récolte</span></div>
+        <div class="frise" id="frise"></div>
+      </div>
+      <div class="carte" id="prevoir" hidden>
+        <h2>Graines et plants à prévoir</h2>
+        <p class="note">Pour tout votre plan. Les graines en plus sont déjà comptées : toutes ne lèvent pas.</p>
+        <ul id="prevoirListe"></ul>
+      </div>
+    </section>
+
+    <section class="vue" id="v-recoltes">
+      <div class="carte">
+        <h2>Vos paniers, mois par mois</h2>
+        <div class="deux-vues" role="group" aria-label="Récoltes à afficher"><button type="button" data-rec="venir" aria-pressed="true">À venir</button><button type="button" data-rec="fait" aria-pressed="false">Déjà récolté</button></div>
+        <div id="recAnnees"></div>
+        <p class="sous" id="resume"></p>
+        <h3 class="graph-titre" id="graphTitre">Kilos à récolter chaque mois</h3>
+        <div class="graph" id="graph"></div>
+      </div>
+      <div class="carte">
+        <ul class="liste" id="liste"></ul>
+        <p class="note" id="recNote">Estimations moyennes d'un potager amateur ; valeur au prix des légumes bio au marché.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="reglages">
+    <form method="dialog" class="dlg">
+      <h2>Réglages</h2>
+      <label>Mon climat
+        <button type="button" class="btn" id="btnTrouver">Le trouver avec mon département</button>
+        <select id="inClimat" aria-label="Choisir mon climat dans la liste"></select>
+        <small class="aide-zone" id="zoneAide"></small>
+      </label>
+      <div class="actions">
+        <button type="button" class="btn" id="btnExport">Sauvegarder</button>
+        <button type="button" class="btn" id="btnCopie">Copier</button>
+        <label class="btn">Charger<input type="file" id="inImport" accept="application/json,.json" hidden></label>
+        <button type="button" class="btn rouge" id="btnReset">Effacer le plan</button>
+      </div>
+      <button type="button" class="lien" id="btnRevoirAide">Revoir le mode d'emploi</button>
+      <p class="note">Votre potager et votre carnet restent sur cet appareil : ils ne sont pas envoyés. L'app compte seulement les visites, sans savoir qui vous êtes. « Trouver mon terrain vu du ciel » envoie l'adresse ou la position à l'IGN, service public. « Sauvegarder » crée un fichier à garder ou à recharger sur un autre appareil.</p>
+      <details class="credits"><summary>Crédits photos</summary>
+        <p class="note">Photos de Wikimedia Commons sous licence libre. Les photos de tomate, courgette, laitue, ail, betterave, blette, échalote, pomme de terre, pois, chou-fleur, courge, concombre, aubergine, poivron et haricot sont fournies par l'auteur de l'app. Vue du ciel : IGN, BD ORTHO. Parcelles et bâtiments : cadastre, IGN et DGFiP, Parcellaire Express. Licence ouverte 2.0. Polices Outfit et Bricolage Grotesque, licence SIL OFL 1.1.</p>
+        <ul id="credits"></ul>
+      </details>
+      <button class="btn plein" value="ok">Fermer</button>
+    </form>
+  </dialog>
+
+  <dialog id="accueil">
+    <form method="dialog" class="dlg bienvenue" id="bienvenue" hidden>
+      <div class="mister" aria-hidden="true"><img src="icones/mister-tomate.webp" alt="" width="600" height="601"><img src="icones/mister-lunettes.webp" alt="" width="600" height="601"><img src="icones/mister.webp" alt="" width="600" height="601"></div>
+      <div class="mot">
+        <h1>Mister <span>Potager</span></h1>
+        <p>Dites ce que vous voulez planter, votre potager se dessine.</p>
+        <div class="actions colonne">
+          <button type="button" class="btn plein" data-commence="dire"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Dicter mon potager</button>
+          <button type="button" class="btn" data-commence="vide">Le créer pas à pas</button>
+          <button type="button" class="lien" data-debut="exemple">Voir un exemple</button>
+        </div>
+      </div>
+    </form>
+    <form method="dialog" class="dlg" id="accueilLieu">
+      <h2 id="accueilTitre">Où est votre jardin ?</h2>
+      <p>Les dates de semis changent selon l'endroit.</p>
+      <div class="lieu">
+        <label>Département<input id="inDep" inputmode="text" maxlength="5" autocomplete="off" placeholder="ex. 65"></label>
+        <label>Altitude<select id="inAlt"><option value="0">Moins de 500 m</option><option value="1">500 à 1 000 m</option><option value="2">Plus de 1 000 m</option></select></label>
+      </div>
+      <p class="climat-trouve" id="climatTrouve" aria-live="polite"></p>
+      <div class="actions colonne" id="accueilDebut">
+        <button type="button" class="btn plein" data-debut="vide">Continuer</button>
+        <button type="button" class="btn" id="accueilRetour">Retour</button>
+      </div>
+      <button type="button" class="btn plein" id="accueilOk" hidden>Utiliser ce climat</button>
+    </form>
+  </dialog>
+
+  <dialog id="ficheDlg">
+    <form method="dialog" class="dlg">
+      <div class="fiche pleine" id="ficheTout"></div>
+    </form>
+  </dialog>
+
+  <dialog id="quandDlg">
+    <form method="dialog" class="dlg">
+      <div id="quand"></div>
+      <div class="actions fin">
+        <button class="btn" value="ok">Fermer</button>
+        <button class="btn plein" value="recolte" id="quandRecolte">J'ai récolté</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="recolteDlg">
+    <form method="dialog" class="dlg">
+      <div class="etape" id="etapeLegume">
+        <h2>Qu'avez-vous récolté ?</h2>
+        <input type="search" class="cherche" id="chercheRecolte" placeholder="Chercher un légume…" aria-label="Chercher un légume" autocomplete="off">
+        <div class="choix-legumes" id="choixLegumes"></div>
+      </div>
+      <div class="etape" id="etapePoids" hidden>
+        <h2 id="titrePoids"></h2>
+        <label class="total"><input type="text" id="totalPoids" inputmode="decimal" placeholder="0" maxlength="7" autocomplete="off" enterkeyhint="done" aria-label="Poids récolté, en grammes" aria-describedby="totalKg"><span>g</span></label>
+        <p class="note total-kg" id="totalKg"></p>
+        <div class="poids">
+          <button type="button" class="btn" data-g="100">+100 g</button>
+          <button type="button" class="btn" data-g="250">+250 g</button>
+          <button type="button" class="btn" data-g="500">+500 g</button>
+          <button type="button" class="btn" data-g="1000">+1 kg</button>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" id="poidsZero">Remettre à 0</button>
+          <button type="button" class="btn" id="poidsRetour">‹ Autre légume</button>
+        </div>
+        <label class="date-r" id="varRecolteL" hidden>Variété<select id="varRecolte"></select></label>
+        <label class="date-r">Récolté le<input type="date" id="dateRecolte"></label>
+        <button type="button" class="btn plein gros" id="poidsNoter" disabled>Noter</button>
+      </div>
+      <button type="button" class="btn" id="recolteFermer">Annuler</button>
+    </form>
+  </dialog>
+
+  <div class="gain-doigt" id="gainDoigt" aria-hidden="true"></div>
+
+  <dialog id="lieuDlg">
+    <form method="dialog" class="dlg">
+      <div class="tete-dlg"><h2>Ma commune</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
+      <input type="search" id="lieuQ" aria-label="Nom ou code postal de la commune" placeholder="Exemple : Dijon ou 21000" autocomplete="off" maxlength="60">
+      <p class="note" id="lieuAide" role="status"></p>
+      <ul id="lieuListe"></ul>
+    </form>
+  </dialog>
+
+  <dialog id="compDlg">
+    <form class="dlg" novalidate>
+      <div class="tete-dlg"><h2>Version complète</h2><button type="button" class="rond" id="compCroix" aria-label="Fermer">✕</button></div>
+      <p class="bientot"><b>Elle arrive bientôt.</b> Elle n'existe pas encore : vous ne payez rien aujourd'hui.</p>
+      <p><b>Ce qui est prévu :</b></p>
+      <ul class="prevu"><li>Votre potager sauvegardé en ligne, à retrouver sur votre téléphone et votre ordinateur</li><li>Des alertes météo pour votre commune : gel, canicule, arrosage</li><li>Un rappel chaque semaine : quoi semer, planter et récolter chez vous</li><li>Le même plan partagé en famille</li><li>L'année suivante préparée toute seule : chaque légume change de place</li><li>Le bilan de votre année en une image à partager</li></ul>
+      <p class="fini" id="compFini" role="status" hidden></p>
+      <div id="compForm">
+        <label>Votre e-mail<input type="email" id="compMail" autocomplete="email" inputmode="email" maxlength="200" enterkeyhint="send" placeholder="vous@exemple.fr"></label>
+        <input type="text" id="compSite" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="accord" id="compAccordL"><input type="checkbox" id="compAccord"><span>J'accepte de recevoir <span class="uni">un e-mail</span> à la sortie de la version complète.</span></label>
+        <p class="alerte" id="compErreur" role="alert" hidden></p>
+        <button class="btn plein gros" id="compOk"></button>
+        <p class="note">Votre adresse sert seulement à vous prévenir. Elle n'est ni vendue ni partagée.</p>
+        <button type="button" class="lien" id="compRetrait"></button>
+      </div>
+      <button type="button" class="btn" id="compFermer">Fermer</button>
+    </form>
+  </dialog>
+
+  <dialog id="assoDlg">
+    <form class="dlg" novalidate>
+      <h2 id="assoTitre">Associer</h2>
+      <div id="assoListe"></div>
+      <div class="actions fin collant"><button type="button" class="btn" id="assoFermer">Annuler</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="varDlg">
+    <form class="dlg" novalidate>
+      <h2 id="varTitre">Variété</h2>
+      <input type="search" class="cherche" id="varCherche" placeholder="Chercher ou écrire" aria-label="Chercher ou écrire une variété" autocomplete="off" maxlength="40" enterkeyhint="done">
+      <div id="varListe"></div>
+      <div class="actions fin collant"><button type="button" class="btn" id="varFermer">Annuler</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="noteDlg">
+    <form class="dlg" novalidate>
+      <h2 id="noteTitre">Note</h2>
+      <textarea id="noteTexte" rows="6" maxlength="1000" aria-label="Texte de la note" placeholder="Écrivez, ou dictez avec le micro du clavier"></textarea>
+      <div class="actions fin collant"><button type="button" class="btn danger" id="noteSuppr">Supprimer</button><button type="button" class="btn" id="noteFermer">Annuler</button><button type="button" class="btn plein" id="noteOk">Garder</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="solDlg">
+    <form class="dlg" novalidate>
+      <h2 id="solTitre">Sol</h2>
+      <h3 id="solTitreGenre">Planche ou bac ?</h3>
+      <div class="puces-sol" id="solGenre"></div>
+      <label class="sol-prof" id="solProfBloc" hidden><span>Profondeur du bac</span><input type="number" inputmode="numeric" id="solProf" min="5" max="200" placeholder="40"><em>cm</em></label>
+      <h3>Exposition</h3>
+      <div class="puces-sol" id="solExpo"></div>
+      <p class="alerte" id="solManque" role="status" hidden></p>
+      <h3>De quoi est fait le sol ?</h3>
+      <div class="puces-sol" id="solTypes"></div>
+      <div id="solCouches" hidden></div>
+      <h3>Compost, engrais et amendements</h3>
+      <ul class="apports" id="solApports"></ul>
+      <div class="sol-ajout"><select id="solQuoi" aria-label="Quel apport ?"></select><input type="date" id="solDate" aria-label="Date"><input type="text" id="solQte" maxlength="60" placeholder="Quantité (facultatif)" aria-label="Quantité" autocomplete="off"><button type="button" class="btn" id="solAjout" disabled>+ Ajouter</button></div>
+      <div class="actions fin collant"><button type="button" class="btn" id="solFermer">Annuler</button><button type="button" class="btn plein" id="solOk">Garder</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="pouDlg">
+    <form method="dialog" class="dlg">
+      <h2 id="pouTitre">Poules</h2>
+      <ul class="pou-liste" id="pouListe"></ul>
+      <h3>À savoir</h3>
+      <ul class="pou-regles" id="pouRegles"></ul>
+      <p class="note">Repères courants pour quelques poules de jardin. Les règles changent d'une commune à l'autre : votre mairie a le dernier mot.</p>
+      <div class="actions fin collant"><button class="btn plein" value="ok">Fermer</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="proDlg">
+    <form class="dlg" novalidate>
+      <h2 id="proTitre">Protéger</h2>
+      <h3>Conseils</h3>
+      <ul class="pro-conseils" id="proConseils"></ul>
+      <h3>Ce que vous avez posé</h3>
+      <div id="proTypes"></div>
+      <div class="actions fin collant"><button type="button" class="btn" id="proFermer">Annuler</button><button type="button" class="btn plein" id="proOk">Garder</button></div>
+    </form>
+  </dialog>
+
+  <p class="dit-gain" id="ditGain" hidden></p>
+  <dialog id="ditDlg" aria-label="Dites-le, je m'en occupe">
+    <form class="dlg" novalidate>
+      <div class="dit-accueil">
+        <b>Parlez, le plan change en direct</b>
+        <p class="note" id="ditClavier">Touchez le micro du clavier <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-label="micro"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>, puis parlez.</p>
+        <div class="note" id="ditOrdi" hidden></div>
+        <details class="note" id="ditExemples"><summary>Voir des exemples</summary>« J'ai récolté 2 kilos de tomates »<br>« J'ai planté 4 courgettes dans la planche 2 »<br>« Remplace la mâche de la planche 1 par un concombre »<br>« Crée trois planches. La première fait 3 m sur 1, la deuxième 2 m sur 1… »<br>« Élargis la planche 2 de 20 cm », « Mets-la à côté de la serre »<br>« Renomme la planche 1 Aromates », « Tourne la planche 3 »<br>« Supprime la planche 4 »<br>« Ajoute un bac de 2 m sur 1 m, 40 cm de profondeur »<br>« J'ai mis du compost dans la planche 1 »<br>« Nouvelle planche de 2 m sur 1 m à côté de la maison »<br>Pour corriger : « annule », ou « non, plutôt huit »</details>
+      </div>
+      <div id="ditListe" aria-live="polite"></div>
+      <div class="dit-bas">
+        <div class="dit-saisie"><textarea id="ditTexte" rows="1" aria-label="Ce que vous avez fait" placeholder="Parlez ici" autocomplete="off"></textarea><button type="button" class="suppr-r" id="ditEffacer" aria-label="Effacer le texte">✕</button></div>
+        <button type="button" class="btn" id="ditAnnuler" disabled >Tout annuler</button><button type="button" class="btn plein" id="ditOk">Terminé</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="terrainDlg">
+    <form class="dlg" id="terrainForm" novalidate>
+      <h2 id="terTitre">Mon terrain</h2>
+      <p>À peu près suffit : vous pourrez changer plus tard.</p>
+      <button type="button" class="lien" id="terAutre" hidden>C'est un autre terrain : créer un nouveau potager</button>
+      <button type="button" class="btn plein" id="terCiel">Trouver mon terrain vu du ciel</button>
+      <p class="note">Avec votre adresse : forme, surface et bâtiments se placent tout seuls.</p>
+      <button type="button" class="lien" id="terPhoto">Utiliser ma propre photo</button><input type="file" id="terFichier" accept="image/*" hidden>
+      <p class="note">Une capture d'écran de Google Earth ou de Géoportail, avec sa barre d'échelle. Elle reste sur cet appareil.</p>
+      <button type="button" class="lien" id="terSansPhoto" hidden>Retirer la photo du plan</button>
+      <div class="ter-formes" id="terFormes" role="group" aria-label="Forme du terrain"></div>
+      <p class="note" id="terAide" hidden>Vous ajusterez les coins sur le plan juste après.</p>
+      <div class="lieu">
+        <label>Longueur (m)<input id="terL" inputmode="decimal" autocomplete="off" placeholder="ex. 20"></label>
+        <label>Largeur (m)<input id="terW" inputmode="decimal" autocomplete="off" placeholder="ex. 12"></label>
+      </div>
+      <label class="debut-l">Quand démarre ce potager ?<select id="terDebut" class="debut-sel"></select></label>
+      <p class="erreur" id="terErreur" role="alert" hidden>Indiquez deux nombres entre 2 et 200 mètres.</p>
+      <button type="button" class="lien" id="terCoins" hidden>Déplacer les coins du terrain</button>
+      <button type="button" class="lien" id="terNord">Indiquer où est le nord</button>
+      <div class="actions fin"><button type="button" class="btn" id="terFermer">Plus tard</button><button class="btn plein" id="terOk">Valider</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="cielDlg">
+    <form class="dlg" id="cielForm" novalidate>
+      <div class="tete-dlg"><h2 id="cielT">Mon terrain vu du ciel</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
+      <div class="ciel-q"><input type="search" id="cielQ" aria-label="Votre adresse" placeholder="Exemple : 12 rue des Lilas, Albi" autocomplete="off" maxlength="180"><button type="button" class="btn" id="cielIci">Je suis ici</button></div>
+      <ul id="cielListe"></ul>
+      <p id="cielAide" role="status"></p>
+      <div id="cielVue" hidden>
+        <div class="ciel-carte"><canvas id="cielToile" tabindex="0" role="application" aria-label="Photo aérienne : flèches pour se déplacer, Entrée pour choisir le terrain au centre"></canvas><span class="ciel-zoom"><button type="button" id="cielPlus" aria-label="Se rapprocher">＋</button><button type="button" id="cielMoins" aria-label="S'éloigner">−</button></span><b id="cielSurface"></b></div>
+        <div class="actions fin"><button type="button" class="btn" id="cielSeul">Tracer moi-même</button><button type="button" class="btn plein" id="cielOk" disabled>Utiliser ce terrain</button></div>
+      </div>
+      <p class="note">L'adresse ou la position est envoyée à l'IGN, service public, seulement pour trouver la photo. Photo : IGN. Contours : cadastre.</p>
+    </form>
+  </dialog>
+
+  <dialog id="nordDlg">
+    <form method="dialog" class="dlg">
+      <h2>Où est le nord ?</h2>
+      <p>Faites glisser le <b>N</b> autour de votre terrain, ou touchez le bord du cercle.</p>
+      <div id="nordRose" tabindex="0" role="slider" aria-label="Direction du nord" aria-valuemin="0" aria-valuemax="359"><canvas id="nordPlan"></canvas><div id="nordAig"><b class="n">N</b><b class="e">E</b><b class="s">S</b><b class="o">O</b></div></div>
+      <p id="nordTxt" aria-live="polite"></p>
+      <p class="note">Pour le trouver : la boussole de votre téléphone, ou le soleil. Il se lève à l'est, il est au sud vers midi et se couche à l'ouest.</p>
+      <div class="actions fin collant"><button type="button" class="btn rouge" id="nordOter">Enlever</button><button class="btn" value="non">Annuler</button><button type="button" class="btn plein" id="nordOk">Valider</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="potDlg">
+    <form method="dialog" class="dlg">
+      <div class="tete-dlg"><h2 id="potDlgT">Mes potagers</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
+      <ul id="potListe"></ul>
+      <label id="potDebutL"><span id="potDebutQ"></span><select id="potDebut" class="debut-sel"></select></label>
+      <button type="button" class="lien rouge" id="potTous" hidden>Supprimer tous mes potagers</button>
+      <h3>Nouveau potager</h3>
+      <div class="pot-neuf">
+        <button type="button" id="potCiel"><b>Mon terrain vu du ciel</b><small>Votre adresse, la photo aérienne, et le plan prend la forme du terrain</small></button>
+        <button type="button" id="potVide"><b>Un terrain vide</b><small>Vous donnez la longueur et la largeur</small></button>
+        <button type="button" id="potFaire"><b>Fais-moi mon potager</b><small>Un plan complet selon vos goûts et votre place</small></button>
+      </div>
+      <p class="note" id="potNote">Chaque potager garde son plan, son carnet de récolte et ses notes. « Sauvegarder », dans les réglages, enregistre celui qui est affiché.</p>
+    </form>
+  </dialog>
+
+  <dialog id="eauDlg">
+    <form method="dialog" class="dlg">
+      <div class="tete-dlg"><h2>Combien d'eau prévoir ?</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
+      <div id="eauCorps"></div>
+      <div class="actions fin collant"><button type="button" class="btn" id="eauPlan">Voir le plan</button><button class="btn plein" value="ok">Fermer</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="faireDlg" class="grand">
+    <form method="dialog" class="dlg">
+      <div class="tete-dlg"><h2>Fais-moi mon potager</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
+      <div id="faireQ"></div>
+      <div id="faireR" hidden><div id="faireAvis"></div><div id="faireDans"></div><figure id="faireJardin"><div id="faireMois"><button type="button" id="faireJouer" aria-label="Faire défiler les mois">▶</button><input type="range" id="faireCurseur" min="0" max="11" step="1" aria-label="Mois de l'année"><b id="faireMoisNom"></b></div><div class="faire-cadre"><canvas id="faireVue" role="img"></canvas><span class="ciel-zoom"><button type="button" id="fairePlus" aria-label="Voir de plus près">＋</button><button type="button" id="faireMoins" aria-label="Voir de plus loin">−</button></span></div><button type="button" class="lien" id="faireLoin" hidden></button><figcaption id="faireActions"></figcaption></figure><h3>Chaque planche en détail</h3><div id="fairePlan" class="plans-prevus"></div></div>
+      <div class="actions fin collant"><button type="button" class="btn" id="faireRetour">Modifier</button><button type="button" class="btn" id="faireAutre">Autre idée</button><button type="button" class="btn plein" id="faireOk"></button></div>
+    </form>
+  </dialog>
+
+  <dialog id="suiteDlg" class="grand">
+    <form method="dialog" class="dlg">
+      <div class="tete-dlg"><h2 id="suiteTitre"></h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
+      <p id="suiteIntro"></p>
+      <div id="suiteAnBloc"><h3>Mon plan actuel est celui de :</h3><div class="genres" id="suiteAn"></div></div>
+      <div id="suiteAvis"></div>
+      <div id="suitePlan" class="plans-prevus"></div>
+      <button type="button" class="lien" id="suiteEnlever">Oublier ce plan</button>
+      <div class="actions fin collant"><button type="button" class="btn" id="suiteFaire"></button><button type="button" class="btn plein" id="suiteGarder"></button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dossierDlg" class="grand">
+    <form method="dialog" class="dlg">
+      <div class="tete-dlg"><h2>Mon dossier à imprimer</h2><button class="rond" value="ok" aria-label="Fermer">✕</button></div>
+      <div class="genres" id="dossierAn"></div>
+      <p class="note" id="dossierNb"></p>
+      <div id="dossierPages"></div>
+      <div class="actions fin collant"><button type="button" class="btn plein" id="dossierOk">Enregistrer le PDF</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm">
+    <form method="dialog" class="dlg">
+      <p id="confirmTxt"></p>
+      <div class="actions fin">
+        <button class="btn" value="non">Annuler</button>
+        <button class="btn plein" value="oui">Confirmer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="bulle" id="bulle" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="data.js?v=80"></script>
+  <script src="varietes.js?v=80"></script>
+  <script src="credits.js?v=80"></script>
+  <script src="forme.js?v=80"></script>
+  <script src="ciel.js?v=80"></script>
+  <script src="jardin.js?v=80"></script>
+  <script src="parler.js?v=80"></script>
+  <script src="voix.js?v=80"></script>
+  <script src="sol.js?v=80"></script>
+  <script src="journal.js?v=80"></script>
+  <script src="protege.js?v=80"></script>
+  <script src="poules.js?v=80"></script>
+  <script src="eau.js?v=80"></script>
+  <script src="potagers.js?v=80"></script>
+  <script src="quantites.js?v=80"></script>
+  <script src="ranger.js?v=80"></script>
+  <script src="suite.js?v=80"></script>
+  <script src="dossier.js?v=80"></script>
+  <script src="meteo.js?v=80"></script>
+  <script src="complete.js?v=80"></script>
+  <script src="app.js?v=80"></script>
+</body>
+</html>
