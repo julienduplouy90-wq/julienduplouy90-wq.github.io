@@ -104,6 +104,7 @@
 - Version 77, correction sur iPhone : après la fermeture du clavier, le plan restait écrasé et la fiche d'une planche passait sous les boutons. Le plan reprend toute la hauteur (`ajuster`), et quand la place manque seuls le zoom, le micro et « Annuler » restent au-dessus de la fiche (`.serree`).
 - Version 78 : le prix de la version complète n'est plus affiché pour le moment (bouton, fenêtre, tableau de bord). Le bouton « Bientôt » et la liste d'attente restent.
 - Version 79 : le bouton « Version complète » est masqué pour le moment, à la demande de l'utilisateur. Pour le remettre : enlever `hidden` sur `#btnComplete` dans `index.html`, et redire dans les Réglages que les clics sont comptés.
+- Version 79 : l'outil de mesure (le mètre) est masqué, à la demande de l'utilisateur. Pour le remettre : enlever `hidden` sur `#planMetre` dans `index.html`. Les dimensions et distances affichées quand on touche un élément restent.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
