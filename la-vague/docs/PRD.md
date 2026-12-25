@@ -96,7 +96,9 @@ Le parcours n'est **jamais** proposé avant ou pendant une vague.
 | La Vague | l'accueil | non, jamais | le défi partagé, les vidéos « défi » |
 | Le parcours | une page à part, trouvable sur les moteurs de recherche après le lancement | oui, clairement | les vidéos sur le sujet, une recherche, la réponse « porno » |
 
-Partager le défi ne mène jamais à la page du parcours. En bas de l'accueil, un lien neutre « Mon carnet » sert à entrer son code, puis à rouvrir son carnet. **[à trancher : sur quelle chaîne parler du sujet, et à visage découvert ou non]**
+Partager le défi ne mène jamais à la page du parcours. En bas de l'accueil, un lien neutre « Mon carnet » sert à entrer son code, puis à rouvrir son carnet. 
+
+**Vidéos [décidé] :** sur la chaîne « Le cerveau expliqué », des vidéos sur l'envie et le cerveau qui mènent au défi, et quelques-unes consacrées au porno qui mènent à la page du parcours. Les vidéos « défi » ne parlent pas du porno.
 
 ## 5. Fonction 2 : le carnet et son parcours (19 €, une fois)
 
@@ -122,7 +124,9 @@ Les exercices s'inspirent des thérapies comportementales et cognitives et de l'
 
 **Rédaction [proposé] :** Claude rédige les 30 séances, le porteur du projet les corrige semaine par semaine.
 
-**Condition de vente [proposé] :** elles sont relues par un professionnel (psychologue ou addictologue) avant le premier paiement réel. Les essais gratuits de la phase 2 peuvent se faire avant, en prévenant les testeurs que le texte n'est pas encore relu. **[à trancher : qui relit, et à quel coût]**
+**Condition de vente [proposé] :** elles sont relues par un professionnel (psychologue ou addictologue) avant le premier paiement réel. Les essais gratuits de la phase 2 peuvent se faire avant, en prévenant les testeurs que le texte n'est pas encore relu. 
+
+**Trouver le relecteur [proposé] :** personne n'est connu aujourd'hui. La recherche commence quand La Vague a atteint ses repères (section 9), par des messages personnalisés à des psychologues et des addictologues, avec la semaine 1 comme exemple. Le coût est demandé par devis et validé avant tout engagement. Sans relecteur, le parcours ne se vend pas ; La Vague, elle, reste en ligne.
 
 ## 6. Achat et accès
 
@@ -181,7 +185,7 @@ Chaque numéro et chaque horaire est vérifié sur le site officiel avant la mis
 
 **Repères après les 300 premières vagues** (à ajuster, ce ne sont pas des normes) : au moins 4 vagues lancées sur 10 tenues jusqu'au bout, et au moins 1 vague tenue sur 10 suivie d'un partage. En dessous, on corrige La Vague avant de commencer la phase 2, deux fois au plus. Ensuite, le porteur du projet décide : continuer, changer ou arrêter.
 
-**Nom et domaine avant la phase 1 :** le carnet, l'app installée et les liens partagés sont attachés à l'adresse. En changer après coup ferait perdre des carnets et casserait des partages. **[à trancher : achat du domaine, une dizaine d'euros par an]**
+**Nom et domaine avant la phase 1 :** le carnet, l'app installée et les liens partagés sont attachés à l'adresse. En changer après coup ferait perdre des carnets et casserait des partages. L'achat d'un domaine est accepté sur le principe **[décidé]** ; le nom exact et son prix sont validés avant l'achat.
 
 ## 10. Comment c'est fait [proposé]
 
