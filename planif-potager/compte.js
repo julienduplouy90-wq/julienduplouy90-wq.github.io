@@ -26,9 +26,10 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
   }
   // Contenu comparable : l'app renumérote ses éléments (« id ») à chaque ouverture, sans que rien ne change pour la personne.
   // L'ordre des champs peut aussi changer d'une ouverture à l'autre : on les range par ordre alphabétique.
-  const contenu = (x) => JSON.stringify(x, (k, v) => (k === "id" ? undefined : v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((c) => [c, v[c]])) : v));
+  // La façon de regarder le plan (dessin, photo, les deux) n'est pas une modification : sinon, toucher ce bouton sur deux appareils créerait une copie.
+  const VUE = ["vu", "seule", "glisse"], contenu = (x, avecVue) => JSON.stringify(x, (k, v) => (k === "id" ? undefined : k === "calque" && v && !avecVue ? Object.fromEntries(Object.keys(v).filter((c) => !VUE.includes(c)).sort().map((c) => [c, v[c]])) : v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((c) => [c, v[c]])) : v));
   // Empreinte courte du contenu, pour savoir si quelque chose a changé depuis la dernière synchronisation.
-  function signature(p) { const t = contenu(p.tous); let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + "." + t.length; }
+  function signature(p, avecVue) { const t = contenu(p.tous, avecVue); let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + "." + t.length; }
   const vide = (p) => !p || !p.tous || !p.tous.length;
   // Pose un paquet sur l'appareil, puis recharge l'app (elle relit tout au démarrage).
   // « pose » : ce que la synchronisation retient, seulement une fois le paquet vraiment écrit ici.
@@ -301,6 +302,7 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
   addEventListener("load", () => {
     try { const m = sessionStorage.getItem(FLASH); if (m) { sessionStorage.removeItem(FLASH); setTimeout(() => info(m), 600); } } catch { /* rien */ }
     if (ailleurs) proposerDepart(); else accueillir();
+    if (st && !st.sansVue) { const p = paquet(); if (st.signature && st.signature === signature(p, true)) st.signature = signature(p); st.sansVue = 1; garder(); } // empreintes d'avant la v113
     if (st?.resigner) { st.signature = signature(paquet()); delete st.resigner; garder(); }
     if (st) setTimeout(synchro, 1500);
   }, { once: true });
