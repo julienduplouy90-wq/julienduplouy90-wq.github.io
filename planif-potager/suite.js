@@ -478,5 +478,7 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
     ouvrirFaire(neuf) { compo = null; F.debutVoulu = undefined; F.voulu = !!neuf; F.point = null; { const k = JSON.stringify(etat().terrain); if (F.pour !== k) { F.pour = k; F.libres = []; } } dessinerCarte.essais = 0; if (neuf) F.ou = "neuf"; { const S = etat(); if (S.terrain && !S.exemple && (S.terrain.pts || S.calque)) F.lieu = "mien"; } // un terrain dessiné ou photographié : c'est là qu'on jardine
        dessinerFaire(); ouvrirDlg("#faireDlg"); },
     pret: garde,
+    // Composer et poser un potager sans passer par l'écran (page de simulation).
+    async proposer({ gouts, terrain, ...o }) { Object.assign(F, { ou: "neuf", lieu: "mien", debutVoulu: "", dans: "actuel", voulu: false, point: null, plein: true, grimpe: false, tech: "classique", longueur: false }, o, { gouts: new Set(gouts), formes: new Set(o.formes || ["sol"]) }); F.amen.mien = new Set(o.amen || []); regler("surf", F.surf); compo = null; F.debut = ""; await composer(); const L = compo; arreter(); compo = null; if (!L) return null; const S = etat(); poserEtat({ ...S, objets: [...(S.objets || []), ...L.plus], planches: L.liste }); return { zone: L.zone }; },
   };
 }

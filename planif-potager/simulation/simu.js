@@ -1,0 +1,251 @@
+"use strict";
+/* Page de simulation, pour filmer des vidéos courtes : une adresse au hasard, la vraie appli y crée un potager, et l'année défile en 3D.
+   Page à part (simulation/preparer.mjs la fabrique), jamais dans l'appli en ligne. Aucun compte, rien n'est lu ni gardé sur l'appareil, rien n'est envoyé.
+   L'adresse exacte n'est jamais montrée : seulement la commune. Les kilos et les euros sont ceux que calcule l'appli.
+   Sources : photos, parcelles et bâtiments IGN ; communes geo.api.gouv.fr ; météo moyenne Météo-France (climat.js). */
+(() => {
+  const memoire = () => { const m = new Map(); return { getItem: (k) => (m.has(String(k)) ? m.get(String(k)) : null), setItem: (k, v) => { m.set(String(k), String(v)); }, removeItem: (k) => { m.delete(String(k)); }, clear: () => m.clear(), key: (i) => [...m.keys()][i] ?? null, get length() { return m.size; } }; };
+  for (const k of ["localStorage", "sessionStorage"]) Object.defineProperty(window, k, { value: memoire(), configurable: true });
+  const vraiFetch = window.fetch.bind(window); window.fetch = (u, o) => (o && o.method && o.method !== "GET" ? Promise.reject(new Error("simulation : rien n'est envoyé")) : vraiFetch(u, o));
+  localStorage.setItem("planif-potager-email", "1");
+  // Les fenêtres de l'appli (accueil…) ne s'ouvrent pas : même cachées, elles bloqueraient les boutons du film. Seule la 3D s'ouvre, derrière.
+  HTMLDialogElement.prototype.showModal = function () { if (this.id === "vue3dDlg") this.show(); };
+  let A = null, V3 = null, v3Pret = null; window.SIMU = { appli: (a) => { A = a; } }; window.DEMO3D = { film: (api) => { V3 = api; v3Pret && v3Pret(); } };
+
+  const W = 1080, H = 1920, $ = (q) => document.querySelector(q), dodo = (ms) => new Promise((r) => setTimeout(r, ms));
+  const MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(" "), REGIONS = { "Toute la France": null, "Auvergne-Rhône-Alpes": "01 03 07 26 38 42 43 63 69 73 74", "Bourgogne-Franche-Comté": "21 25 39 58 70 71 89 90", "Bretagne": "22 29 35 56", "Centre-Val de Loire": "18 28 36 37 41 45", "Grand Est": "08 10 51 52 54 55 57 67 68 88", "Hauts-de-France": "02 59 60 62 80", "Île-de-France": "77 78 91 95", "Normandie": "14 27 50 61 76", "Nouvelle-Aquitaine": "16 17 19 23 24 33 40 47 64 79 86 87", "Occitanie": "09 11 12 30 31 32 34 46 48 65 66 81 82", "Pays de la Loire": "44 49 53 72 85", "Provence-Alpes-Côte d'Azur": "04 06 13 83 84" };
+  const TOUS = Object.values(REGIONS).filter(Boolean).join(" ").split(" "), au = (l) => l[Math.floor(Math.random() * l.length)], entre = (a, b) => a + Math.random() * (b - a), borne = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), doux = (x) => { x = borne(x); return x * x * (3 - 2 * x); }, mil = (n) => Math.round(n).toLocaleString("fr-FR");
+  const LEGUMES = ["tomate", "courgette", "haricot", "carotte", "laitue", "radis", "oignon", "poireau", "betterave", "chou", "pdt", "fraisier", "courge", "concombre", "aubergine", "poivron", "pois", "epinard", "blette", "ail", "mais", "basilic", "melon", "navet", "brocoli", "feve"];
+
+  /* ---------- La page ---------- */
+  function page() {
+    const d = document.createElement("div"); d.id = "simu";
+    d.innerHTML = `<canvas id="film" width="${W}" height="${H}"></canvas><div id="simuMenu"><h1>Un potager, n'importe où en France</h1><p>Une adresse est tirée au hasard. Le potager s'y crée tout seul, puis l'année défile en 3D, avec les kilos et les euros.</p>
+      <label>Où ? <select id="sRegion">${Object.keys(REGIONS).map((r) => `<option>${r}</option>`).join("")}</select></label>
+      <label>Ou une adresse <input id="sAdresse" placeholder="facultatif" autocomplete="off"></label>
+      <label>Personnes <select id="sN"><option value="">Au hasard</option>${[1, 2, 3, 4, 5, 6].map((n) => `<option>${n}</option>`).join("")}</select></label>
+      <label>Potager <select id="sSurf"><option value="">Au hasard</option>${[10, 20, 30, 50, 80].map((n) => `<option value="${n}">${n} m²</option>`).join("")}</select></label>
+      <label>Serre <select id="sSerre"><option value="">Au hasard</option><option value="1">Oui</option><option value="0">Non</option></select></label>
+      <label>Poules <select id="sPoules"><option value="">Au hasard</option><option value="1">Oui</option><option value="0">Non</option></select></label>
+      <label>Durée de la vidéo <select id="sDuree"><option value="0.62">Courte, 35 s</option><option value="1" selected>Normale, 55 s</option><option value="1.5">Longue, 80 s</option></select></label>
+      <button type="button" id="simuGo">🎲 Tirer une adresse</button><p id="simuEtat" role="status"></p><div id="simuBarre"><i></i></div>
+      <p id="simuNote">Seule la commune s'affiche, jamais l'adresse. Récoltes et prix : estimations de l'appli. Photos aériennes et cadastre : IGN. Météo : moyennes 1991-2020, Météo-France.</p></div>
+      <div id="simuFin"><button type="button" id="sAutre">🎲 Une autre</button><button type="button" id="sRevoir" class="s-2">Revoir</button><button type="button" id="sVideo" class="s-2">Garder la vidéo</button><button type="button" id="sMenu" class="s-2">Réglages</button></div>`;
+    document.body.append(d);
+    $("#simuGo").onclick = tout; $("#sAutre").onclick = () => { $("#sAdresse").value = ""; vers(""); tout(); }; $("#sRevoir").onclick = () => jouer(false); $("#sVideo").onclick = () => jouer(true); $("#sMenu").onclick = () => vers("");
+    document.fonts.load('800 60px "Outfit"').catch(() => {});
+  }
+  const vers = (c) => { stop = true; $("#simu").className = c; }, dire = (t, p) => { $("#simuEtat").textContent = t; if (p != null) $("#simuBarre i").style.width = p * 100 + "%"; };
+  let J = null, occupe = false, stop = true; // J : tout ce qu'il faut pour le film
+  async function tout() {
+    if (occupe) return; occupe = true; $("#simuGo").disabled = true; let mal = "";
+    try { for (let k = 0; ; k++) { try { J = await preparer(); break; } catch (e) { console.warn(e); if (k > 5 || e.dire) { mal = e.dire || "Ça n'a pas marché cette fois. Vérifiez la connexion, puis réessayez."; break; } dire("Pas assez de place ici, j'en cherche une autre…", 0.05); } } }
+    finally { occupe = false; $("#simuGo").disabled = false; }
+    if (mal) return dire(mal, 0); dire("", 0); jouer(false);
+  }
+
+  /* ---------- Trouver un terrain ---------- */
+  const lire = async (u, n = 3) => { for (let i = 0; ; i++) { try { const r = await fetch(u, { signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error(r.status); return await r.json(); } catch (e) { if (i >= n - 1) throw e; await dodo(700 * (i + 1)); } } };
+  const image = (u) => new Promise((ok, non) => { const i = new Image(), t = setTimeout(() => non(new Error("photo")), 25000); i.crossOrigin = "anonymous"; i.onload = () => { clearTimeout(t); ok(i); }; i.onerror = () => { clearTimeout(t); non(new Error("photo")); }; i.src = u; });
+  const photo = (s, o, n, e, l, h) => { const u = `${IGN}wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:4326&FORMAT=image/jpeg&WIDTH=${l}&HEIGHT=${h}&BBOX=${[s, o, n, e].map((v) => v.toFixed(7))}`; return image(u).catch(() => dodo(600).then(() => image(u + "&r=2"))); };
+  const tourne = ([x, y], a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
+  async function autour(lon, lat, r) { // parcelles et bâtiments dans un carré de côté 2r, en mètres autour du point
+    const [kx, ky] = metresParDegre(lat), B = [lon - r / kx, lat - r / ky, lon + r / kx, lat + r / ky].map((v) => v.toFixed(7)), m = ([a, b]) => [(a - lon) * kx, (lat - b) * ky];
+    const f = async (c) => ((await lire(`${IGN}wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=CADASTRALPARCELS.PARCELLAIRE_EXPRESS:${c}&OUTPUTFORMAT=application/json&COUNT=1200&SRSNAME=EPSG:4326&BBOX=${B},EPSG:4326`)).features || []).flatMap((x) => (x.geometry?.type === "Polygon" ? [x.geometry.coordinates] : x.geometry?.coordinates || []).map((q) => ({ leger: /l[ée]g/i.test(x.properties.type || ""), P: q[0].slice(0, -1).map(m) }))).filter((q) => q.P.length > 2);
+    const [p, b] = await Promise.all([f("parcelle"), f("batiment")]); return { p, b, kx, ky };
+  }
+  const milieu = (P) => { const C = cadreForme(P), q = milieuForme(P.map(([x, y]) => [x - C.x, y - C.y]), C.l, C.w); return [C.x + q[0], C.y + q[1]]; };
+  function terrain(G, choix, D) { // la parcelle qui ferait un bon jardin : une maison, et de la place à côté
+    const L = []; for (const { P: P0 } of G.p) {
+      const S = aireForme(P0); if (S < (choix ? 120 : 480) || S > (choix ? 9000 : 2300)) continue; const P = contourSimple(P0, 14); if (!P) continue; const B = G.b.filter((b) => { const c = milieu(b.P); return aireForme(b.P) > 5 && dansForme(P, c[0], c[1], 0); }), bati = B.reduce((a, b) => a + aireForme(b.P), 0), M = B.filter((b) => !b.leger && aireForme(b.P) > 55 && aireForme(b.P) < 260);
+      const rot = angleDroit(P), K = cadreForme(P.map((q) => tourne(q, (rot * Math.PI) / 180))); if (choix ? K.l > 190 || K.w > 190 : M.length !== 1 || bati > S * 0.38 || S / (K.l * K.w) < 0.72 || Math.max(K.l, K.w) > 62 || Math.min(K.l, K.w) < 15) continue;
+      if (!choix) { // il faut une vraie place d'un seul côté de la maison, en pelouse sur la photo, et pas de piscine
+        const H0 = cadreForme(M[0].P.map((q) => tourne(q, (rot * Math.PI) / 180))); if (Math.max(H0.x - K.x, H0.y - K.y, K.x + K.l - H0.x - H0.l, K.y + K.w - H0.y - H0.w) < 11) continue;
+        let n = 0, vert = 0, bleu = 0; const C = cadreForme(P); for (let y = C.y; y < C.y + C.w; y += 0.9) for (let x = C.x; x < C.x + C.l; x += 0.9) { if (!dansForme(P, x, y, 0) || B.some((b) => dansForme(b.P, x, y, 0))) continue; const i = 4 * (Math.floor((y + D.r) * D.k) * D.n + Math.floor((x + D.r) * D.k)), [a, v, b] = [D.d[i], D.d[i + 1], D.d[i + 2]]; n++; if (v > b * 1.06 && v > a * 0.97 && v > 58) vert++; if (b > a * 1.12 && v > a * 1.06 && b > 110) bleu++; }
+        if (vert < n * 0.55 || bleu > n * 0.006) continue;
+      }
+      const c = milieu(P); L.push({ P, B, S, bati, rot, loin: dansForme(P, 0, 0, 0) ? 0 : Math.hypot(...c) });
+    }
+    return !L.length ? null : choix ? L.sort((a, b) => a.loin - b.loin)[0] : au(L);
+  }
+  async function pelouse(lon, lat, kx, ky, r) { const n = 440, im = await photo(lat - r / ky, lon - r / kx, lat + r / ky, lon + r / kx, n, n), c = document.createElement("canvas"); c.width = c.height = n; const q = c.getContext("2d", { willReadFrequently: true }); q.drawImage(im, 0, 0, n, n); return { d: q.getImageData(0, 0, n, n).data, n, r, k: n / (2 * r) }; }
+  async function tirer() {
+    const adr = $("#sAdresse").value.trim(), noms = [];
+    if (adr) {
+      const f = (await lire(`${IGN}geocodage/search?limit=1&q=${encodeURIComponent(adr.slice(0, 180))}`)).features?.[0]; if (!f) throw Object.assign(new Error("adresse"), { dire: "Adresse introuvable. Essayez la rue et la ville." });
+      const [lon, lat] = f.geometry.coordinates, G = await autour(lon, lat, 90), t = terrain(G, true); if (!t) throw Object.assign(new Error("terrain"), { dire: "Pas de terrain trouvé à cette adresse. Essayez-en une autre." });
+      return { ...t, lon, lat, kx: G.kx, ky: G.ky, ville: f.properties.city || f.properties.label, dep: (f.properties.citycode || f.properties.postcode || "").slice(0, 2), noms };
+    }
+    const R = REGIONS[$("#sRegion").value], D = R ? R.split(" ") : TOUS;
+    for (let essai = 0; essai < 14; essai++) {
+      const dep = au(D), C = (await lire(`https://geo.api.gouv.fr/departements/${dep}/communes?fields=nom,mairie,centre,population`)).filter((c) => c.population > 900 && c.population < 45000 && (c.mairie || c.centre)); if (!C.length) continue; for (let i = 0; i < 9; i++) noms.push(`${au(C).nom} (${dep})`);
+      const c = au(C), [lo, la] = (c.mairie || c.centre).coordinates, [kx, ky] = metresParDegre(la); dire(`${c.nom}, je regarde les jardins…`, 0.12);
+      const P = Array.from({ length: 4 }, () => { const a = entre(0, 6.283), d = entre(220, 800); return [lo + (Math.cos(a) * d) / kx, la + (Math.sin(a) * d) / ky]; });
+      const T = (await Promise.all(P.map(async ([x, y]) => { const [G, D] = await Promise.all([autour(x, y, 110), pelouse(x, y, kx, ky, 110)]), t = terrain(G, false, D); return t && { ...t, lon: x, lat: y, kx: G.kx, ky: G.ky, ville: c.nom, dep }; }))).filter(Boolean); if (T.length) return { ...au(T), noms };
+    }
+    throw new Error("terrain");
+  }
+
+  /* ---------- Tout préparer ---------- */
+  async function preparer() {
+    dire("Je tire une adresse…", 0.05); const t = window.SIMU.tirage || (await tirer()), a = (t.rot * Math.PI) / 180, zone = A.zoneDe(t.dep); if (!zone) throw Object.assign(new Error("climat"), { dire: "Adresse hors de France métropolitaine. Essayez-en une autre." });
+    // Le plan : le terrain tourné bien droit, en cm, coin en haut à gauche en (0, 0).
+    const F = cadreForme(t.P), mx = F.x + F.l / 2, my = F.y + F.w / 2, droit = t.P.map(([x, y]) => tourne([x - mx, y - my], a)), K = cadreForme(droit), plan = ([x, y]) => { const [u, v] = tourne([x - mx, y - my], a); return [(u - K.x) * 100, (v - K.y) * 100]; }, pts = t.P.map((q) => plan(q).map(Math.round));
+    const lon0 = t.lon + mx / t.kx, lat0 = t.lat - my / t.ky, cx = K.x + K.l / 2, cy = K.y + K.w / 2; // milieu de la parcelle, et du plan droit
+    const bats = t.B.map((b) => { const P = b.P, r = angleDroit(contourSimple(P, 14, 0.2) || P), br = (r * Math.PI) / 180, C = cadreForme(P.map((q) => tourne(q, br))), m = plan(tourne([C.x + C.l / 2, C.y + C.w / 2], -br)); let l = C.l, w = C.w, rot = t.rot - r; if (w > l) { [l, w] = [w, l]; rot += 90; } return { P: P.map(plan), S: aireForme(P), leger: b.leger, l: Math.round(l * 100), w: Math.round(w * 100), x: Math.round(m[0]), y: Math.round(m[1]), rot: ((Math.round(rot) % 360) + 360) % 360 }; }).sort((p, q) => p.leger - q.leger || q.S - p.S).slice(0, 6);
+    bats.forEach((b, i) => { b.maison = !i && !b.leger && b.S > 25; if (b.maison && b.y < K.w * 50) b.rot = b.rot; });
+    // Les envies : ce qui est choisi, le reste au hasard.
+    const val = (q) => $(q).value, n = +val("#sN") || au([2, 3, 4, 4, 5]), libre = t.S - t.bati, surf = +val("#sSurf") || Math.round(borne(n * entre(6, 11), 12, borne(libre * 0.09, 12, 60))), oui = (q, p) => (val(q) ? val(q) === "1" : Math.random() < p), serre = oui("#sSerre", 0.65), poules = oui("#sPoules", 0.5), arbres = Math.random() < 0.7;
+    const gouts = ["tomate", "courgette", "carotte", "laitue", "haricot"]; const reste = LEGUMES.filter((x) => !gouts.includes(x)).sort(() => Math.random() - 0.5); while (gouts.length < Math.round(borne(surf / 3.2, 8, 13))) gouts.push(reste.pop());
+    dire(`${t.ville} : je crée le potager…`, 0.25);
+    const an = new Date().getFullYear() + 1, S0 = { pid: Date.now(), an, climat: zone.id, grille: 25, terrain: { l: Math.round(K.l * 100), w: Math.round(K.w * 100), pts }, nord: (t.rot + 360) % 360, recoltes: [], notes: [], faits: {}, planches: [], objets: bats.map((b, i) => ({ id: "b" + i, type: b.maison ? "maison" : "cabanon", x: b.x, y: b.y, l: b.l, w: b.w, rot: b.rot, aspect: b.maison ? "tuile" : "brun" })) };
+    A.poser(S0); const amen = ["eau", "compost", ...(serre ? ["serre"] : []), ...(poules ? ["poules"] : []), ...(arbres ? ["arbres"] : [])], fait = await A.suite.proposer({ gouts, n, surf, amen, formes: au([["sol"], ["sol"], ["sol", "bac"], ["bac", "carre"]]) }); if (!fait || !A.etat().planches.length) throw new Error("place");
+    { const Q = A.etat().planches, m = bats.find((b) => b.maison), z = etendue(Q.map(boite)); if (!val("#sAdresse").trim() && !window.SIMU.tirage && (Q.filter((p) => !p.serre).length < 4 || (m && m.x > z.x - 100 && m.x < z.x + z.l + 100 && m.y > z.y - 100 && m.y < z.y + z.w + 100))) throw new Error("place"); } // le potager d'un seul tenant, pas de part et d'autre de la maison
+    // Chaque planche enchaîne : la meilleure suite que l'appli propose, en variant d'une planche à l'autre.
+    const S = A.etat(), vus = {}; for (const p of S.planches) for (const { A: x } of A.apres.legumes(p)) { const L = A.apres.idees(p, x).L.filter((e) => !e.non && e.kg > 0.3).slice(0, 5).sort((e, f) => (vus[e.c.id] || 0) - (vus[f.c.id] || 0)); if (!L.length) continue; const e = L[0]; vus[e.c.id] = (vus[e.c.id] || 0) + 1; p.apres = { ...p.apres }; for (const k of e.cases) p.apres[k] = e.c.id; }
+    // Une clôture sur le tour du terrain, pour qu'on le reconnaisse en 3D.
+    pts.forEach((q, i) => { const r = pts[(i + 1) % pts.length], d = Math.hypot(r[0] - q[0], r[1] - q[1]); if (d > 150) S.objets.push({ id: "b9" + i, type: "cloture", x: Math.round((q[0] + r[0]) / 2), y: Math.round((q[1] + r[1]) / 2), l: Math.round(d), w: 8, rot: ((Math.round((Math.atan2(r[1] - q[1], r[0] - q[0]) * 180) / Math.PI) % 360) + 360) % 360 }); });
+    A.poser(S); const X = recolter(S), Z = etendue(S.planches.map(boite)), tousObj = [...S.objets, ...S.planches];
+    const posees = S.objets.filter((o) => !/^b\d/.test(o.id)); // ce que le potager ajoute
+    dire(`${t.ville} : je charge les photos vues du ciel…`, 0.4);
+    // Les photos, de la France entière au jardin : chacune couvre 2,5 fois moins que la précédente.
+    const fin = Math.max(K.l, K.w) * 1.75, larges = []; for (let w = fin; w < 1.5e6; w *= 2.6) larges.push(w); larges.push(1.55e6); const [kx, ky] = metresParDegre(lat0); let faites = 0;
+    const cxy = tourne([cx, cy], -a), pyr = await Promise.all(larges.map(async (w, i) => { const h = i ? w * 1.5 : w, l = [2000, 1400, 1000][i] || 860, F0 = w > 1e6 ? [2.6, 46.6] : [lon0 + cxy[0] / kx, lat0 - cxy[1] / ky], hh = Math.min(h, 2.4e6), im = await photo(F0[1] - hh / 2 / ky, F0[0] - w / 2 / kx, F0[1] + hh / 2 / ky, F0[0] + w / 2 / kx, l, Math.round((l * hh) / w)); dire(`${t.ville} : je charge les photos vues du ciel…`, 0.4 + (++faites / larges.length) * 0.25); return { im: fondre(im, i < larges.length - 1), x: (F0[0] - lon0) * kx, y: (lat0 - F0[1]) * ky, w, h: hh }; }));
+    const ids = [...new Set(X.pousses.map((q) => q.c.idb))], vig = {}; await Promise.all(ids.map((id) => image(`img/${id}.webp`).then((i) => { vig[id] = i; }).catch(() => {})));
+    dire(`${t.ville} : je construis le jardin en 3D…`, 0.7); await dodo(60); await A.jardin.photosPretes(ids);
+    const zi = etendue([...tousObj.map(boite), [0, 0, K.l * 100, K.w * 100]]), dessin = A.jardin.image(2000, Math.round((2000 * zi.w) / zi.l), null, { zone: { x: zi.x, y: zi.y, l: zi.l, w: zi.w } });
+    if ($("#vue3dDlg").open) { $("#vue3dDlg").close(); await dodo(50); } V3 = null; const pret = new Promise((r) => { v3Pret = r; }); $("#plan3d").click(); await Promise.race([pret, dodo(60000).then(() => { throw new Error("3d"); })]); dire("C'est prêt !", 1);
+    const C = CLIMAT[t.dep], j = { t, a, K, pts, bats, S, X, Z, posees, pyr, vig, dessin, zi, C, n, surf: X.surf, serre: posees.some((o) => o.type === "serre"), poules: posees.some((o) => o.type === "poulailler"), arbres: posees.some((o) => o.type === "arbre"), ids, duree: +val("#sDuree"), temps: meteo(C), noms: [...t.noms, "Bordeaux (33)", "Annecy (74)", "Lille (59)", "Nîmes (30)", "Quimper (29)", "Dijon (21)", "Albi (81)", "Chartres (28)"].sort(() => Math.random() - 0.5).slice(0, 14), lieu: `${t.ville} (${t.dep})`, cxy, choisie: !!val("#sAdresse").trim() };
+    window.SIMU.jeu = j; return j;
+  }
+  function fondre(im, bord) { // bords adoucis : une photo se fond dans la suivante sans que son cadre se voie
+    const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; const g = c.getContext("2d"); g.drawImage(im, 0, 0); if (!bord) return c; g.globalCompositeOperation = "destination-in";
+    for (const [x, y] of [[c.width, 0], [0, c.height]]) { const d = g.createLinearGradient(0, 0, x, y); d.addColorStop(0, "#0000"); d.addColorStop(0.14, "#000"); d.addColorStop(0.86, "#000"); d.addColorStop(1, "#0000"); g.fillStyle = d; g.fillRect(0, 0, c.width, c.height); } return c;
+  }
+  const boite = (o) => { const l = o.cols ? o.cols * 25 : o.l, w = o.cols ? o.rows * 25 : o.w, a = ((o.rot || 0) * Math.PI) / 180, L = Math.abs(l * Math.cos(a)) + Math.abs(w * Math.sin(a)), M = Math.abs(l * Math.sin(a)) + Math.abs(w * Math.cos(a)); return [o.x - L / 2, o.y - M / 2, o.x + L / 2, o.y + M / 2]; };
+  const etendue = (L) => { const x = Math.min(...L.map((b) => b[0])), y = Math.min(...L.map((b) => b[1])); return { x, y, l: Math.max(...L.map((b) => b[2])) - x, w: Math.max(...L.map((b) => b[3])) - y }; };
+  // Tout ce qui se plante et se récolte, planche par planche, avec sa date : les chiffres de l'appli (bilan), répartis dans leur mois.
+  function recolter(S) {
+    const pousses = [], cueilles = [], kg = Array(13).fill(0), eur = Array(13).fill(0); let surf = 0;
+    for (const p of S.planches) {
+      const B = A.bilan([p]); surf += B.total; B.mois.forEach((l, m) => l.forEach(({ l: x, kg: k }, i) => { kg[m + 1] += k; eur[m + 1] += k * x.c.prix; if (k > 0.15) cueilles.push({ t: m + 0.25 + ((i * 0.37 + p.x * 0.013) % 0.6), kg: k, eur: k * x.c.prix, c: x.c, p }); }));
+      for (const x of B.lignes) { const P = Array.from({ length: 12 }, (_, m) => A.pousse(x.c, !!p.serre, m)); P.forEach((v, m) => { if (v && !P[(m + 11) % 12]) pousses.push({ t: m, c: x.c, p, suite: x.c.rang === 2 }); }); if (P.every(Boolean)) pousses.push({ t: 0, c: x.c, p }); }
+    }
+    for (let m = 1; m < 13; m++) { kg[m] += kg[m - 1]; eur[m] += eur[m - 1]; } const cum = (T) => (t) => { const i = Math.min(11, Math.floor(t)), f = Math.min(1, t - i); return T[i] + (T[i + 1] - T[i]) * f; };
+    return { pousses: pousses.sort((a, b) => a.t - b.t), cueilles: cueilles.sort((a, b) => a.t - b.t), kg: cum(kg), eur: cum(eur), surf };
+  }
+  // Le temps de chaque demi-mois : autant de pluie et de neige que dans la moyenne du département.
+  function meteo(C) {
+    const T = []; let p = 0.2, q = 0; for (let i = 0; i < 24; i++) { const m = i >> 1, neige = C.n && C.n[m] >= 2 && (q += C.n[m] / 6) >= 1; if (neige) q -= 1; p += C.j[m] / 30; const pluie = !neige && p >= 0.75; if (pluie) p -= 0.75; T.push({ temp: C.t[m] / 10, vent: 3 + (pluie ? 3 : 0), pluie: 1.5, signe: neige ? "snow" : pluie ? "rain" : [10, 11, 0].includes(m) && i % 3 === 0 ? "fog" : C.j[m] > 9 || i % 4 === 1 ? "partlycloudy" : "clearsky" }); } return T;
+  }
+
+  /* ---------- Le film ---------- */
+  let g = null; const POL = '"Outfit", system-ui, sans-serif', police = (n, p = 800) => { g.font = `${p} ${n}px ${POL}`; };
+  const rond = (x, y, l, h, r) => { g.beginPath(); g.roundRect(x, y, l, h, r); };
+  function texte(t, x, y, n, { p = 800, c = "#fff", al = "center", ombre = 0.55, max } = {}) { police(n, p); if (max) { const l = g.measureText(t).width; if (l > max) police((n * max) / l, p); } g.textAlign = al; g.textBaseline = "middle"; if (ombre) { g.save(); g.shadowColor = `rgba(0,0,0,${ombre})`; g.shadowBlur = n * 0.35; g.shadowOffsetY = n * 0.05; g.fillStyle = c; g.fillText(t, x, y); g.restore(); } g.fillStyle = c; g.fillText(t, x, y); }
+  const rebond = (x) => { x = borne(x); return x === 0 ? 0 : 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2); };
+  function pastille(x, y, t, { n = 40, fond = "#fff", c = "#17301b", im, a = 1, k = 1 } = {}) { // une étiquette ronde, avec la photo du légume
+    g.save(); g.globalAlpha *= a; g.translate(x, y); g.scale(k, k); police(n); const h = n * 1.75, d = im ? h * 0.95 : n * 0.6, l = g.measureText(t).width + d + n * 0.75; g.shadowColor = "rgba(0,0,0,.4)"; g.shadowBlur = 18; g.shadowOffsetY = 5; g.fillStyle = fond; rond(-l / 2, -h / 2, l, h, h / 2); g.fill(); g.shadowColor = "transparent";
+    if (im) { const q = h * 0.84; g.drawImage(im, -l / 2 + (h - q) / 2, -q / 2, q, (q * im.naturalHeight) / im.naturalWidth); } g.fillStyle = c; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(t, -l / 2 + d, n * 0.05); g.restore(); return l;
+  }
+  const PLAN = { t: 0 };
+  function decouper(j) { const D = j.duree, S = {}; let t = 0; for (const [k, d] of [["tirage", 3.4], ["zoom", 5.6], ["mesures", 5.2], ["options", 5], ["creation", 6.4], ["bascule", 2.6], ["saisons", 24], ["fin", 4.5]]) { S[k] = [t, t + d * (k === "saisons" ? D : Math.max(0.72, Math.min(1.25, D)))]; t = S[k][1]; } S.total = t; return S; }
+  // Vue du ciel : largeur vue en mètres, centre en mètres dans le plan droit, angle, hauteur du centre à l'écran.
+  function ciel(j, w, x, y, ang, my = H / 2) {
+    const s = W / w; g.save(); g.fillStyle = "#0b2f4a"; g.fillRect(0, 0, W, H); g.translate(W / 2, my); g.rotate(ang); g.scale(s, s); const [u, v] = tourne([x + j.K.x + j.K.l / 2, y + j.K.y + j.K.w / 2], -j.a); g.translate(-u, -v); g.imageSmoothingQuality = "high";
+    for (let i = j.pyr.length - 1; i >= 0; i--) { const p = j.pyr[i], al = i === j.pyr.length - 1 ? 1 : doux((p.w * 3.6 - w) / (p.w * 1.6)); if (al <= 0) continue; if (i < j.pyr.length - 3 && w < p.w / 40) continue; g.globalAlpha = al; g.drawImage(p.im, p.x - p.w / 2, p.y - p.h / 2, p.w, p.h); } g.restore();
+    return (cx, cy) => { const q = tourne([cx / 100 - j.K.l / 2 - x, cy / 100 - j.K.w / 2 - y], ang - j.a); return [W / 2 + q[0] * s, my + q[1] * s]; }; // du plan (cm) à l'écran, quand ang = a
+  }
+  const cadreT = (j) => ({ w: Math.max((j.K.l * W) / 860, (j.K.w * W) / 1000), my: 900 }), voile = (a) => { const d = g.createLinearGradient(0, 0, 0, 520); d.addColorStop(0, `rgba(8,18,8,${a})`); d.addColorStop(1, "rgba(8,18,8,0)"); g.fillStyle = d; g.fillRect(0, 0, W, 520); };
+  const titre = (t, sous, a = 1) => { g.save(); g.globalAlpha = a; texte(t, W / 2, 262, 78, { max: 940 }); if (sous) texte(sous, W / 2, 350, 44, { p: 600, max: 900 }); g.restore(); };
+
+  function tirage(j, u) {
+    ciel(j, 1.18e6 * (1 - 0.06 * u), ...centreZ(j, 1.15e6), 0); g.fillStyle = "rgba(6,16,10,.42)"; g.fillRect(0, 0, W, H); texte(j.choisie ? "Une adresse" : "Une adresse au hasard", W / 2, 640, 84, { max: 960 }); texte("en France", W / 2, 738, 84);
+    const f = borne((u - 0.08) / 0.62), n = j.noms.length, pos = (1 - Math.pow(1 - f, 2.6)) * n; g.save(); rond(80, 860, 920, 190, 44); g.fillStyle = "#fffdf4"; g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 40; g.fill(); g.shadowColor = "transparent"; g.clip();
+    for (let i = 0; i <= n; i++) { const y = 955 + (i - pos) * 150; if (y < 780 || y > 1130) continue; const fin = i === n; texte((fin && f >= 1 ? "📍 " : "") + (fin ? j.lieu : j.noms[i]), W / 2, y, 70, { c: fin ? "#1f6b34" : "#5b6b58", ombre: 0, max: 840 }); } g.restore();
+    if (f >= 1) { const k = borne((u - 0.7) / 0.2); g.strokeStyle = `rgba(255,216,77,${1 - k * 0.3})`; g.lineWidth = 10; const m = (1 - rebond(k)) * 30; rond(80 - m, 860 - m, 920 + 2 * m, 190 + 2 * m, 44 + m); g.stroke(); }
+  }
+  const centreZ = (j, w) => { const p = j.pyr[j.pyr.length - 1], q = tourne([p.x, p.y], j.a), f = borne((w - 4000) / 1.15e6); return [(q[0] - j.K.x - j.K.l / 2) * f, (q[1] - j.K.y - j.K.w / 2) * f]; };
+  function zoom(j, u) {
+    const T = cadreT(j), e = doux(u) * 0.75 + u * 0.25, w = Math.exp(Math.log(1.11e6) + (Math.log(T.w) - Math.log(1.11e6)) * e), an = j.a * doux((u - 0.72) / 0.28); ciel(j, w, ...centreZ(j, w), an, H / 2 + (T.my - H / 2) * doux((u - 0.6) / 0.4));
+    voile(0.55 * doux(u * 4)); g.save(); g.globalAlpha = doux(u * 5); texte("📍 " + j.lieu, W / 2, 262, 72, { max: 940 }); g.restore(); const km = (w * 1.78) / 1000; g.save(); g.globalAlpha = doux((0.93 - u) * 8); texte(km > 10 ? `${mil(km)} km d'altitude` : km > 1 ? `${km.toFixed(1).replace(".", ",")} km d'altitude` : `${mil(km * 1000)} m d'altitude`, W / 2, 352, 42, { p: 600 }); g.restore();
+  }
+  function tracer(P, E, k) { // un contour qui se dessine
+    const Q = [...P, P[0]].map((q) => E(...q)); let L = 0; const d = Q.slice(1).map((q, i) => { const x = Math.hypot(q[0] - Q[i][0], q[1] - Q[i][1]); L += x; return x; }); let r = L * k; g.beginPath(); g.moveTo(...Q[0]); for (let i = 0; i < d.length && r > 0; i++) { const f = Math.min(1, r / d[i]); g.lineTo(Q[i][0] + (Q[i + 1][0] - Q[i][0]) * f, Q[i][1] + (Q[i + 1][1] - Q[i][1]) * f); r -= d[i]; }
+  }
+  const remplir = (P, E, c) => { g.beginPath(); P.forEach((q) => g.lineTo(...E(...q))); g.closePath(); g.fillStyle = c; g.fill(); };
+  function mesures(j, u, fixe) {
+    const T = cadreT(j), E = ciel(j, T.w, 0, 0, j.a, T.my); 
+    g.save(); g.beginPath(); g.rect(0, 0, W, H); j.pts.forEach((q, i) => g[i ? "lineTo" : "moveTo"](...E(...q))); g.closePath(); g.fillStyle = `rgba(6,16,8,${0.5 * doux(u / 0.35)})`; g.fill("evenodd"); g.restore();
+    voile(0.6); if (!fixe) titre("Le terrain", `${mil(j.t.S * doux(u / 0.42))} m²`); g.lineJoin = g.lineCap = "round"; const k = doux(u / 0.4); g.lineWidth = 16; g.strokeStyle = "rgba(0,0,0,.35)"; tracer(j.pts, E, k); g.stroke(); g.lineWidth = 9; g.strokeStyle = "#ffd84d"; tracer(j.pts, E, k); g.stroke();
+    const n = j.pts.length, m = E(j.K.l * 50, j.K.w * 50); j.pts.map((q, i) => [q, j.pts[(i + 1) % n]]).map(([p, q]) => ({ p, q, d: Math.hypot(q[0] - p[0], q[1] - p[1]) / 100 })).sort((a, b) => b.d - a.d).slice(0, 5).filter((c) => c.d > 5).forEach((c, i) => { const s = rebond((u - 0.24 - i * 0.05) / 0.14); if (s <= 0) return; const e = E((c.p[0] + c.q[0]) / 2, (c.p[1] + c.q[1]) / 2), l = Math.hypot(e[0] - m[0], e[1] - m[1]) || 1; pastille(borne(e[0] + ((e[0] - m[0]) / l) * 34, 110, W - 110), e[1] + ((e[1] - m[1]) / l) * 34, `${c.d.toFixed(1).replace(".", ",")} m`, { n: 36, fond: "#17301b", c: "#ffd84d", k: s }); });
+    j.bats.forEach((b, i) => { const s = (u - 0.5 - i * 0.09) / 0.16; if (s <= 0) return; g.save(); g.globalAlpha = doux(s); remplir(b.P, E, b.maison ? "rgba(255,120,80,.55)" : "rgba(120,190,255,.5)"); g.lineWidth = 5; g.strokeStyle = "#fff"; tracer(b.P, E, doux(s)); g.stroke(); g.restore(); if (b.S > 9 && i < 4) pastille(...E(b.x, b.y), `${b.maison ? "Maison" : b.S > 30 ? "Bâtiment" : "Abri"} ${mil(b.S)} m²`, { n: b.maison ? 40 : 32, k: rebond(s) }); });
+    if (!fixe) { const s = (u - 0.76) / 0.15; if (s > 0) pastille(W / 2, 1440, `🌱 ${mil(j.t.S - j.t.bati)} m² libres`, { n: 52, fond: "#ffd84d", k: rebond(s) }); } return E;
+  }
+  function options(j, u) {
+    mesures(j, 1, true); g.fillStyle = `rgba(6,16,8,${0.62 * doux(u * 6)})`; g.fillRect(0, 0, W, H); titre("Mes envies", "", doux(u * 6));
+    const L = [[`👨‍👩‍👧 ${j.n} personne${j.n > 1 ? "s" : ""}`], [`📐 ${mil(j.surf)} m² de potager`], [`☀️ Climat : ${A.zoneDe(j.t.dep).nom.toLowerCase()}`], j.serre && ["🏡 Une serre"], j.poules && ["🐔 Des poules"], j.arbres && ["🍎 Des arbres fruitiers"], ["💧 Eau de pluie et compost"]].filter(Boolean), pas = 0.52 / L.length;
+    L.forEach(([t], i) => { const s = (u - 0.05 - i * pas) / 0.12; if (s <= 0) return; const y = 440 + i * 112, k = rebond(s); g.save(); g.translate(W / 2, y); g.scale(k, k); g.fillStyle = "#fffdf4"; rond(-430, -46, 860, 92, 28); g.fill(); texte(t, -395, 2, 46, { c: "#17301b", al: "left", ombre: 0, p: 700, max: 690 }); const c = borne((s - 0.6) * 2); g.fillStyle = "#2f8f4a"; g.beginPath(); g.arc(376, 0, 28 * rebond(c), 0, 7); g.fill(); if (c > 0.4) { g.strokeStyle = "#fff"; g.lineWidth = 7; g.lineCap = "round"; g.beginPath(); g.moveTo(364, 1); g.lineTo(373, 11); g.lineTo(390, -10); g.stroke(); } g.restore(); });
+    const id = j.ids.slice(0, 14), y0 = 470 + L.length * 112; id.forEach((q, i) => { const s = rebond((u - 0.6 - i * 0.018) / 0.1), im = j.vig[q]; if (s <= 0 || !im) return; const x = 180 + (i % 7) * 120, y = y0 + 40 + Math.floor(i / 7) * 124, r = 104 * s; g.fillStyle = "#fffdf4"; g.beginPath(); g.arc(x, y, r * 0.55, 0, 7); g.fill(); g.drawImage(im, x - r / 2, y - r / 2, r, r); });
+  }
+  const cadreP = (j) => { const Z = etendue([...j.S.planches.map(boite), ...j.posees.filter((o) => o.type !== "arbre").map(boite)]), l = Z.l / 100 + 2, w = Z.w / 100 + 2; return { w: Math.min(cadreT(j).w, Math.max((l * W) / 940, (w * W) / 980)), x: (Z.x + Z.l / 2) / 100 - j.K.l / 2, y: (Z.y + Z.w / 2) / 100 - j.K.w / 2, my: 940 }; };
+  function creation(j, u) {
+    const T = cadreT(j), P = cadreP(j), e = doux((u - 0.02) / 0.3), w = Math.exp(Math.log(T.w) + (Math.log(P.w) - Math.log(T.w)) * e), E = ciel(j, w, P.x * e, P.y * e, j.a, T.my + (P.my - T.my) * e), s = (W / w) / 100, D = j.dessin; // s : pixels par cm
+    g.lineWidth = 7; g.strokeStyle = "rgba(255,216,77,.9)"; tracer(j.pts, E, 1); g.stroke(); const L = [...j.posees.filter((o) => o.type !== "arbre"), ...j.S.planches, ...j.posees.filter((o) => o.type === "arbre")], pas = 0.62 / L.length;
+    L.forEach((o, i) => { const q = (u - 0.2 - i * pas) / 0.1; if (q <= 0) return; const k = rebond(q), l = (o.cols ? o.cols * 25 : o.l) + 6, h = (o.cols ? o.rows * 25 : o.w) + 6, [x, y] = E(o.x, o.y), a = ((o.rot || 0) * Math.PI) / 180, r0 = D.de(o.x, o.y), z = D.de(o.x + 100, o.y)[0] - r0[0], f = (100 * s) / z;
+      g.save(); g.translate(x, y - (1 - borne(q)) * 90); g.scale(k, k); g.save(); g.rotate(a); if (o.type === "arbre" || o.rond) { g.beginPath(); g.ellipse(0, 0, (l * s) / 2, (h * s) / 2, 0, 0, 7); } else rond((-l * s) / 2, (-h * s) / 2, l * s, h * s, 5); g.shadowColor = "rgba(0,0,0,.6)"; g.shadowBlur = 24 * (1.4 - borne(q) * 0.6); g.shadowOffsetY = 8; g.fillStyle = "#5a4630"; g.fill(); g.shadowColor = "transparent"; g.clip(); g.rotate(-a); g.drawImage(D, -r0[0] * f, -r0[1] * f, D.width * f, D.height * f); g.restore(); g.restore(); });
+    voile(0.65); const n = L.filter((o, i) => o.cols && u > 0.2 + i * pas).length; titre("L'appli crée le potager", n ? `${n} planche${n > 1 ? "s" : ""}, ${j.ids.length} légumes` : "");
+  }
+  // La caméra : au-dessus, pile comme la photo ; puis elle descend et tourne autour du potager toute l'année.
+  // Le côté d'où l'on filme : celui où ni arbre ni bâtiment ne passe devant le potager, la maison plutôt au fond.
+  function viser(j) {
+    const Z = j.Z, zx = (Z.x + Z.l / 2) / 100, zz = (Z.y + Z.w / 2) / 100, m = j.bats[0], a = m ? Math.atan2(zx - m.x / 100, zz - m.y / 100) : 0.4, G = [...j.posees.filter((o) => o.type === "arbre").map((o) => [o.x / 100, o.y / 100, o.l / 200 + 0.5, 1]), ...j.bats.map((b) => [b.x / 100, b.y / 100, Math.hypot(b.l, b.w) / 260, 2])]; let mieux = null;
+    for (let k = -11; k <= 12; k++) for (const sens of [-1, 1]) { const A = { a0: a + (k * Math.PI) / 12, sens }; let n = Math.abs(k) * 0.12 + (sens * a > 0 ? 0.1 : 0); for (let t = 0; t <= 12; t += 0.75) { const c = camera(j, t, null, A), d = c.dist * Math.cos(c.el), X = c.x + Math.sin(c.az) * d, Y = c.z + Math.cos(c.az) * d; for (const [x, y, q, w] of G) { const L = d * d || 1, f = borne(((x - X) * (c.x - X) + (y - Y) * (c.z - Y)) / L), e = Math.hypot(x - X - f * (c.x - X), y - Y - f * (c.z - Y)); if (f < 0.93 && e < q + 0.6) n += w * (1 - (f > 0.6 ? 0.5 : 0)); } } if (!mieux || n < mieux.n) mieux = { ...A, n }; }
+    return mieux;
+  }
+  function camera(j, t, u, A = (j.vise ||= viser(j))) {
+    const P = cadreP(j), haut = { dec: 0, az: 0, el: 1.499, dist: (P.w * H) / W / 2 / Math.tan((25 * Math.PI) / 180), x: P.x + j.K.l / 2, z: P.y + j.K.w / 2 + ((P.my - H / 2) / W) * -P.w }, Z = j.Z, R = Math.hypot(Z.l, Z.w) / 200, zx = (Z.x + Z.l / 2) / 100, zz = (Z.y + Z.w / 2) / 100, b = Math.max(8, R * 2.9), q = j.S.planches.reduce((a, p) => (p.serre ? a : Math.hypot(p.x / 100 - zx, p.y / 100 - zz) > Math.hypot(a.x / 100 - zx, a.y / 100 - zz) ? p : a), j.S.planches[0]), pr = [q.x / 100, q.y / 100];
+    const { a0, sens } = A, z0 = a0 + sens * 1.05, tr = z0 > Math.PI ? -2 * Math.PI : z0 < -Math.PI ? 2 * Math.PI : 0, z = (d) => a0 + tr + sens * d;
+    const C = [[0, z(1.05), 0.62, b * 1.05, zx, zz], [2.2, z(0.75), 0.4, b * 0.8, zx, zz], [4, z(0.35), 0.3, b * 0.5, ...pr], [5.6, z(-0.1), 0.34, b * 0.5, ...pr], [7.2, z(-0.45), 0.5, b * 0.8, zx, zz], [9, z(-0.85), 0.32, b * 0.68, zx, zz], [10.6, z(-1.05), 0.42, b * 0.85, zx, zz], [12, z(-1.2), 0.58, b * 1.1, zx, zz]];
+    let i = 0; while (i < C.length - 2 && t > C[i + 1][0]) i++; const f = borne((t - C[i][0]) / (C[i + 1][0] - C[i][0])), her = (k) => { const p0 = C[Math.max(0, i - 1)], p1 = C[i], p2 = C[i + 1], p3 = C[Math.min(C.length - 1, i + 2)], h = p2[0] - p1[0], d1 = i ? ((p2[k] - p0[k]) / (p2[0] - p0[0])) * h : 0, d2 = i < C.length - 2 ? ((p3[k] - p1[k]) / (p3[0] - p1[0])) * h : 0, f2 = f * f, f3 = f2 * f; return p1[k] * (2 * f3 - 3 * f2 + 1) + d1 * (f3 - 2 * f2 + f) + p2[k] * (3 * f2 - 2 * f3) + d2 * (f3 - f2); };
+    const c = { az: her(1), dec: 0.09, el: borne(her(2), 0.26, 1.45), dist: her(3), x: her(4), z: her(5) }; if (u == null) return c; const m = doux(u), o = {}; for (const k in c) o[k] = haut[k] + (c[k] - haut[k]) * m; return o;
+  }
+  let tempsPose = -1, avant = null, fondu = 0; const tampon = document.createElement("canvas"); tampon.width = W; tampon.height = H;
+  function troisD(j, dt, c, t) { const i = Math.min(23, Math.floor(t * 2)); if (i !== tempsPose) { if (tempsPose >= 0 && j.temps[i].signe !== j.temps[tempsPose].signe) { tampon.getContext("2d").drawImage(j.brut, 0, 0, W, H); fondu = 1; } if (tempsPose < 0 || j.temps[i].signe !== j.temps[tempsPose].signe) V3.meteo(j.temps[i]); tempsPose = i; } j.brut = V3.image(dt, c, t); g.imageSmoothingQuality = "high"; g.drawImage(j.brut, 0, 0, W, H); if (fondu > 0) { g.globalAlpha = doux(fondu); g.drawImage(tampon, 0, 0); g.globalAlpha = 1; fondu -= dt * 3; } }
+  function saisons(j, t, dt, u, bascule) {
+    if (bascule) { const m = doux((u - 0.12) / 0.3); if (m < 1) creation(j, 1); g.save(); g.globalAlpha = m; const c = camera(j, 0, borne((u - 0.35) / 0.65)); if (m > 0) troisD(j, dt, c, 0); g.restore(); voile(0.6); if (u > 0.5) titre("Et maintenant, toute l'année", "", doux((u - 0.5) * 6) * doux((1 - u) * 8)); return; }
+    troisD(j, dt, camera(j, t), t); voile(0.72); const m = Math.min(11, Math.floor(t)), f = t - m, w = j.temps[Math.min(23, Math.floor(t * 2))], ic = { snow: "❄️", rain: "🌧️", fog: "🌫️", partlycloudy: "⛅", clearsky: "☀️" }[w.signe], nom = MOIS[m][0].toUpperCase() + MOIS[m].slice(1);
+    // les légumes : ce qu'on plante (étiquette blanche), ce qu'on récolte (étiquette jaune), au-dessus de leur planche
+    const montre = (e, dt0, h) => { const k = (t - e.t) / dt0; if (k < 0 || k > 1) return null; const [x, y, v] = V3.ou(e.p.x / 100, h, e.p.y / 100); return v && x > 0.02 && x < 0.98 && y > 0.22 && y < 0.86 ? [borne(x * W, 190, W - 190), y * H, k] : null; }, pris = [], place = (x, y) => { let z = Math.max(540, y), n = 0; const libre = () => !pris.some(([a, b]) => Math.abs(a - x) < 350 && Math.abs(b - z) < 78); while (!libre() && z > 620 && n++ < 9) z -= 80; while (!libre() && n++ < 20) z += 80; pris.push([x, z]); return z; };
+    for (const e of j.film.pousses) { const q = montre(e, 0.85, 0.5); if (q) pastille(q[0], place(q[0], q[1]), (e.suite ? "puis " + court(e.c).toLowerCase() : court(e.c)), { n: 34, im: j.vig[e.c.idb], k: rebond(q[2] * 5), a: doux((1 - q[2]) * 5) }); }
+    for (const e of j.film.cueilles) { const q = montre(e, 0.75, 0.9); if (q) pastille(q[0], place(q[0], q[1] - q[2] * 60), `+${e.kg >= 9.5 ? mil(e.kg) : e.kg.toFixed(1).replace(".", ",")} kg`, { n: 42, fond: "#ffd84d", im: j.vig[e.c.idb], k: rebond(q[2] * 6), a: doux((1 - q[2]) * 5) }); }
+    texte(nom, 70, 232, 104, { al: "left" }); texte(`${ic} ${Math.round(j.C.t[m] / 10)} °C · ${j.C.j[m]} jours de pluie`, 74, 322, 42, { al: "left", p: 600, max: 620 });
+    texte(`${mil(j.X.kg(t))} kg`, W - 70, 232, 92, { al: "right", c: "#fff" }); texte(`${mil(j.X.eur(t))} €`, W - 70, 330, 76, { al: "right", c: "#ffd84d" });
+    g.fillStyle = "rgba(255,255,255,.3)"; rond(70, 392, W - 140, 14, 7); g.fill(); g.fillStyle = "#ffd84d"; rond(70, 392, Math.max(14, ((W - 140) * t) / 12), 14, 7); g.fill(); for (let i = 0; i < 12; i++) texte(MOIS[i][0].toUpperCase(), 70 + ((i + 0.5) * (W - 140)) / 12, 434, 30, { p: i === m ? 800 : 500, c: i === m ? "#ffd84d" : "#fff" });
+  }
+  const court = (c) => c.nom.split(" (")[0].split(" / ")[0];
+  function final(j, u, dt) {
+    troisD(j, dt, camera(j, 12), 7.2); g.fillStyle = `rgba(6,16,8,${0.6 * doux(u * 5)})`; g.fillRect(0, 0, W, H); const k = rebond(u * 4), a = doux(u * 4); g.save(); g.globalAlpha = a; texte("📍 " + j.lieu, W / 2, 380, 60, { max: 920 }); texte(`${mil(j.surf)} m² de potager`, W / 2, 470, 52, { p: 600 }); g.restore();
+    const f = 1 - Math.pow(1 - borne(u * 2.6), 3); g.save(); g.translate(W / 2, 760); g.scale(k, k); texte(`${mil(j.X.kg(12) * f)} kg`, 0, -70, 190); texte("de légumes dans l'année", 0, 56, 50, { p: 600 }); g.restore(); if (u > 0.16) { g.save(); g.translate(W / 2, 1080); const q = rebond((u - 0.16) * 4); g.scale(q, q); texte(`${mil(j.X.eur(12) * f)} €`, 0, -60, 170, { c: "#ffd84d" }); texte("au prix du marché", 0, 56, 50, { p: 600 }); g.restore(); }
+    if (u > 0.38) { const q = rebond((u - 0.38) * 5); pastille(W / 2, 1340, "misterpotager.com", { n: 64, fond: "#fffdf4", k: q }); } g.save(); g.globalAlpha = a * 0.8; texte("Estimation. Photo aérienne : IGN. Météo moyenne : Météo-France.", W / 2, 1470, 28, { p: 500 }); g.restore();
+  }
+  // Dessine le film à l'instant t (en secondes). dt : temps passé depuis l'image d'avant.
+  function dessiner(j, t, dt) {
+    const S = j.plan, o = (k) => (t - S[k][0]) / (S[k][1] - S[k][0]); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
+    if (t < S.tirage[1]) tirage(j, o("tirage")); else if (t < S.zoom[1]) zoom(j, o("zoom")); else if (t < S.mesures[1]) mesures(j, o("mesures")); else if (t < S.options[1]) options(j, o("options")); else if (t < S.creation[1]) creation(j, o("creation")); else if (t < S.bascule[1]) saisons(j, 0, dt, o("bascule"), true); else if (t < S.saisons[1]) saisons(j, o("saisons") * 12, dt, 0, false); else final(j, borne(o("fin")), dt);
+    if (t < S.bascule[1]) { g.save(); g.globalAlpha = 0.75; texte("Photo aérienne : IGN", W / 2, 1560, 26, { p: 500 }); g.restore(); }
+  }
+  // Pas trop d'étiquettes à la fois : par mois, les plus grosses récoltes et les plantations les plus parlantes.
+  function trier(j) { const par = (L, n, poids) => { const M = {}; for (const e of L) (M[Math.floor(e.t)] ||= []).push(e); return Object.values(M).flatMap((l) => { const vus = new Set(); return l.sort((a, b) => poids(b) - poids(a)).filter((e) => !vus.has(e.c.idb) && vus.add(e.c.idb)).slice(0, n); }).map((e, i) => ({ ...e, t: Math.floor(e.t) + 0.05 + ((i * 0.61803) % 1) * 0.55 })).sort((a, b) => a.t - b.t); }; return { cueilles: par(j.X.cueilles, 4, (e) => e.kg), pousses: par(j.X.pousses, 3, (e) => (e.suite ? 9 : 1)) }; }
+  function installer(j) { g = $("#film").getContext("2d", { alpha: false }); j.plan = decouper(j); j.film ||= trier(j); tempsPose = -1; fondu = 0; V3.nettete(j.nettete ||= Math.min(2, Math.max(1.25, devicePixelRatio || 1))); }
+  async function jouer(garder) {
+    if (!J || occupe) return; const j = J; installer(j); stop = false; $("#simu").className = "joue"; let enr = null; const morceaux = [];
+    if (garder) { const T = ["video/mp4;codecs=avc1.640028", "video/mp4", "video/webm;codecs=vp9", "video/webm"].find((x) => window.MediaRecorder && MediaRecorder.isTypeSupported(x)); if (T) { enr = new MediaRecorder($("#film").captureStream(30), { mimeType: T, videoBitsPerSecond: 14e6 }); enr.ondataavailable = (e) => e.data.size && morceaux.push(e.data); enr.type = T; } }
+    let t = 0, dernier = 0, lent = 0; dessiner(j, 0, 0); if (enr) enr.start(1000);
+    await new Promise((fini) => { const tour = (h) => { if (stop) return fini(); const dt = dernier ? Math.min(enr ? 0.25 : 0.1, (h - dernier) / 1000) : 0; dernier = h; t += dt; if (t > j.plan.bascule[1] && dt > 0.045) { if (++lent > 25 && j.nettete > 0.9) { lent = 0; V3.nettete((j.nettete *= 0.85)); } } dessiner(j, Math.min(t, j.plan.total - 0.001), dt); if (t >= j.plan.total) return fini(); requestAnimationFrame(tour); }; requestAnimationFrame(tour); });
+    if (enr) { const f = new Promise((r) => { enr.onstop = r; }); enr.stop(); await f; } if (stop) return; $("#simu").className = "fini"; if (enr) donner(new Blob(morceaux, { type: enr.type.split(";")[0] }), j); else if (garder) $("#sVideo").textContent = "Filmez l'écran : cet appareil ne sait pas garder la vidéo";
+  }
+  function donner(b, j) { const f = new File([b], `potager-${j.t.ville.normalize("NFD").replace(/[^a-zA-Z]+/g, "-").toLowerCase()}.${/mp4/.test(b.type) ? "mp4" : "webm"}`, { type: b.type }), v = $("#sVideo"); v.textContent = "Enregistrer le fichier"; v.onclick = async () => { if (navigator.canShare?.({ files: [f] }) && matchMedia("(pointer: coarse)").matches) { try { await navigator.share({ files: [f] }); } catch { /* annulé */ } } else { const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); } v.textContent = "Garder la vidéo"; v.onclick = () => jouer(true); }; }
+  window.SIMU.essais = { preparer: async () => (J = await preparer()), installer: () => installer(J), dessiner: (t, dt) => dessiner(J, t, dt), jeu: () => J };
+  document.addEventListener("DOMContentLoaded", page);
+})();

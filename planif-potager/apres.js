@@ -132,5 +132,5 @@ function creerApres({ $, esc, ico, etat, plein, recolle, periode, debutTxt, posA
     return etat().planches.flatMap((p) => legumes(p).filter(({ A, f, suite }) => f && !suite.length && x >= f.libre - 0.75 && x <= f.libre + 1.5 && idees(p, A).L.some((y) => !y.non)).map(({ A, f }) => ({ p, A, quand: x >= f.libre ? "dès que tout est récolté" : `vers ${debutTxt(f.libre)}` })));
   }
   const etiquette = (c) => (c.lien ? `${c.rang === 2 ? "après" : "puis"} ${nomBas(CULTURE[c.lien])}` : "");
-  return { calendrier, reste, casesAn, plantsAn, ranger, changer, ouvrir, resume, bientot, etiquette, suivre, fin, idees, de: (id) => { const c = CULTURE[id]; return c.lien ? CULTURE[part2(racine(id), c.rang, c.lien)] : CULTURE[racine(id)]; } };
+  return { legumes, calendrier, reste, casesAn, plantsAn, ranger, changer, ouvrir, resume, bientot, etiquette, suivre, fin, idees, de: (id) => { const c = CULTURE[id]; return c.lien ? CULTURE[part2(racine(id), c.rang, c.lien)] : CULTURE[racine(id)]; } };
 }

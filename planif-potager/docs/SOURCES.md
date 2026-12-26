@@ -181,3 +181,9 @@ Dossier `matieres/`, tout est CC0 (libre de droits, sans mention obligatoire). P
 - [Poly Haven](https://polyhaven.com/license). Matières : farm_soil, brown_planks_09, clay_roof_tiles_03, roof_slates_03, precast_stone_paving, stone_pavers, concrete_floor_01, gravel_floor, dirt_floor, wood_chips, bark_brown_02. Ciels et horizons : spaichingen_hill (beau), sunflowers (nuages), lythwood_field (gris). Feuilles : nettle_plant, shrub_01, weed_plant_02, dandelion_01, celandine_01, tree_small_02, fern_02, searsia_lucida.
 - [ambientCG](https://docs.ambientcg.com/license/) : Grass005 (herbe).
 - Les feuilles sont de vraies feuilles photographiées, choisies pour leur ressemblance avec chaque légume et recolorées : ce ne sont pas des photos du légume lui-même.
+
+## Page de simulation (`simulation/`)
+
+- Photos aériennes, parcelles et bâtiments : IGN, Géoplateforme (mention « Photo aérienne : IGN » dans le film).
+- Communes : geo.api.gouv.fr.
+- Météo moyenne par département, `simulation/climat.js` : calculée par nous (`simulation/climat.py`) à partir des données climatologiques mensuelles de Météo-France, licence ouverte 2.0, 1991-2020, postes à moins de 500 m. Le 05 reprend le 04, faute de poste. Ce sont des moyennes, pas la météo d'une année.

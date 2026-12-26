@@ -82,6 +82,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
     fermer(); // s'il reste une vue précédente
     // Un canvas neuf à chaque ouverture : celui d'avant a perdu son contexte graphique à la fermeture (sinon la 2e ouverture échoue).
     const neuve = toile.cloneNode(false); toile.replaceWith(neuve); toile = neuve;
+    if (window.DEMO3D && DEMO3D.film) { await Promise.all(["beau", "nuages", "gris"].map((g) => R3.preparer(g, 20000))); construire(etat()); $("#v3Charge").hidden = true; return; } // page de simulation : le film est dessiné image par image
     temps = null; temps = await Promise.race([meteo.maintenant().catch(() => null), new Promise((f) => setTimeout(f, 1500))]) || null; // le temps qu'il fait, s'il arrive vite ; sinon il s'installe ensuite
     if (!dlg.open || neuve !== toile) return;
     await Promise.race([part, new Promise((f) => setTimeout(f, 2500))]); await vuJusqua(2, 1800); if (!dlg.open || neuve !== toile) return; // le film et son bruit démarrent avant que la construction du jardin n'occupe l'appareil
@@ -98,7 +99,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
     jeter.forEach((x) => x.dispose()); jeter = [];
     if (rendu) { rendu.dispose(); rendu.forceContextLoss(); rendu = null; }
     for (const c of [mats, texCache]) for (const k in c) delete c[k];
-    scene = cam = vue = racine = repere = horizon = null; limbes = []; bandes = []; precip = null; lumieres = null; net = null; annee = null; pieds = [null]; carnet = null; herbeM = []; $("#v3Annee").hidden = true; $("#v3Mois").hidden = false; dlg.classList.remove("v3-annee"); cielPose = ""; plante = null; $("#v3Fiche").hidden = true;
+    scene = cam = vue = racine = repere = horizon = null; limbes = []; cieux.clear(); bandes = []; precip = null; lumieres = null; net = null; annee = null; pieds = [null]; carnet = null; herbeM = []; $("#v3Annee").hidden = true; $("#v3Mois").hidden = false; dlg.classList.remove("v3-annee"); cielPose = ""; plante = null; $("#v3Fiche").hidden = true;
   }
 
   /* ---------- Textures dessinées (pas d'image à télécharger) ---------- */
@@ -840,6 +841,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
 
   /* ---------- Le temps qu'il fait ----------
      temps : ce que donne meteo.maintenant() ({ lieu, temp, pluie, vent, dir, signe }), ou null (commune inconnue : une petite brise, grand beau). */
+  const cieux = new Map(); // les ciels déjà préparés
   let horizon = null, temps = null, bandes = [], precip = null, lumieres = null, cielPose = "", eauT = { value: 0 };
   function lire(m) {
     const s = (m && m.signe) || "", neige = /snow|sleet/.test(s), pluie = !neige && /rain/.test(s), brume = /fog/.test(s), v = m && Number.isFinite(m.vent) ? m.vent : 2.5, t = m && Number.isFinite(m.temp) ? m.temp : 15;
@@ -859,11 +861,12 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
     b.textContent = `${i} ${m.lieu} · ${d < 0 ? "−" : ""}${Math.abs(d)} °C${Number.isFinite(m.vent) ? ` · vent ${Math.round(m.vent * 3.6)} km/h` : ""}`;
   }
   function installer() {
-    const leTemps = annee ? { temp: 15, vent: 2.5, signe: "" } : temps, c = lire(leTemps), nord = Number.isFinite(etat().nord) ? etat().nord : 0, vers = (((leTemps && Number.isFinite(leTemps.dir) ? leTemps.dir : 270) + 180 + nord) * Math.PI) / 180; // le vent souffle vers l'opposé d'où il vient
+    const leTemps = annee ? annee.meteo || { temp: 15, vent: 2.5, signe: "" } : temps, c = lire(leTemps), nord = Number.isFinite(etat().nord) ? etat().nord : 0, vers = (((leTemps && Number.isFinite(leTemps.dir) ? leTemps.dir : 270) + 180 + nord) * Math.PI) / 180; // le vent souffle vers l'opposé d'où il vient
     U.uDir.value = [Math.sin(vers), -Math.cos(vers)]; U.uForce.value = Math.min(0.42, 0.012 + 0.027 * c.v); U.uFrisson.value = Math.min(0.5, 0.05 + 0.03 * c.v + 0.12 * c.quantite);
     U.uMou.value = Math.max(0, Math.min(1, (c.t - 28) / 9)); U.uGel.value = c.neige ? 0.85 : c.t <= 0 ? 0.45 : 0;
     const teinte = c.genre + (U.uGel.value > 0.3 ? "*" : ""); if (cielPose !== teinte) {
-      cielPose = teinte; if (horizon) { racine.remove(horizon); horizon = null; } const vrai = R3.ciel(c.genre, U.uGel.value), t = vrai ? vrai.photo : ciel(c.genre), pm = new T.PMREMGenerator(rendu), env = pm.fromEquirectangular(t); scene.background = vrai ? null : t; scene.environment = env.texture; jeter.push(env, pm);
+      cielPose = teinte; if (horizon) { racine.remove(horizon); horizon = null; } if (!cieux.has(teinte)) { const vrai = R3.ciel(c.genre, U.uGel.value), t = vrai ? vrai.photo : ciel(c.genre), pm = new T.PMREMGenerator(rendu), env = pm.fromEquirectangular(t); jeter.push(env, pm); cieux.set(teinte, { vrai, t, env }); }
+      const { vrai, t, env } = cieux.get(teinte); if (!vrai) cieux.delete(teinte); scene.background = vrai ? null : t; scene.environment = env.texture;
       if (vrai) { horizon = vrai.groupe; racine.add(horizon); if (R3.uHor.value) R3.uHor.value.set(...vrai.hor); } else if (R3.image("herbe")) { const g = c.genre, ici = scene; R3.preparer(g, 15000).then(() => { if (scene === ici && cielPose === teinte && R3.image("ciel-" + (g === "brume" ? "gris" : g))) { cielPose = ""; installer(); } }); } // le ciel éclaire la scène et se reflète dans les vitres
     }
     const [sol, haut, amb] = { beau: [3.2, 0.55, 0.75], nuages: [2.5, 0.65, 0.8], gris: [0.75, 1.1, 1], brume: [0.55, 1.2, 1] }[c.genre]; lumieres.soleil.intensity = sol; lumieres.haut.intensity = haut; scene.environmentIntensity = amb;
@@ -1086,6 +1089,12 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
       avant = t; rendu.render(scene, cam);
     };
     boucle = requestAnimationFrame(tour);
+    if (window.DEMO3D && DEMO3D.film) { // le film commande tout : le moment de l'année, le temps qu'il fait, la caméra
+      cancelAnimationFrame(boucle); ouvrirAnnee(); if (annee) annee.joue = true; const v = new T.Vector3();
+      DEMO3D.film({ nettete: (r) => rendu.setPixelRatio(r), meteo(m) { annee.meteo = m; installer(); },
+        image(dt, c, t) { if (t != null) allerA(t); const l = lire(annee.meteo), a = abriter(l); U.uT.value = (U.uT.value + dt) % 3600; for (const b of bandes) b.avancer(dt, a, false); if (c.dec) cam.setViewOffset(540, 960, 0, -960 * c.dec, 540, 960); else cam.clearViewOffset(); vue.viser(c); vue.maj(); rendu.render(scene, cam); return toile; },
+        ou(x, y, z) { v.set(x, y, z).project(cam); return [(v.x + 1) / 2, (1 - v.y) / 2, v.z < 1]; } });
+    }
   }
 
   /* ---------- Se déplacer, zoomer, tourner ----------

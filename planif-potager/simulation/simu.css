@@ -1,0 +1,16 @@
+/* Page de simulation : le film (un seul canevas vertical) et ses commandes. L'appli tourne derrière, cachée. */
+html, body { background: #10180f !important; overflow: hidden; height: 100%; }
+body > :not(#simu):not(#vue3dDlg) { visibility: hidden !important; pointer-events: none !important; }
+#vue3dDlg { position: fixed !important; inset: 0 auto auto 0 !important; width: 540px !important; height: 960px !important; max-width: none !important; max-height: none !important; margin: 0 !important; animation: none !important; z-index: 0; opacity: 0; pointer-events: none !important; }
+#vue3dDlg > *:not(canvas) { visibility: hidden !important; } #vue3dToile { width: 540px !important; height: 960px !important; }
+#simu { position: fixed; inset: 0; z-index: 9999; background: radial-gradient(120% 80% at 50% 0, #2c4a2a, #10180f); display: flex; align-items: center; justify-content: center; font-family: "Outfit", system-ui, sans-serif; color: #fff; }
+#film { height: min(100dvh, calc(100vw * 16 / 9)); aspect-ratio: 9 / 16; display: none; background: #10180f; } #simu.joue #film, #simu.fini #film { display: block; }
+#simuMenu { width: min(94vw, 430px); max-height: 100dvh; overflow: auto; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); box-sizing: border-box; } #simu.joue #simuMenu, #simu.fini #simuMenu { display: none; }
+#simuMenu h1 { font-size: 30px; line-height: 1.08; margin: 0 0 8px; font-weight: 800; } #simuMenu p { margin: 0 0 14px; font-size: 16px; line-height: 1.4; opacity: .85; }
+#simuMenu label, .s-l { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font-size: 16px; border-top: 1px solid #ffffff1f; }
+#simuMenu select, #simuMenu input { font: 600 16px "Outfit", sans-serif; background: #ffffff14; color: #fff; border: 1px solid #ffffff33; border-radius: 12px; min-height: 40px; padding: 0 10px; max-width: 210px; } #simuMenu option { color: #111; }
+#simu button { font: 700 18px "Outfit", sans-serif; border: 0; border-radius: 18px; min-height: 56px; padding: 0 20px; background: #ffd84d; color: #17301b; cursor: pointer; } #simu button.s-2 { background: #ffffff1c; color: #fff; } #simu button:disabled { opacity: .5; } #simu button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#simuGo { width: 100%; margin-top: 14px; min-height: 64px !important; font-size: 21px !important; }
+#simuEtat { min-height: 24px; margin: 12px 0 0 !important; text-align: center; } #simuBarre { height: 6px; border-radius: 3px; background: #ffffff22; overflow: hidden; } #simuBarre i { display: block; height: 100%; width: 0; background: #ffd84d; transition: width .4s; }
+#simuFin { position: absolute; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: none; gap: 8px; width: min(94vw, 460px); flex-wrap: wrap; justify-content: center; } #simu.fini #simuFin { display: flex; } #simuFin button { min-height: 50px; font-size: 16px; padding: 0 16px; box-shadow: 0 4px 18px #0008; } #simuFin .s-2 { background: #17301be6 !important; }
+#simuNote { font-size: 13px !important; opacity: .6 !important; margin: 14px 0 0 !important; }
