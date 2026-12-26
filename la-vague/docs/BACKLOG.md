@@ -12,5 +12,7 @@ Rien de cette liste n'entre dans l'app sans accord.
 | Code secret pour ouvrir le carnet | Claude | 2026-12-25 |
 | Version App Store et Play Store | Claude | 2026-12-25 |
 | Renvoi automatique d'un code perdu | Claude | 2026-12-25 |
+| Tabac : cigarettes non fumées et argent gardé, dans le carnet | Claude | 2026-12-26 |
+| Parcours de six semaines propre au tabac, relu par un tabacologue | Claude | 2026-12-26 |
 
 **Écarté :** publicité, revente de données, abonnement, compteur de jours remis à zéro.
