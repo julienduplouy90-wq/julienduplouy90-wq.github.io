@@ -461,7 +461,7 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
     const faites = L.neuves ? [...(L.vides ? [] : S.planches), ...L.liste] : S.planches.map((p, i) => ({ ...p, cases: L.liste[i].cases, sous: undefined, ...(L.carre ? { x: L.liste[i].x, y: L.liste[i].y, rot: 0 } : {}) })), jard = L.carre ? { ...L.carre, nord: undefined, sens: undefined } : { objets: [...(S.objets || []), ...L.plus] };
     const note = L.conseil ? [{ id: uid(), t: `Pour démarrer. ${L.conseil}`, d: isoJour() }] : [];
     if (L.choix && F.dans === "neuf") { // un potager de plus : le premier n'est pas touché
-      const n = JSON.parse(JSON.stringify({ ...S, ...jard, debut: L.debut || undefined, planches: faites.map(({ suiv, ...p }) => p), recoltes: [], notes: note, faits: {}, journal: [{ d: isoJour(), t: `Potager composé pour ${F.n} personne${F.n > 1 ? "s" : ""}` }] }));
+      const n = JSON.parse(JSON.stringify({ ...S, ...jard, debut: L.debut || undefined, planches: faites.map(({ suiv, ...p }) => p), recoltes: [], depenses: [], notes: note, faits: {}, journal: [{ d: isoJour(), t: `Potager composé pour ${F.n} personne${F.n > 1 ? "s" : ""}` }] }));
       const avant = potagers.nomDe(S); if (!potagers.ajouter(n)) return;
       arreter(); compo = null; F.voulu = false; $("#faireDlg").close(); allerPlan(); return info((L.zone && jardin.versZone(L.zone), `« ${potagers.nomDe(etat())} » est créé ✔ « ${avant} » n'a pas bougé.`));
     }

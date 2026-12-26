@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/mister-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=96">
+  <link rel="stylesheet" href="style.css?v=97">
 </head>
 <body>
   <header class="top">
@@ -136,6 +136,7 @@
         <h3 class="graph-titre" id="graphTitre">Kilos à récolter chaque mois</h3>
         <div class="graph" id="graph"></div>
       </div>
+      <div class="carte" id="depenses"></div>
       <div class="carte">
         <ul class="liste" id="liste"></ul>
         <p class="note" id="recNote">Estimations moyennes d'un potager amateur ; valeur au prix des légumes bio au marché.</p>
@@ -331,6 +332,19 @@
     </form>
   </dialog>
 
+  <dialog id="depDlg">
+    <form class="dlg" novalidate>
+      <h2>Nouvelle dépense</h2>
+      <label>Quoi ?<select id="depType"></select></label>
+      <label>Prix payé, en euros<input type="text" id="depPrix" inputmode="decimal" autocomplete="off" maxlength="12" placeholder="Par exemple 45 ou 12,50"></label>
+      <div class="dep-duree" id="depAnsBloc"><label>Compter sur combien d'années ?<input type="number" id="depAns" inputmode="numeric" min="1" max="50" step="1"></label></div>
+      <p class="note" id="depSoit" aria-live="polite"></p>
+      <label>Acheté le<input type="date" id="depDate" min="2000-01-01"></label>
+      <label>Nom (facultatif)<input type="text" id="depNom" maxlength="40" autocomplete="off" placeholder="Par exemple tomates anciennes"></label>
+      <div class="actions fin collant"><button type="button" class="btn danger" id="depSuppr">Supprimer</button><button type="button" class="btn" id="depFermer">Annuler</button><button class="btn plein" id="depOk">Garder</button></div>
+    </form>
+  </dialog>
+
   <dialog id="solDlg">
     <form class="dlg" novalidate>
       <h2 id="solTitre">Sol</h2>
@@ -523,29 +537,30 @@
   </dialog>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=96"></script>
-  <script src="varietes.js?v=96"></script>
-  <script src="credits.js?v=96"></script>
-  <script src="forme.js?v=96"></script>
-  <script src="ciel.js?v=96"></script>
-  <script src="jardin.js?v=96"></script>
-  <script src="parler.js?v=96"></script>
-  <script src="voix.js?v=96"></script>
-  <script src="sol.js?v=96"></script>
-  <script src="journal.js?v=96"></script>
-  <script src="protege.js?v=96"></script>
-  <script src="poules.js?v=96"></script>
-  <script src="eau.js?v=96"></script>
-  <script src="potagers.js?v=96"></script>
-  <script src="quantites.js?v=96"></script>
-  <script src="ranger.js?v=96"></script>
-  <script src="suite.js?v=96"></script>
-  <script src="dossier.js?v=96"></script>
-  <script src="meteo.js?v=96"></script>
-  <script src="complete.js?v=96"></script>
-  <script src="sondage.js?v=96"></script>
-  <script src="compte.js?v=96"></script>
-  <script src="vue3d.js?v=96"></script>
-  <script src="app.js?v=96"></script>
+  <script src="data.js?v=97"></script>
+  <script src="varietes.js?v=97"></script>
+  <script src="credits.js?v=97"></script>
+  <script src="forme.js?v=97"></script>
+  <script src="ciel.js?v=97"></script>
+  <script src="jardin.js?v=97"></script>
+  <script src="parler.js?v=97"></script>
+  <script src="voix.js?v=97"></script>
+  <script src="sol.js?v=97"></script>
+  <script src="journal.js?v=97"></script>
+  <script src="depenses.js?v=97"></script>
+  <script src="protege.js?v=97"></script>
+  <script src="poules.js?v=97"></script>
+  <script src="eau.js?v=97"></script>
+  <script src="potagers.js?v=97"></script>
+  <script src="quantites.js?v=97"></script>
+  <script src="ranger.js?v=97"></script>
+  <script src="suite.js?v=97"></script>
+  <script src="dossier.js?v=97"></script>
+  <script src="meteo.js?v=97"></script>
+  <script src="complete.js?v=97"></script>
+  <script src="sondage.js?v=97"></script>
+  <script src="compte.js?v=97"></script>
+  <script src="vue3d.js?v=97"></script>
+  <script src="app.js?v=97"></script>
 </body>
 </html>

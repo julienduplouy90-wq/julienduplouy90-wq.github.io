@@ -71,6 +71,7 @@ function nettoyer(s) {
       ...(Array.isArray(p.hist) && p.hist.length ? { hist: p.hist.filter((h) => h && h.an > 2000 && h.an < 2200).slice(0, 5).map((h) => ({ an: Math.round(h.an), cases: cases(h.cases) })) } : {}),
     })),
     recoltes: (Array.isArray(s.recoltes) ? s.recoltes : []).filter((r) => r && Object.hasOwn(CULTURE, r.c) && !CULTURE[r.c].variete && r.g > 0 && jour.test(r.d)).map((r) => ({ id: uid(), c: r.c, g: +r.g, d: r.d, ...(r.n > 0 ? { n: Math.min(999, Math.round(r.n)) } : {}), ...(r.v && nomVariete(r.v) ? { v: nomVariete(r.v) } : {}) })),
+    ...(Array.isArray(s.depenses) && s.depenses.length ? { depenses: nettoyerDepenses(s.depenses, uid) } : {}),
     ...(Array.isArray(s.journal) ? { journal: nettoyerJournal(s.journal) } : {}),
     notes: (Array.isArray(s.notes) ? s.notes : []).filter((n) => n && n.t && jour.test(n.d)).map((n) => ({ id: uid(), t: String(n.t).slice(0, 1000), d: n.d })),
     faits: Object.fromEntries(Object.entries(s.faits || {}).filter(([k, v]) => jour.test(v))),
@@ -110,7 +111,7 @@ function sauver() {
   try { localStorage.setItem(CLE, JSON.stringify(S)); }
   catch { if (!alerteStockage) { alerteStockage = true; setTimeout(() => info("Attention : ce navigateur n'enregistre pas votre potager (navigation privée ?)."), 300); } }
 }
-const planVide = () => ({ pid: S.pid, ...(S.titre ? { titre: S.titre } : {}), climat: S.climat, ...(S.debut && !S.exemple ? { debut: S.debut } : {}), grille: 25, recoltes: S.recoltes || [], notes: S.notes || [], ...(S.journal && !S.exemple ? { journal: S.journal } : {}), faits: {}, terrain: null, objets: [], planches: [{ id: uid(), nom: "Planche 1", cols: 16, rows: 4, cases: {} }] });
+const planVide = () => ({ pid: S.pid, ...(S.titre ? { titre: S.titre } : {}), climat: S.climat, ...(S.debut && !S.exemple ? { debut: S.debut } : {}), grille: 25, recoltes: S.recoltes || [], ...(S.depenses ? { depenses: S.depenses } : {}), notes: S.notes || [], ...(S.journal && !S.exemple ? { journal: S.journal } : {}), faits: {}, terrain: null, objets: [], planches: [{ id: uid(), nom: "Planche 1", cols: 16, rows: 4, cases: {} }] });
 
 /* ---------- Climats de France ----------
    Les dates de chaque légume sont dans data.js (DATES). gel, gelA : dernières et premières gelées, relevés de Météo-France
@@ -417,7 +418,7 @@ function rendre() {
   if (!cpt || cpt.pid !== S.pid) cpt = { pid: S.pid, kg: B.kg, eur: B.eur }; // un autre potager : pas de défilement
   rendrePastilles(); rendreFiche(); rendreJardin(); jardin.rendre();
   rendreVerifs();
-  rendreCalendrier(B); rendreRecoltes(B); rendreAuJardin(B);
+  rendreCalendrier(B); rendreRecoltes(B); depenses.rendre(B); rendreAuJardin(B);
   $("#plusSuiteT").textContent = `${suite.pret() ? "Mon plan" : "Préparer l'année"} ${anPlan() + 1}`; $("#plusSuiteD").textContent = suite.pret() ? "Il est prêt : le revoir, ou le commencer" : "Chaque légume change de place tout seul";
 }
 
@@ -669,6 +670,9 @@ $("#recAnnees").addEventListener("click", (e) => { const b = e.target.closest("[
 const nouvellePlanche = (rond, bac) => (rond ? { id: uid(), nom: nomLibre("Bac"), cols: 4, rows: 4, rond: true, cases: {} } : bac ? { id: uid(), nom: nomLibre("Bac"), cols: 8, rows: 4, bac: true, cases: {} } : { id: uid(), nom: nomLibre("Planche"), cols: 16, rows: 4, cases: {} });
 const protege = creerProtege({ $, esc, etat: () => S, casesValides, zone, cal: calPlein, calAuj: (c, s) => calAuj(c, s), avantDebut: () => avantDebut(), isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), posAn: () => posAn(), moisTxt: (x) => MOIS_LONG[((Math.floor(x + 0.05) % 12) + 12) % 12], memo, rendre, info: (t) => info(t), ouvrirDlg: (d) => ouvrirDlg(d) });
 const poules = creerPoules({ $, ouvrirDlg: (d) => ouvrirDlg(d) });
+// Récolté dans l'année, au prix du bio, en euros
+const valeurRec = (an) => (S.recoltes || []).filter((r) => r.d.startsWith(String(an))).reduce((a, r) => a + (r.g / 1000) * CULTURE[r.c].prix, 0);
+const depenses = creerDepenses({ $, etat: () => S, esc, uid, isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), valeur: valeurRec, anPlan, memo, rendre, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg });
 const journal = creerJournal({ $, etat: () => S, esc, plants: tousPlants, nbPlants, isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), kgTxt: (g) => kgTxt(g), nomEl: (o) => jardin.nomDe(o), memo, rendre, demander: (t) => demander(t) });
 const sol = creerSol({ $, esc, etat: () => S, casesValides, nomLibre: (m) => nomLibre(m), isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), memo, rendre, info: (t) => info(t), ouvrirDlg: (d) => ouvrirDlg(d) });
 const jardin = creerJardin({ ...demarrage, nouveauPotager: () => potagers.ouvrir(true), etat: () => S, culture: (id) => CULTURE[id], plants: tousPlants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin, noter: (el) => ouvrirNote({ el }), ouvrirSol: (p) => sol.ouvrir(p), genre: (p, g) => sol.genre(p, g), autresGenre: (p) => sol.autresGenre(p), manque: (p) => sol.manque(p), proteger: (p) => protege.ouvrir(p), poules: (o) => poules.conseils(o), eau: () => eau.ouvrir(), pousse: (id, serre, m) => pousse(CULTURE[id], serre, m), gestes: (P, m) => gestes(P, m), kgMois, aProteger: (p) => protege.signal(p),
@@ -1404,7 +1408,7 @@ $("#inImport").onchange = async (e) => {
   e.target.value = "";
 };
 $("#btnReset").onclick = async () => {
-  if (!(await demander("Effacer tout le plan du potager ? (le carnet de récolte, vos notes datées et l'historique sont gardés)"))) return;
+  if (!(await demander("Effacer tout le plan du potager ? (le carnet de récolte, vos dépenses, vos notes datées et l'historique sont gardés)"))) return;
   memo();
   S = planVide();
   rendre(); $("#reglages").close();
