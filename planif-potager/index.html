@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/mister-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=89">
+  <link rel="stylesheet" href="style.css?v=90">
 </head>
 <body>
   <header class="top">
@@ -508,36 +508,37 @@
     <canvas id="vue3dToile"></canvas>
     <div class="v3-haut"><button type="button" class="outil" id="v3Fermer">✕ Fermer</button><button type="button" class="outil" id="v3Annuler" hidden>↶ Annuler</button><button type="button" class="outil" id="v3Photo">Photo</button></div>
     <div class="v3-boutons" role="group" aria-label="Se déplacer dans la vue 3D"><button type="button" class="outil" id="v3Plus" aria-label="Zoomer">＋</button><button type="button" class="outil" id="v3Moins" aria-label="Dézoomer">－</button><button type="button" class="outil" id="v3Gauche" aria-label="Tourner vers la gauche">⟲</button><button type="button" class="outil" id="v3Droite" aria-label="Tourner vers la droite">⟳</button></div>
-    <div class="v3-vues"><button type="button" class="outil" id="v3Tout">Tout voir</button><button type="button" class="outil" id="v3Dessus">Vue de dessus</button></div>
-    <p class="v3-aide">Un doigt : glisser · deux doigts : zoomer et tourner · touchez un élément pour le bouger</p>
+    <div class="v3-hauteur"><span>Dessus</span><input type="range" id="v3Haut" min="0" max="100" value="58" aria-label="Hauteur de la vue : de dessus jusqu'au ras du sol"><span>Sol</span></div>
+    <div class="v3-vues"><button type="button" class="outil" id="v3Tout">Tout voir</button></div>
+    <p class="v3-aide">1 doigt : glisser · 2 doigts : zoomer, pivoter, ou monter pour descendre au sol</p>
     <div class="v3-choix" id="v3Choix" hidden><strong id="v3Nom"></strong><span class="v3-astuce">Faites-le glisser du doigt</span><div class="v3-actes"><button type="button" class="btn" id="v3Tourner">↻ Tourner</button><button type="button" class="btn danger" id="v3Suppr">Supprimer</button><button type="button" class="btn plein" id="v3Ok">OK</button></div></div>
     <div class="v3-charge" id="v3Charge"><div class="v3-pousse" aria-hidden="true"><span class="v3-plant"><span class="v3-tige"></span><span class="v3-f g"></span><span class="v3-f d"></span></span></div><p>Le potager pousse…</p></div>
   </dialog>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=89"></script>
-  <script src="varietes.js?v=89"></script>
-  <script src="credits.js?v=89"></script>
-  <script src="forme.js?v=89"></script>
-  <script src="ciel.js?v=89"></script>
-  <script src="jardin.js?v=89"></script>
-  <script src="parler.js?v=89"></script>
-  <script src="voix.js?v=89"></script>
-  <script src="sol.js?v=89"></script>
-  <script src="journal.js?v=89"></script>
-  <script src="protege.js?v=89"></script>
-  <script src="poules.js?v=89"></script>
-  <script src="eau.js?v=89"></script>
-  <script src="potagers.js?v=89"></script>
-  <script src="quantites.js?v=89"></script>
-  <script src="ranger.js?v=89"></script>
-  <script src="suite.js?v=89"></script>
-  <script src="dossier.js?v=89"></script>
-  <script src="meteo.js?v=89"></script>
-  <script src="complete.js?v=89"></script>
-  <script src="sondage.js?v=89"></script>
-  <script src="compte.js?v=89"></script>
-  <script src="vue3d.js?v=89"></script>
-  <script src="app.js?v=89"></script>
+  <script src="data.js?v=90"></script>
+  <script src="varietes.js?v=90"></script>
+  <script src="credits.js?v=90"></script>
+  <script src="forme.js?v=90"></script>
+  <script src="ciel.js?v=90"></script>
+  <script src="jardin.js?v=90"></script>
+  <script src="parler.js?v=90"></script>
+  <script src="voix.js?v=90"></script>
+  <script src="sol.js?v=90"></script>
+  <script src="journal.js?v=90"></script>
+  <script src="protege.js?v=90"></script>
+  <script src="poules.js?v=90"></script>
+  <script src="eau.js?v=90"></script>
+  <script src="potagers.js?v=90"></script>
+  <script src="quantites.js?v=90"></script>
+  <script src="ranger.js?v=90"></script>
+  <script src="suite.js?v=90"></script>
+  <script src="dossier.js?v=90"></script>
+  <script src="meteo.js?v=90"></script>
+  <script src="complete.js?v=90"></script>
+  <script src="sondage.js?v=90"></script>
+  <script src="compte.js?v=90"></script>
+  <script src="vue3d.js?v=90"></script>
+  <script src="app.js?v=90"></script>
 </body>
 </html>

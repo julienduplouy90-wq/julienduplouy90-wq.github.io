@@ -1130,3 +1130,5 @@ body.epure .panneau:not(.leger) .ligne-nom { flex-wrap: wrap; } body.epure .pann
 .v3-vues .outil { height: 38px; font-size: 14px; padding: 0 14px; }
 .v3-charge { z-index: 1; }
 .v3-haut { z-index: 2; }
+.v3-hauteur { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; border-radius: 16px; background: rgba(255,253,247,.92); box-shadow: 0 4px 14px rgba(0,0,0,.12); font-size: 12px; font-weight: 600; color: var(--vert); }
+.v3-hauteur input { writing-mode: vertical-lr; direction: rtl; height: 170px; width: 32px; margin: 0; accent-color: var(--vert); }

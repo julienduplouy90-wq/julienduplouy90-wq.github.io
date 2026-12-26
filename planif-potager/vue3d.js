@@ -88,6 +88,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
   function formes() {
     F = { boule: new T.IcosahedronGeometry(0.5, 2), feuilles: new T.IcosahedronGeometry(0.5, 3), petite: new T.IcosahedronGeometry(0.5, 0), cone: new T.ConeGeometry(0.5, 1, 6), cyl: new T.CylinderGeometry(0.5, 0.5, 1, 8), cube: new T.BoxGeometry(1, 1, 1), lame: new T.ConeGeometry(0.5, 1, 3) };
     Object.values(F).forEach((g) => jeter.push(g));
+    formesFeuilles();
   }
   // Les végétaux sont regroupés par couleur en un seul objet : des centaines de plants restent fluides sur téléphone.
   const tas = new Map();
@@ -104,7 +105,8 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
       const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3); let o = 0;
       for (const g of parts) { pos.set(g.attributes.position.array, o * 3); nor.set(g.attributes.normal.array, o * 3); o += g.attributes.position.count; g.dispose(); }
       const geo = new T.BufferGeometry(); geo.setAttribute("position", new T.BufferAttribute(pos, 3)); geo.setAttribute("normal", new T.BufferAttribute(nor, 3)); jeter.push(geo);
-      const me = new T.Mesh(geo, mat(couleur)); me.castShadow = true; me.receiveShadow = true; racine.add(me);
+      const [c0, deux] = couleur.split("|"), m = mat(c0); let mm = m; if (deux) { const kd = c0 + "|d"; mm = mats[kd] || (mats[kd] = m.clone()); mm.side = T.DoubleSide; if (!jeter.includes(mm)) jeter.push(mm); }
+      const me = new T.Mesh(geo, mm); me.castShadow = true; me.receiveShadow = true; racine.add(me);
     }
     tas.clear();
   }
@@ -128,45 +130,107 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
     for (let i = 0; i < n; i++) { const a = r() * 6.28, d = ecart * (0.5 + r() * 0.5); poser(forme, couleur, Math.cos(a) * d, hmin + r() * (hmax - hmin), Math.sin(a) * d, rayon, rayon * long, rayon, 0, 0, 0, M); }
   }
   const tuteur = (M, h) => poser(F.cyl, "#b08a5a", 0, h / 2, 0, 0.025, h, 0.025, 0, 0, 0, M);
+  /* Les feuilles : de vraies feuilles courbées (une petite grille pliée), à plat dans le plan XZ, la tige en 0 et la pointe en x = 1.
+     poser(F.xxx, couleur + "|d", x, y, z, longueur, longueur, longueur, orientation, 0, inclinaison, M) : « |d » = visible des deux faces. */
+  function grilleFeuille(largeur, pli, nu = 6, nv = 2) {
+    const pos = [], idx = [];
+    for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { const u = i / nu, v = (j / nv) * 2 - 1, w = largeur(u); pos.push(u, pli(u, v, w), v * w * 0.5); }
+    for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = i * (nv + 1) + j, b = a + nv + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+    const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+  }
+  function formesFeuilles() {
+    const ovale = (k, e = 0.8) => (u) => k * Math.pow(Math.sin(Math.PI * Math.min(0.999, Math.max(0.001, u))), e) * (1 - 0.25 * u);
+    Object.assign(F, {
+      large: grilleFeuille(ovale(0.85, 0.6), (u, v, w) => 0.12 * u - 0.22 * u * u + 0.35 * v * v * w + 0.025 * Math.sin(v * 7 + u * 9) * u),
+      frisee: grilleFeuille(ovale(0.8, 0.55), (u, v, w) => 0.1 * u - 0.2 * u * u + 0.3 * v * v * w + 0.06 * Math.sin(v * 11 + u * 14) * u, 6, 4),
+      etroite: grilleFeuille((u) => 0.1 * Math.pow(1 - u, 0.5), (u) => -0.18 * u * u, 5, 1),
+      foliole: grilleFeuille(ovale(0.55), (u, v, w) => -0.12 * u * u + 0.15 * v * v * w, 4, 2),
+      lobee: grilleFeuille((u) => 1.05 * Math.pow(Math.sin(Math.PI * Math.min(0.999, Math.pow(u, 0.75))), 0.55) * (1 + 0.12 * Math.sin(u * 18)), (u, v, w) => 0.08 * u - 0.2 * u * u + 0.22 * v * v * w, 6, 4),
+    });
+    for (const k of ["large", "frisee", "etroite", "foliole", "lobee"]) jeter.push(F[k]);
+  }
+  const D = "|d"; // couleur d'une feuille vue des deux côtés
+  const feuille = (f, c, M, x, y, z, L, a, inc, larg = 1) => poser(f, c + D, x, y, z, L, L, L * larg, a, 0, inc, M);
+  // une rosette : les feuilles du dehors couchées, celles du cœur dressées
+  function rosette(M, r, n, couleurs, Lext, Lint, incExt, incInt, f = F.large, larg = 1) {
+    for (let i = 0; i < n; i++) { const t = i / Math.max(1, n - 1), a = i * 2.4 + r() * 0.4, L = Lext + (Lint - Lext) * t; feuille(f, couleurs[Math.min(couleurs.length - 1, Math.floor(t * couleurs.length))], M, Math.cos(a) * 0.005, 0.01 + t * 0.02, -Math.sin(a) * 0.005, L * (0.9 + r() * 0.2), a, incExt + (incInt - incExt) * t + (r() - 0.5) * 0.15, larg); }
+  }
+  // une feuille composée (tomate, pomme de terre) : des folioles de part et d'autre d'un pétiole
+  function composee(M, r, x, y, z, L, a, inc, couleur) {
+    const ca = Math.cos(a), sa = -Math.sin(a), ci = Math.cos(inc);
+    for (let k = 0; k < 3; k++) { const d = L * (0.25 + k * 0.3), px = x + ca * d * ci, pz = z + sa * d * ci, py = y + Math.sin(inc) * d - 0.04 * k * k * L; for (const c of [-1, 1]) feuille(F.foliole, couleur, M, px, py, pz, L * 0.38, a + c * 1.1, inc - 0.2); }
+    feuille(F.foliole, couleur, M, x + ca * L * ci, y + Math.sin(inc) * L - 0.06 * L, z + sa * L * ci, L * 0.42, a, inc - 0.3);
+  }
+  const tige = (M, x1, y1, z1, x2, y2, z2, e, c) => { const dx = x2 - x1, dy = y2 - y1, dz = z2 - z1, l = Math.hypot(dx, dy, dz), m = m4().compose(new T.Vector3((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2), q().setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(dx / l, dy / l, dz / l)), new T.Vector3(e, l, e)); m.premultiply(M); if (!tas.has(c)) tas.set(c, []); tas.get(c).push([F.cyl, m]); };
+  function grappe(M, r, x, y, z, n, c, rf) { for (let i = 0; i < n; i++) poser(F.boule, c, x + (r() - 0.5) * rf * 2.2, y - i * rf * 0.9, z + (r() - 0.5) * rf * 2.2, rf * 2, rf * 1.9, rf * 2, 0, 0, 0, M); }
+
   function legume(id, M, s, r) { // s : largeur de la place en mètres
+    const k = Math.max(0.6, Math.min(2.2, s / 0.25)); // taille de la plante selon sa place (une case = 25 cm)
+    const VF = ["#3f8a32", "#4a9a3a", "#3a7f2e"], VC = ["#6cb846", "#7cc455", "#8fd062"];
     switch (id) {
-      case "tomate": tuteur(M, 1.2); for (let i = 0; i < 4; i++) poser(F.boule, choisir(VERT, r), (r() - 0.5) * 0.12, 0.25 + i * 0.24, (r() - 0.5) * 0.12, s * 0.55, 0.32, s * 0.55, r() * 6, 0, 0, M); fruits(M, r, 9, "#e53925", 0.065, 0.3, 1.0, s * 0.3); fruits(M, r, 3, "#f39c33", 0.06, 0.6, 1.0, s * 0.3); break;
-      case "aubergine": for (let i = 0; i < 3; i++) poser(F.boule, choisir(FONCE, r), 0, 0.18 + i * 0.16, 0, s * 0.6, 0.3, s * 0.6, r() * 6, 0, 0, M); fruits(M, r, 4, "#4b2a6b", 0.06, 0.15, 0.4, s * 0.3, F.boule, 2.1); break;
-      case "poivron": for (let i = 0; i < 2; i++) poser(F.boule, choisir(FONCE, r), 0, 0.18 + i * 0.16, 0, s * 0.6, 0.3, s * 0.6, r() * 6, 0, 0, M); fruits(M, r, 4, r() > 0.5 ? "#d62b1f" : "#3f9b2a", 0.07, 0.15, 0.35, s * 0.3, F.boule, 1.3); break;
-      case "pdt": for (let i = 0; i < 5; i++) { const a = i * 1.26; poser(F.boule, choisir(FONCE, r), Math.cos(a) * s * 0.18, 0.2, Math.sin(a) * s * 0.18, s * 0.45, 0.35, s * 0.45, a, 0, 0, M); } fruits(M, r, 5, "#f4f1ea", 0.03, 0.36, 0.42, s * 0.25, F.petite); break;
-      case "courgette": case "concombre": case "melon": case "courge": {
-        const n = 7; for (let i = 0; i < n; i++) { const a = (i / n) * 6.28 + r(), d = s * 0.25; poser(F.boule, choisir(VERT, r), Math.cos(a) * d, 0.16, Math.sin(a) * d, s * 0.42, 0.12, s * 0.42, a, 0.3 * Math.cos(a), 0.3 * Math.sin(a), M); }
-        poser(F.boule, "#4f9e33", 0, 0.22, 0, s * 0.35, 0.2, s * 0.35, 0, 0, 0, M);
-        if (id === "courge") poser(F.boule, "#ef7d1a", s * 0.28, 0.13, s * 0.12, 0.3, 0.24, 0.3, 0, 0, 0, M);
-        else if (id === "melon") poser(F.boule, "#d9c25a", s * 0.25, 0.09, -s * 0.1, 0.17, 0.16, 0.17, 0, 0, 0, M);
-        else poser(F.cyl, id === "courgette" ? "#2f6b2a" : "#4b8f2f", s * 0.22, 0.05, s * 0.18, 0.07, 0.32, 0.07, r(), 0, Math.PI / 2, M);
+      case "tomate": {
+        tuteur(M, 1.3); tige(M, 0.02, 0, 0, 0.03, 1.15, 0.01, 0.022, "#5b8a34");
+        for (let i = 0; i < 11; i++) { const y = 0.12 + i * 0.1, a = i * 2.3 + r(); composee(M, r, 0.03, y, 0, 0.3 - i * 0.01, a, 0.3 - i * 0.03, choisir(VF, r)); }
+        for (let i = 0; i < 4; i++) { const a = i * 1.7 + r(), y = 0.35 + i * 0.18; grappe(M, r, Math.cos(a) * 0.1, y, -Math.sin(a) * 0.1, 3 + ((r() * 2) | 0), i < 2 ? "#d8261b" : choisir(["#e5521f", "#f08c2a", "#8cb83a"], r), 0.035); }
         break;
       }
-      case "haricot": case "pois": tuteur(M, id === "pois" ? 0.9 : 1.4); for (let i = 0; i < 9; i++) { const a = i * 2.3; poser(F.petite, choisir(VERT, r), Math.cos(a) * 0.05, 0.12 + i * (id === "pois" ? 0.09 : 0.14), Math.sin(a) * 0.05, 0.11, 0.08, 0.11, a, 0, 0, M); } fruits(M, r, 4, "#7cbf3b", 0.025, 0.3, 1.2, 0.1, F.cyl, 5); break;
-      case "feve": for (let i = 0; i < 3; i++) poser(F.cyl, "#3f7d35", (r() - 0.5) * s * 0.3, 0.4, (r() - 0.5) * s * 0.3, 0.035, 0.8, 0.035, 0, 0, 0, M); fruits(M, r, 8, "#3a8a38", 0.07, 0.2, 0.75, s * 0.15); break;
-      case "chou": touffe(M, r, s, 0.25, ["#6f9e8f", "#7fae9c", "#5d8c7d"], 7); poser(F.boule, "#a9cbb9", 0, 0.24, 0, s * 0.45, 0.28, s * 0.45, 0, 0, 0, M); break;
-      case "brocoli": touffe(M, r, s, 0.3, ["#5d8c7d", "#4d7c6d"], 6); poser(F.boule, "#2f6b3a", 0, 0.36, 0, s * 0.38, 0.22, s * 0.38, 0, 0, 0, M); break;
-      case "chou-fleur": touffe(M, r, s, 0.3, ["#5d8c7d", "#6f9e8f"], 7); poser(F.boule, "#f3efe1", 0, 0.32, 0, s * 0.35, 0.2, s * 0.35, 0, 0, 0, M); break;
-      case "carotte": case "panais": fanes(M, r, s, 0.28, "#59a83a", 5); poser(F.cyl, id === "carotte" ? "#f07c1e" : "#efe3c2", 0, 0.01, 0, s * 0.22, 0.03, s * 0.22, 0, 0, 0, M); break;
-      case "radis": fanes(M, r, s, 0.14, "#5aa83c", 4); poser(F.boule, "#e0315a", 0, 0.03, 0, s * 0.3, s * 0.28, s * 0.3, 0, 0, 0, M); break;
-      case "navet": fanes(M, r, s, 0.2, "#5aa83c", 4); poser(F.boule, "#efe9f2", 0, 0.04, 0, s * 0.4, s * 0.35, s * 0.4, 0, 0, 0, M); poser(F.boule, "#a14f9c", 0, 0.07, 0, s * 0.3, s * 0.15, s * 0.3, 0, 0, 0, M); break;
-      case "betterave": fanes(M, r, s, 0.24, "#4f7a3a", 5); poser(F.boule, "#7b1f3b", 0, 0.04, 0, s * 0.4, s * 0.35, s * 0.4, 0, 0, 0, M); break;
-      case "oignon": case "echalote": case "ail": for (let i = 0; i < 4; i++) { const a = i * 1.6 + r(); poser(F.cyl, "#5c9e47", Math.cos(a) * 0.012, 0.15, Math.sin(a) * 0.012, 0.018, 0.3, 0.018, 0, Math.cos(a) * 0.2, Math.sin(a) * 0.2, M); } poser(F.boule, id === "ail" ? "#f1ece0" : id === "oignon" ? "#c99a4e" : "#b5715a", 0, 0.03, 0, s * 0.32, s * 0.3, s * 0.32, 0, 0, 0, M); break;
-      case "poireau": poser(F.cyl, "#eef0e0", 0, 0.1, 0, 0.06, 0.2, 0.06, 0, 0, 0, M); for (let i = 0; i < 5; i++) { const a = i * 1.25 + r(); poser(F.lame, "#3f7f4a", Math.cos(a) * 0.04, 0.32, Math.sin(a) * 0.04, 0.07, 0.36, 0.02, a, Math.cos(a) * 0.45, Math.sin(a) * 0.45, M); } break;
-      case "mais": poser(F.cyl, "#7aa83c", 0, 0.8, 0, 0.04, 1.6, 0.04, 0, 0, 0, M); for (let i = 0; i < 6; i++) { const a = i * 2.4; poser(F.lame, "#5f9a33", Math.cos(a) * 0.12, 0.4 + i * 0.2, Math.sin(a) * 0.12, 0.08, 0.6, 0.02, a, Math.cos(a) * 1, Math.sin(a) * 1, M); } poser(F.boule, "#f2cf3a", 0.06, 0.9, 0, 0.07, 0.2, 0.07, 0, 0, 0, M); break;
-      case "blette": for (let i = 0; i < 5; i++) { const a = i * 1.26 + r(); poser(F.cyl, choisir(["#d8323a", "#f2c12e", "#f4f1e4"], r), Math.cos(a) * 0.03, 0.12, Math.sin(a) * 0.03, 0.02, 0.24, 0.02, 0, Math.cos(a) * 0.3, Math.sin(a) * 0.3, M); poser(F.boule, "#2f6b2b", Math.cos(a) * 0.09, 0.28, Math.sin(a) * 0.09, 0.14, 0.05, 0.2, a, 0, 0, M); } break;
-      case "celeri": for (let i = 0; i < 7; i++) { const a = i * 0.9 + r(); poser(F.cyl, "#8cc152", Math.cos(a) * 0.03, 0.17, Math.sin(a) * 0.03, 0.025, 0.34, 0.025, 0, Math.cos(a) * 0.25, Math.sin(a) * 0.25, M); poser(F.petite, "#5aa03a", Math.cos(a) * 0.09, 0.35, Math.sin(a) * 0.09, 0.09, 0.07, 0.09, 0, 0, 0, M); } break;
-      case "fraisier": touffe(M, r, s, 0.16, FONCE, 5); fruits(M, r, 4, "#e2252f", 0.03, 0.03, 0.08, s * 0.4, F.boule, 1.25); break;
-      case "capucine": touffe(M, r, s, 0.2, ["#7cb342", "#8bc34a"], 7); fruits(M, r, 6, "#f28c1a", 0.04, 0.15, 0.25, s * 0.35, F.petite); break;
-      case "persil": case "aneth": case "roquette": for (let i = 0; i < 8; i++) { const a = i * 0.8 + r(); poser(F.petite, id === "aneth" ? "#8fc74f" : id === "roquette" ? "#4c9a2a" : "#2e7d32", Math.cos(a) * s * 0.18, 0.08 + r() * 0.08, Math.sin(a) * s * 0.18, s * 0.32, 0.1, s * 0.32, a, 0, 0, M); } break;
-      case "basilic": touffe(M, r, s, 0.24, ["#4caf50", "#5cbf5a"], 5); break;
-      case "laitue": touffe(M, r, s, 0.2, ["#9ad35a", "#86c24a", "#b0df73"], 7); break;
-      case "chicoree": touffe(M, r, s, 0.22, ["#b7dc7a", "#a5d66a", "#c9e591"], 7); break;
-      case "mache": touffe(M, r, s, 0.09, ["#3f8f3a", "#4a9a40"], 5); break;
-      case "epinard": touffe(M, r, s, 0.18, ["#2f7d32", "#3a8a38"], 6); break;
-      default: touffe(M, r, s, 0.25, VERT, 6);
+      case "aubergine": case "poivron": case "piment": {
+        tige(M, 0, 0, 0, 0, 0.45, 0, 0.018, "#4f7a32");
+        for (let i = 0; i < 14; i++) { const a = i * 2.4 + r(), y = 0.1 + (i / 14) * 0.4; feuille(F.large, choisir(VF, r), M, 0, y, 0, (id === "aubergine" ? 0.16 : 0.11) * (1.1 - i / 30), a, 0.35 + r() * 0.3, 0.7); }
+        const c = id === "aubergine" ? "#3e1f5c" : id === "piment" ? "#d0231a" : choisir(["#d62b1f", "#2f8a2a", "#f2b51e"], r);
+        for (let i = 0; i < 4; i++) { const a = i * 1.6 + r(); poser(F.boule, c, Math.cos(a) * 0.08, 0.18 + r() * 0.15, -Math.sin(a) * 0.08, id === "aubergine" ? 0.07 : 0.06, id === "aubergine" ? 0.16 : id === "piment" ? 0.1 : 0.08, id === "aubergine" ? 0.07 : 0.06, 0, 0, 0.2, M); }
+        break;
+      }
+      case "pdt": for (let i = 0; i < 9; i++) { const a = i * 2.4 + r(); tige(M, 0, 0, 0, Math.cos(a) * 0.08, 0.3 + r() * 0.12, -Math.sin(a) * 0.08, 0.012, "#4f7a32"); composee(M, r, Math.cos(a) * 0.08, 0.3 + r() * 0.1, -Math.sin(a) * 0.08, 0.17, a, 0.15, choisir(VF, r)); } fruits(M, r, 6, "#f4f1ea", 0.03, 0.42, 0.5, 0.08, F.petite); break;
+      case "courgette": case "concombre": case "melon": case "courge": case "potiron": {
+        const n = id === "concombre" || id === "melon" ? 9 : 7, L = (id === "courgette" || id === "courge" || id === "potiron" ? 0.3 : 0.2) * Math.min(1.6, k / 1.4);
+        for (let i = 0; i < n; i++) { const a = i * 2.4 + r(), d = L * 0.9, h = 0.12 + r() * 0.18; tige(M, 0, 0.02, 0, Math.cos(a) * d * 0.6, h, -Math.sin(a) * d * 0.6, 0.012, "#6f9e3a"); feuille(F.lobee, choisir(VF, r), M, Math.cos(a) * d * 0.6, h, -Math.sin(a) * d * 0.6, L, a, 0.15 + r() * 0.25); }
+        if (r() < 0.8) poser(F.boule, "#f3c623", 0, 0.16, 0, 0.06, 0.04, 0.06, 0, 0, 0, M); // une fleur
+        if (id === "courge" || id === "potiron") poser(F.boule, "#e8761a", s * 0.3, 0.13, s * 0.1, 0.32, 0.25, 0.32, 0, 0, 0, M);
+        else if (id === "melon") poser(F.boule, "#c9b25a", s * 0.25, 0.08, -s * 0.1, 0.16, 0.15, 0.16, 0, 0, 0, M);
+        else poser(F.cyl, id === "courgette" ? "#2f5e26" : "#4b8f2f", s * 0.22, 0.05, s * 0.18, 0.06, id === "courgette" ? 0.3 : 0.22, 0.06, r(), 0, Math.PI / 2, M);
+        break;
+      }
+      case "haricot": case "pois": {
+        const h = id === "pois" ? 0.9 : 1.5; tuteur(M, h);
+        for (let i = 0; i < 26; i++) { const y = 0.06 + (i / 26) * (h - 0.08), a = i * 1.9 + r(); feuille(F.foliole, choisir(VF, r), M, Math.cos(a) * 0.025, y, -Math.sin(a) * 0.025, id === "pois" ? 0.08 : 0.13, a, 0.15, 1.2); }
+        for (let i = 0; i < 6; i++) { const a = r() * 6.28; poser(F.cyl, id === "pois" ? "#8cc152" : "#6aa83a", Math.cos(a) * 0.06, 0.2 + r() * (h - 0.4), -Math.sin(a) * 0.06, 0.014, 0.13, 0.02, 0, 0.15, 0, M); }
+        break;
+      }
+      case "feve": for (let i = 0; i < 3; i++) { const x = (r() - 0.5) * 0.08, z = (r() - 0.5) * 0.08; tige(M, x, 0, z, x, 0.75, z, 0.016, "#4f7a32"); for (let j = 0; j < 6; j++) feuille(F.foliole, choisir(VF, r), M, x, 0.15 + j * 0.1, z, 0.08, j * 2.2 + r(), 0.3); } fruits(M, r, 6, "#3f7f35", 0.025, 0.2, 0.6, 0.06, F.cyl, 3.5); break;
+      case "chou": case "brocoli": case "chou-fleur": {
+        const bleu = id === "chou" ? ["#6f9e8f", "#7fae9c", "#5f8f80"] : ["#5d8c72", "#6b9a7e"];
+        rosette(M, r, 9, bleu, 0.24 * Math.min(1.4, k / 1.6), 0.18, 0.35, 1.2, F.large, 1.1);
+        if (id === "chou") { poser(F.boule, "#b9d6c3", 0, 0.14, 0, 0.22, 0.2, 0.22, 0, 0, 0, M); for (let i = 0; i < 4; i++) feuille(F.large, "#9cc4ae", M, 0, 0.05, 0, 0.17, i * 1.57 + r(), 1.25, 1.2); }
+        else for (let i = 0; i < 9; i++) { const a = i * 2.4, d = i ? 0.04 : 0; poser(F.boule, id === "brocoli" ? choisir(["#2f5e3a", "#38693f"], r) : choisir(["#f3efe1", "#ece5cf"], r), Math.cos(a) * d, 0.24, -Math.sin(a) * d, 0.07, 0.06, 0.07, 0, 0, 0, M); }
+        break;
+      }
+      case "carotte": case "panais": case "radis": case "navet": case "betterave": {
+        const h = { carotte: 0.26, panais: 0.3, radis: 0.13, navet: 0.2, betterave: 0.24 }[id];
+        if (id === "betterave") { rosette(M, r, 7, ["#3f6b34", "#4a7a3a"], h, h * 0.8, 0.9, 1.3, F.large, 0.8); for (let i = 0; i < 4; i++) { const a = i * 1.6; tige(M, 0, 0.03, 0, Math.cos(a) * 0.03, 0.1, -Math.sin(a) * 0.03, 0.008, "#9b1f3f"); } }
+        else for (let i = 0; i < (id === "radis" ? 6 : 10); i++) { const a = i * 2.4 + r(); feuille(id === "radis" || id === "navet" ? F.foliole : F.etroite, choisir(id === "carotte" || id === "panais" ? ["#4f9e33", "#5aab3a"] : VF, r), M, 0, 0.02, 0, h * (0.8 + r() * 0.3), a, 1.05 + r() * 0.3, id === "carotte" || id === "panais" ? 1.6 : 1); }
+        const c = { carotte: "#ee7a1c", panais: "#efe3c2", radis: "#d8285a", navet: "#efe9f2", betterave: "#6e1834" }[id], R = { carotte: 0.022, panais: 0.025, radis: 0.028, navet: 0.045, betterave: 0.045 }[id];
+        poser(F.boule, c, 0, R * 0.4, 0, R * 2, R * 1.6, R * 2, 0, 0, 0, M);
+        if (id === "navet") poser(F.boule, "#a14f9c", 0, R * 0.9, 0, R * 1.6, R * 0.6, R * 1.6, 0, 0, 0, M);
+        break;
+      }
+      case "oignon": case "echalote": case "ail": for (let i = 0; i < 5; i++) { const a = i * 2.4 + r(); tige(M, 0, 0.03, 0, Math.cos(a) * 0.05, 0.28 + r() * 0.08, -Math.sin(a) * 0.05, 0.009, "#5c9478"); } poser(F.boule, id === "ail" ? "#f1ece0" : id === "oignon" ? "#c99a4e" : "#b5715a", 0, 0.03, 0, s * 0.3, s * 0.28, s * 0.3, 0, 0, 0, M); break;
+      case "poireau": poser(F.cyl, "#eef0e0", 0, 0.11, 0, 0.045, 0.22, 0.045, 0, 0, 0, M); for (let i = 0; i < 6; i++) feuille(F.etroite, "#4f7f63", M, 0, 0.2 + i * 0.02, 0, 0.32, (i % 2) * Math.PI + r() * 0.3, 1.0 + i * 0.05, 2.2); break;
+      case "mais": tige(M, 0, 0, 0, 0, 1.7, 0, 0.03, "#7aa83c"); for (let i = 0; i < 9; i++) feuille(F.etroite, choisir(["#5f9a33", "#6aa83a"], r), M, 0, 0.25 + i * 0.15, 0, 0.6, i * 2.6 + r(), 0.7, 2); poser(F.boule, "#e8d27a", 0.06, 0.9, 0, 0.07, 0.2, 0.07, 0, 0, 0.3, M); for (let i = 0; i < 5; i++) tige(M, 0, 1.7, 0, Math.cos(i * 1.3) * 0.1, 1.9, Math.sin(i * 1.3) * 0.1, 0.006, "#d9c46a"); break;
+      case "blette": for (let i = 0; i < 7; i++) { const a = i * 2.4 + r(), c = choisir(["#d8323a", "#f2c12e", "#f4f1e4"], r); tige(M, 0, 0, 0, Math.cos(a) * 0.05, 0.18, -Math.sin(a) * 0.05, 0.01, c); feuille(F.frisee, "#2f6b2b", M, Math.cos(a) * 0.05, 0.18, -Math.sin(a) * 0.05, 0.2, a, 0.6 + r() * 0.3, 0.9); } break;
+      case "celeri": for (let i = 0; i < 9; i++) { const a = i * 2.4 + r(); tige(M, 0, 0, 0, Math.cos(a) * 0.05, 0.3, -Math.sin(a) * 0.05, 0.01, "#9cc95a"); feuille(F.foliole, "#5aa03a", M, Math.cos(a) * 0.05, 0.3, -Math.sin(a) * 0.05, 0.08, a, 0.3); } break;
+      case "fraisier": for (let i = 0; i < 7; i++) { const a = i * 2.4 + r(), d = 0.06; tige(M, 0, 0, 0, Math.cos(a) * d, 0.1, -Math.sin(a) * d, 0.005, "#5b8a34"); for (const c of [-0.7, 0, 0.7]) feuille(F.foliole, "#2f7d32", M, Math.cos(a) * d, 0.1, -Math.sin(a) * d, 0.06, a + c, 0.2); } fruits(M, r, 4, "#d8202c", 0.022, 0.02, 0.05, 0.09, F.boule, 1.3); break;
+      case "capucine": rosette(M, r, 10, ["#7cb342", "#8bc34a"], 0.09, 0.07, 0.3, 0.7, F.foliole, 1.5); fruits(M, r, 6, "#f28c1a", 0.03, 0.1, 0.18, 0.1, F.petite); break;
+      case "basilic": for (let i = 0; i < 4; i++) { const a = i * 1.6; tige(M, 0, 0, 0, Math.cos(a) * 0.03, 0.22, -Math.sin(a) * 0.03, 0.006, "#5b9a3a"); for (let j = 0; j < 4; j++) feuille(F.foliole, "#4caf50", M, Math.cos(a) * 0.03, 0.08 + j * 0.05, -Math.sin(a) * 0.03, 0.06, j * 1.6 + a, 0.3); } break;
+      case "persil": case "aneth": case "roquette": case "ciboulette": for (let i = 0; i < 10; i++) { const a = i * 2.4 + r(); feuille(id === "roquette" ? F.large : F.etroite, id === "aneth" ? "#8fc74f" : id === "roquette" ? "#4c9a2a" : id === "ciboulette" ? "#4d8f45" : "#2e7d32", M, 0, 0.01, 0, 0.13 + r() * 0.05, a, 1.0 + r() * 0.3, id === "roquette" ? 0.5 : 1.3); } break;
+      case "laitue": rosette(M, r, 16, ["#86c24a", "#9ad35a", "#b0df73"], 0.17 * Math.min(1.3, k), 0.09, 0.25, 1.15, F.frisee); break;
+      case "chicoree": rosette(M, r, 16, ["#93c95a", "#b7dc7a", "#d4ea9e"], 0.14, 0.07, 0.3, 1.2, F.frisee, 0.8); break;
+      case "mache": rosette(M, r, 8, ["#3f8f3a", "#4a9a40"], 0.06, 0.04, 0.2, 0.6, F.foliole, 1.2); break;
+      case "epinard": rosette(M, r, 10, ["#2f7d32", "#3a8a38"], 0.13, 0.08, 0.3, 0.9, F.large, 0.9); break;
+      default: rosette(M, r, 10, VC, 0.13 * Math.min(1.4, k), 0.08, 0.3, 1.0, F.large, 0.9);
     }
   }
+
 
   /* ---------- Planches et bacs ---------- */
   const CASE = 0.25;
@@ -402,7 +466,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
     for (let i = 0; i < n; i++) {
       const x = x1 + r() * (x2 - x1), z = z1 + r() * (z2 - z1); if (!dedans(x, z)) continue;
       if (occupe.some((e) => { const dx = x - e.x, dz = z - e.z, lx = dx * Math.cos(e.r) + dz * Math.sin(e.r), lz = -dx * Math.sin(e.r) + dz * Math.cos(e.r); return Math.abs(lx) < e.L / 2 + 0.1 && Math.abs(lz) < e.W / 2 + 0.1; })) continue;
-      const h = 0.06 + r() * 0.08; poser(F.lame, ["#4f9a30", "#5fae3c", "#6cb845", "#3f8a2a"][(r() * 4) | 0], x, h / 2, z, 0.05 + r() * 0.04, h, 0.05 + r() * 0.04, r() * 6, (r() - 0.5) * 0.4, (r() - 0.5) * 0.4);
+      const h = 0.07 + r() * 0.07, cb = ["#4f9a30", "#5fae3c", "#6cb845", "#3f8a2a"][(r() * 4) | 0], a0 = r() * 6.28; for (let b = 0; b < 3; b++) feuille(F.etroite, cb, null, x, 0, z, h, a0 + b * 2.1, 1.1 + r() * 0.3, 0.7); // une touffe de trois brins
       if (r() < 0.04) poser(F.petite, ["#f4f1e6", "#f2d23c", "#c9a2e0"][(r() * 3) | 0], x + 0.03, h + 0.01, z, 0.04, 0.03, 0.04); // une fleur de temps en temps
     }
   }
@@ -470,21 +534,29 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
     const cible = new T.Vector3(cx, 0.3, cz), but = { az: 0.4, el: 0.9, dist: taille, x: cx, z: cz };
     let az = but.az, el = but.el, dist = but.dist, touche = false, sale = true, elan = null, dernierTap = 0;
     const doigts = new Map(); let geste = null;
-    const EL = [0.3, 1.5], borneD = (d) => Math.max(2, Math.min(taille * 3, d));
+    const EL = [0.03, 1.5], borneD = (d) => Math.max(1, Math.min(taille * 3, d));
+    // Plus la vue s'approche de l'horizontale, plus on regarde haut : au ras du sol, on est à hauteur d'yeux (1,6 m).
+    const yeux = () => 0.3 + 1.3 * Math.max(0, 1 - el / 0.6);
     const borneC = () => { cible.x = Math.max(cx - lx / 2 - 3, Math.min(cx + lx / 2 + 3, cible.x)); cible.z = Math.max(cz - lz / 2 - 3, Math.min(cz + lz / 2 + 3, cible.z)); };
-    const placer = () => { cam.position.set(cible.x + dist * Math.cos(el) * Math.sin(az), cible.y + dist * Math.sin(el), cible.z + dist * Math.cos(el) * Math.cos(az)); cam.lookAt(cible); cam.updateMatrixWorld(); };
+    const placer = () => { cible.y = yeux(); cam.position.set(cible.x + dist * Math.cos(el) * Math.sin(az), cible.y + dist * Math.sin(el), cible.z + dist * Math.cos(el) * Math.cos(az)); cam.lookAt(cible); cam.updateMatrixWorld(); };
     const fixe = () => { Object.assign(but, { az, el, dist, x: cible.x, z: cible.z }); sale = true; };
     const ensemble = (a, e) => { // la plus petite distance où tout le jardin tient à l'écran
       const coins = []; for (const x of [cx - lx / 2, cx + lx / 2]) for (const z of [cz - lz / 2, cz + lz / 2]) for (const y of [0, 2.5]) coins.push(new T.Vector3(x, y, z));
       const tient = (d) => { cam.position.set(cx + d * Math.cos(e) * Math.sin(a), 0.3 + d * Math.sin(e), cz + d * Math.cos(e) * Math.cos(a)); cam.lookAt(cx, 0.3, cz); cam.updateMatrixWorld(); return coins.every((c) => { const v = c.clone().project(cam); return Math.abs(v.x) < 0.92 && Math.abs(v.y) < 0.8 && v.z < 1; }); };
       let lo = 2, hi = taille * 3; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (tient(m)) hi = m; else lo = m; } return hi;
     };
-    const cadrer = (force) => { if (touche && !force) return; Object.assign(but, { az: 0.4, el: but.el > 1.2 ? but.el : 0.9, x: cx, z: cz }); but.dist = ensemble(but.az, but.el); if (!touche) { az = but.az; el = but.el; dist = but.dist; cible.x = cx; cible.z = cz; } sale = true; };
+    const cadrer = (force) => { if (touche && !force) return; Object.assign(but, { az: 0.4, el: 0.9, x: cx, z: cz }); but.dist = ensemble(but.az, but.el); if (!touche) { az = but.az; el = but.el; dist = but.dist; cible.x = cx; cible.z = cz; } sale = true; };
     const rayon = new T.Raycaster(), ndc = (px, py) => { const r = toile.getBoundingClientRect(); return new T.Vector2(((px - r.left) / r.width) * 2 - 1, -((py - r.top) / r.height) * 2 + 1); };
     const sol = (px, py, h = 0) => { rayon.setFromCamera(ndc(px, py), cam); const v = rayon.ray.direction; if (v.y > -0.03) return null; const t = (h - rayon.ray.origin.y) / v.y; return rayon.ray.origin.clone().addScaledVector(v, t); };
     const touchePoint = (px, py) => { rayon.setFromCamera(ndc(px, py), cam); const h = rayon.intersectObjects([selG, monde], true)[0]; return h ? h.point : sol(px, py); };
     // Garde le point du sol `A` sous le doigt (px, py) : c'est ce qui donne l'impression de tenir le jardin.
-    const tenir = (A, px, py) => { if (!A) return; placer(); const P = sol(px, py); if (!P) return; cible.x += A.x - P.x; cible.z += A.z - P.z; borneC(); placer(); };
+    const tenir = (A, px, py) => {
+      placer(); const P = A && sol(px, py);
+      if (P) { cible.x += A.x - P.x; cible.z += A.z - P.z; }
+      else if (geste && geste.lx != null) { const dx = px - geste.lx, dy = py - geste.ly, k = (Math.max(dist, 3) * 1.4) / Math.max(320, toile.clientHeight), cA = Math.cos(az), sA = Math.sin(az); cible.x -= (dx * cA + dy * sA) * k; cible.z -= (-dx * sA + dy * cA) * k; } // pas de sol sous le doigt : glisser = avancer, reculer, se décaler
+      if (geste) { geste.lx = px; geste.ly = py; }
+      borneC(); placer();
+    };
     const maj = () => {
       const t = performance.now();
       if (elan) { const dt = Math.min(40, t - elan.t); elan.t = t; cible.x += elan.vx * dt; cible.z += elan.vz * dt; borneC(); but.x = cible.x; but.z = cible.z; elan.vx *= Math.pow(0.992, dt); elan.vz *= Math.pow(0.992, dt); if (Math.hypot(elan.vx, elan.vz) < 0.00005) elan = null; sale = true; }
@@ -500,7 +572,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
       if (n === 1 && souris && (e.button === 2 || e.shiftKey)) return (geste = { mode: "tourner", px: c.x, py: c.y });
       if (n === 1 && edition && selId && !suite) { const P = touchePoint(c.x, c.y), o = P && viser(etat(), P.x, P.z); if (o && o.id === selId) return (geste = { mode: "objet", A: sol(c.x, c.y), dx: 0, dz: 0, x0: c.x, y0: c.y, t0: performance.now() }); }
       const fs = [...doigts.values()];
-      geste = { mode: n === 2 ? "pince" : "carte", A: sol(c.x, c.y), A1: n === 2 && sol(fs[0].x, fs[0].y), A2: n === 2 && sol(fs[1].x, fs[1].y), tourne: false, d0: c.d, dist0: dist, x0: c.x, y0: c.y, t0: performance.now(), deja: !!suite, traces: [] };
+      geste = { mode: n === 2 ? "pince" : "carte", A: sol(c.x, c.y), A1: n === 2 && sol(fs[0].x, fs[0].y), A2: n === 2 && sol(fs[1].x, fs[1].y), tourne: false, ang0: n === 2 ? Math.atan2(fs[1].y - fs[0].y, fs[1].x - fs[0].x) : 0, d0: c.d, dist0: dist, x0: c.x, y0: c.y, t0: performance.now(), deja: !!suite, traces: [] };
     };
     const bas = (e) => { e.preventDefault(); touche = true; elan = null; toile.setPointerCapture(e.pointerId); doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (doigts.size > 2) return; commencer(e, doigts.size === 2); };
     const bouge = (e) => {
@@ -508,6 +580,8 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
       if (Math.hypot(c.x - geste.x0, c.y - geste.y0) > 8) { geste.bouge = true; dernierTap = 0; }
       if (geste.mode === "tourner") { az -= (c.x - geste.px) * 0.006; el = Math.max(EL[0], Math.min(EL[1], el + (c.y - geste.py) * 0.004)); geste.px = c.x; geste.py = c.y; fixe(); return; }
       if (geste.mode === "objet") { const P = sol(c.x, c.y); if (P && geste.A) { geste.dx = P.x - geste.A.x; geste.dz = P.z - geste.A.z; selG.position.set(geste.dx, 0, geste.dz); sale = true; } return; }
+      if (geste.mode === "pince" && !geste.penche && !geste.tourne && Math.abs(c.y - geste.y0) > 18 && Math.abs(c.d - geste.d0) < Math.abs(c.y - geste.y0) * 0.4 && Math.abs(c.x - geste.x0) < Math.abs(c.y - geste.y0) * 0.6) { geste.penche = true; geste.el0 = el; geste.y0 = c.y; }
+      if (geste.penche) { el = Math.max(EL[0], Math.min(EL[1], geste.el0 + (c.y - geste.y0) * 0.0045)); fixe(); return; } // deux doigts vers le haut : on descend vers le sol
       if (geste.mode === "pince" && geste.d0 && c.d) { dist = borneD(geste.dist0 * (geste.d0 / c.d)); tordre(); }
       tenir(geste.A, c.x, c.y);
       geste.traces.push([performance.now(), cible.x, cible.z]); if (geste.traces.length > 6) geste.traces.shift();
@@ -526,12 +600,12 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
         if (edition) { const P = touchePoint(g.x0, g.y0); choisirEl(P ? viser(etat(), P.x, P.z) : null); }
       }
     };
-    // Deux doigts qui pivotent : le jardin pivote avec eux (au-delà de 10°, pour ne pas tourner en zoomant).
+    // Deux doigts qui pivotent : le jardin pivote avec eux (au-delà de 15° à l'écran, pour ne pas tourner en zoomant ou en penchant).
     function tordre() {
       const g = geste; if (!g.A1 || !g.A2) return;
       const fs = [...doigts.values()], ecart = () => { placer(); const P1 = sol(fs[0].x, fs[0].y), P2 = sol(fs[1].x, fs[1].y); if (!P1 || !P2) return null; let d = Math.atan2(g.A2.z - g.A1.z, g.A2.x - g.A1.x) - Math.atan2(P2.z - P1.z, P2.x - P1.x); while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
       const d = ecart(); if (d == null) return;
-      if (!g.tourne) { if (Math.abs(d) < 0.17) return; g.tourne = true; }
+      if (!g.tourne) { let a = Math.atan2(fs[1].y - fs[0].y, fs[1].x - fs[0].x) - g.ang0; while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; if (Math.abs(a) < 0.26 || g.penche) return; g.tourne = true; } // un vrai pivot des doigts à l'écran (15°)
       const az0 = az; az = az0 + d; const d2 = ecart(); if (d2 == null || Math.abs(d2) > Math.abs(d)) { az = az0 - d; const d3 = ecart(); if (d3 == null || Math.abs(d3) > Math.abs(d)) az = az0; }
     }
     function zoomVers(f, px, py) { const A = px == null ? null : sol(px, py); touche = true; dist = borneD(dist * f); if (A) tenir(A, px, py); fixe(); }
@@ -542,15 +616,16 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
       v3Droite: () => { but.az -= Math.PI / 4; },
       v3Plus: () => { but.dist = borneD(but.dist * 0.65); },
       v3Moins: () => { but.dist = borneD(but.dist / 0.65); },
-      v3Dessus: () => { but.el = but.el > 1.2 ? 0.9 : 1.5; majDessus(); },
       v3Tout: () => { touche = false; cadrer(true); },
     };
-    const majDessus = () => { $("#v3Dessus").textContent = but.el > 1.2 ? "Vue penchée" : "Vue de dessus"; };
-    majDessus();
+    // Le curseur « Hauteur » : en haut, vue de dessus ; en bas, au ras du sol.
+    const curseur = $("#v3Haut"), versCurseur = () => { if (!curseur.matches(":active")) curseur.value = Math.round(((but.el - EL[0]) / (EL[1] - EL[0])) * 100); };
+    const surCurseur = () => { touche = true; elan = null; but.el = EL[0] + (curseur.value / 100) * (EL[1] - EL[0]); sale = true; };
+    curseur.addEventListener("input", surCurseur);
     const ecoute = [["pointerdown", bas], ["pointermove", bouge], ["pointerup", haut], ["pointercancel", haut], ["wheel", molette, { passive: false }], ["contextmenu", rien]];
     ecoute.forEach(([t, f, o]) => toile.addEventListener(t, f, o));
     const pasZoom = (e) => e.preventDefault(); dlg.addEventListener("gesturestart", pasZoom); // Safari : pas de zoom de la page
     const clics = Object.entries(boutons).map(([id, f]) => { const b = $("#" + id), g = () => { touche = true; elan = null; f(); sale = true; }; b.addEventListener("click", g); return [b, g]; });
-    return { maj, cadrer, sale: () => { sale = true; }, fin: () => { ecoute.forEach(([t, f]) => toile.removeEventListener(t, f)); dlg.removeEventListener("gesturestart", pasZoom); clics.forEach(([b, g]) => b.removeEventListener("click", g)); } };
+    return { maj: () => { const r = maj(); if (r) versCurseur(); return r; }, cadrer, sale: () => { sale = true; }, fin: () => { curseur.removeEventListener("input", surCurseur); ecoute.forEach(([t, f]) => toile.removeEventListener(t, f)); dlg.removeEventListener("gesturestart", pasZoom); clics.forEach(([b, g]) => b.removeEventListener("click", g)); } };
   }
 }
