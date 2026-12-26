@@ -100,7 +100,7 @@ function nettoyerJardin(s) {
     const l = n(o.l, 10, PLAN_MAX, T.l), w0 = n(o.w, 5, PLAN_MAX, T.w), F = A_COINS.has(o.type) && Array.isArray(o.pts) && nettoyerForme(o.pts.map((q) => (Array.isArray(q) ? [q[0] + l / 2, q[1] + w0 / 2] : null)), l, w0, 400);
     return [suivreAge({ id: Math.random().toString(36).slice(2, 9), type: o.type, ...p, l, w: T.rond && !(o.type === "eau" && o.aspect === "carree") ? l : n(o.w, 5, PLAN_MAX, T.w), aspect: T.aspects ? (T.aspects.includes(o.aspect) ? o.aspect : o.type === "arbre" ? "fruitier" : T.aspects[0]) : undefined, nom: o.nom ? String(o.nom).slice(0, 40) : undefined, ...(F ? { pts: F.map((q) => [q[0] - l / 2, q[1] - w0 / 2]) } : {}), ...(o.type === "revetement" && Object.hasOwn(BORDS, o.bord) ? { bord: o.bord } : {}), ...(o.type === "poulailler" ? { poules: nbPoules(o.poules), ...(o.coq ? { coq: true } : {}), ...(Array.isArray(o.cabane) && o.cabane.length === 2 && o.cabane.every(Number.isFinite) ? { cabane: o.cabane.map((v) => Math.max(0, Math.min(1, v))) } : {}) } : {}), ...(o.type === "eau" && litresCuve(o.litres) ? { litres: litresCuve(o.litres) } : {}), ...(o.type === "arbre" && Number.isFinite(o.ne) && o.ne > 1800 && o.ne < 2200 ? { ne: Math.round(o.ne), ...(o.auto ? { auto: true } : {}) } : {}), ...(o.note ? { note: String(o.note).slice(0, 1000) } : {}) })];
   });
-  const q = s.calque, calque = t && q && typeof q === "object" && [q.x, q.y, q.l, q.w].every(Number.isFinite) && q.l > 0 && q.w > 0 ? { x: n(q.x, -1e5, 1e5, 0), y: n(q.y, -1e5, 1e5, 0), l: n(q.l, 100, 2e5, 1000), w: n(q.w, 100, 2e5, 1000), rot: n(q.rot, 0, 360, 0), vu: !!q.vu, ...(q.seule ? { seule: true } : {}), v: n(q.v, 0, 1e14, 1) } : null; // la photo vue du ciel : sa place ; l'image est gardée à part
+  const q = s.calque, calque = t && q && typeof q === "object" && [q.x, q.y, q.l, q.w].every(Number.isFinite) && q.l > 0 && q.w > 0 ? { x: n(q.x, -1e5, 1e5, 0), y: n(q.y, -1e5, 1e5, 0), l: n(q.l, 100, 2e5, 1000), w: n(q.w, 100, 2e5, 1000), rot: n(q.rot, 0, 360, 0), vu: !!q.vu, ...(q.seule ? { seule: true } : q.glisse ? { glisse: true } : {}), v: n(q.v, 0, 1e14, 1) } : null; // la photo vue du ciel : sa place ; l'image est gardée à part
   return { terrain: t, objets, place, calque };
 }
 
@@ -1070,16 +1070,38 @@ function creerJardin(app) {
     const t = S().terrain; if (!t) return;
     const m = mesurer(); if (!m) return;
     if (!vue) { const o = choisi && trouver(choisi); if (o && Number.isFinite(o.x)) return viser([{ id: o.id, cases: null }], true); toutVoir(); } // un élément choisi se montre de près
-    composer(t);
+    composer(t); majGlisse();
   }
   // « Photo » seule : le dessin est caché, sauf pendant qu'on règle, pose ou dicte quelque chose.
   const enDictee = () => document.body.classList.contains("dicte");
   const photoSeule = () => coinsP.montree() && coinsP.vues() === "photo" && !saison && !choisi && !attente && !metre && !coinsP.actif() && !coinsP.enPhoto() && !document.body.classList.contains("dicte");
+  /* « Avant / après » : à gauche de la poignée la vraie photo, à droite le dessin en pleines couleurs, au même endroit (comme sur le site).
+     bord : place de la poignée, en part de la largeur du plan. Comme pour « Photo », on revient aux deux superposées dès qu'on règle, pose ou dicte. */
+  let bord = null, balaye = 0;
+  const glisse = () => coinsP.montree() && coinsP.vues() === "glisse" && !choisi && !attente && !metre && !lot && !coinsP.actif() && !coinsP.enPhoto() && !enDictee();
+  function bornes() { const v = visible(), t = zone(), X = [[t.x, t.y], [t.x + t.l, t.y], [t.x + t.l, t.y + t.w], [t.x, t.y + t.w]].map((p) => ecran(...p)[0]), a = v.gauche || 0; return { a, b: LW, x1: Math.max(a, Math.min(...X)), x2: Math.min(LW, Math.max(...X)), y: (v.haut + LH - v.bas) / 2 }; }
+  const bordX = () => { const q = bornes(); if (bord === null) bord = (q.x1 + (q.x2 - q.x1) * 0.42) / LW; return Math.max(q.a, Math.min(q.b, bord * LW)); };
+  function majGlisse() {
+    const h = $("#planGlisse"), oui = glisse(); if (h.hidden === oui) h.hidden = !oui; if (!oui) return;
+    const q = bornes(), x = bordX(), n = Math.round(((x - q.a) / (q.b - q.a)) * 100), b = h.firstElementChild; h.style.left = x + "px"; b.style.top = q.y + "px"; b.style.marginLeft = Math.max(q.a + 30, Math.min(q.b - 30, x)) - x + "px"; // au bord, le rond reste attrapable
+    b.setAttribute("aria-valuenow", n); b.setAttribute("aria-valuetext", n < 2 ? "Dessin" : n > 98 ? "Photo" : `Photo sur ${n} % de la largeur`);
+  }
+  // En arrivant : la photo entière, puis le dessin se dévoile.
+  function balayer() { cancelAnimationFrame(balaye); bord = null; if (!glisse() || !vue) return; const q = bornes(), fin = bordX() / LW, de = q.x2 / LW; if (matchMedia("(prefers-reduced-motion: reduce)").matches) return dessinerBientot(); const t0 = performance.now(), pas = (t) => { const a = Math.min(1, Math.max(0, (t - t0) / 1100)); bord = de + (fin - de) * (1 - (1 - a) ** 3); dessiner(); if (a < 1) balaye = requestAnimationFrame(pas); }; bord = de; balaye = requestAnimationFrame(pas); }
+  {
+    const h = $("#planGlisse"), b = h.firstElementChild; let ecart = null;
+    const mener = (x) => { cancelAnimationFrame(balaye); const q = bornes(); bord = Math.max(q.a, Math.min(q.b, x)) / LW; dessinerBientot(); };
+    b.addEventListener("pointerdown", (e) => { if (e.button) return; e.preventDefault(); b.focus({ preventScroll: true }); ecart = pos(e)[0] - bordX(); b.setPointerCapture(e.pointerId); });
+    b.addEventListener("pointermove", (e) => { if (ecart !== null) mener(pos(e)[0] - ecart); });
+    for (const f of ["pointerup", "pointercancel"]) b.addEventListener(f, () => { ecart = null; });
+    b.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, Home: -99, End: 99 }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); mener(bordX() + d * LW * 0.04); });
+  }
   function composer(t, papier) {
-    const k = vue.k * dpr;
+    const k = vue.k * dpr, avantApres = !papier && glisse();
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#cfdabd"; ctx.fillRect(0, 0, toileW.width, toileW.height);
     const co = k * Math.cos(ang), si = k * Math.sin(ang); ctx.setTransform(co, si, -si, co, (LW / 2) * dpr - vue.x * co + vue.y * si, (LH / 2) * dpr - vue.x * si - vue.y * co);
-    const F = (!papier && coinsP.contour()) || t.pts, calque = papier ? photoV : coinsP.montree(), contour = () => { ctx.beginPath(); if (F) { F.forEach((p) => ctx.lineTo(...p)); ctx.closePath(); } else ctx.rect(0, 0, t.l, t.w); };
+    const F = (!papier && coinsP.contour()) || t.pts, calque = papier ? photoV : coinsP.montree() && !avantApres, contour = () => { ctx.beginPath(); if (F) { F.forEach((p) => ctx.lineTo(...p)); ctx.closePath(); } else ctx.rect(0, 0, t.l, t.w); };
+    const sol = ctx.getTransform(); if (avantApres) coinsP.dessinerPhoto(ctx);
     ctx.save(); contour(); ctx.fillStyle = M.herbe(); if (!calque) ctx.fill(); ctx.restore(); if (calque) coinsP.dessinerPhoto(ctx, papier);
     if (!papier && photoSeule()) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return echelle(); }
     ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = (t.pts ? 3 : 2) / vue.k; contour(); if (papier || !coinsP.regle()) ctx.stroke(); if (!papier && coinsP.regle()) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); coinsP.dessiner(ctx); return echelleCachee(); }
@@ -1102,6 +1124,10 @@ function creerJardin(app) {
     }
     for (const o of liste) if (o.note && o !== sel) { // petit papier jaune sur les éléments annotés
       const c = ang ? cadreE(o) : null, [x, y] = c ? [(c.x1 + c.x2) / 2 + 6, (c.y1 + c.y2) / 2 - 6] : ecran(cadre(o).x2, cadre(o).y1); ctx.fillStyle = "rgba(30,40,15,.35)"; ctx.fillRect(x - 11, y - 1, 13, 13); ctx.fillStyle = "#ffd84d"; ctx.fillRect(x - 12, y - 3, 13, 13); ctx.strokeStyle = "#7a5c00"; ctx.lineWidth = 1.2; ctx.beginPath(); for (const q of [1, 4, 7]) { ctx.moveTo(x - 9.5, y + q - 0.5); ctx.lineTo(x - (q === 7 ? 5 : 2), y + q - 0.5); } ctx.stroke();
+    }
+    if (avantApres) { // par-dessus le dessin, la photo jusqu'à la poignée ; le contour du terrain passe d'un côté à l'autre
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, bordX(), LH); ctx.clip(); ctx.fillStyle = "#cfdabd"; ctx.fillRect(0, 0, LW, LH); ctx.setTransform(sol); coinsP.dessinerPhoto(ctx); ctx.restore();
+      ctx.save(); ctx.setTransform(sol); ctx.strokeStyle = "#ffd84d"; ctx.lineWidth = 3 / vue.k; ctx.lineJoin = "round"; contour(); ctx.stroke(); ctx.restore();
     }
     for (const [a, b] of guides) trait(a, b, "#ffd84d", 1.5);
     if (!papier && coinsP.actif()) { coinsP.dessiner(ctx); return echelle(); }
@@ -1222,6 +1248,7 @@ function creerJardin(app) {
   // Le plus petit élément sous le doigt : une planche sous un arbre ou dans la serre reste accessible.
   function sous(px, py) {
     if (photoSeule()) return null; // rien à toucher : on regarde
+    if (glisse() && px < bordX()) return null; // côté photo : rien à toucher non plus
     const [x, y] = monde(px, py), aire = (o) => long(o) * larg(o);
     for (const marge of [0, 12 / vue.k]) { const l = tous().filter((o) => contient(o, x, y, marge)).sort((a, b) => aire(a) - aire(b)); if (l[0]) return l.reduce((c, o) => ((o.ordre !== undefined || c.ordre !== undefined) && !loge(o, c) && !loge(c, o) && rangBas(o) > rangBas(c) ? o : c)); } // un ordre choisi : celui qu'on voit
     return null;
@@ -1424,8 +1451,8 @@ function creerJardin(app) {
     panneau.dataset.cle = ""; rendrePanneau(); dessiner(); toutVoir(true); (oui ? $("#epFin") : panneau.querySelector("[data-ep]"))?.focus({ preventScroll: true });
   }
   $("#epFin").onclick = () => pleinEcran(false);
-  const NOMS_VUES = { dessin: "Dessin", deux: "Les deux", photo: "Photo" };
-  const barreEpure = () => `<div class="ep-barre"><button type="button" class="btn plein" data-ep="ajout" aria-expanded="${epAjout}">${epAjout ? "Fermer" : "＋ Ajouter"}</button><button type="button" class="btn" data-ep="dire">Dire</button><button type="button" class="btn" data-ep="lot" aria-label="Choisir plusieurs éléments"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M12 4h4M20 8V5.500A1.500 1.500 0 0 0 18.500 4M4 12v4M4 20h4M12 20h2" /><path d="m13 12 7.500 3-3.300 1.200L16 19.500z" fill="currentColor"/></svg></button>${S().calque && coinsP.aPhoto() ? `<button type="button" class="btn" data-ep="vue" aria-label="Changer la vue : ${NOMS_VUES[coinsP.vues()]}">${NOMS_VUES[coinsP.vues()]}</button>` : ""}${cultivees().length ? '<button type="button" class="btn" data-ep="saison" aria-label="Voir la saison en mouvement">▶</button>' : ""}<button type="button" class="btn" data-ep="tout" aria-label="Voir tout le jardin">⤢</button></div>`;
+  const NOMS_VUES = { dessin: "Dessin", deux: "Les deux", glisse: "Avant / après", photo: "Photo" };
+  const barreEpure = () => `<div class="ep-barre"><button type="button" class="btn plein" data-ep="ajout" aria-expanded="${epAjout}">${epAjout ? "Fermer" : "＋ Ajouter"}</button><button type="button" class="btn" data-ep="dire">Dire</button><button type="button" class="btn" data-ep="lot" aria-label="Choisir plusieurs éléments"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M12 4h4M20 8V5.500A1.500 1.500 0 0 0 18.500 4M4 12v4M4 20h4M12 20h2" /><path d="m13 12 7.500 3-3.300 1.200L16 19.500z" fill="currentColor"/></svg></button>${cultivees().length ? '<button type="button" class="btn" data-ep="saison" aria-label="Voir la saison en mouvement">▶</button>' : ""}<button type="button" class="btn" data-ep="tout" aria-label="Voir tout le jardin">⤢</button></div>`;
   function clicEpure(q) {
     if (q === "ouvrir") return pleinEcran(true);
     if (q === "saison") return lancerSaison();
@@ -1436,7 +1463,6 @@ function creerJardin(app) {
     if (q === "ajout") epAjout = !epAjout;
     if (q === "dire") return $("#planDire").click();
     if (q === "tout") return toutVoir(true);
-    if (q === "vue") { coinsP.voir(vueSuivante()); boutonPhoto(); }
     if (q === "regle") epRegle = epRegle === choisi ? null : choisi;
     panneau.dataset.cle = ""; rendrePanneau(); dessinerBientot();
   }
@@ -1663,9 +1689,10 @@ function creerJardin(app) {
 
   /* ---------- Coins libres et photo vue du ciel ---------- */
   const coinsP = creerCoins({ $, app: { ...app, fini, versJardin: () => app.versJardin(), deplacerTout(dx, dy) { for (const o of tous()) if (Number.isFinite(o.x)) { o.x += dx; o.y += dy; dansTerrain(o); } majSerres(); } }, S, tous, ecran, versSol, versMonde, versLocal, pastille, mt, m2, esc, coins, k: () => vue?.k || 1, nom: (o) => o.nom || T(o).nom, nouveau: (type) => ({ id: app.uid(), type, rot: 0, l: 100, w: 100, aspect: TYPES_JARDIN[type].aspects[0] }), redessiner: () => { boutonPhoto(); dessinerBientot(); }, panneau: () => rendrePanneau(), recadrer: () => { if (S().terrain && mesurer()) toutVoir(true); } });
-  function boutonPhoto() { const b = $("#planPhoto"); b.hidden = !S().calque || !coinsP.aPhoto() || coinsP.enPhoto(); const v = coinsP.vues(); b.dataset.vue = v; b.textContent = NOMS_VUES[v]; b.setAttribute("aria-label", `Vue : ${NOMS_VUES[v]}. Toucher pour changer`); b.title = "Dessin, les deux ou photo"; }
-  const vueSuivante = () => { const V = Object.keys(NOMS_VUES); return V[(V.indexOf(coinsP.vues()) + 1) % 3]; };
-  $("#planPhoto").onclick = () => { const v = vueSuivante(); if (v === "photo" && choisi && !attente) choisir(null); coinsP.voir(v); boutonPhoto(); };
+  function boutonPhoto() { const b = $("#planPhoto"); b.hidden = !S().calque || !coinsP.aPhoto() || coinsP.enPhoto(); const v = coinsP.vues(); b.dataset.vue = v; b.textContent = NOMS_VUES[v]; b.setAttribute("aria-label", `Vue : ${NOMS_VUES[v]}. Toucher pour changer`); b.title = "Dessin, les deux, avant / après ou photo"; }
+  const vueSuivante = () => { const V = Object.keys(NOMS_VUES); return V[(V.indexOf(coinsP.vues()) + 1) % V.length]; };
+  $("#planPhoto").onclick = () => { const v = vueSuivante(); changerVue(v); };
+  function changerVue(v) { if ((v === "photo" || v === "glisse") && choisi && !attente) choisir(null); coinsP.voir(v); boutonPhoto(); if (v === "glisse") balayer(); }
   $("#terPhoto").onclick = () => $("#terFichier").click();
   $("#terFichier").addEventListener("change", (e) => { const f = e.target.files[0]; e.target.value = ""; if (f) { $("#terrainDlg").close(); if (choisi) choisir(null); coinsP.choisirPhoto(f); } });
   const ciel = creerCiel({ $, esc, m2, ouvrirDlg: app.ouvrirDlg, poserVue: (x) => { if (choisi) choisir(null); coinsP.poserVue(x); }, aMaison: () => (S().objets || []).some((o) => o.type === "maison") });
