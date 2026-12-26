@@ -5,7 +5,8 @@
 const V3D = ((document.currentScript && document.currentScript.src.match(/[?&]v=(\w+)/)) || [])[1] || "1";
 
 function creerVue3d({ $, etat, info, ouvrirDlg }) {
-  const dlg = $("#vue3dDlg"), toile = $("#vue3dToile");
+  const dlg = $("#vue3dDlg");
+  let toile = $("#vue3dToile");
   let T = null, rendu = null, scene = null, cam = null, boucle = 0, jeter = [], vue = null;
 
   $("#plan3d").addEventListener("click", ouvrir);
@@ -20,6 +21,8 @@ function creerVue3d({ $, etat, info, ouvrirDlg }) {
     try { T = T || (await import(`./vendor/three.module.min.js?v=${V3D}`)); }
     catch { dlg.close(); info("La vue 3D n'a pas pu se charger. Réessayez avec du réseau."); return; }
     if (!dlg.open) return;
+    // Un canvas neuf à chaque ouverture : celui d'avant a perdu son contexte graphique à la fermeture (sinon la 2e ouverture échoue).
+    const neuve = toile.cloneNode(false); toile.replaceWith(neuve); toile = neuve;
     try { construire(etat()); }
     catch (e) { dlg.close(); info("La vue 3D n'a pas pu s'afficher sur cet appareil."); console.warn(e); return; }
     $("#v3Charge").hidden = true;
