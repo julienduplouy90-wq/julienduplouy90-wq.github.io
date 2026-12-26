@@ -60,7 +60,7 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
     let j = {}; try { j = await r.json(); } catch { /* rien */ }
     return { code: r.status, ...j };
   }
-  function oublier(msg) { st = null; garder(); dessiner(); if (msg) info(msg); }
+  function oublier(msg, garderMail) { if (garderMail && st) adresseVue = st.email; st = null; garder(); dessiner(); if (msg) info(msg); }
 
   let enCours = false, enPose = false, etatTxt = "";
   async function synchro(force) {
@@ -70,8 +70,9 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
     try {
       for (let essai = 0; essai < 2; essai++) {
         const s = await appel({ quoi: "lire", jeton: st.jeton });
-        if (s.code === 401) return oublier("Vous avez été déconnecté. Touchez « Connexion » pour retrouver vos potagers.");
+        if (s.code === 401) return oublier("Vous avez été déconnecté. Touchez « Connexion » pour retrouver vos potagers.", true);
         if (!s.ok) throw new Error(s.code);
+        st.mdp = !!s.mdp;
         const local = paquet(), sigL = signature(local), distant = s.donnees && Array.isArray(s.donnees.tous) ? s.donnees : null;
         const premiere = st.version === undefined || st.version === null;
         const localChange = premiere || sigL !== st.signature, distantChange = premiere ? !vide(distant) : s.version !== st.version;
@@ -85,7 +86,7 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
         if (aEnvoyer) {
           const w = await appel({ quoi: "ecrire", jeton: st.jeton, donnees: aEnvoyer, base: s.version });
           if (w.code === 409) continue; // un autre appareil vient d'écrire : on recommence avec sa version
-          if (w.code === 401) return oublier("Vous avez été déconnecté. Touchez « Connexion » pour vous reconnecter.");
+          if (w.code === 401) return oublier("Vous avez été déconnecté. Touchez « Connexion » pour vous reconnecter.", true);
           if (w.code === 413) { etatTxt = "Trop de données pour la sauvegarde en ligne."; return dessiner(); }
           if (!w.ok) throw new Error(w.code);
           version = w.version; st.maj = w.maj;
@@ -102,7 +103,7 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
     finally { enCours = false; }
   }
   // On ne recharge pas l'app sous les doigts de quelqu'un qui remplit une fenêtre.
-  function attendreCalme(f) { if (document.querySelector("dialog[open]:not(#reglages):not(#compteDlg):not(#accueil.ecran)") || document.hidden) return setTimeout(() => attendreCalme(f), 2000); f(); }
+  function attendreCalme(f) { if (document.querySelector(`dialog[open]:not(#reglages)${etape === "mdp" ? "" : ":not(#compteDlg)"}:not(#accueil.ecran)`) || document.hidden) return setTimeout(() => attendreCalme(f), 2000); f(); }
 
   /* ---------- La fenêtre « Se connecter » / « Mon compte », ouverte par tout bouton data-compte ---------- */
   // Le temps d'aller lire l'e-mail, le téléphone peut fermer l'appli : on retient qu'un code est attendu (il vaut 1 h).
@@ -112,10 +113,19 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
   function dessiner() {
     const Z = $("#compteZone"); if (!Z) return;
     $("#btnCompte span").textContent = st ? "Compte" : "Connexion"; $("#btnCompte").classList.toggle("oui", !!st); $("#btnCompte").title = st ? `Mon compte : ${st.email}` : "Se connecter ou créer un compte";
-    $("#regCompte").textContent = st ? "Mon compte" : "Se connecter ou créer un compte"; $("#compteTitre").textContent = st ? "Mon compte" : "Se connecter";
+    $("#regCompte").textContent = st ? "Mon compte" : "Se connecter ou créer un compte"; $("#compteFermer").hidden = !!st && etape === "mdp"; $("#compteTitre").textContent = st ? "Mon compte" : "Se connecter";
+    if (st && etape === "mdp") { // choisir son mot de passe ; la sauvegarde en cours ne doit pas effacer ce qui est tapé
+      $("#compteTitre").textContent = "Votre mot de passe"; if ($("#compteNeuf")) return;
+      Z.innerHTML = `<p>${st.mdp ? "Vous pouvez en choisir un nouveau. Vos autres appareils devront alors se reconnecter." : "Choisissez-en un : la prochaine fois, vous entrerez sans attendre d'e-mail."}</p>
+        <input type="email" class="piege" autocomplete="username" value="${esc(st.email)}" tabindex="-1" aria-hidden="true" readonly>
+        <label>Mot de passe, 8 caractères ou plus<span class="mdp"><input type="password" id="compteNeuf" autocomplete="new-password" maxlength="72" autocapitalize="none"><button type="button" class="lien" data-c="voir">Voir</button></span></label>
+        <p class="alerte" id="compteErreur" role="alert" hidden></p>
+        <div class="actions"><button type="submit" class="btn plein" data-c="mdp">Enregistrer</button><button type="button" class="lien" data-c="plus-tard">${st.mdp ? "Garder l'ancien" : "Plus tard"}</button></div>`;
+      return;
+    }
     if (st) {
       Z.innerHTML = `<p>Connecté : <b>${esc(st.email)}</b></p><p class="note" role="status">${esc(etatTxt || (st.maj ? "Sauvegardé en ligne le " + quandTxt(st.maj) + "." : "Première sauvegarde en cours…"))}</p>
-        <div class="actions"><button type="button" class="btn" data-c="synchro">Sauvegarder maintenant</button><button type="button" class="btn" data-c="exporter">Télécharger mes données</button><button type="button" class="btn" data-c="sortir">Me déconnecter</button></div>
+        <div class="actions"><button type="button" class="btn" data-c="synchro">Sauvegarder maintenant</button><button type="button" class="btn" data-c="choisir">${st.mdp ? "Changer mon mot de passe" : "Choisir un mot de passe"}</button><button type="button" class="btn" data-c="exporter">Télécharger mes données</button><button type="button" class="btn" data-c="sortir">Me déconnecter</button></div>
         <button type="button" class="lien rouge" data-c="supprimer">Supprimer mon compte et mes données en ligne</button>`;
       return;
     }
@@ -124,14 +134,24 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
         <p><b>Rien dans la boîte de réception ?</b> Ouvrez le dossier Indésirables (ou Spam) : il peut y être rangé.</p>
         <label>Code reçu par e-mail<input id="compteCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456"></label>
         <p class="alerte" id="compteErreur" role="alert" hidden></p>
-        <div class="actions"><button type="button" class="btn plein" data-c="entrer">Me connecter</button><button type="button" class="lien" data-c="autre">Changer d'adresse ou renvoyer</button></div>`
-      : `<p>Écrivez votre e-mail : vous recevez un code, sans mot de passe à retenir. Vos potagers vous suivent sur le téléphone et l'ordinateur.</p>
-        <label>Votre e-mail<input type="email" id="compteMail" autocomplete="email" inputmode="email" maxlength="200" placeholder="vous@exemple.fr" value="${esc(adresseVue)}"></label>
+        <div class="actions"><button type="submit" class="btn plein" data-c="entrer">Me connecter</button><button type="button" class="lien" data-c="autre">Retour, ou renvoyer un code</button></div>`
+      : `<p>Vos potagers vous suivent sur le téléphone et l'ordinateur.</p>
+        <label>Votre e-mail<input type="email" id="compteMail" autocomplete="username" inputmode="email" maxlength="200" placeholder="vous@exemple.fr" value="${esc(adresseVue)}"></label>
+        <label>Mot de passe<span class="mdp"><input type="password" id="compteMdp" autocomplete="current-password" maxlength="72" autocapitalize="none"><button type="button" class="lien" data-c="voir">Voir</button></span></label>
         <input type="text" id="compteSite" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="alerte" id="compteErreur" role="alert" hidden></p>
-        <button type="button" class="btn plein" data-c="code">Recevoir un code</button>
-        <p class="note">Pas encore de compte ? Il se crée tout seul, et c'est facultatif. Il ne vous inscrit à aucune liste d'e-mails.</p>`;
+        <button type="submit" class="btn plein" data-c="entrer-mdp">Me connecter</button>
+        <div class="sinon"><p><b>Première fois, ou mot de passe oublié ?</b> Écrivez votre e-mail ci-dessus, puis :</p><button type="button" class="btn" data-c="code">Recevoir un code par e-mail</button></div>
+        <p class="note">Le compte est facultatif. Il ne vous inscrit à aucune liste d'e-mails.</p>`;
   }
+  // parCode : première fois ou mot de passe oublié, c'est le moment d'en choisir un.
+  function connecter(email, r, parCode) {
+    st = { email: email.toLowerCase(), jeton: r.jeton, version: null, signature: "", mdp: !!r.mdp }; garder(); etape = parCode ? "mdp" : "adresse"; adresseVue = ""; ecrireJ(ATTEND, null);
+    etatTxt = "Première sauvegarde en cours…"; dessiner(); info(r.nouveau ? "Compte créé ✔ Vos potagers partent en ligne." : "Connecté ✔");
+    dispatchEvent(new CustomEvent("mister-connecte", { detail: { nouveau: !!r.nouveau } }));
+    return synchro();
+  }
+  $("#compteDlg").addEventListener("close", () => { if (etape === "mdp") { etape = "adresse"; dessiner(); } });
   const erreur = (t) => { const e = $("#compteErreur"); if (e) { e.textContent = t; e.hidden = false; } };
   async function action(c, b) {
     if (c === "code") {
@@ -142,16 +162,31 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
       if (r.ok) { adresseVue = email; etape = "code"; ecrireJ(ATTEND, { email, t: Date.now() }); dessiner(); return $("#compteCode")?.focus(); }
       return erreur(r.code === 429 ? "Trop de demandes : réessayez dans une heure." : r.code === 422 ? "Vérifiez votre adresse e-mail." : r.code === 0 ? "Pas de réseau : réessayez une fois connecté." : "L'e-mail n'a pas pu partir. Réessayez plus tard.");
     }
+    if (c === "voir") { const i = b.parentElement.querySelector("input"), vu = i.type === "password"; i.type = vu ? "text" : "password"; b.textContent = vu ? "Cacher" : "Voir"; return i.focus(); }
+    if (c === "entrer-mdp") {
+      const email = $("#compteMail").value.trim(), mdp = $("#compteMdp").value;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return erreur("Vérifiez votre adresse e-mail.");
+      if (!mdp) return erreur("Écrivez votre mot de passe. Si vous n'en avez pas encore, recevez un code.");
+      b.disabled = true; let r; try { r = await appel({ quoi: "entrer-mdp", email, mdp }); } catch { r = { code: 0 }; } b.disabled = false;
+      if (!r.ok) return erreur(r.code === 429 ? "Trop d'essais : attendez une heure, ou recevez un code." : r.code === 0 ? "Pas de réseau : réessayez une fois connecté." : r.code === 403 ? "E-mail ou mot de passe incorrect. Si vous n'avez pas encore choisi de mot de passe, recevez un code." : "Cela n'a pas marché. Réessayez dans un instant.");
+      return connecter(email, r);
+    }
+    if (c === "choisir") { etape = "mdp"; dessiner(); return $("#compteNeuf").focus(); }
+    if (c === "plus-tard") { etape = "adresse"; return dessiner(); }
+    if (c === "mdp") {
+      const mdp = $("#compteNeuf").value; if ([...mdp].length < 8) return erreur("Il faut au moins 8 caractères.");
+      b.disabled = true; let r; try { r = await appel({ quoi: "mdp", jeton: st.jeton, mdp }); } catch { r = { code: 0 }; } b.disabled = false;
+      if (r.code === 401) { etape = "adresse"; return oublier("Vous avez été déconnecté. Touchez « Connexion » pour vous reconnecter."); }
+      if (!r.ok) return erreur(r.erreur === "facile" ? "Trop facile à deviner : choisissez-en un autre." : r.erreur === "long" ? "Trop long : 72 caractères au plus, sans caractère spécial rare." : r.code === 0 ? "Pas de réseau : réessayez une fois connecté." : "Cela n'a pas marché. Réessayez dans un instant.");
+      st.mdp = true; garder(); etape = "adresse"; dessiner(); return info(r.change ? "Mot de passe changé ✔ Vos autres appareils devront se reconnecter." : "Mot de passe enregistré ✔");
+    }
     if (c === "autre") { etape = "adresse"; ecrireJ(ATTEND, null); return dessiner(); }
     if (c === "entrer") {
       const code = $("#compteCode").value.replace(/\D/g, "");
       if (code.length !== 6) return erreur("Le code a 6 chiffres.");
       b.disabled = true; let r; try { r = await appel({ quoi: "entrer", email: adresseVue, code }); } catch { r = { code: 0 }; } b.disabled = false;
       if (!r.ok) return erreur(r.erreur === "expire" ? "Ce code a expiré : demandez-en un nouveau." : r.erreur === "essais" ? "Trop d'essais : demandez un nouveau code." : r.code === 0 ? "Pas de réseau : réessayez une fois connecté." : "Code incorrect.");
-      st = { email: adresseVue.toLowerCase(), jeton: r.jeton, version: null, signature: "" }; garder(); etape = "adresse"; ecrireJ(ATTEND, null);
-      etatTxt = "Première sauvegarde en cours…"; dessiner(); info(r.nouveau ? "Compte créé ✔ Vos potagers partent en ligne." : "Connecté ✔");
-      dispatchEvent(new CustomEvent("mister-connecte", { detail: { nouveau: !!r.nouveau } }));
-      return synchro();
+      return connecter(adresseVue, r, true);
     }
     if (c === "synchro") return synchro(true);
     if (c === "exporter") {
@@ -176,8 +211,9 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
   }
   document.addEventListener("click", (e) => { if (!e.target.closest("[data-compte]") || $("#compteDlg").open) return; if ($("#reglages").open) $("#reglages").close(); dessiner(); ouvrirDlg("#compteDlg"); });
   $("#compteFermer").onclick = () => $("#compteDlg").close(); $("#compteDlg form").addEventListener("submit", (e) => e.preventDefault());
+  $("#compteZone").addEventListener("input", () => { const e = $("#compteErreur"); if (e) e.hidden = true; });
   $("#compteZone").addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (b) action(b.dataset.c, b); });
-  $("#compteZone").addEventListener("keydown", (e) => { if (e.key !== "Enter" || e.target.tagName !== "INPUT") return; e.preventDefault(); $(`#compteZone [data-c="${e.target.id === "compteCode" ? "entrer" : "code"}"]`)?.click(); });
+  $("#compteZone").addEventListener("keydown", (e) => { if (e.key !== "Enter" || e.target.tagName !== "INPUT") return; e.preventDefault(); if (e.target.id === "compteMail") return $("#compteMdp").focus(); $("#compteZone .plein")?.click(); });
 
   /* ---------- Changement d'adresse : emporter ses potagers ---------- */
   const b64 = { de: (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode(...u8.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }, vers: (t) => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)) };

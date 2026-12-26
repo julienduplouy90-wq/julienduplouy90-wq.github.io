@@ -1,11 +1,13 @@
 <?php
-/* Compte facultatif de Mister Potager : connexion par un code à usage unique reçu par e-mail, sans mot de passe,
+/* Compte facultatif de Mister Potager : connexion par un code à usage unique reçu par e-mail, ou par un mot de passe choisi ensuite,
    et sauvegarde en ligne des potagers (plans, carnets, notes) pour les retrouver sur un autre appareil.
 
    POST (JSON)
      { quoi: "code", email }                    envoie un code à 6 chiffres, valable 1 heure
      { quoi: "entrer", email, code }            vérifie le code ; crée le compte au besoin ; rend un jeton de session
-     { quoi: "lire", jeton }                    rend { donnees, version, maj }
+     { quoi: "entrer-mdp", email, mdp }         vérifie le mot de passe d'un compte qui en a un ; rend un jeton de session
+     { quoi: "mdp", jeton, mdp }                choisit ou change le mot de passe ; en cas de changement, les autres appareils sont déconnectés
+     { quoi: "lire", jeton }                    rend { donnees, version, maj, mdp: a-t-il un mot de passe ? }
      { quoi: "ecrire", jeton, donnees, base }   enregistre si la version du serveur est encore « base », sinon 409 + la version du serveur
      { quoi: "exporter", jeton }                tout ce que le serveur garde sur la personne
      { quoi: "sortir", jeton }                  oublie ce jeton (déconnexion de cet appareil)
@@ -33,6 +35,8 @@ const CODE_MINUTES = 60;          // durée de vie d'un code (1 h, demande de l'
 const CODE_ESSAIS = 5;            // essais par code, puis il ne vaut plus rien
 const CODES_PAR_HEURE = 5;        // codes demandés par adresse et par heure
 const DEMANDES_PAR_HEURE_IP = 30; // codes demandés par connexion et par heure
+const MDP_ESSAIS = 10;            // mots de passe essayés par compte et par heure ; au-delà, il reste le code par e-mail
+const MDP_ESSAIS_IP = 30;         // mots de passe essayés par connexion et par heure
 const SESSION_JOURS = 365;        // un appareil reste connecté un an
 const SESSIONS_MAX = 10;          // appareils connectés en même temps
 const TAILLE_MAX = 3000000;       // octets de données par compte
@@ -121,6 +125,13 @@ function smtp($hote, $port, $de, $mdp, $a, $sujet, $entetes, $corps, $sansVerif 
 }
 // Les potagers sont gardés en texte et rendus tels quels : décodés en tableaux PHP, les objets vides « {} » deviendraient des listes « [] ».
 function potagers($x) { return is_string($x['donnees'] ?? null) ? json_decode($x['donnees']) : ($x['donnees'] ?? null); }
+// Ouvre une session de plus sur un compte (en mémoire) : seule l'empreinte du secret est gardée.
+function ouvrirSession(&$x, $s, $maintenant) {
+  $x['sessions'] = array_filter($x['sessions'] ?? [], fn($t) => $t > $maintenant);
+  asort($x['sessions']); while (count($x['sessions']) >= SESSIONS_MAX) array_shift($x['sessions']);
+  $x['sessions'][hash('sha256', $s)] = $maintenant + SESSION_JOURS * 86400;
+  $x['vu'] = date('c', $maintenant);
+}
 function secret() { return rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '='); }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') repondre(405, ['ok' => false]);
@@ -177,23 +188,60 @@ if ($quoi === 'entrer') {
   });
   if ($bon !== true) repondre(403, ['ok' => false, 'erreur' => $bon ?: 'code']);
   $s = secret();
-  $nouveau = modifier(dossier('comptes') . "/$id.json", function (&$x) use ($mail, $s, $maintenant) {
+  $nouveau = modifier(dossier('comptes') . "/$id.json", function (&$x) use ($mail, $s, $maintenant, &$aMdp) {
     $neuf = empty($x['email']);
     if ($neuf) $x = ['email' => $mail, 'cree' => date('c', $maintenant), 'version' => 0, 'donnees' => null, 'maj' => null, 'sessions' => []];
-    $x['sessions'] = array_filter($x['sessions'], fn($t) => $t > $maintenant);
-    asort($x['sessions']); while (count($x['sessions']) >= SESSIONS_MAX) array_shift($x['sessions']);
-    $x['sessions'][hash('sha256', $s)] = $maintenant + SESSION_JOURS * 86400;
-    $x['vu'] = date('c', $maintenant);
+    ouvrirSession($x, $s, $maintenant); $aMdp = !empty($x['mdp']);
     return [$neuf, true];
   });
-  repondre(200, ['ok' => true, 'jeton' => "$id.$s", 'nouveau' => $nouveau]);
+  repondre(200, ['ok' => true, 'jeton' => "$id.$s", 'nouveau' => $nouveau, 'mdp' => $aMdp]);
+}
+
+if ($quoi === 'entrer-mdp') {
+  $mail = adresse($q); $id = $empreinte($mail);
+  $mdp = is_string($q['mdp'] ?? null) ? $q['mdp'] : '';
+  if ($mdp === '' || strlen($mdp) > 72) repondre(403, ['ok' => false, 'erreur' => 'mdp']);
+  // L'essai est compté avant d'être vérifié : plusieurs demandes en même temps ne passent pas à travers la limite.
+  $cIp = 'mi|' . hash('sha256', 'ip|' . ($_SERVER['REMOTE_ADDR'] ?? '')); $cId = "mc|$id";
+  $trop = modifier(dossier() . '/limites.json', function (&$x) use ($cIp, $cId, $maintenant) {
+    foreach ($x as $k => $l) { $x[$k] = array_values(array_filter($l, fn($t) => $t > $maintenant - 3600)); if (!$x[$k]) unset($x[$k]); }
+    if (count($x[$cIp] ?? []) >= MDP_ESSAIS_IP || count($x[$cId] ?? []) >= MDP_ESSAIS) return [true, true];
+    $x[$cIp][] = $maintenant; $x[$cId][] = $maintenant; return [false, true];
+  });
+  if ($trop) repondre(429, ['ok' => false, 'erreur' => 'trop']);
+  $fichier = dossier('comptes') . "/$id.json";
+  $h = is_file($fichier) ? ((json_decode(file_get_contents($fichier), true) ?: [])['mdp'] ?? '') : '';
+  // Même réponse et même durée, que le compte existe ou non : on n'apprend pas qui est inscrit.
+  $bon = $h ? password_verify($mdp, $h) : !password_hash($mdp, PASSWORD_DEFAULT); // un calcul aussi long, et jamais bon
+  if (!$bon) repondre(403, ['ok' => false, 'erreur' => 'mdp']);
+  $s = secret();
+  modifier($fichier, function (&$x) use ($s, $maintenant) { ouvrirSession($x, $s, $maintenant); return [true, true]; });
+  modifier(dossier() . '/limites.json', function (&$x) use ($cId) { unset($x[$cId]); return [true, true]; });
+  repondre(200, ['ok' => true, 'jeton' => "$id.$s", 'nouveau' => false, 'mdp' => true]);
+}
+
+if ($quoi === 'mdp') {
+  [$fichier, $h] = compteDuJeton($q);
+  $mdp = is_string($q['mdp'] ?? null) ? $q['mdp'] : '';
+  $x = json_decode(file_get_contents($fichier), true) ?: [];
+  if (mb_strlen($mdp) < 8) repondre(422, ['ok' => false, 'erreur' => 'court']);
+  if (strlen($mdp) > 72 || preg_match('/[\x00-\x1f\x7f]/', $mdp)) repondre(422, ['ok' => false, 'erreur' => 'long']); // bcrypt ne lit que 72 octets
+  $bas = mb_strtolower($mdp);
+  if ($bas === ($x['email'] ?? '') || count(array_unique(mb_str_split($bas))) < 3 || in_array($bas, ['12345678', '123456789', '1234567890', '87654321', 'motdepasse', 'azertyuiop', 'azerty123', 'qwertyuiop', 'password', 'password1', 'jardinier', 'monpotager', 'misterpotager', 'mister potager'], true)) repondre(422, ['ok' => false, 'erreur' => 'facile']);
+  $mh = password_hash($mdp, PASSWORD_DEFAULT);
+  $change = modifier($fichier, function (&$x) use ($mh, $h) {
+    $avait = !empty($x['mdp']); $x['mdp'] = $mh;
+    if ($avait) $x['sessions'] = array_intersect_key($x['sessions'], [$h => 1]); // il a changé : les autres appareils devront le taper
+    return [$avait, true];
+  });
+  repondre(200, ['ok' => true, 'change' => $change]);
 }
 
 if ($quoi === 'lire' || $quoi === 'exporter') {
   [$fichier] = compteDuJeton($q);
   $x = json_decode(file_get_contents($fichier), true) ?: [];
-  if ($quoi === 'lire') repondre(200, ['ok' => true, 'email' => $x['email'], 'version' => (int)$x['version'], 'maj' => $x['maj'], 'donnees' => potagers($x)]);
-  repondre(200, ['ok' => true, 'compte' => ['email' => $x['email'], 'cree' => $x['cree'], 'derniere_connexion' => $x['vu'] ?? null, 'appareils_connectes' => count($x['sessions'] ?? []), 'derniere_sauvegarde' => $x['maj']], 'donnees' => potagers($x)]);
+  if ($quoi === 'lire') repondre(200, ['ok' => true, 'email' => $x['email'], 'version' => (int)$x['version'], 'maj' => $x['maj'], 'mdp' => !empty($x['mdp']), 'donnees' => potagers($x)]);
+  repondre(200, ['ok' => true, 'compte' => ['email' => $x['email'], 'cree' => $x['cree'], 'derniere_connexion' => $x['vu'] ?? null, 'mot_de_passe' => empty($x['mdp']) ? 'non' : 'oui (gardé sous forme chiffrée)', 'appareils_connectes' => count($x['sessions'] ?? []), 'derniere_sauvegarde' => $x['maj']], 'donnees' => potagers($x)]);
 }
 
 if ($quoi === 'ecrire') {
