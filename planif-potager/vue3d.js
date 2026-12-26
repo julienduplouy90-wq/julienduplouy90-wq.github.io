@@ -417,7 +417,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
   $("#v3Annuler").addEventListener("click", () => { annuler(); changes = Math.max(0, changes - 1); lacher(); batir(); });
 
   /* ---------- Se déplacer, zoomer, tourner ----------
-     Comme une carte : un doigt fait glisser le jardin, deux doigts zooment (le point pincé reste sous les doigts).
+     Comme une carte : un doigt fait glisser le jardin, deux doigts zooment (le point pincé reste sous les doigts) et font pivoter le jardin.
      Toucher un élément le choisit ; on le fait alors glisser au doigt. Tourner et pencher : par les boutons (ou clic droit à la souris). */
   function controles({ cx, cz, lx, lz, taille }) {
     const cible = new T.Vector3(cx, 0.3, cz), but = { az: 0.4, el: 0.9, dist: taille, x: cx, z: cz };
@@ -452,7 +452,8 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
       const c = centre(), n = doigts.size, souris = e && e.pointerType === "mouse";
       if (n === 1 && souris && (e.button === 2 || e.shiftKey)) return (geste = { mode: "tourner", px: c.x, py: c.y });
       if (n === 1 && edition && selId && !suite) { const P = touchePoint(c.x, c.y), o = P && viser(etat(), P.x, P.z); if (o && o.id === selId) return (geste = { mode: "objet", A: sol(c.x, c.y), dx: 0, dz: 0, x0: c.x, y0: c.y, t0: performance.now() }); }
-      geste = { mode: n === 2 ? "pince" : "carte", A: sol(c.x, c.y), d0: c.d, dist0: dist, x0: c.x, y0: c.y, t0: performance.now(), deja: !!suite, traces: [] };
+      const fs = [...doigts.values()];
+      geste = { mode: n === 2 ? "pince" : "carte", A: sol(c.x, c.y), A1: n === 2 && sol(fs[0].x, fs[0].y), A2: n === 2 && sol(fs[1].x, fs[1].y), tourne: false, d0: c.d, dist0: dist, x0: c.x, y0: c.y, t0: performance.now(), deja: !!suite, traces: [] };
     };
     const bas = (e) => { e.preventDefault(); touche = true; elan = null; toile.setPointerCapture(e.pointerId); doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (doigts.size > 2) return; commencer(e, doigts.size === 2); };
     const bouge = (e) => {
@@ -460,7 +461,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
       if (Math.hypot(c.x - geste.x0, c.y - geste.y0) > 8) { geste.bouge = true; dernierTap = 0; }
       if (geste.mode === "tourner") { az -= (c.x - geste.px) * 0.006; el = Math.max(EL[0], Math.min(EL[1], el + (c.y - geste.py) * 0.004)); geste.px = c.x; geste.py = c.y; fixe(); return; }
       if (geste.mode === "objet") { const P = sol(c.x, c.y); if (P && geste.A) { geste.dx = P.x - geste.A.x; geste.dz = P.z - geste.A.z; selG.position.set(geste.dx, 0, geste.dz); sale = true; } return; }
-      if (geste.mode === "pince" && geste.d0 && c.d) { dist = borneD(geste.dist0 * (geste.d0 / c.d)); }
+      if (geste.mode === "pince" && geste.d0 && c.d) { dist = borneD(geste.dist0 * (geste.d0 / c.d)); tordre(); }
       tenir(geste.A, c.x, c.y);
       geste.traces.push([performance.now(), cible.x, cible.z]); if (geste.traces.length > 6) geste.traces.shift();
       fixe();
@@ -478,6 +479,14 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
         if (edition) { const P = touchePoint(g.x0, g.y0); choisirEl(P ? viser(etat(), P.x, P.z) : null); }
       }
     };
+    // Deux doigts qui pivotent : le jardin pivote avec eux (au-delà de 10°, pour ne pas tourner en zoomant).
+    function tordre() {
+      const g = geste; if (!g.A1 || !g.A2) return;
+      const fs = [...doigts.values()], ecart = () => { placer(); const P1 = sol(fs[0].x, fs[0].y), P2 = sol(fs[1].x, fs[1].y); if (!P1 || !P2) return null; let d = Math.atan2(g.A2.z - g.A1.z, g.A2.x - g.A1.x) - Math.atan2(P2.z - P1.z, P2.x - P1.x); while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
+      const d = ecart(); if (d == null) return;
+      if (!g.tourne) { if (Math.abs(d) < 0.17) return; g.tourne = true; }
+      const az0 = az; az = az0 + d; const d2 = ecart(); if (d2 == null || Math.abs(d2) > Math.abs(d)) { az = az0 - d; const d3 = ecart(); if (d3 == null || Math.abs(d3) > Math.abs(d)) az = az0; }
+    }
     function zoomVers(f, px, py) { const A = px == null ? null : sol(px, py); touche = true; dist = borneD(dist * f); if (A) tenir(A, px, py); fixe(); }
     const molette = (e) => { e.preventDefault(); elan = null; zoomVers(Math.exp(e.deltaY * 0.0015), e.clientX, e.clientY); };
     const rien = (e) => e.preventDefault();

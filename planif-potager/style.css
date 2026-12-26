@@ -1099,12 +1099,21 @@ body.epure .panneau:not(.leger) .ligne-nom { flex-wrap: wrap; } body.epure .pann
 #sondPasser { justify-content: center; color: var(--gris); }
 
 /* Vue 3D (vue3d.js) : plein écran */
-.vue3d { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: #bfe2f0; overflow: hidden; }
-.vue3d::backdrop { background: #bfe2f0; }
+.vue3d { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: linear-gradient(#9fcbe6, #d8ecf3 55%, #f3eee2); overflow: hidden; }
+.vue3d::backdrop { background: #d8ecf3; }
 #vue3dToile { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .v3-haut { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; justify-content: space-between; gap: 8px; }
-.v3-aide { position: absolute; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: 6px 12px; border-radius: 99px; background: rgba(20,56,42,.78); color: #fff; font-size: 13px; white-space: nowrap; pointer-events: none; }
-.v3-charge { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-size: 18px; font-weight: 600; color: var(--vert); pointer-events: none; }
+.v3-aide { position: absolute; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: 6px 12px; border-radius: 99px; background: rgba(20,56,42,.78); color: #fff; font-size: 13px; width: max-content; max-width: 92vw; text-align: center; pointer-events: none; }
+.v3-charge { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; margin: 0; font-size: 18px; font-weight: 600; color: var(--vert); pointer-events: none; background: linear-gradient(#9fcbe6, #d8ecf3 55%, #f3eee2); }
+.v3-charge p { margin: 0; }
+.v3-pousse { position: relative; width: 120px; height: 90px; }
+.v3-pousse::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; border-radius: 50% 50% 10px 10px / 60% 60% 10px 10px; background: linear-gradient(#6a4429, #4a2e1b); box-shadow: inset 0 5px 0 #5da83a; }
+.v3-tige { position: absolute; left: 58px; bottom: 0; width: 5px; height: 46px; border-radius: 3px; background: #4f9e33; }
+.v3-f { position: absolute; bottom: 40px; width: 26px; height: 14px; background: #6cb845; border-radius: 0 100% 0 100%; }
+.v3-plant { position: absolute; left: 0; right: 0; top: 0; bottom: 16px; transform-origin: 50% 100%; animation: v3pousse 1.6s ease-out infinite alternate; }
+.v3-f.g { left: 34px; border-radius: 100% 0 100% 0; }
+.v3-f.d { left: 62px; }
+@keyframes v3pousse { from { transform: scaleY(.35); opacity: .6; } to { transform: scaleY(1); opacity: 1; } }
 .v3-charge[hidden] { display: none; }
 .vue3d { touch-action: none; overscroll-behavior: none; }
 .v3-boutons { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; }
@@ -1119,3 +1128,5 @@ body.epure .panneau:not(.leger) .ligne-nom { flex-wrap: wrap; } body.epure .pann
 .v3-actes .btn { flex: 1; }
 .v3-vues { position: absolute; top: calc(max(10px, env(safe-area-inset-top)) + 54px); left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
 .v3-vues .outil { height: 38px; font-size: 14px; padding: 0 14px; }
+.v3-charge { z-index: 1; }
+.v3-haut { z-index: 2; }

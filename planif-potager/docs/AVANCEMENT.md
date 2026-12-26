@@ -118,6 +118,7 @@
 - Version 85, retours de l'utilisateur sur son téléphone : le terrain est posé comme une maquette (pelouse dessus, terre sur les bords, plus de pelouse à l'infini) et la vue démarre cadrée sur lui ; clôtures et portails bien visibles, y compris dessinés en hauteur sur le plan ; allées et terrasses à coins libres ; navigation simplifiée (un doigt tourne, deux doigts zooment vers l'endroit pincé, toucher deux fois zoome) et boutons tourner, zoomer, « Tout voir » ; l'image n'est recalculée que quand elle bouge (moins lourd sur téléphone).
 - Version 86 : la vue 3D se rouvre après avoir été fermée (un canvas neuf à chaque ouverture).
 - Version 87 : navigation façon carte (un doigt fait glisser le jardin avec élan, deux doigts zooment vers l'endroit pincé ; tourner par boutons, « Vue de dessus / Vue penchée », « Tout voir ») ; modifier depuis la 3D : toucher un élément le choisit (cadre jaune), on le fait glisser, « Tourner », « Supprimer », « Annuler », enregistré sur le plan ; plus réaliste (lumière filmique, feuillage lissé, touffes d'herbe et fleurs sur la pelouse, maison avec cheminée, volets, appuis de fenêtres).
+- Version 88 : on retourne la vue en faisant pivoter deux doigts (au-delà de 10°, pour ne pas tourner en zoomant) ; écran de chargement aux couleurs de la scène, avec une pousse animée (au lieu d'un aplat bleu), et « Fermer » reste accessible pendant le chargement.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
