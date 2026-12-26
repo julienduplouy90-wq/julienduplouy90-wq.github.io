@@ -20,3 +20,6 @@ Lire `docs/PRD.md` avant toute modification : c'est la référence du périmètr
 node --test boussole/tests/logique.test.cjs
 node boussole/tests/parcours.cjs [dossier-de-captures]   # environ 15 s
 ```
+
+## Mettre en ligne
+Avec l'accord de l'utilisateur : `NODE_USE_ENV_PROXY=1 node boussole/deploy-hostinger.mjs`. Garder la même adresse (`hostinger.json`) : les réponses sont liées à l'adresse, en changer les ferait disparaître sauf restauration d'une sauvegarde.
