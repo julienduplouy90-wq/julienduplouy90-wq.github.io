@@ -727,7 +727,7 @@ function creerJardin(app) {
     if (saison.mois !== m) { saison.mois = m; q("#saisonMois").textContent = NOMS_MOIS[m]; const g = G[m], L = [[g.semer, "Semer"], [g.planter, "Planter"], [g.recolter, "Récolter"]].filter(([l]) => l.length); q("#saisonDit").innerHTML = L.length ? L.map(([l, n]) => `<span><b>${n}</b> ${esc(dit([...new Set(l.map((x) => x.replace(/ \(.*\)$/, "")))]))}</span>`).join("") : "<span>Rien à faire ce mois-ci.</span>"; }
   }
   const panneauSaison = () => `<div class="ligne-nom saison-tete"><button type="button" class="btn plein" id="saisonJoue" data-ep="jouer"></button><b id="saisonMois"></b><span id="saisonKg"></span><button type="button" class="fermer" data-ep="finsaison" aria-label="Fermer">✕</button></div><div class="saison-temps"><input type="range" id="saisonT" min="0" max="11.99" step="0.01" aria-label="Moment de l'année"><button type="button" class="btn" id="saisonVite" data-ep="vite" aria-label="Vitesse : ${vitesse} fois">×${vitesse}</button></div><div id="saisonDit"></div>`;
-  panneau.addEventListener("input", (e) => { if (e.target.id !== "saisonT" || !saison) return; saison.joue = false; saison.t = +e.target.value; majSaison(); dessinerBientot(); });
+  panneau.addEventListener("input", (e) => { if (e.target.dataset.coins === "fin" && coinsP.cale()) return coinsP.change(e.target); if (e.target.id !== "saisonT" || !saison) return; saison.joue = false; saison.t = +e.target.value; majSaison(); dessinerBientot(); });
   // Petits fruits et vigne : touffes de feuilles et fruits, gardées en image.
   function rhubarbe(g, l, w, E, r) {
     const n = Math.max(1, Math.round(Math.max(l, w) / Math.min(l, w))), R = Math.min(l, w) / 2; // un pied par largeur
@@ -936,7 +936,7 @@ function creerJardin(app) {
   const decaler = (dx, dy) => { const [x, y] = versSol(dx, dy); vue.x += x; vue.y += y; };
   const cadreE = (o) => { const P = coins(o).map((p) => ecran(...p)), X = P.map((p) => p[0]), Y = P.map((p) => p[1]); return { x1: Math.min(...X), x2: Math.max(...X), y1: Math.min(...Y), y2: Math.max(...Y) }; };
   // Ce que la vue doit pouvoir montrer : le terrain, et la photo tant qu'on trace dessus. (x, y) : son coin en haut à gauche.
-  const zone = () => { const t = S().terrain; if (!coinsP.enPhoto() || !S().calque) return { x: 0, y: 0, l: t.l, w: t.w }; const c = cadreForme(coinsP.coinsPhoto()); return c; };
+  const zone = () => { const t = S().terrain; if (!coinsP.enPhoto() || !S().calque) return { x: 0, y: 0, l: t.l, w: t.w }; const c = cadreForme([...coinsP.coinsPhoto(), ...(coinsP.cale() ? [[0, 0], [t.l, t.w]] : [])]); return c; };
   const zoomTout = () => { const t = zone(), v = visible(), c = Math.abs(Math.cos(ang)), s = Math.abs(Math.sin(ang)); return (Math.min((LW - v.gauche - 16) / (t.l * c + t.w * s), (LH - v.haut - v.bas) / (t.l * s + t.w * c))) * (coinsP.actif() ? 0.84 : 1); };
   /* Quand le panneau ou la dictée ne laisse qu'une bande, faire tenir tout le terrain dedans le rendrait minuscule :
      on garde l'échelle du plan entier à l'écran, et on montre le milieu. Le bouton ⤢ (tout) montre vraiment tout. */
@@ -1110,7 +1110,7 @@ function creerJardin(app) {
     // Arbre, arbuste ou petit fruit : transparent s'il passe au-dessus d'un autre élément, en pleine couleur sinon.
     const caches = etapes.map(([, o, q], i) => FEUILLES.has(q) && etapes.some(([, x, z], j) => j < i && z !== q && z !== "revetement" && z !== "vitres" && Number.isFinite(x.x) && survole(o, x)));
     const cE = new Map(), cadreV = (o) => cE.get(o) || (cE.set(o, cadreE(o)), cE.get(o)), dehors = (o) => { const c = cadreV(o); return c.x2 < -40 || c.y2 < -40 || c.x1 > LW + 40 || c.y1 > LH + 40; };
-    for (const [i, [, o, q]] of etapes.entries()) { if (o.cols && dehors(o)) continue; if (caches[i] && o !== attente && !coinsP.enPhoto()) ctx.globalAlpha = 0.42; else if (o === attente) ctx.globalAlpha = 0.62; else if (calque) ctx.globalAlpha = coinsP.enPhoto() ? 0.35 : o === sel || o === coinsP.elt() ? 0.55 : 0.8; else if (q === "arbre" && sel && sel !== o && survole(o, sel)) ctx.globalAlpha = 0.5; peindre(ctx, o, q); ctx.globalAlpha = 1; }
+    for (const [i, [, o, q]] of etapes.entries()) { if (o.cols && dehors(o)) continue; if (caches[i] && o !== attente && !coinsP.enPhoto()) ctx.globalAlpha = 0.42; else if (o === attente) ctx.globalAlpha = 0.62; else if (calque) ctx.globalAlpha = coinsP.cale() ? 0.6 : coinsP.enPhoto() ? 0.35 : o === sel || o === coinsP.elt() ? 0.55 : 0.8; else if (q === "arbre" && sel && sel !== o && survole(o, sel)) ctx.globalAlpha = 0.5; peindre(ctx, o, q); ctx.globalAlpha = 1; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     // Noms, quand il y a la place
     ctx.font = '600 11.5px "Outfit", system-ui, sans-serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
@@ -1704,13 +1704,14 @@ function creerJardin(app) {
   $("#terCiel").onclick = () => { $("#terrainDlg").close(); ciel.ouvrir(); };
   $("#terCielVide").onclick = () => ciel.ouvrir(); $("#terAutre").onclick = () => { $("#terrainDlg").close(); app.nouveauPotager(); };
   $("#terSansPhoto").onclick = () => { coinsP.retirer(); $("#terSansPhoto").hidden = true; app.info("Photo retirée ✔"); };
+  $("#terRecaler").onclick = () => { $("#terrainDlg").close(); if (choisi) choisir(null); coinsP.recaler(); };
   $("#terCoins").onclick = () => { $("#terrainDlg").close(); choisir(null); app.versJardin(); coinsP.ouvrir(null); toutVoir(true); };
   /* ---------- Taille du terrain ---------- */
   let formeT = "rect"; // la forme choisie dans la fenêtre ; « libre » : celle qui est déjà tracée
   $("#terFormes").innerHTML = Object.entries(FORMES_TERRAIN).map(([c, [n, F]]) => `<button type="button" data-forme="${c}"><svg viewBox="-2 -2 36 28" aria-hidden="true"><polygon points="${F.map(([x, y]) => [x * 32, y * 24].join()).join(" ")}"/></svg>${n}</button>`).join("");
   const montrerForme = (c) => { formeT = c; for (const b of $("#terFormes").children) b.setAttribute("aria-pressed", b.dataset.forme === c); $("#terAide").hidden = c === "rect" || c === "libre"; };
   $("#terFormes").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) montrerForme(b.dataset.forme); });
-  function ouvrirTerrain(neuf) { const t = S().terrain; neuf ||= !t && !S().exemple && S().planches.every((p) => !Object.keys(p.cases).length); $("#terDebut").innerHTML = app.optionsDebut(S().debut || (neuf ? app.ceMois() : "")); $("#terL").value = t ? t.l / 100 : ""; $("#terW").value = t ? t.w / 100 : ""; $("#terTitre").textContent = t ? "Mon terrain" : "Quelle taille fait votre terrain ?"; $("#terOk").textContent = t ? "Valider" : "Créer mon jardin"; $("#terErreur").hidden = true; montrerForme(t?.pts ? "libre" : "rect"); $("#terCoins").hidden = $("#terAutre").hidden = !t || !!S().exemple; $("#terSansPhoto").hidden = !coinsP.aPhoto(); }
+  function ouvrirTerrain(neuf) { const t = S().terrain; neuf ||= !t && !S().exemple && S().planches.every((p) => !Object.keys(p.cases).length); $("#terDebut").innerHTML = app.optionsDebut(S().debut || (neuf ? app.ceMois() : "")); $("#terL").value = t ? t.l / 100 : ""; $("#terW").value = t ? t.w / 100 : ""; $("#terTitre").textContent = t ? "Mon terrain" : "Quelle taille fait votre terrain ?"; $("#terOk").textContent = t ? "Valider" : "Créer mon jardin"; $("#terErreur").hidden = true; montrerForme(t?.pts ? "libre" : "rect"); $("#terCoins").hidden = $("#terAutre").hidden = !t || !!S().exemple; $("#terSansPhoto").hidden = $("#terRecaler").hidden = !coinsP.aPhoto(); }
   $("#btnTerrain").onclick = () => { ouvrirTerrain(); app.ouvrirDlg("#terrainDlg"); };
   $("#terCreer").onclick = () => $("#btnTerrain").onclick();
   $("#terrainForm").addEventListener("submit", (e) => {
