@@ -13,7 +13,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche }) {
   $("#plan3dB").addEventListener("click", ouvrir);
   $("#v3Fermer").addEventListener("click", () => dlg.close());
   $("#v3Photo").addEventListener("click", photo);
-  dlg.addEventListener("close", fermer);
+  dlg.addEventListener("close", () => { if (!dlg.open) fermer(); }); // rouverte aussitôt : ouvrir() a déjà rangé la vue d'avant
 
   async function ouvrir() {
     ouvrirDlg("#vue3dDlg");
@@ -21,6 +21,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche }) {
     try { T = T || (await import(`./vendor/three.module.min.js?v=${V3D}`)); }
     catch { dlg.close(); info("La vue 3D n'a pas pu se charger. Réessayez avec du réseau."); return; }
     if (!dlg.open) return;
+    fermer(); // s'il reste une vue précédente
     // Un canvas neuf à chaque ouverture : celui d'avant a perdu son contexte graphique à la fermeture (sinon la 2e ouverture échoue).
     const neuve = toile.cloneNode(false); toile.replaceWith(neuve); toile = neuve;
     try { construire(etat()); }
