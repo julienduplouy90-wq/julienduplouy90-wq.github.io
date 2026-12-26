@@ -12,6 +12,7 @@
    Seule l'empreinte de la clé est ici : le dépôt est public. */
 const EMPREINTE = '91705b60932a9ae02b70a4f098b172c4ec45df71ea120c4114b71478e5ac229a';
 const MAX_PAR_JOUR = 500; // au-delà, un robot
+const GARDE = '-3 years'; // durée annoncée dans vos-donnees.html : passé ce délai après l'inscription, l'adresse est effacée
 const MONTRER_DES = 100; // en dessous, l'appli n'affiche pas le nombre de personnes (choix de l'utilisateur) ; le tableau de bord, si
 // Réponses possibles à la question d'ouverture ; « passe » : la personne n'a pas répondu.
 const CHOIX = ['plaisir' => 'Le plaisir et la table', 'surplus' => 'Manger et vendre un peu le surplus', 'revenu' => 'En tirer un revenu', 'passe' => 'Passé'];
@@ -164,6 +165,8 @@ function modifier($d, $faire) {
   if (!$f || !flock($f, LOCK_EX)) return null;
   $x = json_decode(stream_get_contents($f), true) ?: [];
   $x += ['jours' => [], 'liste' => [], 'usage' => [], 'nouvelles' => []];
+  // Chaque visite passe ici : les adresses trop vieilles partent toutes seules.
+  $limite = date('Y-m-d', strtotime(GARDE)); $x['liste'] = array_filter($x['liste'], fn($j) => !is_string($j) || $j >= $limite); $x['nouvelles'] = array_filter($x['nouvelles'], fn($v) => ($v['date'] ?? $limite) >= $limite);
   $r = $faire($x);
   $txt = json_encode($x);
   rewind($f); ftruncate($f, 0); fwrite($f, $txt); fflush($f); flock($f, LOCK_UN); fclose($f);

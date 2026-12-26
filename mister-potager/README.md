@@ -1,6 +1,6 @@
 # Site de présentation de Mister Potager
 
-Une page sans build : `index.html`, `style.css`, `annee.js`, `visite.js`. L'application elle-même est dans `planif-potager/`.
+Une page sans build : `index.html`, `style.css`, `annee.js`, `visite.js`, et deux pages de texte : `mentions-legales.html`, `vos-donnees.html` (à tenir à jour dès que l'appli garde ou envoie autre chose, par exemple si « Mon compte » revient). L'application elle-même est dans `planif-potager/`.
 
 - **Adresse de l'application** : `app/`, à côté de cette page (trois liens et `data-appli` dans `index.html`).
 - **En ligne** : https://misterpotager.com/ depuis le 2026-12-26, l'application sous `/app/`, par `planif-potager/deploy-hostinger.mjs` (les deux partent ensemble).
@@ -13,6 +13,6 @@ Une page sans build : `index.html`, `style.css`, `annee.js`, `visite.js`. L'appl
 ## Avant l'ouverture au public
 
 - [x] Nom de domaine
-- [ ] Mentions légales et confidentialité (identité de l'éditeur à fournir)
+- [x] Mentions légales et « Vos données »
 - [ ] Retirer `noindex`
 - [ ] Relire « Gratuit pour le moment » si le paiement existe

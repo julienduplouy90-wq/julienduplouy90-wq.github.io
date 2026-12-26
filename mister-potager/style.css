@@ -87,3 +87,7 @@ footer { background: #0e291e; color: var(--creme); padding: 24px max(var(--bord)
 }
 @media (min-width: 861px) { .annee input { grid-column: 3; } .lettres { grid-column: 3; grid-row: 2; } .annee output { grid-row: 1 / 3; } .annee button { grid-row: 1 / 3; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .vue img, .jardin { transition: none; } }
+/* Mentions légales et « Vos données » */
+.legal .tete { background: var(--vert); color: var(--creme); padding: 14px max(var(--bord), calc((100vw - 760px) / 2)); }
+.legal main { max-width: 760px; margin: 0 auto; padding: 40px 18px 64px; } .legal h1 { font-size: clamp(34px, 5vw, 50px); margin-bottom: 20px; } .legal h2 { font-size: 24px; margin: 36px 0 10px; }
+.legal main p, .legal main ul { margin: 0 0 12px; } .legal main ul { padding-left: 22px; } .legal li { margin-bottom: 7px; } .legal main a { color: var(--vert); overflow-wrap: anywhere; } .legal .chapo { background: var(--creme); border-radius: 14px; padding: 16px 18px; font-weight: 500; } .legal .doux { margin-top: 36px; font-size: 15px; opacity: .75; }

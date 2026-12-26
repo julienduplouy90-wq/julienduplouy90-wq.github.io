@@ -68,7 +68,7 @@ else {
   execFileSync("mkdir", [join(extra, "app")]);
   execFileSync("cp", ["-r", ...SERVIS.map((f) => join(here, f)), join(extra, "app")]);
 }
-// Caché des moteurs de recherche (en-tête noindex) tant que les mentions légales manquent ; les réseaux sociaux, eux, peuvent lire l'image de partage.
+// Caché des moteurs de recherche (en-tête noindex) jusqu'à l'accord de l'utilisateur pour l'ouverture (les mentions légales sont faites) ; les réseaux sociaux, eux, peuvent lire l'image de partage.
 await writeFile(join(extra, "robots.txt"), "User-agent: *\nAllow: /\n");
 await writeFile(join(extra, ".htaccess"), `RewriteEngine On
 ${ANCIENNE ? `RewriteRule ^presentation(/.*)?$ https://${cfg.domain}/ [R=302,L]` : `RewriteCond %{HTTP_HOST} ^www\\. [NC]
