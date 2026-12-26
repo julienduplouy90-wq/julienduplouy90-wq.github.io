@@ -37,6 +37,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 .graph { position: relative; touch-action: pan-y; border-radius: 8px; } .bars { display: flex; align-items: flex-end; height: 110px; border-bottom: 1px solid #cfd6c8; } .bars i { flex: 1 1 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; } .bars i::before { content: ""; width: calc(100% - 2px); max-width: 28px; height: var(--h); background: var(--feuille); border-radius: 4px 4px 0 0; } .bars i.la { background: #eef2e8; } .bars i.la::before { background: var(--vert); }
 .dates { display: flex; justify-content: space-between; margin-top: 4px; font-size: 14px; color: var(--gris); }
 .ligne { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .ligne .btn { flex: none; }
+#insT b { font-size: 40px; line-height: 1; font-weight: 700; margin-right: 8px; color: var(--vert); } #inscrits .ligne { border-top: 1px solid var(--ligne); padding-top: 14px; }
+#ins li { padding: 10px 0; border-top: 1px solid var(--ligne); } #ins b { display: block; font-weight: 600; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
 #usage { margin-top: 8px; } #usage li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--ligne); } #usage b { font-weight: 600; white-space: nowrap; }
 details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; } summary::-webkit-details-marker { display: none; } summary::after { content: "▾"; color: var(--gris); } details[open] > summary::after { transform: rotate(180deg); }
 .reg { padding: 7px 18px; display: block; } .reg section { display: grid; gap: 10px; border-top: 1px solid var(--ligne); padding: 16px 0; } .etat { margin-left: auto; font-size: 14px; color: #8a4b00; }
@@ -50,9 +52,11 @@ form { display: grid; gap: 10px; } label { display: grid; gap: 4px; font-size: 1
   <div class="per" role="group" aria-label="Période"><button type="button" data-p="7">7 jours</button><button type="button" data-p="30">30 jours</button><button type="button" data-p="0">Tout</button></div>
   <section class="trois" aria-label="Les chiffres"><ul><li><b id="nS"></b><span id="tS"></span></li><li><b id="nA"></b><span id="tA"></span></li><li><b id="nR"></b><span id="tR"></span></li></ul><p id="avis"></p></section>
   <section class="carte" id="jours"><h2>L'appli, jour par jour</h2><div class="graph" id="graph" tabindex="0" role="group" aria-label="Ouvertures de l'appli par jour. Flèches gauche et droite pour changer de jour."></div><p class="doux" id="lire" role="status"></p></section>
-  <section class="carte"><div class="ligne"><h2 id="mailsT"></h2><button type="button" class="btn" id="copierN">Copier</button></div>
-    <div class="ligne" id="attenteL"><span id="attenteT"></span><button type="button" class="btn" id="copierA">Copier</button></div>
-    <div><p id="usageT"></p><ul id="usage"></ul></div></section>
+  <section class="carte" id="inscrits"><h2 id="insT"></h2><p class="doux" id="insD"></p>
+    <ul id="ins"></ul><button type="button" class="btn" id="insPlus"></button>
+    <div class="ligne" id="nouvL"><span id="nouvT"></span><button type="button" class="btn" id="copierN">Copier</button></div>
+    <div class="ligne" id="attenteL"><span id="attenteT"></span><button type="button" class="btn" id="copierA">Copier</button></div></section>
+  <section class="carte"><div><p id="usageT"></p><ul id="usage"></ul></div></section>
   <details class="carte reg" id="reg"><summary><h2>Réglages</h2><span class="etat" id="etat"></span></summary>
     <section><h3>Boîte e-mail de l'appli</h3><p class="doux" id="mailE" role="status">…</p>
       <form id="mailF"><label>Adresse<input type="email" id="mailA" autocomplete="username" value="contact@misterpotager.com" required></label><label>Mot de passe de cette boîte<input type="password" id="mailM" autocomplete="current-password" required></label><button class="btn" id="mailB">Brancher et envoyer un essai</button><small>Le mot de passe reste sur votre serveur. Il ne sert qu'à envoyer les codes de connexion.</small></form></section>
@@ -93,12 +97,21 @@ const G = $("#graph"), viser = (e) => { const r = G.getBoundingClientRect(); mon
 G.addEventListener("pointermove", viser); G.addEventListener("pointerdown", viser); G.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && montrer(-1));
 G.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); montrer(ici < 0 ? L.length - 1 : Math.max(0, Math.min(L.length - 1, ici + d))); } });
 $(".per").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (b) { per = +b.dataset.p; dessiner(); } }); $("#re").onclick = () => location.reload();
-// Les e-mails : deux listes, deux accords différents, donc deux boutons. La liste d'attente ne se montre que si elle contient quelqu'un.
-const copier = (id, lignes) => { const b = $(id); b.hidden = !lignes.length; b.onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(lignes.join("\n")); } catch { ok = false; } b.textContent = ok ? "Copié ✔" : "Copie impossible"; setTimeout(() => (b.textContent = "Copier"), 2000); }; };
-const NV = DON.nouvelles || [], A = [...DON.liste].reverse(), U = DON.usage || {}, REP = [["plaisir", "Le plaisir et la table"], ["surplus", "Manger et vendre un peu"], ["revenu", "En tirer un revenu"]], rep = REP.reduce((n, [k]) => n + (U[k] || 0), 0);
-$("#mailsT").textContent = NV.length ? `${f(NV.length)} e-mail${s(NV.length)} pour vos nouvelles` : "Pas encore d'e-mail laissé"; copier("#copierN", NV.length ? ["email;reponse;date", ...NV.map((x) => x.join(";"))] : []);
+// Les inscrits : une ligne par adresse, même si elle est dans plusieurs listes. Chaque bouton ne copie que les adresses qui ont donné cet accord-là.
+const copier = (id, lignes) => { $(id).onclick = async () => { const b = $(id); let ok = true; try { await navigator.clipboard.writeText(lignes.join("\n")); } catch { ok = false; } b.textContent = ok ? "Copié ✔" : "Copie impossible"; setTimeout(() => (b.textContent = "Copier"), 2000); }; };
+const NV = DON.nouvelles || [], A = [...DON.liste].reverse(), CP = DON.comptes || [], U = DON.usage || {}, REP = [["plaisir", "Le plaisir et la table"], ["surplus", "Manger et vendre un peu"], ["revenu", "En tirer un revenu"]], rep = REP.reduce((n, [k]) => n + (U[k] || 0), 0);
+const INS = new Map(), noter = (m, d, quoi) => { const x = INS.get(m) || { d, q: [] }; if (d && (!x.d || d < x.d)) x.d = d; x.q.push(quoi); INS.set(m, x); };
+CP.forEach(([m, d]) => noter(m, d, "a un compte")); NV.forEach(([m, , d]) => noter(m, d, "veut vos nouvelles")); A.forEach(([m, d]) => noter(m, d, "attend la version complète"));
+const TOUS = [...INS].sort((a, b) => (b[1].d || "").localeCompare(a[1].d || "")), DEBUT = 10;
+$("#insT").innerHTML = TOUS.length ? `<b>${f(TOUS.length)}</b>inscrit${s(TOUS.length)}` : "Pas encore d'inscrit"; $("#insD").textContent = TOUS.length ? "Une personne compte une seule fois. Les plus récents d'abord." : "Les adresses s'afficheront ici dès que quelqu'un laissera la sienne.";
+function lister(tout) {
+  $("#ins").replaceChildren(...TOUS.slice(0, tout ? TOUS.length : DEBUT).map(([m, x]) => { const li = document.createElement("li"), b = document.createElement("b"), p = document.createElement("small"); b.textContent = m; p.textContent = [x.d && `Le ${jour(x.d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}`, ...x.q].filter(Boolean).join(" · "); li.append(b, p); return li; }));
+  $("#ins").hidden = !TOUS.length; $("#insPlus").hidden = TOUS.length <= DEBUT; $("#insPlus").textContent = tout ? "Réduire la liste" : `Voir les ${f(TOUS.length)} inscrits`; $("#insPlus").onclick = () => { lister(!tout); if (tout) $("#inscrits").scrollIntoView(); };
+}
+lister(false);
+$("#nouvL").hidden = !NV.length; $("#nouvT").textContent = `${f(NV.length)} e-mail${s(NV.length)} pour vos nouvelles`; copier("#copierN", ["email;reponse;date", ...NV.map((x) => x.join(";"))]);
 $("#attenteL").hidden = !A.length; $("#attenteT").textContent = `${f(A.length)} e-mail${s(A.length)} pour la version complète`; copier("#copierA", A.map((x) => x[0]));
-$("#usageT").className = rep ? "" : "doux"; $("#usageT").textContent = rep ? "Leur potager, c'est pour…" : "Et personne n'a encore dit à quoi sert son potager.";
+$("#usageT").className = rep ? "" : "doux"; $("#usageT").textContent = rep ? "Leur potager, c'est pour…" : "Personne n'a encore dit à quoi sert son potager.";
 if (rep) $("#usage").innerHTML = REP.map(([k, t]) => `<li><span>${t}</span><b>${f(U[k] || 0)}</b></li>`).join("");
 // Ouvrir ce tableau suffit : sur ce navigateur, l'appli et le site ne comptent alors plus rien (complete.js, visite.js).
 const MOI = "planif-potager-moi"; let moi = "1"; try { moi = localStorage.getItem(MOI) ?? "1"; localStorage.setItem(MOI, moi); } catch { moi = "0"; }
@@ -163,6 +176,8 @@ if ($methode === 'GET') {
   $don = ['auj' => date('Y-m-d'), 'heure' => date('H:i'), 'jours' => (object)[], 'liste' => array_map(null, array_map('strval', array_keys($liste)), array_values($liste))];
   $don['usage'] = (object)($x['usage'] ?? []);
   $don['nouvelles'] = array_map(fn($m, $v) => [(string)$m, $v['choix'] ?? '', $v['date'] ?? ''], array_keys($x['nouvelles'] ?? []), array_values($x['nouvelles'] ?? []));
+  // Les comptes (compte.php) : adresse et date de création, lues en tête de fichier, sans ouvrir les potagers.
+  $don['comptes'] = []; foreach (($d ? glob("$d/comptes/*.json") : null) ?: [] as $c) if (preg_match('/^\{"email":("(?:[^"\\\\]|\\\\.)*"),"cree":"(\d{4}-\d\d-\d\d)/', (string)file_get_contents($c, false, null, 0, 600), $m)) $don['comptes'][] = [json_decode($m[1]), $m[2]];
   $t = []; foreach ($jours as $j => $v) { $r = (int)($v['ouverture_retour'] ?? 0); $t[$j] = [max(0, (int)($v['ouverture'] ?? 0) - $r), $r, max(0, (int)($v['site'] ?? 0) - (int)($v['site_retour'] ?? 0))]; } // des personnes : celles qui reviennent sont à part
   if ($t) $don['jours'] = $t;
   header('Content-Type: text/html; charset=utf-8');
