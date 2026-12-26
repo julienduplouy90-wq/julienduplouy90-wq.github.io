@@ -701,7 +701,15 @@ const meteo = creerMeteo({ signaler: (l) => signaler("meteo", l), isoJour: () =>
 creerComplete({ $, info: (t) => info(t), ouvrirDlg, isoJour: () => isoJour() });
 creerSondage({ $, info: (t) => info(t), ouvrirDlg });
 creerCompte({ $, esc: (t) => esc(t), info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg });
-creerVue3d({ $, etat: () => S, info: (t) => info(t), ouvrirDlg, memo, rendre, annuler, demander, nomDe: (o) => jardin.nomDe(o), lacher: () => jardin.essais.choisir(null) });
+creerVue3d({ $, etat: () => S, info: (t) => info(t), ouvrirDlg, plants: tousPlants, fiche: fiche3d });
+// Vue 3D : ce qui est planté là où l'on touche. o : planche ou élément du jardin ; t : le plant touché, s'il y en a un.
+function fiche3d(o, t) {
+  const nb = (n) => `${fmt(n)} plant${n > 1 ? "s" : ""}`, ou = esc(jardin.nomDe(o));
+  if (!o.cols) return `<b>${ou}</b>`;
+  const N = {}; for (const x of tousPlants(o)) N[x.id] = (N[x.id] || 0) + nbPlants(CULTURE[x.id], x.w * x.h);
+  if (t) { const c = CULTURE[t.id], q = quandRec({ c, serre: !!o.serre }); return `<div class="v3-tete"><i>${ico(c)}</i><div><b>${nomC(c)}${c.variete ? " " + esc(c.variete) : ""}</b><small>${nb(N[t.id])} · ${ou}${q && q !== "—" ? `<br>Récolte : ${q}` : ""}</small></div></div>`; }
+  const l = Object.keys(N); return `<b>${ou}</b>` + (l.length ? `<ul class="v3-liste">${l.map((id) => `<li><i>${ico(CULTURE[id])}</i>${nomC(CULTURE[id])}${CULTURE[id].variete ? " " + esc(CULTURE[id].variete) : ""} · ${nb(N[id])}</li>`).join("")}</ul>` : "<small>Rien de planté pour l'instant</small>");
+}
 function montrerPotager(s, meme) { S = s; if (!meme) { histo.length = 0; refaits = []; refaitsAvant = []; essais = {}; ouverte = null; jardin.abandonner(); majAnnuler(); } if (!meme) $("#toast").hidden = true; rendre(); if (!meme) jardin.recadrer(); }
 const potagers = creerPotagers({ ...demarrage, repartir() { const n = exemple(); n.climat = S.climat; montrerPotager(n); allerA("plan"); ouvrirAccueil(true); }, montrer: montrerPotager, $, esc, etat: () => S, nettoyer, surface, planVide, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, composer: () => suite.ouvrirFaire(true), versPlan: () => { $('.onglet[data-v="plan"]').click(); jardin.demanderTaille(); }, parLeCiel: (creer) => jardin.parLeCiel(creer) });
 $("#potDebut").addEventListener("change", (e) => { memo(); poserDebut(e.target.value); rendre(); potagers.redessiner(); info(S.debut ? `Dates recalées : démarrage en ${debutLong(S.debut)}` : "Dates recalées sur une année entière"); });
