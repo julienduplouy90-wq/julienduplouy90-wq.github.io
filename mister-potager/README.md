@@ -14,5 +14,5 @@ Une page sans build : `index.html`, `style.css`, `annee.js`, `visite.js`, et deu
 
 - [x] Nom de domaine
 - [x] Mentions légales et « Vos données »
-- [ ] Retirer `noindex`
+- [x] Retirer `noindex` (2026-12-26 ; `/app/` et l'ancienne adresse restent cachés de Google)
 - [ ] Relire « Gratuit pour le moment » si le paiement existe
