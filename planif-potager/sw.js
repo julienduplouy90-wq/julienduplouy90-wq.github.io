@@ -1,11 +1,13 @@
 /* Hors-ligne : tout est gardé dès la première visite (photos comprises).
    Page : réseau d'abord, mais 3 s au plus (réseau faible au jardin). Le reste : cache d'abord.
    V doit être égal au ?v= de index.html. */
-const V = "119";
+const V = "120";
 const CACHE = "planif-potager-v" + V;
 importScripts("data.js?v=" + V);
-const FICHIERS = ["./", "style.css?v=" + V, "data.js?v=" + V, "varietes.js?v=" + V, "credits.js?v=" + V, "forme.js?v=" + V, "ciel.js?v=" + V, "jardin.js?v=" + V, "app.js?v=" + V, "parler.js?v=" + V, "voix.js?v=" + V, "sol.js?v=" + V, "journal.js?v=" + V, "depenses.js?v=" + V, "protege.js?v=" + V, "poules.js?v=" + V, "eau.js?v=" + V, "potagers.js?v=" + V, "quantites.js?v=" + V, "ranger.js?v=" + V, "apres.js?v=" + V, "suite.js?v=" + V, "dossier.js?v=" + V, "complete.js?v=" + V, "sondage.js?v=" + V, "compte.js?v=" + V, "vue3d.js?v=" + V, "demo3d.js?v=" + V, "vendor/three.module.min.js?v=" + V, "meteo.js?v=" + V, "img/pousse.webp", "img/pousse.mp4?v=" + V, "img/pousse-merle.mp3?v=" + V, "img/pousse-feuilles.mp3?v=" + V, "icones/mister-64.png", "icones/mister-192.png", "icones/mister.webp", "icones/mister-tomate.webp", "icones/mister-lunettes.webp", "manifest.webmanifest", "polices/outfit.woff2", "polices/mister.woff2"];
+const FICHIERS = ["./", "style.css?v=" + V, "data.js?v=" + V, "varietes.js?v=" + V, "credits.js?v=" + V, "forme.js?v=" + V, "ciel.js?v=" + V, "jardin.js?v=" + V, "app.js?v=" + V, "parler.js?v=" + V, "voix.js?v=" + V, "sol.js?v=" + V, "journal.js?v=" + V, "depenses.js?v=" + V, "protege.js?v=" + V, "poules.js?v=" + V, "eau.js?v=" + V, "potagers.js?v=" + V, "quantites.js?v=" + V, "ranger.js?v=" + V, "apres.js?v=" + V, "suite.js?v=" + V, "dossier.js?v=" + V, "complete.js?v=" + V, "sondage.js?v=" + V, "compte.js?v=" + V, "realisme.js?v=" + V, "vue3d.js?v=" + V, "demo3d.js?v=" + V, "vendor/three.module.min.js?v=" + V, "meteo.js?v=" + V, "img/pousse.webp", "img/pousse.mp4?v=" + V, "img/pousse-merle.mp3?v=" + V, "img/pousse-feuilles.mp3?v=" + V, "icones/mister-64.png", "icones/mister-192.png", "icones/mister.webp", "icones/mister-tomate.webp", "icones/mister-lunettes.webp", "manifest.webmanifest", "polices/outfit.woff2", "polices/mister.woff2"];
 const PHOTOS = CULTURES.map((c) => `img/${c.id}.webp`);
+// Les photos de la vue 3D (matieres/, 3,7 Mo) : gardées à la première ouverture de la 3D, et d'une version à l'autre (leur adresse change quand une photo change).
+const MATIERES = "planif-potager-matieres";
 const neuf = (u) => new Request(u, { cache: "reload" });
 
 self.addEventListener("install", (e) => {
@@ -16,7 +18,7 @@ self.addEventListener("install", (e) => {
   self.skipWaiting();
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("planif-potager-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("planif-potager-") && k !== CACHE && k !== MATIERES).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 async function page(req) {
@@ -28,7 +30,7 @@ async function page(req) {
   catch { return (await garde()) || Response.error(); }
 }
 async function fichier(req) {
-  const c = await caches.open(CACHE);
+  const c = await caches.open(/\/matieres\//.test(req.url) ? MATIERES : CACHE);
   const deja = await c.match(req);
   if (deja) return deja;
   try {

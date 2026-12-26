@@ -173,3 +173,11 @@ Règles dans `meteo.js`. Seuils tirés de résumés de recherche, pages non lues
 
 - `img/pousse.mp4` : image de synthèse faite pour l'app avec Blender (Cycles), pas une photo. Terre « farm_soil » et lumière « sunny_rose_garden » de [Poly Haven](https://polyhaven.com/license), CC0 (libres de droits, sans mention obligatoire). Recette : `docs/pousse.py`.
 - `img/pousse-merle.mp3` et `img/pousse-feuilles.mp3` : vrais enregistrements de [Freesound](https://freesound.org), tous CC0 (libres de droits, sans mention obligatoire), coupés à 2,9 s et adoucis. Le premier : merle [725332](https://freesound.org/s/725332/) (Sacha.Julien), terre remuée [696531](https://freesound.org/s/696531/) (dhallcomposer), feuillage [523776](https://freesound.org/s/523776/) (Sonoticai). Le second : « Plant Growing » [648958](https://freesound.org/s/648958/) (IENBA).
+
+## Matières, feuilles et ciels de la vue 3D (v120)
+
+Dossier `matieres/`, tout est CC0 (libre de droits, sans mention obligatoire). Préparation : `docs/matieres/` (taille, raccords, clarté égale, feuilles détourées et rangées sur une seule planche).
+
+- [Poly Haven](https://polyhaven.com/license). Matières : farm_soil, brown_planks_09, clay_roof_tiles_03, roof_slates_03, precast_stone_paving, stone_pavers, concrete_floor_01, gravel_floor, dirt_floor, wood_chips, bark_brown_02. Ciels et horizons : spaichingen_hill (beau), sunflowers (nuages), lythwood_field (gris). Feuilles : nettle_plant, shrub_01, weed_plant_02, dandelion_01, celandine_01, tree_small_02, fern_02, searsia_lucida.
+- [ambientCG](https://docs.ambientcg.com/license/) : Grass005 (herbe).
+- Les feuilles sont de vraies feuilles photographiées, choisies pour leur ressemblance avec chaque légume et recolorées : ce ne sont pas des photos du légume lui-même.
