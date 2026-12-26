@@ -1,4 +1,10 @@
 "use strict";
+/* Une visite du site : comptée une fois par jour et par appareil, sans identifiant, comme dans l'appli (planif-potager/attente.php). */
+addEventListener("load", () => {
+  const K = "planif-potager-site", d = new Date(), auj = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; let avant;
+  try { if (navigator.webdriver || localStorage.getItem("planif-potager-moi") === "1") return; avant = localStorage.getItem(K); if (avant === auj) return; } catch { return; }
+  fetch(document.documentElement.dataset.appli + "attente.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ quoi: "site", ...(avant ? { retour: true } : {}) }) }).then((r) => { if (r.ok) localStorage.setItem(K, auj); }).catch(() => {});
+}, { once: true });
 /* La 3D : deux films courts qui tournent quand on les voit, et la vraie vue 3D de l'application en plein écran (./?demo3d, voir planif-potager/demo3d.js). */
 {
   const APPLI = document.documentElement.dataset.appli, dlg = document.getElementById("visite"), attente = document.getElementById("visiteAttente"), mot = document.getElementById("visiteMot");

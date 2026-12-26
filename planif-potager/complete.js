@@ -5,6 +5,7 @@ function creerComplete({ $, info, ouvrirDlg, isoJour }) {
   const envoyer = async (x) => { const r = await fetch("attente.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(x) }); if (!r.ok) throw new Error(r.status); return r.json(); };
   // Une fois par jour et par appareil ; jamais pour un navigateur piloté par un robot de contrôle.
   function compter(quoi) {
+    if (/\.hostingersite\.com$/.test(location.hostname)) return; // l'ancienne adresse envoie vers la nouvelle, qui compte
     if (aMoi() || navigator.webdriver || !/^http/.test(location.protocol)) return;
     const k = "planif-potager-" + quoi; let avant; try { avant = localStorage.getItem(k); if (avant === isoJour()) return; } catch { return; }
     envoyer({ quoi, ...(avant ? { retour: true } : {}) }).then(() => { try { localStorage.setItem(k, isoJour()); } catch {} }, () => {}); // hors ligne : tant pis
