@@ -243,7 +243,7 @@ if ($quoi === 'effacer') {
   $ok = modifier($d, function (&$x) use ($mail) { unset($x['liste'][$mail], $x['nouvelles'][$mail]); return true; });
   if ($ok && ($q['compte'] ?? false) === true) { // mêmes fichiers que compte.php, nommés par l'empreinte de l'adresse
     $id = hash('sha256', 'mister-potager|' . $mail);
-    foreach (["$d/codes/$id.json", "$d/comptes/$id.json"] as $c) if (is_file($c) && !@unlink($c)) $ok = false;
+    foreach (["$d/codes/$id.json", "$d/comptes/$id.json", ...(glob("$d/photos/$id-*") ?: [])] as $c) if (is_file($c) && !@unlink($c)) $ok = false;
   }
   repondre($ok ? 200 : 503, ['ok' => (bool)$ok]);
 }

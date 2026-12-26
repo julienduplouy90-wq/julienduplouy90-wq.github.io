@@ -1355,7 +1355,7 @@ function demander(txt) {
   });
 }
 let tt;
-function info(txt) { const t = $("#toast"); (document.querySelector("dialog[open]") || document.body).append(t); /* une fenêtre ouverte cacherait le message */ t.textContent = String(txt).replace(/✔/g, "✓"); /* sur iPhone, ✔ devient une image noire, invisible ici */ t.hidden = false; clearTimeout(tt); tt = setTimeout(() => { t.hidden = true; }, 3500); }
+function info(txt) { const t = $("#toast"); (document.querySelector("dialog[open]") || document.body).append(t); /* une fenêtre ouverte cacherait le message */ t.textContent = String(txt).replace(/✔/g, "✓"); /* sur iPhone, ✔ devient une image noire, invisible ici */ t.hidden = false; clearTimeout(tt); tt = setTimeout(() => { t.hidden = true; }, Math.max(3500, t.textContent.length * 55)); }
 
 addEventListener("close", (e) => { if (e.target.contains?.($("#toast"))) (document.querySelector("dialog[open]") || document.body).append($("#toast")); }, true);
 

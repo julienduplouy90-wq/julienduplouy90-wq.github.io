@@ -1,7 +1,7 @@
 "use strict";
 /* Compte facultatif et sauvegarde en ligne (compte.php). L'app marche toujours sans compte.
    Ce qui part en ligne : tous les potagers de l'appareil (plan, carnet de récolte, historique, notes), tels qu'ils sont
-   enregistrés dans le navigateur. La photo vue du ciel reste sur l'appareil (trop lourde).
+   enregistrés dans le navigateur, et leur photo vue du ciel, envoyée à part et une seule fois (photos()).
    Synchronisation : rien n'est jamais écrasé sans prévenir. Si deux appareils ont changé, les deux versions sont gardées
    (la seconde sous un nom « (version du …) ») et la personne choisit celle à supprimer. Hors ligne, l'app continue ;
    l'envoi se fait au retour du réseau.
@@ -97,10 +97,35 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
         if (aPoser) { enPose = true; return attendreCalme(() => { if (!st) { enPose = false; return; } if (signature(paquet()) !== sigL) { enPose = false; return void setTimeout(synchro, 0); } if (poser(aPoser, message, pose)) return; etatTxt = "Pas assez de place sur cet appareil pour les potagers en ligne."; dessiner(); }); }
         Object.assign(st, pose); garder();
         if (force) info("Sauvegardé en ligne ✔");
+        photos(s.photos || {});
         return;
       }
     } catch { etatTxt = "La sauvegarde en ligne n'a pas répondu. Nouvel essai bientôt."; dessiner(); }
     finally { enCours = false; }
+  }
+  /* Les photos vues du ciel : celle qui manque au compte part d'ici, celle qui manque ici en arrive. « v » reconnaît une image. */
+  const versionDe = (d) => (d ? +d.slice(0, d.indexOf("|")) : 0), reglees = new Set(), PHOTO = /^\d+\|data:image\/jpeg;base64,[\w+/=]+$/; let enPhotos = false;
+  async function photos(la) {
+    if (enPhotos || !st) return; enPhotos = true; const jeton = st.jeton;
+    try {
+      const L = paquet().tous.filter((x) => x.etat.calque?.v).map((x) => ({ pid: x.pid, v: x.etat.calque.v }));
+      for (const { pid, v } of L) {
+        const quoi = `${jeton}|${pid}|${v}|${la[pid]}`; if (reglees.has(quoi)) continue;
+        let d = lireT(photoDe(pid));
+        if (versionDe(d) !== v) { // pas ici : un autre potager de l'appareil a la même (copie), ou le compte
+          const jumeau = L.find((x) => x.pid !== pid && x.v === v && versionDe(lireT(photoDe(x.pid))) === v), source = Object.keys(la).find((k) => la[k] === v);
+          d = jumeau ? lireT(photoDe(jumeau.pid)) : source ? (await appel({ quoi: "photo-lire", jeton, pid: +source })).photo : null;
+          if (!d) continue; // nulle part encore : on regardera à la prochaine sauvegarde
+          if (st?.jeton !== jeton) return;
+          if (!PHOTO.test(d) || versionDe(d) !== v) { reglees.add(quoi); continue; }
+          const avant = lireT(photoDe(pid)); // une photo ne doit pas prendre la place qu'il faut pour continuer à travailler
+          try { localStorage.setItem(photoDe(pid), d); localStorage.setItem("planif-potager-essai", "x".repeat(4e5)); } catch { try { localStorage.removeItem(photoDe(pid)); if (avant) localStorage.setItem(photoDe(pid), avant); } catch { /* rien */ } reglees.add(quoi); continue; } finally { localStorage.removeItem("planif-potager-essai"); }
+          dispatchEvent(new CustomEvent("mister-photo", { detail: { pid } }));
+        }
+        if (la[pid] !== v) { const r = await appel({ quoi: "photo-ecrire", jeton, pid, photo: d }); if (!r.ok && r.code !== 413 && r.code !== 422) continue; }
+        reglees.add(quoi);
+      }
+    } catch { /* pas de réseau : à la prochaine sauvegarde */ } finally { enPhotos = false; }
   }
   // On ne recharge pas l'app sous les doigts de quelqu'un qui remplit une fenêtre.
   function attendreCalme(f) { if (document.querySelector(`dialog[open]:not(#reglages)${etape === "mdp" ? "" : ":not(#compteDlg)"}:not(#accueil.ecran)`) || document.hidden) return setTimeout(() => attendreCalme(f), 2000); f(); }
@@ -192,7 +217,7 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
     if (c === "exporter") {
       let r; try { r = await appel({ quoi: "exporter", jeton: st.jeton }); } catch { r = {}; }
       if (!r.ok) return info("Pas de réseau : réessayez une fois connecté.");
-      const nom = `mister-potager-mes-donnees-${new Date().toISOString().slice(0, 10)}.json`, txt = JSON.stringify({ compte: r.compte, potagers: r.donnees }, null, 1);
+      const nom = `mister-potager-mes-donnees-${new Date().toISOString().slice(0, 10)}.json`, txt = JSON.stringify({ compte: r.compte, potagers: r.donnees, photos: r.photos }, null, 1);
       try { const f = new File([txt], nom, { type: "application/json" }); if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [f] })) return await navigator.share({ files: [f] }); } catch (e) { if (e.name === "AbortError") return; }
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "application/json" })); a.download = nom; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       return;
@@ -230,14 +255,20 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
   const ailleurs = /\.hostingersite\.com$/.test(location.hostname) && !window.DEMO3D, PARTI = "planif-potager-emporte";
   const REGLAGES = ["sondage", "moi", "ouverture", "aide-vue", "install-vu"], photoDe = (pid) => "planif-potager-photo-" + pid, lireT = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
   // Les photos vues du ciel suivent aussi, tant que l'adresse reste d'une longueur que tous les navigateurs acceptent.
-  function emballer() {
+  // Une photo trop lourde pour cette place part en plus légère, plutôt que de manquer à l'arrivée.
+  async function alleger(d, max) {
+    const i = new Image(); try { await new Promise((ok, non) => { i.onload = ok; i.onerror = non; i.src = d.slice(d.indexOf("|") + 1); }); } catch { return ""; }
+    for (const [k, q] of [[1, 0.6], [0.8, 0.6], [0.65, 0.5], [0.5, 0.5]]) { const c = document.createElement("canvas"); c.width = Math.round(i.naturalWidth * k); c.height = Math.round(i.naturalHeight * k); c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); const t = versionDe(d) + "|" + c.toDataURL("image/jpeg", q); if (t.length <= max) return t; }
+    return "";
+  }
+  async function emballer() {
     const p = paquet(); let reste = 7e5; p.photos = {}; p.reglages = {};
-    for (const { pid } of [...p.tous].sort((a, b) => (b.pid === p.actif) - (a.pid === p.actif))) { const d = lireT(photoDe(pid)); if (d && d.length <= reste) { p.photos[pid] = d; reste -= d.length; } }
+    for (const { pid } of [...p.tous].sort((a, b) => (b.pid === p.actif) - (a.pid === p.actif))) { let d = lireT(photoDe(pid)); if (d && d.length > reste) d = await alleger(d, reste); if (d) { p.photos[pid] = d; reste -= d.length; } }
     for (const k of REGLAGES) { const v = lireT("planif-potager-" + k); if (v) p.reglages[k] = v; }
     return p;
   }
   async function emporter() {
-    const p = emballer(); if (vide(p)) { location.href = NOUVELLE_ADRESSE; return; }
+    const p = await emballer(); if (vide(p)) { location.href = NOUVELLE_ADRESSE; return; }
     const colis = await serrer(JSON.stringify(p)); ecrireJ(PARTI, signature(p)); location.href = NOUVELLE_ADRESSE + "#emporter=" + colis;
   }
   $("#demenage").hidden = !ailleurs;
@@ -259,7 +290,7 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
     if (!vide(paquet()) && !(await demander(`Ajouter ${p.tous.length > 1 ? `les ${p.tous.length} potagers apportés` : "le potager apporté"} de l'ancienne adresse ? Ceux déjà ici sont gardés.`))) return;
     const f = fusion(paquet(), p);
     try {
-      for (const { pid } of p.tous) { const d = p.photos?.[pid]; if (typeof d === "string" && /^\d+\|data:image\/jpeg;base64,[\w+/=]+$/.test(d) && !lireT(photoDe(pid))) localStorage.setItem(photoDe(pid), d); }
+      for (const { pid } of p.tous) { const d = p.photos?.[pid]; if (typeof d === "string" && PHOTO.test(d) && !lireT(photoDe(pid))) localStorage.setItem(photoDe(pid), d); }
       for (const k of REGLAGES) { const v = p.reglages?.[k]; if (typeof v === "string" && /^[\w-]{1,20}$/.test(v) && !lireT("planif-potager-" + k)) localStorage.setItem("planif-potager-" + k, v); }
     } catch { /* plus de place : les potagers passent avant les photos */ }
     poser(f.p, "Potagers apportés ✔ Vous pouvez maintenant utiliser cette adresse.");

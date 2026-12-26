@@ -23,6 +23,8 @@
    dans son tableau de bord (attente.php?bilan=…, carte « E-mails de connexion »), qui appelle :
      { quoi: "reglage-mail", cle, adresse, mdp }   vérifie la clé du tableau de bord, essaie d'envoyer un e-mail
                                                    d'essai à cette adresse, puis seulement enregistre le réglage
+     { quoi: "photo-ecrire", jeton, pid, photo } garde la photo aérienne d'un potager du compte (« version|data:image/jpeg;base64,… »)
+     { quoi: "photo-lire", jeton, pid }         rend cette photo. « lire » dit lesquelles sont gardées : photos: { pid: version }
      { quoi: "etat-mail", cle }                    dit quelle adresse envoie (jamais le mot de passe)
    Le réglage est écrit dans donnees-planif-potager/config-compte.json, hors de public_html, jamais dans le dépôt. */
 const EMPREINTE_BILAN = '91705b60932a9ae02b70a4f098b172c4ec45df71ea120c4114b71478e5ac229a'; // même clé que le tableau de bord
@@ -40,6 +42,8 @@ const MDP_ESSAIS_IP = 30;         // mots de passe essayés par connexion et par
 const SESSION_JOURS = 365;        // un appareil reste connecté un an
 const SESSIONS_MAX = 10;          // appareils connectés en même temps
 const TAILLE_MAX = 3000000;       // octets de données par compte
+const PHOTO_MAX = 1600000;        // octets par photo aérienne (l'appli n'en garde pas de plus lourde)
+const PHOTOS_MAX = 12000000;      // octets de photos par compte
 
 function repondre($code, $corps) {
   http_response_code($code);
@@ -125,6 +129,18 @@ function smtp($hote, $port, $de, $mdp, $a, $sujet, $entetes, $corps, $sansVerif 
 }
 // Les potagers sont gardés en texte et rendus tels quels : décodés en tableaux PHP, les objets vides « {} » deviendraient des listes « [] ».
 function potagers($x) { return is_string($x['donnees'] ?? null) ? json_decode($x['donnees']) : ($x['donnees'] ?? null); }
+// Les photos aériennes d'un compte, une par potager, rangées à part : [pid => fichier].
+function photosDe($fichier) {
+  $L = [];
+  foreach (glob(dossier('photos') . '/' . basename($fichier, '.json') . '-*.txt') ?: [] as $f) $L[substr(basename($f, '.txt'), 65)] = $f;
+  return $L;
+}
+// Les potagers du compte qui ont une photo : un potager supprimé, ou sa photo retirée, et elle disparaît aussi du serveur.
+function avecPhoto($don) {
+  $L = [];
+  foreach (is_array($don->tous ?? null) ? $don->tous : [] as $p) if (is_object($p->etat->calque ?? null)) $L[(string)($p->pid ?? '')] = 1;
+  return $L;
+}
 // Ouvre une session de plus sur un compte (en mémoire) : seule l'empreinte du secret est gardée.
 function ouvrirSession(&$x, $s, $maintenant) {
   $x['sessions'] = array_filter($x['sessions'] ?? [], fn($t) => $t > $maintenant);
@@ -240,8 +256,10 @@ if ($quoi === 'mdp') {
 if ($quoi === 'lire' || $quoi === 'exporter') {
   [$fichier] = compteDuJeton($q);
   $x = json_decode(file_get_contents($fichier), true) ?: [];
-  if ($quoi === 'lire') repondre(200, ['ok' => true, 'email' => $x['email'], 'version' => (int)$x['version'], 'maj' => $x['maj'], 'mdp' => !empty($x['mdp']), 'donnees' => potagers($x)]);
-  repondre(200, ['ok' => true, 'compte' => ['email' => $x['email'], 'cree' => $x['cree'], 'derniere_connexion' => $x['vu'] ?? null, 'mot_de_passe' => empty($x['mdp']) ? 'non' : 'oui (gardé sous forme chiffrée)', 'appareils_connectes' => count($x['sessions'] ?? []), 'derniere_sauvegarde' => $x['maj']], 'donnees' => potagers($x)]);
+  $photos = [];
+  foreach (photosDe($fichier) as $pid => $f) $photos[$pid] = $quoi === 'lire' ? (int)file_get_contents($f, false, null, 0, 20) : explode('|', file_get_contents($f), 2)[1] ?? '';
+  if ($quoi === 'lire') repondre(200, ['ok' => true, 'email' => $x['email'], 'version' => (int)$x['version'], 'maj' => $x['maj'], 'mdp' => !empty($x['mdp']), 'photos' => (object)$photos, 'donnees' => potagers($x)]);
+  repondre(200, ['ok' => true, 'compte' => ['email' => $x['email'], 'cree' => $x['cree'], 'derniere_connexion' => $x['vu'] ?? null, 'mot_de_passe' => empty($x['mdp']) ? 'non' : 'oui (gardé sous forme chiffrée)', 'appareils_connectes' => count($x['sessions'] ?? []), 'derniere_sauvegarde' => $x['maj']], 'photos' => (object)$photos, 'donnees' => potagers($x)]);
 }
 
 if ($quoi === 'ecrire') {
@@ -256,7 +274,24 @@ if ($quoi === 'ecrire') {
     return [['ok', $x], true];
   });
   if ($r[0] === 'conflit') repondre(409, ['ok' => false, 'erreur' => 'conflit', 'version' => (int)$r[1]['version'], 'maj' => $r[1]['maj'], 'donnees' => potagers($r[1])]);
+  foreach (array_diff_key(photosDe($fichier), avecPhoto(potagers($r[1]))) as $f) @unlink($f);
   repondre(200, ['ok' => true, 'version' => (int)$r[1]['version'], 'maj' => $r[1]['maj']]);
+}
+
+if ($quoi === 'photo-lire' || $quoi === 'photo-ecrire') {
+  [$fichier] = compteDuJeton($q);
+  $pid = is_int($q['pid'] ?? null) && $q['pid'] > 0 ? (string)$q['pid'] : ''; $L = photosDe($fichier);
+  if ($quoi === 'photo-lire') isset($L[$pid]) ? repondre(200, ['ok' => true, 'photo' => file_get_contents($L[$pid])]) : repondre(404, ['ok' => false]);
+  $ph = is_string($q['photo'] ?? null) ? $q['photo'] : '';
+  if (strlen($ph) > PHOTO_MAX) repondre(413, ['ok' => false]);
+  // Une vraie image JPEG, rien d'autre, et seulement pour un potager du compte qui attend une photo.
+  $m = explode('|data:image/jpeg;base64,', $ph, 2); $im = count($m) === 2 && preg_match('/^\d{1,14}$/', $m[0]) ? base64_decode($m[1], true) : false;
+  if (!$im || substr($im, 0, 3) !== "\xFF\xD8\xFF" || !isset(avecPhoto(potagers(json_decode(file_get_contents($fichier), true) ?: []))[$pid])) repondre(422, ['ok' => false]);
+  unset($L[$pid]);
+  if (array_sum(array_map('filesize', $L)) + strlen($ph) > PHOTOS_MAX) repondre(413, ['ok' => false]);
+  $f = dossier('photos') . '/' . basename($fichier, '.json') . "-$pid.txt"; $tmp = $f . '.' . bin2hex(random_bytes(4));
+  if (file_put_contents($tmp, $ph) !== strlen($ph) || !rename($tmp, $f)) { @unlink($tmp); repondre(500, ['ok' => false]); }
+  repondre(200, ['ok' => true]);
 }
 
 if ($quoi === 'sortir') {
@@ -267,6 +302,7 @@ if ($quoi === 'sortir') {
 
 if ($quoi === 'supprimer') {
   [$fichier] = compteDuJeton($q);
+  foreach (photosDe($fichier) as $f) @unlink($f);
   modifier($fichier, fn(&$x) => [true, 'effacer']);
   @unlink(dossier('codes') . '/' . basename($fichier));
   repondre(200, ['ok' => true]);
