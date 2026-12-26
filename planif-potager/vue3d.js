@@ -5,7 +5,7 @@
    Unités : 1 = 1 mètre ; le x du plan devient X, son y devient Z ; une planche garde ses cases de 25 cm. */
 const V3D = ((document.currentScript && document.currentScript.src.match(/[?&]v=(\w+)/)) || [])[1] || "1";
 
-function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
+function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, recolte, kgMois, gestes }) {
   const dlg = $("#vue3dDlg");
   let toile = $("#vue3dToile");
   let T = null, rendu = null, scene = null, cam = null, boucle = 0, jeter = [], vue = null, racine = null;
@@ -45,7 +45,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
     jeter.forEach((x) => x.dispose()); jeter = [];
     if (rendu) { rendu.dispose(); rendu.forceContextLoss(); rendu = null; }
     for (const c of [mats, texCache]) for (const k in c) delete c[k];
-    scene = cam = vue = racine = repere = null; bandes = []; precip = null; lumieres = null; net = null; cielPose = ""; plante = null; $("#v3Fiche").hidden = true;
+    scene = cam = vue = racine = repere = null; bandes = []; precip = null; lumieres = null; net = null; annee = null; pieds = [null]; carnet = null; herbeM = []; $("#v3Annee").hidden = true; $("#v3Mois").hidden = false; dlg.classList.remove("v3-annee"); cielPose = ""; plante = null; $("#v3Fiche").hidden = true;
   }
 
   function photo() {
@@ -156,17 +156,32 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
 
   /* ---------- Le vent, le gel, la chaleur sur les plantes ----------
      Chaque sommet d'une plante porte aVent = [hauteur souple / 2 m, phase de la plante, distance le long de la feuille (m), phase de la feuille]. Zéro partout = rien ne bouge (mur, piquet, serre). */
-  const U = { uT: { value: 0 }, uDir: { value: [1, 0] }, uForce: { value: 0 }, uFrisson: { value: 0 }, uMou: { value: 0 }, uGel: { value: 0 } };
+  const U = { uT: { value: 0 }, uDir: { value: [1, 0] }, uForce: { value: 0 }, uFrisson: { value: 0 }, uMou: { value: 0 }, uGel: { value: 0 }, uPl: { value: null } };
   const SOUFFLE = `uniform float uT, uForce, uFrisson, uMou; uniform vec2 uDir; varying float vGivre;
     float rafale(vec2 p) { float a = uT * 0.8 - dot(p, uDir) * 0.45; return 0.55 + 0.3 * sin(a) + 0.2 * sin(a * 2.3 + 1.7); }`;
-  const PLIER = `float hs = aVent.x * 2.0; if (hs > 0.0) {
+  const PLIER = `float hs = aVent.x * 2.0 * taille; if (hs > 0.0) {
       float ra = rafale(position.xz), d = uForce * hs * (hs / (hs + 0.2)) * (ra + 0.45 * sin(uT * 2.1 + aVent.y * 6.283) * ra);
       transformed.xz += uDir * d; transformed.y -= min(hs * 0.5, d * d / (hs + 0.3) * 0.5);
       transformed.y += min(hs * 0.7, aVent.z) * (uFrisson * ra * sin(uT * 6.5 + aVent.w * 6.283) - uMou * (0.45 + 0.4 * aVent.z));
       vGivre = 0.1 + 0.66 * smoothstep(0.05, 0.75, abs(normal.y)); }`;
+  /* Au fil de l'année, les plantes poussent dans la carte graphique : rien n'est reconstruit.
+     aPl = [numéro du pied (0 = ne change pas), ce que montre ce sommet], aCen = centre de la pièce depuis le pied (1 = 16 m) ; pour une feuille d'arbre, son tour de sortir (0 à 1).
+     uPl : trois points par pied = [x, y, z, taille], [fruits, présence, feuilles, fleurs], [automne]. */
+  const TOUT = 0, FRUIT = 1, PIQUET = 2, MASSE = 3, FLEUR = 4, BOUQUET = 5, LARGE = 1536;
+  const PIEDS = `attribute vec2 aPl; attribute vec4 aCen; uniform highp sampler2D uPl;
+    vec4 lirePied(int k) { int i = int(aPl.x + 0.5) * 3 + k; return texelFetch(uPl, ivec2(i % ${LARGE}, i / ${LARGE}), 0); }`;
+  const POUSSER = `float taille = 1.0, roux = 0.0;
+    if (aPl.x > 0.5) {
+      vec4 pa = lirePied(0), pb = lirePied(1); int quoi = int(aPl.y + 0.5); taille = quoi == ${PIQUET} ? pb.y : pa.w; roux = quoi == ${MASSE} || quoi == ${BOUQUET} ? lirePied(2).x : 0.0;
+      float part = quoi == ${FRUIT} ? pb.x : quoi == ${MASSE} ? pb.z : quoi == ${FLEUR} ? pb.w : 1.0; vec3 centre = pa.xyz + aCen.xyz * 16.0;
+      if (quoi == ${BOUQUET}) { if (aCen.x >= pb.z) transformed = pa.xyz; } else transformed = centre + (transformed - centre) * part;
+      transformed = pa.xyz + (transformed - pa.xyz) * taille;
+    }`;
+  function ombrePousse(s) { s.uniforms.uPl = U.uPl; s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 aVent; " + PIEDS).replace("#include <begin_vertex>", "#include <begin_vertex>\n" + POUSSER); }
+  function matOmbre(cle) { const k = "ombre" + cle; if (!mats[k]) { mats[k] = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }); mats[k].onBeforeCompile = ombrePousse; jeter.push(mats[k]); } return mats[k]; }
   function auVent(s) {
     Object.assign(s.uniforms, U);
-    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 aVent; " + SOUFFLE).replace("#include <begin_vertex>", "#include <begin_vertex>\nvGivre = 0.0; " + PLIER);
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 aVent; " + SOUFFLE + PIEDS).replace("#include <begin_vertex>", "#include <begin_vertex>\nvGivre = 0.0; " + POUSSER + "\nif (roux > 0.0) vColor.rgb *= mix(vec3(1.0), mix(vec3(1.55, 0.95, 0.35), vec3(1.6, 0.62, 0.3), fract(aVent.y * 7.0)), roux);\n" + PLIER);
     givrer(s);
   }
   // Sols, toits, planches : la neige se pose sur ce qui regarde le ciel.
@@ -204,37 +219,42 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
     formesFeuilles();
   }
   // Les végétaux sont regroupés par couleur en un seul objet : des centaines de plants restent fluides sur téléphone.
-  const tas = new Map(); let brille = false, courant = null, plante = null; // plante : { y, souple, ph } tant qu'on dessine un végétal
+  const tas = new Map(); let brille = false, courant = null, pied = 0, montre = 0, pieds = [null], carnet = null, plante = null; // plante : { y, souple, ph } tant qu'on dessine un végétal
+  // Un pied qui change dans l'année : { x, y, z, etat(t) } ; ce qui est dessiné ensuite lui appartient, jusqu'à pied = 0.
+  const planter = (M, etat) => { const e = M.elements; pieds.push({ x: e[12], y: e[13], z: e[14], etat }); montre = TOUT; return (pied = pieds.length - 1); };
   const m4 = () => new T.Matrix4(), q = () => new T.Quaternion(), e3 = () => new T.Euler();
   function poser(forme, couleur, x, y, z, sx, sy, sz, ry = 0, rx = 0, rz = 0, parent = null) {
     const m = m4().compose(new T.Vector3(x, y, z), q().setFromEuler(e3().set(rx, ry, rz)), new T.Vector3(sx, sy, sz));
     if (parent) m.premultiply(parent);
     if (brille && forme === F.boule) couleur += "|b"; // la peau des légumes accroche la lumière
     if (!tas.has(couleur)) tas.set(couleur, []);
-    tas.get(couleur).push([forme, m, plante]);
+    tas.get(couleur).push([forme, m, plante, pied, montre]);
   }
   function fusionner() {
     const r = hasard(61), r2 = hasard(62);
     for (const [cle, liste] of tas) {
       const [couleur, genre] = cle.split("|"), feuille = genre === "d";
-      let n = 0; const parts = liste.map(([f, m, pl]) => {
+      let n = 0; const parts = liste.map(([f, m, pl, pi, mo]) => {
         const g = f.index ? f.toNonIndexed() : f.clone(), p = g.attributes.position, v = new Uint8Array(p.count * 4), lame = feuille && pl, L = lame ? Math.min(0.6, Math.hypot(m.elements[0], m.elements[1], m.elements[2])) : 0, ph = r2() * 255;
         if (lame) for (let i = 0; i < p.count; i++) { v[i * 4 + 2] = Math.max(0, Math.min(1, p.getX(i))) * L * 255; v[i * 4 + 3] = ph; }
         g.applyMatrix4(m); if (pl) for (let i = 0; i < p.count; i++) { v[i * 4] = Math.max(1, Math.min(1, ((p.getY(i) - pl.y) * pl.souple) / 2) * 255); v[i * 4 + 1] = pl.ph; }
-        g.userData = { v }; n += p.count; return g;
+        g.userData = { v, pi, mo, c: pi ? [12, 13, 14].map((j, i) => Math.round(((m.elements[j] - pieds[pi]["xyz"[i]]) / 16) * 32767)) : null }; n += p.count; return g;
       });
-      const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3), ven = new Uint8Array(n * 4); let o = 0;
+      const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3), ven = new Uint8Array(n * 4), apl = new Uint16Array(n * 2), cen = new Int16Array(n * 4); let o = 0;
       for (const g of parts) {
         const p = g.attributes.position, c = g.attributes.color; pos.set(p.array, o * 3); ven.set(g.userData.v, o * 4); nor.set(g.attributes.normal.array, o * 3);
         const k = feuille ? 0.8 + r() * 0.4 : 0.93 + r() * 0.14, j = feuille ? (r() - 0.4) * 0.3 : 0; // chaque feuille a sa nuance
         for (let i = 0; i < p.count; i++) { const v = k * (c ? c.getX(i) : 1) * (feuille ? 0.6 + 0.4 * Math.min(1, Math.max(0, p.getY(i) - 0.1) / 0.3) : 1), q0 = (o + i) * 3; col[q0] = v * (1 + j); col[q0 + 1] = v; col[q0 + 2] = v * (1 - j); } // plus sombre au pied
+        const { pi, mo, c: ce } = g.userData; if (pi) for (let i = o; i < o + p.count; i++) { apl[i * 2] = pi; apl[i * 2 + 1] = mo; cen[i * 4] = ce[0]; cen[i * 4 + 1] = ce[1]; cen[i * 4 + 2] = ce[2]; }
         o += p.count; g.dispose();
       }
-      const geo = new T.BufferGeometry(); geo.setAttribute("position", new T.BufferAttribute(pos, 3)); geo.setAttribute("normal", new T.BufferAttribute(nor, 3)); geo.setAttribute("color", new T.BufferAttribute(col, 3)); geo.setAttribute("aVent", new T.BufferAttribute(ven, 4, true)); jeter.push(geo);
-      const me = new T.Mesh(geo, mat(couleur, { teinte: true, feuille, brille: genre === "b" })); me.castShadow = true; me.receiveShadow = true; racine.add(me);
+      const geo = new T.BufferGeometry(); geo.setAttribute("position", new T.BufferAttribute(pos, 3)); geo.setAttribute("normal", new T.BufferAttribute(nor, 3)); geo.setAttribute("color", new T.BufferAttribute(col, 3)); geo.setAttribute("aVent", new T.BufferAttribute(ven, 4, true)); const vif = apl.some((x) => x); if (vif) { geo.setAttribute("aPl", new T.BufferAttribute(apl, 2)); geo.setAttribute("aCen", new T.BufferAttribute(cen, 4, true)); } jeter.push(geo);
+      const me = new T.Mesh(geo, mat(couleur, { teinte: true, feuille, brille: genre === "b" })); me.castShadow = true; me.receiveShadow = true; if (vif) vivant(me, "plante"); racine.add(me);
     }
     tas.clear();
   }
+  // Son ombre suit sa taille ; et au fil de l'année, le doigt passe à travers (une plante pas encore sortie ne se touche pas).
+  function vivant(me, cle) { me.customDepthMaterial = matOmbre(cle); me.raycast = function (a, b) { if (!annee) T.Mesh.prototype.raycast.call(this, a, b); }; }
   // Un objet à part (texture, verre) : il garde sa propre forme.
   function objet(geo, matiere, x, y, z, ry = 0, ombre = true) {
     const me = new T.Mesh(geo, matiere); me.position.set(x, y, z); me.rotation.y = ry; me.castShadow = ombre; me.receiveShadow = true; me.userData.o = courant; if (matiere.transparent) me.raycast = () => {}; racine.add(me); jeter.push(geo); return me;
@@ -254,7 +274,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
   /* Le feuillage des arbres, haies et arbustes : des centaines de bouquets de feuilles tournés vers l'extérieur, autour d'un cœur sombre.
      semer(r) donne un point { p, n } du contour, dans le repère de l'élément. */
   function feuillage(M, r, couleur, nb, taille, semer) {
-    nb = Math.min(innerWidth < 820 ? 1000 : 2200, Math.max(20, Math.round(nb)));
+    const voulu = Math.max(20, Math.round(nb)); nb = Math.min(innerWidth < 820 ? 1400 : 2200, voulu); taille *= Math.min(1.6, Math.sqrt(voulu / nb)); // un grand arbre : moins de feuilles, mais plus larges, pour ne pas laisser de trou
     const pos = [], nor = [], uv = [], col = [], ven = [], X = new T.Vector3(), Y = new T.Vector3(), N = new T.Vector3();
     for (let i = 0; i < nb; i++) {
       const { p, n } = semer(r); N.set(n[0] + (r() - 0.5) * 1.1, n[1] + (r() - 0.5) * 1.1, n[2] + (r() - 0.5) * 1.1).normalize();
@@ -268,7 +288,9 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
       m = mats[cle] = new T.MeshStandardMaterial({ color: couleur, map: tex("bouquet"), alphaTest: 0.4, side: T.DoubleSide, vertexColors: true, roughness: 0.8 }); jeter.push(m);
       m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace("#include <normal_fragment_begin>", T.ShaderChunk.normal_fragment_begin.replace("gl_FrontFacing ? 1.0 : - 1.0", "1.0")); auVent(s); }; // éclairé comme un volume, des deux côtés
     }
-    piece(g, m, M);
+    if (pied) g.setAttribute("aPl", new T.Uint16BufferAttribute(Array.from({ length: nb * 12 }, (_, i) => (i % 2 ? BOUQUET : pied)), 2));
+    if (pied) { const h = hasard(nb + pied), a = new Float32Array(nb * 6); for (let i = 0; i < nb; i++) a.fill(h(), i * 6, i * 6 + 6); g.setAttribute("aCen", new T.BufferAttribute(a, 1)); } // l'ordre où les feuilles sortent et tombent
+    const me = piece(g, m, M); if (pied) vivant(me, "bouquet");
   }
   // Un point au hasard sur l'une des boules (x, y, z, rayons) d'un feuillage
   // (suite bien répartie plutôt que hasard pur, et jamais à l'intérieur d'une boule voisine : le feuillage n'a pas de trou)
@@ -279,7 +301,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
       if (essai > 30 || !B.some((q0) => q0[0] !== x && ((p[0] - q0[0]) / q0[3]) ** 2 + ((p[1] - q0[1]) / q0[4]) ** 2 + ((p[2] - q0[2]) / q0[5]) ** 2 < 0.72)) return { p, n };
     }
   }; };
-  const coeur = (B, M, c = "#46632f") => B.forEach(([x, y, z, a, b, d]) => poser(F.boule, c, x, y, z, a * 1.5, b * 1.5, d * 1.5, 0, 0, 0, M)); // de la couleur du feuillage à l'ombre
+  const coeur = (B, M, c = "#46632f") => { montre = MASSE; B.forEach(([x, y, z, a, b, d]) => poser(F.boule, c, x, y, z, a * 1.5, b * 1.5, d * 1.5, 0, 0, 0, M)); montre = TOUT; }; // de la couleur du feuillage à l'ombre
   const matrice = (x, y, z, ry) => m4().compose(new T.Vector3(x, y, z), q().setFromEuler(e3().set(0, ry, 0)), new T.Vector3(1, 1, 1));
 
   /* ---------- Les légumes ---------- */
@@ -293,9 +315,10 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
     for (let i = 0; i < n; i++) { const a = (i / n) * 6.28 + r(); poser(F.lame, couleur, Math.cos(a) * s * 0.08, h / 2, Math.sin(a) * s * 0.08, s * 0.22, h, s * 0.22, a, Math.cos(a) * 0.35, Math.sin(a) * 0.35, M); }
   }
   function fruits(M, r, n, couleur, rayon, hmin, hmax, ecart, forme = F.boule, long = 1) {
-    for (let i = 0; i < n; i++) { const a = r() * 6.28, d = ecart * (0.5 + r() * 0.5); poser(forme, couleur, Math.cos(a) * d, hmin + r() * (hmax - hmin), Math.sin(a) * d, rayon, rayon * long, rayon, 0, 0, 0, M); }
+    montre = FRUIT; for (let i = 0; i < n; i++) { const a = r() * 6.28, d = ecart * (0.5 + r() * 0.5); poser(forme, couleur, Math.cos(a) * d, hmin + r() * (hmax - hmin), Math.sin(a) * d, rayon, rayon * long, rayon, 0, 0, 0, M); }
+    montre = TOUT;
   }
-  const tuteur = (M, h) => poser(F.cyl, "#b08a5a", 0, h / 2, 0, 0.025, h, 0.025, 0, 0, 0, M);
+  const tuteur = (M, h) => { montre = PIQUET; poser(F.cyl, "#b08a5a", 0, h / 2, 0, 0.025, h, 0.025, 0, 0, 0, M); montre = TOUT; };
   /* Les feuilles : de vraies feuilles courbées (une petite grille pliée), à plat dans le plan XZ, la tige en 0 et la pointe en x = 1.
      poser(F.xxx, couleur + "|d", x, y, z, longueur, longueur, longueur, orientation, 0, inclinaison, M) : « |d » = visible des deux faces. */
   function grilleFeuille(largeur, pli, nu = 6, nv = 2, veines = 0) {
@@ -328,7 +351,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
     for (let k = 0; k < 3; k++) { const d = L * (0.25 + k * 0.3), px = x + ca * d * ci, pz = z + sa * d * ci, py = y + Math.sin(inc) * d - 0.04 * k * k * L; for (const c of [-1, 1]) feuille(F.foliole, couleur, M, px, py, pz, L * 0.38, a + c * 1.1, inc - 0.2); }
     feuille(F.foliole, couleur, M, x + ca * L * ci, y + Math.sin(inc) * L - 0.06 * L, z + sa * L * ci, L * 0.42, a, inc - 0.3);
   }
-  const tige = (M, x1, y1, z1, x2, y2, z2, e, c) => { const dx = x2 - x1, dy = y2 - y1, dz = z2 - z1, l = Math.hypot(dx, dy, dz), m = m4().compose(new T.Vector3((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2), q().setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(dx / l, dy / l, dz / l)), new T.Vector3(e, l, e)); m.premultiply(M); if (!tas.has(c)) tas.set(c, []); tas.get(c).push([F.cyl, m, plante]); };
+  const tige = (M, x1, y1, z1, x2, y2, z2, e, c) => { const dx = x2 - x1, dy = y2 - y1, dz = z2 - z1, l = Math.hypot(dx, dy, dz), m = m4().compose(new T.Vector3((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2), q().setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(dx / l, dy / l, dz / l)), new T.Vector3(e, l, e)); m.premultiply(M); if (!tas.has(c)) tas.set(c, []); tas.get(c).push([F.cyl, m, plante, pied, montre]); };
   function grappe(M, r, x, y, z, n, c, rf) { for (let i = 0; i < n; i++) poser(F.boule, c, x + (r() - 0.5) * rf * 2.2, y - i * rf * 0.9, z + (r() - 0.5) * rf * 2.2, rf * 2, rf * 1.9, rf * 2, 0, 0, 0, M); }
 
   function legume(id, M, s, r) { // s : largeur de la place en mètres
@@ -338,22 +361,22 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
       case "tomate": {
         tuteur(M, 1.3); tige(M, 0.02, 0, 0, 0.03, 1.15, 0.01, 0.022, "#5b8a34");
         for (let i = 0; i < 11; i++) { const y = 0.12 + i * 0.1, a = i * 2.3 + r(); composee(M, r, 0.03, y, 0, 0.3 - i * 0.01, a, 0.3 - i * 0.03, choisir(VF, r)); }
-        for (let i = 0; i < 4; i++) { const a = i * 1.7 + r(), y = 0.35 + i * 0.18; grappe(M, r, Math.cos(a) * 0.1, y, -Math.sin(a) * 0.1, 3 + ((r() * 2) | 0), i < 2 ? "#d8261b" : choisir(["#e5521f", "#f08c2a", "#8cb83a"], r), 0.035); }
+        montre = FRUIT; for (let i = 0; i < 4; i++) { const a = i * 1.7 + r(), y = 0.35 + i * 0.18; grappe(M, r, Math.cos(a) * 0.1, y, -Math.sin(a) * 0.1, 3 + ((r() * 2) | 0), i < 2 ? "#d8261b" : choisir(["#e5521f", "#f08c2a", "#8cb83a"], r), 0.035); }
         break;
       }
       case "aubergine": case "poivron": case "piment": { // un petit buisson ramifié, les fruits pendus sous les feuilles
         const e = Math.min(1.35, 0.8 + k * 0.25), au = id === "aubergine", c = au ? "#3e1f5c" : id === "piment" ? "#d0231a" : choisir(["#d62b1f", "#2f8a2a", "#f2b51e"], r); tige(M, 0, 0, 0, 0, 0.2 * e, 0, 0.022, "#4f7a32");
         for (let i = 0; i < 5; i++) { const a = i * 1.257 + r() * 0.5, X = Math.cos(a) * 0.13 * e, Z = -Math.sin(a) * 0.13 * e, Y = (0.42 + r() * 0.12) * e; tige(M, 0, 0.16 * e, 0, X, Y, Z, 0.012, "#4f7a32");
           for (let j = 0; j < 6; j++) { const t = 0.35 + j * 0.13; feuille(F.large, choisir(VF, r), M, X * t, 0.16 * e + (Y - 0.16 * e) * t, Z * t, (au ? 0.2 : 0.15) * e * (0.8 + r() * 0.3), a + (j % 2 ? 1 : -1) * (0.5 + r() * 0.7), 0.25 + r() * 0.35, 0.85); }
-          if (i < 4) { const h = au ? 0.17 : id === "piment" ? 0.1 : 0.09, y = Y * 0.72; poser(F.boule, c, X * 1.05, y - h * 0.5, Z * 1.05, au ? 0.07 : id === "piment" ? 0.028 : 0.075, h, au ? 0.07 : id === "piment" ? 0.028 : 0.075, 0, 0, 0, M); poser(F.cyl, "#5b8a34", X * 1.05, y + 0.01, Z * 1.05, 0.022, 0.03, 0.022, 0, 0, 0, M); } }
+          if (i < 4) { const h = au ? 0.17 : id === "piment" ? 0.1 : 0.09, y = Y * 0.72; montre = FRUIT; poser(F.boule, c, X * 1.05, y - h * 0.5, Z * 1.05, au ? 0.07 : id === "piment" ? 0.028 : 0.075, h, au ? 0.07 : id === "piment" ? 0.028 : 0.075, 0, 0, 0, M); poser(F.cyl, "#5b8a34", X * 1.05, y + 0.01, Z * 1.05, 0.022, 0.03, 0.022, 0, 0, 0, M); montre = TOUT; } }
         break;
       }
-      case "pdt": for (let i = 0; i < 13; i++) { const a = i * 2.4 + r(), d = 0.05 + (i % 3) * 0.05, y = 0.22 + r() * 0.2; tige(M, 0, 0, 0, Math.cos(a) * d, y, -Math.sin(a) * d, 0.012, "#4f7a32"); composee(M, r, Math.cos(a) * d, y, -Math.sin(a) * d, 0.2, a, 0.12, choisir(VF, r)); if (i % 4 === 0) for (let j = 0; j < 4; j++) poser(F.petite, "#f4f1ea", Math.cos(a) * d + (r() - 0.5) * 0.04, y + 0.045 + r() * 0.015, -Math.sin(a) * d + (r() - 0.5) * 0.04, 0.024, 0.016, 0.024, 0, 0, 0, M); } break;
+      case "pdt": for (let i = 0; i < 13; i++) { const a = i * 2.4 + r(), d = 0.05 + (i % 3) * 0.05, y = 0.22 + r() * 0.2; tige(M, 0, 0, 0, Math.cos(a) * d, y, -Math.sin(a) * d, 0.012, "#4f7a32"); composee(M, r, Math.cos(a) * d, y, -Math.sin(a) * d, 0.2, a, 0.12, choisir(VF, r)); montre = FLEUR; if (i % 4 === 0) for (let j = 0; j < 4; j++) poser(F.petite, "#f4f1ea", Math.cos(a) * d + (r() - 0.5) * 0.04, y + 0.045 + r() * 0.015, -Math.sin(a) * d + (r() - 0.5) * 0.04, 0.024, 0.016, 0.024, 0, 0, 0, M); montre = TOUT; } break;
       case "courgette": case "concombre": case "melon": case "courge": case "potiron": {
         const n = id === "concombre" || id === "melon" ? 12 : 11, L = (id === "courgette" || id === "courge" || id === "potiron" ? 0.24 : 0.16) * Math.min(1.6, k / 1.4);
         for (let i = 0; i < n; i++) { const a = i * 2.4 + r(), d = L * 0.9, h = 0.1 + r() * 0.26; tige(M, 0, 0.02, 0, Math.cos(a) * d * 0.6, h, -Math.sin(a) * d * 0.6, 0.012, "#6f9e3a"); feuille(F.lobee, choisir(VF, r), M, Math.cos(a) * d * 0.6, h, -Math.sin(a) * d * 0.6, L, a, 0.15 + r() * 0.25); }
-        if (r() < 0.8) poser(F.boule, "#f3c623", 0, 0.16, 0, 0.06, 0.04, 0.06, 0, 0, 0, M); // une fleur
-        if (id === "courge" || id === "potiron") poser(F.boule, "#e8761a", s * 0.3, 0.13, s * 0.1, 0.32, 0.25, 0.32, 0, 0, 0, M);
+        montre = FLEUR; if (r() < 0.8) poser(F.boule, "#f3c623", 0, 0.16, 0, 0.06, 0.04, 0.06, 0, 0, 0, M); // une fleur
+        montre = FRUIT; if (id === "courge" || id === "potiron") poser(F.boule, "#e8761a", s * 0.3, 0.13, s * 0.1, 0.32, 0.25, 0.32, 0, 0, 0, M);
         else if (id === "melon") poser(F.boule, "#c9b25a", s * 0.25, 0.08, -s * 0.1, 0.16, 0.15, 0.16, 0, 0, 0, M);
         else { const a = r() * 6.28, l = id === "courgette" ? 0.3 : 0.22; for (const t of [-0.22, 0, 0.22]) poser(F.boule, id === "courgette" ? "#2f5e26" : "#4b8f2f", s * 0.24 + Math.cos(a) * l * t, 0.05, s * 0.18 - Math.sin(a) * l * t, l * 0.62, 0.062, 0.062, a, 0, 0, M); }
         break;
@@ -361,7 +384,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
       case "haricot": case "pois": {
         const h = id === "pois" ? 0.9 : 1.5; tuteur(M, h);
         for (let i = 0; i < 26; i++) { const y = 0.06 + (i / 26) * (h - 0.08), a = i * 1.9 + r(); feuille(F.foliole, choisir(VF, r), M, Math.cos(a) * 0.025, y, -Math.sin(a) * 0.025, id === "pois" ? 0.08 : 0.13, a, 0.15, 1.2); }
-        for (let i = 0; i < 6; i++) { const a = r() * 6.28; poser(F.cyl, id === "pois" ? "#8cc152" : "#6aa83a", Math.cos(a) * 0.06, 0.2 + r() * (h - 0.4), -Math.sin(a) * 0.06, 0.014, 0.13, 0.02, 0, 0.15, 0, M); }
+        montre = FRUIT; for (let i = 0; i < 6; i++) { const a = r() * 6.28; poser(F.cyl, id === "pois" ? "#8cc152" : "#6aa83a", Math.cos(a) * 0.06, 0.2 + r() * (h - 0.4), -Math.sin(a) * 0.06, 0.014, 0.13, 0.02, 0, 0.15, 0, M); }
         break;
       }
       case "feve": for (let i = 0; i < 3; i++) { const x = (r() - 0.5) * 0.08, z = (r() - 0.5) * 0.08; tige(M, x, 0, z, x, 0.75, z, 0.016, "#4f7a32"); for (let j = 0; j < 6; j++) feuille(F.foliole, choisir(VF, r), M, x, 0.15 + j * 0.1, z, 0.08, j * 2.2 + r(), 0.3); } fruits(M, r, 6, "#3f7f35", 0.025, 0.2, 0.6, 0.06, F.cyl, 3.5); break;
@@ -369,7 +392,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
         const bleu = id === "chou" ? ["#6a9180", "#789f8b", "#5b8272"] : ["#5d8c72", "#6b9a7e"];
         rosette(M, r, 13, bleu, 0.25 * Math.min(1.4, k / 1.5), 0.17, 0.28, 1.15, F.ronde, 1);
         if (id === "chou") { poser(F.boule, "#a3c29a", 0, 0.14, 0, 0.22, 0.2, 0.22, 0, 0, 0, M); for (let i = 0; i < 4; i++) feuille(F.ronde, "#9cc4ae", M, 0, 0.04, 0, 0.2, i * 1.57 + r(), 1.2, 1.15); }
-        else for (let i = 0; i < 9; i++) { const a = i * 2.4, d = i ? 0.04 : 0; poser(F.boule, id === "brocoli" ? choisir(["#2f5e3a", "#38693f"], r) : choisir(["#f3efe1", "#ece5cf"], r), Math.cos(a) * d, 0.24, -Math.sin(a) * d, 0.07, 0.06, 0.07, 0, 0, 0, M); }
+        else for (let i = 0; i < 9; i++) { montre = FRUIT; const a = i * 2.4, d = i ? 0.04 : 0; poser(F.boule, id === "brocoli" ? choisir(["#2f5e3a", "#38693f"], r) : choisir(["#f3efe1", "#ece5cf"], r), Math.cos(a) * d, 0.24, -Math.sin(a) * d, 0.07, 0.06, 0.07, 0, 0, 0, M); }
         break;
       }
       case "carotte": case "panais": case "radis": case "navet": case "betterave": {
@@ -383,13 +406,13 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
       }
       case "oignon": case "echalote": case "ail": for (let i = 0; i < 5; i++) { const a = i * 2.4 + r(); tige(M, 0, 0.03, 0, Math.cos(a) * 0.05, 0.28 + r() * 0.08, -Math.sin(a) * 0.05, 0.009, "#5c9478"); } poser(F.boule, id === "ail" ? "#f1ece0" : id === "oignon" ? "#c99a4e" : "#b5715a", 0, 0.03, 0, s * 0.3, s * 0.28, s * 0.3, 0, 0, 0, M); break;
       case "poireau": poser(F.cyl, "#e6ead2", 0, 0.05, 0, 0.042, 0.1, 0.042, 0, 0, 0, M); poser(F.cyl, "#9dbb86", 0, 0.13, 0, 0.042, 0.1, 0.042, 0, 0, 0, M); for (let i = 0; i < 6; i++) feuille(F.etroite, "#4f7f63", M, 0, 0.15 + i * 0.02, 0, 0.32, (i % 2) * Math.PI + r() * 0.3, 1.0 + i * 0.05, 2.2); break;
-      case "mais": tige(M, 0, 0, 0, 0, 1.7, 0, 0.03, "#7aa83c"); for (let i = 0; i < 9; i++) feuille(F.etroite, choisir(["#5f9a33", "#6aa83a"], r), M, 0, 0.25 + i * 0.15, 0, 0.6, i * 2.6 + r(), 0.7, 2); poser(F.boule, "#8fb04e", 0.06, 0.9, 0, 0.075, 0.24, 0.075, 0, 0, -0.3, M); poser(F.boule, "#e8c95a", 0.09, 1, 0, 0.055, 0.12, 0.055, 0, 0, -0.3, M); poser(F.cone, "#8a5a34", 0.115, 1.075, 0, 0.03, 0.07, 0.03, 0, 0, -0.3, M); for (let i = 0; i < 5; i++) tige(M, 0, 1.7, 0, Math.cos(i * 1.3) * 0.1, 1.9, Math.sin(i * 1.3) * 0.1, 0.006, "#d9c46a"); break;
+      case "mais": tige(M, 0, 0, 0, 0, 1.7, 0, 0.03, "#7aa83c"); for (let i = 0; i < 9; i++) feuille(F.etroite, choisir(["#5f9a33", "#6aa83a"], r), M, 0, 0.25 + i * 0.15, 0, 0.6, i * 2.6 + r(), 0.7, 2); montre = FRUIT; poser(F.boule, "#8fb04e", 0.06, 0.9, 0, 0.075, 0.24, 0.075, 0, 0, -0.3, M); poser(F.boule, "#e8c95a", 0.09, 1, 0, 0.055, 0.12, 0.055, 0, 0, -0.3, M); poser(F.cone, "#8a5a34", 0.115, 1.075, 0, 0.03, 0.07, 0.03, 0, 0, -0.3, M); montre = TOUT; for (let i = 0; i < 5; i++) tige(M, 0, 1.7, 0, Math.cos(i * 1.3) * 0.1, 1.9, Math.sin(i * 1.3) * 0.1, 0.006, "#d9c46a"); break;
       case "blette": for (let i = 0; i < 7; i++) { const a = i * 2.4 + r(), c = choisir(["#d8323a", "#f2c12e", "#f4f1e4"], r); tige(M, 0, 0, 0, Math.cos(a) * 0.05, 0.18, -Math.sin(a) * 0.05, 0.01, c); feuille(F.frisee, "#2f6b2b", M, Math.cos(a) * 0.05, 0.18, -Math.sin(a) * 0.05, 0.2, a, 0.6 + r() * 0.3, 0.9); } break;
       case "celeri": for (let i = 0; i < 14; i++) { const a = i * 2.4 + r(), d = 0.03 + (i % 3) * 0.03, y = 0.26 + r() * 0.09; tige(M, Math.cos(a) * 0.02, 0, -Math.sin(a) * 0.02, Math.cos(a) * d, y, -Math.sin(a) * d, 0.013, "#a5cc66"); for (const c of [-0.9, 0, 0.9]) feuille(F.foliole, choisir(["#5aa03a", "#4c9234"], r), M, Math.cos(a) * d, y, -Math.sin(a) * d, 0.09, a + c, 0.35, 1.3); } break;
       case "fraisier": for (let i = 0; i < 7; i++) { const a = i * 2.4 + r(), d = 0.06; tige(M, 0, 0, 0, Math.cos(a) * d, 0.1, -Math.sin(a) * d, 0.005, "#5b8a34"); for (const c of [-0.7, 0, 0.7]) feuille(F.foliole, "#2f7d32", M, Math.cos(a) * d, 0.1, -Math.sin(a) * d, 0.06, a + c, 0.2); } fruits(M, r, 4, "#d8202c", 0.022, 0.02, 0.05, 0.09, F.boule, 1.3); break;
       case "capucine": for (let i = 0; i < 22; i++) { // des feuilles rondes sur leur tige, les fleurs juste au-dessus
         const a = i * 2.4 + r(), d = 0.03 + Math.sqrt(i / 22) * Math.min(0.24, s * 0.42), y = 0.07 + r() * 0.07, X = Math.cos(a) * d, Z = -Math.sin(a) * d; tige(M, X * 0.3, 0, Z * 0.3, X, y, Z, 0.005, "#8fb85a"); poser(F.tube, choisir(["#6fa83e", "#7fb84a", "#8bc34a"], r), X, y, Z, 0.075, 0.004, 0.075, 0, (r() - 0.5) * 0.7, (r() - 0.5) * 0.7, M);
-        if (i % 3 === 0) { const c = choisir(["#f28c1a", "#e8561c", "#f5b72a"], r); tige(M, X, 0, Z, X * 1.05, y + 0.05, Z * 1.05, 0.004, "#8fb85a"); for (let j = 0; j < 5; j++) poser(F.petite, c, X * 1.05 + Math.cos(j * 1.257) * 0.018, y + 0.058, Z * 1.05 + Math.sin(j * 1.257) * 0.018, 0.03, 0.014, 0.03, 0, 0, 0, M); }
+        if (i % 3 === 0) { montre = FLEUR; const c = choisir(["#f28c1a", "#e8561c", "#f5b72a"], r); tige(M, X, 0, Z, X * 1.05, y + 0.05, Z * 1.05, 0.004, "#8fb85a"); for (let j = 0; j < 5; j++) poser(F.petite, c, X * 1.05 + Math.cos(j * 1.257) * 0.018, y + 0.058, Z * 1.05 + Math.sin(j * 1.257) * 0.018, 0.03, 0.014, 0.03, 0, 0, 0, M); montre = TOUT; }
       } break;
       case "basilic": for (let i = 0; i < 4; i++) { const a = i * 1.6; tige(M, 0, 0, 0, Math.cos(a) * 0.03, 0.22, -Math.sin(a) * 0.03, 0.006, "#5b9a3a"); for (let j = 0; j < 4; j++) feuille(F.foliole, "#4caf50", M, Math.cos(a) * 0.03, 0.08 + j * 0.05, -Math.sin(a) * 0.03, 0.06, j * 1.6 + a, 0.3); } break;
       case "persil": for (let i = 0; i < 16; i++) { const a = i * 2.4 + r(), d = 0.02 + (i % 4) * 0.02, y = 0.08 + r() * 0.09; tige(M, 0, 0, 0, Math.cos(a) * d, y, -Math.sin(a) * d, 0.004, "#5b9a3a"); for (const c of [-1, 0, 1]) feuille(F.frisee, choisir(["#2e7d32", "#388a3a", "#2a6f2d"], r), M, Math.cos(a) * d, y, -Math.sin(a) * d, 0.05, a + c, 0.3 + r() * 0.3, 0.8); } break;
@@ -420,16 +443,20 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
       for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { piece(boite(0.06, haut + 0.02, 0.06, a * (L / 2 - 0.03), (haut + 0.02) / 2, b * (W / 2 - 0.03)), bois, M); }
     }
     // Les plants, exactement ceux du plan (légumes associés compris)
-    const B = matrice(x, haut - 0.03, z, ry); brille = true;
+    const B = matrice(x, haut - 0.03, z, ry), ecart = hasard(p.cols * 31 + p.rows * 7 + Math.round(x * 100)); brille = true;
     for (const t of plants(p)) {
       const c = CULTURE[t.id], base = c.idb || t.id, lx = (t.c + t.w / 2) * CASE - L / 2, lz = (t.r + t.h / 2) * CASE - W / 2;
-      const place = (dx, dz, s) => (plante = p.serre ? null : { y: haut - 0.03, souple: TUTEURE[base] || 1, ph: r() * 255 }, legume)(base, m4().makeRotationY(r() * 6.28).setPosition(lx + dx, 0, lz + dz).scale(new T.Vector3(1, 1, 1).multiplyScalar(0.88 + r() * 0.24)).premultiply(B), s, r);
+      const place = (dx, dz, s) => {
+        plante = p.serre ? null : { y: haut - 0.03, souple: TUTEURE[base] || 1, ph: r() * 255 };
+        const Mp = m4().makeRotationY(r() * 6.28).setPosition(lx + dx, 0, lz + dz).scale(new T.Vector3(1, 1, 1).multiplyScalar(0.88 + r() * 0.24)).premultiply(B);
+        planter(Mp, legumeA(t.id, !!p.serre, ecart())); legume(base, Mp, s, r);
+      };
       if (t.w === 1 && t.h === 1) { // petits légumes : plusieurs par carré
         const n = ["radis", "carotte", "panais", "oignon", "ail", "echalote", "mache", "epinard", "roquette", "navet", "betterave"].includes(base) ? 4 : 1, d = CASE / 4;
         for (const [a, b] of n === 4 ? [[-d, -d], [d, -d], [-d, d], [d, d]] : [[0, 0]]) place(a + (r() - 0.5) * 0.02, b + (r() - 0.5) * 0.02, n === 4 ? CASE / 2 : CASE);
       } else place(0, 0, Math.max(t.w, t.h) * CASE);
     }
-    brille = false; plante = null;
+    brille = false; plante = null; pied = 0; montre = TOUT;
   }
 
   /* ---------- Le reste du jardin ---------- */
@@ -515,13 +542,18 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
           const y0 = tronc * 0.35, H = R * 3; poser(F.cone, "#1d3220", 0, y0 + H / 2, 0, R * 1.5, H * 0.96, R * 1.5, 0, 0, 0, M);
           return feuillage(M, r, "#6a8f66", 620 * R * R, 0.4, (r) => { const t = 1 - Math.sqrt(r()), a = r() * 6.28, d = R * (1 - t) * (0.72 + r() * 0.3); return { p: [Math.cos(a) * d, y0 + t * H, Math.sin(a) * d], n: [Math.cos(a) * 0.9, 0.25, Math.sin(a) * 0.9] }; });
         }
+        const verger = arbreA(o.aspect); if (verger) { planter(M, verger); pieds[pied].fleurs0 = true; }
         const B = []; for (let i = 0; i < 9; i++) { const a = i * 2.4 + r(), d = i ? R * (0.42 + r() * 0.16) : 0, q0 = R * (i ? 0.42 + r() * 0.14 : 0.6); B.push([Math.cos(a) * d, tronc + R * (i ? 0.45 + (i % 3) * 0.28 + r() * 0.12 : 0.95), Math.sin(a) * d, q0, q0 * 0.85, q0]); }
-        for (let i = 1; i < 6; i++) tige(M, 0, tronc * 0.8, 0, B[i][0] * 0.9, B[i][1], B[i][2] * 0.9, e * 0.4, "#5d4a38"); // les charpentières
+        for (let i = 0; i < 9; i++) { // les charpentières et leurs rameaux : on les voit l'hiver
+          const [bx, by, bz, ra] = B[i], y0 = tronc * (0.85 + (i % 4) * 0.14), c = "#6b5846"; tige(M, 0, y0, 0, bx, by, bz, e * 0.36, c);
+          for (let k = 0; k < 7; k++) { const a = k * 2.4 + i, h = 0.75 - k * 0.2, d = ra * 0.86 * Math.sqrt(1 - h * h * 0.8), t0 = 0.45 + k * 0.09, sx = bx * t0, sy = y0 + (by - y0) * t0, sz = bz * t0, fx = bx + Math.cos(a) * d, fy = by + ra * h * 0.8, fz = bz + Math.sin(a) * d; tige(M, sx, sy, sz, fx, fy, fz, e * 0.13, c); if (R > 0.7) tige(M, (sx + fx) / 2, (sy + fy) / 2, (sz + fz) / 2, fx + Math.cos(a + 1) * ra * 0.3, fy + ra * 0.25, fz + Math.sin(a + 1) * ra * 0.3, e * 0.07, c); }
+        }
         coeur(B, M);
         const surface = surBoules(B); feuillage(M, r, o.aspect === "olivier" ? "#93a183" : choisir(["#a3c56c", "#aecb74", "#98bc66"], r), 760 * R * R, 0.36, surface);
         const coul = { pommier: "#c23a2e", cerisier: "#a3142c", prunier: "#5b2f6b", poirier: "#c3b64c", abricotier: "#e09236", pecher: "#e0805a", kaki: "#e0721c", cognassier: "#d2b440", figuier: "#4b3350", olivier: "#3f4a28", fruitier: "#c23a2e" }[o.aspect];
-        if (coul) for (let i = 0; i < 26; i++) { const { p } = surface(r), f = o.aspect === "cerisier" || o.aspect === "olivier" ? 0.045 : 0.085; poser(F.boule, coul + "|b", p[0] * 1.02, p[1] - 0.03, p[2] * 1.02, f, f, f, 0, 0, 0, M); }
-        return;
+        const bouton = FLORAISON[o.aspect]; if (bouton) { montre = FLEUR; for (let i = 0; i < 420; i++) { const { p } = surface(r), t = 0.07 + r() * 0.05, k = 0.95 + r() * 0.13; poser(F.petite, bouton[2], p[0] * k, tronc + (p[1] - tronc) * k, p[2] * k, t, t, t, r() * 3, r() * 3, 0, M); } }
+        montre = FRUIT; if (coul) for (let i = 0; i < 26; i++) { const { p } = surface(r), f = o.aspect === "cerisier" || o.aspect === "olivier" ? 0.045 : 0.085; poser(F.boule, coul + "|b", p[0] * 1.02, p[1] - 0.03, p[2] * 1.02, f, f, f, 0, 0, 0, M); }
+        pied = 0; montre = TOUT; return;
       }
       case "arbuste": case "petitfruit": case "vigne": case "haie": {
         const haut = { haie: 1.6, vigne: 1.5, petitfruit: 1.1, arbuste: 1.1 }[o.type], n = Math.max(1, Math.round(L / Math.max(0.5, W * 0.9)));
@@ -534,11 +566,13 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
         } else {
           const vigne = o.type === "vigne", B = [];
           if (vigne) { for (let i = 0; i <= n; i++) poser(F.cyl, "#7d684c", -L / 2 + (i * L) / n, haut / 2, 0, 0.06, haut, 0.06, 0, 0, 0, M); for (const y of [0.6, 1, 1.4]) poser(F.cube, "#8d9296", 0, y, 0, L, 0.008, 0.008, 0, 0, 0, M); }
-          for (let i = 0; i < n; i++) { const px = -L / 2 + ((i + 0.5) * L) / n; if (vigne) tige(M, px, 0, 0, px + 0.05, haut * 0.6, 0, 0.05, "#5a4430"); else for (let k = 0; k < 4; k++) tige(M, px, 0, 0, px + (r() - 0.5) * 0.4, haut * 0.6, (r() - 0.5) * W * 0.6, 0.02, "#6a5138"); B.push([px, haut * (vigne ? 0.7 : 0.5), 0, (L / n) * 0.55, haut * (vigne ? 0.3 : 0.5), W * (vigne ? 0.35 : 0.48)]); }
+          const verger = arbreA(o.aspect); if (verger) planter(M, verger);
+          for (let i = 0; i < n; i++) { const px = -L / 2 + ((i + 0.5) * L) / n; if (vigne) tige(M, px, 0, 0, px + 0.05, haut * 0.6, 0, 0.05, "#5a4430"); else for (let k = 0; k < 9; k++) { const a = k * 2.4, d = 0.35 + 0.5 * (k / 9), X = Math.cos(a) * (L / n) * 0.5 * d, Z = Math.sin(a) * W * 0.42 * d, h = haut * (0.55 + (k % 3) * 0.15); tige(M, px, 0, 0, px + X, h, Z, 0.018, "#6a5138"); tige(M, px + X * 0.6, h * 0.6, Z * 0.6, px + X * 1.25 + 0.05, h * 0.92, Z * 1.2, 0.01, "#6a5138"); } B.push([px, haut * (vigne ? 0.7 : 0.5), 0, (L / n) * 0.55, haut * (vigne ? 0.3 : 0.5), W * (vigne ? 0.35 : 0.48)]); }
           coeur(B, M); const surface = surBoules(B); feuillage(M, r, o.aspect === "lavande" ? "#a8b69c" : "#a2c36f", 330 * n * Math.max(0.5, (L / n) * haut), 0.24, surface);
-          const baies = { framboisier: "#c22a50", groseillier: "#cf2a30", cassissier: "#2b1a3a", myrtillier: "#3d4a80", murier: "#2b1a3a", maquereau: "#9bb54a", fraisier: "#cf2a30", rosier: "#d2557f", hortensia: "#8aa6d6", lavande: "#8a74bf", noir: "#3b2350", blanc: "#c9cf76", kiwi: "#7d6440", lilas: "#ab88c9" }[o.aspect];
-          if (baies) for (let i = 0, m0 = o.type === "arbuste" ? 45 : 16; i < m0 * n; i++) { const { p } = surface(r), f = 0.04; if (["rosier", "hortensia", "lilas"].includes(o.aspect)) { if (p[1] < 0.25) continue; const g = o.aspect === "rosier" ? 0.03 : 0.045; for (let k = 0; k < 7; k++) { const a = k * 1.05, d = k ? g * 0.75 : 0, l = Math.hypot(p[0], p[2]) || 1; poser(F.petite, baies, p[0] * 1.05 + Math.cos(a) * d * (-p[2] / l), p[1] + Math.sin(a) * d, p[2] * 1.05 + Math.cos(a) * d * (p[0] / l), g * 1.3, g * 1.3, g * 1.3, a, a, 0, M); } } // une fleur : six pétales autour d'un cœur
+          const baies = { framboisier: "#c22a50", groseillier: "#cf2a30", cassissier: "#2b1a3a", myrtillier: "#3d4a80", murier: "#2b1a3a", maquereau: "#9bb54a", fraisier: "#cf2a30", rosier: "#d2557f", hortensia: "#8aa6d6", lavande: "#8a74bf", noir: "#3b2350", blanc: "#c9cf76", kiwi: "#7d6440", lilas: "#ab88c9", forsythia: "#e8c62e", romarin: "#8ea4dc", laurierrose: "#d97a9c" }[o.aspect]; montre = ESPECES[o.aspect] && ESPECES[o.aspect].fl ? FLEUR : FRUIT;
+          if (baies) for (let i = 0, m0 = o.type === "arbuste" ? 45 : 16; i < m0 * n; i++) { const { p } = surface(r), f = 0.04; if (["rosier", "hortensia", "lilas", "laurierrose"].includes(o.aspect)) { if (p[1] < 0.25) continue; const g = o.aspect === "rosier" ? 0.03 : 0.045; for (let k = 0; k < 7; k++) { const a = k * 1.05, d = k ? g * 0.75 : 0, l = Math.hypot(p[0], p[2]) || 1; poser(F.petite, baies, p[0] * 1.05 + Math.cos(a) * d * (-p[2] / l), p[1] + Math.sin(a) * d, p[2] * 1.05 + Math.cos(a) * d * (p[0] / l), g * 1.3, g * 1.3, g * 1.3, a, a, 0, M); } } // une fleur : six pétales autour d'un cœur
             else if (vigne) grappe(M, r, p[0], p[1], p[2], 5, baies + "|b", 0.014); else poser(F.boule, baies + "|b", p[0] * 1.02, p[1], p[2] * 1.05, f, f, f, 0, 0, 0, M); }
+          pied = 0; montre = TOUT;
         }
         return;
       }
@@ -717,14 +751,14 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
     if (JSON.stringify(m) !== JSON.stringify(temps)) { temps = m; installer(); } else legende();
   }
   function legende() {
-    const b = $("#v3Meteo"), m = temps; b.hidden = false;
+    const b = $("#v3Meteo"), m = temps; b.hidden = !!annee; if (annee) return;
     if (!m) { b.textContent = "📍 Mettre la météo de ma commune"; return; }
     if (!Number.isFinite(m.temp)) { b.textContent = `📍 ${m.lieu} · météo indisponible`; return; }
     const c = lire(m), i = c.orage ? "⛈️" : c.neige ? "❄️" : c.pluie ? "🌧️" : c.brume ? "🌫️" : c.genre === "gris" ? "☁️" : c.genre === "nuages" ? "⛅" : "☀️", d = Math.round(m.temp);
     b.textContent = `${i} ${m.lieu} · ${d < 0 ? "−" : ""}${Math.abs(d)} °C${Number.isFinite(m.vent) ? ` · vent ${Math.round(m.vent * 3.6)} km/h` : ""}`;
   }
   function installer() {
-    const c = lire(temps), nord = Number.isFinite(etat().nord) ? etat().nord : 0, vers = (((temps && Number.isFinite(temps.dir) ? temps.dir : 270) + 180 + nord) * Math.PI) / 180; // le vent souffle vers l'opposé d'où il vient
+    const leTemps = annee ? { temp: 15, vent: 2.5, signe: "" } : temps, c = lire(leTemps), nord = Number.isFinite(etat().nord) ? etat().nord : 0, vers = (((leTemps && Number.isFinite(leTemps.dir) ? leTemps.dir : 270) + 180 + nord) * Math.PI) / 180; // le vent souffle vers l'opposé d'où il vient
     U.uDir.value = [Math.sin(vers), -Math.cos(vers)]; U.uForce.value = Math.min(0.42, 0.012 + 0.027 * c.v); U.uFrisson.value = Math.min(0.5, 0.05 + 0.03 * c.v + 0.12 * c.quantite);
     U.uMou.value = Math.max(0, Math.min(1, (c.t - 28) / 9)); U.uGel.value = c.neige ? 0.85 : c.t <= 0 ? 0.45 : 0;
     if (cielPose !== c.genre) {
@@ -746,6 +780,74 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
     legende(); if (vue) vue.sale();
   }
 
+  /* ---------- Mois par mois ----------
+     annee : null = tout le plan, chaque légume à sa taille de récolte ; sinon { t : moment de l'année en mois (0 = 1er janvier), joue }.
+     Les dates sont celles du plan et du calendrier (app.js) ; celles des arbres viennent de ESPECES (jardin.js). */
+  let annee = null, herbeM = [];
+  const PLEIN = { taille: 1, fruits: 1, present: 1, feuilles: 1.01, fleurs: 1, roux: 0 }, borne = (x) => Math.max(0, Math.min(1, x));
+  const MOIS3 = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(" ");
+  // « août à octobre selon la variété » devient [7, 10] : du début d'août à la fin d'octobre.
+  const periode = (txt) => { const l = ((txt || "").match(new RegExp(MOIS3.join("|"), "g")) || []).map((m) => MOIS3.indexOf(m)); return l.length ? [l[0], (l[1] ?? l[0]) + 1] : null; };
+  // Fleurs des fruitiers avant ou avec les feuilles : [début, fin, couleur].
+  const FLORAISON = { amandier: [1.3, 2.7, "#f3d3dc"], abricotier: [2, 3.2, "#f6e3e4"], pecher: [2.2, 3.4, "#efb0c4"], prunier: [2.5, 3.8, "#f7f3ec"], cerisier: [3, 4.3, "#f8f2f0"], poirier: [3, 4.3, "#f8f6ee"], pommier: [3.3, 4.7, "#f5dfe2"], fruitier: [3.2, 4.6, "#f7ecec"], cognassier: [3.8, 5, "#f4dcdf"] };
+  const VERTS = new Set(["sapin", "olivier", "buis", "lavande", "romarin", "laurierrose"]); // gardent leurs feuilles
+  const monter = (t, a, b) => borne((t - a) / (b - a)), dansL = (t, p, lent, fin) => (p ? Math.min(monter(t, p[0] - lent, p[0] + 0.1), 1 - monter(t, p[1] - fin, p[1])) : 0);
+  // Un légume : il sort de terre, grandit jusqu'à la récolte, puis les pieds sont enlevés un par un. `h` (0 à 1) décale un peu chaque pied.
+  const suivis = new Map();
+  function legumeA(id, serre, h) {
+    const cle = id + "|" + serre; if (!suivis.has(cle)) suivis.set(cle, { P: Array.from({ length: 12 }, (_, m) => pousse(id, serre, m)), R: recolte(id, serre) });
+    const { P, R } = suivis.get(cle);
+    return (t) => {
+      const u = Math.max(0, Math.min(11.99, t + (h - 0.5) * 0.24)), m = Math.floor(u), f = u - m, a = P[m], b = m < 11 ? P[m + 1] : a, v = Math.max(0, (f - 0.7) / 0.3);
+      const taille = a && b ? a + (b - a) * f : a ? a * borne((1 - v - h * 0.8) * 6) : b * v;
+      return { taille, present: borne(taille * 6), fruits: Math.max(0, ...R.map(([x, y]) => (u > y + 0.05 ? 0 : monter(u, x - 0.9, x + 0.1)))), feuilles: 1.01, fleurs: borne((taille - 0.45) * 5), roux: 0 };
+    };
+  }
+  function arbreA(aspect) {
+    if (aspect === "sapin" || aspect === "buis") return null;
+    const E = ESPECES[aspect] || {}, vert = VERTS.has(aspect), bouton = FLORAISON[aspect], fl = periode(E.fl), re = periode(E.re) || (aspect === "fruitier" ? [7, 10] : null);
+    return (t) => ({ taille: 1, present: 1, fruits: dansL(t, re, 1.8, 0.4), fleurs: dansL(t, bouton || fl, 0.4, 0.4), feuilles: vert ? 1.01 : 1.01 * Math.min(monter(t, 2.9, 4.4), 1 - monter(t, 9.8, 11)), roux: vert ? 0 : monter(t, 9, 10.2) });
+  }
+  const paquerette = (t) => ({ ...PLEIN, fleurs: Math.min(monter(t, 2, 3), 1 - monter(t, 9, 10.3)) });
+  // Écrit l'état de chaque pied pour la carte graphique.
+  function ecrire() {
+    if (!carnet) { const lignes = Math.ceil((pieds.length * 3) / LARGE), d = new Float32Array(LARGE * lignes * 4); carnet = new T.DataTexture(d, LARGE, lignes, T.RGBAFormat, T.FloatType); carnet.minFilter = carnet.magFilter = T.NearestFilter; jeter.push(carnet); U.uPl.value = carnet; suivis.clear(); }
+    const d = carnet.image.data;
+    for (let i = 1; i < pieds.length; i++) { const p = pieds[i], e = annee ? p.etat(annee.t) : PLEIN, k = i * 12; d[k] = p.x; d[k + 1] = p.y; d[k + 2] = p.z; d[k + 3] = e.taille; d[k + 4] = e.fruits; d[k + 5] = e.present; d[k + 6] = e.feuilles; d[k + 7] = !annee && p.fleurs0 ? 0 : e.fleurs; d[k + 8] = e.roux; }
+    carnet.needsUpdate = true;
+    // Le gazon et le soleil : terne et bas l'hiver, jauni et haut l'été.
+    const G = [[0.84, 0.86, 0.76], [0.86, 0.89, 0.77], [0.93, 0.98, 0.84], [1, 1.06, 0.9], [1, 1.07, 0.92], [1.03, 1.04, 0.88], [1.12, 1.02, 0.82], [1.15, 1.01, 0.8], [1.07, 1, 0.84], [1, 0.98, 0.84], [0.92, 0.92, 0.8], [0.86, 0.88, 0.77]], t = annee ? annee.t : 0, m = Math.floor(t), g = annee ? G[m].map((x, i) => x + (G[(m + 1) % 12][i] - x) * (t - m)) : [1, 1, 1];
+    for (const x of herbeM) x.color.setRGB(...g);
+    if (lumieres) { const { soleil, cx, cz, taille } = lumieres, e = annee ? ((44 + 17 * Math.cos(((t - 5.7) / 12) * 6.283)) * Math.PI) / 180 : 0.833, D = taille * 1.487; soleil.position.set(cx - D * Math.cos(e) * 0.6, D * Math.sin(e), cz + D * Math.cos(e) * 0.8); }
+  }
+  const plantes = () => (etat().planches || []).filter((p) => p && p.cols && plants(p).length);
+  function ouvrirAnnee() {
+    if (!rendu || annee) return; const P = plantes(), S = etat(), premier = [...Array(12).keys()].find((m) => P.some((p) => plants(p).some((t) => pousse(t.id, !!p.serre, m))));
+    if (premier === undefined && P.length) return info("Rien ne pousse cette année-là : regardez le mois de démarrage du potager.");
+    if (!P.length && !(S.objets || []).some((o) => ["arbre", "arbuste", "petitfruit", "vigne"].includes(o.type))) return info("Plantez d'abord quelques légumes sur le plan.");
+    montrer(null); annee = { t: Math.max(0, (premier ?? 0) - 0.4), joue: !fige && !matchMedia("(prefers-reduced-motion: reduce)").matches, kg: kgMois(P), G: Array.from({ length: 12 }, (_, m) => gestes(P, m)) }; annee.de = annee.t;
+    $("#v3Annee").hidden = false; $("#v3Mois").hidden = true; dlg.classList.add("v3-annee", "v3-vu"); installer(); allerA(annee.t); vue.decaler();
+  }
+  function fermerAnnee() { if (!annee) return; annee = null; $("#v3Annee").hidden = true; $("#v3Mois").hidden = false; dlg.classList.remove("v3-annee"); montrer(null); ecrire(); rendu.shadowMap.needsUpdate = true; installer(); vue.decaler(); $("#v3Mois").focus(); }
+  let ombreT = 0;
+  function allerA(t) {
+    annee.t = Math.max(0, Math.min(11.99, t)); ecrire(); const h = performance.now(); if (!annee.joue || h - ombreT > 220) { rendu.shadowMap.needsUpdate = true; ombreT = h; }
+    const m = Math.floor(annee.t), f = annee.t - m, nom = ["Début ", "Mi-", "Fin "][Math.min(2, Math.floor(f * 3))] + MOIS3[m]; $("#v3AnneeT").value = annee.t;
+    if (annee.nom !== nom) {
+      annee.nom = nom; $("#v3AnneeNom").textContent = nom; $("#v3AnneeT").setAttribute("aria-valuetext", nom);
+      const kg = annee.kg.reduce((a, x, i) => a + (i < m ? x : i === m ? x * f : 0), 0); $("#v3AnneeKg").textContent = kg >= 0.5 ? `${Math.round(kg).toLocaleString("fr-FR")} kg récolté${kg >= 1.5 ? "s" : ""}` : "";
+      const g = annee.G[m], dit = (l0) => { const l = [...new Set(l0.map((x) => x.replace(/ \(.*\)$/, "")))]; return l.slice(0, 3).join(", ") + (l.length > 3 ? ` et ${l.length - 3} autre${l.length > 4 ? "s" : ""}` : ""); }, L = [["Semer", g.semer], ["Planter", g.planter], ["Récolter", g.recolter]].filter(([, l]) => l.length);
+      const z = $("#v3AnneeDit"); z.textContent = ""; if (!L.length) z.textContent = "Aucun légume à semer, planter ou récolter ce mois-ci."; for (const [n, l] of L) { const s = document.createElement("span"), b = document.createElement("b"); b.textContent = n + " "; s.append(b, dit(l)); z.append(s); }
+    }
+    const b = $("#v3AnneeJoue"), j = annee.joue ? "❚❚" : "▶"; if (b.textContent !== j) { b.textContent = j; b.setAttribute("aria-label", annee.joue ? "Pause" : "Lire"); }
+    if (vue) vue.sale();
+  }
+  function defiler(dt) { const t = annee.t + dt / 2; if (t >= 11.99) annee.joue = false; if (!$("#v3Fiche").hidden) montrer(null); allerA(t); } // deux secondes par mois
+  $("#v3Mois").addEventListener("click", ouvrirAnnee);
+  $("#v3AnneeFin").addEventListener("click", fermerAnnee);
+  $("#v3AnneeJoue").addEventListener("click", () => { if (!annee) return; annee.joue = !annee.joue; allerA(annee.joue && annee.t > 11.85 ? annee.de : annee.t); });
+  $("#v3AnneeT").addEventListener("input", (e) => { if (!annee) return; annee.joue = false; montrer(null); allerA(+e.target.value); });
+
   /* ---------- La scène ---------- */
   let P3 = null, repere = null, lits = [];
   // Les éléments du jardin et leur emprise au sol (en mètres) : l'herbe ne pousse pas dessus.
@@ -763,7 +865,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
      Dit ce qui est planté là (ou ce qu'est l'élément). Rien n'est modifiable ici. */
   function montrer(touche) { // touche : { point, o, px : pixels par mètre } sous le doigt, ou null
     if (repere) { racine.remove(repere); repere = null; }
-    const S = etat(), P = touche && touche.point, tous = P ? [...lits, ...emprises(S).filter((e) => !e.o.cols)] : [];
+    const S = etat(), la = annee ? (o, id) => legumeA(id, !!o.serre, 0.5)(annee.t).taille > 0.04 : () => true, P = touche && touche.point, tous = P ? [...lits, ...emprises(S).filter((e) => !e.o.cols)] : [];
     let e = touche && touche.o ? tous.find((x) => x.o === touche.o) : null;
     if (P && (!e || e.plat || e.o.type === "serre")) e = tous.filter((x) => sur(x, P.x, P.z, 0.2)).sort((a, b) => a.L * a.W * (a.plat ? 50 : 1) - b.L * b.W * (b.plat ? 50 : 1))[0]; // le plus petit élément à cet endroit
     // Le doigt couvre une vingtaine de pixels : une planche toute proche passe avant la pelouse, une allée ou la serre.
@@ -772,11 +874,11 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
     let t = null, cadre = e;
     if (e && e.o.cols) { // le plant touché, sinon le plus proche
       const [a, b] = local(e, P.x, P.z), cx = (a + e.L / 2) / CASE, cy = (b + e.W / 2) / CASE; let mieux = 0.8;
-      for (const x of plants(e.o)) { const d = Math.hypot(Math.max(x.c - cx, 0, cx - x.c - x.w), Math.max(x.r - cy, 0, cy - x.r - x.h)); if (d < mieux) { mieux = d; t = x; } }
+      for (const x of plants(e.o).filter((x) => la(e.o, x.id))) { const d = Math.hypot(Math.max(x.c - cx, 0, cx - x.c - x.w), Math.max(x.r - cy, 0, cy - x.r - x.h)); if (d < mieux) { mieux = d; t = x; } }
       if (t && Math.max(t.w, t.h) * CASE * touche.px < 26) t = null; // de trop loin, le doigt couvre plusieurs légumes : on donne toute la planche
       if (t) { const lx = (t.c + t.w / 2) * CASE - e.L / 2, lz = (t.r + t.h / 2) * CASE - e.W / 2, c = Math.cos(e.r), s = Math.sin(e.r); cadre = { x: e.x + lx * c - lz * s, z: e.z + lx * s + lz * c, L: t.w * CASE, W: t.h * CASE, r: e.r }; }
     }
-    const html = e ? fiche(e.o, t) : ""; $("#v3FicheTexte").innerHTML = html; $("#v3Fiche").hidden = !html;
+    const html = e ? fiche(e.o, t, annee ? (id) => la(e.o, id) : null) : ""; $("#v3FicheTexte").innerHTML = html; $("#v3Fiche").hidden = !html;
     if (html) { // un cadre clair au sol, le temps de lire
       const p = e.o, bac = !!(p.bac || p.rond), y = p.cols ? (bac ? Math.max(0.15, Math.min(0.8, (p.prof || 35) / 100)) + (p.pieds ? 0.6 : 0) : 0.14) + 0.02 : 0.05, b = 0.03, m = new T.MeshBasicMaterial({ color: "#ffe27a" }); jeter.push(m);
       repere = new T.Group(); repere.position.set(cadre.x, y, cadre.z); repere.rotation.y = -cadre.r;
@@ -794,12 +896,13 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
     const P = (S.planches || []).filter((p) => p && p.cols);
     const places = P.map((p) => (S.terrain && Number.isFinite(p.x) && Number.isFinite(p.y) ? [p.x / 100, p.y / 100, -((p.rot || 0) * Math.PI) / 180] : P3.rangees.get(p)));
     const objets = S.terrain ? (S.objets || []).filter((o) => o && Number.isFinite(o.x) && Number.isFinite(o.y)) : [];
-    const socle = objet(dalle(P3.bord, 0.45), [mat("#ffffff", { map: tex("herbe", 0.42), relief: 3, rug: 1 }), mat("#ffffff", { map: tex("terre", 0.9), relief: 5, rug: 1 })], 0, 0, 0, 0, false); socle.castShadow = false;
+    const gazon = mat("#ffffff", { map: tex("herbe", 0.42), relief: 3, rug: 1 }); herbeM = [gazon];
+    const socle = objet(dalle(P3.bord, 0.45), [gazon, mat("#ffffff", { map: tex("terre", 0.9), relief: 5, rug: 1 })], 0, 0, 0, 0, false); socle.castShadow = false;
     lits = []; P.forEach((p, i) => { if (!places[i]) return; const [x, z, ry] = places[i]; courant = p; lits.push({ o: p, x, z, L: p.cols * CASE, W: p.rows * CASE, r: -ry }); planche(p, x, z, ry); });
     const ordre = (o) => ({ revetement: 0, terrasse: 1, allee: 2 }[o.type] ?? 9);
     objets.sort((a, b) => ordre(a) - ordre(b)).forEach(element); courant = null;
     herbes(S);
-    fusionner();
+    fusionner(); ecrire();
   }
 
   // Le gazon : des milliers de touffes, un seul objet pour la carte graphique.
@@ -812,13 +915,13 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
       Object.assign(s.uniforms, U); givrer(s);
       s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\n" + SOUFFLE).replace("#include <begin_vertex>", `#include <begin_vertex>
         vec2 ou = instanceMatrix[3].xz; float he = max(0.0, position.y); vec2 di = vec2(dot(uDir, normalize(instanceMatrix[0].xz)), dot(uDir, normalize(instanceMatrix[2].xz)));
-        transformed.xz += di * he * he * min(0.9, uForce * 3.5) * (rafale(ou) + 0.4 * sin(uT * 3.0 + ou.x * 7.0 + ou.y * 5.0)); vGivre = 0.3 + 0.6 * he;`); }; jeter.push(m);
+        transformed.xz += di * he * he * min(0.9, uForce * 3.5) * (rafale(ou) + 0.4 * sin(uT * 3.0 + ou.x * 7.0 + ou.y * 5.0)); vGivre = 0.3 + 0.6 * he;`); }; jeter.push(m); herbeM.push(m);
     const I = new T.InstancedMesh(g, m, n), M = m4(), c = new T.Color(), v = new T.Vector3(), e = new T.Vector3(); let k = 0;
     for (let i = 0; i < n; i++) {
       const x = x1 + r() * (x2 - x1), z = z1 + r() * (z2 - z1); if (!dedans(x, z) || occupe.some((o) => sur(o, x, z, 0.03))) continue;
       const h = 0.035 + r() * r() * 0.055, l = 0.05 + r() * 0.03; M.compose(v.set(x, 0, z), q().setFromAxisAngle(e.set(0, 1, 0), r() * 6.28), new T.Vector3(l, h, l)); I.setMatrixAt(k, M);
       I.setColorAt(k++, c.setHSL(0.235 + r() * 0.04, 0.5 + r() * 0.12, 0.15 + r() * 0.07));
-      if (r() < 0.006) { const f = ["#f4f1e6", "#e8c93c", "#f4f1e6"][(r() * 3) | 0]; for (let b = 0; b < 5; b++) poser(F.petite, f, x + Math.cos(b * 1.26) * 0.013, h + 0.02, z + Math.sin(b * 1.26) * 0.013, 0.016, 0.006, 0.016); poser(F.petite, "#d9a82a", x, h + 0.022, z, 0.012, 0.01, 0.012); } // une pâquerette de temps en temps
+      if (r() < 0.006) { planter(M, paquerette); montre = FLEUR; const f = ["#f4f1e6", "#e8c93c", "#f4f1e6"][(r() * 3) | 0]; for (let b = 0; b < 5; b++) poser(F.petite, f, x + Math.cos(b * 1.26) * 0.013, h + 0.02, z + Math.sin(b * 1.26) * 0.013, 0.016, 0.006, 0.016); poser(F.petite, "#d9a82a", x, h + 0.022, z, 0.012, 0.01, 0.012); pied = 0; montre = TOUT; } // une pâquerette de temps en temps
     }
     I.count = k; I.receiveShadow = true; I.frustumCulled = false; I.raycast = () => {}; racine.add(I); jeter.push(I);
   }
@@ -850,7 +953,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
     soleil.position.set(cx - taille * 0.6, taille * 1.1, cz + taille * 0.8); soleil.target.position.set(cx, 0, cz); scene.add(soleil, soleil.target);
     soleil.castShadow = true; Object.assign(soleil.shadow.camera, { left: -d, right: d, top: d, bottom: -d, near: 0.5, far: taille * 4 }); soleil.shadow.mapSize.set(innerWidth < 820 ? 2048 : 4096, innerWidth < 820 ? 2048 : 4096); soleil.shadow.bias = -0.0005; soleil.shadow.normalBias = 0.02; soleil.shadow.radius = 3;
 
-    lumieres = { soleil, haut: hemi }; batir(); installer();
+    lumieres = { soleil, haut: hemi, cx, cz, taille }; batir(); installer();
     cam = new T.PerspectiveCamera(40, 1, 0.1, taille * 10);
     vue = controles({ cx, cz, lx: x2 - x1, lz: z2 - z1, taille });
     const taillage = () => { const w = toile.clientWidth, h = toile.clientHeight; if (!w || !h) return; rendu.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < h ? 50 : 40; cam.updateProjectionMatrix(); vue.cadrer(); vue.sale(); };
@@ -863,10 +966,10 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
        S'il peine, on baisse un peu la netteté, puis la cadence du vent : le toucher passe toujours en premier. */
     let avant = 0, dernier = 0, cadence = 31, lentes = 0, suivies = 0, bouge = 0;
     const tour = (t) => {
-      boucle = requestAnimationFrame(tour); const main = vue.maj(), vit = !fige && t - dernier >= cadence; if (main) bouge = t;
-      if (!main && !vit) { avant = t; if (fige && !pleine && !vue.tenu() && t - bouge > 120) { net(true); rendu.render(scene, cam); } return; } // figé et immobile : une image en pleine netteté
+      boucle = requestAnimationFrame(tour); const main = vue.maj(), film = annee && annee.joue, vit = (!fige || film) && t - dernier >= cadence; if (main) bouge = t;
+      if (!main && !vit) { avant = t; if (fige && !film && !pleine && !vue.tenu() && t - bouge > 120) { net(true); rendu.render(scene, cam); } return; } // figé et immobile : une image en pleine netteté
       if (pleine) { net(false); avant = 0; }
-      if (vit) { const dt = Math.min(0.1, (t - dernier) / 1000); dernier = t; const c = lire(temps), a = abriter(c); U.uT.value = (U.uT.value + dt) % 3600; for (const b of bandes) b.avancer(dt, a, c.t >= 30); }
+      if (vit) { const dt = Math.min(0.1, (t - dernier) / 1000); dernier = t; if (!fige) { const c = lire(annee ? null : temps), a = abriter(c); U.uT.value = (U.uT.value + dt) % 3600; for (const b of bandes) b.avancer(dt, a, c.t >= 30); } if (film) defiler(dt); }
       if (avant) { suivies++; if (t - avant > 45) lentes++; if (suivies === 40) { if (lentes > 24) { if (courante > 1) { courante = Math.max(1, courante - 0.35); net(false); } else cadence = Math.min(110, cadence + 25); } suivies = lentes = 0; } } // un écran à 30 images par seconde (économie d'énergie) n'est pas « lent »
       avant = t; rendu.render(scene, cam);
     };
@@ -884,11 +987,15 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
     // Plus la vue s'approche de l'horizontale, plus on regarde haut : au ras du sol, on est à hauteur d'yeux (1,6 m).
     const yeux = () => 0.3 + 1.3 * Math.max(0, 1 - el / 0.6);
     const borneC = () => { cible.x = Math.max(cx - lx / 2 - 3, Math.min(cx + lx / 2 + 3, cible.x)); cible.z = Math.max(cz - lz / 2 - 3, Math.min(cz + lz / 2 + 3, cible.z)); };
+    // Le panneau des mois cache le bas de l'image : le jardin se centre au-dessus.
+    const cache = () => (annee ? ($("#v3Annee").offsetHeight + 8) / Math.max(1, toile.clientHeight) : 0);
+    const decaler = () => { const w = toile.clientWidth, h = toile.clientHeight, c = cache(); if (c > 0 && c < 0.6) cam.setViewOffset(w, h, 0, (c * h) / 2, w, h); else cam.clearViewOffset(); sale = true; };
     const placer = () => { cible.y = yeux(); cam.position.set(cible.x + dist * Math.cos(el) * Math.sin(az), cible.y + dist * Math.sin(el), cible.z + dist * Math.cos(el) * Math.cos(az)); cam.lookAt(cible); cam.updateMatrixWorld(); };
     const fixe = () => { Object.assign(but, { az, el, dist, x: cible.x, z: cible.z }); sale = true; };
     const ensemble = (a, e) => { // la plus petite distance où tout le jardin tient à l'écran
       const coins = []; for (const x of [cx - lx / 2, cx + lx / 2]) for (const z of [cz - lz / 2, cz + lz / 2]) for (const y of [0, 2.5]) coins.push(new T.Vector3(x, y, z));
-      const tient = (d) => { cam.position.set(cx + d * Math.cos(e) * Math.sin(a), 0.3 + d * Math.sin(e), cz + d * Math.cos(e) * Math.cos(a)); cam.lookAt(cx, 0.3, cz); cam.updateMatrixWorld(); return coins.every((c) => { const v = c.clone().project(cam); return Math.abs(v.x) < 0.92 && Math.abs(v.y) < 0.8 && v.z < 1; }); };
+      decaler(); const c = cache(), bas0 = c ? -0.94 + c * 2 : -0.8;
+      const tient = (d) => { cam.position.set(cx + d * Math.cos(e) * Math.sin(a), 0.3 + d * Math.sin(e), cz + d * Math.cos(e) * Math.cos(a)); cam.lookAt(cx, 0.3, cz); cam.updateMatrixWorld(); return coins.every((c) => { const v = c.clone().project(cam); return Math.abs(v.x) < 0.92 && v.y < 0.8 && v.y > bas0 && v.z < 1; }); };
       let lo = 2, hi = taille * 3; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (tient(m)) hi = m; else lo = m; } return hi;
     };
     const cadrer = (force) => { if (touche && !force) return; Object.assign(but, { az: 0.4, el: 0.9, x: cx, z: cz }); but.dist = ensemble(but.az, but.el); if (!touche) { az = but.az; el = but.el; dist = but.dist; cible.x = cx; cible.z = cz; } sale = true; };
@@ -978,6 +1085,6 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo }) {
     dlg.addEventListener("keydown", touches);
     const pasZoom = (e) => e.preventDefault(); dlg.addEventListener("gesturestart", pasZoom); // Safari : pas de zoom de la page
     const clics = Object.entries(boutons).map(([id, f]) => { const b = $("#" + id), g = () => { touche = true; elan = null; f(); sale = true; }; b.addEventListener("click", g); return [b, g]; });
-    return { maj: () => { const r = maj(); if (r) versCurseur(); return r; }, cadrer, tenu: () => doigts.size > 0, sale: () => { sale = true; }, fin: () => { dlg.removeEventListener("keydown", touches); curseur.removeEventListener("input", surCurseur); ecoute.forEach(([t, f]) => toile.removeEventListener(t, f)); dlg.removeEventListener("gesturestart", pasZoom); clics.forEach(([b, g]) => b.removeEventListener("click", g)); } };
+    return { decaler: () => { decaler(); cadrer(); }, maj: () => { const r = maj(); if (r) versCurseur(); return r; }, cadrer, tenu: () => doigts.size > 0, sale: () => { sale = true; }, fin: () => { dlg.removeEventListener("keydown", touches); curseur.removeEventListener("input", surCurseur); ecoute.forEach(([t, f]) => toile.removeEventListener(t, f)); dlg.removeEventListener("gesturestart", pasZoom); clics.forEach(([b, g]) => b.removeEventListener("click", g)); } };
   }
 }

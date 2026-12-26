@@ -671,7 +671,7 @@ const protege = creerProtege({ $, esc, etat: () => S, casesValides, zone, cal: c
 const poules = creerPoules({ $, ouvrirDlg: (d) => ouvrirDlg(d) });
 const journal = creerJournal({ $, etat: () => S, esc, plants: tousPlants, nbPlants, isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), kgTxt: (g) => kgTxt(g), nomEl: (o) => jardin.nomDe(o), memo, rendre, demander: (t) => demander(t) });
 const sol = creerSol({ $, esc, etat: () => S, casesValides, nomLibre: (m) => nomLibre(m), isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), memo, rendre, info: (t) => info(t), ouvrirDlg: (d) => ouvrirDlg(d) });
-const jardin = creerJardin({ ...demarrage, nouveauPotager: () => potagers.ouvrir(true), etat: () => S, culture: (id) => CULTURE[id], plants: tousPlants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin, noter: (el) => ouvrirNote({ el }), ouvrirSol: (p) => sol.ouvrir(p), genre: (p, g) => sol.genre(p, g), autresGenre: (p) => sol.autresGenre(p), manque: (p) => sol.manque(p), proteger: (p) => protege.ouvrir(p), poules: (o) => poules.conseils(o), eau: () => eau.ouvrir(), pousse: (id, serre, m) => pousse(CULTURE[id], serre, m), gestes: (P, m) => gestes(P, m), kgMois: (P) => bilan(P).mois.map((l) => l.reduce((a, x) => a + x.kg, 0)), aProteger: (p) => protege.signal(p),
+const jardin = creerJardin({ ...demarrage, nouveauPotager: () => potagers.ouvrir(true), etat: () => S, culture: (id) => CULTURE[id], plants: tousPlants, nbPlants, esc, uid, memo, finMemo: () => finMemo(), majAnnuler, rendre, info, demander, ouvrirDlg, planter: ouvrirPlanche, versJardin, noter: (el) => ouvrirNote({ el }), ouvrirSol: (p) => sol.ouvrir(p), genre: (p, g) => sol.genre(p, g), autresGenre: (p) => sol.autresGenre(p), manque: (p) => sol.manque(p), proteger: (p) => protege.ouvrir(p), poules: (o) => poules.conseils(o), eau: () => eau.ouvrir(), pousse: (id, serre, m) => pousse(CULTURE[id], serre, m), gestes: (P, m) => gestes(P, m), kgMois, aProteger: (p) => protege.signal(p),
   sauver: () => sauver(), nouvellePlanche: (rond, bac) => nouvellePlanche(rond, bac) });
 const rangeur = creerRangeur({ hors, forme: (c, p) => forme(c, p, true), plants: (p) => plants(p, true), ennemis, amis, ETE });
 /* Ce qui est en terre au mois m (0 = janvier) : 0 si rien, sinon la taille du plant, de 0,35 (jeune) à 1 (récolte). */
@@ -689,6 +689,7 @@ function pousse(c, serre, m) {
   }
   return memoPousse.get(cle)[m];
 }
+function kgMois(P) { return bilan(P).mois.map((l) => l.reduce((a, x) => a + x.kg, 0)); }
 // Les gestes du mois pour ces planches : { recolter, planter, semer } (noms de légumes)
 function gestes(planches, m) {
   const G = { recolter: [], planter: [], semer: [], chaud: [] };
@@ -701,14 +702,14 @@ const meteo = creerMeteo({ signaler: (l) => signaler("meteo", l), isoJour: () =>
 creerComplete({ $, info: (t) => info(t), ouvrirDlg, isoJour: () => isoJour() });
 creerSondage({ $, info: (t) => info(t), ouvrirDlg });
 creerCompte({ $, esc: (t) => esc(t), info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg });
-creerVue3d({ $, etat: () => S, info: (t) => info(t), ouvrirDlg, plants: tousPlants, fiche: fiche3d, meteo });
-// Vue 3D : ce qui est planté là où l'on touche. o : planche ou élément du jardin ; t : le plant touché, s'il y en a un.
-function fiche3d(o, t) {
+creerVue3d({ $, etat: () => S, info: (t) => info(t), ouvrirDlg, plants: tousPlants, fiche: fiche3d, meteo, pousse: (id, serre, m) => pousse(CULTURE[id], serre, m), recolte: (id, serre) => cal(CULTURE[id], serre).rec, gestes, kgMois });
+// Vue 3D : ce qui est planté là où l'on touche. o : planche ou élément du jardin ; t : le plant touché, s'il y en a un ; la : dit ce qui est en terre au mois regardé (absent : tout le plan).
+function fiche3d(o, t, la) {
   const nb = (n) => `${fmt(n)} plant${n > 1 ? "s" : ""}`, ou = esc(jardin.nomDe(o));
   if (!o.cols) return `<b>${ou}</b>`;
   const N = {}; for (const x of tousPlants(o)) N[x.id] = (N[x.id] || 0) + nbPlants(CULTURE[x.id], x.w * x.h);
   if (t) { const c = CULTURE[t.id], q = quandRec({ c, serre: !!o.serre }); return `<div class="v3-tete"><i>${ico(c)}</i><div><b>${nomC(c)}${c.variete ? " " + esc(c.variete) : ""}</b><small>${nb(N[t.id])} · ${ou}${q && q !== "—" ? `<br>Récolte : ${q}` : ""}</small></div></div>`; }
-  const l = Object.keys(N); return `<b>${ou}</b>` + (l.length ? `<ul class="v3-liste">${l.map((id) => `<li><i>${ico(CULTURE[id])}</i>${nomC(CULTURE[id])}${CULTURE[id].variete ? " " + esc(CULTURE[id].variete) : ""} · ${nb(N[id])}</li>`).join("")}</ul>` : "<small>Rien de planté pour l'instant</small>");
+  const l = Object.keys(N).filter((id) => !la || la(id)); return `<b>${ou}</b>` + (l.length ? `<ul class="v3-liste">${l.map((id) => `<li><i>${ico(CULTURE[id])}</i>${nomC(CULTURE[id])}${CULTURE[id].variete ? " " + esc(CULTURE[id].variete) : ""} · ${nb(N[id])}</li>`).join("")}</ul>` : `<small>${la && Object.keys(N).length ? "Rien en terre à cette période" : "Rien de planté pour l'instant"}</small>`);
 }
 function montrerPotager(s, meme) { S = s; if (!meme) { histo.length = 0; refaits = []; refaitsAvant = []; essais = {}; ouverte = null; jardin.abandonner(); majAnnuler(); } if (!meme) $("#toast").hidden = true; rendre(); if (!meme) jardin.recadrer(); }
 const potagers = creerPotagers({ ...demarrage, repartir() { const n = exemple(); n.climat = S.climat; montrerPotager(n); allerA("plan"); ouvrirAccueil(true); }, montrer: montrerPotager, $, esc, etat: () => S, nettoyer, surface, planVide, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, composer: () => suite.ouvrirFaire(true), versPlan: () => { $('.onglet[data-v="plan"]').click(); jardin.demanderTaille(); }, parLeCiel: (creer) => jardin.parLeCiel(creer) });

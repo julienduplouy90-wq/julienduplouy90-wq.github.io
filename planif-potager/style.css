@@ -1137,6 +1137,18 @@ body.epure .panneau:not(.leger) .ligne-nom { flex-wrap: wrap; } body.epure .pann
 .v3-hauteur input { height: 120px; width: 24px; }
 .v3-aide { font-size: 12px; padding: 4px 10px; transition: opacity .6s; }
 .v3-vu .v3-aide { opacity: 0; }
+/* v96 : le jardin mois par mois */
+#v3Mois { position: absolute; z-index: 2; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); height: 40px; min-height: 0; padding: 0 16px; font-size: 15px; white-space: nowrap; background: rgba(255,253,247,.92); } #v3Mois[hidden], .v3-temps[hidden] { display: none; }
+.v3-aide { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 48px); max-width: calc(100% - 108px); box-sizing: border-box; border-radius: 16px; }
+.v3-boutons, .v3-hauteur { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 48px); }
+.v3-temps { position: absolute; z-index: 2; left: 50%; bottom: max(8px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(500px, calc(100% - 16px)); box-sizing: border-box; padding: 8px 12px 9px; border-radius: 16px; background: rgba(255,253,247,.95); box-shadow: 0 4px 14px rgba(0,0,0,.14); color: var(--encre); }
+.v3-temps-tete { display: flex; align-items: center; gap: 10px; } .v3-temps-tete b { flex: 1; font-size: 19px; color: var(--vert); white-space: nowrap; } #v3AnneeKg { font-size: 14px; font-weight: 600; color: var(--vert); white-space: nowrap; }
+#v3AnneeJoue { width: 44px; min-height: 40px; padding: 0; justify-content: center; flex: none; } #v3AnneeFin { flex: none; width: 40px; height: 40px; border: 0; background: none; color: var(--vert); font-size: 18px; }
+#v3AnneeT { display: block; width: 100%; height: 26px; margin: 4px 0 0; accent-color: var(--vert); }
+.v3-lettres { display: grid; grid-template-columns: repeat(12, 1fr); padding: 0 4px; font-size: 11px; text-align: center; color: #55564b; } .v3-lettres i { font-style: normal; }
+#v3AnneeDit { margin-top: 4px; min-height: 48px; font-size: 13px; line-height: 16px; } #v3AnneeDit span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 720px) { .v3-annee .v3-boutons, .v3-annee .v3-hauteur { bottom: calc(max(8px, env(safe-area-inset-bottom)) + 160px); } }
+@media (max-height: 500px) { #v3AnneeDit { display: none; } }
 /* v92 : toucher un légume dit ce qui est planté */
 .v3-meteo { position: absolute; z-index: 2; top: calc(max(10px, env(safe-area-inset-top)) + 42px); left: 10px; height: 34px; min-height: 0; padding: 0 11px; max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; background: rgba(255,253,247,.82); }
 .v3-meteo[hidden] { display: none; }

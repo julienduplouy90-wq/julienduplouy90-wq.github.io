@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/mister-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=95">
+  <link rel="stylesheet" href="style.css?v=96">
 </head>
 <body>
   <header class="top">
@@ -510,35 +510,42 @@
     <button type="button" class="outil v3-meteo" id="v3Meteo" hidden></button>
     <div class="v3-boutons" role="group" aria-label="Se déplacer dans la vue 3D"><button type="button" class="outil" id="v3Plus" aria-label="Zoomer">＋</button><button type="button" class="outil" id="v3Moins" aria-label="Dézoomer">－</button><button type="button" class="outil" id="v3Gauche" aria-label="Tourner vers la gauche">⟲</button><button type="button" class="outil" id="v3Droite" aria-label="Tourner vers la droite">⟳</button></div>
     <div class="v3-hauteur"><span aria-hidden="true">Dessus</span><input type="range" id="v3Haut" min="0" max="100" value="58" aria-label="Hauteur de la vue : de dessus jusqu'au ras du sol"><span>Sol</span></div>
+    <button type="button" class="outil" id="v3Mois">▶ Mois par mois</button>
+    <div class="v3-temps" id="v3Annee" role="group" aria-label="Le jardin mois par mois" hidden>
+      <div class="v3-temps-tete"><button type="button" class="btn plein" id="v3AnneeJoue" aria-label="Lire">▶</button><b id="v3AnneeNom"></b><span id="v3AnneeKg"></span><button type="button" class="fermer" id="v3AnneeFin" aria-label="Revenir à tout le plan">✕</button></div>
+      <input type="range" id="v3AnneeT" min="0" max="11.99" step="0.01" value="0" aria-label="Moment de l'année">
+      <div class="v3-lettres" aria-hidden="true"><i>J</i><i>F</i><i>M</i><i>A</i><i>M</i><i>J</i><i>J</i><i>A</i><i>S</i><i>O</i><i>N</i><i>D</i></div>
+      <div id="v3AnneeDit"></div>
+    </div>
     <p class="v3-aide">Touchez un légume pour savoir ce que c'est · 1 doigt : glisser · 2 doigts : zoomer, pivoter</p>
     <div class="v3-fiche" id="v3Fiche" role="status" hidden><div id="v3FicheTexte"></div><button type="button" id="v3FicheFermer" aria-label="Fermer la fiche">✕</button></div>
     <div class="v3-charge" id="v3Charge"><div class="v3-pousse" aria-hidden="true"><span class="v3-plant"><span class="v3-tige"></span><span class="v3-f g"></span><span class="v3-f d"></span></span></div><p>Le potager pousse…</p></div>
   </dialog>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=95"></script>
-  <script src="varietes.js?v=95"></script>
-  <script src="credits.js?v=95"></script>
-  <script src="forme.js?v=95"></script>
-  <script src="ciel.js?v=95"></script>
-  <script src="jardin.js?v=95"></script>
-  <script src="parler.js?v=95"></script>
-  <script src="voix.js?v=95"></script>
-  <script src="sol.js?v=95"></script>
-  <script src="journal.js?v=95"></script>
-  <script src="protege.js?v=95"></script>
-  <script src="poules.js?v=95"></script>
-  <script src="eau.js?v=95"></script>
-  <script src="potagers.js?v=95"></script>
-  <script src="quantites.js?v=95"></script>
-  <script src="ranger.js?v=95"></script>
-  <script src="suite.js?v=95"></script>
-  <script src="dossier.js?v=95"></script>
-  <script src="meteo.js?v=95"></script>
-  <script src="complete.js?v=95"></script>
-  <script src="sondage.js?v=95"></script>
-  <script src="compte.js?v=95"></script>
-  <script src="vue3d.js?v=95"></script>
-  <script src="app.js?v=95"></script>
+  <script src="data.js?v=96"></script>
+  <script src="varietes.js?v=96"></script>
+  <script src="credits.js?v=96"></script>
+  <script src="forme.js?v=96"></script>
+  <script src="ciel.js?v=96"></script>
+  <script src="jardin.js?v=96"></script>
+  <script src="parler.js?v=96"></script>
+  <script src="voix.js?v=96"></script>
+  <script src="sol.js?v=96"></script>
+  <script src="journal.js?v=96"></script>
+  <script src="protege.js?v=96"></script>
+  <script src="poules.js?v=96"></script>
+  <script src="eau.js?v=96"></script>
+  <script src="potagers.js?v=96"></script>
+  <script src="quantites.js?v=96"></script>
+  <script src="ranger.js?v=96"></script>
+  <script src="suite.js?v=96"></script>
+  <script src="dossier.js?v=96"></script>
+  <script src="meteo.js?v=96"></script>
+  <script src="complete.js?v=96"></script>
+  <script src="sondage.js?v=96"></script>
+  <script src="compte.js?v=96"></script>
+  <script src="vue3d.js?v=96"></script>
+  <script src="app.js?v=96"></script>
 </body>
 </html>
