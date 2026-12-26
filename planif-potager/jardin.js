@@ -961,7 +961,7 @@ function creerJardin(app) {
     const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const g = c.getContext("2d"); g.translate(c.width, c.height); g.rotate(Math.PI); g.drawImage(i, 0, 0); return c;
   }
   function finPivot() { // presque droit : on le met droit ; puis on garde le sens choisi
-    const q = Math.PI / 2, d = Math.round(ang / q) * q; if (Math.abs(ang - d) < 0.09) { const v = visible(); pivoter(d - ang, (LW + v.gauche) / 2, (v.haut + LH - v.bas) / 2); if (Math.abs(ang) < 1e-6) ang = 0; }
+    const q = Math.PI / 2, d = Math.round(ang / q) * q; if (Math.abs(ang - d) < 0.14) { const v = visible(); pivoter(d - ang, (LW + v.gauche) / 2, (v.haut + LH - v.bas) / 2); if (Math.abs(ang) < 1e-6) ang = 0; }
     const g = Math.round((ang * 180) / Math.PI); if (g) S().sens = g; else delete S().sens; angI = ang; app.sauver(); boussole(); dessinerBientot();
   }
   function boussole() { const b = $("#planDroit"); b.hidden = Math.abs(ang) < 0.01;
@@ -1092,7 +1092,7 @@ function creerJardin(app) {
     const h = $("#planGlisse"), b = h.firstElementChild; let ecart = null;
     const mener = (x) => { cancelAnimationFrame(balaye); const q = bornes(); bord = Math.max(q.a, Math.min(q.b, x)) / LW; dessinerBientot(); };
     b.addEventListener("pointerdown", (e) => { if (e.button) return; e.preventDefault(); b.focus({ preventScroll: true }); ecart = pos(e)[0] - bordX(); b.setPointerCapture(e.pointerId); });
-    b.addEventListener("pointermove", (e) => { if (ecart !== null) mener(pos(e)[0] - ecart); });
+    b.addEventListener("pointermove", (e) => { if (ecart !== null && !double) mener(pos(e)[0] - ecart); });
     for (const f of ["pointerup", "pointercancel"]) b.addEventListener(f, () => { ecart = null; });
     b.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, Home: -99, End: 99 }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); mener(bordX() + d * LW * 0.04); });
   }
@@ -1280,9 +1280,38 @@ function creerJardin(app) {
   function cabaneIci(o, px, py) { const [a, b] = versLocal(o, ...monde(px, py)), c = cabanePoules(o), f = (p, L) => (L ? Math.max(0, Math.min(1, p / L)) : 0); changer(o); o.cabane = cabanePoules(o, [f(a - c.l / 2 + o.l / 2 - 12, c.dx), f(b - c.w / 2 + o.w / 2 - 12, c.dy)]).place.map((q) => Math.round(q * 1000) / 1000); fini(o); }
   function bougerCabane(g, dx, dy) { const o = g.o, c = g.c0, [x, y] = versSol(dx, dy), a = -rad(o), u = x * Math.cos(a) - y * Math.sin(a), v = x * Math.sin(a) + y * Math.cos(a), f = (p, d, L) => (L ? Math.max(0, Math.min(1, p + d / L)) : 0); o.cabane = cabanePoules(o, [f(c.place[0], u, c.dx), f(c.place[1], v, c.dy)]).place.map((q) => Math.round(q * 1000) / 1000); }
   // Un doigt : choisir ou déplacer. Deux doigts : zoomer.
+  const debutPince = (a, b) => { const d = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; return { a: Math.atan2(b[1] - a[1], b[0] - a[0]), tour: 0, d, d0: d, c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; };
+  /* La main tourne toujours un peu en zoomant : dès que les doigts s'écartent ou se rapprochent, c'est un zoom et le jardin ne tourne pas.
+     Pour le tourner : pivoter les deux doigts en gardant leur écart. */
+  function pincer(a, b) {
+    const d = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], an = Math.atan2(b[1] - a[1], b[0] - a[0]), da = ((an - pince.a + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;
+    let { tour, pivote, zoom, d0 } = pince; if (!pivote) { zoom ||= Math.abs(Math.log(d / d0)) > 0.14; tour += da; pivote = !zoom && Math.abs(tour) > 0.3; }
+    decaler(pince.c[0] - c[0], pince.c[1] - c[1]); zoomer(d / pince.d, ...c); if (pince.pivote) pivoter(da, ...c); pince = { d, d0, c, a: an, tour, pivote, zoom };
+  }
+  // Après un zoom arrière, le jardin revient au milieu au lieu de rester dans un coin.
+  function recentrer() {
+    if (!vue || coinsP.actif() || doigts.size || double) return; const v = visible(), K = Math.max(zoomTout(), zoomPlein() * 0.9); if (vue.k > K * 1.06) return;
+    const de = { ...vue }, t = zone(); vue = { k: vue.k > K * 0.94 ? K : vue.k, x: t.x + t.l / 2, y: t.y + t.w / 2 }; decaler(-v.gauche / 2, -(v.haut - v.bas) / 2); const vers = vue;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return dessinerBientot();
+    vue = { ...de }; let der = vue; const t0 = performance.now(); cancelAnimationFrame(vol);
+    const pas = (n) => { if (vue !== der || doigts.size || double) return; const a = Math.min(1, Math.max(0, (n - t0) / 220)), e = 1 - (1 - a) ** 3; der = vue = a < 1 ? { k: de.k + (vers.k - de.k) * e, x: de.x + (vers.x - de.x) * e, y: de.y + (vers.y - de.y) * e } : { ...vers }; dessiner(); if (a < 1) vol = requestAnimationFrame(pas); }; vol = requestAnimationFrame(pas);
+  }
+  // Un doigt sur le plan, l'autre sur la barre « Avant / après », un bouton ou le menu : on zoome quand même.
+  let double = null;
+  const deux = (e) => { const r = toile.getBoundingClientRect(); return [...e.touches].slice(0, 2).map((q) => [q.clientX - r.left, q.clientY - r.top]); };
+  const suivreDeux = (e) => { if (!double) return; if (e.cancelable) e.preventDefault(); if (e.touches.length < 2 || !vue) return; pince = double; pincer(...deux(e)); double = pince; pince = null; };
+  const finDeux = (e) => {
+    if (!double) return; if (e.cancelable) e.preventDefault(); if (e.touches.length > 1) return; if (double.pivote) finPivot();
+    double = null; boite.removeEventListener("touchmove", suivreDeux, true); setTimeout(recentrer, 0);
+  };
+  boite.addEventListener("touchstart", (e) => {
+    if (double || e.touches.length !== 2 || !S().terrain || !vue) return; const L = [...e.touches].map((q) => q.target); if (L.every((q) => q === toile) || !L.every((q) => boite.contains(q))) return;
+    e.preventDefault(); e.stopPropagation(); arreterTours(); annulerGeste(); doigts.clear(); pince = null; double = debutPince(...deux(e)); boite.addEventListener("touchmove", suivreDeux, { capture: true, passive: false });
+  }, { capture: true, passive: false });
+  for (const x of ["touchend", "touchcancel"]) boite.addEventListener(x, finDeux, { capture: true, passive: false });
   function commencer() {
     pince = null;
-    if (doigts.size === 2) { annulerGeste(); const [a, b] = [...doigts.values()]; pince = { a: Math.atan2(b[1] - a[1], b[0] - a[0]), tour: 0, d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; return; }
+    if (doigts.size === 2) { annulerGeste(); const [a, b] = [...doigts.values()]; pince = debutPince(a, b); return; }
     if (doigts.size !== 1) return;
     if (coinsP.actif()) { const [px, py] = [...doigts.values()][0], h = coinsP.toucher(px, py); geste = { mode: h ? "coin" : "vue", h, px, py, bouge: false, vx: vue.x, vy: vue.y }; dessinerBientot(); return; }
     if (metre) { const [px, py] = [...doigts.values()][0]; let i = -1, m = 24; metre.forEach((p, j) => { const q = ecran(...p), d = Math.hypot(q[0] - px, q[1] - py); if (d < m) { m = d; i = j; } }); geste = { mode: i < 0 ? "vue" : "point", i, avant: metre[i], px, py, bouge: false, vx: vue.x, vy: vue.y }; return; }
@@ -1294,11 +1323,11 @@ function creerJardin(app) {
   // L'iPhone oublie parfois de dire qu'un doigt s'est relevé : on se fie au nombre de doigts vraiment posés,
   // sinon un doigt « fantôme » ferait zoomer avec un seul doigt.
   function compter(e) {
-    if (e.type === "touchstart" && S().terrain && !(window.visualViewport?.scale > 1.02)) e.preventDefault(); // pas de zoom de la page ni de loupe
+    if (e.type === "touchstart" && S().terrain) e.preventDefault(); // pas de zoom de la page ni de loupe
     const n = e.touches.length;
     if (doigts.size <= n) return;
     while (doigts.size > n) doigts.delete(doigts.keys().next().value); // les plus anciens sont les fantômes
-    if (n) commencer(); else { if (pince?.pivote) finPivot(); pince = null; if (geste) { annulerGeste(); dessinerBientot(); } }
+    if (n) commencer(); else { const zoomait = !!pince; if (pince?.pivote) finPivot(); pince = null; if (geste) { annulerGeste(); dessinerBientot(); } if (zoomait) recentrer(); }
   }
   for (const t of ["touchstart", "touchmove", "touchend", "touchcancel"]) toile.addEventListener(t, compter, { passive: false });
   toile.addEventListener("pointermove", (e) => {
@@ -1306,10 +1335,7 @@ function creerJardin(app) {
     if (!doigts.has(e.pointerId)) return;
     doigts.set(e.pointerId, pos(e));
     if (pince && doigts.size >= 2) {
-      const [a, b] = [...doigts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-      const an = Math.atan2(b[1] - a[1], b[0] - a[0]), da = ((an - pince.a + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;
-      let tour = pince.tour, pivote = pince.pivote; if (!pivote) { tour += da; pivote = Math.abs(tour) > 0.16; } // un petit angle pendant un zoom ne compte pas
-      decaler(pince.c[0] - c[0], pince.c[1] - c[1]); zoomer(d / pince.d, ...c); if (pince.pivote) pivoter(da, ...c); pince = { d, c, a: an, tour, pivote }; return;
+      pincer(...doigts.values()); return;
     }
     const g = geste; if (!g) return;
     const [px, py] = pos(e), dx = px - g.px, dy = py - g.py;
@@ -1335,7 +1361,7 @@ function creerJardin(app) {
     if (!doigts.delete(e.pointerId)) return;
     if (pince) { // fin du zoom : le doigt qui reste continue à déplacer la vue
       const tourne = pince.pivote; pince = null; geste = null; if (tourne) finPivot();
-      if (doigts.size === 1) { const [px, py] = [...doigts.values()][0]; geste = { mode: "vue", px, py, bouge: true, vx: vue.x, vy: vue.y }; }
+      if (doigts.size === 1) { const [px, py] = [...doigts.values()][0]; geste = { mode: "vue", px, py, bouge: true, vx: vue.x, vy: vue.y, apres: true }; } else recentrer();
       return;
     }
     const g = geste; geste = null; guides = [];
@@ -1357,7 +1383,7 @@ function creerJardin(app) {
       else if (!cabaneP) choisir(sous(g.px, g.py));
       return;
     }
-    if (g.mode !== "vue") { fini(g.o); if (g.mode !== "cabane") montrer(g.o); } dessinerBientot();
+    if (g.mode !== "vue") { fini(g.o); if (g.mode !== "cabane") montrer(g.o); } dessinerBientot(); if (g.apres) recentrer();
   }
   toile.addEventListener("pointerup", (e) => lacher(e));
   toile.addEventListener("pointercancel", (e) => lacher(e, true));
@@ -1685,7 +1711,7 @@ function creerJardin(app) {
   panneau.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("input")) e.target.blur(); });
   $("#planMetre").onclick = () => sortirMetre(!metre);
   $("#planTourner").onclick = () => { if (performance.now() - finTours < 400) return; tournerVue(Math.PI / 2); if (!astuce) { astuce = true; app.info("Pour tourner librement : restez appuyé sur ↻, ou glissez sur le plan avec le clic droit."); } }; $("#planDroit").onclick = () => tournerVue(-ang);
-  $("#zoomPlus").onclick = () => zoomer(1.5); $("#zoomMoins").onclick = () => zoomer(1 / 1.5); $("#zoomTout").onclick = toutVoir;
+  $("#zoomPlus").onclick = () => zoomer(1.5); $("#zoomMoins").onclick = () => { zoomer(1 / 1.5); recentrer(); }; $("#zoomTout").onclick = toutVoir;
 
   /* ---------- Coins libres et photo vue du ciel ---------- */
   const coinsP = creerCoins({ $, app: { ...app, fini, versJardin: () => app.versJardin(), deplacerTout(dx, dy) { for (const o of tous()) if (Number.isFinite(o.x)) { o.x += dx; o.y += dy; dansTerrain(o); } majSerres(); } }, S, tous, ecran, versSol, versMonde, versLocal, pastille, mt, m2, esc, coins, k: () => vue?.k || 1, nom: (o) => o.nom || T(o).nom, nouveau: (type) => ({ id: app.uid(), type, rot: 0, l: 100, w: 100, aspect: TYPES_JARDIN[type].aspects[0] }), redessiner: () => { boutonPhoto(); dessinerBientot(); }, panneau: () => rendrePanneau(), recadrer: () => { if (S().terrain && mesurer()) toutVoir(true); } });
@@ -1730,17 +1756,8 @@ function creerJardin(app) {
     if (!saisie()) boite.style.height = Math.max(E < 500 ? 170 : 330, E - boite.getBoundingClientRect().top - scrollY - (innerWidth > 820 && E > 500 ? 24 : 0)) + "px";
     serrer();
   }
-  /* Deux doigts posés à cheval sur le menu ou les onglets grossissaient toute la page : le plan sortait de l'écran, et comme il garde les gestes
-     pour lui, on ne pouvait plus revenir. Sur le plan, seul le plan grossit (voir aussi « page-grossie » dans style.css).
-     Si la page est grossie malgré tout (depuis un autre onglet, une fenêtre) : on la remet à sa taille, et en attendant deux doigts la réduisent. */
-  const page = window.visualViewport, surPlanOuvert = () => document.body.dataset.vue === "plan" && document.body.dataset.plan === "jardin", grossie = () => !!page && page.scale > 1.02;
-  let tPage = 0;
-  function remettrePage() {
-    document.body.classList.toggle("page-grossie", grossie()); clearTimeout(tPage); if (!grossie()) return;
-    tPage = setTimeout(() => { if (!grossie() || !surPlanOuvert() || document.querySelector("dialog[open]") || saisie()) return; const m = document.querySelector("meta[name=viewport]"), c = m.content; m.content = c.replace("initial-scale=1", "initial-scale=1.001, minimum-scale=1.001, maximum-scale=1.001"); /* une autre valeur, sinon le navigateur ne refait rien */ setTimeout(() => { m.content = c; }, 300); }, 350);
-  }
-  for (const x of ["resize", "scroll"]) page?.addEventListener(x, remettrePage); for (const x of ["touchend", "touchcancel"]) document.addEventListener(x, () => setTimeout(remettrePage, 450), { passive: true }); /* l'iPhone ne prévient pas toujours de la fin du geste */ document.addEventListener("close", remettrePage, true); window.addEventListener("pageshow", remettrePage);
-  for (const x of ["gesturestart", "gesturechange"]) document.addEventListener(x, (e) => { if (surPlanOuvert() && !grossie() && !e.target.closest?.("dialog")) e.preventDefault(); }, { passive: false }); // Safari
+  const surPlanOuvert = () => document.body.dataset.vue === "plan" && document.body.dataset.plan === "jardin";
+  for (const x of ["gesturestart", "gesturechange"]) document.addEventListener(x, (e) => e.preventDefault(), { passive: false }); // Safari : deux doigts ne grossissent pas la page
   let tAjuste = 0;
   const ajusterBientot = () => { clearTimeout(tAjuste); tAjuste = setTimeout(() => { if (!S().terrain || !boite.offsetParent || saisie()) return; ajuster(); if (mesurer()) dessinerBientot(); }, 350); };
   panneau.addEventListener("focusout", ajusterBientot); window.visualViewport?.addEventListener("resize", ajusterBientot);
@@ -1750,7 +1767,7 @@ function creerJardin(app) {
     if (!t) { choisi = attente = saison = null; vue = null; document.body.classList.remove("epure"); return; }
     if (!pince) { const a = ((S().sens || 0) * Math.PI) / 180; if (Math.abs(a - ang) > 0.01) { ang = a; vue = null; } angI = ang; boussole(); }
     preparer();
-    if (!surPlanOuvert()) return; remettrePage();
+    if (!surPlanOuvert()) return;
     rendrePanneau();
    
     ajuster();
