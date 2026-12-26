@@ -1179,6 +1179,6 @@ body.epure .panneau:not(.leger) .ligne-nom { flex-wrap: wrap; } body.epure .pann
 .glisse { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: #fffdf7; box-shadow: 0 0 10px rgba(0,0,0,.35); pointer-events: none; } .glisse[hidden] { display: none; }
 .glisse button { position: absolute; left: 2px; width: 54px; height: 54px; padding: 0; border: 0; border-radius: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; background: #fffdf7; color: var(--vert); box-shadow: 0 2px 12px rgba(0,0,0,.35); cursor: ew-resize; touch-action: none; pointer-events: auto; }
 .cale { display: flex; align-items: center; gap: 10px; margin: 6px 0; } .cale input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--vert); } .cale .btn-note { flex: none; min-height: 44px; } .cale + .lien { min-height: 40px; margin-bottom: 4px; }
-/* Deux doigts sur le plan, son menu ou les onglets : c'est le plan qui grossit, jamais la page (sinon tout sort de l'écran). « loupe » : page déjà grossie, deux doigts la réduisent. */
-body[data-vue="plan"][data-plan="jardin"]:not(.loupe) :is(.top, main), #cielDlg { touch-action: pan-x pan-y; }
-.loupe :is(#toile, #cielToile, .glisse button) { touch-action: auto; }
+/* Deux doigts sur le plan, son menu ou les onglets : c'est le plan qui grossit, jamais la page (sinon tout sort de l'écran). « page-grossie » : page déjà grossie, deux doigts la réduisent. */
+body[data-vue="plan"][data-plan="jardin"]:not(.page-grossie) :is(.top, main), #cielDlg { touch-action: pan-x pan-y; }
+.page-grossie :is(#toile, #cielToile, .glisse button) { touch-action: auto; }

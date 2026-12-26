@@ -1294,7 +1294,7 @@ function creerJardin(app) {
   // L'iPhone oublie parfois de dire qu'un doigt s'est relevé : on se fie au nombre de doigts vraiment posés,
   // sinon un doigt « fantôme » ferait zoomer avec un seul doigt.
   function compter(e) {
-    if (e.type === "touchstart" && S().terrain && !document.body.classList.contains("loupe")) e.preventDefault(); // pas de zoom de la page ni de loupe
+    if (e.type === "touchstart" && S().terrain && !(window.visualViewport?.scale > 1.02)) e.preventDefault(); // pas de zoom de la page ni de loupe
     const n = e.touches.length;
     if (doigts.size <= n) return;
     while (doigts.size > n) doigts.delete(doigts.keys().next().value); // les plus anciens sont les fantômes
@@ -1731,15 +1731,15 @@ function creerJardin(app) {
     serrer();
   }
   /* Deux doigts posés à cheval sur le menu ou les onglets grossissaient toute la page : le plan sortait de l'écran, et comme il garde les gestes
-     pour lui, on ne pouvait plus revenir. Sur le plan, seul le plan grossit (voir aussi « loupe » dans style.css).
+     pour lui, on ne pouvait plus revenir. Sur le plan, seul le plan grossit (voir aussi « page-grossie » dans style.css).
      Si la page est grossie malgré tout (depuis un autre onglet, une fenêtre) : on la remet à sa taille, et en attendant deux doigts la réduisent. */
   const page = window.visualViewport, surPlanOuvert = () => document.body.dataset.vue === "plan" && document.body.dataset.plan === "jardin", grossie = () => !!page && page.scale > 1.02;
   let tPage = 0;
   function remettrePage() {
-    document.body.classList.toggle("loupe", grossie()); clearTimeout(tPage); if (!grossie()) return;
+    document.body.classList.toggle("page-grossie", grossie()); clearTimeout(tPage); if (!grossie()) return;
     tPage = setTimeout(() => { if (!grossie() || !surPlanOuvert() || document.querySelector("dialog[open]") || saisie()) return; const m = document.querySelector("meta[name=viewport]"), c = m.content; m.content = c.replace("initial-scale=1", "initial-scale=1.001, minimum-scale=1.001, maximum-scale=1.001"); /* une autre valeur, sinon le navigateur ne refait rien */ setTimeout(() => { m.content = c; }, 300); }, 350);
   }
-  page?.addEventListener("resize", remettrePage); document.addEventListener("close", remettrePage, true); window.addEventListener("pageshow", remettrePage);
+  for (const x of ["resize", "scroll"]) page?.addEventListener(x, remettrePage); for (const x of ["touchend", "touchcancel"]) document.addEventListener(x, () => setTimeout(remettrePage, 450), { passive: true }); /* l'iPhone ne prévient pas toujours de la fin du geste */ document.addEventListener("close", remettrePage, true); window.addEventListener("pageshow", remettrePage);
   for (const x of ["gesturestart", "gesturechange"]) document.addEventListener(x, (e) => { if (surPlanOuvert() && !grossie() && !e.target.closest?.("dialog")) e.preventDefault(); }, { passive: false }); // Safari
   let tAjuste = 0;
   const ajusterBientot = () => { clearTimeout(tAjuste); tAjuste = setTimeout(() => { if (!S().terrain || !boite.offsetParent || saisie()) return; ajuster(); if (mesurer()) dessinerBientot(); }, 350); };
