@@ -557,15 +557,19 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche }) {
 
   /* ---------- Toucher pour savoir ----------
      Dit ce qui est planté là (ou ce qu'est l'élément). Rien n'est modifiable ici. */
-  function montrer(touche) { // touche : { point, o } sous le doigt, ou null
+  function montrer(touche) { // touche : { point, o, px : pixels par mètre } sous le doigt, ou null
     if (repere) { racine.remove(repere); repere = null; }
     const S = etat(), P = touche && touche.point, tous = P ? [...lits, ...emprises(S).filter((e) => !e.o.cols)] : [];
     let e = touche && touche.o ? tous.find((x) => x.o === touche.o) : null;
     if (P && (!e || e.plat || e.o.type === "serre")) e = tous.filter((x) => sur(x, P.x, P.z, 0.2)).sort((a, b) => a.L * a.W * (a.plat ? 50 : 1) - b.L * b.W * (b.plat ? 50 : 1))[0]; // le plus petit élément à cet endroit
+    // Le doigt couvre une vingtaine de pixels : une planche toute proche passe avant la pelouse, une allée ou la serre.
+    const marge = P ? Math.min(0.8, 18 / touche.px) : 0;
+    if (P && (!e || e.plat || e.o.type === "serre")) { let mieux = marge; for (const x of lits) { const [a, b] = local(x, P.x, P.z), d = Math.hypot(Math.max(0, Math.abs(a) - x.L / 2), Math.max(0, Math.abs(b) - x.W / 2)); if (d < mieux) { mieux = d; e = x; } } }
     let t = null, cadre = e;
-    if (e && e.o.cols) { // le plant touché, sinon le plus proche à moins de 20 cm
+    if (e && e.o.cols) { // le plant touché, sinon le plus proche
       const [a, b] = local(e, P.x, P.z), cx = (a + e.L / 2) / CASE, cy = (b + e.W / 2) / CASE; let mieux = 0.8;
       for (const x of plants(e.o)) { const d = Math.hypot(Math.max(x.c - cx, 0, cx - x.c - x.w), Math.max(x.r - cy, 0, cy - x.r - x.h)); if (d < mieux) { mieux = d; t = x; } }
+      if (t && Math.max(t.w, t.h) * CASE * touche.px < 26) t = null; // de trop loin, le doigt couvre plusieurs légumes : on donne toute la planche
       if (t) { const lx = (t.c + t.w / 2) * CASE - e.L / 2, lz = (t.r + t.h / 2) * CASE - e.W / 2, c = Math.cos(e.r), s = Math.sin(e.r); cadre = { x: e.x + lx * c - lz * s, z: e.z + lx * s + lz * c, L: t.w * CASE, W: t.h * CASE, r: e.r }; }
     }
     const html = e ? fiche(e.o, t) : ""; $("#v3FicheTexte").innerHTML = html; $("#v3Fiche").hidden = !html;
@@ -644,8 +648,14 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche }) {
     const taillage = () => { const w = toile.clientWidth, h = toile.clientHeight; if (!w || !h) return; rendu.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < h ? 50 : 40; cam.updateProjectionMatrix(); vue.cadrer(); };
     taillage(); const ro = new ResizeObserver(taillage); ro.observe(toile); jeter.push({ dispose: () => ro.disconnect() });
     rendu.shadowMap.autoUpdate = false; rendu.shadowMap.needsUpdate = true; // rien ne bouge : les ombres se calculent une seule fois
-    const tour = () => { boucle = requestAnimationFrame(tour); if (vue.maj()) rendu.render(scene, cam); };
-    tour();
+    // Si l'appareil peine à suivre le doigt, on baisse un peu la netteté plutôt que la fluidité.
+    let avant = 0, lentes = 0, suivies = 0;
+    const tour = (t) => {
+      boucle = requestAnimationFrame(tour); if (!vue.maj()) { avant = 0; return; }
+      if (avant) { suivies++; if (t - avant > 30) lentes++; if (suivies === 24) { const p = rendu.getPixelRatio(); if (lentes > 12 && p > 1) { rendu.setPixelRatio(Math.max(1, p - 0.35)); } suivies = lentes = 0; } }
+      avant = t; rendu.render(scene, cam);
+    };
+    boucle = requestAnimationFrame(tour);
   }
 
   /* ---------- Se déplacer, zoomer, tourner ----------
@@ -653,7 +663,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche }) {
      Toucher un élément dit ce que c'est (montrer), toucher deux fois zoome. Tourner et pencher : aussi par les boutons (ou clic droit à la souris). */
   function controles({ cx, cz, lx, lz, taille }) {
     const cible = new T.Vector3(cx, 0.3, cz), but = { az: 0.4, el: 0.9, dist: taille, x: cx, z: cz };
-    let az = but.az, el = but.el, dist = but.dist, touche = false, sale = true, elan = null, dernierTap = 0;
+    let az = but.az, el = but.el, dist = but.dist, touche = false, sale = true, elan = null, dernierTap = null;
     const doigts = new Map(); let geste = null;
     const EL = [0.03, 1.5], borneD = (d) => Math.max(1, Math.min(taille * 3, d));
     // Plus la vue s'approche de l'horizontale, plus on regarde haut : au ras du sol, on est à hauteur d'yeux (1,6 m).
@@ -669,9 +679,11 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche }) {
     const cadrer = (force) => { if (touche && !force) return; Object.assign(but, { az: 0.4, el: 0.9, x: cx, z: cz }); but.dist = ensemble(but.az, but.el); if (!touche) { az = but.az; el = but.el; dist = but.dist; cible.x = cx; cible.z = cz; } sale = true; };
     const rayon = new T.Raycaster(), ndc = (px, py) => { const r = toile.getBoundingClientRect(); return new T.Vector2(((px - r.left) / r.width) * 2 - 1, -((py - r.top) / r.height) * 2 + 1); };
     const sol = (px, py, h = 0) => { rayon.setFromCamera(ndc(px, py), cam); const v = rayon.ray.direction; if (v.y > -0.03) return null; const t = (h - rayon.ray.origin.y) / v.y; return rayon.ray.origin.clone().addScaledVector(v, t); };
+    // Un point du sol qu'on peut tenir sous le doigt. Vers l'horizon il serait à des dizaines de mètres : la vue ferait des bonds.
+    const prise = (px, py) => { const P = sol(px, py); return P && rayon.ray.direction.y < -0.25 ? P : null; };
     // Garde le point du sol `A` sous le doigt (px, py) : c'est ce qui donne l'impression de tenir le jardin.
     const tenir = (A, px, py) => {
-      placer(); const P = A && sol(px, py);
+      placer(); const P = A && prise(px, py); if (A && !P && geste) geste.A = null;
       if (P) { cible.x += A.x - P.x; cible.z += A.z - P.z; }
       else if (geste && geste.lx != null) { const dx = px - geste.lx, dy = py - geste.ly, k = (Math.max(dist, 3) * 1.4) / Math.max(320, toile.clientHeight), cA = Math.cos(az), sA = Math.sin(az); cible.x -= (dx * cA + dy * sA) * k; cible.z -= (-dx * sA + dy * cA) * k; } // pas de sol sous le doigt : glisser = avancer, reculer, se décaler
       if (geste) { geste.lx = px; geste.ly = py; }
@@ -690,12 +702,14 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche }) {
       const c = centre(), n = doigts.size, souris = e && e.pointerType === "mouse";
       if (n === 1 && souris && (e.button === 2 || e.shiftKey)) return (geste = { mode: "tourner", px: c.x, py: c.y });
       const fs = [...doigts.values()];
-      geste = { mode: n === 2 ? "pince" : "carte", A: sol(c.x, c.y), A1: n === 2 && sol(fs[0].x, fs[0].y), A2: n === 2 && sol(fs[1].x, fs[1].y), tourne: false, ang0: n === 2 ? Math.atan2(fs[1].y - fs[0].y, fs[1].x - fs[0].x) : 0, d0: c.d, dist0: dist, x0: c.x, y0: c.y, t0: performance.now(), deja: !!suite, traces: [] };
+      geste = { mode: n === 2 ? "pince" : "carte", A: prise(c.x, c.y), lx: c.x, ly: c.y, A1: n === 2 && sol(fs[0].x, fs[0].y), A2: n === 2 && sol(fs[1].x, fs[1].y), tourne: false, ang0: n === 2 ? Math.atan2(fs[1].y - fs[0].y, fs[1].x - fs[0].x) : 0, d0: c.d, dist0: dist, x0: c.x, y0: c.y, t0: performance.now(), deja: !!suite, traces: [] };
     };
-    const bas = (e) => { e.preventDefault(); dlg.classList.add("v3-vu"); touche = true; elan = null; toile.setPointerCapture(e.pointerId); doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (doigts.size > 2) return; commencer(e, doigts.size === 2); };
+    const JEU = 14; // un doigt qui se pose tremble de quelques pixels : en deçà, c'est un toucher et rien ne glisse
+    const bas = (e) => { e.preventDefault(); if (e.isPrimary) doigts.clear(); /* un doigt dont on aurait raté la levée */ dlg.classList.add("v3-vu"); touche = true; elan = null; toile.setPointerCapture(e.pointerId); doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (doigts.size > 2) return; commencer(e, doigts.size === 2); };
     const bouge = (e) => {
       if (!doigts.has(e.pointerId) || !geste) return; doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const c = centre();
-      if (Math.hypot(c.x - geste.x0, c.y - geste.y0) > 8) { geste.bouge = true; dernierTap = 0; }
+      if (!geste.bouge && Math.hypot(c.x - geste.x0, c.y - geste.y0) > (e.pointerType === "mouse" ? 5 : JEU)) { geste.bouge = true; dernierTap = null; if (geste.mode === "carte" && !geste.deja) Object.assign(geste, { A: prise(c.x, c.y), lx: c.x, ly: c.y }); } // le glissement part d'ici, sans à-coup
+      if (geste.mode === "carte" && !geste.bouge && !geste.deja) return;
       if (geste.mode === "tourner") { az -= (c.x - geste.px) * 0.006; el = Math.max(EL[0], Math.min(EL[1], el + (c.y - geste.py) * 0.004)); geste.px = c.x; geste.py = c.y; fixe(); return; }
       if (geste.mode === "pince" && !geste.penche && !geste.tourne && Math.abs(c.y - geste.y0) > 18 && Math.abs(c.d - geste.d0) < Math.abs(c.y - geste.y0) * 0.4 && Math.abs(c.x - geste.x0) < Math.abs(c.y - geste.y0) * 0.6) { geste.penche = true; geste.el0 = el; geste.y0 = c.y; }
       if (geste.penche) { el = Math.max(EL[0], Math.min(EL[1], geste.el0 + (c.y - geste.y0) * 0.0045)); fixe(); return; } // deux doigts vers le haut : on descend vers le sol
@@ -709,10 +723,10 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche }) {
       if (doigts.size) { commencer(null, true); return; } // il reste un doigt : on continue à glisser, sans à-coup
       geste = null; if (!g) return;
       if (g.mode === "carte" && g.bouge && g.traces.length > 2) { const [t0, x0, z0] = g.traces[0], [t1, x1, z1] = g.traces[g.traces.length - 1], dt = t1 - t0; if (dt > 0 && performance.now() - t1 < 80) elan = { vx: (x1 - x0) / dt, vz: (z1 - z0) / dt, t: performance.now() }; }
-      if (!g.bouge && !g.deja && g.mode === "carte" && performance.now() - g.t0 < 450) { // un toucher
+      if (e.type !== "pointercancel" && !g.bouge && !g.deja && g.mode === "carte") { // un toucher
         const t = performance.now();
-        if (t - dernierTap < 320) { dernierTap = 0; zoomVers(0.55, g.x0, g.y0); return; }
-        dernierTap = t; rayon.setFromCamera(ndc(g.x0, g.y0), cam); const h = rayon.intersectObject(racine, true)[0]; montrer(h ? { point: h.point, o: h.object.userData.o } : null);
+        if (dernierTap && t - dernierTap.t < 320 && Math.hypot(g.x0 - dernierTap.x, g.y0 - dernierTap.y) < 24) { dernierTap = null; zoomVers(0.55, g.x0, g.y0); return; }
+        dernierTap = { t, x: g.x0, y: g.y0 }; rayon.setFromCamera(ndc(g.x0, g.y0), cam); const h = rayon.intersectObject(racine, true)[0]; montrer(h ? { point: h.point, o: h.object.userData.o, px: toile.clientHeight / (2 * Math.tan((cam.fov * Math.PI) / 360) * h.distance) } : null);
       }
     };
     // Deux doigts qui pivotent : le jardin pivote avec eux (au-delà de 15° à l'écran, pour ne pas tourner en zoomant ou en penchant).
@@ -723,7 +737,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche }) {
       if (!g.tourne) { let a = Math.atan2(fs[1].y - fs[0].y, fs[1].x - fs[0].x) - g.ang0; while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; if (Math.abs(a) < 0.26 || g.penche) return; g.tourne = true; } // un vrai pivot des doigts à l'écran (15°)
       const az0 = az; az = az0 + d; const d2 = ecart(); if (d2 == null || Math.abs(d2) > Math.abs(d)) { az = az0 - d; const d3 = ecart(); if (d3 == null || Math.abs(d3) > Math.abs(d)) az = az0; }
     }
-    function zoomVers(f, px, py) { const A = px == null ? null : sol(px, py); touche = true; dist = borneD(dist * f); if (A) tenir(A, px, py); fixe(); }
+    function zoomVers(f, px, py) { const A = px == null ? null : prise(px, py); touche = true; dist = borneD(dist * f); if (A) tenir(A, px, py); fixe(); }
     const molette = (e) => { e.preventDefault(); elan = null; zoomVers(Math.exp(e.deltaY * 0.0015), e.clientX, e.clientY); };
     const rien = (e) => e.preventDefault();
     const boutons = {
