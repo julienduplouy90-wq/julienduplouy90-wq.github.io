@@ -6,12 +6,13 @@
                { quoi: "usage", choix }               compte une réponse à « Votre potager, c'est pour… », sans rien sur la personne
                { quoi: "nouvelles", email, choix, accord } garde l'adresse, la réponse, la date et le texte de l'accord
                { quoi: "essai" }                      dit si le serveur peut enregistrer
-   GET ?utilisateurs                                  combien de personnes ont utilisé l'appli depuis le début (public : juste ce nombre)
+   GET ?utilisateurs                                  combien de personnes ont utilisé l'appli depuis le début (public : juste ce nombre, et 0 tant qu'il est sous MONTRER_DES)
    GET ?bilan=<clé>                                   la page des résultats
    Les données sont rangées HORS de public_html : la mise en ligne vide ce dossier.
    Seule l'empreinte de la clé est ici : le dépôt est public. */
 const EMPREINTE = '91705b60932a9ae02b70a4f098b172c4ec45df71ea120c4114b71478e5ac229a';
 const MAX_PAR_JOUR = 500; // au-delà, un robot
+const MONTRER_DES = 100; // en dessous, l'appli n'affiche pas le nombre de personnes (choix de l'utilisateur) ; le tableau de bord, si
 // Réponses possibles à la question d'ouverture ; « passe » : la personne n'a pas répondu.
 const CHOIX = ['plaisir' => 'Le plaisir et la table', 'surplus' => 'Manger et vendre un peu le surplus', 'revenu' => 'En tirer un revenu', 'passe' => 'Passé'];
 // Texte exact de la case cochée, gardé avec chaque adresse (preuve de l'accord). Le changer = nouvelle version.
@@ -176,7 +177,7 @@ $methode = $_SERVER['REQUEST_METHOD'] ?? '';
 if ($methode === 'GET' && isset($_GET['utilisateurs'])) {
   $d = dossier(); $x = $d && is_file("$d/attente.json") ? json_decode(file_get_contents("$d/attente.json"), true) : null;
   if (!is_array($x)) repondre(503, ['ok' => false]);
-  repondre(200, ['ok' => true, 'n' => utilisateurs($x['jours'] ?? [])]);
+  $n = utilisateurs($x['jours'] ?? []); repondre(200, ['ok' => true, 'n' => $n >= MONTRER_DES ? $n : 0]);
 }
 if ($methode === 'GET') {
   if (!is_string($_GET['bilan'] ?? null) || !hash_equals(EMPREINTE, hash('sha256', $_GET['bilan']))) repondre(403, ['ok' => false]);

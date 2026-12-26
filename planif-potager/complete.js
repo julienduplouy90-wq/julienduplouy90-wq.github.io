@@ -34,8 +34,8 @@ function creerComplete({ $, info, ouvrirDlg, isoJour }) {
     catch { erreur("Cela n'a pas marché. Vérifiez votre connexion, puis réessayez."); }
     b.disabled = false;
   });
-  // « Déjà 120 personnes ont utilisé Mister Potager » (accueil et Réglages) : le total du serveur, gardé pour l'affichage hors ligne.
-  const TOTAL = "planif-potager-total", direTotal = (n) => { if (n > 0) document.querySelectorAll("[data-total]").forEach((p) => { p.textContent = `Déjà ${n.toLocaleString("fr-FR")} personne${n > 1 ? "s ont" : " a"} utilisé Mister Potager`; p.hidden = false; }); };
+  // « Déjà 120 personnes ont utilisé Mister Potager » (accueil et Réglages) : le total du serveur (0 tant qu'il est trop petit pour être montré), gardé pour l'affichage hors ligne.
+  const TOTAL = "planif-potager-total", direTotal = (n) => { document.querySelectorAll("[data-total]").forEach((p) => { p.textContent = `Déjà ${n.toLocaleString("fr-FR")} personnes ont utilisé Mister Potager`; p.hidden = !(n > 0); }); };
   async function lireTotal() {
     try { direTotal(+localStorage.getItem(TOTAL)); } catch { /* rien */ }
     if (window.DEMO3D || !/^http/.test(location.protocol)) return;
