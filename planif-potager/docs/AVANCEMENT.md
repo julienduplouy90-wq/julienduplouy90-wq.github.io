@@ -154,7 +154,7 @@
   - les Réglages disent que la photo aérienne est gardée en ligne avec le compte.
   En ligne aux deux adresses le 2026-12-26.
 - v115, demande de l'utilisateur du 2026-12-26 (potager importé, pas dans le même sens que la photo) : quand un jardin est déjà dessiné, il ne bouge plus ; la photo aérienne se pose dessous dans le sens le plus probable (`calerForme`, contour et maison), puis se glisse et se tourne à la main. On peut y revenir par « Terrain », « Tourner ou déplacer la photo ». En ligne aux deux adresses le 2026-12-26.
-- v116, retour de l'utilisateur du 2026-12-26 (« quand je zoome, ça disparaît, ça ne revient plus ») : deux doigts posés sur le menu du bas, les onglets ou un bouton du plan grossissaient toute la page, sans retour possible depuis le plan. Sur le plan, seul le plan grossit désormais ; une page déjà grossie reprend sa taille en revenant au plan. Reproduit et corrigé sous Chromium, à confirmer sur iPhone. Prête, à mettre en ligne après accord.
+- v116, retour de l'utilisateur du 2026-12-26 (« quand je zoome, ça disparaît, ça ne revient plus ») : deux doigts posés sur le menu du bas, les onglets ou un bouton du plan grossissaient toute la page, sans retour possible depuis le plan. Sur le plan, seul le plan grossit désormais ; une page déjà grossie reprend sa taille en revenant au plan. Reproduit et corrigé sous Chromium, à confirmer sur iPhone. En ligne aux deux adresses le 2026-12-26.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
