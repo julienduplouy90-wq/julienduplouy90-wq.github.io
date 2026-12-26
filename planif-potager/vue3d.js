@@ -25,32 +25,38 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
 
   // L'attente : une vraie pousse de tomate qui lève (img/pousse.mp4). Lue d'un bloc : Safari refuse une vidéo gardée hors ligne servie autrement.
   const vPousse = $("#v3Pousse"), calme = matchMedia("(prefers-reduced-motion: reduce)"); let film = null, vue1 = false;
-  /* Son petit bruit, à la première ouverture seulement : un merle une fois, la plante qui pousse la fois suivante (vrais enregistrements, docs/SOURCES.md). Le son se prépare dans le geste même, sinon l'iPhone le refuse ;
-     il suit le bouton silencieux et ne coupe pas la musique en cours. Réglages, « Son de la vue 3D : oui / non », gardé sur l'appareil. */
+  /* Son petit bruit, à chaque ouverture : un merle une fois, la plante qui pousse la fois suivante (vrais enregistrements de 3 s, docs/SOURCES.md). Il ne dépend ni du film ni de « Réduire les animations », et va jusqu'au bout même si le jardin est déjà là.
+     Le son se prépare dans le geste même, sinon l'iPhone le refuse ; il suit le bouton silencieux et ne coupe pas la musique en cours. Réglages, « Son de la vue 3D : oui / non », gardé sur l'appareil ; le remettre sur « oui » le fait entendre. */
   const SON = "planif-potager-son"; let son = null, volume = null, avecSon = true; try { avecSon = localStorage.getItem(SON) !== "0"; } catch { /* rien */ }
   const direSon = () => { $("#v3Son").textContent = `Son de la vue 3D : ${avecSon ? "oui" : "non"}`; $("#v3Son").setAttribute("aria-pressed", avecSon); };
-  $("#v3Son").addEventListener("click", () => { avecSon = !avecSon; try { localStorage.setItem(SON, avecSon ? "1" : "0"); } catch { /* rien */ } direSon(); }); direSon();
-  function preparerSon() {
-    const C = window.AudioContext || window.webkitAudioContext; if (!C || !avecSon || vue1 || calme.matches || (window.DEMO3D && DEMO3D.cadre)) return null;
+  $("#v3Son").addEventListener("click", () => { avecSon = !avecSon; try { localStorage.setItem(SON, avecSon ? "1" : "0"); } catch { /* rien */ } direSon(); taire(); if (avecSon) bruiter(); }); direSon();
+  // depart : ce qu'on attend un instant pour partir avec l'image (le film). Rend une promesse tenue quand le son est lancé, ou n'aura pas lieu.
+  async function bruiter(depart) {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C || !avecSon || (window.DEMO3D && DEMO3D.cadre)) return;
+    taire(); const debut = performance.now(); let s;
     try {
       if (navigator.audioSession) navigator.audioSession.type = "ambient";
-      son = new C(); son.resume().catch(() => {}); volume = son.createGain(); volume.gain.value = 0.8; volume.connect(son.destination);
+      s = son = new C(); s.resume().catch(() => {}); volume = s.createGain(); volume.gain.value = 0.8; volume.connect(s.destination); const sortie = volume;
+      const rien = s.createBufferSource(); rien.buffer = s.createBuffer(1, 1, 22050); rien.connect(s.destination); rien.start(0); // un son vide joué dans le geste : l'iPhone laisse passer la suite
       let tour = 0; try { tour = localStorage.getItem(SON + "-tour") === "1" ? 1 : 0; localStorage.setItem(SON + "-tour", 1 - tour); } catch { /* rien */ }
-      return fetch(`img/${["pousse-merle", "pousse-feuilles"][tour]}.mp3?v=${V3D}`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject())).then((b) => new Promise((f, g) => son.decodeAudioData(b, f, g))).catch(() => null);
-    } catch { return (son = volume = null); }
+      const r = await fetch(`img/${["pousse-merle", "pousse-feuilles"][tour]}.mp3?v=${V3D}`); if (!r.ok) throw 0; const o = await r.arrayBuffer(), b = await new Promise((f, g) => s.decodeAudioData(o, f, g));
+      if (depart) await Promise.race([depart, new Promise((f) => setTimeout(f, 700))]);
+      if (son !== s) return; if (performance.now() - debut > 5000) return taire(); // vue fermée, ou réseau si lent que le son n'aurait plus de sens
+      if (s.state !== "running") s.resume().catch(() => {});
+      const n = s.createBufferSource(); n.buffer = b; n.connect(sortie); n.onended = () => { if (son === s) taire(); }; n.start(0);
+    } catch { if (s && son === s) taire(); }
   }
-  function taire() { if (!son) return; const s = son; volume.gain.setTargetAtTime(0, s.currentTime, 0.08); son = volume = null; setTimeout(() => s.close().catch(() => {}), 500); }
+  function taire() { if (!son) return; const s = son; if (volume) volume.gain.setTargetAtTime(0, s.currentTime, 0.08); son = volume = null; setTimeout(() => s.close().catch(() => {}), 500); }
 
-  async function pousser() {
-    const bruit = preparerSon();
+  async function filmer() {
     if (window.DEMO3D && DEMO3D.cadre) return;
     try { if (!film) { const r = await fetch(`img/pousse.mp4?v=${V3D}`); if (!r.ok) return; film = URL.createObjectURL(await r.blob()); } } catch { return; } // sans réseau la première fois : la photo suffit
     if ($("#v3Charge").hidden || !dlg.open) return;
     if (!vPousse.src) vPousse.src = film;
     vPousse.muted = true; vPousse.playbackRate = 1.25; vPousse.currentTime = 0.5; // les premières images ne montrent que la terre
     if (!calme.matches) await vPousse.play().catch(() => {});
-    if (bruit) await bruit.then((b) => { if (!b || !son || $("#v3Charge").hidden) return; const n = son.createBufferSource(); n.buffer = b; n.connect(volume); n.start(0, Math.min(2, Math.max(0, (vPousse.currentTime - 0.5) / 1.25))); }); // calé sur l'image
   }
+  function pousser() { const f = filmer(); return Promise.all([f, bruiter(f)]); }
 
   // À la première ouverture, la pousse a le temps de sortir de terre (2,4 s au plus) ; ensuite la 3D s'ouvre dès qu'elle est prête.
   function finPousse(debut) {
@@ -73,7 +79,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
     try { construire(etat()); }
     catch (e) { dlg.close(); info("La vue 3D n'a pas pu s'afficher sur cet appareil."); console.warn(e); return; }
     await finPousse(debut); if (!dlg.open || neuve !== toile) return;
-    $("#v3Charge").hidden = true; taire(); actualiser();
+    $("#v3Charge").hidden = true; actualiser();
   }
 
   function fermer() {

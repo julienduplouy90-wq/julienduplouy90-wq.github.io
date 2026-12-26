@@ -166,6 +166,7 @@
       </div>
       <button type="button" class="lien" id="btnRevoirAide">Revoir le mode d'emploi</button>
       <button type="button" class="btn" id="v3Son" aria-pressed="true">Son de la vue 3D : oui</button>
+      <p class="note">Un petit bruit de jardin quand la 3D s'ouvre. Il se tait si votre iPhone est en mode silencieux.</p>
       <p class="note total" data-total hidden></p>
       <p class="note">Sans compte, votre potager et votre carnet restent sur cet appareil. Avec un compte, ils sont aussi gardés en ligne pour les retrouver sur un autre appareil ; la photo vue du ciel reste sur l'appareil. L'app compte les visites et les réponses à la question d'accueil, sans savoir qui vous êtes. Votre e-mail n'est gardé que si vous le donnez : pour votre compte, ou pour recevoir des nouvelles si vous avez coché la case. Il n'est ni vendu ni partagé. « Trouver mon terrain vu du ciel » envoie l'adresse ou la position à l'IGN, service public ; la météo envoie la position du potager à l'institut météorologique norvégien (MET Norway). « Sauvegarder » crée un fichier à garder ou à recharger sur un autre appareil.</p>
       <button type="button" class="lien" id="btnRetraitMail">Ne plus recevoir d'e-mails de Mister Potager</button>
@@ -532,7 +533,7 @@
   </dialog>
   <dialog class="vue3d" id="vue3dDlg" aria-label="Le potager en 3D">
     <canvas id="vue3dToile"></canvas>
-    <div class="v3-haut"><button type="button" class="outil" id="v3Fermer">✕ Fermer</button><button type="button" class="outil" id="v3Figer">Figer</button><button type="button" class="outil" id="v3Tout">Tout voir</button><button type="button" class="outil" id="v3Photo">Photo</button></div>
+    <div class="v3-haut"><button type="button" class="outil" id="v3Fermer" aria-label="Fermer">✕<span> Fermer</span></button><button type="button" class="outil" id="v3Figer">Figer</button><button type="button" class="outil" id="v3Tout">Tout voir</button><button type="button" class="outil" id="v3Photo">Photo</button></div>
     <button type="button" class="outil v3-meteo" id="v3Meteo" hidden></button>
     <div class="v3-boutons" role="group" aria-label="Se déplacer dans la vue 3D"><button type="button" class="outil" id="v3Plus" aria-label="Zoomer">＋</button><button type="button" class="outil" id="v3Moins" aria-label="Dézoomer">－</button><button type="button" class="outil" id="v3Gauche" aria-label="Tourner vers la gauche">⟲</button><button type="button" class="outil" id="v3Droite" aria-label="Tourner vers la droite">⟳</button></div>
     <div class="v3-hauteur"><span aria-hidden="true">Dessus</span><input type="range" id="v3Haut" min="0" max="100" value="58" aria-label="Hauteur de la vue : de dessus jusqu'au ras du sol"><span>Sol</span></div>
