@@ -24,19 +24,25 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
   dlg.addEventListener("close", () => { if (!dlg.open) fermer(); }); // rouverte aussitôt : ouvrir() a déjà rangé la vue d'avant
 
   // L'attente : une vraie pousse de tomate qui lève (img/pousse.mp4). Lue d'un bloc : Safari refuse une vidéo gardée hors ligne servie autrement.
-  const vPousse = $("#v3Pousse"); let film = null;
+  const vPousse = $("#v3Pousse"), calme = matchMedia("(prefers-reduced-motion: reduce)"); let film = null, vue1 = false;
   async function pousser() {
     if (window.DEMO3D && DEMO3D.cadre) return;
     try { if (!film) { const r = await fetch(`img/pousse.mp4?v=${V3D}`); if (!r.ok) return; film = URL.createObjectURL(await r.blob()); } } catch { return; } // sans réseau la première fois : la photo suffit
     if ($("#v3Charge").hidden || !dlg.open) return;
     if (!vPousse.src) vPousse.src = film;
-    vPousse.muted = true; vPousse.playbackRate = 1.15; vPousse.currentTime = 0;
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) vPousse.play().catch(() => {});
+    vPousse.muted = true; vPousse.playbackRate = 1.25; vPousse.currentTime = 0.5; // les premières images ne montrent que la terre
+    if (!calme.matches) await vPousse.play().catch(() => {});
+  }
+
+  // À la première ouverture, la pousse a le temps de sortir de terre (2,4 s au plus) ; ensuite la 3D s'ouvre dès qu'elle est prête.
+  function finPousse(debut) {
+    if (vue1 || calme.matches || (window.DEMO3D && DEMO3D.cadre)) return; vue1 = true; const reste = 2400 - (performance.now() - debut);
+    return reste > 0 && !vPousse.ended ? new Promise((f) => { vPousse.addEventListener("ended", f, { once: true }); setTimeout(f, reste); }) : null;
   }
 
   async function ouvrir() {
-    ouvrirDlg("#vue3dDlg");
-    $("#v3Charge").hidden = false; pousser(); dlg.classList.remove("v3-vu"); clearTimeout(ouvrir.t); ouvrir.t = setTimeout(() => dlg.classList.add("v3-vu"), 9000); // l'aide s'efface au premier geste (ou après quelques secondes)
+    let debut = performance.now(); ouvrirDlg("#vue3dDlg");
+    $("#v3Charge").hidden = false; const part = pousser().then(() => { debut = performance.now(); }); dlg.classList.remove("v3-vu"); clearTimeout(ouvrir.t); ouvrir.t = setTimeout(() => dlg.classList.add("v3-vu"), 9000); // l'aide s'efface au premier geste (ou après quelques secondes)
     try { T = T || (await import(`./vendor/three.module.min.js?v=${V3D}`)); }
     catch { dlg.close(); info("La vue 3D n'a pas pu se charger. Réessayez avec du réseau."); return; }
     if (!dlg.open) return;
@@ -45,8 +51,10 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
     const neuve = toile.cloneNode(false); toile.replaceWith(neuve); toile = neuve;
     temps = null; temps = await Promise.race([meteo.maintenant().catch(() => null), new Promise((f) => setTimeout(f, 1500))]) || null; // le temps qu'il fait, s'il arrive vite ; sinon il s'installe ensuite
     if (!dlg.open || neuve !== toile) return;
+    await Promise.race([part, new Promise((f) => setTimeout(f, 700))]); if (!dlg.open || neuve !== toile) return; // le film démarre avant que la construction du jardin n'occupe l'appareil
     try { construire(etat()); }
     catch (e) { dlg.close(); info("La vue 3D n'a pas pu s'afficher sur cet appareil."); console.warn(e); return; }
+    await finPousse(debut); if (!dlg.open || neuve !== toile) return;
     $("#v3Charge").hidden = true; actualiser();
   }
 
