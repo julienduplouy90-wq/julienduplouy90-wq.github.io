@@ -116,7 +116,7 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
       return;
     }
     Z.innerHTML = etape === "code"
-      ? `<p>Code envoyé à <b>${esc(adresseVue)}</b>. Cherchez le message « Votre code Mister Potager » : le code est dans son titre.</p>
+      ? `<p>Code envoyé à <b>${esc(adresseVue)}</b>. Cherchez le message « Votre code Mister Potager » : le code est dans son titre et marche pendant 1 heure.</p>
         <p><b>Rien dans la boîte de réception ?</b> Ouvrez le dossier Indésirables (ou Spam) : il peut y être rangé.</p>
         <label>Code reçu par e-mail<input id="compteCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456"></label>
         <p class="alerte" id="compteErreur" role="alert" hidden></p>

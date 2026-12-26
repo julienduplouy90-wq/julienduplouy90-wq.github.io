@@ -3,7 +3,7 @@
    et sauvegarde en ligne des potagers (plans, carnets, notes) pour les retrouver sur un autre appareil.
 
    POST (JSON)
-     { quoi: "code", email }                    envoie un code à 6 chiffres, valable 15 minutes
+     { quoi: "code", email }                    envoie un code à 6 chiffres, valable 1 heure
      { quoi: "entrer", email, code }            vérifie le code ; crée le compte au besoin ; rend un jeton de session
      { quoi: "lire", jeton }                    rend { donnees, version, maj }
      { quoi: "ecrire", jeton, donnees, base }   enregistre si la version du serveur est encore « base », sinon 409 + la version du serveur
@@ -29,7 +29,7 @@ header('Cache-Control: no-store');
 header('Referrer-Policy: no-referrer');
 date_default_timezone_set('Europe/Paris');
 
-const CODE_MINUTES = 15;          // durée de vie d'un code
+const CODE_MINUTES = 60;          // durée de vie d'un code (1 h, demande de l'utilisateur du 2026-12-26)
 const CODE_ESSAIS = 5;            // essais par code, puis il ne vaut plus rien
 const CODES_PAR_HEURE = 5;        // codes demandés par adresse et par heure
 const DEMANDES_PAR_HEURE_IP = 30; // codes demandés par connexion et par heure
@@ -87,26 +87,33 @@ function compteDuJeton($q) {
   if (($x['sessions'][$h] ?? 0) < time()) repondre(401, ['ok' => false, 'erreur' => 'jeton']);
   return [$fichier, $h];
 }
-// Envoie un e-mail en texte simple. Par la boîte Hostinger si elle est réglée (SMTP), sinon par mail().
-function envoyerMail($c, $a, $sujet, $texte) {
+// Envoie un e-mail en deux versions, texte et page simple : un message bien formé est moins souvent pris pour un indésirable.
+// Par la boîte Hostinger si elle est réglée (SMTP), sinon par mail().
+function envoyerMail($c, $a, $sujet, $texte, $html = '') {
   $de = $c['smtp_utilisateur'] ?? ($c['expediteur'] ?? '');
   $hote = preg_replace('/[^a-z0-9.-]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
   if (!filter_var($de, FILTER_VALIDATE_EMAIL)) $de = 'no-reply@' . preg_replace('/^www\./', '', $hote);
   $s64 = '=?UTF-8?B?' . base64_encode($sujet) . '?=';
-  if (empty($c['smtp_mdp'])) return @mail($a, $s64, $texte, "From: Mister Potager <$de>\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\nAuto-Submitted: auto-generated", "-f$de");
-  return smtp($c['smtp_hote'] ?? 'smtp.hostinger.com', (int)($c['smtp_port'] ?? 465), $de, $c['smtp_mdp'], $a, $s64, $texte, !empty($c['smtp_sans_verif']));
+  if ($html === '') $html = '<p>' . str_replace("\r\n", '<br>', str_replace("\r\n\r\n", '</p><p>', htmlspecialchars(trim($texte)))) . '</p>';
+  $html = "<!DOCTYPE html>\r\n<html lang=\"fr\"><head><meta charset=\"utf-8\"><title>" . htmlspecialchars($sujet) . "</title></head>\r\n<body style=\"margin:0;padding:24px;font:17px/1.5 Arial,Helvetica,sans-serif;color:#14251c;background:#ffffff\">$html</body></html>\r\n";
+  $sep = 'mp-' . bin2hex(random_bytes(12));
+  $partie = fn($type, $x) => "--$sep\r\nContent-Type: $type; charset=UTF-8\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n" . quoted_printable_encode($x) . "\r\n";
+  $corps = $partie('text/plain', $texte) . $partie('text/html', $html) . "--$sep--\r\n";
+  $entetes = "From: Mister Potager <$de>\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary=\"$sep\"\r\nAuto-Submitted: auto-generated";
+  if (empty($c['smtp_mdp'])) return @mail($a, $s64, $corps, $entetes, "-f$de");
+  return smtp($c['smtp_hote'] ?? 'smtp.hostinger.com', (int)($c['smtp_port'] ?? 465), $de, $c['smtp_mdp'], $a, $s64, $entetes, $corps, !empty($c['smtp_sans_verif']));
 }
 // Petit client SMTP (SSL direct, AUTH LOGIN), sans dépendance. Rend true si le serveur a accepté le message.
-function smtp($hote, $port, $de, $mdp, $a, $sujet, $texte, $sansVerif = false) {
+function smtp($hote, $port, $de, $mdp, $a, $sujet, $entetes, $corps, $sansVerif = false) {
   $ctx = stream_context_create(['ssl' => $sansVerif ? ['verify_peer' => false, 'verify_peer_name' => false] : []]);
   $s = @stream_socket_client("ssl://$hote:$port", $en, $es, 15, STREAM_CLIENT_CONNECT, $ctx);
   if (!$s) return false;
-  stream_set_timeout($s, 15);
+  stream_set_timeout($s, 40); // le serveur a mis 13 s à répondre le 2026-12-26
   $lire = function () use ($s) { $r = ''; while (($l = fgets($s, 515)) !== false) { $r .= $l; if (strlen($l) < 4 || $l[3] === ' ') break; } return $r; };
   $dire = function ($t, $attendu) use ($s, $lire) { if ($t !== null) fwrite($s, $t . "\r\n"); return (int)substr($lire(), 0, 3) === $attendu; };
   $id = bin2hex(random_bytes(12)) . '@' . substr(strrchr($de, '@'), 1);
-  $corps = str_replace("\n.", "\n..", str_replace(["\r\n", "\n"], ["\n", "\r\n"], $texte));
-  $msg = "From: Mister Potager <$de>\r\nTo: <$a>\r\nSubject: $sujet\r\nDate: " . date('r') . "\r\nMessage-ID: <$id>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\nAuto-Submitted: auto-generated\r\n\r\n$corps\r\n.";
+  $corps = str_replace("\n.", "\n..", $corps);
+  $msg = "$entetes\r\nTo: <$a>\r\nSubject: $sujet\r\nDate: " . date('r') . "\r\nMessage-ID: <$id>\r\n\r\n$corps\r\n.";
   $ok = $dire(null, 220) && $dire('EHLO ' . preg_replace('/[^a-z0-9.-]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost'), 250) && $dire('AUTH LOGIN', 334) && $dire(base64_encode($de), 334) && $dire(base64_encode($mdp), 235)
     && $dire("MAIL FROM:<$de>", 250) && $dire("RCPT TO:<$a>", 250) && $dire('DATA', 354) && $dire($msg, 250);
   @fwrite($s, "QUIT\r\n"); fclose($s);
@@ -150,8 +157,9 @@ if ($quoi === 'code') {
     file_put_contents(dossier() . '/codes-essai.log', "$mail $code\n", FILE_APPEND | LOCK_EX);
     if (empty($c['smtp_mdp'])) repondre(200, ['ok' => true]);
   }
-  $texte = "Bonjour,\r\n\r\nVotre code pour vous connecter à Mister Potager : $code\r\n\r\nIl est valable " . CODE_MINUTES . " minutes et ne sert qu'une fois.\r\nSi vous n'avez rien demandé, ignorez ce message : personne ne peut entrer sans ce code.\r\n\r\nMister Potager\r\n";
-  if (!envoyerMail($c, $mail, "Votre code Mister Potager : $code", $texte)) repondre(502, ['ok' => false, 'erreur' => 'envoi']);
+  $texte = "Bonjour,\r\n\r\nVotre code pour vous connecter à Mister Potager : $code\r\n\r\nIl est valable 1 heure et ne sert qu'une fois. Tapez-le dans l'application, dans Réglages, « Mon compte ».\r\n\r\nVous recevez ce message parce que cette adresse a été écrite dans l'application Mister Potager. Si ce n'est pas vous, ignorez-le : personne ne peut entrer sans ce code.\r\n\r\nMister Potager, l'application pour dessiner son potager\r\nUne question ? Répondez simplement à cet e-mail.\r\n";
+  $html = "<p>Bonjour,</p>\r\n<p>Votre code pour vous connecter à Mister Potager :</p>\r\n<p style=\"font-size:32px;font-weight:bold;letter-spacing:4px;color:#14382a;margin:8px 0 20px\">$code</p>\r\n<p>Il est valable 1 heure et ne sert qu'une fois. Tapez-le dans l'application, dans Réglages, «&nbsp;Mon compte&nbsp;».</p>\r\n<p style=\"font-size:14px;color:#55625a\">Vous recevez ce message parce que cette adresse a été écrite dans l'application Mister Potager. Si ce n'est pas vous, ignorez-le&nbsp;: personne ne peut entrer sans ce code.</p>\r\n<p style=\"font-size:14px;color:#55625a\">Mister Potager, l'application pour dessiner son potager<br>Une question&nbsp;? Répondez simplement à cet e-mail.</p>\r\n";
+  if (!envoyerMail($c, $mail, "Votre code Mister Potager : $code", $texte, $html)) repondre(502, ['ok' => false, 'erreur' => 'envoi']);
   repondre(200, ['ok' => true]);
 }
 
