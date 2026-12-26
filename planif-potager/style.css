@@ -1093,7 +1093,7 @@ body.epure .panneau:not(.leger) .ligne-nom { flex-wrap: wrap; } body.epure .pann
 .sond-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .sond-duo .btn { justify-content: center; min-height: 50px; }
 #sondFini { background: var(--herbe); color: var(--vert); font-weight: 600; border-radius: 12px; padding: 12px 14px; }
 /* Mon compte, déménagement, liens légaux */
-.compte { border: 1.5px solid var(--ligne); border-radius: 14px; padding: 12px 14px; display: grid; gap: 10px; } .compte h3 { margin: 0; font-size: 16px; } #compteZone { display: grid; gap: 10px; } #compteZone p { margin: 0; } #compteZone [hidden] { display: none !important; }
+.compte { border: 1.5px solid var(--ligne); border-radius: 14px; padding: 12px 14px; display: grid; gap: 10px; } .compte h3 { margin: 0; font-size: 16px; } #compteZone { display: grid; gap: 10px; } #compteZone p { margin: 0; } #compteZone input:not(.piege) { font: inherit; min-height: 48px; border: 1.5px solid #8a9489; border-radius: 12px; padding: 0 12px; background: #fff; color: inherit; } #compteZone [hidden] { display: none !important; }
 .lien.rouge { color: #b3261e; }
 .demenage { background: #fff5da; border-radius: 12px; padding: 12px 14px; display: grid; gap: 10px; } .demenage p { margin: 0; } .demenage[hidden] { display: none; }
 .liens-legaux { margin: 0; font-size: 14px; color: var(--gris); } .liens-legaux a { color: var(--vert); }

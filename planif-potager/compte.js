@@ -31,14 +31,16 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
   function signature(p) { const t = contenu(p.tous); let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + "." + t.length; }
   const vide = (p) => !p || !p.tous || !p.tous.length;
   // Pose un paquet sur l'appareil, puis recharge l'app (elle relit tout au démarrage).
-  function poser(p, message) {
+  // « pose » : ce que la synchronisation retient, seulement une fois le paquet vraiment écrit ici.
+  function poser(p, message, pose) {
     const tous = p.tous || [], actif = tous.find((x) => x.pid === p.actif) || tous[tous.length - 1];
-    if (!actif) return;
-    if (!ecrireJ(CLE_TOUS, tous.filter((x) => x.pid !== actif.pid)) || !ecrireJ(CLE, { ...actif.etat, pid: actif.pid })) return info("Pas assez de place sur cet appareil : rien n'a été changé.");
+    if (!actif) return true;
+    if (!ecrireJ(CLE_TOUS, tous.filter((x) => x.pid !== actif.pid)) || !ecrireJ(CLE, { ...actif.etat, pid: actif.pid })) { info("Pas assez de place sur cet appareil pour les potagers en ligne."); return false; }
     if (message) try { sessionStorage.setItem(FLASH, message); } catch { /* rien */ }
-    if (st) { st.resigner = true; garder(); } // l'app peut réécrire ses données à sa façon au démarrage : l'empreinte se reprend après
-    location.reload();
+    if (st) { Object.assign(st, pose, { resigner: true }); garder(); } // l'app peut réécrire ses données à sa façon au démarrage : l'empreinte se reprend après
+    location.reload(); return true;
   }
+  const memePlan = (a, b) => contenu({ ...a, titre: 0, pid: 0 }) === contenu({ ...b, titre: 0, pid: 0 }), VERSION = / \(version du [^)]*\)$/, nomDe = (e) => (e.titre || "Mon potager").replace(VERSION, "");
   // Deux versions ont changé : on garde tout. Même potager modifié des deux côtés : celui de l'autre côté devient une copie.
   function fusion(a, b) {
     const m = new Map((a.tous || []).map((x) => [x.pid, x.etat])); let n = 0, pid = Math.max(Date.now(), ...[...m.keys()].map((k) => k + 1));
@@ -46,8 +48,8 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
     for (const x of b.tous || []) {
       if (!m.has(x.pid)) { m.set(x.pid, x.etat); continue; }
       if (contenu(m.get(x.pid)) === contenu(x.etat)) continue;
-      const nom = (x.etat.titre || "Mon potager").replace(/ \(version du [^)]*\)$/, "");
-      m.set(pid, { ...x.etat, pid, titre: `${nom} (version du ${quand})`.slice(0, 60) }); pid++; n++;
+      if ([...m.values()].some((e) => VERSION.test(e.titre || "") && nomDe(e) === nomDe(x.etat) && memePlan(e, x.etat))) continue; // copie déjà gardée : l'app avait été fermée avant de la poser ici
+      m.set(pid, { ...x.etat, pid, titre: `${nomDe(x.etat)} (version du ${quand})`.slice(0, 60) }); pid++; n++;
     }
     return { p: { v: 1, actif: b.actif ?? a.actif, tous: [...m].sort((x, y) => x[0] - y[0]).map(([pid, etat]) => ({ pid, etat })) }, doubles: n };
   }
@@ -60,9 +62,9 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
   }
   function oublier(msg) { st = null; garder(); dessiner(); if (msg) info(msg); }
 
-  let enCours = false, etatTxt = "";
+  let enCours = false, enPose = false, etatTxt = "";
   async function synchro(force) {
-    if (!st || enCours) return;
+    if (!st || enCours || enPose) return;
     if (!navigator.onLine) { etatTxt = "Hors ligne : l'envoi se fera au retour du réseau."; return dessiner(); }
     enCours = true;
     try {
@@ -88,9 +90,11 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
           if (!w.ok) throw new Error(w.code);
           version = w.version; st.maj = w.maj;
         } else st.maj = s.maj;
-        st.version = version; st.signature = signature(aPoser || aEnvoyer || local); garder();
+        const pose = { version, signature: signature(aPoser || aEnvoyer || local) };
         etatTxt = ""; dessiner();
-        if (aPoser) return attendreCalme(() => poser(aPoser, message));
+        // Rien n'est retenu avant la pose : si l'app est fermée d'ici là, ou le potager modifié, on reprend la comparaison depuis le début.
+        if (aPoser) { enPose = true; return attendreCalme(() => { if (!st) { enPose = false; return; } if (signature(paquet()) !== sigL) { enPose = false; return void setTimeout(synchro, 0); } if (poser(aPoser, message, pose)) return; etatTxt = "Pas assez de place sur cet appareil pour les potagers en ligne."; dessiner(); }); }
+        Object.assign(st, pose); garder();
         if (force) info("Sauvegardé en ligne ✔");
         return;
       }

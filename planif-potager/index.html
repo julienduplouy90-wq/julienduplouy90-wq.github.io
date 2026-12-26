@@ -13,8 +13,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/mister-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=105">
-  <script src="demo3d.js?v=105"></script>
+  <link rel="stylesheet" href="style.css?v=106">
+  <script src="demo3d.js?v=106"></script>
 </head>
 <body>
   <header class="top">
@@ -149,6 +149,10 @@
     <form method="dialog" class="dlg">
       <h2>Réglages</h2>
       <div class="demenage" id="demenage" hidden><p><b>Mister Potager déménage.</b> Emportez vos potagers vers la nouvelle adresse : ils ne suivent pas d'eux-mêmes.</p><button type="button" class="btn plein" id="btnEmporter">Emporter mes potagers</button></div>
+      <section class="compte" aria-labelledby="compteTitre">
+        <h3 id="compteTitre">Mon compte</h3>
+        <div id="compteZone"></div>
+      </section>
       <label>Mon climat
         <button type="button" class="btn" id="btnTrouver">Le trouver avec mon département</button>
         <select id="inClimat" aria-label="Choisir mon climat dans la liste"></select>
@@ -162,10 +166,6 @@
       </div>
       <button type="button" class="lien" id="btnRevoirAide">Revoir le mode d'emploi</button>
       <button type="button" class="btn" id="v3Son" aria-pressed="true">Son de la vue 3D : oui</button>
-      <section class="compte" aria-labelledby="compteTitre" hidden><!-- masqué tant que la boîte e-mail des codes n'est pas branchée (demande de l'utilisateur, 2026-12-25) : enlever hidden pour le remettre -->
-        <h3 id="compteTitre">Mon compte</h3>
-        <div id="compteZone"></div>
-      </section>
       <p class="note total" data-total hidden></p>
       <p class="note">Sans compte, votre potager et votre carnet restent sur cet appareil. Avec un compte, ils sont aussi gardés en ligne pour les retrouver sur un autre appareil ; la photo vue du ciel reste sur l'appareil. L'app compte les visites et les réponses à la question d'accueil, sans savoir qui vous êtes. Votre e-mail n'est gardé que si vous le donnez : pour votre compte, ou pour recevoir des nouvelles si vous avez coché la case. Il n'est ni vendu ni partagé. « Trouver mon terrain vu du ciel » envoie l'adresse ou la position à l'IGN, service public ; la météo envoie la position du potager à l'institut météorologique norvégien (MET Norway). « Sauvegarder » crée un fichier à garder ou à recharger sur un autre appareil.</p>
       <button type="button" class="lien" id="btnRetraitMail">Ne plus recevoir d'e-mails de Mister Potager</button>
@@ -549,30 +549,30 @@
   </dialog>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=105"></script>
-  <script src="varietes.js?v=105"></script>
-  <script src="credits.js?v=105"></script>
-  <script src="forme.js?v=105"></script>
-  <script src="ciel.js?v=105"></script>
-  <script src="jardin.js?v=105"></script>
-  <script src="parler.js?v=105"></script>
-  <script src="voix.js?v=105"></script>
-  <script src="sol.js?v=105"></script>
-  <script src="journal.js?v=105"></script>
-  <script src="depenses.js?v=105"></script>
-  <script src="protege.js?v=105"></script>
-  <script src="poules.js?v=105"></script>
-  <script src="eau.js?v=105"></script>
-  <script src="potagers.js?v=105"></script>
-  <script src="quantites.js?v=105"></script>
-  <script src="ranger.js?v=105"></script>
-  <script src="suite.js?v=105"></script>
-  <script src="dossier.js?v=105"></script>
-  <script src="meteo.js?v=105"></script>
-  <script src="complete.js?v=105"></script>
-  <script src="sondage.js?v=105"></script>
-  <script src="compte.js?v=105"></script>
-  <script src="vue3d.js?v=105"></script>
-  <script src="app.js?v=105"></script>
+  <script src="data.js?v=106"></script>
+  <script src="varietes.js?v=106"></script>
+  <script src="credits.js?v=106"></script>
+  <script src="forme.js?v=106"></script>
+  <script src="ciel.js?v=106"></script>
+  <script src="jardin.js?v=106"></script>
+  <script src="parler.js?v=106"></script>
+  <script src="voix.js?v=106"></script>
+  <script src="sol.js?v=106"></script>
+  <script src="journal.js?v=106"></script>
+  <script src="depenses.js?v=106"></script>
+  <script src="protege.js?v=106"></script>
+  <script src="poules.js?v=106"></script>
+  <script src="eau.js?v=106"></script>
+  <script src="potagers.js?v=106"></script>
+  <script src="quantites.js?v=106"></script>
+  <script src="ranger.js?v=106"></script>
+  <script src="suite.js?v=106"></script>
+  <script src="dossier.js?v=106"></script>
+  <script src="meteo.js?v=106"></script>
+  <script src="complete.js?v=106"></script>
+  <script src="sondage.js?v=106"></script>
+  <script src="compte.js?v=106"></script>
+  <script src="vue3d.js?v=106"></script>
+  <script src="app.js?v=106"></script>
 </body>
 </html>

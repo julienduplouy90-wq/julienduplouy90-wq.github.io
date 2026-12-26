@@ -112,6 +112,8 @@ function smtp($hote, $port, $de, $mdp, $a, $sujet, $texte, $sansVerif = false) {
   @fwrite($s, "QUIT\r\n"); fclose($s);
   return $ok;
 }
+// Les potagers sont gardés en texte et rendus tels quels : décodés en tableaux PHP, les objets vides « {} » deviendraient des listes « [] ».
+function potagers($x) { return is_string($x['donnees'] ?? null) ? json_decode($x['donnees']) : ($x['donnees'] ?? null); }
 function secret() { return rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '='); }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') repondre(405, ['ok' => false]);
@@ -182,21 +184,22 @@ if ($quoi === 'entrer') {
 if ($quoi === 'lire' || $quoi === 'exporter') {
   [$fichier] = compteDuJeton($q);
   $x = json_decode(file_get_contents($fichier), true) ?: [];
-  if ($quoi === 'lire') repondre(200, ['ok' => true, 'email' => $x['email'], 'version' => (int)$x['version'], 'maj' => $x['maj'], 'donnees' => $x['donnees']]);
-  repondre(200, ['ok' => true, 'compte' => ['email' => $x['email'], 'cree' => $x['cree'], 'derniere_connexion' => $x['vu'] ?? null, 'appareils_connectes' => count($x['sessions'] ?? []), 'derniere_sauvegarde' => $x['maj']], 'donnees' => $x['donnees']]);
+  if ($quoi === 'lire') repondre(200, ['ok' => true, 'email' => $x['email'], 'version' => (int)$x['version'], 'maj' => $x['maj'], 'donnees' => potagers($x)]);
+  repondre(200, ['ok' => true, 'compte' => ['email' => $x['email'], 'cree' => $x['cree'], 'derniere_connexion' => $x['vu'] ?? null, 'appareils_connectes' => count($x['sessions'] ?? []), 'derniere_sauvegarde' => $x['maj']], 'donnees' => potagers($x)]);
 }
 
 if ($quoi === 'ecrire') {
   [$fichier] = compteDuJeton($q);
-  $don = $q['donnees'] ?? null;
-  if (!is_array($don) || !is_array($don['tous'] ?? null)) repondre(422, ['ok' => false]);
+  $don = json_decode($brut)->donnees ?? null; // en objets, pas en tableaux
+  if (!is_object($don) || !is_array($don->tous ?? null)) repondre(422, ['ok' => false]);
+  $don = json_encode($don, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION);
   $base = (int)($q['base'] ?? -1);
   $r = modifier($fichier, function (&$x) use ($don, $base, $maintenant) {
     if ((int)$x['version'] !== $base) return [['conflit', $x], false]; // un autre appareil a écrit entre-temps
     $x['donnees'] = $don; $x['version']++; $x['maj'] = date('c', $maintenant);
     return [['ok', $x], true];
   });
-  if ($r[0] === 'conflit') repondre(409, ['ok' => false, 'erreur' => 'conflit', 'version' => (int)$r[1]['version'], 'maj' => $r[1]['maj'], 'donnees' => $r[1]['donnees']]);
+  if ($r[0] === 'conflit') repondre(409, ['ok' => false, 'erreur' => 'conflit', 'version' => (int)$r[1]['version'], 'maj' => $r[1]['maj'], 'donnees' => potagers($r[1])]);
   repondre(200, ['ok' => true, 'version' => (int)$r[1]['version'], 'maj' => $r[1]['maj']]);
 }
 
