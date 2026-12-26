@@ -16,13 +16,13 @@
   <link rel="icon" href="img/mister-64.png" type="image/png">
   <link rel="apple-touch-icon" href="img/mister-180.png">
   <link rel="preload" href="polices/mister.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <section class="jardin" id="haut">
     <header class="tete">
       <a href="#haut"><img src="img/mister-tete.webp" alt="" width="42" height="42">Mister Potager</a>
-      <nav aria-label="Sur cette page"><a href="#ciel">Vu du ciel</a><a href="#en3d">En 3D</a><a href="#ecrans">Les écrans</a><a href="#questions">Questions</a></nav>
+      <nav aria-label="Sur cette page"><a href="#essentiel">L'essentiel</a><a href="#ciel">Vu du ciel</a><a href="#en3d">En 3D</a><a href="#ecrans">Les écrans</a><a href="#questions">Questions</a></nav>
       <a class="bouton petit" href="app/" aria-label="Ouvrir l'application">Ouvrir<span>&nbsp;l'application</span></a>
     </header>
     <div class="scene">
@@ -44,6 +44,18 @@
   </section>
 
   <main>
+    <section class="essentiel bande" id="essentiel">
+      <h2>L'essentiel en six réponses</h2>
+      <dl>
+        <div><dt>C'est quoi ?</dt><dd>Une application pour dessiner son potager et le suivre toute l'année. Elle montre la place que prend chaque légume, quand le semer et ce qu'il peut donner.</dd></div>
+        <div><dt>Pour qui ?</dt><dd>Pour les jardiniers amateurs en France, débutants ou habitués. Un grand terrain, un carré ou un bac sur la terrasse : ça marche aussi.</dd></div>
+        <div><dt>Pourquoi ?</dt><dd>Pour éviter de semer trop tôt, de planter trop serré, ou d'avoir vingt salades la même semaine et plus rien ensuite.</dd></div>
+        <div><dt>Combien ?</dt><dd>Gratuit pour le moment. Pas de carte bancaire. On vous demande votre e-mail à l'entrée, pour vous envoyer des nouvelles et des conseils.</dd></div>
+        <div><dt>Comment ?</dt><dd>Vous dessinez votre terrain, ou vous partez de sa photo aérienne. Vous posez vos planches et vos légumes. Le calendrier se remplit tout seul.</dd></div>
+        <div><dt>Où et quand ?</dt><dd>Sur téléphone, tablette ou ordinateur, sans rien installer. En toute saison : l'hiver pour préparer, le reste de l'année pour savoir quoi faire.</dd></div>
+      </dl>
+    </section>
+
     <section class="ciel" id="ciel">
       <div class="ciel-vue" id="cielVue">
         <div class="ciel-monde">
@@ -110,15 +122,23 @@
     </section>
 
     <section class="questions bande" id="questions">
-      <h2>Questions courantes</h2>
+      <h2>Toutes vos questions</h2>
       <div>
-        <details open><summary>Sur quels appareils ça marche ?</summary><p>Sur téléphone, tablette et ordinateur, dans le navigateur. Rien à télécharger. Vous pouvez aussi l'ajouter à l'écran d'accueil de votre téléphone.</p></details>
-        <details><summary>Et sans réseau, au fond du jardin ?</summary><p>Oui. Après une première visite avec internet, l'application s'ouvre aussi hors connexion. Seules la météo et les vues du ciel ont besoin du réseau.</p></details>
-        <details><summary>Les dates sont-elles bonnes chez moi ?</summary><p>Vous indiquez votre département et votre altitude. L'application choisit parmi neuf climats de France et recale les dates. Ce sont des repères : un printemps tardif reste un printemps tardif.</p></details>
+        <h3>Avant de commencer</h3>
+        <details open><summary>Je débute, c'est pour moi ?</summary><p>Oui. Avec « Fais-moi mon potager », vous dites combien vous êtes à table et ce que vous aimez : l'application propose un plan complet, que vous pouvez changer ensuite. Chaque légume a sa fiche, avec la place qu'il prend et ses dates.</p></details>
+        <details><summary>Je n'ai qu'une terrasse ou un petit coin de jardin ?</summary><p>Ça marche aussi. Vous pouvez placer des bacs, carrés ou ronds, et commencer avec un seul.</p></details>
+        <details><summary>À quel moment de l'année commencer ?</summary><p>Quand vous voulez. L'application montre ce qui se sème, se plante et se récolte chaque mois. L'hiver est un bon moment pour dessiner son plan.</p></details>
+        <details><summary>Sur quels appareils ça marche ?</summary><p>Sur téléphone, tablette et ordinateur, dans le navigateur. Rien à télécharger. Vous pouvez aussi l'ajouter à l'écran d'accueil de votre téléphone.</p></details>
+        <details><summary>Et si je ne veux pas donner mon adresse ?</summary><p>Vous pouvez tracer votre terrain vous-même, en écrivant ses mesures. Si vous donnez une adresse, elle est envoyée à l'IGN, un service public, seulement pour trouver la photo.</p></details>
+        <h3>Au jardin</h3>
+        <details><summary>Les dates sont-elles bonnes chez moi ?</summary><p>Vous indiquez votre département et votre altitude. L'application choisit parmi neuf climats de France métropolitaine et recale les dates. Ce sont des repères : un printemps tardif reste un printemps tardif.</p></details>
         <details><summary>Les kilos annoncés sont-ils garantis ?</summary><p>Non. Ce sont des moyennes de potager amateur. Elles servent à comparer deux plans et à prévoir la place, pas à promettre une récolte.</p></details>
+        <details><summary>Et sans réseau, au fond du jardin ?</summary><p>Oui. Après une première visite avec internet, l'application s'ouvre aussi hors connexion. Seules la météo et les vues du ciel ont besoin du réseau.</p></details>
+        <h3>Prix, e-mail et données</h3>
+        <details><summary>Combien ça coûte ?</summary><p>L'application est gratuite pour le moment. Aucune carte bancaire n'est demandée.</p></details>
+        <details><summary>Pourquoi demander mon e-mail ?</summary><p>Pour vous envoyer des nouvelles et des conseils de Mister Potager. C'est ce que nous demandons en échange de l'application. Votre adresse n'est ni vendue ni partagée, et vous pouvez l'effacer dans les Réglages sans perdre l'accès. <a href="vos-donnees.html">Ce que nous gardons</a>.</p></details>
         <details><summary>Où est enregistré mon potager ?</summary><p>Sur l'appareil que vous utilisez. Pour le retrouver sur votre téléphone et votre ordinateur, vous pouvez créer un compte avec votre e-mail, dans les Réglages. Ce n'est pas obligatoire.</p></details>
-        <details><summary>Et si je n'ai pas d'adresse précise, ou que je ne veux pas la donner ?</summary><p>Vous pouvez tracer votre terrain vous-même, en écrivant ses mesures. Si vous donnez une adresse, elle est envoyée à l'IGN, un service public, seulement pour trouver la photo.</p></details>
-        <details><summary>Combien ça coûte ?</summary><p>L'application est gratuite pour le moment, et s'ouvre avec votre e-mail : vous recevez en échange des nouvelles et des conseils, et vous pouvez vous retirer quand vous voulez. <a href="vos-donnees.html">Ce que nous gardons</a>.</p></details>
+        <details><summary>Qui est derrière Mister Potager ?</summary><p>Julien Duplouy, entrepreneur individuel en France. Une question, une idée, un problème ? Écrivez à <a href="mailto:contact@misterpotager.com">contact@misterpotager.com</a>. Les coordonnées complètes sont dans les <a href="mentions-legales.html">mentions légales</a>.</p></details>
       </div>
     </section>
 
