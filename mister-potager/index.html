@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-appli="../">
+<html lang="fr" data-appli="app/">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,27 +9,29 @@
   <!-- À retirer le jour de la vraie mise en ligne, avec le nom de domaine définitif -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#14382a">
+  <link rel="canonical" href="https://misterpotager.com/">
+  <meta property="og:url" content="https://misterpotager.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Mister Potager : voyez votre potager avant de planter">
   <meta property="og:description" content="Dessinez votre potager à ses vraies mesures et voyez-le pousser mois par mois.">
-  <meta property="og:image" content="https://vintage-teal-wasp-29.hostingersite.com/presentation/img/partage.jpg">
+  <meta property="og:image" content="https://misterpotager.com/img/partage.jpg">
   <link rel="icon" href="img/mister-64.png" type="image/png">
   <link rel="apple-touch-icon" href="img/mister-180.png">
   <link rel="preload" href="polices/mister.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <section class="jardin" id="haut">
     <header class="tete">
       <a href="#haut"><img src="img/mister-tete.webp" alt="" width="42" height="42">Mister Potager</a>
       <nav aria-label="Sur cette page"><a href="#plan">Le plan</a><a href="#en3d">En 3D</a><a href="#ecrans">Les écrans</a><a href="#questions">Questions</a></nav>
-      <a class="bouton petit" href="https://vintage-teal-wasp-29.hostingersite.com/" aria-label="Ouvrir l'application">Ouvrir<span>&nbsp;l'application</span></a>
+      <a class="bouton petit" href="app/" aria-label="Ouvrir l'application">Ouvrir<span>&nbsp;l'application</span></a>
     </header>
     <div class="scene">
       <div>
         <h1>Voyez votre potager avant de planter</h1>
         <p>Dessinez vos planches, choisissez vos légumes. Mister Potager vous dit quand semer, quoi récolter et combien.</p>
-        <div class="choix"><a class="bouton" href="https://vintage-teal-wasp-29.hostingersite.com/">Ouvrir l'application</a><button type="button" class="bouton creux" data-visite="">Visiter en 3D</button></div>
+        <div class="choix"><a class="bouton" href="app/">Ouvrir l'application</a><button type="button" class="bouton creux" data-visite="">Visiter en 3D</button></div>
         <small>Gratuit pour le moment. Sans compte, sans installation.</small>
       </div>
       <div class="vue" id="vue"><img class="la" src="img/jardin-07.webp" srcset="img/jardin-07-p.webp 720w, img/jardin-07.webp 1046w" sizes="(max-width: 860px) 100vw, 58vw" width="1046" height="842" alt="Jardin en 3D vu de haut : maison, serre, trois planches de légumes, arbres fruitiers et haie" fetchpriority="high"></div>
@@ -109,15 +111,15 @@
     </section>
 
     <section class="fin bande">
-      <div><h2>Commencez par une planche</h2><p>Trois légumes suffisent pour voir le calendrier et les premiers kilos.</p><a class="bouton" href="https://vintage-teal-wasp-29.hostingersite.com/">Ouvrir l'application</a></div>
+      <div><h2>Commencez par une planche</h2><p>Trois légumes suffisent pour voir le calendrier et les premiers kilos.</p><a class="bouton" href="app/">Ouvrir l'application</a></div>
       <img src="img/mister.webp" width="600" height="601" loading="lazy" alt="Mister Potager, une tomate à lunettes de soleil">
     </section>
   </main>
-  <footer><span>Mister Potager</span><span>Photos de légumes : crédits dans les réglages de l'application</span></footer>
+  <footer><span>Mister Potager</span><a href="mailto:contact@misterpotager.com">contact@misterpotager.com</a><span>Photos de légumes : crédits dans les réglages de l'application</span></footer>
   <dialog class="visite" id="visite" aria-label="Visite du jardin en 3D">
     <div id="visiteAttente"><p id="visiteMot" role="status">Le jardin arrive…</p><button type="button" class="bouton" id="visiteFermer">Fermer</button></div>
   </dialog>
   <script src="annee.js?v=2"></script>
-  <script src="visite.js?v=1"></script>
+  <script src="visite.js?v=2"></script>
 </body>
 </html>

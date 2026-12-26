@@ -159,7 +159,8 @@ function repondre($code, $corps) {
 }
 function dossier() {
   $racine = rtrim($_SERVER['DOCUMENT_ROOT'] ?? '', '/');
-  $d = dirname($racine) . '/donnees-planif-potager';
+  // Les deux adresses (misterpotager.com et l'ancienne) partagent les mêmes données : celles rangées à côté de la nouvelle.
+  $d = dirname($racine) . '/donnees-planif-potager'; $n = dirname($racine, 2) . '/misterpotager.com/donnees-planif-potager'; if (@is_dir($n)) $d = $n;
   if ($racine === '' || (!is_dir($d) && !@mkdir($d, 0750, true)) || !is_writable($d)) return null;
   return $d;
 }

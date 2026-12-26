@@ -75,7 +75,7 @@ summary { cursor: pointer; list-style: none; display: flex; justify-content: spa
 summary::after { content: "+"; font-size: 28px; font-weight: 400; line-height: 1; color: var(--rouge); } [open] summary::after { content: "−"; }
 details { border-top: 1px solid #cdbf9f; } details:last-child { border-bottom: 1px solid #cdbf9f; } details p { padding: 0 40px 20px 0; }
 .fin { background: var(--vert); color: var(--creme); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 30px; align-items: end; padding-bottom: 0; overflow: hidden; } .fin > div { padding-bottom: clamp(52px, 7vw, 104px); align-self: center; } .fin p { font-size: 20px; margin: 18px 0 28px; } .fin img { margin-bottom: -13%; width: 100%; }
-footer { background: #0e291e; color: var(--creme); padding: 24px max(var(--bord), calc((100vw - 1240px) / 2)); display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; } footer span:first-child { margin-right: auto; }
+footer { background: #0e291e; color: var(--creme); padding: 24px max(var(--bord), calc((100vw - 1240px) / 2)); display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; } footer span:first-child { margin-right: auto; } footer a { padding: 11px 0; margin: -11px 0; }
 
 @media (max-width: 380px) { .tete .petit span { display: none; } }
 @media (max-width: 860px) {

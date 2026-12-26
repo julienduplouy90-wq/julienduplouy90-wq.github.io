@@ -5,9 +5,10 @@
    Synchronisation : rien n'est jamais écrasé sans prévenir. Si deux appareils ont changé, les deux versions sont gardées
    (la seconde sous un nom « (version du …) ») et la personne choisit celle à supprimer. Hors ligne, l'app continue ;
    l'envoi se fait au retour du réseau.
-   Déménagement : quand NOUVELLE_ADRESSE est remplie, l'ancienne adresse propose d'« emporter » ses potagers vers la nouvelle
-   (le navigateur garde les potagers par adresse : ils ne suivent pas d'eux-mêmes). */
-const NOUVELLE_ADRESSE = ""; // ex. "https://misterpotager.com/" : à remplir le jour du changement d'adresse
+   Déménagement : l'ancienne adresse propose à chaque ouverture d'« emporter » ses potagers vers NOUVELLE_ADRESSE (le navigateur
+   garde les potagers par adresse : ils ne suivent pas d'eux-mêmes). Ils voyagent dans l'adresse après le « # », jamais envoyés
+   à un serveur, et restent aussi à l'ancienne adresse. Sans potager, on passe directement à la nouvelle. */
+const NOUVELLE_ADRESSE = "https://misterpotager.com/app/"; // depuis le 2026-12-26 ; l'ancienne adresse est en .hostingersite.com
 
 function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
   const CLE = "planif-potager-v2", CLE_TOUS = "planif-potager-tous", ETAT = "planif-potager-compte", FLASH = "planif-potager-compte-msg";
@@ -166,38 +167,60 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
   $("#compteZone").addEventListener("keydown", (e) => { if (e.key !== "Enter" || e.target.tagName !== "INPUT") return; e.preventDefault(); $(`#compteZone [data-c="${e.target.id === "compteCode" ? "entrer" : "code"}"]`)?.click(); });
 
   /* ---------- Changement d'adresse : emporter ses potagers ---------- */
-  const b64 = { de: (u8) => btoa(String.fromCharCode(...u8)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), vers: (t) => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)) };
+  const b64 = { de: (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode(...u8.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }, vers: (t) => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)) };
   async function serrer(txt) {
     if (typeof CompressionStream === "undefined") return "j" + b64.de(new TextEncoder().encode(txt));
-    const z = await new Response(new Blob([txt]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer(); const u = new Uint8Array(z);
-    let s = ""; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192));
-    return "z" + btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    const z = await new Response(new Blob([txt]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer();
+    return "z" + b64.de(new Uint8Array(z));
   }
   async function desserrer(t) {
     const u = b64.vers(t.slice(1));
     if (t[0] === "j") return new TextDecoder().decode(u);
     return await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
   }
-  const ailleurs = NOUVELLE_ADRESSE && new URL(NOUVELLE_ADRESSE).origin !== location.origin;
+  const ailleurs = /\.hostingersite\.com$/.test(location.hostname) && !window.DEMO3D, PARTI = "planif-potager-emporte";
+  const REGLAGES = ["sondage", "moi", "ouverture", "aide-vue", "install-vu"], photoDe = (pid) => "planif-potager-photo-" + pid, lireT = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+  // Les photos vues du ciel suivent aussi, tant que l'adresse reste d'une longueur que tous les navigateurs acceptent.
+  function emballer() {
+    const p = paquet(); let reste = 7e5; p.photos = {}; p.reglages = {};
+    for (const { pid } of [...p.tous].sort((a, b) => (b.pid === p.actif) - (a.pid === p.actif))) { const d = lireT(photoDe(pid)); if (d && d.length <= reste) { p.photos[pid] = d; reste -= d.length; } }
+    for (const k of REGLAGES) { const v = lireT("planif-potager-" + k); if (v) p.reglages[k] = v; }
+    return p;
+  }
+  async function emporter() {
+    const p = emballer(); if (vide(p)) { location.href = NOUVELLE_ADRESSE; return; }
+    const colis = await serrer(JSON.stringify(p)); ecrireJ(PARTI, signature(p)); location.href = NOUVELLE_ADRESSE + "#emporter=" + colis;
+  }
   $("#demenage").hidden = !ailleurs;
-  if (ailleurs) $("#btnEmporter").onclick = async () => {
-    const p = paquet(); if (vide(p)) return info("Pas de potager à emporter sur cet appareil.");
-    location.href = NOUVELLE_ADRESSE.replace(/#.*$/, "") + "#emporter=" + await serrer(JSON.stringify(p));
-  };
+  if (ailleurs) $("#btnEmporter").onclick = emporter;
+  function proposerDepart() {
+    const p = paquet(); if (vide(p)) { if (navigator.onLine) location.replace(NOUVELLE_ADRESSE); return; }
+    const parti = lireJ(PARTI, "") === signature(p); // déjà emportés, et rien n'a changé ici depuis
+    $("#partirTxt").textContent = parti ? "Vos potagers y sont déjà. Utilisez cette adresse à partir de maintenant." : "Vos potagers vous suivent en un toucher : plan, carnet de récolte, dépenses et photos. Ils restent aussi ici, rien n'est effacé.";
+    $("#partirOui").textContent = parti ? "Ouvrir misterpotager.com" : "Emporter mes potagers"; $("#partirEncore").hidden = !parti;
+    $("#partirOui").onclick = () => (parti ? (location.href = NOUVELLE_ADRESSE) : emporter()); $("#partirEncore").onclick = emporter; $("#partirNon").onclick = () => $("#partirDlg").close();
+    if (document.querySelector("dialog[open]")) return setTimeout(proposerDepart, 1500);
+    ouvrirDlg("#partirDlg");
+  }
   async function accueillir() {
     const m = location.hash.match(/^#emporter=([jz][A-Za-z0-9_-]+)$/); if (!m) return;
     history.replaceState(null, "", location.pathname + location.search);
     let p; try { p = JSON.parse(await desserrer(m[1])); } catch { return info("Les potagers apportés n'ont pas pu être lus."); }
     if (vide(p)) return;
-    if (!(await demander(`Ajouter ${p.tous.length > 1 ? `les ${p.tous.length} potagers apportés` : "le potager apporté"} de l'ancienne adresse ? Ceux déjà ici sont gardés.`))) return;
-    const f = fusion(paquet(), p); poser(f.p, "Potagers apportés ✔ Vous pouvez maintenant utiliser cette adresse.");
+    if (!vide(paquet()) && !(await demander(`Ajouter ${p.tous.length > 1 ? `les ${p.tous.length} potagers apportés` : "le potager apporté"} de l'ancienne adresse ? Ceux déjà ici sont gardés.`))) return;
+    const f = fusion(paquet(), p);
+    try {
+      for (const { pid } of p.tous) { const d = p.photos?.[pid]; if (typeof d === "string" && /^\d+\|data:image\/jpeg;base64,[\w+/=]+$/.test(d) && !lireT(photoDe(pid))) localStorage.setItem(photoDe(pid), d); }
+      for (const k of REGLAGES) { const v = p.reglages?.[k]; if (typeof v === "string" && /^[\w-]{1,20}$/.test(v) && !lireT("planif-potager-" + k)) localStorage.setItem("planif-potager-" + k, v); }
+    } catch { /* plus de place : les potagers passent avant les photos */ }
+    poser(f.p, "Potagers apportés ✔ Vous pouvez maintenant utiliser cette adresse.");
   }
 
   /* ---------- Démarrage ---------- */
   dessiner();
   addEventListener("load", () => {
     try { const m = sessionStorage.getItem(FLASH); if (m) { sessionStorage.removeItem(FLASH); setTimeout(() => info(m), 600); } } catch { /* rien */ }
-    accueillir();
+    if (ailleurs) proposerDepart(); else accueillir();
     if (st?.resigner) { st.signature = signature(paquet()); delete st.resigner; garder(); }
     if (st) setTimeout(synchro, 1500);
   }, { once: true });

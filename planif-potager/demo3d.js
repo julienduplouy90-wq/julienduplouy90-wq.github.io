@@ -4,7 +4,7 @@
    Rien n'est lu ni écrit sur l'appareil, rien n'est envoyé : le vrai potager du visiteur n'est jamais touché. */
 if (/[?&]demo3d\b/.test(location.search)) {
   const memoire = () => { const m = new Map(); return { getItem: (k) => (m.has(String(k)) ? m.get(String(k)) : null), setItem: (k, v) => { m.set(String(k), String(v)); }, removeItem: (k) => { m.delete(String(k)); }, clear: () => m.clear(), key: (i) => [...m.keys()][i] ?? null, get length() { return m.size; } }; };
-  const parent3d = (quoi) => { if (parent !== window) parent.postMessage({ demo3d: quoi }, location.origin); else if (quoi === "ferme") location.replace("presentation/"); };
+  const parent3d = (quoi) => { if (parent !== window) parent.postMessage({ demo3d: quoi }, location.origin); else if (quoi === "ferme") location.replace("../"); };
   const faux = { localStorage: memoire(), sessionStorage: memoire() }; let sur = false;
   try { for (const k in faux) Object.defineProperty(window, k, { value: faux[k], configurable: true }); sur = window.localStorage === faux.localStorage && window.sessionStorage === faux.sessionStorage; } catch { /* navigateur qui refuse */ }
   if (!sur) { parent3d("ferme"); window.stop(); throw new Error("démo 3D impossible : mémoire à part refusée"); }
