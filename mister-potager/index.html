@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mister Potager</title>
+  <meta name="claude:search" content="Site de présentation en français de Mister Potager, une application pour planifier son potager. On y fait défiler l'année sur un jardin en 3D, du semis à la récolte, puis on découvre le plan à l'échelle, le calendrier, les récoltes, les dépenses et les questions courantes. Page de présentation d'application, vert, rouge tomate et crème.">
+  <meta name="description" content="Dessinez votre potager à ses vraies mesures et voyez-le pousser mois par mois : quand semer, quoi récolter, combien. Sans compte ni installation.">
+  <!-- À retirer le jour de la vraie mise en ligne, avec le nom de domaine définitif -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#14382a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mister Potager : voyez votre potager avant de planter">
+  <meta property="og:description" content="Dessinez votre potager à ses vraies mesures et voyez-le pousser mois par mois.">
+  <meta property="og:image" content="img/partage.jpg">
+  <link rel="icon" href="img/mister-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/mister-180.png">
+  <link rel="preload" href="polices/mister.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <section class="jardin" id="haut">
+    <header class="tete">
+      <a href="#haut"><img src="img/mister-tete.webp" alt="" width="42" height="42">Mister Potager</a>
+      <nav aria-label="Sur cette page"><a href="#plan">Le plan</a><a href="#ecrans">Les écrans</a><a href="#questions">Questions</a></nav>
+      <a class="bouton petit" href="https://vintage-teal-wasp-29.hostingersite.com/" aria-label="Ouvrir l'application">Ouvrir<span>&nbsp;l'application</span></a>
+    </header>
+    <div class="scene">
+      <div>
+        <h1>Voyez votre potager avant de planter</h1>
+        <p>Dessinez vos planches, choisissez vos légumes. Mister Potager vous dit quand semer, quoi récolter et combien.</p>
+        <a class="bouton" href="https://vintage-teal-wasp-29.hostingersite.com/">Ouvrir l'application</a>
+        <small>Gratuit pour le moment. Sans compte, sans installation.</small>
+      </div>
+      <div class="vue" id="vue"><img class="la" src="img/jardin-07.webp" srcset="img/jardin-07-p.webp 720w, img/jardin-07.webp 1046w" sizes="(max-width: 860px) 100vw, 58vw" width="1046" height="842" alt="Jardin en 3D vu de haut : maison, serre, trois planches de légumes, arbres fruitiers et haie" fetchpriority="high"></div>
+    </div>
+    <div class="annee">
+      <button type="button" id="jouer" aria-label="Faire défiler l'année"></button>
+      <output id="mois" for="curseur">Mi-juillet<small>8 kg récoltés</small></output>
+      <input type="range" id="curseur" min="0" max="11" step="1" value="6" aria-label="Mois de l'année" aria-valuetext="Mi-juillet">
+      <div class="lettres" aria-hidden="true"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+      <dl class="gestes" id="gestes"><div><dt>Semer</dt><dd>carotte, haricot vert, laitue</dd></div><div><dt>Planter</dt><dd>chou pommé, poireau, laitue</dd></div><div><dt>Récolter</dt><dd>tomate, courgette, carotte et 8 autres</dd></div></dl>
+    </div>
+  </section>
+
+  <main>
+    <section class="plan bande" id="plan">
+      <div>
+        <h2>Votre jardin, à ses vraies mesures</h2>
+        <p>Placez la maison, les allées, les arbres, la serre, les planches et les bacs. Puis posez vos légumes : chacun prend la place qu'il prendra en terre.</p>
+        <p>Il y a 36 légumes et aromates. Quand deux voisins se gênent, l'application vous prévient avant que ce soit planté.</p>
+      </div>
+    </section>
+
+    <section class="ecrans bande" id="ecrans">
+      <h2>Quoi faire cette semaine, et ce que ça donnera</h2>
+      <div class="trois">
+        <article><h3>Les gestes de la semaine</h3><p>Semer, planter, récolter : la liste suit votre plan et le climat de votre département, avec le nombre de graines.</p><div class="tel"><img src="img/semaine.webp" width="585" height="1170" loading="lazy" alt="Écran « Cette semaine » au 18 avril : courge, courgette et chou à semer au chaud, carotte et betterave en place"></div></article>
+        <article><h3>Vos paniers, mois par mois</h3><p>Les kilos attendus chaque mois et leur valeur au marché. Vous notez vos cueillettes et vous comparez.</p><div class="tel"><img src="img/recoltes.webp" width="585" height="1170" loading="lazy" alt="Écran des récoltes : 48 kilos estimés, avec un graphique des kilos par mois"></div></article>
+        <article><h3>Ce que le potager rapporte</h3><p>Notez vos achats. La serre et les outils sont répartis sur les années où ils servent, face à la valeur des récoltes.</p><div class="tel"><img src="img/depenses.webp" width="585" height="1170" loading="lazy" alt="Écran des dépenses : 154 euros récoltés, 97 euros dépensés, le potager rapporte 57 euros"></div></article>
+      </div>
+    </section>
+    <p class="exemple">Écrans de l'application, avec un potager d'exemple.</p>
+
+    <section class="dire bande">
+      <div><h2>Les mains dans la terre ? Dites-le</h2><p>Dictez avec le micro du clavier de votre téléphone. Le plan change en direct ou le carnet se remplit, et vous pouvez tout annuler.</p></div>
+      <ul><li>« J'ai récolté 2 kilos de tomates »</li><li>« J'ai planté 4 courgettes dans la planche 2 »</li><li>« Nouvelle planche de 2 m sur 1 m à côté de la maison »</li></ul>
+    </section>
+
+    <section class="aussi bande">
+      <h2>Aussi dans l'application</h2>
+      <dl>
+        <div><dt>Fais-moi mon potager</dt><dd>Dites combien vous êtes à table et ce que vous aimez : elle propose un plan complet, que vous gardez ou non.</dd></div>
+        <div><dt>La visite en 3D</dt><dd>Tournez autour de votre jardin, sous la météo du jour de votre commune.</dd></div>
+        <div><dt>L'eau à prévoir</dt><dd>Le stock d'eau conseillé pour tout ce qui pousse chez vous.</dd></div>
+        <div><dt>Le poulailler</dt><dd>La taille du parc selon le nombre de poules, avec des conseils.</dd></div>
+        <div><dt>Les protections</dt><dd>Voile, tunnel ou filet : lequel, pour quel légume, à quel moment.</dd></div>
+        <div><dt>Le dossier à imprimer</dt><dd>Plan, calendrier et liste de graines, dans un PDF.</dd></div>
+      </dl>
+    </section>
+
+    <section class="questions bande" id="questions">
+      <h2>Questions courantes</h2>
+      <div>
+        <details open><summary>Sur quels appareils ça marche ?</summary><p>Sur téléphone, tablette et ordinateur, dans le navigateur. Rien à télécharger. Vous pouvez aussi l'ajouter à l'écran d'accueil de votre téléphone.</p></details>
+        <details><summary>Et sans réseau, au fond du jardin ?</summary><p>Oui. Après une première visite avec internet, l'application s'ouvre aussi hors connexion. Seules la météo et les vues du ciel ont besoin du réseau.</p></details>
+        <details><summary>Les dates sont-elles bonnes chez moi ?</summary><p>Vous indiquez votre département et votre altitude. L'application choisit parmi neuf climats de France et recale les dates. Ce sont des repères : un printemps tardif reste un printemps tardif.</p></details>
+        <details><summary>Les kilos annoncés sont-ils garantis ?</summary><p>Non. Ce sont des moyennes de potager amateur. Elles servent à comparer deux plans et à prévoir la place, pas à promettre une récolte.</p></details>
+        <details><summary>Où est enregistré mon potager ?</summary><p>Sur l'appareil que vous utilisez. Vous pouvez en faire une sauvegarde dans un fichier, pour le garder ou le passer sur un autre appareil.</p></details>
+        <details><summary>Combien ça coûte ?</summary><p>L'application est gratuite pour le moment, et s'ouvre sans compte.</p></details>
+      </div>
+    </section>
+
+    <section class="fin bande">
+      <div><h2>Commencez par une planche</h2><p>Trois légumes suffisent pour voir le calendrier et les premiers kilos.</p><a class="bouton" href="https://vintage-teal-wasp-29.hostingersite.com/">Ouvrir l'application</a></div>
+      <img src="img/mister.webp" width="600" height="601" loading="lazy" alt="Mister Potager, une tomate à lunettes de soleil">
+    </section>
+  </main>
+  <footer><span>Mister Potager</span><span>Photos de légumes : crédits dans les réglages de l'application</span></footer>
+  <script src="annee.js?v=1"></script>
+</body>
+</html>

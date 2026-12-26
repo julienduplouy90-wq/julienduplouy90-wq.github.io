@@ -1,0 +1,77 @@
+/* Site de présentation de Mister Potager. Couleurs et polices de l'application. */
+@font-face { font-family: "Mister"; src: url("polices/mister.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Outfit"; src: url("polices/outfit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: light; --vert: #14382a; --rouge: #d3201c; --creme: #f4e9d2; --encre: #14251c; --papier: #fffaf0; --bord: max(5vw, 18px); }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papier); color: var(--encre); font: 17px/1.55 "Outfit", system-ui, sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2 { font-family: "Mister", "Outfit", system-ui, sans-serif; font-weight: 750; line-height: 1.04; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(38px, 5vw, 66px); }
+h2 { font-size: clamp(30px, 3.7vw, 48px); }
+h3 { font-size: 20px; line-height: 1.25; font-weight: 650; margin: 0; }
+p { margin: 0; max-width: 62ch; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #ffd84d; outline-offset: 3px; border-radius: 6px; }
+.bande { padding: clamp(52px, 7vw, 104px) max(var(--bord), calc((100vw - 1240px) / 2)); }
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 26px; border-radius: 14px; background: var(--rouge); color: #fff; font-weight: 600; font-size: 18px; text-decoration: none; white-space: nowrap; }
+.bouton:hover { background: #b81814; }
+
+/* Le jardin, mois par mois : le fond suit la saison */
+.jardin { background: var(--saison, #1c4a26); color: var(--creme); transition: background-color .5s; padding: 0 max(var(--bord), calc((100vw - 1320px) / 2)) 26px; min-height: min(100svh, 900px); display: flex; flex-direction: column; }
+.tete { display: flex; align-items: center; gap: 12px; padding: 16px 0; }
+.tete > a:first-child { display: flex; align-items: center; gap: 10px; font: 700 21px "Mister", "Outfit", sans-serif; text-decoration: none; margin-right: auto; white-space: nowrap; }
+.tete nav { display: flex; gap: 26px; margin-right: 14px; } .tete nav a { text-decoration: none; padding: 10px 0; } .tete nav a:hover { text-decoration: underline; }
+.tete .petit { min-height: 44px; padding: 0 18px; font-size: 16px; background: var(--creme); color: var(--vert); } .tete .petit:hover { background: #fff; }
+.scene { flex: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 12px; }
+.scene p { font-size: 20px; margin: 20px 0 28px; max-width: 34ch; } .scene small { display: block; margin-top: 14px; font-size: 15px; opacity: .85; }
+.vue { position: relative; aspect-ratio: 1046 / 842; width: 100%; max-height: 62svh; }
+.vue img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .28s; } .vue img.la { opacity: 1; }
+.annee { display: grid; grid-template-columns: 52px minmax(150px, 210px) minmax(0, 1fr); gap: 4px 18px; align-items: center; padding-top: 10px; }
+.annee button { width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--creme); color: var(--vert); display: grid; place-items: center; cursor: pointer; } .annee button:hover { background: #fff; }
+.annee output { font: 700 25px/1.1 "Mister", "Outfit", sans-serif; } .annee output small { display: block; font: 400 15px "Outfit", sans-serif; opacity: .85; margin-top: 3px; min-height: 19px; }
+.annee input { -webkit-appearance: none; appearance: none; width: 100%; height: 34px; margin: 0; background: none; cursor: pointer; }
+.annee input::-webkit-slider-runnable-track { height: 8px; border-radius: 9px; background: rgba(244, 233, 210, .32); }
+.annee input::-moz-range-track { height: 8px; border-radius: 9px; background: rgba(244, 233, 210, .32); }
+.annee input::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -13px; border-radius: 50%; border: 4px solid var(--creme); background: var(--rouge); }
+.annee input::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; border: 4px solid var(--creme); background: var(--rouge); }
+.lettres { display: flex; justify-content: space-between; font-size: 14px; padding: 0 1px; opacity: .85; } .lettres span { width: 32px; text-align: center; }
+.gestes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 8px 0 0; min-height: 50px; } .gestes div { font-size: 16px; line-height: 1.4; } .gestes dt { font-weight: 650; } .gestes dd { margin: 0; opacity: .9; }
+
+/* Vu du dessus : le plan de l'application, en grand */
+.plan { position: relative; background: #6f9a4b url("img/plan.webp") 100% 50% / cover; min-height: min(86svh, 780px); display: flex; align-items: center; }
+.plan > div { background: var(--papier); border-radius: 22px; padding: clamp(24px, 3vw, 40px); width: min(470px, 100%); } .plan p { margin-top: 16px; }
+
+/* Trois vrais écrans, posés sur le bas de la bande */
+.ecrans { background: var(--creme); padding-bottom: 0; }
+.ecrans h2 { max-width: 22ch; }
+.trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 60px); margin-top: clamp(30px, 4vw, 54px); }
+.trois article { display: flex; flex-direction: column; } .trois p { margin: 8px 0 26px; }
+.tel { margin: auto auto 0; width: min(100%, 330px); height: 470px; overflow: hidden; border: 9px solid #17211b; border-bottom: 0; border-radius: 40px 40px 0 0; background: #fff; } .tel img { width: 100%; }
+.exemple { font-size: 14px; padding: 12px 0; text-align: center; background: var(--creme); margin: 0; max-width: none; border-top: 9px solid #17211b; }
+
+/* Dicter */
+.dire { background: var(--rouge); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(28px, 6vw, 90px); align-items: center; }
+.dire p { margin-top: 16px; } .dire ul { list-style: none; margin: 0; padding: 0; } .dire li { font: 650 clamp(22px, 2.5vw, 32px)/1.2 "Mister", "Outfit", sans-serif; padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, .4); } .dire li:last-child { border-bottom: 1px solid rgba(255, 255, 255, .4); }
+
+/* Le reste */
+.aussi dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 6vw, 90px); margin: clamp(24px, 3vw, 40px) 0 0; } .aussi dl div { padding: 18px 0; border-top: 1px solid #d9cfb8; } .aussi dt { font-weight: 650; font-size: 20px; } .aussi dd { margin: 4px 0 0; }
+.questions { background: var(--creme); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 30px clamp(28px, 6vw, 90px); }
+summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 60px; padding: 12px 0; font-weight: 650; font-size: 19px; } summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 28px; font-weight: 400; line-height: 1; color: var(--rouge); } [open] summary::after { content: "−"; }
+details { border-top: 1px solid #cdbf9f; } details:last-child { border-bottom: 1px solid #cdbf9f; } details p { padding: 0 40px 20px 0; }
+.fin { background: var(--vert); color: var(--creme); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 30px; align-items: end; padding-bottom: 0; overflow: hidden; } .fin > div { padding-bottom: clamp(52px, 7vw, 104px); align-self: center; } .fin p { font-size: 20px; margin: 18px 0 28px; } .fin img { margin-bottom: -13%; width: 100%; }
+footer { background: #0e291e; color: var(--creme); padding: 24px max(var(--bord), calc((100vw - 1240px) / 2)); display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; } footer span:first-child { margin-right: auto; }
+
+@media (max-width: 380px) { .tete .petit span { display: none; } }
+@media (max-width: 860px) {
+  .tete > a:first-child { font-size: 18px; gap: 7px; } .tete .petit { padding: 0 13px; font-size: 15px; }
+  .tete nav { display: none; }
+  .jardin { min-height: 0; } .scene { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 14px; } .scene p { font-size: 18px; margin: 14px 0 20px; } .vue { max-height: none; margin: 0 -8px; width: calc(100% + 16px); }
+  .annee { grid-template-columns: 52px minmax(0, 1fr); } .annee input, .lettres { grid-column: 1 / -1; } .lettres span { width: 30px; } .gestes { grid-template-columns: minmax(0, 1fr); gap: 6px; min-height: 150px; align-content: start; } .gestes div { display: flex; gap: 8px; } .gestes dt { flex: 0 0 74px; }
+  .plan { min-height: 0; padding: min(86vw, 640px) 14px 14px; align-items: end; background: #6f9a4b url("img/plan-p.webp") 50% 0 / 100% auto no-repeat; } .plan > div { width: 100%; }
+  .trois, .dire, .questions, .aussi dl, .fin { grid-template-columns: minmax(0, 1fr); } .trois { gap: 44px; } .tel { height: 490px; } .trois article:not(:last-child) .tel { border-bottom: 9px solid #17211b; border-radius: 40px; }
+  .fin > div { padding-bottom: 0; } .fin img { width: 78%; margin: 0 auto -11%; }
+}
+@media (min-width: 861px) { .annee input { grid-column: 3; } .lettres { grid-column: 3; grid-row: 2; } .annee output { grid-row: 1 / 3; } .annee button { grid-row: 1 / 3; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .vue img, .jardin { transition: none; } }
