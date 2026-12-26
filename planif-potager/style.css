@@ -1093,7 +1093,12 @@ body.epure .panneau:not(.leger) .ligne-nom { flex-wrap: wrap; } body.epure .pann
 .sond-duo { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; } .sond-duo .btn { justify-content: center; min-height: 50px; }
 #sondFini { background: var(--herbe); color: var(--vert); font-weight: 600; border-radius: 12px; padding: 12px 14px; }
 /* Mon compte, déménagement, liens légaux */
-.compte { border: 1.5px solid var(--ligne); border-radius: 14px; padding: 12px 14px; display: grid; gap: 10px; } .compte h3 { margin: 0; font-size: 16px; } #compteZone { display: grid; gap: 10px; } #compteZone p { margin: 0; } #compteZone input:not(.piege) { font: inherit; min-height: 48px; border: 1.5px solid #8a9489; border-radius: 12px; padding: 0 12px; background: #fff; color: inherit; } #compteZone [hidden] { display: none !important; }
+#btnCompte { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--vert); border-radius: 999px; background: var(--blanc); color: var(--vert); font-weight: 600; font-size: 15px; white-space: nowrap; } #btnCompte:hover { background: var(--herbe); } #btnCompte.oui { background: var(--herbe); border-color: var(--herbe); }
+@media (min-width: 821px) and (max-width: 1000px) { .top { gap: 10px; } .onglet { padding: 8px 12px; white-space: nowrap; } #btnReglages { margin-left: 0; } }
+@media (max-width: 1000px) { #btnCompte { flex-direction: column; justify-content: center; gap: 0; padding: 0 7px; border-radius: 14px; font-size: 11.5px; line-height: 1.1; } }
+@media (max-width: 440px) { #btnAnnuler:disabled { display: none; } } /* petit écran : la place va à « Connexion » tant qu'il n'y a rien à annuler */
+.deux-liens { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 10px; } .bienvenue .deux-liens .lien { padding: 0 8px; } #sondCompte { align-self: center; min-height: 44px; font-size: 16px; } #compteDlg h2 { margin: 0; }
+#compteZone { display: grid; gap: 10px; } #compteZone p { margin: 0; } #compteZone input:not(.piege) { font: inherit; min-height: 48px; border: 1.5px solid #8a9489; border-radius: 12px; padding: 0 12px; background: #fff; color: inherit; } #compteZone [hidden] { display: none !important; }
 .lien.rouge { color: #b3261e; }
 .demenage { background: #fff5da; border-radius: 12px; padding: 12px 14px; display: grid; gap: 10px; } .demenage p { margin: 0; } .demenage[hidden] { display: none; }
 .liens-legaux { margin: 0; font-size: 14px; color: var(--gris); } .liens-legaux a, #sondMail .note a { color: var(--vert); }

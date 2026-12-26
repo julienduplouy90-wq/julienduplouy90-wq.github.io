@@ -70,7 +70,7 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
     try {
       for (let essai = 0; essai < 2; essai++) {
         const s = await appel({ quoi: "lire", jeton: st.jeton });
-        if (s.code === 401) return oublier("Vous avez été déconnecté. Reconnectez-vous dans les Réglages pour retrouver vos potagers.");
+        if (s.code === 401) return oublier("Vous avez été déconnecté. Touchez « Connexion » pour retrouver vos potagers.");
         if (!s.ok) throw new Error(s.code);
         const local = paquet(), sigL = signature(local), distant = s.donnees && Array.isArray(s.donnees.tous) ? s.donnees : null;
         const premiere = st.version === undefined || st.version === null;
@@ -85,7 +85,7 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
         if (aEnvoyer) {
           const w = await appel({ quoi: "ecrire", jeton: st.jeton, donnees: aEnvoyer, base: s.version });
           if (w.code === 409) continue; // un autre appareil vient d'écrire : on recommence avec sa version
-          if (w.code === 401) return oublier("Vous avez été déconnecté. Reconnectez-vous dans les Réglages.");
+          if (w.code === 401) return oublier("Vous avez été déconnecté. Touchez « Connexion » pour vous reconnecter.");
           if (w.code === 413) { etatTxt = "Trop de données pour la sauvegarde en ligne."; return dessiner(); }
           if (!w.ok) throw new Error(w.code);
           version = w.version; st.maj = w.maj;
@@ -102,13 +102,17 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
     finally { enCours = false; }
   }
   // On ne recharge pas l'app sous les doigts de quelqu'un qui remplit une fenêtre.
-  function attendreCalme(f) { if (document.querySelector("dialog[open]:not(#reglages)") || document.hidden) return setTimeout(() => attendreCalme(f), 2000); f(); }
+  function attendreCalme(f) { if (document.querySelector("dialog[open]:not(#reglages):not(#compteDlg):not(#accueil.ecran)") || document.hidden) return setTimeout(() => attendreCalme(f), 2000); f(); }
 
-  /* ---------- Réglages : le cadre « Mon compte » ---------- */
-  let etape = "adresse", adresseVue = "";
+  /* ---------- La fenêtre « Se connecter » / « Mon compte », ouverte par tout bouton data-compte ---------- */
+  // Le temps d'aller lire l'e-mail, le téléphone peut fermer l'appli : on retient qu'un code est attendu (il vaut 1 h).
+  const ATTEND = "planif-potager-code", attendu = lireJ(ATTEND, null), encore = attendu && attendu.email && Date.now() - attendu.t < 3600000;
+  let etape = encore ? "code" : "adresse", adresseVue = encore ? attendu.email : "";
   const quandTxt = (iso) => iso ? new Date(iso).toLocaleString("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "";
   function dessiner() {
     const Z = $("#compteZone"); if (!Z) return;
+    $("#btnCompte span").textContent = st ? "Compte" : "Connexion"; $("#btnCompte").classList.toggle("oui", !!st); $("#btnCompte").title = st ? `Mon compte : ${st.email}` : "Se connecter ou créer un compte";
+    $("#regCompte").textContent = st ? "Mon compte" : "Se connecter ou créer un compte"; $("#compteTitre").textContent = st ? "Mon compte" : "Se connecter";
     if (st) {
       Z.innerHTML = `<p>Connecté : <b>${esc(st.email)}</b></p><p class="note" role="status">${esc(etatTxt || (st.maj ? "Sauvegardé en ligne le " + quandTxt(st.maj) + "." : "Première sauvegarde en cours…"))}</p>
         <div class="actions"><button type="button" class="btn" data-c="synchro">Sauvegarder maintenant</button><button type="button" class="btn" data-c="exporter">Télécharger mes données</button><button type="button" class="btn" data-c="sortir">Me déconnecter</button></div>
@@ -121,12 +125,12 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
         <label>Code reçu par e-mail<input id="compteCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456"></label>
         <p class="alerte" id="compteErreur" role="alert" hidden></p>
         <div class="actions"><button type="button" class="btn plein" data-c="entrer">Me connecter</button><button type="button" class="lien" data-c="autre">Changer d'adresse ou renvoyer</button></div>`
-      : `<p class="note">Facultatif : retrouvez vos potagers sur votre téléphone et votre ordinateur. Pas de mot de passe : un code arrive par e-mail.</p>
+      : `<p>Écrivez votre e-mail : vous recevez un code, sans mot de passe à retenir. Vos potagers vous suivent sur le téléphone et l'ordinateur.</p>
         <label>Votre e-mail<input type="email" id="compteMail" autocomplete="email" inputmode="email" maxlength="200" placeholder="vous@exemple.fr" value="${esc(adresseVue)}"></label>
         <input type="text" id="compteSite" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="alerte" id="compteErreur" role="alert" hidden></p>
         <button type="button" class="btn plein" data-c="code">Recevoir un code</button>
-        <p class="note">Créer un compte ne vous inscrit à aucune liste d'e-mails.</p>`;
+        <p class="note">Pas encore de compte ? Il se crée tout seul, et c'est facultatif. Il ne vous inscrit à aucune liste d'e-mails.</p>`;
   }
   const erreur = (t) => { const e = $("#compteErreur"); if (e) { e.textContent = t; e.hidden = false; } };
   async function action(c, b) {
@@ -135,17 +139,18 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return erreur("Vérifiez votre adresse e-mail.");
       const dit = b.textContent; b.disabled = true; b.textContent = "Envoi en cours…"; // le serveur d'e-mails répond en 10 à 15 s
       let r; try { r = await appel({ quoi: "code", email, site: $("#compteSite").value }); } catch { r = { code: 0 }; } b.disabled = false; b.textContent = dit;
-      if (r.ok) { adresseVue = email; etape = "code"; dessiner(); return $("#compteCode")?.focus(); }
+      if (r.ok) { adresseVue = email; etape = "code"; ecrireJ(ATTEND, { email, t: Date.now() }); dessiner(); return $("#compteCode")?.focus(); }
       return erreur(r.code === 429 ? "Trop de demandes : réessayez dans une heure." : r.code === 422 ? "Vérifiez votre adresse e-mail." : r.code === 0 ? "Pas de réseau : réessayez une fois connecté." : "L'e-mail n'a pas pu partir. Réessayez plus tard.");
     }
-    if (c === "autre") { etape = "adresse"; return dessiner(); }
+    if (c === "autre") { etape = "adresse"; ecrireJ(ATTEND, null); return dessiner(); }
     if (c === "entrer") {
       const code = $("#compteCode").value.replace(/\D/g, "");
       if (code.length !== 6) return erreur("Le code a 6 chiffres.");
       b.disabled = true; let r; try { r = await appel({ quoi: "entrer", email: adresseVue, code }); } catch { r = { code: 0 }; } b.disabled = false;
       if (!r.ok) return erreur(r.erreur === "expire" ? "Ce code a expiré : demandez-en un nouveau." : r.erreur === "essais" ? "Trop d'essais : demandez un nouveau code." : r.code === 0 ? "Pas de réseau : réessayez une fois connecté." : "Code incorrect.");
-      st = { email: adresseVue.toLowerCase(), jeton: r.jeton, version: null, signature: "" }; garder(); etape = "adresse";
+      st = { email: adresseVue.toLowerCase(), jeton: r.jeton, version: null, signature: "" }; garder(); etape = "adresse"; ecrireJ(ATTEND, null);
       etatTxt = "Première sauvegarde en cours…"; dessiner(); info(r.nouveau ? "Compte créé ✔ Vos potagers partent en ligne." : "Connecté ✔");
+      dispatchEvent(new CustomEvent("mister-connecte", { detail: { nouveau: !!r.nouveau } }));
       return synchro();
     }
     if (c === "synchro") return synchro(true);
@@ -162,13 +167,15 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
       return oublier("Déconnecté. Vos potagers restent sur cet appareil.");
     }
     if (c === "supprimer") {
-      $("#reglages").close();
+      $("#compteDlg").close();
       if (!(await demander("Supprimer votre compte et toutes vos données en ligne ? Vos potagers restent sur cet appareil."))) return;
       let r; try { r = await appel({ quoi: "supprimer", jeton: st.jeton }); } catch { r = {}; }
       if (!r.ok) return info("La suppression n'a pas pu se faire : vérifiez votre connexion, puis réessayez.");
       return oublier("Compte et données en ligne supprimés. Vos potagers restent sur cet appareil.");
     }
   }
+  document.addEventListener("click", (e) => { if (!e.target.closest("[data-compte]") || $("#compteDlg").open) return; if ($("#reglages").open) $("#reglages").close(); dessiner(); ouvrirDlg("#compteDlg"); });
+  $("#compteFermer").onclick = () => $("#compteDlg").close(); $("#compteDlg form").addEventListener("submit", (e) => e.preventDefault());
   $("#compteZone").addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (b) action(b.dataset.c, b); });
   $("#compteZone").addEventListener("keydown", (e) => { if (e.key !== "Enter" || e.target.tagName !== "INPUT") return; e.preventDefault(); $(`#compteZone [data-c="${e.target.id === "compteCode" ? "entrer" : "code"}"]`)?.click(); });
 

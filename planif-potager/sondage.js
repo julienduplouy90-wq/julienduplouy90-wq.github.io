@@ -20,7 +20,7 @@ function creerSondage({ $, info, ouvrirDlg }) {
   const D = $("#sondDlg");
   function etape(n) {
     $("#sondQ").hidden = n !== 1; $("#sondMail").hidden = n !== 2; $("#sondFini").hidden = n !== 3; $("#sondFermer").hidden = n !== 3;
-    $("#sondErreur").hidden = true;
+    $("#sondErreur").hidden = true; $("#sondCompte").hidden = n === 3 || retrait || !!lire("planif-potager-compte");
     $("#sondAccordL").hidden = retrait; $("#sondTitre2").textContent = retrait ? "Ne plus recevoir d'e-mails" : "Votre e-mail pour entrer";
     $("#sondTxt2").hidden = retrait; $("#sondOk").textContent = retrait ? "Retirer mon adresse" : "Entrer dans l'appli"; $("#sondNon").hidden = !retrait;
   }
@@ -50,6 +50,8 @@ function creerSondage({ $, info, ouvrirDlg }) {
     }
     b.disabled = false;
   });
+  // Quelqu'un qui a déjà un compte est déjà passé par ici sur un autre appareil : il entre. Un compte tout neuf ne remplace pas la question.
+  addEventListener("mister-connecte", (e) => { $("#sondCompte").hidden = true; if (verrou && !e.detail.nouveau) { ecrire(DONNE, "1"); entrer(); } });
   // Réglages : se retirer des e-mails (nouvelles et liste d'attente).
   $("#btnRetraitMail").onclick = () => { $("#reglages").close(); retrait = true; etape(2); ouvrirDlg("#sondDlg"); };
   // Dès l'ouverture, par-dessus l'accueil. L'ancienne adresse mène à la nouvelle, qui demandera ; qui a déjà répondu passe à l'e-mail.

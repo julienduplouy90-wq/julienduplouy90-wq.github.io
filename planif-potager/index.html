@@ -13,8 +13,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/mister-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=110">
-  <script src="demo3d.js?v=110"></script>
+  <link rel="stylesheet" href="style.css?v=111">
+  <script src="demo3d.js?v=111"></script>
 </head>
 <body>
   <header class="top">
@@ -31,6 +31,7 @@
     <button class="rond" id="btnAnnuler" aria-label="Annuler" title="Annuler (Ctrl+Z)" disabled>
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
     </button>
+    <button type="button" id="btnCompte" data-compte><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.500-6s6.700 2 7.500 6"/></svg><span>Connexion</span></button>
     <button class="rond" id="btnReglages" aria-label="Réglages">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
     </button>
@@ -150,10 +151,7 @@
     <form method="dialog" class="dlg">
       <h2>Réglages</h2>
       <div class="demenage" id="demenage" hidden><p><b>Mister Potager déménage.</b> Emportez vos potagers vers la nouvelle adresse : ils ne suivent pas d'eux-mêmes.</p><button type="button" class="btn plein" id="btnEmporter">Emporter mes potagers</button></div>
-      <section class="compte" aria-labelledby="compteTitre">
-        <h3 id="compteTitre">Mon compte</h3>
-        <div id="compteZone"></div>
-      </section>
+      <button type="button" class="btn" id="regCompte" data-compte>Mon compte</button>
       <label>Mon climat
         <button type="button" class="btn" id="btnTrouver">Le trouver avec mon département</button>
         <select id="inClimat" aria-label="Choisir mon climat dans la liste"></select>
@@ -189,7 +187,7 @@
         <div class="actions colonne">
           <button type="button" class="btn plein" data-commence="dire"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Dicter mon potager</button>
           <button type="button" class="btn" data-commence="vide">Le créer pas à pas</button>
-          <button type="button" class="lien" data-debut="exemple">Voir un exemple</button>
+          <div class="deux-liens"><button type="button" class="lien" data-debut="exemple">Voir un exemple</button><button type="button" class="lien" data-compte>Me connecter</button></div>
         </div>
         <p class="total" data-total hidden></p>
       </div>
@@ -286,6 +284,14 @@
     </form>
   </dialog>
 
+  <dialog id="compteDlg" aria-labelledby="compteTitre">
+    <form class="dlg" novalidate>
+      <h2 id="compteTitre">Se connecter</h2>
+      <div id="compteZone"></div>
+      <div class="actions fin"><button type="button" class="btn" id="compteFermer">Fermer</button></div>
+    </form>
+  </dialog>
+
   <dialog id="sondDlg" aria-labelledby="sondTitre">
     <form class="dlg" novalidate>
       <div id="sondQ">
@@ -307,6 +313,7 @@
         <div class="sond-duo"><button type="button" class="btn" id="sondNon" hidden>Annuler</button><button class="btn plein" id="sondOk">Entrer dans l'appli</button></div>
         <p class="note">Votre adresse n'est ni vendue ni partagée. Vous pouvez la faire effacer à tout moment dans les Réglages, et continuer à utiliser l'appli. <a href="https://misterpotager.com/vos-donnees.html" target="_blank" rel="noopener">Vos données</a></p>
       </div>
+      <button type="button" class="lien" id="sondCompte" data-compte>J'ai déjà un compte : me connecter</button>
       <div id="sondFini" class="fini" role="status" hidden></div>
       <button type="button" class="btn" id="sondFermer" hidden>Fermer</button>
     </form>
@@ -550,30 +557,30 @@
   </dialog>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=110"></script>
-  <script src="varietes.js?v=110"></script>
-  <script src="credits.js?v=110"></script>
-  <script src="forme.js?v=110"></script>
-  <script src="ciel.js?v=110"></script>
-  <script src="jardin.js?v=110"></script>
-  <script src="parler.js?v=110"></script>
-  <script src="voix.js?v=110"></script>
-  <script src="sol.js?v=110"></script>
-  <script src="journal.js?v=110"></script>
-  <script src="depenses.js?v=110"></script>
-  <script src="protege.js?v=110"></script>
-  <script src="poules.js?v=110"></script>
-  <script src="eau.js?v=110"></script>
-  <script src="potagers.js?v=110"></script>
-  <script src="quantites.js?v=110"></script>
-  <script src="ranger.js?v=110"></script>
-  <script src="suite.js?v=110"></script>
-  <script src="dossier.js?v=110"></script>
-  <script src="meteo.js?v=110"></script>
-  <script src="complete.js?v=110"></script>
-  <script src="sondage.js?v=110"></script>
-  <script src="compte.js?v=110"></script>
-  <script src="vue3d.js?v=110"></script>
-  <script src="app.js?v=110"></script>
+  <script src="data.js?v=111"></script>
+  <script src="varietes.js?v=111"></script>
+  <script src="credits.js?v=111"></script>
+  <script src="forme.js?v=111"></script>
+  <script src="ciel.js?v=111"></script>
+  <script src="jardin.js?v=111"></script>
+  <script src="parler.js?v=111"></script>
+  <script src="voix.js?v=111"></script>
+  <script src="sol.js?v=111"></script>
+  <script src="journal.js?v=111"></script>
+  <script src="depenses.js?v=111"></script>
+  <script src="protege.js?v=111"></script>
+  <script src="poules.js?v=111"></script>
+  <script src="eau.js?v=111"></script>
+  <script src="potagers.js?v=111"></script>
+  <script src="quantites.js?v=111"></script>
+  <script src="ranger.js?v=111"></script>
+  <script src="suite.js?v=111"></script>
+  <script src="dossier.js?v=111"></script>
+  <script src="meteo.js?v=111"></script>
+  <script src="complete.js?v=111"></script>
+  <script src="sondage.js?v=111"></script>
+  <script src="compte.js?v=111"></script>
+  <script src="vue3d.js?v=111"></script>
+  <script src="app.js?v=111"></script>
 </body>
 </html>
