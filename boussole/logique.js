@@ -15,7 +15,7 @@ const Logique = (() => {
     id, question, cree: jour, statut: "encours", etape: "question", echeance: "",
     options: [RIEN(), ESSAI()], retour: "", accord: {}, pire: {},
     ami: { option: "", texte: "" },
-    decision: { option: "", pourquoi: "", pas: "", revoir: "" },
+    decision: { option: "", pourquoi: "", pas: "", revoir: "", le: "" },
     criteres: null, bilan: null,
   });
 
@@ -45,6 +45,12 @@ const Logique = (() => {
       moins: criteres.filter((c) => v[c.id] === -1),
       vide: criteres.filter((c) => v[c.id] === undefined),
     };
+  }
+
+  /* « t’éloigne de X et te ramène vers Y » : ce qu'on ne veut plus ne se dit pas comme ce qui compte. */
+  function perte(moins) {
+    const t = (g) => liste(moins.filter((c) => c.genre === g).map((c) => cite(c.texte)));
+    return [t("compte") && `t’éloigne de ${t("compte")}`, t("refus") && `te ramène vers ${t("refus")}`].filter(Boolean).join(" et ");
   }
 
   function analyser(choix, criteres, jour) {
@@ -77,11 +83,11 @@ const Logique = (() => {
 
     const ami = opts.find((o) => o.id === choix.ami.option);
     if (ami && phare && ami !== phare) contradictions.push(`Tu conseillerais ${nom(ami)} à un ami, mais ta boussole penche vers ${nom(phare)}. Qu’est-ce que tu t’imposes que tu n’imposerais pas à un ami ?`);
-    else if (ami && acc.get(ami.id).moins.length) contradictions.push(`Tu conseillerais ${nom(ami)} à un ami, alors qu’elle t’éloigne de ${liste(acc.get(ami.id).moins.map((c) => cite(c.texte)))}.`);
+    else if (ami && acc.get(ami.id).moins.length) contradictions.push(`Tu conseillerais ${nom(ami)} à un ami, alors que cette option ${perte(acc.get(ami.id).moins)}.`);
     if (choix.retour === "facile") for (const o of opts) if (remise(o) === "non") contradictions.push(`Tu dis pouvoir revenir en arrière facilement, mais pas te remettre du pire de ${nom(o)}. L’un des deux est à revoir.`);
     if (choix.retour === "impossible" && choix.echeance && choix.echeance <= jour) contradictions.push("Tu te donnes jusqu’à aujourd’hui pour un choix sans retour possible. Cette date est-elle vraiment imposée, ou peux-tu dormir dessus ?");
     const rien = opts.find((o) => o.type === "rien"), ar = rien && acc.get(rien.id);
-    if (ar && ar.moins.length && !ar.plus.length) contradictions.push(`Ne pas choisir est aussi un choix : ne rien changer t’éloigne de ${liste(ar.moins.map((c) => cite(c.texte)))} sans te rapprocher de rien.`);
+    if (ar && ar.moins.length && !ar.plus.length) contradictions.push(`Ne pas choisir est aussi un choix : ne rien changer ${perte(ar.moins)}, sans rien t’apporter.`);
 
     if (!criteres.length) manques.push("Ta boussole est vide : rien ne dit encore ce qui compte pour toi.");
     else if (!complet) manques.push(`Tu n’as pas comparé toutes tes options à ta boussole. Il reste : ${liste(opts.filter((o) => acc.get(o.id).vide.length).map(nom))}.`);
@@ -105,12 +111,12 @@ const Logique = (() => {
     const bons = revus.filter((c) => c.bilan.note === "oui"), rates = revus.filter((c) => c.bilan.note === "non");
     const frequent = (l, signe) => {
       const n = new Map();
-      for (const c of l) for (const k of c.criteres || []) if ((c.accord[c.decision.option] || {})[k.id] === signe) n.set(k.texte, (n.get(k.texte) || 0) + 1);
-      return [...n].filter(([, x]) => x >= 2).sort((a, b) => b[1] - a[1])[0];
+      for (const c of l) for (const k of c.criteres || []) if ((c.accord[c.decision.option] || {})[k.id] === signe) { const x = n.get(k.texte) || { texte: k.texte, refus: k.genre === "refus", fois: 0 }; x.fois++; n.set(k.texte, x); }
+      return [...n.values()].filter((x) => x.fois >= 2).sort((a, b) => b.fois - a.fois)[0];
     };
     const p = frequent(bons, 1), m = frequent(rates, -1);
-    if (p) phrases.push(`${p[1]} de tes bons choix te rapprochaient de ${cite(p[0])}.`);
-    if (m) phrases.push(`${m[1]} de tes mauvais choix t’éloignaient de ${cite(m[0])}.`);
+    if (p) phrases.push(`${p.fois} de tes bons choix te ${p.refus ? "protégeaient" : "rapprochaient"} de ${cite(p.texte)}.`);
+    if (m) phrases.push(`${m.fois} de tes mauvais choix ${m.refus ? "te ramenaient vers" : "t’éloignaient de"} ${cite(m.texte)}.`);
     const part = (l, debut) => { if (l.length >= 2) phrases.push(`${debut} : ${l.filter((c) => c.bilan.note === "oui").length} bons choix sur ${l.length}.`); };
     part(revus.filter((c) => c.ami.option && c.ami.option === c.decision.option), "Quand tu as suivi le conseil que tu donnerais à un ami");
     part(revus.filter((c) => c.ami.option && c.ami.option !== c.decision.option), "Quand tu as fait autrement que ce conseil");
@@ -146,7 +152,7 @@ const Logique = (() => {
       }
       const connu = (x) => opts.some((o) => o.id === x) ? x : "";
       if (objet(c.ami)) n.ami = { option: connu(c.ami.option), texte: txt(c.ami.texte) };
-      if (objet(c.decision)) n.decision = { option: connu(c.decision.option), pourquoi: txt(c.decision.pourquoi), pas: txt(c.decision.pas), revoir: date(c.decision.revoir) };
+      if (objet(c.decision)) n.decision = { option: connu(c.decision.option), pourquoi: txt(c.decision.pourquoi), pas: txt(c.decision.pas), revoir: date(c.decision.revoir), le: date(c.decision.le) };
       if (Array.isArray(c.criteres)) n.criteres = c.criteres.filter((k) => objet(k) && idOk(k.id)).map((k) => ({ id: k.id, texte: txt(k.texte), genre: k.genre === "refus" ? "refus" : "compte" }));
       if (objet(c.bilan) && parmi(c.bilan.note, ["oui", "mitige", "non"])) n.bilan = { note: c.bilan.note, appris: txt(c.bilan.appris), le: date(c.bilan.le) };
       if (n.statut !== "encours" && !n.decision.option) n.statut = "encours";

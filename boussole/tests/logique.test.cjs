@@ -1,4 +1,4 @@
-// node --test boussole/tests/
+// node --test boussole/tests/logique.test.cjs
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const L = require("../logique.js");
@@ -53,6 +53,13 @@ test("boussole qui ne départage pas", () => {
 test("contradiction : conseil à un ami contre boussole", () => {
   const c = choix({ ami: { option: "rien", texte: "Reste" }, accord: { x: { a: 1, b: 1, r: 0 }, rien: { a: 0, b: 0, r: 0 }, essai: { a: 0, b: 0, r: 0 } } });
   assert.match(tout(L.analyser(c, CRIT, J).contradictions), /ami/);
+});
+
+test("ce qu'on ne veut plus : on y est ramené ou on en est protégé, jamais « éloigné »", () => {
+  const c = choix({ ami: { option: "rien", texte: "" }, accord: { rien: { a: -1, r: -1 } } });
+  const t = tout(L.analyser(c, CRIT, J).contradictions);
+  assert.match(t, /t’éloigne de « Du temps dehors » et te ramène vers « Les nuits blanches »/);
+  assert.doesNotMatch(t, /éloigne de[^.]*et « Les nuits/);
 });
 
 test("contradiction : retour facile mais pire insurmontable", () => {

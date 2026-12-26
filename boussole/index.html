@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boussole</title>
+  <meta name="claude:search" content="Application en français pour prendre une décision : on écrit ce qui compte pour soi, on compare ses options une question par écran, puis on note sa décision et on revient plus tard dire si c’était un bon choix. Aucune note chiffrée. Aide à la décision et journal de décisions, dessinés comme une carte marine avec une rose des vents magenta.">
+  <meta name="description" content="Y voir clair dans un choix, puis apprendre de ses décisions.">
+  <meta name="robots" content="noindex">
+  <meta name="apple-mobile-web-app-title" content="Boussole">
+  <meta name="theme-color" content="#d3ebf4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12303a" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icones/boussole-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icones/boussole-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <header class="top">
+    <a class="marque" href="#accueil">Boussole</a>
+    <nav aria-label="Menu">
+      <a href="#accueil">Mes choix</a>
+      <a href="#boussole">Ce qui compte</a>
+      <a href="#bilan">Mon bilan</a>
+      <a href="#reglages">Réglages</a>
+    </nav>
+  </header>
+  <p id="alerte" class="alerte" role="alert" hidden></p>
+  <main id="ecran"></main>
+  <p id="info" class="info" role="status"></p>
+  <dialog id="dialogue" aria-labelledby="dlgTitre">
+    <h2 id="dlgTitre"></h2>
+    <p id="dlgTexte"></p>
+    <div class="actions"><button type="button" class="second" id="dlgNon">Annuler</button><button type="button" id="dlgOui"></button></div>
+  </dialog>
+  <noscript>Boussole a besoin de JavaScript pour fonctionner.</noscript>
+  <script src="logique.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>

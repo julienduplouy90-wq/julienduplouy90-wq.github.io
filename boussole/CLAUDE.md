@@ -1,0 +1,22 @@
+# Règles du projet Boussole
+
+Lire `docs/PRD.md` avant toute modification : c'est la référence du périmètre. Avancement dans `docs/AVANCEMENT.md`, idées repoussées dans `docs/BACKLOG.md`.
+
+## Périmètre
+- Rien hors PRD : toute idée nouvelle, d'où qu'elle vienne, va dans le backlog.
+- L'app ne donne jamais de note ni « le bon choix ». Elle met côte à côte ce que la personne a écrit.
+- Aucune réponse ne quitte l'appareil : pas de réseau, de mesure d'audience ni d'IA. Ne jamais commiter une sauvegarde.
+
+## Technique
+- HTML, CSS et JavaScript sans build ni dépendance. Règles de réflexion dans `logique.js` (sans accès à la page), écrans et stockage dans `app.js`.
+- Après chaque changement de fichier servi, augmenter `V` dans `sw.js` **et** les `?v=` de `index.html`.
+- Les données enregistrées (`boussole-v1`) doivent rester lisibles : tout nouveau champ passe par `nouveauChoix()` et `lire()`.
+- Tout texte saisi passe par `esc()` avant d'entrer dans la page.
+- Ce qui compte et ce qu'on ne veut plus ne se disent pas pareil : « rapproche / éloigne » d'un côté, « protège / ramène » de l'autre.
+- Pas d'`alert` ni de `confirm` : utiliser `demander()` et `dire()`.
+
+## Vérifier
+```bash
+node --test boussole/tests/logique.test.cjs
+node boussole/tests/parcours.cjs [dossier-de-captures]   # environ 15 s
+```
