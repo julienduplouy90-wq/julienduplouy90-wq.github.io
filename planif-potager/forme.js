@@ -100,10 +100,10 @@ function creerCoins(j) {
   }
   function finir() {
     const e = E, s = S(); if (e.o) { const P = e.P, touche = e.touche; fermer(); if (touche) { app.memo(); poserForme(e.o, P); } app.fini(e.o); return; }
-    E = null; const c = cadreForme(e.P), v = s.terrain, l = Math.round(c.l), w = Math.round(c.w); if (!e.photo) app.memo();
+    E = null; if (e.photo && !e.neuf && s.calque && s.planches.length) s.calque.glisse = true; /* un jardin déjà dessiné : on montre tout de suite l'avant / après */ const c = cadreForme(e.P), v = s.terrain, l = Math.round(c.l), w = Math.round(c.w); if (!e.photo) app.memo();
     const P = nettoyerForme(e.P.map(([x, y]) => [x - c.x, y - c.y]), l, w), dx = e.photo && !e.neuf ? l / 2 - v.l / 2 : -c.x, dy = e.photo && !e.neuf ? w / 2 - v.w / 2 : -c.y; // photo : l'ancien plan vient au milieu du nouveau contour
     s.terrain = { l, w, ...(P ? { pts: P } : {}) }; if (s.calque) { s.calque.x = Math.round(s.calque.x - c.x); s.calque.y = Math.round(s.calque.y - c.y); }
-    app.deplacerTout(dx, dy); const B = e.avec ? dedans(e.bats, e.P) : []; for (const b of B) batir(b.type, b.P.map(([x, y]) => [x - c.x, y - c.y])); app.finMemo(); app.rendre(); panneau(); recadrer(); app.info(B.length ? "Terrain et bâtiments placés ✔ Ajoutez maintenant vos planches." : e.photo ? "Terrain tracé ✔ Placez maintenant la maison, les terrasses… par-dessus la photo." : "Terrain modifié ✔");
+    app.deplacerTout(dx, dy); const B = e.avec ? dedans(e.bats, e.P) : []; for (const b of B) batir(b.type, b.P.map(([x, y]) => [x - c.x, y - c.y])); app.finMemo(); app.rendre(); panneau(); recadrer(); app.info(B.length ? "Terrain et bâtiments placés ✔ Ajoutez maintenant vos planches." : e.photo && s.calque?.glisse ? "Photo placée ✔ Glissez la barre blanche pour comparer avant et après." : e.photo ? "Terrain tracé ✔ Placez maintenant la maison, les terrasses… par-dessus la photo." : "Terrain modifié ✔");
   }
   // Où sont les poignées à l'écran : coins, « + » au milieu des côtés, étiquettes de longueur.
   function poignees() {

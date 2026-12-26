@@ -423,7 +423,7 @@
       <button type="button" class="btn plein" id="terCiel">Trouver mon terrain vu du ciel</button>
       <p class="note">Avec votre adresse : forme, surface et bâtiments se placent tout seuls.</p>
       <button type="button" class="lien" id="terPhoto">Utiliser ma propre photo</button><input type="file" id="terFichier" accept="image/*" hidden>
-      <p class="note">Une capture d'écran de Google Earth ou de Géoportail, avec sa barre d'échelle. Elle reste sur cet appareil.</p>
+      <p class="note">Une capture d'écran de Google Earth ou de Géoportail, avec sa barre d'échelle. Sans compte, elle reste sur cet appareil.</p>
       <button type="button" class="lien" id="terSansPhoto" hidden>Retirer la photo du plan</button>
       <div class="ter-formes" id="terFormes" role="group" aria-label="Forme du terrain"></div>
       <p class="note" id="terAide" hidden>Vous ajusterez les coins sur le plan juste après.</p>
@@ -540,7 +540,7 @@
   </dialog>
   <dialog class="vue3d" id="vue3dDlg" aria-label="Le potager en 3D">
     <canvas id="vue3dToile"></canvas>
-    <div class="v3-haut"><button type="button" class="outil" id="v3Fermer" aria-label="Fermer">✕<span> Fermer</span></button><button type="button" class="outil" id="v3Figer">Figer</button><button type="button" class="outil" id="v3Tout">Tout voir</button><button type="button" class="outil" id="v3Photo">Photo</button></div>
+    <div class="v3-haut"><button type="button" class="outil" id="v3Fermer" aria-label="Fermer">✕<span> Fermer</span></button><button type="button" class="outil" id="v3Figer">Figer</button><button type="button" class="outil" id="v3Tout">Tout voir</button></div>
     <button type="button" class="outil v3-meteo" id="v3Meteo" hidden></button>
     <div class="v3-boutons" role="group" aria-label="Se déplacer dans la vue 3D"><button type="button" class="outil" id="v3Plus" aria-label="Zoomer">＋</button><button type="button" class="outil" id="v3Moins" aria-label="Dézoomer">－</button><button type="button" class="outil" id="v3Gauche" aria-label="Tourner vers la gauche">⟲</button><button type="button" class="outil" id="v3Droite" aria-label="Tourner vers la droite">⟳</button></div>
     <div class="v3-hauteur"><span aria-hidden="true">Dessus</span><input type="range" id="v3Haut" min="0" max="100" value="58" aria-label="Hauteur de la vue : de dessus jusqu'au ras du sol"><span>Sol</span></div>
