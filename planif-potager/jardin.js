@@ -1294,7 +1294,7 @@ function creerJardin(app) {
   // L'iPhone oublie parfois de dire qu'un doigt s'est relevé : on se fie au nombre de doigts vraiment posés,
   // sinon un doigt « fantôme » ferait zoomer avec un seul doigt.
   function compter(e) {
-    if (e.type === "touchstart" && S().terrain) e.preventDefault(); // pas de zoom de la page ni de loupe
+    if (e.type === "touchstart" && S().terrain && !document.body.classList.contains("loupe")) e.preventDefault(); // pas de zoom de la page ni de loupe
     const n = e.touches.length;
     if (doigts.size <= n) return;
     while (doigts.size > n) doigts.delete(doigts.keys().next().value); // les plus anciens sont les fantômes
@@ -1730,6 +1730,17 @@ function creerJardin(app) {
     if (!saisie()) boite.style.height = Math.max(E < 500 ? 170 : 330, E - boite.getBoundingClientRect().top - scrollY - (innerWidth > 820 && E > 500 ? 24 : 0)) + "px";
     serrer();
   }
+  /* Deux doigts posés à cheval sur le menu ou les onglets grossissaient toute la page : le plan sortait de l'écran, et comme il garde les gestes
+     pour lui, on ne pouvait plus revenir. Sur le plan, seul le plan grossit (voir aussi « loupe » dans style.css).
+     Si la page est grossie malgré tout (depuis un autre onglet, une fenêtre) : on la remet à sa taille, et en attendant deux doigts la réduisent. */
+  const page = window.visualViewport, surPlanOuvert = () => document.body.dataset.vue === "plan" && document.body.dataset.plan === "jardin", grossie = () => !!page && page.scale > 1.02;
+  let tPage = 0;
+  function remettrePage() {
+    document.body.classList.toggle("loupe", grossie()); clearTimeout(tPage); if (!grossie()) return;
+    tPage = setTimeout(() => { if (!grossie() || !surPlanOuvert() || document.querySelector("dialog[open]") || saisie()) return; const m = document.querySelector("meta[name=viewport]"), c = m.content; m.content = c.replace("initial-scale=1", "initial-scale=1.001, minimum-scale=1.001, maximum-scale=1.001"); /* une autre valeur, sinon le navigateur ne refait rien */ setTimeout(() => { m.content = c; }, 300); }, 350);
+  }
+  page?.addEventListener("resize", remettrePage); document.addEventListener("close", remettrePage, true); window.addEventListener("pageshow", remettrePage);
+  for (const x of ["gesturestart", "gesturechange"]) document.addEventListener(x, (e) => { if (surPlanOuvert() && !grossie() && !e.target.closest?.("dialog")) e.preventDefault(); }, { passive: false }); // Safari
   let tAjuste = 0;
   const ajusterBientot = () => { clearTimeout(tAjuste); tAjuste = setTimeout(() => { if (!S().terrain || !boite.offsetParent || saisie()) return; ajuster(); if (mesurer()) dessinerBientot(); }, 350); };
   panneau.addEventListener("focusout", ajusterBientot); window.visualViewport?.addEventListener("resize", ajusterBientot);
@@ -1739,7 +1750,7 @@ function creerJardin(app) {
     if (!t) { choisi = attente = saison = null; vue = null; document.body.classList.remove("epure"); return; }
     if (!pince) { const a = ((S().sens || 0) * Math.PI) / 180; if (Math.abs(a - ang) > 0.01) { ang = a; vue = null; } angI = ang; boussole(); }
     preparer();
-    if (document.body.dataset.vue !== "plan" || document.body.dataset.plan !== "jardin") return;
+    if (!surPlanOuvert()) return; remettrePage();
     rendrePanneau();
    
     ajuster();
