@@ -171,3 +171,4 @@ Règles dans `meteo.js`. Seuils tirés de résumés de recherche, pages non lues
 ## Film d'attente de la vue 3D (v102)
 
 - `img/pousse.mp4` : image de synthèse faite pour l'app avec Blender (Cycles), pas une photo. Terre « farm_soil » et lumière « sunny_rose_garden » de [Poly Haven](https://polyhaven.com/license), CC0 (libres de droits, sans mention obligatoire). Recette : `docs/pousse.py`.
+- `img/pousse-merle.mp3` et `img/pousse-feuilles.mp3` : vrais enregistrements de [Freesound](https://freesound.org), tous CC0 (libres de droits, sans mention obligatoire), coupés à 2,9 s et adoucis. Le premier : merle [725332](https://freesound.org/s/725332/) (Sacha.Julien), terre remuée [696531](https://freesound.org/s/696531/) (dhallcomposer), feuillage [523776](https://freesound.org/s/523776/) (Sonoticai). Le second : « Plant Growing » [648958](https://freesound.org/s/648958/) (IENBA).

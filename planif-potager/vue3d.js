@@ -25,7 +25,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
 
   // L'attente : une vraie pousse de tomate qui lève (img/pousse.mp4). Lue d'un bloc : Safari refuse une vidéo gardée hors ligne servie autrement.
   const vPousse = $("#v3Pousse"), calme = matchMedia("(prefers-reduced-motion: reduce)"); let film = null, vue1 = false;
-  /* Son petit bruit (img/pousse.mp3), à la première ouverture seulement. Le son se prépare dans le geste même, sinon l'iPhone le refuse ;
+  /* Son petit bruit, à la première ouverture seulement : un merle une fois, la plante qui pousse la fois suivante (vrais enregistrements, docs/SOURCES.md). Le son se prépare dans le geste même, sinon l'iPhone le refuse ;
      il suit le bouton silencieux et ne coupe pas la musique en cours. Réglages, « Son de la vue 3D : oui / non », gardé sur l'appareil. */
   const SON = "planif-potager-son"; let son = null, volume = null, avecSon = true; try { avecSon = localStorage.getItem(SON) !== "0"; } catch { /* rien */ }
   const direSon = () => { $("#v3Son").textContent = `Son de la vue 3D : ${avecSon ? "oui" : "non"}`; $("#v3Son").setAttribute("aria-pressed", avecSon); };
@@ -34,8 +34,9 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
     const C = window.AudioContext || window.webkitAudioContext; if (!C || !avecSon || vue1 || calme.matches || (window.DEMO3D && DEMO3D.cadre)) return null;
     try {
       if (navigator.audioSession) navigator.audioSession.type = "ambient";
-      son = new C(); son.resume().catch(() => {}); volume = son.createGain(); volume.gain.value = 0.6; volume.connect(son.destination);
-      return fetch(`img/pousse.mp3?v=${V3D}`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject())).then((b) => new Promise((f, g) => son.decodeAudioData(b, f, g))).catch(() => null);
+      son = new C(); son.resume().catch(() => {}); volume = son.createGain(); volume.gain.value = 0.8; volume.connect(son.destination);
+      let tour = 0; try { tour = localStorage.getItem(SON + "-tour") === "1" ? 1 : 0; localStorage.setItem(SON + "-tour", 1 - tour); } catch { /* rien */ }
+      return fetch(`img/${["pousse-merle", "pousse-feuilles"][tour]}.mp3?v=${V3D}`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject())).then((b) => new Promise((f, g) => son.decodeAudioData(b, f, g))).catch(() => null);
     } catch { return (son = volume = null); }
   }
   function taire() { if (!son) return; const s = son; volume.gain.setTargetAtTime(0, s.currentTime, 0.08); son = volume = null; setTimeout(() => s.close().catch(() => {}), 500); }

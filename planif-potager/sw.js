@@ -1,10 +1,10 @@
 /* Hors-ligne : tout est gardé dès la première visite (photos comprises).
    Page : réseau d'abord, mais 3 s au plus (réseau faible au jardin). Le reste : cache d'abord.
    V doit être égal au ?v= de index.html. */
-const V = "102";
+const V = "103";
 const CACHE = "planif-potager-v" + V;
 importScripts("data.js?v=" + V);
-const FICHIERS = ["./", "style.css?v=" + V, "data.js?v=" + V, "varietes.js?v=" + V, "credits.js?v=" + V, "forme.js?v=" + V, "ciel.js?v=" + V, "jardin.js?v=" + V, "app.js?v=" + V, "parler.js?v=" + V, "voix.js?v=" + V, "sol.js?v=" + V, "journal.js?v=" + V, "depenses.js?v=" + V, "protege.js?v=" + V, "poules.js?v=" + V, "eau.js?v=" + V, "potagers.js?v=" + V, "quantites.js?v=" + V, "ranger.js?v=" + V, "suite.js?v=" + V, "dossier.js?v=" + V, "complete.js?v=" + V, "sondage.js?v=" + V, "compte.js?v=" + V, "vue3d.js?v=" + V, "demo3d.js?v=" + V, "vendor/three.module.min.js?v=" + V, "meteo.js?v=" + V, "img/pousse.webp", "img/pousse.mp4?v=" + V, "img/pousse.mp3?v=" + V, "icones/mister-64.png", "icones/mister-192.png", "icones/mister.webp", "icones/mister-tomate.webp", "icones/mister-lunettes.webp", "manifest.webmanifest", "polices/outfit.woff2", "polices/mister.woff2"];
+const FICHIERS = ["./", "style.css?v=" + V, "data.js?v=" + V, "varietes.js?v=" + V, "credits.js?v=" + V, "forme.js?v=" + V, "ciel.js?v=" + V, "jardin.js?v=" + V, "app.js?v=" + V, "parler.js?v=" + V, "voix.js?v=" + V, "sol.js?v=" + V, "journal.js?v=" + V, "depenses.js?v=" + V, "protege.js?v=" + V, "poules.js?v=" + V, "eau.js?v=" + V, "potagers.js?v=" + V, "quantites.js?v=" + V, "ranger.js?v=" + V, "suite.js?v=" + V, "dossier.js?v=" + V, "complete.js?v=" + V, "sondage.js?v=" + V, "compte.js?v=" + V, "vue3d.js?v=" + V, "demo3d.js?v=" + V, "vendor/three.module.min.js?v=" + V, "meteo.js?v=" + V, "img/pousse.webp", "img/pousse.mp4?v=" + V, "img/pousse-merle.mp3?v=" + V, "img/pousse-feuilles.mp3?v=" + V, "icones/mister-64.png", "icones/mister-192.png", "icones/mister.webp", "icones/mister-tomate.webp", "icones/mister-lunettes.webp", "manifest.webmanifest", "polices/outfit.woff2", "polices/mister.woff2"];
 const PHOTOS = CULTURES.map((c) => `img/${c.id}.webp`);
 const neuf = (u) => new Request(u, { cache: "reload" });
 
