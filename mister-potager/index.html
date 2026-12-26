@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mister Potager</title>
-  <meta name="claude:search" content="Site de présentation en français de Mister Potager, une application pour planifier son potager. On y fait défiler l'année sur un jardin en 3D, du semis à la récolte, puis on découvre le plan à l'échelle, le calendrier, les récoltes, les dépenses et les questions courantes. Page de présentation d'application, vert, rouge tomate et crème.">
+  <meta name="claude:search" content="Site de présentation en français de Mister Potager, une application pour planifier son potager. On y fait défiler l'année sur un jardin en 3D, du semis à la récolte, puis on part d'une photo aérienne pour dessiner son terrain, on découvre la 3D, le calendrier, les récoltes, les dépenses et les questions courantes. Page de présentation d'application, vert, rouge tomate et crème.">
   <meta name="description" content="Dessinez votre potager à ses vraies mesures et voyez-le pousser mois par mois : quand semer, quoi récolter, combien. Sans compte ni installation.">
   <!-- À retirer le jour de la vraie mise en ligne, avec le nom de domaine définitif -->
   <meta name="robots" content="noindex, nofollow">
@@ -18,13 +18,13 @@
   <link rel="icon" href="img/mister-64.png" type="image/png">
   <link rel="apple-touch-icon" href="img/mister-180.png">
   <link rel="preload" href="polices/mister.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <section class="jardin" id="haut">
     <header class="tete">
       <a href="#haut"><img src="img/mister-tete.webp" alt="" width="42" height="42">Mister Potager</a>
-      <nav aria-label="Sur cette page"><a href="#plan">Le plan</a><a href="#en3d">En 3D</a><a href="#ecrans">Les écrans</a><a href="#questions">Questions</a></nav>
+      <nav aria-label="Sur cette page"><a href="#ciel">Vu du ciel</a><a href="#en3d">En 3D</a><a href="#ecrans">Les écrans</a><a href="#questions">Questions</a></nav>
       <a class="bouton petit" href="app/" aria-label="Ouvrir l'application">Ouvrir<span>&nbsp;l'application</span></a>
     </header>
     <div class="scene">
@@ -46,11 +46,26 @@
   </section>
 
   <main>
-    <section class="plan bande" id="plan">
-      <div>
-        <h2>Votre jardin, à ses vraies mesures</h2>
-        <p>Placez la maison, les allées, les arbres, la serre, les planches et les bacs. Puis posez vos légumes : chacun prend la place qu'il prendra en terre.</p>
-        <p>Il y a 36 légumes et aromates. Quand deux voisins se gênent, l'application vous prévient avant que ce soit planté.</p>
+    <section class="ciel" id="ciel">
+      <div class="ciel-vue" id="cielVue">
+        <div class="ciel-monde">
+          <picture><source media="(max-width: 860px)" srcset="img/ciel-photo-p.webp" width="1040" height="960"><img class="ciel-photo" src="img/ciel-photo.webp" width="2080" height="1520" loading="lazy" alt="Photo aérienne d'un quartier de maisons avec jardins"></picture>
+          <div class="ciel-terrain">
+            <picture><source media="(max-width: 860px)" srcset="img/ciel-potager-p.webp" width="1000" height="517"><img class="ciel-potager" src="img/ciel-potager.webp" width="1900" height="983" loading="lazy" alt="Le même terrain dans l'application : la maison, la terrasse, huit planches de légumes, des arbres fruitiers et des haies, à l'échelle"></picture>
+            <svg viewBox="0 0 3845 1989" aria-hidden="true"><polygon points="49,1669 14,1561 4,1447 0,2 3500,0 3845,1904 2842,1989 487,1988 376,1966 180,1853 104,1769" pathLength="100"/></svg>
+            <span class="ciel-aire" aria-hidden="true">720 m²</span>
+            <button type="button" class="ciel-poignee" id="cielPoignee" role="slider" aria-label="Passer de la photo au potager" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <small>Photo aérienne : IGN. Contour : cadastre.</small>
+      </div>
+      <div class="ciel-mots">
+        <h2>Partez de votre jardin vu du ciel</h2>
+        <ol id="cielPas">
+          <li><b>Écrivez votre adresse</b>La photo aérienne de votre quartier s'affiche.</li>
+          <li><b>Touchez votre terrain</b>Le plan prend sa forme et ses vraies mesures. La maison se place toute seule.</li>
+          <li><b>Dessinez votre potager</b>36 cultures, de la tomate à la fraise, chacune à la place qu'elle prendra en terre. L'application vous prévient quand deux voisins se gênent.</li>
+        </ol>
       </div>
     </section>
 
@@ -103,7 +118,8 @@
         <details><summary>Et sans réseau, au fond du jardin ?</summary><p>Oui. Après une première visite avec internet, l'application s'ouvre aussi hors connexion. Seules la météo et les vues du ciel ont besoin du réseau.</p></details>
         <details><summary>Les dates sont-elles bonnes chez moi ?</summary><p>Vous indiquez votre département et votre altitude. L'application choisit parmi neuf climats de France et recale les dates. Ce sont des repères : un printemps tardif reste un printemps tardif.</p></details>
         <details><summary>Les kilos annoncés sont-ils garantis ?</summary><p>Non. Ce sont des moyennes de potager amateur. Elles servent à comparer deux plans et à prévoir la place, pas à promettre une récolte.</p></details>
-        <details><summary>Où est enregistré mon potager ?</summary><p>Sur l'appareil que vous utilisez. Vous pouvez en faire une sauvegarde dans un fichier, pour le garder ou le passer sur un autre appareil.</p></details>
+        <details><summary>Où est enregistré mon potager ?</summary><p>Sur l'appareil que vous utilisez. Pour le retrouver sur votre téléphone et votre ordinateur, vous pouvez créer un compte avec votre e-mail, dans les Réglages. Ce n'est pas obligatoire.</p></details>
+        <details><summary>Et si je n'ai pas d'adresse précise, ou que je ne veux pas la donner ?</summary><p>Vous pouvez tracer votre terrain vous-même, en écrivant ses mesures. Si vous donnez une adresse, elle est envoyée à l'IGN, un service public, seulement pour trouver la photo.</p></details>
         <details><summary>Combien ça coûte ?</summary><p>L'application est gratuite pour le moment, et s'ouvre sans compte.</p></details>
       </div>
     </section>
@@ -116,5 +132,6 @@
   <footer><span>Mister Potager</span><a href="mailto:contact@misterpotager.com">contact@misterpotager.com</a><span>Photos de légumes : crédits dans les réglages de l'application</span></footer>
   <script src="annee.js?v=2"></script>
   <script src="visite.js?v=4"></script>
+  <script src="ciel.js?v=1"></script>
 </body>
 </html>

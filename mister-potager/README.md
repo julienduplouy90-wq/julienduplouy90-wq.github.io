@@ -1,11 +1,12 @@
 # Site de présentation de Mister Potager
 
-Une page sans build : `index.html`, `style.css`, `annee.js`, `visite.js`. L'application elle-même est dans `planif-potager/`.
+Une page sans build : `index.html`, `style.css`, `annee.js`, `visite.js`, `ciel.js`. L'application elle-même est dans `planif-potager/`.
 
 - **Adresse de l'application** : `app/`, à côté de cette page (trois liens et `data-appli` dans `index.html`).
 - **En ligne** : https://misterpotager.com/ depuis le 2026-12-26, l'application sous `/app/`, par `planif-potager/deploy-hostinger.mjs` (les deux partent ensemble).
-- **Images** : `img/jardin-01` à `jardin-12` (vue 3D « Mois par mois » du potager d'exemple, `-p` pour les téléphones), `img/plan*` (plan vu du dessus), `semaine`, `recoltes`, `depenses` (vrais écrans). Les textes et kilos de `annee.js` viennent du même potager : si on refait les images, relever aussi les textes.
+- **Images** : `img/jardin-01` à `jardin-12` (vue 3D « Mois par mois » du potager d'exemple, `-p` pour les téléphones), `semaine`, `recoltes`, `depenses` (vrais écrans). Les textes et kilos de `annee.js` viennent du même potager : si on refait les images, relever aussi les textes.
 - **3D dans la page** (`visite.js`) : un film court tourne en boucle ; au toucher (ou dès que la souris passe dessus), la vraie application prend sa place dans le même cadre (`app/?demo3d&cadre` ou `?demo3d=poules&cadre`, adresse dans `data-appli` de la balise `html`). Glisser de côté tourne le jardin, glisser en hauteur ou la molette fait défiler la page. Hors de l'écran, la 3D se ferme et le film reprend. Le mode démo (`planif-potager/demo3d.js`) montre un jardin d'exemple avec une mémoire à part : le potager du visiteur n'est jamais lu ni modifié, rien n'est envoyé. Pour l'essayer en local, servir une copie de ce dossier avec `planif-potager/` copié dans `app/`.
+- **Vu du ciel** (`ciel.js`) : une vraie photo aérienne (`img/ciel-photo*`, IGN, Licence ouverte 2.0, mention « Photo aérienne : IGN » obligatoire) et le potager dessiné dans l'application sur ce même terrain (`img/ciel-potager*`, capture du plan sans la photo, découpée à la forme du terrain). Tout est placé en mètres dans `style.css` (`--m`) : la photo couvre 260 × 190 m (130 × 120 m pour les téléphones), le terrain 38,45 × 19,89 m, les deux centrés au même point. Ne pas écrire ici où se trouve ce terrain.
 - **Films** : `img/visite.mp4` et `img/poules.mp4`, filmés image par image dans cette même vue 3D (avec leur première image en `.webp`). À refaire si le jardin de `demo3d.js` change.
 - **Police des titres** : Bricolage Grotesque complète (celle de l'application ne contient que les lettres du logo).
 - **Ne rien promettre** qui ne soit pas visible dans l'application, et n'afficher aucun prix sans accord.

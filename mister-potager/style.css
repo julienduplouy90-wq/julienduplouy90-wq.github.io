@@ -38,9 +38,26 @@ a { color: inherit; }
 .lettres { display: flex; justify-content: space-between; font-size: 14px; padding: 0 1px; opacity: .85; } .lettres span { width: 32px; text-align: center; }
 .gestes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 8px 0 0; min-height: 50px; } .gestes div { font-size: 16px; line-height: 1.4; } .gestes dt { font-weight: 650; } .gestes dd { margin: 0; opacity: .9; }
 
-/* Vu du dessus : le plan de l'application, en grand */
-.plan { position: relative; background: #6f9a4b url("img/plan.webp") 100% 50% / cover; min-height: min(86svh, 780px); display: flex; align-items: center; }
-.plan > div { background: var(--papier); border-radius: 22px; padding: clamp(24px, 3vw, 40px); width: min(470px, 100%); } .plan p { margin-top: 16px; }
+/* Vu du ciel : tout est placé en mètres (--m = un mètre à l'écran), la photo et le potager de l'application se superposent exactement */
+.ciel { --m: min(58vw / 38.45, 58svh / 19.89, 27px); --p: 42%; position: relative; background: #39443c; color: var(--creme); overflow: hidden; }
+.ciel-vue { touch-action: pan-y; position: relative; height: min(90svh, 820px); overflow: hidden; }
+.ciel-monde { position: absolute; left: 67.5%; top: 50%; width: 0; height: 0; transform: scale(var(--z, 1)); }
+.ciel-photo { position: absolute; max-width: none; width: calc(260 * var(--m)); height: calc(190 * var(--m)); left: calc(-130 * var(--m)); top: calc(-95 * var(--m)); }
+.ciel-terrain { position: absolute; width: calc(38.45 * var(--m)); height: calc(19.89 * var(--m)); left: calc(-19.225 * var(--m)); top: calc(-9.945 * var(--m)); }
+.ciel-potager { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: inset(0 0 0 var(--p)); }
+.ciel-terrain > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .ciel-terrain polygon { fill: none; stroke: #ffd84d; stroke-width: 4px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.ciel-aire { position: absolute; left: 0; bottom: calc(100% + 12px); padding: 5px 14px; border-radius: 10px; background: #ffd84d; color: var(--encre); font: 700 20px/1.3 "Mister", "Outfit", sans-serif; }
+.ciel-poignee { position: absolute; left: var(--p); top: -14px; bottom: -14px; width: 56px; margin-left: -28px; padding: 0; border: 0; background: none; color: var(--vert); cursor: ew-resize; display: grid; place-items: center; touch-action: pan-y; }
+.ciel-poignee::before { content: ""; position: absolute; left: 26px; width: 4px; top: 0; bottom: 0; background: var(--creme); border-radius: 4px; box-shadow: 0 0 10px rgba(0, 0, 0, .35); } .ciel-poignee svg { position: relative; box-sizing: content-box; padding: 13px; border-radius: 50%; background: var(--creme); box-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+.ciel-vue small { position: absolute; right: 14px; bottom: 10px; font-size: 13px; padding: 3px 9px; border-radius: 7px; background: rgba(14, 41, 30, .78); }
+.ciel-mots { position: absolute; left: max(var(--bord), calc((100vw - 1240px) / 2)); top: 50%; transform: translateY(-50%); width: min(400px, 31vw); background: var(--papier); color: var(--encre); border-radius: 22px; padding: clamp(22px, 2.4vw, 36px); }
+.ciel-mots h2 { font-size: clamp(28px, 3vw, 42px); } .ciel ol { list-style: none; counter-reset: pas; margin: 22px 0 0; padding: 0; display: grid; gap: 16px; }
+.ciel li { counter-increment: pas; position: relative; padding-left: 48px; font-size: 16px; line-height: 1.45; } .ciel li b { display: block; font-size: 18px; font-weight: 650; }
+.ciel li::before { content: counter(pas); position: absolute; left: 0; top: 1px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 700 17px "Mister", "Outfit", sans-serif; background: var(--vert); color: var(--creme); transition: background-color .3s, color .3s; }
+/* Pendant l'animation (ciel.js) : on arrive du ciel, le contour se trace, puis le potager se révèle */
+.ciel.joue .ciel-poignee, .ciel.joue:not(.trace) .ciel-aire { opacity: 0; } .ciel-poignee, .ciel-aire { transition: opacity .4s; }
+.ciel.joue polygon { stroke-dasharray: 100; stroke-dashoffset: 100; } .ciel.joue.trace polygon { stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s ease-in-out; }
+.ciel.joue li::before { background: #e4dac3; color: var(--encre); } .ciel.joue li.la::before { background: var(--rouge); color: #fff; }
 
 /* La 3D : deux films de la vraie vue, qui deviennent la vraie 3D au doigt ou à la souris */
 .film { position: relative; display: block; background: #b9d3e2; overflow: hidden; width: 100%; } .film video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -80,7 +97,9 @@ footer { background: #0e291e; color: var(--creme); padding: 24px max(var(--bord)
   .tete nav { display: none; }
   .jardin { min-height: 0; } .scene { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 14px; } .scene p { font-size: 18px; margin: 14px 0 20px; } .vue { max-height: none; margin: 0 -8px; width: calc(100% + 16px); }
   .annee { grid-template-columns: 52px minmax(0, 1fr); } .annee input, .lettres { grid-column: 1 / -1; } .lettres span { width: 30px; } .gestes { grid-template-columns: minmax(0, 1fr); gap: 6px; min-height: 150px; align-content: start; } .gestes div { display: flex; gap: 8px; } .gestes dt { flex: 0 0 74px; }
-  .plan { min-height: 0; padding: min(86vw, 640px) 14px 14px; align-items: end; background: #6f9a4b url("img/plan-p.webp") 50% 0 / 100% auto no-repeat; } .plan > div { width: 100%; }
+  .ciel { --h: max(300px, min(100vw, 62svh)); --m: min(90vw / 38.45, var(--h) * .68 / 19.89, 22px); background: var(--papier); } .ciel-vue { height: var(--h); } .ciel-monde { left: 50%; top: 51%; }
+  .ciel-photo { width: calc(130 * var(--m)); height: calc(120 * var(--m)); left: calc(-65 * var(--m)); top: calc(-60 * var(--m)); }
+  .ciel-mots { position: static; transform: none; width: auto; border-radius: 0; padding: 34px var(--bord) 52px; } .ciel-mots h2 { font-size: clamp(30px, 8.4vw, 42px); }
   .en3d, .poules { grid-template-columns: minmax(0, 1fr); } .en3d > div:not(.film) { padding: 44px var(--bord) 52px; } .en3d .film { order: -1; min-height: 0; aspect-ratio: 1; } .poules .film { border-radius: 18px; aspect-ratio: 1; }
   .trois, .dire, .questions, .aussi dl, .fin { grid-template-columns: minmax(0, 1fr); } .trois { gap: 44px; } .tel { height: 490px; } .trois article:not(:last-child) .tel { border-bottom: 9px solid #17211b; border-radius: 40px; }
   .fin > div { padding-bottom: 0; } .fin img { width: 78%; margin: 0 auto -11%; }
