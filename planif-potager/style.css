@@ -1181,3 +1181,22 @@ body.epure .panneau:not(.leger) .ligne-nom { flex-wrap: wrap; } body.epure .pann
 .cale { display: flex; align-items: center; gap: 10px; margin: 6px 0; } .cale input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--vert); } .cale .btn-note { flex: none; min-height: 44px; } .cale + .lien { min-height: 40px; margin-bottom: 4px; }
 /* Deux doigts grossissent le plan, la 3D ou la photo, jamais la page : l'écran entier sortait du cadre et on ne pouvait plus revenir (Safari : voir aussi gesturestart dans jardin.js). */
 html { touch-action: pan-x pan-y; }
+
+/* « Et après ? » : le légume qui prend la place du premier */
+.tag-suite { font-style: normal; font-size: .78em; font-weight: 500; color: #7a4a12; background: #fbe9cf; border-radius: 6px; padding: 0 6px; white-space: nowrap; }
+.frise .tag-suite { display: inline-block; max-width: 100%; white-space: normal; line-height: 1.15; padding: 1px 5px; }
+.btn-apres.btn-apres { border-color: #a9c79a; background: #eef6e8; color: #2c5a26; }
+.apres-l { list-style: none; margin: 8px 0 14px; padding: 0; display: grid; gap: 8px; }
+.apres-l li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: var(--fond); }
+.apres-l li > i { flex: none; width: 38px; height: 38px; font-style: normal; font-size: 24px; display: grid; place-items: center; } .apres-l i img { width: 100%; height: 100%; object-fit: contain; }
+.apres-l li > div { flex: 1 1 120px; min-width: 0; line-height: 1.3; } .apres-l b { display: block; font-size: 15.5px; font-weight: 600; } .apres-l small { display: block; font-size: 13.5px; color: var(--gris); }
+.apres-l .btn { flex: none; min-height: 44px; }
+.apres-l .puis { flex: 1 0 100%; display: flex; gap: 10px; padding: 8px 0 0 4px; border-top: 1px solid var(--ligne); } .apres-l .puis > i { flex: none; width: 30px; height: 30px; font-style: normal; font-size: 20px; display: grid; place-items: center; } .apres-l .puis b { color: var(--vert); }
+.apres-c { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 8px; align-content: start; margin: 8px 0; }
+.apres-c h3, .apres-c .sans { grid-column: 1 / -1; margin: 6px 0 0; }
+.apres-c button { display: grid; grid-template-columns: 44px 1fr auto; column-gap: 10px; align-items: start; text-align: left; border: 1.5px solid var(--ligne); background: var(--blanc); border-radius: 12px; padding: 8px 10px; min-height: 48px; font: inherit; color: var(--encre); }
+.apres-c button[aria-pressed="true"] { border-color: var(--vert); background: var(--herbe); }
+.apres-c .sans { grid-template-columns: 1fr; text-align: center; border-color: var(--vert); color: var(--vert); align-items: center; }
+.apres-c i { grid-row: span 2; width: 44px; height: 44px; font-style: normal; font-size: 28px; display: grid; place-items: center; } .apres-c i img { width: 100%; height: 100%; object-fit: contain; }
+.apres-c b { font-weight: 600; font-size: 15.5px; } .apres-c em { font-style: normal; font-weight: 600; font-size: 14px; color: var(--vert); white-space: nowrap; }
+.apres-c button span { grid-column: 2 / -1; font-size: 13.5px; line-height: 1.35; color: var(--gris); } .apres-c strong { color: #9a4a00; font-weight: 600; }

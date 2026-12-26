@@ -260,7 +260,7 @@ function creerJardin(app) {
   }
   function raccourcir([p, n, debut]) {
     const c = Math.cos(rad(p)), s = Math.sin(rad(p)), d = (n * 12.5) * (debut ? 1 : -1), garde = (l) => Object.fromEntries(Object.entries(l).map(([k, v]) => { const [y, x] = k.split(",").map(Number); return [y, debut ? x - n : x, v]; }).filter(([, x]) => x >= 0 && x < p.cols - n).map(([y, x, v]) => [y + "," + x, v]));
-    for (const k of ["cases", "sous", "suiv"]) if (p[k]) p[k] = garde(p[k]); if (p.hist) p.hist = p.hist.map((h) => ({ ...h, cases: garde(h.cases || {}) }));
+    for (const k of ["cases", "sous", "apres", "suiv"]) if (p[k]) p[k] = garde(p[k]); if (p.hist) p.hist = p.hist.map((h) => ({ ...h, cases: garde(h.cases || {}), ...(h.apres ? { apres: garde(h.apres) } : {}) }));
     p.cols -= n; p.x += d * c; p.y += d * s;
   }
   async function planterBout(r) {
@@ -647,7 +647,7 @@ function creerJardin(app) {
   const nu = (p) => !!saison && !papierV && p.id !== "v"; // pendant l'animation : la terre seule, les légumes sont dessinés par-dessus
   function imagePlanche(p) {
     const inc = p.id === "v" ? 0 : angI;
-    const cle = "p" + (p.rond ? "o" : p.bac ? "b" : "") + p.cols + "x" + p.rows + "r" + (p.rot || 0) + (inc ? "a" + inc.toFixed(3) : "") + (moisVu === null ? "" : "m" + moisVu + (p.serre ? "s" : "")) + (nu(p) ? "nu" : JSON.stringify([p.cases, p.sous]));
+    const cle = "p" + (p.rond ? "o" : p.bac ? "b" : "") + p.cols + "x" + p.rows + "r" + (p.rot || 0) + (inc ? "a" + inc.toFixed(3) : "") + (moisVu === null ? "" : "m" + moisVu + (p.serre ? "s" : "")) + (nu(p) ? "nu" : JSON.stringify([p.cases, p.sous, moisVu === null ? 0 : p.apres]));
     if (!cache.has(cle) && cache.size > Math.max(160, S().planches.length * 2 + 60)) for (const k of cache.keys()) if (k[0] === "p") cache.delete(k);
     return memoire(cle, () => {
       const l = long(p), w = larg(p), e = Math.min(2.4, (S().planches.length > 120 ? 1300 : 1800) / (Math.max(l, w) + 2 * BORD)), [c, g] = feuille((l + 2 * BORD) * e, (w + 2 * BORD) * e);
@@ -665,15 +665,15 @@ function creerJardin(app) {
       }
       g.fillStyle = M.terre(); g.fillRect(0, 0, l, w); g.fillStyle = "rgba(0,0,0,.22)"; g.fillRect(0, 0, l, 4); g.fillRect(0, 0, 4, w);
       }
-      if (!nu(p)) poserPlants(g, p, inc, moisVu === null ? () => 1 : (t) => app.pousse(t.id, p.serre, moisVu));
+      if (!nu(p)) moisVu === null ? poserPlants(g, p, inc, () => 1) : poserPlants(g, p, inc, (t) => app.pousse(t.id, p.serre, moisVu), app.plantsAn(p));
       return c;
     });
   }
-  function poserPlants(g, p, inc, taille) {
+  function poserPlants(g, p, inc, taille, L0 = app.plants(p)) {
       // Les photos de plants sont vues un peu de face : elles restent droites à l'écran même si la planche est tournée,
       // et celles du bas de l'écran passent devant.
       const A = rad(p) + inc, pieds = [], fils = [];
-      for (const t of app.plants(p)) {
+      for (const t of L0) {
         const pousse = taille(t); if (!pousse) continue;
         const cu = app.culture(t.id), n = Math.min(25, app.nbPlants(cu, t.w * t.h)), L = t.w * 25, H = t.h * 25, im = photo(cu.idb);
         const gx = Math.max(1, Math.min(n, Math.round(Math.sqrt((n * L) / H) + 0.2))), gy = Math.ceil(n / gx), z = Math.min(L / gx, H / gy) * (n === 1 ? 1.12 : 1.22) * pousse;
@@ -804,7 +804,7 @@ function creerJardin(app) {
     for (const s of [-1, 1]) { const x = (s * l) / 2 - 11, y = -e / 2; g.fillStyle = "rgba(20,30,15,.35)"; g.fillRect(x + 4, y + 5, 22, e); g.fillStyle = bois ? "#5c3d22" : "#8f8a7e"; g.fillRect(x, y, 22, e); g.fillStyle = bois ? "#94683d" : "#c9c4b6"; g.fillRect(x + 3, y + 3, 16, e - 6); }
   }
   // Pendant l'animation, les légumes sont dessinés un par un à leur taille du moment, par-dessus la terre nue.
-  const enSaison = (g, o) => { if (!nu(o) || !o.cases) return; g.save(); g.translate(-long(o) / 2, -(o.rond ? long(o) : larg(o)) / 2); poserPlants(g, o, angI, (t) => tailleSaison(t.id, o.serre, saison.t)); g.restore(); };
+  const enSaison = (g, o) => { if (!nu(o) || !o.cases) return; g.save(); g.translate(-long(o) / 2, -(o.rond ? long(o) : larg(o)) / 2); poserPlants(g, o, angI, (t) => tailleSaison(t.id, o.serre, saison.t), app.plantsAn(o)); g.restore(); };
   const PEINDRE = {
     allee: sol, terrasse: sol, revetement: sol, maison: toit, cabanon: toit,
     bac(g, o) { ombre(g, o, 12, true); const i = imagePlanche(o); g.drawImage(i, -long(o) / 2 - BORD, -long(o) / 2 - BORD, long(o) + 2 * BORD, long(o) + 2 * BORD); enSaison(g, o); proteges(g, o); },

@@ -41,7 +41,7 @@ const VARIETES = Object.fromEntries(Object.entries({
 }).map(([id, l]) => [id, l.split("|").map((x) => { const [n, d] = x.split(":"); return { n: n.replace("^", ""), d, rames: n[0] === "^" }; })]));
 
 const COURTS = { courge: "Courge", chou: "Chou", haricot: "Haricot", capucine: "Capucine", chicoree: "Chicorée" };
-const racine = (id) => String(id).split("~")[0];
+const racine = (id) => String(id).split(/[~@]/)[0] /* « @ » : apres.js */;
 const nomVariete = (t) => String(t || "").replace(/[~|<>"&\\]/g, " ").replace(/\s+/g, " ").trim().slice(0, 40);
 // Identifiant d'une culture avec sa variété ; un haricot à rames passe tout seul sur treillis.
 function avecVariete(id, v) {

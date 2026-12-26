@@ -15,6 +15,7 @@ Quand les sources divergent, la valeur retenue est prudente. Arrondis : la grill
 
 **Sans source trouvée, valeurs de connaissance générale** : aneth, fraisier, rendement du basilic, du maïs et du persil,
 bonus de rendement sous serre (+40 %), prix au kilo, bons et mauvais voisins.
+« Et après ? » (`apres.js`) : durée entre la première récolte et la place libre, légumes qui profitent de l'azote laissé par les pois, fèves et haricots. Les dates, elles, viennent de `DATES`.
 Courge : 1,5 m² convient aux variétés peu coureuses ; un potiron coureur demande jusqu'à 4 m².
 
 **Dates par climat** (`DATES` dans `data.js`, `ZONES` et `calSeg` dans `app.js`), revues le 2026-12-25 (version 80)

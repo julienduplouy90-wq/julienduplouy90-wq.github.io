@@ -991,7 +991,7 @@ function inscrire() {
     }
     fait.push(`${nom} (${a.quoi === "sem" ? "semis" : "plantation"})`);
   }
-  for (const [id, v] of Object.entries(etats)) toutes().find((p) => p.id === id).cases = v.cases;
+  for (const [id, v] of Object.entries(etats)) { const p = toutes().find((x) => x.id === id); if (p.apres) for (const k of Object.keys(p.apres)) if (base(p.cases[k]) !== base(v.cases[k])) delete p.apres[k]; p.cases = v.cases; }
   const partis = new Set(dits.flatMap((a) => (a.quoi === "supp" ? a.els : [])));
   if (partis.size) { etat().planches = etat().planches.filter((p) => !partis.has(p.id)); etat().objets = (etat().objets || []).filter((o) => !partis.has(o.id)); }
   return { fait, precis };

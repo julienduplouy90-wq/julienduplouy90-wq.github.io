@@ -14,10 +14,10 @@ function pdfDe(pages) { // pages : [{ jpg: Uint8Array, w, h }]
   const x = n, N = pos.length; ecrire(`xref\n0 ${N}\n0000000000 65535 f \n` + pos.slice(1).map((p) => String(p).padStart(10, "0") + " 00000 n \n").join("") + `trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
   return new Blob(bouts, { type: "application/pdf" });
 }
-function creerDossier({ demarrage, quandRec, $, etat, avecPlanches, jardin, bilan, cal, poids, moitie, periode, plants, nbPlants, casesValides, surface, resumeSol, zone, anPlan, fmt, info, ouvrirDlg, isoJour, mobile, MOIS, MOIS_LONG, actions }) {
+function creerDossier({ demarrage, quandRec, $, etat, avecPlanches, jardin, bilan, cal, poids, moitie, periode, plants, etiquette, nbPlants, casesValides, surface, resumeSol, zone, anPlan, fmt, info, ouvrirDlg, isoJour, mobile, MOIS, MOIS_LONG, actions }) {
   const W = 1240, H = 1754, M = 90, VERT = "#1f4d2b", GRIS = "#5d685e", LIGNE = "#dfe5dc", FOND = "#f3f6f0"; let an = 0;
   const police = (g, t, gras = 400) => { g.font = `${gras} ${t}px "Outfit", system-ui, sans-serif`; };
-  const nom = (c) => c.nom.split(" (")[0];
+  const nom = (c) => c.nom.split(" (")[0] + (c.lien ? ` (${etiquette(c).replace(/&#?\w+;/g, "'")})` : "");
   function carnet(titre) { // un petit traitement de texte sur toile
     const pages = []; let g, y;
     const page = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.textBaseline = "alphabetic"; pages.push(c); y = M; police(g, 20, 500); g.fillStyle = GRIS; g.textAlign = "left"; g.fillText(titre, M, H - 46); g.textAlign = "right"; g.fillText(String(pages.length), W - M, H - 46); g.textAlign = "left"; };

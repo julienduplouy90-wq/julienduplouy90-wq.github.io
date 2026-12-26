@@ -5,7 +5,7 @@
    Unités : 1 = 1 mètre ; le x du plan devient X, son y devient Z ; une planche garde ses cases de 25 cm. */
 const V3D = ((document.currentScript && document.currentScript.src.match(/[?&]v=(\w+)/)) || [])[1] || "1";
 
-function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, recolte, kgMois, gestes }) {
+function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, pousse, recolte, kgMois, gestes }) {
   const dlg = $("#vue3dDlg");
   let toile = $("#vue3dToile");
   let T = null, rendu = null, scene = null, cam = null, boucle = 0, jeter = [], vue = null, racine = null;
@@ -484,12 +484,12 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
     }
     // Les plants, exactement ceux du plan (légumes associés compris)
     const B = matrice(x, haut - 0.03, z, ry), ecart = hasard(p.cols * 31 + p.rows * 7 + Math.round(x * 100)); brille = true;
-    for (const t of plants(p)) {
+    for (const t of plantsAn(p)) { // la suite de l'année aussi : visible seulement quand on fait défiler les mois
       const c = CULTURE[t.id], base = c.idb || t.id, lx = (t.c + t.w / 2) * CASE - L / 2, lz = (t.r + t.h / 2) * CASE - W / 2;
       const place = (dx, dz, s) => {
         plante = p.serre ? null : { y: haut - 0.03, souple: TUTEURE[base] || 1, ph: r() * 255 };
         const Mp = m4().makeRotationY(r() * 6.28).setPosition(lx + dx, 0, lz + dz).scale(new T.Vector3(1, 1, 1).multiplyScalar(0.88 + r() * 0.24)).premultiply(B);
-        planter(Mp, legumeA(t.id, !!p.serre, ecart())); legume(base, Mp, s, r);
+        planter(Mp, Object.assign(legumeA(t.id, !!p.serre, ecart()), { suite: !!t.suite })); legume(base, Mp, s, r);
       };
       if (t.w === 1 && t.h === 1) { // petits légumes : plusieurs par carré
         const n = ["radis", "carotte", "panais", "oignon", "ail", "echalote", "mache", "epinard", "roquette", "navet", "betterave"].includes(base) ? 4 : 1, d = CASE / 4;
@@ -824,7 +824,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
      annee : null = tout le plan, chaque légume à sa taille de récolte ; sinon { t : moment de l'année en mois (0 = 1er janvier), joue }.
      Les dates sont celles du plan et du calendrier (app.js) ; celles des arbres viennent de ESPECES (jardin.js). */
   let annee = null, herbeM = [];
-  const PLEIN = { taille: 1, fruits: 1, present: 1, feuilles: 1.01, fleurs: 1, roux: 0 }, borne = (x) => Math.max(0, Math.min(1, x));
+  const PLEIN = { taille: 1, fruits: 1, present: 1, feuilles: 1.01, fleurs: 1, roux: 0 }, VIDE = { taille: 0, fruits: 0, present: 0, feuilles: 0, fleurs: 0, roux: 0 }, borne = (x) => Math.max(0, Math.min(1, x));
   const MOIS3 = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(" ");
   // « août à octobre selon la variété » devient [7, 10] : du début d'août à la fin d'octobre.
   const periode = (txt) => { const l = ((txt || "").match(new RegExp(MOIS3.join("|"), "g")) || []).map((m) => MOIS3.indexOf(m)); return l.length ? [l[0], (l[1] ?? l[0]) + 1] : null; };
@@ -853,7 +853,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
   function ecrire() {
     if (!carnet) { const lignes = Math.ceil((pieds.length * 3) / LARGE), d = new Float32Array(LARGE * lignes * 4); carnet = new T.DataTexture(d, LARGE, lignes, T.RGBAFormat, T.FloatType); carnet.minFilter = carnet.magFilter = T.NearestFilter; jeter.push(carnet); U.uPl.value = carnet; suivis.clear(); }
     const d = carnet.image.data;
-    for (let i = 1; i < pieds.length; i++) { const p = pieds[i], e = annee ? p.etat(annee.t) : PLEIN, k = i * 12; d[k] = p.x; d[k + 1] = p.y; d[k + 2] = p.z; d[k + 3] = e.taille; d[k + 4] = e.fruits; d[k + 5] = e.present; d[k + 6] = e.feuilles; d[k + 7] = !annee && p.fleurs0 ? 0 : e.fleurs; d[k + 8] = e.roux; }
+    for (let i = 1; i < pieds.length; i++) { const p = pieds[i], e = annee ? p.etat(annee.t) : p.etat?.suite ? VIDE : PLEIN, k = i * 12; d[k] = p.x; d[k + 1] = p.y; d[k + 2] = p.z; d[k + 3] = e.taille; d[k + 4] = e.fruits; d[k + 5] = e.present; d[k + 6] = e.feuilles; d[k + 7] = !annee && p.fleurs0 ? 0 : e.fleurs; d[k + 8] = e.roux; }
     carnet.needsUpdate = true;
     // Le gazon et le soleil : terne et bas l'hiver, jauni et haut l'été.
     const G = [[0.84, 0.86, 0.76], [0.86, 0.89, 0.77], [0.93, 0.98, 0.84], [1, 1.06, 0.9], [1, 1.07, 0.92], [1.03, 1.04, 0.88], [1.12, 1.02, 0.82], [1.15, 1.01, 0.8], [1.07, 1, 0.84], [1, 0.98, 0.84], [0.92, 0.92, 0.8], [0.86, 0.88, 0.77]], t = annee ? annee.t : 0, m = Math.floor(t), g = annee ? G[m].map((x, i) => x + (G[(m + 1) % 12][i] - x) * (t - m)) : [1, 1, 1];
@@ -914,7 +914,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
     let t = null, cadre = e;
     if (e && e.o.cols) { // le plant touché, sinon le plus proche
       const [a, b] = local(e, P.x, P.z), cx = (a + e.L / 2) / CASE, cy = (b + e.W / 2) / CASE; let mieux = 0.8;
-      for (const x of plants(e.o).filter((x) => la(e.o, x.id))) { const d = Math.hypot(Math.max(x.c - cx, 0, cx - x.c - x.w), Math.max(x.r - cy, 0, cy - x.r - x.h)); if (d < mieux) { mieux = d; t = x; } }
+      for (const x of (annee ? plantsAn : plants)(e.o).filter((x) => la(e.o, x.id))) { const d = Math.hypot(Math.max(x.c - cx, 0, cx - x.c - x.w), Math.max(x.r - cy, 0, cy - x.r - x.h)); if (d < mieux) { mieux = d; t = x; } }
       if (t && Math.max(t.w, t.h) * CASE * touche.px < 26) t = null; // de trop loin, le doigt couvre plusieurs légumes : on donne toute la planche
       if (t) { const lx = (t.c + t.w / 2) * CASE - e.L / 2, lz = (t.r + t.h / 2) * CASE - e.W / 2, c = Math.cos(e.r), s = Math.sin(e.r); cadre = { x: e.x + lx * c - lz * s, z: e.z + lx * s + lz * c, L: t.w * CASE, W: t.h * CASE, r: e.r }; }
     }

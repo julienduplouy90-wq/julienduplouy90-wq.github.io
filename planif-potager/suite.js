@@ -26,7 +26,7 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
   const nom = (id) => CULTURE[id].nom.split(" (")[0].toLowerCase(), idb = (id) => CULTURE[id].idb;
   const et = (l) => (l.length > 1 ? l.slice(0, -1).join(", ") + " et " + l[l.length - 1] : l[0] || "");
   const nb2 = (v) => v.toLocaleString("fr-FR", { maximumFractionDigits: 2 });
-  const passe = (p, an) => [1, 2, 3, 4].map((k) => (p.hist || []).find((h) => h.an === an - k)?.cases);
+  const passe = (p, an) => [1, 2, 3, 4].map((k) => { const h = (p.hist || []).find((x) => x.an === an - k); return h && { ...h.cases, ...h.apres }; });
   const graine = () => Math.floor(Math.random() * 1e9);
   // « 6 tomates… » : les légumes d'une planche, avec le nombre de plants
   function contenu(p) {
@@ -90,7 +90,7 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
     if (prop) { memo(); S.an = an; S.planches.forEach((p, i) => { p.suiv = prop.cases[i]; }); prop = null; rendre(); $("#suiteDlg").close(); return info(`Plan ${an + 1} gardé ✔ Votre plan ${an} n'a pas bougé.`); }
     if (!(await demander(`Passer au plan ${an + 1} ? Le plan ${an} sera rangé dans la mémoire de vos planches, pour les prochaines rotations.`))) return;
     memo();
-    for (const p of S.planches) { if (casesValides(p).length) p.hist = [{ an, cases: p.cases }, ...(p.hist || []).filter((h) => h.an !== an)].slice(0, 5); if (p.suiv) { p.cases = p.suiv; delete p.sous; } delete p.suiv; }
+    for (const p of S.planches) { if (casesValides(p).length) p.hist = [{ an, cases: p.cases, ...(p.apres ? { apres: p.apres } : {}) }, ...(p.hist || []).filter((h) => h.an !== an)].slice(0, 5); if (p.suiv) { p.cases = p.suiv; delete p.sous; } delete p.apres; delete p.suiv; }
     finir({ ...S, an: an + 1, faits: {} }, `Nouvelle année : plan ${an + 1}`); $("#suiteDlg").close(); info(`C'est parti pour ${an + 1} ✔`);
   };
   $("#suiteEnlever").onclick = async () => { if (!(await demander("Oublier ce plan de l'année suivante ?"))) return; memo(); for (const p of etat().planches) delete p.suiv; rendre(); dessinerSuite(); };
@@ -458,7 +458,7 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
   $("#faireOk").onclick = async (e) => {
     if (!compo) return occupe(e.target, composer);
     const S = etat(), L = compo;
-    const faites = L.neuves ? [...(L.vides ? [] : S.planches), ...L.liste] : S.planches.map((p, i) => ({ ...p, cases: L.liste[i].cases, sous: undefined, ...(L.carre ? { x: L.liste[i].x, y: L.liste[i].y, rot: 0 } : {}) })), jard = L.carre ? { ...L.carre, nord: undefined, sens: undefined } : { objets: [...(S.objets || []), ...L.plus] };
+    const faites = L.neuves ? [...(L.vides ? [] : S.planches), ...L.liste] : S.planches.map((p, i) => ({ ...p, cases: L.liste[i].cases, sous: undefined, apres: undefined, ...(L.carre ? { x: L.liste[i].x, y: L.liste[i].y, rot: 0 } : {}) })), jard = L.carre ? { ...L.carre, nord: undefined, sens: undefined } : { objets: [...(S.objets || []), ...L.plus] };
     const note = L.conseil ? [{ id: uid(), t: `Pour démarrer. ${L.conseil}`, d: isoJour() }] : [];
     if (L.choix && F.dans === "neuf") { // un potager de plus : le premier n'est pas touché
       const n = JSON.parse(JSON.stringify({ ...S, ...jard, debut: L.debut || undefined, planches: faites.map(({ suiv, ...p }) => p), recoltes: [], depenses: [], notes: note, faits: {}, journal: [{ d: isoJour(), t: `Potager composé pour ${F.n} personne${F.n > 1 ? "s" : ""}` }] }));
