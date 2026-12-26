@@ -27,7 +27,7 @@ if (/[?&]demo3d\b/.test(location.search)) {
       .map(([type, x, y, l, w, aspect, nom, plus], i) => ({ id: "demo" + i, type, x, y, l, w, rot: 0, aspect, nom, ...plus })),
   };
   localStorage.setItem("planif-potager-v2", JSON.stringify(jardin));
-  localStorage.setItem("planif-potager-sondage", "passe");
+  localStorage.setItem("planif-potager-email", "1");
 
   // Où regarder en arrivant : lu par vue3d.js.
   window.DEMO3D = { cadre: /[?&]cadre\b/.test(location.search), depart: /demo3d=poules/.test(location.search) ? { az: 0.62, el: 0.27, dist: 4.5, x: 16.7, z: 5.5 } : null };

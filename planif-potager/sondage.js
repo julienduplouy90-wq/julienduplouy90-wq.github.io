@@ -1,54 +1,62 @@
 "use strict";
-/* Question d'ouverture « Votre potager, c'est pour… », posée une seule fois par appareil, puis e-mail facultatif.
-   Envoyé à attente.php : la réponse (ou « passé »), sans rien sur la personne ; l'adresse seulement si la personne
-   l'écrit ET coche la case. Cette liste « nouvelles » est distincte de la liste d'attente de la version complète.
-   Hors ligne : la réponse attend sur l'appareil et part à la visite suivante ; l'app continue sans erreur. */
+/* Entrée dans l'appli (obligatoire depuis la v106, demande de l'utilisateur) : la question « Votre potager, c'est pour… »,
+   puis l'e-mail et la case « J'accepte de recevoir… », obligatoire aussi (choix de l'utilisateur :
+   une seule liste, « nouvelles » dans attente.php, sans tri). La case n'est jamais cochée d'avance, et on peut se retirer
+   dans les Réglages sans perdre l'accès. La fenêtre ne se ferme pas avant, et revient à chaque ouverture.
+   Sans réseau ou serveur en panne : on laisse entrer, et on redemande à la visite suivante. Au jardin, l'appli doit s'ouvrir. */
 function creerSondage({ $, info, ouvrirDlg }) {
-  const FAIT = "planif-potager-sondage", ATTENTE = "planif-potager-sondage-attente";
+  const FAIT = "planif-potager-sondage", DONNE = "planif-potager-email", ATTENTE = "planif-potager-sondage-attente";
   const lire = (k) => { try { return localStorage.getItem(k); } catch { return "x"; } }; // stockage bloqué : on ne demande rien
   const ecrire = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* rien */ } };
   const sansCompte = () => lire("planif-potager-moi") === "1" || navigator.webdriver || !/^http/.test(location.protocol);
-  const envoyer = async (x) => { const r = await fetch("attente.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(x) }); if (!r.ok) throw new Error(r.status); return r.json(); };
+  const envoyer = async (x) => { const r = await fetch("attente.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(x), signal: AbortSignal.timeout?.(10000) }); if (!r.ok) throw Object.assign(new Error(r.status), { code: r.status }); return r.json(); };
   // Compte la réponse ; hors ligne, elle attend la prochaine visite.
   function compter(choix) {
     if (sansCompte()) return;
     ecrire(ATTENTE, choix);
     envoyer({ quoi: "usage", choix }).then(() => ecrire(ATTENTE, null), () => {});
   }
-  let choix = "", retrait = false;
+  let choix = "", retrait = false, verrou = false; // verrou : la fenêtre ne se ferme pas
   const D = $("#sondDlg");
   function etape(n) {
     $("#sondQ").hidden = n !== 1; $("#sondMail").hidden = n !== 2; $("#sondFini").hidden = n !== 3; $("#sondFermer").hidden = n !== 3;
     $("#sondErreur").hidden = true;
-    $("#sondAccordL").hidden = retrait; $("#sondTitre2").textContent = retrait ? "Ne plus recevoir d'e-mails" : "Des nouvelles de temps en temps ?";
-    $("#sondTxt2").hidden = retrait; $("#sondOk").textContent = retrait ? "Retirer mon adresse" : "Envoyer"; $("#sondNon").textContent = retrait ? "Annuler" : "Non merci";
+    $("#sondAccordL").hidden = retrait; $("#sondTitre2").textContent = retrait ? "Ne plus recevoir d'e-mails" : "Votre e-mail pour entrer";
+    $("#sondTxt2").hidden = retrait; $("#sondOk").textContent = retrait ? "Retirer mon adresse" : "Entrer dans l'appli"; $("#sondNon").hidden = !retrait;
   }
   const erreur = (t) => { $("#sondErreur").textContent = t; $("#sondErreur").hidden = false; };
-  function fin(texte) { $("#sondFini").textContent = texte; etape(3); }
+  function fin(texte, bouton = "Fermer") { verrou = false; $("#sondFini").textContent = texte; $("#sondFermer").textContent = bouton; etape(3); }
+  const entrer = () => { verrou = false; D.close(); };
   for (const b of D.querySelectorAll("[data-choix]")) b.onclick = () => { choix = b.dataset.choix; ecrire(FAIT, choix); compter(choix); retrait = false; etape(2); $("#sondEmail").focus(); };
-  $("#sondPasser").onclick = () => { ecrire(FAIT, "passe"); compter("passe"); D.close(); };
   $("#sondNon").onclick = () => D.close();
   $("#sondFermer").onclick = () => D.close();
+  // Échap, toucher à côté, bouton retour du téléphone : la fenêtre reste, ou se rouvre si le navigateur l'a fermée d'office.
+  D.addEventListener("cancel", (e) => { if (verrou) e.preventDefault(); });
+  D.addEventListener("close", () => { if (verrou) ouvrirDlg("#sondDlg"); });
   D.querySelector("form").addEventListener("submit", async (e) => {
     e.preventDefault(); if ($("#sondMail").hidden) return;
     const email = $("#sondEmail").value.trim(), b = $("#sondOk");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { erreur("Vérifiez votre adresse e-mail."); return $("#sondEmail").focus(); }
-    if (!retrait && !$("#sondAccord").checked) return erreur("Cochez la case pour que nous puissions vous écrire, ou choisissez « Non merci ».");
+    if (!retrait && !$("#sondAccord").checked) { erreur("Cochez la case pour entrer dans l'appli."); return $("#sondAccord").focus(); }
     b.disabled = true;
     try {
       await envoyer(retrait ? { quoi: "retrait", email } : { quoi: "nouvelles", email, choix, accord: true, site: $("#sondSite").value });
       $("#sondEmail").value = ""; $("#sondAccord").checked = false;
-      fin(retrait ? "C'est fait : votre adresse ne reçoit plus aucun e-mail de Mister Potager." : "Merci ! Vous pourrez vous retirer à tout moment depuis les Réglages.");
-    } catch { erreur("Cela n'a pas marché. Vérifiez votre connexion, puis réessayez, ou choisissez « Non merci »."); }
+      if (retrait) fin("C'est fait : votre adresse est effacée, vous ne recevrez plus aucun e-mail de Mister Potager."); else { ecrire(DONNE, "1"); entrer(); }
+    } catch (x) {
+      if (x.code === 422) erreur("Vérifiez votre adresse e-mail.");
+      else if (retrait) erreur("Cela n'a pas marché. Vérifiez votre connexion, puis réessayez.");
+      else fin("Votre e-mail n'a pas pu être enregistré. Vous pouvez entrer quand même : nous vous le redemanderons la prochaine fois.", "Entrer dans l'appli");
+    }
     b.disabled = false;
   });
   // Réglages : se retirer des e-mails (nouvelles et liste d'attente).
   $("#btnRetraitMail").onclick = () => { $("#reglages").close(); retrait = true; etape(2); ouvrirDlg("#sondDlg"); };
-  // Une seule fois par appareil, jamais par-dessus une autre fenêtre : on attend qu'aucune ne soit ouverte.
+  // Dès l'ouverture, par-dessus l'accueil. L'ancienne adresse mène à la nouvelle, qui demandera ; qui a déjà répondu passe à l'e-mail.
   function poser() {
-    if (lire(FAIT)) return;
-    const essayer = () => { if (lire(FAIT)) return; if (document.querySelector("dialog[open]") || document.hidden) return setTimeout(essayer, 1500); retrait = false; etape(1); ouvrirDlg("#sondDlg"); };
-    setTimeout(essayer, 1200);
+    if (lire(DONNE) || !navigator.onLine || /\.hostingersite\.com$/.test(location.hostname)) return;
+    const deja = lire(FAIT); choix = deja === "passe" ? "" : deja || "";
+    verrou = true; retrait = false; etape(choix ? 2 : 1); ouvrirDlg("#sondDlg");
   }
   addEventListener("load", () => {
     const a = lire(ATTENTE); if (a && a !== "x" && !sansCompte()) envoyer({ quoi: "usage", choix: a }).then(() => ecrire(ATTENTE, null), () => {});

@@ -5,7 +5,7 @@
 // Met sur misterpotager.com le site de présentation (dossier mister-potager/) à la racine et l'application sous /app/.
 //   --ancienne : remet l'application à l'ancienne adresse (« ancien » de hostinger.json), qui propose d'emporter ses potagers.
 // Domaine : champ "domain" de hostinger.json ("auto" = sous-domaine gratuit *.hostingersite.com, écrit dans le fichier).
-// Envoie les fichiers servis de l'app (pas les docs ni ce script), avec noindex (robots.txt + en-tête X-Robots-Tag).
+// Envoie les fichiers servis de l'app (pas les docs ni ce script) ; en-tête noindex sur /app/ et sur l'ancienne adresse.
 // Le déploiement par archive VIDE public_html : le potager reste dans le navigateur, et la liste d'attente (attente.php) est rangée à côté de public_html.
 import { readFile, writeFile, stat } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
@@ -68,13 +68,18 @@ else {
   execFileSync("mkdir", [join(extra, "app")]);
   execFileSync("cp", ["-r", ...SERVIS.map((f) => join(here, f)), join(extra, "app")]);
 }
-// Caché des moteurs de recherche (en-tête noindex) tant que les mentions légales manquent ; les réseaux sociaux, eux, peuvent lire l'image de partage.
-await writeFile(join(extra, "robots.txt"), "User-agent: *\nAllow: /\n");
+// Le site de présentation est ouvert à Google (accord de l'utilisateur, 2026-12-26). L'appli (/app/) et l'ancienne adresse restent cachées :
+// on doit arriver sur la présentation, pas sur la demande d'e-mail. Rien n'est bloqué dans robots.txt, sinon Google ne lirait pas l'en-tête noindex.
+const CACHE = 'Header set X-Robots-Tag "noindex, nofollow"\n';
+if (!ANCIENNE) {
+  await writeFile(join(extra, "app", ".htaccess"), CACHE);
+  await writeFile(join(extra, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://${cfg.domain}/</loc></url></urlset>\n`);
+}
+await writeFile(join(extra, "robots.txt"), "User-agent: *\nAllow: /\n" + (ANCIENNE ? "" : `Sitemap: https://${cfg.domain}/sitemap.xml\n`));
 await writeFile(join(extra, ".htaccess"), `RewriteEngine On
 ${ANCIENNE ? `RewriteRule ^presentation(/.*)?$ https://${cfg.domain}/ [R=302,L]` : `RewriteCond %{HTTP_HOST} ^www\\. [NC]
 RewriteRule ^ https://${cfg.domain}%{REQUEST_URI} [R=301,L]`}
-Header set X-Robots-Tag "noindex, nofollow"
-<FilesMatch "\\.(js|css|html|webmanifest)$">
+${ANCIENNE ? CACHE : ""}<FilesMatch "\\.(js|css|html|webmanifest)$">
   Header set Cache-Control "no-cache"
 </FilesMatch>
 `);
