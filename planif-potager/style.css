@@ -1107,6 +1107,15 @@ body.epure .panneau:not(.leger) .ligne-nom { flex-wrap: wrap; } body.epure .pann
 .v3-charge { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-size: 18px; font-weight: 600; color: var(--vert); pointer-events: none; }
 .v3-charge[hidden] { display: none; }
 .vue3d { touch-action: none; overscroll-behavior: none; }
-.v3-boutons { position: absolute; right: 10px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 44px); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.v3-boutons .outil { min-width: 52px; height: 52px; font-size: 22px; padding: 0; }
+.v3-boutons { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; }
+.v3-boutons .outil { width: 46px; height: 46px; min-width: 0; font-size: 21px; padding: 0; }
 .v3-boutons #v3Tout { grid-column: 1 / -1; font-size: 15px; height: 44px; }
+.v3-boutons .v3-large { grid-column: 1 / -1; font-size: 15px; height: 44px; }
+.v3-choix { position: absolute; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); background: #fffdf7; border-radius: 16px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.v3-choix[hidden] { display: none; }
+.v3-choix strong { font-size: 17px; }
+.v3-astuce { color: #6b6b5f; font-size: 14px; }
+.v3-actes { display: flex; gap: 8px; width: 100%; }
+.v3-actes .btn { flex: 1; }
+.v3-vues { position: absolute; top: calc(max(10px, env(safe-area-inset-top)) + 54px); left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
+.v3-vues .outil { height: 38px; font-size: 14px; padding: 0 14px; }
