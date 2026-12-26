@@ -116,7 +116,8 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
       return;
     }
     Z.innerHTML = etape === "code"
-      ? `<p class="note">Code envoyé à <b>${esc(adresseVue)}</b>. Il arrive en une minute ; regardez aussi dans les indésirables.</p>
+      ? `<p>Code envoyé à <b>${esc(adresseVue)}</b>. Cherchez le message « Votre code Mister Potager » : le code est dans son titre.</p>
+        <p><b>Rien dans la boîte de réception ?</b> Ouvrez le dossier Indésirables (ou Spam) : il peut y être rangé.</p>
         <label>Code reçu par e-mail<input id="compteCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456"></label>
         <p class="alerte" id="compteErreur" role="alert" hidden></p>
         <div class="actions"><button type="button" class="btn plein" data-c="entrer">Me connecter</button><button type="button" class="lien" data-c="autre">Changer d'adresse ou renvoyer</button></div>`
@@ -132,7 +133,8 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
     if (c === "code") {
       const email = $("#compteMail").value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return erreur("Vérifiez votre adresse e-mail.");
-      b.disabled = true; let r; try { r = await appel({ quoi: "code", email, site: $("#compteSite").value }); } catch { r = { code: 0 }; } b.disabled = false;
+      const dit = b.textContent; b.disabled = true; b.textContent = "Envoi en cours…"; // le serveur d'e-mails répond en 10 à 15 s
+      let r; try { r = await appel({ quoi: "code", email, site: $("#compteSite").value }); } catch { r = { code: 0 }; } b.disabled = false; b.textContent = dit;
       if (r.ok) { adresseVue = email; etape = "code"; dessiner(); return $("#compteCode")?.focus(); }
       return erreur(r.code === 429 ? "Trop de demandes : réessayez dans une heure." : r.code === 422 ? "Vérifiez votre adresse e-mail." : r.code === 0 ? "Pas de réseau : réessayez une fois connecté." : "L'e-mail n'a pas pu partir. Réessayez plus tard.");
     }
