@@ -11,7 +11,7 @@ Une personne seule face à un choix de vie, grand ou petit, qui veut arrêter de
 ## Fonctionnalités V1
 1. **Ma boussole** : 3 à 5 choses qui comptent et jusqu'à 3 choses qu'on ne veut plus. Modifiable.
 2. **Un choix à faire**, une question par écran : la décision et sa date ; les options, avec toujours « ne rien changer » et « faire un petit essai d'abord » ; peut-on revenir en arrière (si oui, l'app pousse à décider vite) ; chaque option rapproche-t-elle ou éloigne-t-elle de la boussole ; le pire réaliste ; le conseil donné à un ami.
-3. **Le résultat** : ce qui ressort, les contradictions, ce qui manque pour trancher. Aucune note chiffrée. Puis la décision, le pourquoi, le premier pas et la date du retour.
+3. **Le résultat** : ce qui ressort, les contradictions, ce qui manque pour trancher. Aucune note chiffrée. **Un résumé à écouter** reprend le tout à voix haute (ajouté le 2026-12-26 à la demande de l’utilisateur), avec une voix installée sur l’appareil : le texte ne part pas sur Internet. Puis la décision, le pourquoi, le premier pas et la date du retour.
 4. **Le retour** : à la date choisie, à l'ouverture, l'app demande si c'était un bon choix. Un bilan montre ce qui a réussi.
 5. **Sauvegarde** : export et restauration d'un fichier.
 

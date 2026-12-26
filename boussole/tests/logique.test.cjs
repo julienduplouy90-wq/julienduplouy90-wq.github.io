@@ -71,6 +71,23 @@ test("contradiction : choix sans retour à prendre aujourd'hui", () => {
   assert.match(tout(L.analyser(choix({ retour: "impossible", echeance: J }), CRIT, J).contradictions), /aujourd’hui/);
 });
 
+test("résumé à écouter : le choix, les options, ce qui ressort, le conseil, dans cet ordre", () => {
+  const c = choix({ echeance: "2027-01-02", ami: { option: "essai", texte: "Va voir une journée" }, pire: { x: { texte: "Je repars de zéro.", remise: "difficile" } },
+    accord: { x: { a: 1, b: 0, r: -1 }, rien: { a: 0, b: 0, r: 0 }, essai: { a: 1, b: 1, r: 1 } } });
+  const t = L.resume(c, CRIT, J).join(" ");
+  const ordre = [/Changer de travail \?/, /2 janvier 2027/, /Accepter le poste.*ne rien changer.*petit essai/i, /te rapproche de : Du temps dehors/, /Au pire : Je repars de zéro\. Tu t’en remettrais difficilement\./, /chaque point de ta boussole/, /À un ami, tu dirais : Va voir une journée\./, /À toi de décider\./].map((r) => t.search(r));
+  assert.ok(ordre.every((n, i) => n >= 0 && (!i || n > ordre[i - 1])), `${ordre} ${t}`);
+  assert.doesNotMatch(t, /[«»]|\.\.|undefined/);
+});
+
+test("résumé d'un choix décidé : la décision, le pourquoi, le premier pas, sans ce qui manquait", () => {
+  const c = choix({ statut: "decide", decision: { option: "x", pourquoi: "J’en ai envie !", pas: "Appeler", revoir: "2027-01-26", le: J } });
+  const t = L.resume(c, CRIT, J).join(" ");
+  assert.match(t, /Tu as décidé : Accepter le poste\. Pourquoi : J’en ai envie ! Ton premier pas : Appeler\./);
+  assert.match(t, /26 janvier 2027/);
+  assert.doesNotMatch(t, /À toi de décider|Il te manque|Tu n’as pas/);
+});
+
 test("jamais de note chiffrée", () => {
   const c = choix({ retour: "facile", accord: { x: { a: 1, b: 1, r: 1 }, rien: { a: 0, b: 0, r: 0 }, essai: { a: 0, b: 0, r: 0 } } });
   const r = L.analyser(c, CRIT, J);

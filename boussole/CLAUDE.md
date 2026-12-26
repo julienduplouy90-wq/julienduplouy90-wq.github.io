@@ -13,6 +13,7 @@ Lire `docs/PRD.md` avant toute modification : c'est la référence du périmètr
 - Les données enregistrées (`boussole-v1`) doivent rester lisibles : tout nouveau champ passe par `nouveauChoix()` et `lire()`.
 - Tout texte saisi passe par `esc()` avant d'entrer dans la page.
 - Ce qui compte et ce qu'on ne veut plus ne se disent pas pareil : « rapproche / éloigne » d'un côté, « protège / ramène » de l'autre.
+- Voix du résumé : seulement celles marquées `localService`. Le texte lu vient de `resume()` dans `logique.js`.
 - Pas d'`alert` ni de `confirm` : utiliser `demander()` et `dire()`.
 
 ## Vérifier

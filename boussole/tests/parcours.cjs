@@ -25,7 +25,12 @@ const serveur = http.createServer((q, r) => {
     assert.deepEqual(coupes, [], `${n} : éléments coupés`);
     if (CAP) await p.screenshot({ path: path.join(CAP, `${n}.png`), fullPage: true });
   };
+  // Le navigateur de test n'a pas de voix : on en simule, dont une qui passe par Internet
+  const fausseVoix = (voix) => { window.dit = []; window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
+    Object.defineProperty(window, "speechSynthesis", { value: { getVoices: () => voix, speak: (u) => window.dit.push(u), cancel: () => { window.coupe = (window.coupe || 0) + 1; } } }); };
+  const LIGNE = { name: "Google français", lang: "fr-FR", localService: false }, LOCALE = { name: "Thomas", lang: "fr_FR", localService: true };
   const p = await ouvrir({ viewport: { width: 390, height: 844 } });
+  await p.addInitScript(fausseVoix, [LIGNE, { name: "Samantha", lang: "en-US", localService: true, default: true }, LOCALE]);
   await p.goto(URL0); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(1700); await cap(p, "01-accueil-vide");
   const suite = () => p.locator(".pied button").click();
   const h1 = (t) => p.locator("h1", { hasText: t }).waitFor();
@@ -59,10 +64,19 @@ const serveur = http.createServer((q, r) => {
   await h1("ami"); await p.fill("#f-ami", "Va voir une journée, tu sauras vite."); await p.locator(".choisir").filter({ hasText: "Accepter le poste" }).click(); await cap(p, "08-ami"); await suite();
   await h1("côte à côte"); const res = await p.locator("main").textContent();
   assert.match(res, /chaque point de ta boussole/); assert.match(res, /Tu conseillerais/); await cap(p, "09-resultat");
-  await p.goBack(); await h1("ami"); await p.goForward(); await h1("côte à côte"); await suite();
+  const ecouter = p.locator("#ecouter"); await ecouter.click();
+  let dit = await p.evaluate(() => window.dit.map((u) => [u.text, u.voice.name, u.lang]));
+  assert.ok(dit.length > 8 && dit.every(([, v, l]) => v === "Thomas" && l === "fr-FR"), "voix de l'appareil seulement");
+  assert.match(dit.map((x) => x[0]).join(" "), /Accepter <b>le poste<\/b> "à Pau" \?.*Je tiens trois mois.*À un ami, tu dirais.*À toi de décider\.$/);
+  if (CAP) fs.writeFileSync(path.join(CAP, "resume.txt"), dit.map((x) => x[0]).join("\n"));
+  assert.match(await ecouter.textContent(), /Arrêter/); await ecouter.click(); assert.match(await ecouter.textContent(), /Écouter/);
+  await ecouter.click(); await p.evaluate(() => window.dit.at(-1).onend()); assert.match(await ecouter.textContent(), /Écouter/, "le bouton revient à la fin");
+  await ecouter.click(); const coupe = await p.evaluate(() => window.coupe);
+  await p.goBack(); await h1("ami"); assert.ok(await p.evaluate(() => window.coupe) > coupe, "changer d'écran coupe la voix"); await p.goForward(); await h1("côte à côte"); await suite();
   await h1("décides"); await suite(); assert.match(await p.locator("#erreur").textContent(), /Choisis/);
   await p.locator(".choisir").filter({ hasText: "petit essai" }).click(); await p.fill("#f-pourquoi", "J’apprends sans m’engager."); await p.fill("#f-pas", "Appeler pour demander une journée");
   await cap(p, "10-decision"); await suite(); await h1("Une journée sur place"); await cap(p, "11-fiche");
+  await p.evaluate(() => { window.dit = []; }); await p.locator("#ecouter").click(); dit = await p.evaluate(() => window.dit.map((u) => u.text).join(" ")); assert.match(dit, /Tu as décidé : Un petit essai : Une journée sur place\. Pourquoi/);
 
   // La boussole change après coup : l'ancien choix ne bouge pas
   await p.goto(URL0 + "#boussole"); await p.locator("[data-boussole=compte]").first().fill("Tout autre chose");
@@ -95,6 +109,8 @@ const serveur = http.createServer((q, r) => {
     const q = await ouvrir(o); await q.goto(URL0); await q.waitForTimeout(1700); await cap(q, `${n}-vide`);
     await q.evaluate((t) => { const e = JSON.parse(t), c = structuredClone(e.choix[0]); c.id = "deux"; c.statut = "encours"; c.criteres = null; c.bilan = null; c.question = "Garder le potager de mes voisins cet été ?"; c.etape = "resultat"; e.choix.push(c); e.choix.push({ ...structuredClone(c), id: "trois", statut: "decide", decision: { ...e.choix[0].decision, revoir: "2099-01-01" } }); localStorage["boussole-v1"] = JSON.stringify(e); }, String(sauve));
     await q.goto(URL0 + "#accueil"); await q.reload(); await q.waitForTimeout(1700); await cap(q, `${n}-accueil`);
+    if (n === "ordi") { const m = await q.context().newPage(); await m.addInitScript(fausseVoix, [LIGNE]); await m.goto(`${URL0}#c-deux-resultat`); await m.locator("#ecouter").click();
+      assert.match(await m.locator("#info").textContent(), /passent par Internet/); assert.equal(await m.evaluate(() => window.dit.length), 0); await m.close(); }
     for (const v of ["boussole", "c-deux-resultat", "c-deux-accord-rien", "bilan", "f-trois"]) { await q.goto(`${URL0}#${v}`); await cap(q, `${n}-${v}`); }
   }));
   assert.deepEqual(erreurs, []);

@@ -8,7 +8,7 @@ const auj = () => L.jourDe(new Date());
 const neufId = (p) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const vide = () => ({ v: 1, boussole: { compte: [], refus: [] }, choix: [], brouillon: "" });
 const dansCadre = (() => { try { return window.top !== window; } catch { return true; } })();
-const lisible = (j) => { if (!j) return ""; const [a, m, d] = j.split("-").map(Number); return new Date(a, m - 1, d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); };
+const lisible = L.lisible;
 
 /* ---------- Stockage ---------- */
 let E = vide();
@@ -66,6 +66,31 @@ function rose() {
   return `<svg class="rose" viewBox="-205 -205 410 410" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g class="tourne" stroke="var(--mag)" stroke-width="1.5" fill="none" stroke-linejoin="round"><circle r="196"/><circle r="140"/><path d="${traits}"/>${etoile}<g fill="var(--mag)" stroke="none" font-family="Alegreya Sans" font-size="19" font-weight="700">${chiffres}</g></g></svg>`;
 }
 const cote = `<svg class="cote" viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M560 600C600 470 720 480 790 400S880 210 1010 170 1130 60 1200 40V600Z" fill="var(--fond2)"/><path d="M760 600C800 520 900 530 960 450S1040 310 1110 280 1170 220 1200 215V600Z" fill="var(--terre)" stroke="var(--trait)" stroke-width="2"/></svg>`;
+
+/* ---------- Résumé à voix haute ---------- */
+/* Voix de l'appareil uniquement : certaines voix de navigateur envoient le texte sur Internet, on les écarte. */
+const synthese = window.speechSynthesis;
+let parole = 0, enCours = []; // enCours garde les phrases en mémoire, sinon Chrome peut oublier d'annoncer la fin
+const voixFr = () => (synthese?.getVoices() || []).filter((v) => /^fr([-_]|$)/i.test(v.lang));
+function meilleureVoix() {
+  const note = (v) => (/^fr[-_]FR/i.test(v.lang) ? 4 : 0) + (/premium|enhanced|améliorée/i.test(v.name) ? 2 : 0) + (v.default ? 1 : 0) - (/eddy|flo\b|grand|reed|rocko|sandy|shelley/i.test(v.name) ? 3 : 0);
+  return voixFr().filter((v) => v.localService).sort((a, b) => note(b) - note(a))[0];
+}
+const boutonEcouter = (c) => synthese ? `<div class="actions"><button type="button" id="ecouter" data-agir="ecouter" data-id="${c.id}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5ZM15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/></svg><span>Écouter le résumé</span></button></div>` : "";
+function etatEcoute(oui) { const s = $("ecouter")?.querySelector("span"); if (s) s.textContent = oui ? "Arrêter la lecture" : "Écouter le résumé"; }
+function taire() { parole++; enCours = []; synthese?.cancel(); etatEcoute(false); }
+function ecouter(c) {
+  if (enCours.length) return taire();
+  const voix = meilleureVoix();
+  if (!voix) return dire(voixFr().length ? "Les voix françaises de ce navigateur passent par Internet : Boussole ne leur confie pas tes réponses." : "Aucune voix française trouvée. Ajoute-en une dans les réglages de ton appareil, à « synthèse vocale », puis réessaie.");
+  taire();
+  const moi = parole, phrases = L.resume(c, criteres(c), jourRef(c)).flatMap((t) => t.replace(/([.!?…])\s+/g, "$1\n").split("\n"));
+  enCours = phrases.map((t) => Object.assign(new SpeechSynthesisUtterance(t), { voice: voix, lang: voix.lang.replace("_", "-") }));
+  const fin = () => { if (moi === parole) { enCours = []; etatEcoute(false); } };
+  enCours[enCours.length - 1].onend = fin;
+  for (const u of enCours) { u.onerror = () => { if (moi === parole) { taire(); dire("La lecture s’est interrompue. Réessaie."); } }; synthese.speak(u); }
+  etatEcoute(true);
+}
 
 /* ---------- Écrans ---------- */
 const lienChoix = (c) => c.statut === "encours" ? `#c-${c.id}-${c.etape}` : `#f-${c.id}`;
@@ -139,7 +164,7 @@ const ECRANS = {
       return `<div class="critere pile"><h3><label for="p-${o.id}">${esc(L.nomOption(o))}</label></h3><textarea id="p-${o.id}" data-lie="pire.${o.id}.texte" rows="2" style="min-height:76px">${esc(p.texte)}</textarea><p>Tu t’en remettrais ?</p>${trois(`pire.${o.id}.remise`, [["oui", "Oui"], ["difficile", "Difficilement"], ["non", "Non"]], p.remise, `Se remettre du pire : ${L.nomOption(o)}`)}</div>`; }).join("")],
   ami: (c) => ["Que conseillerais-tu à un ami ?", "Un ami que tu aimes bien te raconte exactement cette situation. Tu lui dis quoi ?",
     `<textarea id="f-ami" data-lie="ami.texte" aria-label="Ton conseil">${esc(c.ami.texte)}</textarea><fieldset><legend>Au fond, tu le pousserais vers :</legend>${c.options.map((o) => radio("ami.option", o.id, c.ami.option === o.id, L.nomOption(o))).join("")}</fieldset>`],
-  resultat: (c) => ["Tes réponses, côte à côte", "Rien ici ne décide à ta place : ce sont tes mots.", blocResultat(c, criteres(c)) +
+  resultat: (c) => ["Tes réponses, côte à côte", "Rien ici ne décide à ta place : ce sont tes mots.", boutonEcouter(c) + blocResultat(c, criteres(c)) +
     `<div class="pile"><h2>Revoir une réponse</h2><div class="actions">${[["options", "Mes options"], ["retour", "Le retour en arrière"], ...(criteres(c).length ? [[`accord-${c.options[0].id}`, "La comparaison à ma boussole"]] : []), ["pire", "Le pire réaliste"], ["ami", "Le conseil à un ami"]].map(([e, t]) => `<a class="bouton second" href="#c-${c.id}-${e}">${t}</a>`).join("")}</div></div>`],
   decision: (c) => ["Qu’est-ce que tu décides ?", "Tu as le droit de ne pas suivre ce qui ressort. L’important est de savoir pourquoi.",
     `<fieldset><legend>Ma décision</legend>${c.options.map((o) => radio("decision.option", o.id, c.decision.option === o.id, L.nomOption(o))).join("")}</fieldset>
@@ -149,8 +174,9 @@ const ECRANS = {
     ${dates("decision.revoir", c.decision.revoir, [["Une semaine", L.ajouter(auj(), { jours: 7 })], ["Un mois", L.ajouter(auj(), { mois: 1 })], ["Trois mois", L.ajouter(auj(), { mois: 3 })], ["Six mois", L.ajouter(auj(), { mois: 6 })]])}`],
 };
 
+const jourRef = (c) => c.statut === "encours" ? auj() : c.decision.le || c.cree;
 function blocResultat(c, crit) {
-  const r = L.analyser(c, crit, c.statut === "encours" ? auj() : c.decision.le || c.cree);
+  const r = L.analyser(c, crit, jourRef(c));
   const bloc = (titre, l, cl) => l.length ? `<section class="bloc ${cl}"><h2>${titre}</h2><ul class="constats">${l.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>` : "";
   const mots = (l, g, t, cl = "") => { const x = l.filter((k) => k.genre === g); return x.length ? `<div class="${cl}"><dt>${t}</dt><dd>${esc(x.map((k) => k.texte).join(", "))}</dd></div>` : ""; };
   return `<div class="constate">${bloc("Ce qui ressort", r.ressort, "eau1")}${bloc("Ce qui se contredit", r.contradictions, "sable")}</div>` +
@@ -184,7 +210,7 @@ let repondre = "";
 function vueFiche(c) {
   const d = c.decision, du = c.statut === "decide" && d.revoir <= auj(), ouvert = du || repondre === c.id;
   const ligne = (t, v) => v ? `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>` : "";
-  return `<section class="bande eau1"><div class="pile"><p class="sujet">${esc(c.question)}</p><h1 tabindex="-1">${esc(L.nomOption(optionPar(c, d.option)))}</h1></div></section>
+  return `<section class="bande eau1"><div class="pile"><p class="sujet">${esc(c.question)}</p><h1 tabindex="-1">${esc(L.nomOption(optionPar(c, d.option)))}</h1>${boutonEcouter(c)}</div></section>
   ${ouvert ? `<section class="bande sable"><form id="retour" class="pile"><h2>C’était un bon choix ?</h2><p>Juge la décision avec ce que tu savais à l’époque, pas seulement la chance ou la malchance qui a suivi.</p>
     <fieldset aria-label="Ta réponse">${Object.entries(NOTES).map(([v, t]) => `<label class="choisir"><input type="radio" name="note" value="${v}"${c.bilan?.note === v ? " checked" : ""}><span>${t}</span></label>`).join("")}</fieldset>
     <label class="nom" for="appris">Ce que j’en retiens</label><textarea id="appris">${esc(c.bilan?.appris)}</textarea><p class="erreur" id="erreur" role="alert"></p>
@@ -225,6 +251,7 @@ function rendre() {
   else if (c && c.statut !== "encours") html = vueFiche(c);
   else html = ({ boussole: vueBoussole, bilan: vueBilan, reglages: vueReglages }[h] || vueAccueil)();
   if (html === null) return;
+  taire();
   if (h !== "boussole") attente = "";
   ecran.innerHTML = html;
   insecables(ecran);
@@ -301,6 +328,7 @@ ecran.addEventListener("change", async (e) => {
   restaurer(await f.text());
 });
 const AGIR = {
+  ecouter: (_, id) => ecouter(trouver(id)),
   reprendre: () => aller(`c-${attente}-question`),
   vite: () => aller(`c-${courant().id}-decision`),
   plusOption: (c = courant()) => { const o = { id: neufId("o"), type: "libre", texte: "" }; c.options.splice(c.options.filter((x) => x.type === "libre").length, 0, o); garder(); rendre(); $(`o-${o.id}`).focus(); },
@@ -334,6 +362,8 @@ ecran.addEventListener("click", (e) => {
 });
 
 addEventListener("hashchange", rendre);
+addEventListener("pagehide", taire);
+synthese?.getVoices(); // les voix se chargent en arrière-plan : on les demande dès l'ouverture
 addEventListener("storage", (e) => { if (e.key !== CLE) return; try { E = L.lire(JSON.parse(e.newValue)) || E; } catch { return; } rendre(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && /^(#accueil)?$/.test(location.hash) && document.activeElement?.id !== "brouillon") rendre(); });
 charger();

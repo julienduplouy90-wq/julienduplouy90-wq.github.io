@@ -9,6 +9,8 @@ const Logique = (() => {
     return jourDe(new Date(a, m - 1 + mois, Math.min(j, fin) + jours));
   }
 
+  const lisible = (jour) => { if (!jour) return ""; const [a, m, j] = jour.split("-").map(Number); return new Date(a, m - 1, j).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); };
+
   const RIEN = () => ({ id: "rien", type: "rien", texte: "" });
   const ESSAI = () => ({ id: "essai", type: "essai", texte: "" });
   const nouveauChoix = (question, id, jour) => ({
@@ -100,6 +102,38 @@ const Logique = (() => {
     return { ressort, contradictions, manques };
   }
 
+  /* Le résumé à écouter : une liste de phrases courtes, où les guillemets deviennent des pauses (certaines voix les prononcent). */
+  function resume(choix, criteres, jour) {
+    const fin = (t) => { const x = t.trim().replace(/[\s.,;:]+$/, ""); return /[?!…]$/.test(x) ? x : `${x}.`; };
+    const encours = choix.statut === "encours", d = choix.decision;
+    const r = analyser(choix, criteres, jour), noms = choix.options.map(nomOption);
+    const p = [`Voici le résumé de ton choix. ${fin(choix.question)}`];
+    if (encours && choix.echeance) p.push(choix.echeance <= jour ? "Tu veux décider aujourd’hui." : `Tu veux décider avant le ${lisible(choix.echeance)}.`);
+    p.push(`Tes options : ${noms.slice(0, -1).join(", ")}, ou ${noms[noms.length - 1]}.`);
+    for (const o of choix.options) {
+      const a = accordDe(choix, criteres, o), pire = choix.pire[o.id] || {}, l = [];
+      const mots = (x, g) => liste(x.filter((c) => c.genre === g).map((c) => c.texte.trim()));
+      if (mots(a.plus, "compte")) l.push(`te rapproche de : ${mots(a.plus, "compte")}`);
+      if (mots(a.plus, "refus")) l.push(`te protège de : ${mots(a.plus, "refus")}`);
+      if (mots(a.moins, "compte")) l.push(`t’éloigne de : ${mots(a.moins, "compte")}`);
+      if (l.length) p.push(`${nomOption(o)} : cette option ${l.join(", et ")}.`);
+      if ((pire.texte || "").trim()) p.push(`${l.length ? "" : `${nomOption(o)}. `}Au pire : ${fin(pire.texte)}${{ oui: " Tu t’en remettrais.", difficile: " Tu t’en remettrais difficilement." }[pire.remise] || ""}`);
+    }
+    if (r.ressort.length) p.push("Ce qui ressort.", ...r.ressort);
+    if (choix.ami.texte.trim()) p.push(`À un ami, tu dirais : ${fin(choix.ami.texte)}`);
+    if (r.contradictions.length) p.push("Ce qui se contredit.", ...r.contradictions);
+    if (encours) {
+      if (r.manques.length) p.push("Ce qu’il te manque pour trancher.", ...r.manques);
+      p.push("Voilà. Rien de tout ça ne décide à ta place. À toi de décider.");
+    } else {
+      p.push(`Tu as décidé : ${fin(nomOption(choix.options.find((o) => o.id === d.option)))}`);
+      if (d.pourquoi.trim()) p.push(`Pourquoi : ${fin(d.pourquoi)}`);
+      if (d.pas.trim()) p.push(`Ton premier pas : ${fin(d.pas)}`);
+      if (choix.statut === "decide") p.push(`Je te demanderai si c’était un bon choix le ${lisible(d.revoir)}.`);
+    }
+    return p.map((t) => t.replace(/\s*«\s*/g, ", ").replace(/\s*»/g, ",").replace(/^, /, "").replace(/: ?, /g, ": ").replace(/,+\s*([.,?!])/g, "$1").replace(/\s+/g, " ").trim());
+  }
+
   const aRevoir = (choix, jour) => choix.filter((c) => c.statut === "decide" && c.decision.revoir && c.decision.revoir <= jour);
 
   function tendances(choix) {
@@ -162,6 +196,6 @@ const Logique = (() => {
     return { v: 1, boussole: { compte: items(e.boussole.compte), refus: items(e.boussole.refus) }, choix, brouillon: txt(e.brouillon) };
   }
 
-  return { jourDe, ajouter, nouveauChoix, nomOption, criteresDe, etapes, accordDe, analyser, aRevoir, tendances, lire, liste };
+  return { jourDe, ajouter, lisible, resume, nouveauChoix, nomOption, criteresDe, etapes, accordDe, analyser, aRevoir, tendances, lire, liste };
 })();
 if (typeof module !== "undefined") module.exports = Logique;

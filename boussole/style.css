@@ -93,6 +93,7 @@ form:has(#retour-facile:checked) .vite{display:grid}
 .erreur{color:var(--mag);font-weight:700}.erreur:empty{display:none}
 
 /* Résultat */
+#ecouter{gap:10px}
 .constate{display:grid;gap:20px}
 @media(min-width:900px){.constate{grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}}
 .constats{margin:0;padding:0;list-style:none;display:grid;gap:12px}
