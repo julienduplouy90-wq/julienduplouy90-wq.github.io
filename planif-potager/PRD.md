@@ -29,7 +29,7 @@ Ne pas l'ajouter, même si c'est rapide à coder :
 
 Décisions de l'utilisateur du 2026-12-25 : l'app deviendra payante pour tous (paiement annuel sur le web, satisfait ou remboursé 30 jours, sans essai gratuit), et reste ouverte et gratuite tant que le paiement n'existe pas. Ajoutés : une question à l'ouverture (« Votre potager, c'est pour… ») avec e-mail facultatif (obligatoire depuis le 2026-12-26, voir plus bas), et un compte facultatif par e-mail (code à usage unique) pour retrouver ses potagers sur un autre appareil. L'app marche toujours sans compte. Paiement : plan dans `docs/PAIEMENT.md`, rien n'est construit ; aucun prix n'est affiché avant l'accord de l'utilisateur.
 
-Décision de l'utilisateur du 2026-12-26 (v105) : répondre à la question d'ouverture et donner son e-mail deviennent obligatoires pour utiliser l'appli. La case « nouvelles et conseils » est obligatoire aussi : une seule liste, sans tri. Sans réseau ou serveur en panne, l'appli s'ouvre et redemande à la visite suivante.
+Décision de l'utilisateur du 2026-12-26 (v106) : répondre à la question d'ouverture et donner son e-mail deviennent obligatoires pour utiliser l'appli. La case « nouvelles et conseils » est obligatoire aussi : une seule liste, sans tri. Sans réseau ou serveur en panne, l'appli s'ouvre et redemande à la visite suivante.
 
 Exception décidée par l'utilisateur (2026-12-23) : une liste d'attente pour une future version complète (`complete.js`, `attente.php`), afin de mesurer l'intérêt. Le même jour, l'utilisateur a demandé de développer cette version complète, une fonction à la fois (ordre dans `docs/AVANCEMENT.md`), en aperçu réservé (`?complete=1`). Le paiement reste hors cadre tant que l'intérêt n'est pas mesuré.
 

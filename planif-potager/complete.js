@@ -4,11 +4,11 @@
 function creerComplete({ $, info, ouvrirDlg, isoJour }) {
   const envoyer = async (x) => { const r = await fetch("attente.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(x) }); if (!r.ok) throw new Error(r.status); return r.json(); };
   // Une fois par jour et par appareil ; jamais pour un navigateur piloté par un robot de contrôle.
-  function compter(quoi) {
+  async function compter(quoi) {
     if (/\.hostingersite\.com$/.test(location.hostname)) return; // l'ancienne adresse envoie vers la nouvelle, qui compte
     if (aMoi() || navigator.webdriver || !/^http/.test(location.protocol)) return;
     const k = "planif-potager-" + quoi; let avant; try { avant = localStorage.getItem(k); if (avant === isoJour()) return; } catch { return; }
-    envoyer({ quoi, ...(avant ? { retour: true } : {}) }).then(() => { try { localStorage.setItem(k, isoJour()); } catch {} }, () => {}); // hors ligne : tant pis
+    await envoyer({ quoi, ...(avant ? { retour: true } : {}) }).then(() => { try { localStorage.setItem(k, isoJour()); } catch {} }, () => {}); // hors ligne : tant pis
   }
   // Les appareils du propriétaire ne sont pas comptés : tableau de bord ouvert ici, ou cinq touchers sur le titre « Réglages »
   // (l'app posée sur l'écran d'accueil de l'iPhone ne partage rien avec Safari).
@@ -34,5 +34,12 @@ function creerComplete({ $, info, ouvrirDlg, isoJour }) {
     catch { erreur("Cela n'a pas marché. Vérifiez votre connexion, puis réessayez."); }
     b.disabled = false;
   });
-  addEventListener("load", () => compter("ouverture"), { once: true }); // app.js a fini de démarrer
+  // « Déjà 120 personnes ont utilisé Mister Potager » (accueil et Réglages) : le total du serveur (0 tant qu'il est trop petit pour être montré), gardé pour l'affichage hors ligne.
+  const TOTAL = "planif-potager-total", direTotal = (n) => { document.querySelectorAll("[data-total]").forEach((p) => { p.textContent = `Déjà ${n.toLocaleString("fr-FR")} personnes ont utilisé Mister Potager`; p.hidden = !(n > 0); }); };
+  async function lireTotal() {
+    try { direTotal(+localStorage.getItem(TOTAL)); } catch { /* rien */ }
+    if (window.DEMO3D || !/^http/.test(location.protocol)) return;
+    try { const r = await fetch("attente.php?utilisateurs"), x = r.ok ? await r.json() : {}; if (Number.isInteger(x.n)) { direTotal(x.n); localStorage.setItem(TOTAL, x.n); } } catch { /* hors ligne : le dernier total connu reste */ }
+  }
+  addEventListener("load", () => compter("ouverture").finally(lireTotal), { once: true }); // app.js a fini de démarrer ; la personne qui arrive est déjà dans le total
 }

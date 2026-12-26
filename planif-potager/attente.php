@@ -6,11 +6,13 @@
                { quoi: "usage", choix }               compte une réponse à « Votre potager, c'est pour… », sans rien sur la personne
                { quoi: "nouvelles", email, choix, accord } garde l'adresse, la réponse, la date et le texte de l'accord
                { quoi: "essai" }                      dit si le serveur peut enregistrer
+   GET ?utilisateurs                                  combien de personnes ont utilisé l'appli depuis le début (public : juste ce nombre, et 0 tant qu'il est sous MONTRER_DES)
    GET ?bilan=<clé>                                   la page des résultats
    Les données sont rangées HORS de public_html : la mise en ligne vide ce dossier.
    Seule l'empreinte de la clé est ici : le dépôt est public. */
 const EMPREINTE = '91705b60932a9ae02b70a4f098b172c4ec45df71ea120c4114b71478e5ac229a';
 const MAX_PAR_JOUR = 500; // au-delà, un robot
+const MONTRER_DES = 100; // en dessous, l'appli n'affiche pas le nombre de personnes (choix de l'utilisateur) ; le tableau de bord, si
 // Réponses possibles à la question d'ouverture ; « passe » : la personne n'a pas répondu.
 const CHOIX = ['plaisir' => 'Le plaisir et la table', 'surplus' => 'Manger et vendre un peu le surplus', 'revenu' => 'En tirer un revenu', 'passe' => 'Passé'];
 // Texte exact de la case cochée, gardé avec chaque adresse (preuve de l'accord). Le changer = nouvelle version.
@@ -32,6 +34,7 @@ header { display: flex; align-items: center; gap: 12px; padding: 16px 0 14px; } 
 .btn { border: 1.5px solid var(--ligne); background: #fff; border-radius: 12px; padding: 8px 14px; min-height: 44px; font-weight: 500; } .rond { width: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; }
 .per { display: flex; gap: 4px; background: #e9ede3; border-radius: 14px; padding: 4px; } .per button { flex: 1; border: 0; background: none; border-radius: 11px; min-height: 44px; padding: 4px 6px; white-space: nowrap; } .per [aria-pressed="true"] { background: var(--vert); color: #fff; font-weight: 600; }
 .trois { background: var(--vert); color: #fff; border-radius: 20px; padding: 18px; display: grid; gap: 16px; } .trois ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .trois b { display: block; font-size: 40px; line-height: 1; font-weight: 700; margin-bottom: 6px; } .trois li { font-size: 15px; line-height: 1.25; } .trois p { border-top: 1px solid rgba(255,255,255,.25); padding-top: 14px; }
+.total { gap: 6px !important; } .total p { font-size: 18px; font-weight: 600; line-height: 1.25; } .total b { font-size: 40px; line-height: 1; font-weight: 700; color: var(--vert); margin-right: 4px; }
 .carte { background: #fff; border-radius: 20px; padding: 18px; display: grid; gap: 14px; }
 ul { list-style: none; margin: 0; padding: 0; }
 .graph { position: relative; touch-action: pan-y; border-radius: 8px; } .bars { display: flex; align-items: flex-end; height: 110px; border-bottom: 1px solid #cfd6c8; } .bars i { flex: 1 1 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; } .bars i::before { content: ""; width: calc(100% - 2px); max-width: 28px; height: var(--h); background: var(--feuille); border-radius: 4px 4px 0 0; } .bars i.la { background: #eef2e8; } .bars i.la::before { background: var(--vert); }
@@ -49,6 +52,7 @@ form { display: grid; gap: 10px; } label { display: grid; gap: 4px; font-size: 1
 <body>
 <header><img src="icones/mister-192.png" alt=""><div><h1>Tableau de bord</h1><small id="maj"></small></div><button type="button" class="btn rond" id="re" aria-label="Actualiser" title="Actualiser"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></header>
 <main>
+  <section class="carte total"><p><b id="nT"></b> <span id="tT"></span></p><small>Un appareil compte une seule fois, à sa première connexion.</small></section>
   <div class="per" role="group" aria-label="Période"><button type="button" data-p="7">7 jours</button><button type="button" data-p="30">30 jours</button><button type="button" data-p="0">Tout</button></div>
   <section class="trois" aria-label="Les chiffres"><ul><li><b id="nS"></b><span id="tS"></span></li><li><b id="nA"></b><span id="tA"></span></li><li><b id="nR"></b><span id="tR"></span></li></ul><p id="avis"></p></section>
   <section class="carte" id="jours"><h2>L'appli, jour par jour</h2><div class="graph" id="graph" tabindex="0" role="group" aria-label="Ouvertures de l'appli par jour. Flèches gauche et droite pour changer de jour."></div><p class="doux" id="lire" role="status"></p></section>
@@ -111,6 +115,7 @@ function lister(tout) {
 lister(false);
 $("#nouvL").hidden = !NV.length; $("#nouvT").textContent = `${f(NV.length)} e-mail${s(NV.length)} pour vos nouvelles`; copier("#copierN", ["email;reponse;date", ...NV.map((x) => x.join(";"))]);
 $("#attenteL").hidden = !A.length; $("#attenteT").textContent = `${f(A.length)} e-mail${s(A.length)} pour la version complète`; copier("#copierA", A.map((x) => x[0]));
+$("#nT").textContent = f(DON.total); $("#tT").textContent = `personne${s(DON.total)} ${DON.total > 1 ? "ont" : "a"} utilisé l'appli depuis le début`;
 $("#usageT").className = rep ? "" : "doux"; $("#usageT").textContent = rep ? "Leur potager, c'est pour…" : "Personne n'a encore dit à quoi sert son potager.";
 if (rep) $("#usage").innerHTML = REP.map(([k, t]) => `<li><span>${t}</span><b>${f(U[k] || 0)}</b></li>`).join("");
 // Ouvrir ce tableau suffit : sur ce navigateur, l'appli et le site ne comptent alors plus rien (complete.js, visite.js).
@@ -165,7 +170,15 @@ function modifier($d, $faire) {
   return $r;
 }
 
+// Un appareil compte une seule fois, à sa première connexion : ceux qui reviennent n'ajoutent personne.
+function utilisateurs($jours) { $n = 0; foreach ($jours as $v) $n += max(0, (int)($v['ouverture'] ?? 0) - (int)($v['ouverture_retour'] ?? 0)); return $n; }
+
 $methode = $_SERVER['REQUEST_METHOD'] ?? '';
+if ($methode === 'GET' && isset($_GET['utilisateurs'])) {
+  $d = dossier(); $x = $d && is_file("$d/attente.json") ? json_decode(file_get_contents("$d/attente.json"), true) : null;
+  if (!is_array($x)) repondre(503, ['ok' => false]);
+  $n = utilisateurs($x['jours'] ?? []); repondre(200, ['ok' => true, 'n' => $n >= MONTRER_DES ? $n : 0]);
+}
 if ($methode === 'GET') {
   if (!is_string($_GET['bilan'] ?? null) || !hash_equals(EMPREINTE, hash('sha256', $_GET['bilan']))) repondre(403, ['ok' => false]);
   // Une seule adresse pour ce tableau : c'est là que « mon appareil » est reconnu.
@@ -174,6 +187,7 @@ if ($methode === 'GET') {
   $x = ($d && is_file("$d/attente.json") ? json_decode(file_get_contents("$d/attente.json"), true) : null) ?: [];
   $jours = $x['jours'] ?? []; $liste = $x['liste'] ?? [];
   $don = ['auj' => date('Y-m-d'), 'heure' => date('H:i'), 'jours' => (object)[], 'liste' => array_map(null, array_map('strval', array_keys($liste)), array_values($liste))];
+  $don['total'] = utilisateurs($jours);
   $don['usage'] = (object)($x['usage'] ?? []);
   $don['nouvelles'] = array_map(fn($m, $v) => [(string)$m, $v['choix'] ?? '', $v['date'] ?? ''], array_keys($x['nouvelles'] ?? []), array_values($x['nouvelles'] ?? []));
   // Les comptes (compte.php) : adresse et date de création, lues en tête de fichier, sans ouvrir les potagers.

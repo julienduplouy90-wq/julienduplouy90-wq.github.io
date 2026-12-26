@@ -1,5 +1,5 @@
 "use strict";
-/* Entrée dans l'appli (obligatoire depuis la v105, demande de l'utilisateur) : la question « Votre potager, c'est pour… »,
+/* Entrée dans l'appli (obligatoire depuis la v106, demande de l'utilisateur) : la question « Votre potager, c'est pour… »,
    puis l'e-mail et la case « J'accepte de recevoir… », obligatoire aussi (choix de l'utilisateur :
    une seule liste, « nouvelles » dans attente.php, sans tri). La case n'est jamais cochée d'avance, et on peut se retirer
    dans les Réglages sans perdre l'accès. La fenêtre ne se ferme pas avant, et revient à chaque ouverture.
