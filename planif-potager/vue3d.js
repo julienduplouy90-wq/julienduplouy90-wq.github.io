@@ -17,7 +17,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
 
   async function ouvrir() {
     ouvrirDlg("#vue3dDlg");
-    $("#v3Charge").hidden = false;
+    $("#v3Charge").hidden = false; dlg.classList.remove("v3-vu"); clearTimeout(ouvrir.t); ouvrir.t = setTimeout(() => dlg.classList.add("v3-vu"), 9000); // l'aide s'efface au premier geste (ou après quelques secondes)
     try { T = T || (await import(`./vendor/three.module.min.js?v=${V3D}`)); }
     catch { dlg.close(); info("La vue 3D n'a pas pu se charger. Réessayez avec du réseau."); return; }
     if (!dlg.open) return;
@@ -574,7 +574,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
       const fs = [...doigts.values()];
       geste = { mode: n === 2 ? "pince" : "carte", A: sol(c.x, c.y), A1: n === 2 && sol(fs[0].x, fs[0].y), A2: n === 2 && sol(fs[1].x, fs[1].y), tourne: false, ang0: n === 2 ? Math.atan2(fs[1].y - fs[0].y, fs[1].x - fs[0].x) : 0, d0: c.d, dist0: dist, x0: c.x, y0: c.y, t0: performance.now(), deja: !!suite, traces: [] };
     };
-    const bas = (e) => { e.preventDefault(); touche = true; elan = null; toile.setPointerCapture(e.pointerId); doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (doigts.size > 2) return; commencer(e, doigts.size === 2); };
+    const bas = (e) => { e.preventDefault(); dlg.classList.add("v3-vu"); touche = true; elan = null; toile.setPointerCapture(e.pointerId); doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (doigts.size > 2) return; commencer(e, doigts.size === 2); };
     const bouge = (e) => {
       if (!doigts.has(e.pointerId) || !geste) return; doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const c = centre();
       if (Math.hypot(c.x - geste.x0, c.y - geste.y0) > 8) { geste.bouge = true; dernierTap = 0; }

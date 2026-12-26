@@ -121,6 +121,7 @@
 - Version 88 : on retourne la vue en faisant pivoter deux doigts (au-delà de 10°, pour ne pas tourner en zoomant) ; écran de chargement aux couleurs de la scène, avec une pousse animée (au lieu d'un aplat bleu), et « Fermer » reste accessible pendant le chargement.
 - Version 89 : le poulailler est dessiné comme sur le plan (parc grillagé sur poteaux, sol de terre battue, abri sur pieds à la place choisie, avec trappe et rampe, les poules et le coq) au lieu d'un bâtiment plein de la taille du parc ; plus réaliste : haie taillée feuillue, arbres au feuillage texturé avec branches, pelouse tondue en bandes, nuages, murs de la maison en crépi.
 - Version 90 : descendre jusqu'au ras du sol, vue horizontale à hauteur d'yeux (curseur « Hauteur » de Dessus à Sol, ou deux doigts qui montent ensemble ; au ras du sol, glisser fait avancer, reculer, se décaler) ; légumes réalistes faits de vraies feuilles courbées (rosettes frisées des salades, choux bleutés pommés, tomates à feuilles composées et grappes, courges à grandes feuilles lobées, fanes de carottes, éventail des poireaux, maïs avec épi et panicule…) ; brins d'herbe au lieu de pics.
+- Version 91 : commandes de la vue 3D plus discrètes pour laisser la place aux doigts (« Tout voir » dans la barre du haut, curseur et boutons plus petits, semi-transparents et rangés en bas, aide qui s'efface au premier geste).
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
