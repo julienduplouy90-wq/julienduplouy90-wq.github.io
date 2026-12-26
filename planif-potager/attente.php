@@ -5,6 +5,7 @@
                { quoi: "retrait", email }             l'efface, de la liste d'attente ET des nouvelles
                { quoi: "usage", choix }               compte une réponse à « Votre potager, c'est pour… », sans rien sur la personne
                { quoi: "nouvelles", email, choix, accord } garde l'adresse, la réponse, la date et le texte de l'accord
+               { quoi: "effacer", cle, email, compte } depuis le tableau de bord : retire l'adresse des listes ; compte: true supprime aussi le compte et ses potagers en ligne
                { quoi: "essai" }                      dit si le serveur peut enregistrer
    GET ?utilisateurs                                  combien de personnes ont utilisé l'appli depuis le début (public : juste ce nombre, et 0 tant qu'il est sous MONTRER_DES)
    GET ?bilan=<clé>                                   la page des résultats
@@ -43,6 +44,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 .ligne { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .ligne .btn { flex: none; }
 #insT b { font-size: 40px; line-height: 1; font-weight: 700; margin-right: 8px; color: var(--vert); } #inscrits .ligne { border-top: 1px solid var(--ligne); padding-top: 14px; }
 #ins li { padding: 10px 0; border-top: 1px solid var(--ligne); } #ins b { display: block; font-weight: 600; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+#ins .qui { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .suppr { flex: none; border: 0; background: none; color: #a3241c; min-height: 44px; padding: 0 2px; text-decoration: underline; text-underline-offset: 3px; }
+.sur { background: #fdf1ee; border-radius: 14px; padding: 14px; margin-top: 8px; display: grid; gap: 10px; } .sur div { display: flex; flex-wrap: wrap; gap: 8px; } .sur .rouge { background: #a3241c; border-color: #a3241c; color: #fff; } .sur .btn:disabled { opacity: .6; }
 #usage { margin-top: 8px; } #usage li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--ligne); } #usage b { font-weight: 600; white-space: nowrap; }
 details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; } summary::-webkit-details-marker { display: none; } summary::after { content: "▾"; color: var(--gris); } details[open] > summary::after { transform: rotate(180deg); }
 .reg { padding: 7px 18px; display: block; } .reg section { display: grid; gap: 10px; border-top: 1px solid var(--ligne); padding: 16px 0; } .etat { margin-left: auto; font-size: 14px; color: #8a4b00; }
@@ -57,7 +60,7 @@ form { display: grid; gap: 10px; } label { display: grid; gap: 4px; font-size: 1
   <div class="per" role="group" aria-label="Période"><button type="button" data-p="7">7 jours</button><button type="button" data-p="30">30 jours</button><button type="button" data-p="0">Tout</button></div>
   <section class="trois" aria-label="Les chiffres"><ul><li><b id="nS"></b><span id="tS"></span></li><li><b id="nA"></b><span id="tA"></span></li><li><b id="nR"></b><span id="tR"></span></li></ul><p id="avis"></p></section>
   <section class="carte" id="jours"><h2>L'appli, jour par jour</h2><div class="graph" id="graph" tabindex="0" role="group" aria-label="Ouvertures de l'appli par jour. Flèches gauche et droite pour changer de jour."></div><p class="doux" id="lire" role="status"></p></section>
-  <section class="carte" id="inscrits"><h2 id="insT"></h2><p class="doux" id="insD"></p>
+  <section class="carte" id="inscrits"><h2 id="insT"></h2><p class="doux" id="insD" role="status"></p>
     <ul id="ins"></ul><button type="button" class="btn" id="insPlus"></button>
     <div class="ligne" id="nouvL"><span id="nouvT"></span><button type="button" class="btn" id="copierN">Copier</button></div>
     <div class="ligne" id="attenteL"><span id="attenteT"></span><button type="button" class="btn" id="copierA">Copier</button></div></section>
@@ -104,18 +107,41 @@ G.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 
 $(".per").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (b) { per = +b.dataset.p; dessiner(); } }); $("#re").onclick = () => location.reload();
 // Les inscrits : une ligne par adresse, même si elle est dans plusieurs listes. Chaque bouton ne copie que les adresses qui ont donné cet accord-là.
 const copier = (id, lignes) => { $(id).onclick = async () => { const b = $(id); let ok = true; try { await navigator.clipboard.writeText(lignes.join("\n")); } catch { ok = false; } b.textContent = ok ? "Copié ✔" : "Copie impossible"; setTimeout(() => (b.textContent = "Copier"), 2000); }; };
-const NV = DON.nouvelles || [], A = [...DON.liste].reverse(), CP = DON.comptes || [], U = DON.usage || {}, REP = [["plaisir", "Le plaisir et la table"], ["surplus", "Manger et vendre un peu"], ["revenu", "En tirer un revenu"]], rep = REP.reduce((n, [k]) => n + (U[k] || 0), 0);
-const INS = new Map(), noter = (m, d, quoi) => { const x = INS.get(m) || { d, q: [] }; if (d && (!x.d || d < x.d)) x.d = d; x.q.push(quoi); INS.set(m, x); };
-CP.forEach(([m, d]) => noter(m, d, "a un compte")); NV.forEach(([m, , d]) => noter(m, d, "veut vos nouvelles")); A.forEach(([m, d]) => noter(m, d, "attend la version complète"));
-const TOUS = [...INS].sort((a, b) => (b[1].d || "").localeCompare(a[1].d || "")), DEBUT = 10;
-$("#insT").innerHTML = TOUS.length ? `<b>${f(TOUS.length)}</b>inscrit${s(TOUS.length)}` : "Pas encore d'inscrit"; $("#insD").textContent = TOUS.length ? "Une personne compte une seule fois. Les plus récents d'abord." : "Les adresses s'afficheront ici dès que quelqu'un laissera la sienne.";
-function lister(tout) {
-  $("#ins").replaceChildren(...TOUS.slice(0, tout ? TOUS.length : DEBUT).map(([m, x]) => { const li = document.createElement("li"), b = document.createElement("b"), p = document.createElement("small"); b.textContent = m; p.textContent = [x.d && `Le ${jour(x.d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}`, ...x.q].filter(Boolean).join(" · "); li.append(b, p); return li; }));
-  $("#ins").hidden = !TOUS.length; $("#insPlus").hidden = TOUS.length <= DEBUT; $("#insPlus").textContent = tout ? "Réduire la liste" : `Voir les ${f(TOUS.length)} inscrits`; $("#insPlus").onclick = () => { lister(!tout); if (tout) $("#inscrits").scrollIntoView(); };
+const U = DON.usage || {}, REP = [["plaisir", "Le plaisir et la table"], ["surplus", "Manger et vendre un peu"], ["revenu", "En tirer un revenu"]], rep = REP.reduce((n, [k]) => n + (U[k] || 0), 0), DEBUT = 10;
+const CLE = new URLSearchParams(location.search).get("bilan") || "";
+function inscrits(tout) {
+  const NV = DON.nouvelles || [], A = [...DON.liste].reverse(), INS = new Map(), noter = (m, d, quoi) => { const x = INS.get(m) || { d, q: [] }; if (d && (!x.d || d < x.d)) x.d = d; x.q.push(quoi); INS.set(m, x); };
+  (DON.comptes || []).forEach(([m, d]) => noter(m, d, "a un compte")); NV.forEach(([m, , d]) => noter(m, d, "veut vos nouvelles")); A.forEach(([m, d]) => noter(m, d, "attend la version complète"));
+  const TOUS = [...INS].sort((a, b) => (b[1].d || "").localeCompare(a[1].d || ""));
+  $("#insT").innerHTML = TOUS.length ? `<b>${f(TOUS.length)}</b>inscrit${s(TOUS.length)}` : "Pas encore d'inscrit"; $("#insD").textContent = TOUS.length ? "Une personne compte une seule fois. Les plus récents d'abord." : "Les adresses s'afficheront ici dès que quelqu'un laissera la sienne.";
+  $("#ins").replaceChildren(...TOUS.slice(0, tout ? TOUS.length : DEBUT).map(([m, x]) => {
+    const li = document.createElement("li"), q = document.createElement("div"), g = document.createElement("div"), b = document.createElement("b"), p = document.createElement("small"), k = document.createElement("button");
+    b.textContent = m; p.textContent = [x.d && `Le ${jour(x.d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}`, ...x.q].filter(Boolean).join(" · ");
+    q.className = "qui"; k.type = "button"; k.className = "suppr"; k.textContent = "Supprimer"; k.setAttribute("aria-label", `Supprimer ${m}`); k.onclick = () => demander(li, k, m, x.q, tout); g.append(b, p); q.append(g, k); li.append(q); return li;
+  }));
+  $("#ins").hidden = !TOUS.length; $("#insPlus").hidden = TOUS.length <= DEBUT; $("#insPlus").textContent = tout ? "Réduire la liste" : `Voir les ${f(TOUS.length)} inscrits`; $("#insPlus").onclick = () => { inscrits(!tout); if (tout) $("#inscrits").scrollIntoView(); };
+  $("#nouvL").hidden = !NV.length; $("#nouvT").textContent = `${f(NV.length)} e-mail${s(NV.length)} pour vos nouvelles`; copier("#copierN", ["email;reponse;date", ...NV.map((x) => x.join(";"))]);
+  $("#attenteL").hidden = !A.length; $("#attenteT").textContent = `${f(A.length)} e-mail${s(A.length)} pour la version complète`; copier("#copierA", A.map((x) => x[0]));
 }
-lister(false);
-$("#nouvL").hidden = !NV.length; $("#nouvT").textContent = `${f(NV.length)} e-mail${s(NV.length)} pour vos nouvelles`; copier("#copierN", ["email;reponse;date", ...NV.map((x) => x.join(";"))]);
-$("#attenteL").hidden = !A.length; $("#attenteT").textContent = `${f(A.length)} e-mail${s(A.length)} pour la version complète`; copier("#copierA", A.map((x) => x[0]));
+// Supprimer un inscrit : toujours une confirmation. Avec un compte, on peut ne retirer que l'adresse des listes.
+function demander(li, k, m, q, tout) {
+  document.querySelectorAll(".sur").forEach((x) => x.fermer());
+  const z = document.createElement("div"), p = document.createElement("p"), d = document.createElement("div"), compte = q.includes("a un compte"), listes = q.length > (compte ? 1 : 0);
+  const bouton = (t, c, fait) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn " + c; b.textContent = t; b.onclick = fait; d.append(b); return b; };
+  z.className = "sur"; p.setAttribute("role", "status"); k.hidden = true; z.fermer = () => { z.remove(); k.hidden = false; };
+  p.textContent = compte ? "Cette personne a un compte. Supprimer son compte efface aussi ses potagers gardés en ligne ; ceux de son appareil restent. C'est définitif." : "Son adresse disparaît de vos listes. Elle garde l'appli et son potager. C'est définitif.";
+  const partir = async (avecCompte) => {
+    const L = d.querySelectorAll("button"); L.forEach((b) => (b.disabled = true)); p.textContent = "Suppression…";
+    const r = await fetch("attente.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ quoi: "effacer", cle: CLE, email: m, compte: avecCompte }) }).then((r) => r.json()).catch(() => ({}));
+    if (!r.ok) { L.forEach((b) => (b.disabled = false)); p.textContent = "Cela n'a pas marché. Actualisez la page, puis réessayez."; return; }
+    const reste = (l) => (l || []).filter((x) => x[0] !== m); DON.nouvelles = reste(DON.nouvelles); DON.liste = reste(DON.liste); if (avecCompte) DON.comptes = reste(DON.comptes);
+    inscrits(tout); $("#insD").textContent = avecCompte || !compte ? `${m} est supprimé.` : `${m} est retiré de vos listes. Son compte reste.`;
+  };
+  if (listes && compte) bouton("Retirer des listes seulement", "", () => partir(false));
+  bouton(compte ? "Supprimer son compte" + (listes ? " et son e-mail" : "") : "Oui, supprimer", "rouge", () => partir(compte));
+  const non = bouton("Annuler", "", () => { z.fermer(); k.focus(); }); z.append(p, d); li.append(z); non.focus();
+}
+inscrits(false);
 $("#nT").textContent = f(DON.total); $("#tT").textContent = `personne${s(DON.total)} ${DON.total > 1 ? "ont" : "a"} utilisé l'appli depuis le début`;
 $("#usageT").className = rep ? "" : "doux"; $("#usageT").textContent = rep ? "Leur potager, c'est pour…" : "Personne n'a encore dit à quoi sert son potager.";
 if (rep) $("#usage").innerHTML = REP.map(([k, t]) => `<li><span>${t}</span><b>${f(U[k] || 0)}</b></li>`).join("");
@@ -125,7 +151,7 @@ const direMoi = () => { $("#moiE").textContent = moi === "1" ? "Cet appareil est
 $("#moiB").onclick = () => { moi = moi === "1" ? "0" : "1"; try { localStorage.setItem(MOI, moi); } catch {} direMoi(); }; direMoi();
 // Boîte e-mail des codes de connexion (compte.php), avec la clé de cette page.
 {
-  const cle = new URLSearchParams(location.search).get("bilan") || "", api = (x) => fetch("compte.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cle, ...x }) }).then((r) => r.json()).catch(() => ({}));
+  const cle = CLE, api = (x) => fetch("compte.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cle, ...x }) }).then((r) => r.json()).catch(() => ({}));
   const dire = (a) => { $("#etat").textContent = a ? "" : "boîte e-mail à brancher"; $("#mailE").textContent = a ? `Branchée : les codes partent de ${a}.` : "Pas encore branchée : les codes de connexion ne partent pas."; };
   api({ quoi: "etat-mail" }).then((r) => (r.ok ? dire(r.adresse) : ($("#mailE").textContent = "État inconnu : actualisez la page.")));
   $("#mailF").addEventListener("submit", async (e) => {
@@ -209,6 +235,18 @@ $d = dossier();
 if (!$d) repondre(500, ['ok' => false]);
 $jour = date('Y-m-d');
 
+// Le tableau de bord efface un inscrit : la clé de la page est exigée.
+if ($quoi === 'effacer') {
+  if (!is_string($q['cle'] ?? null) || !hash_equals(EMPREINTE, hash('sha256', $q['cle']))) { sleep(1); repondre(403, ['ok' => false]); }
+  $mail = is_string($q['email'] ?? null) ? $q['email'] : '';
+  if ($mail === '' || strlen($mail) > 200) repondre(422, ['ok' => false, 'erreur' => 'email']);
+  $ok = modifier($d, function (&$x) use ($mail) { unset($x['liste'][$mail], $x['nouvelles'][$mail]); return true; });
+  if ($ok && ($q['compte'] ?? false) === true) { // mêmes fichiers que compte.php, nommés par l'empreinte de l'adresse
+    $id = hash('sha256', 'mister-potager|' . $mail);
+    foreach (["$d/codes/$id.json", "$d/comptes/$id.json"] as $c) if (is_file($c) && !@unlink($c)) $ok = false;
+  }
+  repondre($ok ? 200 : 503, ['ok' => (bool)$ok]);
+}
 if ($quoi === 'essai') repondre(200, ['ok' => true]);
 if (in_array($quoi, ['ouverture', 'clic', 'site'], true)) {
   modifier($d, function (&$x) use ($quoi, $jour, $q) { foreach (($q['retour'] ?? false) === true ? [$quoi, $quoi . '_retour'] : [$quoi] as $k) $x['jours'][$jour][$k] = ($x['jours'][$jour][$k] ?? 0) + 1; return true; });
