@@ -152,7 +152,7 @@
   - le film de la pousse se voyait mal : il est préparé dès l'ouverture de l'appli, pèse 198 Ko au lieu de 432, et la 3D l'attend (2,5 s au plus) ;
   - bouton « Photo » de la vue 3D retiré (jugé inutile) ;
   - les Réglages disent que la photo aérienne est gardée en ligne avec le compte.
-  Prête, à mettre en ligne après accord.
+  En ligne aux deux adresses le 2026-12-26.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
