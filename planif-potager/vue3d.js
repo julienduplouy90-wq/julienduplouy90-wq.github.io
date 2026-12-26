@@ -25,13 +25,30 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
 
   // L'attente : une vraie pousse de tomate qui lève (img/pousse.mp4). Lue d'un bloc : Safari refuse une vidéo gardée hors ligne servie autrement.
   const vPousse = $("#v3Pousse"), calme = matchMedia("(prefers-reduced-motion: reduce)"); let film = null, vue1 = false;
+  /* Son petit bruit (img/pousse.mp3), à la première ouverture seulement. Le son se prépare dans le geste même, sinon l'iPhone le refuse ;
+     il suit le bouton silencieux et ne coupe pas la musique en cours. Réglages, « Son de la vue 3D : oui / non », gardé sur l'appareil. */
+  const SON = "planif-potager-son"; let son = null, volume = null, avecSon = true; try { avecSon = localStorage.getItem(SON) !== "0"; } catch { /* rien */ }
+  const direSon = () => { $("#v3Son").textContent = `Son de la vue 3D : ${avecSon ? "oui" : "non"}`; $("#v3Son").setAttribute("aria-pressed", avecSon); };
+  $("#v3Son").addEventListener("click", () => { avecSon = !avecSon; try { localStorage.setItem(SON, avecSon ? "1" : "0"); } catch { /* rien */ } direSon(); }); direSon();
+  function preparerSon() {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C || !avecSon || vue1 || calme.matches || (window.DEMO3D && DEMO3D.cadre)) return null;
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = "ambient";
+      son = new C(); son.resume().catch(() => {}); volume = son.createGain(); volume.gain.value = 0.6; volume.connect(son.destination);
+      return fetch(`img/pousse.mp3?v=${V3D}`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject())).then((b) => new Promise((f, g) => son.decodeAudioData(b, f, g))).catch(() => null);
+    } catch { return (son = volume = null); }
+  }
+  function taire() { if (!son) return; const s = son; volume.gain.setTargetAtTime(0, s.currentTime, 0.08); son = volume = null; setTimeout(() => s.close().catch(() => {}), 500); }
+
   async function pousser() {
+    const bruit = preparerSon();
     if (window.DEMO3D && DEMO3D.cadre) return;
     try { if (!film) { const r = await fetch(`img/pousse.mp4?v=${V3D}`); if (!r.ok) return; film = URL.createObjectURL(await r.blob()); } } catch { return; } // sans réseau la première fois : la photo suffit
     if ($("#v3Charge").hidden || !dlg.open) return;
     if (!vPousse.src) vPousse.src = film;
     vPousse.muted = true; vPousse.playbackRate = 1.25; vPousse.currentTime = 0.5; // les premières images ne montrent que la terre
     if (!calme.matches) await vPousse.play().catch(() => {});
+    if (bruit) bruit.then((b) => { if (!b || !son || $("#v3Charge").hidden) return; const n = son.createBufferSource(); n.buffer = b; n.connect(volume); n.start(0, Math.min(2, Math.max(0, (vPousse.currentTime - 0.5) / 1.25))); }); // calé sur l'image
   }
 
   // À la première ouverture, la pousse a le temps de sortir de terre (2,4 s au plus) ; ensuite la 3D s'ouvre dès qu'elle est prête.
@@ -55,11 +72,11 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
     try { construire(etat()); }
     catch (e) { dlg.close(); info("La vue 3D n'a pas pu s'afficher sur cet appareil."); console.warn(e); return; }
     await finPousse(debut); if (!dlg.open || neuve !== toile) return;
-    $("#v3Charge").hidden = true; actualiser();
+    $("#v3Charge").hidden = true; taire(); actualiser();
   }
 
   function fermer() {
-    cancelAnimationFrame(boucle); boucle = 0;
+    cancelAnimationFrame(boucle); boucle = 0; if (!dlg.open) taire();
     if (vue) vue.fin();
     jeter.forEach((x) => x.dispose()); jeter = [];
     if (rendu) { rendu.dispose(); rendu.forceContextLoss(); rendu = null; }
