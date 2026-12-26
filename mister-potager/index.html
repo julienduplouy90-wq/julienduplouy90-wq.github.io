@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-appli="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,20 +16,20 @@
   <link rel="icon" href="img/mister-64.png" type="image/png">
   <link rel="apple-touch-icon" href="img/mister-180.png">
   <link rel="preload" href="polices/mister.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <section class="jardin" id="haut">
     <header class="tete">
       <a href="#haut"><img src="img/mister-tete.webp" alt="" width="42" height="42">Mister Potager</a>
-      <nav aria-label="Sur cette page"><a href="#plan">Le plan</a><a href="#ecrans">Les écrans</a><a href="#questions">Questions</a></nav>
+      <nav aria-label="Sur cette page"><a href="#plan">Le plan</a><a href="#en3d">En 3D</a><a href="#ecrans">Les écrans</a><a href="#questions">Questions</a></nav>
       <a class="bouton petit" href="https://vintage-teal-wasp-29.hostingersite.com/" aria-label="Ouvrir l'application">Ouvrir<span>&nbsp;l'application</span></a>
     </header>
     <div class="scene">
       <div>
         <h1>Voyez votre potager avant de planter</h1>
         <p>Dessinez vos planches, choisissez vos légumes. Mister Potager vous dit quand semer, quoi récolter et combien.</p>
-        <a class="bouton" href="https://vintage-teal-wasp-29.hostingersite.com/">Ouvrir l'application</a>
+        <div class="choix"><a class="bouton" href="https://vintage-teal-wasp-29.hostingersite.com/">Ouvrir l'application</a><button type="button" class="bouton creux" data-visite="">Visiter en 3D</button></div>
         <small>Gratuit pour le moment. Sans compte, sans installation.</small>
       </div>
       <div class="vue" id="vue"><img class="la" src="img/jardin-07.webp" srcset="img/jardin-07-p.webp 720w, img/jardin-07.webp 1046w" sizes="(max-width: 860px) 100vw, 58vw" width="1046" height="842" alt="Jardin en 3D vu de haut : maison, serre, trois planches de légumes, arbres fruitiers et haie" fetchpriority="high"></div>
@@ -52,6 +52,16 @@
       </div>
     </section>
 
+    <section class="en3d" id="en3d">
+      <div>
+        <h2>Entrez dans votre jardin</h2>
+        <p>La vue 3D reprend votre plan tel quel. Tournez, zoomez, descendez au ras du sol. Touchez un légume pour savoir ce que c'est, ou faites passer les mois.</p>
+        <button type="button" class="bouton" data-visite="">Visiter en 3D</button>
+        <small>Un jardin d'exemple, dans la vraie vue 3D de l'application.</small>
+      </div>
+      <button type="button" class="film" data-visite="" aria-label="Visiter le jardin en 3D"><video src="img/visite.mp4" poster="img/visite.webp" width="1120" height="700" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></button>
+    </section>
+
     <section class="ecrans bande" id="ecrans">
       <h2>Quoi faire cette semaine, et ce que ça donnera</h2>
       <div class="trois">
@@ -67,13 +77,20 @@
       <ul><li>« J'ai récolté 2 kilos de tomates »</li><li>« J'ai planté 4 courgettes dans la planche 2 »</li><li>« Nouvelle planche de 2 m sur 1 m à côté de la maison »</li></ul>
     </section>
 
+    <section class="poules bande" id="poulailler">
+      <button type="button" class="film" data-visite="poules" aria-label="Voir le poulailler en 3D"><video src="img/poules.mp4" poster="img/poules.webp" width="960" height="600" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></button>
+      <div>
+        <h2>Le poulailler aussi</h2>
+        <p>Dites combien de poules vous voulez : l'application donne la taille du parc et de l'abri. En 3D, elles se promènent, picorent, et rentrent quand il pleut chez vous.</p>
+        <button type="button" class="bouton" data-visite="poules">Voir les poules en 3D</button>
+      </div>
+    </section>
+
     <section class="aussi bande">
       <h2>Aussi dans l'application</h2>
       <dl>
         <div><dt>Fais-moi mon potager</dt><dd>Dites combien vous êtes à table et ce que vous aimez : elle propose un plan complet, que vous gardez ou non.</dd></div>
-        <div><dt>La visite en 3D</dt><dd>Tournez autour de votre jardin, sous la météo du jour de votre commune.</dd></div>
         <div><dt>L'eau à prévoir</dt><dd>Le stock d'eau conseillé pour tout ce qui pousse chez vous.</dd></div>
-        <div><dt>Le poulailler</dt><dd>La taille du parc selon le nombre de poules, avec des conseils.</dd></div>
         <div><dt>Les protections</dt><dd>Voile, tunnel ou filet : lequel, pour quel légume, à quel moment.</dd></div>
         <div><dt>Le dossier à imprimer</dt><dd>Plan, calendrier et liste de graines, dans un PDF.</dd></div>
       </dl>
@@ -97,6 +114,10 @@
     </section>
   </main>
   <footer><span>Mister Potager</span><span>Photos de légumes : crédits dans les réglages de l'application</span></footer>
-  <script src="annee.js?v=1"></script>
+  <dialog class="visite" id="visite" aria-label="Visite du jardin en 3D">
+    <div id="visiteAttente"><p id="visiteMot" role="status">Le jardin arrive…</p><button type="button" class="bouton" id="visiteFermer">Fermer</button></div>
+  </dialog>
+  <script src="annee.js?v=2"></script>
+  <script src="visite.js?v=1"></script>
 </body>
 </html>

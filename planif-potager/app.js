@@ -1526,6 +1526,6 @@ if (premiereVisite) ouvrirAccueil(true);
 // L'app reste ouverte des jours sur un téléphone : on remet la date à jour au retour.
 let jourVu = isoJour();
 document.addEventListener("visibilitychange", () => { if (!document.hidden && isoJour() !== jourVu) { jourVu = isoJour(); moisN = ceMoisN(); rendre(); } });
-navigator.storage?.persist?.().catch(() => {}); // demande au navigateur de ne pas effacer le potager
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+if (!window.DEMO3D) navigator.storage?.persist?.().catch(() => {}); // demande au navigateur de ne pas effacer le potager
+if (!window.DEMO3D && "serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 }

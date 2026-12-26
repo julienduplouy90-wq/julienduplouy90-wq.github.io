@@ -960,7 +960,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
     // Deux nettetés : la courante, qui s'adapte à l'appareil, et la pleine, pour une image arrêtée ou une photo (au moins deux points par pixel d'écran, 12 millions au plus).
     let courante = rendu.getPixelRatio(), pleine = false;
     net = (max) => { const w = toile.clientWidth, h = toile.clientHeight; pleine = max; const v = max ? Math.max(courante, Math.min(3, Math.max(2, devicePixelRatio || 1), Math.sqrt(12e6 / Math.max(1, w * h)))) : courante; if (Math.abs(rendu.getPixelRatio() - v) > 0.01) rendu.setPixelRatio(v); eauT.value = (h * v) / Math.tan((cam.fov * Math.PI) / 360); };
-    taillage(); net(false); const ro = new ResizeObserver(taillage); ro.observe(toile); jeter.push({ dispose: () => ro.disconnect() });
+    taillage(); net(false); if (window.DEMO3D) { DEMO3D.viser = vue.viser; if (DEMO3D.depart) vue.viser(DEMO3D.depart); } const ro = new ResizeObserver(taillage); ro.observe(toile); jeter.push({ dispose: () => ro.disconnect() });
     rendu.shadowMap.autoUpdate = false; rendu.shadowMap.needsUpdate = true; // les ombres se calculent une seule fois (celles des poules les suivent à part)
     /* Le jardin bouge tout seul, 30 images par seconde au plus ; sous le doigt, autant d'images que l'appareil sait en faire.
        S'il peine, on baisse un peu la netteté, puis la cadence du vent : le toucher passe toujours en premier. */
@@ -1085,6 +1085,6 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
     dlg.addEventListener("keydown", touches);
     const pasZoom = (e) => e.preventDefault(); dlg.addEventListener("gesturestart", pasZoom); // Safari : pas de zoom de la page
     const clics = Object.entries(boutons).map(([id, f]) => { const b = $("#" + id), g = () => { touche = true; elan = null; f(); sale = true; }; b.addEventListener("click", g); return [b, g]; });
-    return { decaler: () => { decaler(); cadrer(); }, maj: () => { const r = maj(); if (r) versCurseur(); return r; }, cadrer, tenu: () => doigts.size > 0, sale: () => { sale = true; }, fin: () => { dlg.removeEventListener("keydown", touches); curseur.removeEventListener("input", surCurseur); ecoute.forEach(([t, f]) => toile.removeEventListener(t, f)); dlg.removeEventListener("gesturestart", pasZoom); clics.forEach(([b, g]) => b.removeEventListener("click", g)); } };
+    return { viser: (o) => { touche = true; elan = null; az = o.az; el = o.el; dist = o.dist; cible.x = o.x; cible.z = o.z; fixe(); placer(); }, decaler: () => { decaler(); cadrer(); }, maj: () => { const r = maj(); if (r) versCurseur(); return r; }, cadrer, tenu: () => doigts.size > 0, sale: () => { sale = true; }, fin: () => { dlg.removeEventListener("keydown", touches); curseur.removeEventListener("input", surCurseur); ecoute.forEach(([t, f]) => toile.removeEventListener(t, f)); dlg.removeEventListener("gesturestart", pasZoom); clics.forEach(([b, g]) => b.removeEventListener("click", g)); } };
   }
 }
