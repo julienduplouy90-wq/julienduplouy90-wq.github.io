@@ -48,14 +48,17 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
   }
 
   /* ---------- Textures dessinées (pas d'image à télécharger) ---------- */
-  function texture(taille, dessin, rep = 1) {
-    const c = document.createElement("canvas"); c.width = c.height = taille; const g = c.getContext("2d"); dessin(g, taille);
+  function texture(taille, dessin, rep = 1, haut = taille) {
+    const c = document.createElement("canvas"); c.width = taille; c.height = haut; const g = c.getContext("2d"); dessin(g, taille, haut);
     const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep, rep); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; jeter.push(t); return t;
   }
   const hasard = (graine) => { let s = graine >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); };
   function taches(g, n, couleurs, rmin, rmax, r) { for (let i = 0; i < n; i++) { g.fillStyle = couleurs[(r() * couleurs.length) | 0]; g.beginPath(); g.ellipse(r() * g.canvas.width, r() * g.canvas.height, rmin + r() * (rmax - rmin), rmin + r() * (rmax - rmin) * 0.7, r() * 3, 0, 7); g.fill(); } }
   const TEX = {
-    herbe: () => texture(256, (g, n) => { const r = hasard(7); g.fillStyle = "#5da83a"; g.fillRect(0, 0, n, n); taches(g, 900, ["#4f9a30", "#69b545", "#579f36", "#77bf4f"], 1, 4, r); }),
+    herbe: () => texture(256, (g, n) => { const r = hasard(7); g.fillStyle = "#5da83a"; g.fillRect(0, 0, n / 2, n); g.fillStyle = "#64b040"; g.fillRect(n / 2, 0, n / 2, n); taches(g, 1400, ["#4f9a30", "#69b545", "#579f36", "#77bf4f", "#4a8f2c"], 1, 3, r); }), // bandes de tonte d'un mètre
+    feuillage: () => texture(256, (g, n) => { const r = hasard(17); g.fillStyle = "#c9c9c9"; g.fillRect(0, 0, n, n); for (let i = 0; i < 1600; i++) { const v = (150 + r() * 105) | 0; g.fillStyle = `rgb(${v},${v},${v})`; g.beginPath(); g.ellipse(r() * n, r() * n, 3 + r() * 5, 1.5 + r() * 2.5, r() * 3, 0, 7); g.fill(); } g.fillStyle = "rgba(60,60,60,.35)"; for (let i = 0; i < 400; i++) g.fillRect(r() * n, r() * n, 2, 2); }),
+    enduit: () => texture(128, (g, n) => { const r = hasard(19); g.fillStyle = "#f1f1f1"; g.fillRect(0, 0, n, n); taches(g, 900, ["#e4e4e4", "#fafafa", "#dcdcdc"], 0.5, 1.5, r); }),
+    battue: () => texture(128, (g, n) => { const r = hasard(23); g.fillStyle = "#9c7a55"; g.fillRect(0, 0, n, n); taches(g, 500, ["#8a6a48", "#a98a63", "#7d5f40"], 1, 3, r); taches(g, 120, ["#6f9e3a", "#5d8f31"], 1, 3, r); }),
     terre: () => texture(128, (g, n) => { const r = hasard(3); g.fillStyle = "#5b3a24"; g.fillRect(0, 0, n, n); taches(g, 500, ["#4a2e1b", "#6b4630", "#3f2716", "#73503a"], 1, 3, r); }),
     bois: () => texture(128, (g, n) => { const r = hasard(5); g.fillStyle = "#a8743f"; g.fillRect(0, 0, n, n); for (let y = 0; y < n; y += 32) { g.fillStyle = r() > 0.5 ? "#9c6a37" : "#b07c46"; g.fillRect(0, y + 2, n, 28); g.fillStyle = "#6e4722"; g.fillRect(0, y, n, 2); } g.globalAlpha = 0.25; for (let i = 0; i < 60; i++) { g.fillStyle = "#6e4722"; g.fillRect(r() * n, r() * n, 10 + r() * 30, 1); } }),
     dalles: () => texture(128, (g, n) => { g.fillStyle = "#b9ad97"; g.fillRect(0, 0, n, n); g.fillStyle = "#ddd2bd"; for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) g.fillRect(x * 64 + 3, y * 64 + 3, 58, 58); }),
@@ -66,20 +69,24 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
     tuile: () => texture(128, (g, n) => { g.fillStyle = "#a8462a"; g.fillRect(0, 0, n, n); for (let y = 0; y < n; y += 16) { g.fillStyle = "#bf5734"; g.fillRect(0, y, n, 11); g.fillStyle = "#86351f"; for (let x = (y / 16) % 2 ? 8 : 0; x < n; x += 16) g.fillRect(x, y, 1, 16); } }),
     ardoise: () => texture(128, (g, n) => { g.fillStyle = "#3f454d"; g.fillRect(0, 0, n, n); for (let y = 0; y < n; y += 16) { g.fillStyle = "#4d545d"; g.fillRect(0, y, n, 13); g.fillStyle = "#2f343a"; for (let x = (y / 16) % 2 ? 10 : 0; x < n; x += 20) g.fillRect(x, y, 1, 16); } }),
   };
+  function grillage(L, H) { // mailles de 5 cm, transparentes entre les fils
+    if (!texCache.grille) texCache.grille = texture(64, (g, n) => { g.clearRect(0, 0, n, n); g.fillStyle = "rgba(90,104,92,.12)"; g.fillRect(0, 0, n, n); g.strokeStyle = "#56645a"; g.lineWidth = 8; g.beginPath(); g.moveTo(0, n / 2); g.lineTo(n / 2, 0); g.lineTo(n, n / 2); g.lineTo(n / 2, n); g.closePath(); g.stroke(); });
+    const t = texCache.grille.clone(); t.repeat.set(L / 0.08, H / 0.08); t.needsUpdate = true; jeter.push(t); return t;
+  }
   const texCache = {};
   const tex = (nom, rep = 1) => { const t = (texCache[nom] = texCache[nom] || TEX[nom]()).clone(); t.repeat.set(rep, rep); t.needsUpdate = true; jeter.push(t); return t; };
 
   /* ---------- Matières et formes ---------- */
   const mats = {};
   function mat(couleur, opt = {}) {
-    if (opt.map) { const m = new T.MeshLambertMaterial({ color: couleur, map: opt.map }); jeter.push(m); return m; }
+    if (opt.map) { const k = opt.cle && opt.cle + couleur; if (k && mats[k]) return mats[k]; const m = new T.MeshLambertMaterial({ color: couleur, map: opt.map, ...(opt.grille ? { transparent: true, opacity: 0.9, depthWrite: false, side: T.DoubleSide } : {}) }); jeter.push(m); if (k) mats[k] = m; return m; }
     const k = couleur + (opt.lisse ? "l" : "") + (opt.verre ? "v" : "");
     if (!mats[k]) { mats[k] = new T.MeshLambertMaterial({ color: couleur, flatShading: !!opt.facettes, ...(opt.verre ? { transparent: true, opacity: 0.28, depthWrite: false } : {})}); jeter.push(mats[k]); }
     return mats[k];
   }
   let F = null; // formes de base, de taille 1
   function formes() {
-    F = { boule: new T.IcosahedronGeometry(0.5, 2), petite: new T.IcosahedronGeometry(0.5, 0), cone: new T.ConeGeometry(0.5, 1, 6), cyl: new T.CylinderGeometry(0.5, 0.5, 1, 8), cube: new T.BoxGeometry(1, 1, 1), lame: new T.ConeGeometry(0.5, 1, 3) };
+    F = { boule: new T.IcosahedronGeometry(0.5, 2), feuilles: new T.IcosahedronGeometry(0.5, 3), petite: new T.IcosahedronGeometry(0.5, 0), cone: new T.ConeGeometry(0.5, 1, 6), cyl: new T.CylinderGeometry(0.5, 0.5, 1, 8), cube: new T.BoxGeometry(1, 1, 1), lame: new T.ConeGeometry(0.5, 1, 3) };
     Object.values(F).forEach((g) => jeter.push(g));
   }
   // Les végétaux sont regroupés par couleur en un seul objet : des centaines de plants restent fluides sur téléphone.
@@ -224,10 +231,11 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
         if (o.aspect === "bacheverte") return plat(null, "#2f5d34");
         return plat(o.aspect || "beton", null, o.type === "revetement" ? 0.008 : 0.014);
       }
-      case "maison": case "cabanon": case "poulailler": {
+      case "poulailler": return poulailler(o, x, z, L, W, ry, M, r);
+      case "maison": case "cabanon": {
         const mur = o.type === "maison" ? 2.6 : o.type === "cabanon" ? 2 : 1.1, toit = Math.min(L, W) * (o.aspect === "plat" ? 0 : 0.35);
         const cMur = o.type === "maison" ? (o.aspect === "brun" ? "#c9a27a" : "#efe4cf") : "#9b6b3c";
-        objet(new T.BoxGeometry(L, mur, W), mat(cMur), x, mur / 2, z, ry);
+        objet(new T.BoxGeometry(L, mur, W), o.type === "maison" ? mat(cMur, { map: tex("enduit", 1), cle: "enduit" }) : mat(cMur), x, mur / 2, z, ry);
         if (toit > 0) {
           const s = new T.Shape([new T.Vector2(-W / 2 - 0.25, 0), new T.Vector2(W / 2 + 0.25, 0), new T.Vector2(0, toit + 0.1)]);
           const g = new T.ExtrudeGeometry(s, { depth: L + 0.3, bevelEnabled: false }); g.translate(0, 0, -(L + 0.3) / 2); g.rotateY(Math.PI / 2);
@@ -255,7 +263,9 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
         const R = Math.min(L, W) / 2, sapin = /sapin|conif|pin|thuya/.test(o.aspect || ""), tronc = Math.max(1, R * 0.8);
         poser(F.cyl, "#7a5232", 0, tronc / 2, 0, 0.12 + R * 0.04, tronc, 0.12 + R * 0.04, 0, 0, 0, M);
         if (sapin) { for (let i = 0; i < 3; i++) poser(F.cone, "#2f6b3a", 0, tronc * 0.6 + i * R * 0.7 + R * 0.5, 0, R * 2 * (1 - i * 0.25), R * 1.2, R * 2 * (1 - i * 0.25), r() * 6, 0, 0, M); return; }
-        for (let i = 0; i < 6; i++) { const a = i * 1.05 + r(), d = i ? R * 0.45 : 0; poser(F.boule, choisir(["#4f9a37", "#5aa83f", "#468c32"], r), Math.cos(a) * d, tronc + R * (i ? 0.75 : 1), Math.sin(a) * d, R * 1.2, R * 1.0, R * 1.2, a, 0, 0, M); }
+        const vert = choisir(["#4f9a37", "#5aa83f", "#468c32", "#5c9e3a"], r), fe = mat(vert, { map: tex("feuillage", 1.5), cle: "feuillage" });
+        for (let i = 0; i < 2; i++) poser(F.cyl, "#6e4a2c", 0, tronc * 0.9, 0, 0.06, R * 1.1, 0.06, i * 1.6 + r(), 0.7, 0, M); // deux branches
+        for (let i = 0; i < 7; i++) { const a = i * 0.9 + r(), d = i ? R * (0.4 + r() * 0.15) : 0, g = F.feuilles.clone(); g.scale(R * (1.05 + r() * 0.25), R * (0.85 + r() * 0.25), R * (1.05 + r() * 0.25)); g.translate(Math.cos(a) * d, tronc + R * (i ? 0.7 + r() * 0.15 : 1.05), Math.sin(a) * d); g.applyMatrix4(M); objet(g, fe, 0, 0, 0, 0); }
         const coul = { pommier: "#d8312b", cerisier: "#b3122e", prunier: "#6b2f7a", poirier: "#d6c247", abricotier: "#f19a2b", pecher: "#f28c5c", kaki: "#f07a12", cognassier: "#e0c23a", figuier: "#5b3b5f", olivier: "#4a5a2a", fruitier: "#d8312b" }[o.aspect];
         if (coul) for (let i = 0; i < 14; i++) { const a = r() * 6.28, d = R * (0.78 + r() * 0.2), hh = tronc + R * (0.55 + r() * 0.4); poser(F.boule, coul, Math.cos(a) * d, hh, Math.sin(a) * d, 0.15, 0.15, 0.15, 0, 0, 0, M); }
         return;
@@ -263,7 +273,12 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
       case "arbuste": case "petitfruit": case "vigne": case "haie": {
         const haut = { haie: 1.6, vigne: 1.5, petitfruit: 1.1, arbuste: 1.1 }[o.type], n = Math.max(1, Math.round(L / Math.max(0.5, W * 0.9))), cs = o.type === "haie" ? ["#2f6b3a", "#356f3e", "#295f33"] : ["#4f9a37", "#5aa83f"];
         if (o.type === "vigne") for (let i = 0; i <= n; i++) poser(F.cyl, "#8a6a45", -L / 2 + (i * L) / n, haut / 2, 0, 0.05, haut, 0.05, 0, 0, 0, M);
-        for (let i = 0; i < n; i++) { const px = -L / 2 + ((i + 0.5) * L) / n; poser(F.boule, choisir(cs, r), px, haut * 0.55, 0, (L / n) * 1.25, haut * 1.05, W * 1.1, r() * 6, 0, 0, M); }
+        if (o.type === "haie") { // une haie taillée : un bloc feuillu aux bords adoucis
+          const fe = mat("#3f7d3a", { map: tex("feuillage", 2), cle: "feuillage" }), g = new T.BoxGeometry(L, haut * 0.9, W * 0.9, Math.max(2, Math.round(L * 2)), 4, 2), p = g.attributes.position;
+          for (let i = 0; i < p.count; i++) { const k = 1 + (Math.sin(p.getX(i) * 7.3) * Math.cos(p.getY(i) * 5.1) + Math.sin(p.getZ(i) * 9.7)) * 0.035; p.setXYZ(i, p.getX(i), p.getY(i) * k, p.getZ(i) * k); }
+          g.computeVertexNormals(); g.translate(0, haut * 0.45, 0); g.applyMatrix4(M); objet(g, fe, 0, 0, 0, 0);
+          const dessus = new T.CylinderGeometry(W * 0.45, W * 0.45, L, 10, 1).rotateZ(Math.PI / 2).scale(1, 0.45, 1); dessus.translate(0, haut * 0.9, 0); dessus.applyMatrix4(M); objet(dessus, fe, 0, 0, 0, 0);
+        } else for (let i = 0; i < n; i++) { const px = -L / 2 + ((i + 0.5) * L) / n; poser(F.boule, choisir(cs, r), px, haut * 0.55, 0, (L / n) * 1.25, haut * 1.05, W * 1.1, r() * 6, 0, 0, M); }
         const baies = { framboisier: "#d6264d", groseillier: "#e3242b", cassissier: "#2b1640", myrtillier: "#3a4a8a", murier: "#2b1640", maquereau: "#9bbf3a", fraisier: "#e3242b", rosier: "#e0457b", hortensia: "#7aa0e0", lavande: "#9a7fd1", noir: "#3b2350", blanc: "#cfd56a", kiwi: "#8a6a3a", lilas: "#b48ad6" }[o.aspect];
         if (baies) for (let i = 0; i < 10 * n; i++) poser(F.petite, baies, (r() - 0.5) * L, haut * (0.3 + r() * 0.6), (r() - 0.5) * W * 1.1, 0.07, 0.07, 0.07, 0, 0, 0, M);
         return;
@@ -294,6 +309,38 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
       case "robinet": case "elec": poser(F.cube, o.type === "elec" ? "#e6e2d6" : "#8a6a45", 0, 0.4, 0, 0.1, 0.8, 0.1, 0, 0, 0, M); poser(F.cube, o.type === "elec" ? "#2f6fb5" : "#b8bcc0", 0, 0.75, 0.06, 0.08, 0.08, 0.06, 0, 0, 0, M); return;
       case "banc": poser(F.cube, "#9b7249", 0, 0.45, 0, L, 0.06, Math.max(0.35, W), 0, 0, 0, M); for (const b of [-1, 1]) poser(F.cube, "#6b4a2f", (b * L) / 2.4, 0.22, 0, 0.06, 0.45, Math.max(0.35, W), 0, 0, 0, M); return;
       default: poser(F.cube, "#b9b3a6", 0, 0.25, 0, L, 0.5, W, 0, 0, 0, M);
+    }
+  }
+
+  /* ---------- Le poulailler (poules.js) : un parc grillagé avec son abri à la place choisie sur le plan ---------- */
+  function poulailler(o, x, z, L, W, ry, M, r) {
+    const bord = o.pts ? o.pts.map(([a, b]) => [a / 100, b / 100]) : [[-L / 2, -W / 2], [L / 2, -W / 2], [L / 2, W / 2], [-L / 2, W / 2]], H = 1.6;
+    objet(dalle(bord, 0.02), mat("#ffffff", { map: tex("battue", 0.8), cle: "battue" }), x, 0.012, z, ry, false);
+    const grille = (len, h) => mat("#ffffff", { map: grillage(len, h), grille: true });
+    bord.forEach(([a, b], i) => {
+      const [c, d] = bord[(i + 1) % bord.length], len = Math.hypot(c - a, d - b), n = Math.max(1, Math.round(len / 2)), th = -Math.atan2(d - b, c - a);
+      for (let k = 0; k < n; k++) poser(F.cyl, "#7a5a3a", a + ((c - a) * k) / n, H / 2, b + ((d - b) * k) / n, 0.08, H, 0.08, 0, 0, 0, M);
+      const mil = new T.Vector3((a + c) / 2, 0, (b + d) / 2).applyMatrix4(M), pan = new T.PlaneGeometry(len, H - 0.05), me = objet(pan, grille(len, H - 0.05), mil.x, H / 2, mil.z, ry + th, false); me.receiveShadow = false;
+      poser(F.cube, "#8a6a45", (a + c) / 2, H, (b + d) / 2, len, 0.04, 0.04, th, 0, 0, M);
+    });
+    const P = typeof cabanePoules === "function" ? cabanePoules(o) : { x: -o.l / 2 + 12, y: -o.w / 2 + 12, l: 150, w: 130 };
+    const bl = P.l / 100, bw = P.w / 100, cx = (P.x + P.l / 2) / 100, cz = (P.y + P.w / 2) / 100, h = 1.05, pied = 0.3, Mc = new T.Matrix4().multiplyMatrices(M, matrice(cx, 0, cz, 0));
+    for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) poser(F.cube, "#6e4a2c", (sx * bl) / 2.3, pied / 2, (sz * bw) / 2.3, 0.07, pied, 0.07, 0, 0, 0, Mc);
+    const c0 = new T.Vector3(0, 0, 0).applyMatrix4(Mc);
+    objet(new T.BoxGeometry(bl, h, bw), mat("#ffffff", { map: tex("bois", 1.5) }), c0.x, pied + h / 2, c0.z, ry);
+    const s = new T.Shape([new T.Vector2(-bw / 2 - 0.12, 0), new T.Vector2(bw / 2 + 0.12, 0), new T.Vector2(0, 0.45)]), g = new T.ExtrudeGeometry(s, { depth: bl + 0.2, bevelEnabled: false }); g.translate(0, 0, -(bl + 0.2) / 2); g.rotateY(Math.PI / 2);
+    objet(g, mat("#7a3b26"), c0.x, pied + h, c0.z, ry);
+    poser(F.cube, "#3a2616", 0, pied + 0.3, bw / 2 + 0.01, 0.3, 0.34, 0.03, 0, 0, 0, Mc); // la trappe
+    poser(F.cube, "#9b7249", 0, pied / 2, bw / 2 + 0.35, 0.28, 0.03, 0.75, 0, -0.45, 0, Mc); // la rampe
+    const n = Math.min(30, typeof nbPoules === "function" ? nbPoules(o.poules) : 3) + (o.coq ? 1 : 0), dedans = polyDedans(bord);
+    for (let i = 0; i < n; i++) {
+      let px = 0, pz = 0; for (let k = 0; k < 40; k++) { px = (r() - 0.5) * (L - 0.6); pz = (r() - 0.5) * (W - 0.6); if (dedans(px, pz) && (Math.abs(px - cx) > bl / 2 + 0.3 || Math.abs(pz - cz) > bw / 2 + 0.6)) break; }
+      const coq = o.coq && i === n - 1, plume = coq ? "#7a3a1c" : choisir(["#b5652d", "#f2ede3", "#8a4a22", "#d9a05b"], r), a = r() * 6.28, Mp = new T.Matrix4().multiplyMatrices(M, matrice(px, 0, pz, a)), k = coq ? 1.25 : 1;
+      poser(F.boule, plume, 0, 0.17 * k, 0, 0.26 * k, 0.2 * k, 0.18 * k, 0, 0, 0, Mp);
+      poser(F.boule, plume, 0.12 * k, 0.3 * k, 0, 0.11 * k, 0.12 * k, 0.1 * k, 0, 0, 0, Mp);
+      poser(F.cube, "#d9261c", 0.13 * k, 0.37 * k, 0, 0.06 * k, 0.05 * k, 0.02, 0, 0, 0, Mp);
+      poser(F.cone, "#e8a21a", 0.19 * k, 0.3 * k, 0, 0.03, 0.06, 0.03, 0, 0, -Math.PI / 2, Mp);
+      poser(F.cyl, "#e8a21a", 0, 0.04, 0, 0.015, 0.08, 0.015, 0, 0, 0, Mp);
     }
   }
 
@@ -366,7 +413,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, memo, rendre, annuler, demander,
     rendu = new T.WebGLRenderer({ canvas: toile, antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: false });
     rendu.setPixelRatio(Math.min(innerWidth < 820 ? 1.5 : 2, devicePixelRatio || 1)); rendu.shadowMap.enabled = true; rendu.shadowMap.type = T.PCFSoftShadowMap; rendu.outputColorSpace = T.SRGBColorSpace;
     rendu.toneMapping = T.ACESFilmicToneMapping; rendu.toneMappingExposure = 1.15;
-    scene = new T.Scene(); scene.background = texture(256, (g, n) => { const d = g.createLinearGradient(0, 0, 0, n); d.addColorStop(0, "#9fcbe6"); d.addColorStop(0.55, "#d8ecf3"); d.addColorStop(1, "#f3eee2"); g.fillStyle = d; g.fillRect(0, 0, n, n); });
+    scene = new T.Scene(); scene.background = texture(256, (g, n, hh) => { const d = g.createLinearGradient(0, 0, 0, hh); d.addColorStop(0, "#8ec0e2"); d.addColorStop(0.55, "#d8ecf3"); d.addColorStop(1, "#f3eee2"); g.fillStyle = d; g.fillRect(0, 0, n, hh); const r = hasard(31); g.filter = "blur(10px)"; for (let i = 0; i < 9; i++) { const x = r() * n, y = hh * (0.04 + r() * 0.22), w = 50 + r() * 90; g.fillStyle = "rgba(255,255,255,.5)"; for (let k = 0; k < 5; k++) { g.beginPath(); g.ellipse(x + (k - 2) * w * 0.28, y + (r() - 0.5) * 8, w * 0.32, 12 + r() * 10, 0, 0, 7); g.fill(); } } g.filter = "none"; }, 1, 512);
 
     // Sans terrain dessiné, les planches sont rangées côte à côte (et ne se déplacent pas ici).
     const P = (S.planches || []).filter((p) => p && p.cols), rangees = new Map();
