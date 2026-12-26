@@ -14,7 +14,7 @@ function creerMeteo({ signaler, isoJour, $, esc, etat, culture, casesValides, en
   // Aperçu réservé : ouvrir l'app avec ?complete=1 (et ?complete=0 pour l'enlever).
   const q = new URLSearchParams(location.search).get("complete"); try { if (q === "1") localStorage.setItem(CLE, "1"); if (q === "0") localStorage.removeItem(CLE); } catch {}
   let actif = q === "1"; try { actif = localStorage.getItem(CLE) === "1"; } catch {}
-  let donnees = null, etatM = "", essai = "", enCours = "", vu = "";
+  let donnees = null, etatM = "", essai = "", enCours = "", vu = "", attente = null;
   const lieuDe = () => { if (etat().lieu) return etat().lieu; try { return nettoyerLieu(JSON.parse(localStorage.getItem(LIEU))); } catch { return null; } }; // un nouveau potager reprend la dernière commune
   const deg = (t) => `${Math.round(t) < 0 ? "−" : ""}${Math.abs(Math.round(t))}\u00a0°C`, jourDe = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()), plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
   const cleJ = (d) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`, nomJ = (d, w = "long") => d.toLocaleDateString("fr-FR", { weekday: w });
@@ -90,7 +90,16 @@ function creerMeteo({ signaler, isoJour, $, esc, etat, culture, casesValides, en
       ${choixEssai()}<p class="note">${vieux ? `Prévisions de ${new Date(donnees.maj * 1000).toLocaleDateString("fr-FR", { weekday: "long", hour: "2-digit", minute: "2-digit" })}. ` : ""}Dans un creux ou un fond de vallée, il peut geler plus fort que prévu. D'après les données de <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a>), résumées par l'app.</p>`;
   }
   const choixEssai = () => `<div class="met-essai"><span>Voir un exemple :</span>${Object.entries(EXEMPLES).map(([k, x]) => `<button type="button" class="btn" data-met-e="${k}" aria-pressed="${essai === k}">${x.nom.split(",")[0]}</button>`).join("")}${essai ? '<button type="button" class="btn" data-met-e="">Vraie météo</button>' : ""}</div>`;
-  async function charger(force) {
+  function charger(force) { const l = lieuDe(); if (l && enCours === `${l.lat.toFixed(2)},${l.lon.toFixed(2)}`) return attente; return (attente = chercherTemps(force)); }
+  // Le temps qu'il fait en ce moment dans la commune (pour la vue 3D), ou null si on ne le sait pas. L'exemple choisi à l'écran passe avant.
+  async function maintenant() {
+    if (essai) { const [mn, mx, , c] = EXEMPLES[essai].t[0], gel = essai === "gel"; return { lieu: `Exemple : ${EXEMPLES[essai].nom}`, temp: gel ? Math.min(mn, ...EXEMPLES[essai].n) : mx, pluie: 0, vent: 3, dir: 270, signe: c === "☀️" ? "clearsky" : "cloudy" }; }
+    const l = lieuDe(); if (!l) return null; await charger(); if (!donnees) return { lieu: l.nom };
+    const t = Date.now() / 1000, p = donnees.pas.findLast ? donnees.pas.findLast((x) => x[0] <= t) : [...donnees.pas].reverse().find((x) => x[0] <= t);
+    if (!p || t > p[0] + p[1] * 3600 + 3600) return { lieu: l.nom };
+    return { lieu: l.nom, temp: p[2], pluie: (p[5] || 0) / (p[1] || 1), vent: p[7] ?? null, dir: p[8] ?? null, signe: p[6] || "" };
+  }
+  async function chercherTemps(force) {
     const l = lieuDe(), k = `${l.lat.toFixed(2)},${l.lon.toFixed(2)}`; if (enCours === k) return;
     if (vu !== k) { vu = k; donnees = null; etatM = ""; try { const g = JSON.parse(localStorage.getItem(GARDE)); if (g?.k === k && Array.isArray(g.pas) && Date.now() - g.maj * 1000 < 48 * H) donnees = g; } catch {} }
     if (!force && (etatM === "ko" || (donnees && Date.now() - (donnees.vu || 0) < H))) return;
@@ -99,12 +108,13 @@ function creerMeteo({ signaler, isoJour, $, esc, etat, culture, casesValides, en
     catch { if (enCours === k) etatM = "ko"; }
     if (enCours === k) { enCours = ""; dessiner(); }
   }
+  function choisirLieu() { $("#lieuQ").value = ""; $("#lieuListe").innerHTML = ""; $("#lieuAide").textContent = "Écrivez son nom ou son code postal."; ouvrirDlg("#lieuDlg"); $("#lieuQ").focus(); }
   $("#meteo").addEventListener("click", (e) => {
     const b = e.target.closest("[data-met]"), p = e.target.closest("[data-met-p]"), x = e.target.closest("[data-met-e]");
     if (x) { essai = x.dataset.metE; dessiner(); $("#meteo").scrollIntoView({ block: "nearest" }); }
     if (p) { const q = etat().planches.find((y) => y.id === p.dataset.metP); if (q) ouvrirPlanche(q); }
     if (b?.dataset.met === "encore") { etatM = ""; dessiner(); }
-    if (b?.dataset.met === "lieu") { $("#lieuQ").value = ""; $("#lieuListe").innerHTML = ""; $("#lieuAide").textContent = "Écrivez son nom ou son code postal."; ouvrirDlg("#lieuDlg"); $("#lieuQ").focus(); }
+    if (b?.dataset.met === "lieu") choisirLieu();
   });
   addEventListener("online", () => { etatM = ""; if (actif) dessiner(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && actif) dessiner(); });
@@ -123,5 +133,5 @@ function creerMeteo({ signaler, isoJour, $, esc, etat, culture, casesValides, en
   $("#lieuDlg form").addEventListener("submit", (e) => { if (e.submitter?.value !== "ok") e.preventDefault(); });
   $("#lieuQ").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("#lieuListe button")?.focus(); } });
   $("#lieuListe").addEventListener("click", (e) => { const b = e.target.closest("[data-lieu]"); if (!b) return; const c = trouve[+b.dataset.lieu], [x, y] = c.centre.coordinates; memo(); etat().lieu = { nom: c.nom, lat: +y.toFixed(2), lon: +x.toFixed(2) }; try { localStorage.setItem(LIEU, JSON.stringify(etat().lieu)); } catch {} essai = ""; etatM = ""; $("#lieuDlg").close(); rendre(); });
-  return { dessiner, parJour, conseils };
+  return { dessiner, parJour, conseils, maintenant, choisirLieu };
 }

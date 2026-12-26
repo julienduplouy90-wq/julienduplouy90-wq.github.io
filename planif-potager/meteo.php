@@ -1,6 +1,6 @@
 <?php
 /* Prévisions pour « La météo du potager » (meteo.js).
-   GET ?lat=43.06&lon=0.13  ->  { maj, pas: [[heure, heures, temp, min, max, pluie, ciel], ...] }
+   GET ?lat=43.06&lon=0.13  ->  { maj, pas: [[heure, heures, temp, min, max, pluie, ciel, vent (m/s), d'où il vient (degrés)], ...] }
    Source : MET Norway (api.met.no), CC BY 4.0. Leurs règles : passer par un serveur, s'identifier, garder la réponse
    jusqu'à son expiration. L'adresse du visiteur ne leur est donc jamais envoyée, et rien n'est noté ici sur lui. */
 const PAR_HEURE = 1500; // demandes à MET Norway, au plus
@@ -17,7 +17,7 @@ $lat = number_format($lat, 2, '.', ''); $lon = number_format($lon, 2, '.', ''); 
 $racine = rtrim($_SERVER['DOCUMENT_ROOT'] ?? '', '/');
 $d = dirname($racine) . '/donnees-planif-potager/meteo';
 if ($racine === '' || (!is_dir($d) && !@mkdir($d, 0750, true)) || !is_writable($d)) finir(500, ['ok' => false]);
-$f = "$d/{$lat}_{$lon}.json";
+$f = "$d/{$lat}_{$lon}_vent.json";
 $garde = is_file($f) ? json_decode(file_get_contents($f), true) : null;
 if ($garde && $garde['expire'] > time()) finir(200, $garde['rep']);
 $secours = fn($code) => $garde && $garde['rep']['maj'] > time() - 172800 ? finir(200, $garde['rep']) : finir($code, ['ok' => false]);
@@ -43,7 +43,7 @@ foreach ($serie as $i => $s) {
   $a = strtotime($s['time']); $b = isset($serie[$i + 1]) ? strtotime($serie[$i + 1]['time']) : $a + 21600;
   $n1 = $s['data']['next_1_hours'] ?? null; $n6 = $s['data']['next_6_hours'] ?? null; $long = $b - $a > 3600 || !$n1; $p = $long ? $n6 : $n1;
   $temp = $s['data']['instant']['details']['air_temperature'] ?? null; if ($temp === null) continue;
-  $pas[] = [$a, $long ? 6 : 1, $temp, $long ? ($n6['details']['air_temperature_min'] ?? $temp) : $temp, $long ? ($n6['details']['air_temperature_max'] ?? $temp) : $temp, $p['details']['precipitation_amount'] ?? 0, $p['summary']['symbol_code'] ?? ''];
+  $pas[] = [$a, $long ? 6 : 1, $temp, $long ? ($n6['details']['air_temperature_min'] ?? $temp) : $temp, $long ? ($n6['details']['air_temperature_max'] ?? $temp) : $temp, $p['details']['precipitation_amount'] ?? 0, $p['summary']['symbol_code'] ?? '', $s['data']['instant']['details']['wind_speed'] ?? null, $s['data']['instant']['details']['wind_from_direction'] ?? null];
 }
 $rep = ['ok' => true, 'maj' => time(), 'pas' => $pas];
 @file_put_contents($f, json_encode(['expire' => max($expire, time() + 1800), 'rep' => $rep]), LOCK_EX);

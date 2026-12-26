@@ -701,7 +701,7 @@ const meteo = creerMeteo({ signaler: (l) => signaler("meteo", l), isoJour: () =>
 creerComplete({ $, info: (t) => info(t), ouvrirDlg, isoJour: () => isoJour() });
 creerSondage({ $, info: (t) => info(t), ouvrirDlg });
 creerCompte({ $, esc: (t) => esc(t), info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg });
-creerVue3d({ $, etat: () => S, info: (t) => info(t), ouvrirDlg, plants: tousPlants, fiche: fiche3d });
+creerVue3d({ $, etat: () => S, info: (t) => info(t), ouvrirDlg, plants: tousPlants, fiche: fiche3d, meteo });
 // Vue 3D : ce qui est planté là où l'on touche. o : planche ou élément du jardin ; t : le plant touché, s'il y en a un.
 function fiche3d(o, t) {
   const nb = (n) => `${fmt(n)} plant${n > 1 ? "s" : ""}`, ou = esc(jardin.nomDe(o));
