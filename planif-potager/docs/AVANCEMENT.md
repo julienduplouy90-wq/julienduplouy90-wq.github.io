@@ -113,6 +113,8 @@
   - changement d'adresse préparé : remplir `NOUVELLE_ADRESSE` dans `compte.js` ; l'ancienne adresse propose alors « Emporter mes potagers » vers la nouvelle (ou il suffit de se connecter au compte sur la nouvelle adresse) ;
   - liens « Mentions légales », « Conditions », « Vos données » prévus dans les Réglages (`#liensLegaux`, masqués tant que les pages n'existent pas). Paiement : plan seulement, `docs/PAIEMENT.md`.
 
+- Version 84 (en aperçu, pas encore en ligne), demande de l'utilisateur du 2026-12-26 d'après sa vidéo : **vue 3D** du potager (`vue3d.js`), bouton « 3D » sur le plan. Le plan tel qu'il est, en volumes façon dessin animé : planches et bacs en bois (bacs sur pieds compris) avec chaque légume à sa forme, pelouse, allées, terrasse, maison, serre en verre, arbres fruitiers, haie, compost, récupérateur d'eau ; les éléments rares en volumes simples. On tourne au doigt, on zoome en pinçant, « Photo » partage une image. On ne modifie rien dans la vue 3D. Bibliothèque Three.js (MIT) rangée dans `vendor/`, chargée seulement à l'ouverture et gardée pour le hors-ligne : seule dépendance du projet, choisie par l'utilisateur.
+
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
 Une fonction à la fois, de la plus utile à la moins utile : 1. météo du potager (v57) ; 2. sauvegarde en ligne et compte (v81, en aperçu) ; 3. rappel de la semaine, avec l'alerte gel envoyée ; 4. plan partagé en famille ; 5. bilan de l'année en image ; 6. année suivante refaite.

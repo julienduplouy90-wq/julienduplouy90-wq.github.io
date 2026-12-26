@@ -1097,3 +1097,12 @@ body.epure .panneau:not(.leger) .ligne-nom { flex-wrap: wrap; } body.epure .pann
 .demenage { background: #fff5da; border-radius: 12px; padding: 12px 14px; display: grid; gap: 10px; } .demenage p { margin: 0; } .demenage[hidden] { display: none; }
 .liens-legaux { margin: 0; font-size: 14px; color: var(--gris); } .liens-legaux a { color: var(--vert); }
 #sondPasser { justify-content: center; color: var(--gris); }
+
+/* Vue 3D (vue3d.js) : plein écran */
+.vue3d { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: #bfe2f0; overflow: hidden; }
+.vue3d::backdrop { background: #bfe2f0; }
+#vue3dToile { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.v3-haut { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; justify-content: space-between; gap: 8px; }
+.v3-aide { position: absolute; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: 6px 12px; border-radius: 99px; background: rgba(20,56,42,.78); color: #fff; font-size: 13px; white-space: nowrap; pointer-events: none; }
+.v3-charge { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-size: 18px; font-weight: 600; color: var(--vert); pointer-events: none; }
+.v3-charge[hidden] { display: none; }

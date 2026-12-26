@@ -8,7 +8,7 @@ Lire `PRD.md` avant toute modification : c'est la référence du périmètre. Av
 
 - La V1 compte 5 fonctionnalités. Ne rien ajouter de la section « Hors cadre » du PRD, ni de sa propre initiative.
 - Une demande nouvelle : la classer d'abord (V1, V2 ou hors cadre) avec le test « si je la retire, l'app résout-elle encore le problème ? », puis mettre à jour `PRD.md` si l'utilisateur valide.
-- Garder la stack la plus simple : pas de framework, pas de build, pas de dépendance npm, pas de base de données.
+- Garder la stack la plus simple : pas de framework, pas de build, pas de dépendance npm, pas de base de données. Seule exception, choisie par l'utilisateur : Three.js pour la vue 3D, fichier rangé dans `vendor/` (pas d'npm), chargé à l'ouverture de la vue.
 
 ## Boucle de travail (une fonctionnalité ou un correctif à la fois)
 
