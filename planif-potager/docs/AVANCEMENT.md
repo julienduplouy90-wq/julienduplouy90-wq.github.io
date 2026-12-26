@@ -139,3 +139,4 @@ Une fonction à la fois, de la plus utile à la moins utile : 1. météo du pota
 ## Redéployer après un changement validé
 
 `NODE_USE_ENV_PROXY=1 node planif-potager/deploy-hostinger.mjs` (le domaine est noté dans `hostinger.json`).
+- **Version 95** : vue 3D, demande de l'utilisateur : bouton « Figer » qui arrête le mouvement et passe l'image en pleine netteté (« Animer » pour repartir, choix gardé) ; la photo est toujours prise en pleine netteté. Tour de contrôle sur PC : aide à la souris et touches du clavier (flèches, + et −, espace), arbres et haies sans trous, fenêtres et volets espacés, arrière de la maison, puits, mare, banc, robinet, portails et une dizaine de légumes redessinés, netteté qui ne baisse plus à tort sur un écran à 30 images par seconde. Pas encore en ligne.

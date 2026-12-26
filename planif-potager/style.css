@@ -1129,7 +1129,8 @@ body.epure .panneau:not(.leger) .ligne-nom { flex-wrap: wrap; } body.epure .pann
 /* v91 : commandes discrètes, pour laisser la place aux doigts */
 .v3-haut { align-items: flex-start; }
 .v3-haut .outil { height: 34px; min-height: 0; padding: 0 11px; font-size: 14px; background: rgba(255,253,247,.82); }
-.v3-haut #v3Tout { margin-left: auto; }
+.v3-haut #v3Figer { margin-left: auto; }
+#vue3dToile { cursor: grab; }
 .v3-boutons { top: auto; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 40px); transform: none; right: 8px; gap: 6px; }
 .v3-boutons .outil { width: 36px; height: 36px; font-size: 17px; background: rgba(255,253,247,.72); }
 .v3-hauteur { top: auto; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 40px); transform: none; left: 8px; padding: 5px 2px; gap: 3px; border-radius: 12px; background: rgba(255,253,247,.72); font-size: 10px; box-shadow: none; }
