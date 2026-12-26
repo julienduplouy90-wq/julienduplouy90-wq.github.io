@@ -153,7 +153,7 @@
   - bouton « Photo » de la vue 3D retiré (jugé inutile) ;
   - les Réglages disent que la photo aérienne est gardée en ligne avec le compte.
   En ligne aux deux adresses le 2026-12-26.
-- v115, demande de l'utilisateur du 2026-12-26 (potager importé, pas dans le même sens que la photo) : quand un jardin est déjà dessiné, il ne bouge plus ; la photo aérienne se pose dessous dans le sens le plus probable (`calerForme`, contour et maison), puis se glisse et se tourne à la main. On peut y revenir par « Terrain », « Tourner ou déplacer la photo ». Prête, à mettre en ligne après accord.
+- v115, demande de l'utilisateur du 2026-12-26 (potager importé, pas dans le même sens que la photo) : quand un jardin est déjà dessiné, il ne bouge plus ; la photo aérienne se pose dessous dans le sens le plus probable (`calerForme`, contour et maison), puis se glisse et se tourne à la main. On peut y revenir par « Terrain », « Tourner ou déplacer la photo ». En ligne aux deux adresses le 2026-12-26.
 
 ## Version complète : ordre de développement (demande de l'utilisateur, 2026-12-23)
 
