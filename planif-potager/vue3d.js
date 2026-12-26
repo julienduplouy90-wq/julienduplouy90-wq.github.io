@@ -198,9 +198,23 @@ function creerVue3d({ $, etat, info, ouvrirDlg }) {
 
   /* ---------- Le reste du jardin ---------- */
   const SOLS = { beton: "beton", dalles: "dalles", pave: "pave", gravier: "gravier", cailloux: "gravier", sable: "gravier", pouzzolane: "terre", bois: "bois", brf: "paille", ecorce: "terre", paille: "paille", paillage: "paille", terre: "terre", herbe: null, ardoise: "ardoise" };
+  const LINEAIRES = new Set(["haie", "cloture", "vigne", "petitfruit", "treillis", "portail", "portillon"]);
+  // Une forme plate (liste de points en mètres, x vers la droite, y vers le bas du plan), dessus à la hauteur 0, épaisse de `ep`.
+  // Les coordonnées de texture sont en mètres : une texture de répétition 0,8 fait un motif d'environ 1,2 m.
+  function dalle(pts, ep) {
+    const sh = new T.Shape(pts.map(([a, b]) => new T.Vector2(a, b)));
+    const g = new T.ExtrudeGeometry(sh, { depth: ep, bevelEnabled: false }); g.rotateX(Math.PI / 2); return g;
+  }
   function element(o) {
-    const x = o.x / 100, z = o.y / 100, L = Math.max(0.05, (o.l || 100) / 100), W = Math.max(0.05, (o.w || 100) / 100), ry = -((o.rot || 0) * Math.PI) / 180, M = matrice(x, 0, z, ry), r = hasard(Math.round(o.x * 7 + o.y * 13));
-    const plat = (nom, couleur, y = 0.012) => { const t = nom && SOLS[nom] !== undefined ? SOLS[nom] : nom; const m = t ? mat("#ffffff", { map: tex(t, Math.max(1, Math.round(Math.max(L, W) / 1.2))) }) : mat(couleur || "#5da83a"); const me = objet(new T.BoxGeometry(L, 0.02, W), m, x, y, z, ry, false); return me; };
+    let L = Math.max(0.05, (o.l || 100) / 100), W = Math.max(0.05, (o.w || 100) / 100), ry = -((o.rot || 0) * Math.PI) / 180;
+    const x = o.x / 100, z = o.y / 100, r = hasard(Math.round(o.x * 7 + o.y * 13));
+    if (LINEAIRES.has(o.type) && W > L && !o.pts) { [L, W] = [W, L]; ry -= Math.PI / 2; } // une clôture dessinée en hauteur sur le plan
+    const M = matrice(x, 0, z, ry);
+    const plat = (nom, couleur, y = 0.012) => {
+      const t = nom && SOLS[nom] !== undefined ? SOLS[nom] : nom, m = t ? mat("#ffffff", { map: tex(t, 0.8) }) : mat(couleur || "#5da83a");
+      const geo = o.pts ? dalle(o.pts.map(([a, b]) => [a / 100, b / 100]), 0.02) : dalle([[-L / 2, -W / 2], [L / 2, -W / 2], [L / 2, W / 2], [-L / 2, W / 2]], 0.02);
+      return objet(geo, m, x, y + 0.01, z, ry, false);
+    };
     switch (o.type) {
       case "allee": case "terrasse": case "revetement": {
         if (o.aspect === "bache" || o.aspect === "toile") return plat(null, "#2b2b2b");
@@ -249,10 +263,10 @@ function creerVue3d({ $, etat, info, ouvrirDlg }) {
         return;
       }
       case "cloture": case "portail": case "portillon": case "treillis": {
-        const h = o.type === "treillis" ? 1.8 : o.type === "cloture" ? 1.2 : 1.3, n = Math.max(1, Math.round(L / 2)), c = o.aspect === "metal" ? "#555b60" : "#9b7249";
-        for (let i = 0; i <= n; i++) poser(F.cube, c, -L / 2 + (i * L) / n, h / 2, 0, 0.08, h, 0.08, 0, 0, 0, M);
-        const barres = o.type === "cloture" ? 2 : o.type === "treillis" ? 6 : 5;
-        for (let i = 0; i < barres; i++) poser(F.cube, c, 0, (h * (i + 0.6)) / (barres + 0.2), 0, L, 0.06, 0.04, 0, 0, 0, M);
+        const h = o.type === "treillis" ? 1.8 : o.type === "cloture" ? 1.3 : 1.4, n = Math.max(1, Math.round(L / 1.8)), c = o.aspect === "metal" ? "#5b6268" : "#c08a55", fonce = o.aspect === "metal" ? "#3f454a" : "#8e5f33";
+        for (let i = 0; i <= n; i++) poser(F.cube, fonce, -L / 2 + (i * L) / n, h / 2, 0, 0.13, h, 0.13, 0, 0, 0, M);
+        const barres = o.type === "cloture" ? 3 : o.type === "treillis" ? 6 : 5;
+        for (let i = 0; i < barres; i++) poser(F.cube, c, 0, (h * (i + 0.6)) / (barres + 0.2), 0, L, 0.11, 0.06, 0, 0, 0, M);
         if (o.type === "treillis") for (let i = 0; i <= n * 4; i++) poser(F.cube, c, -L / 2 + (i * L) / (n * 4), h / 2, 0, 0.03, h, 0.03, 0, 0, 0, M);
         return;
       }
@@ -270,7 +284,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg }) {
         return;
       }
       case "puits": { const R = Math.min(L, W) / 2; poser(F.cyl, "#a8a296", 0, 0.4, 0, R * 2, 0.8, R * 2, 0, 0, 0, M); poser(F.cyl, "#2b5d7a", 0, 0.79, 0, R * 1.6, 0.02, R * 1.6, 0, 0, 0, M); for (const b of [-1, 1]) poser(F.cube, "#7a5232", b * R * 0.9, 1.2, 0, 0.08, 0.9, 0.08, 0, 0, 0, M); poser(F.cone, "#7a3b26", 0, 1.8, 0, R * 2.4, 0.5, R * 2.4, Math.PI / 4, 0, 0, M); return; }
-      case "mare": objet(new T.CylinderGeometry(0.5, 0.5, 1, 32).scale(L, 0.02, W), mat("#4aa3c8", { lisse: true }), x, 0.015, z, ry, false); objet(new T.CylinderGeometry(0.5, 0.5, 1, 32).scale(L + 0.3, 0.015, W + 0.3), mat("#9a9183"), x, 0.008, z, ry, false); return;
+      case "mare": if (o.pts) { objet(dalle(o.pts.map(([a, b]) => [a / 100, b / 100]), 0.02), mat("#4aa3c8", { lisse: true }), x, 0.025, z, ry, false); return; } objet(new T.CylinderGeometry(0.5, 0.5, 1, 32).scale(L, 0.02, W), mat("#4aa3c8", { lisse: true }), x, 0.015, z, ry, false); objet(new T.CylinderGeometry(0.5, 0.5, 1, 32).scale(L + 0.3, 0.015, W + 0.3), mat("#9a9183"), x, 0.008, z, ry, false); return;
       case "robinet": case "elec": poser(F.cube, o.type === "elec" ? "#e6e2d6" : "#8a6a45", 0, 0.4, 0, 0.1, 0.8, 0.1, 0, 0, 0, M); poser(F.cube, o.type === "elec" ? "#2f6fb5" : "#b8bcc0", 0, 0.75, 0.06, 0.08, 0.08, 0.06, 0, 0, 0, M); return;
       case "banc": poser(F.cube, "#9b7249", 0, 0.45, 0, L, 0.06, Math.max(0.35, W), 0, 0, 0, M); for (const b of [-1, 1]) poser(F.cube, "#6b4a2f", (b * L) / 2.4, 0.22, 0, 0.06, 0.45, Math.max(0.35, W), 0, 0, 0, M); return;
       default: poser(F.cube, "#b9b3a6", 0, 0.25, 0, L, 0.5, W, 0, 0, 0, M);
@@ -281,8 +295,8 @@ function creerVue3d({ $, etat, info, ouvrirDlg }) {
   function construire(S) {
     formes();
     rendu = new T.WebGLRenderer({ canvas: toile, antialias: true, powerPreference: "high-performance" });
-    rendu.setPixelRatio(Math.min(2, devicePixelRatio || 1)); rendu.shadowMap.enabled = true; rendu.shadowMap.type = T.PCFSoftShadowMap; rendu.outputColorSpace = T.SRGBColorSpace;
-    scene = new T.Scene(); scene.background = new T.Color("#bfe2f0");
+    rendu.setPixelRatio(Math.min(innerWidth < 820 ? 1.5 : 2, devicePixelRatio || 1)); rendu.shadowMap.enabled = true; rendu.shadowMap.type = T.PCFSoftShadowMap; rendu.outputColorSpace = T.SRGBColorSpace;
+    scene = new T.Scene(); scene.background = texture(256, (g, n) => { const d = g.createLinearGradient(0, 0, 0, n); d.addColorStop(0, "#cfe9f4"); d.addColorStop(1, "#f4efe1"); g.fillStyle = d; g.fillRect(0, 0, n, n); });
 
     // Où sont les planches : celles d'un jardin dessiné gardent leur place, les autres sont rangées côte à côte.
     const P = (S.planches || []).filter((p) => p && p.cols);
@@ -298,15 +312,13 @@ function creerVue3d({ $, etat, info, ouvrirDlg }) {
     let x1 = Infinity, x2 = -Infinity, z1 = Infinity, z2 = -Infinity;
     const voir = (x, z, d) => { x1 = Math.min(x1, x - d); x2 = Math.max(x2, x + d); z1 = Math.min(z1, z - d); z2 = Math.max(z2, z + d); };
     if (S.terrain) { voir(0, 0, 0); voir(S.terrain.l / 100, S.terrain.w / 100, 0); }
-    P.forEach((p, i) => voir(places[i][0], places[i][1], Math.max(p.cols, p.rows) * CASE / 2));
-    objets.forEach((o) => voir(o.x / 100, o.y / 100, Math.max(o.l || 0, o.w || 0) / 200));
+    if (!S.terrain) P.forEach((p, i) => voir(places[i][0], places[i][1], Math.max(p.cols, p.rows) * CASE / 2 + 0.8)); // avec un terrain, on cadre sur ses limites
     if (!Number.isFinite(x1)) { x1 = z1 = 0; x2 = z2 = 4; }
     const cx = (x1 + x2) / 2, cz = (z1 + z2) / 2, taille = Math.max(3, x2 - x1, z2 - z1);
 
-    // Pelouse : le terrain, et de l'herbe autour jusqu'à l'horizon
-    const fond = Math.max(100, taille * 12);
-    objet(new T.PlaneGeometry(fond, fond).rotateX(-Math.PI / 2), mat("#ffffff", { map: tex("herbe", Math.round(fond / 2)) }), cx, 0, cz, 0, false);
-    scene.fog = new T.Fog("#bfe2f0", taille * 3, taille * 7);
+    // Le terrain, comme une maquette : pelouse dessus, terre sur les bords ; rien autour.
+    const bord = S.terrain ? (S.terrain.pts || [[0, 0], [S.terrain.l, 0], [S.terrain.l, S.terrain.w], [0, S.terrain.w]]).map(([a, b]) => [a / 100, b / 100]) : [[x1, z1], [x2, z1], [x2, z2], [x1, z2]];
+    const socle = objet(dalle(bord, 0.45), [mat("#ffffff", { map: tex("herbe", 0.5) }), mat("#ffffff", { map: tex("terre", 1.5) })], 0, 0, 0, 0, false); socle.castShadow = false;
 
     P.forEach((p, i) => planche(p, places[i][0], places[i][1], places[i][2]));
     objets.sort((a, b) => ({ revetement: 0, terrasse: 1, allee: 2 }[a.type] ?? 9) - ({ revetement: 0, terrasse: 1, allee: 2 }[b.type] ?? 9)).forEach(element);
@@ -319,35 +331,77 @@ function creerVue3d({ $, etat, info, ouvrirDlg }) {
     soleil.castShadow = true; Object.assign(soleil.shadow.camera, { left: -d, right: d, top: d, bottom: -d, near: 0.5, far: taille * 4 }); soleil.shadow.mapSize.set(innerWidth < 820 ? 1024 : 2048, innerWidth < 820 ? 1024 : 2048); soleil.shadow.bias = -0.0005; soleil.shadow.normalBias = 0.02;
 
     cam = new T.PerspectiveCamera(40, 1, 0.1, taille * 10);
-    vue = controles(new T.Vector3(cx, 0.3, cz), taille);
-    const taillage = () => { const w = toile.clientWidth, h = toile.clientHeight; if (!w || !h) return; rendu.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < h ? 52 : 40; cam.updateProjectionMatrix(); };
+    vue = controles({ cx, cz, lx: x2 - x1, lz: z2 - z1, taille });
+    const taillage = () => { const w = toile.clientWidth, h = toile.clientHeight; if (!w || !h) return; rendu.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < h ? 50 : 40; cam.updateProjectionMatrix(); vue.cadrer(); };
     taillage(); const ro = new ResizeObserver(taillage); ro.observe(toile); jeter.push({ dispose: () => ro.disconnect() });
-    const tour = () => { boucle = requestAnimationFrame(tour); vue.maj(); rendu.render(scene, cam); };
+    const tour = () => { boucle = requestAnimationFrame(tour); if (vue.maj()) rendu.render(scene, cam); };
     tour();
   }
 
-  /* ---------- Tourner, zoomer, glisser ---------- */
-  function controles(cible, taille) {
-    let az = 0.35, el = 0.85, dist = taille * 1.25, auto = true;
-    const doigts = new Map(); let avant = null;
-    const borne = () => { el = Math.max(0.18, Math.min(1.45, el)); dist = Math.max(1.5, Math.min(taille * 3, dist)); };
-    const maj = () => { if (auto) az += 0.0015; const D = Math.max(dist, (dist / 1.25) * 0.55 / (Math.tan((cam.fov * Math.PI) / 360) * cam.aspect)); /* tout le jardin tient dans la largeur, même téléphone debout */ cam.position.set(cible.x + D * Math.cos(el) * Math.sin(az), cible.y + D * Math.sin(el), cible.z + D * Math.cos(el) * Math.cos(az)); cam.lookAt(cible); };
+  /* ---------- Tourner, zoomer, se déplacer ----------
+     Un doigt : tourner autour du jardin (et le pencher en glissant vers le haut ou le bas).
+     Deux doigts : pincer pour zoomer, vers l'endroit pincé ; glisser pour se déplacer. Toucher deux fois : zoomer là.
+     Boutons pour ceux qui préfèrent : tourner, zoomer, « Tout voir ». Les mouvements des boutons sont adoucis. */
+  function controles({ cx, cz, lx, lz, taille }) {
+    const cible = new T.Vector3(cx, 0.3, cz), but = { az: 0.4, el: 0.9, dist: taille, x: cx, z: cz };
+    let az = but.az, el = but.el, dist = but.dist, touche = false, sale = true;
+    const doigts = new Map(); let avant = null, dernierTap = 0;
+    const borne = (o) => { o.el = Math.max(0.25, Math.min(1.45, o.el)); o.dist = Math.max(2, Math.min(taille * 3, o.dist)); };
+    // La distance qui montre tout le jardin, selon l'écran (téléphone debout ou ordinateur)
+    const ensemble = (a, e) => { // on cherche la plus petite distance où les coins du jardin tiennent tous à l'écran
+      const coins = []; for (const x of [cx - lx / 2, cx + lx / 2]) for (const z of [cz - lz / 2, cz + lz / 2]) for (const y of [0, 2.5]) coins.push(new T.Vector3(x, y, z));
+      const tient = (d) => { cam.position.set(cx + d * Math.cos(e) * Math.sin(a), 0.3 + d * Math.sin(e), cz + d * Math.cos(e) * Math.cos(a)); cam.lookAt(cx, 0.3, cz); cam.updateMatrixWorld(); return coins.every((c) => { const v = c.clone().project(cam); return Math.abs(v.x) < 0.92 && Math.abs(v.y) < 0.8 && v.z < 1; }); };
+      let lo = 2, hi = taille * 3; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (tient(m)) hi = m; else lo = m; } return hi;
+    };
+    const cadrer = (force) => { if (touche && !force) return; but.az = 0.4; but.el = 0.9; but.x = cx; but.z = cz; but.dist = ensemble(but.az, but.el); if (!touche) { az = but.az; el = but.el; dist = but.dist; cible.x = cx; cible.z = cz; } sale = true; };
+    const sol = (px, py) => { // le point du sol sous le doigt
+      const r = toile.getBoundingClientRect(), v = new T.Vector3(((px - r.left) / r.width) * 2 - 1, -((py - r.top) / r.height) * 2 + 1, 0.5).unproject(cam).sub(cam.position).normalize();
+      if (v.y > -0.02) return null; const t = (0.3 - cam.position.y) / v.y; return cam.position.clone().addScaledVector(v, t);
+    };
+    const zoomVers = (f, px, py) => { // f < 1 : on s'approche, en gardant le point pincé sous les doigts
+      const p = px == null ? null : sol(px, py), d0 = dist; dist = Math.max(2, Math.min(taille * 3, dist * f)); const k = 1 - dist / d0;
+      if (p) { cible.x += (p.x - cible.x) * k; cible.z += (p.z - cible.z) * k; }
+      Object.assign(but, { dist, x: cible.x, z: cible.z }); sale = true;
+    };
+    const maj = () => {
+      const lisse = 0.18, avantPos = az + el + dist + cible.x + cible.z;
+      az += (but.az - az) * lisse; el += (but.el - el) * lisse; dist += (but.dist - dist) * lisse; cible.x += (but.x - cible.x) * lisse; cible.z += (but.z - cible.z) * lisse;
+      const bouge = Math.abs(az + el + dist + cible.x + cible.z - avantPos) > 1e-5;
+      if (!bouge && !sale) return false;
+      cam.position.set(cible.x + dist * Math.cos(el) * Math.sin(az), cible.y + dist * Math.sin(el), cible.z + dist * Math.cos(el) * Math.cos(az)); cam.lookAt(cible);
+      sale = false; return true;
+    };
     const etat = () => { const l = [...doigts.values()]; if (l.length === 1) return { x: l[0].x, y: l[0].y, n: 1 }; const [a, b] = l; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y), n: 2 }; };
-    const bas = (e) => { auto = false; toile.setPointerCapture(e.pointerId); doigts.set(e.pointerId, { x: e.clientX, y: e.clientY, bouton: e.button }); avant = etat(); };
+    const bas = (e) => {
+      touche = true; toile.setPointerCapture(e.pointerId); doigts.set(e.pointerId, { x: e.clientX, y: e.clientY, bouton: e.button }); avant = etat();
+      if (doigts.size === 1) { const t = performance.now(); if (t - dernierTap < 300) zoomVers(0.55, e.clientX, e.clientY); dernierTap = t; }
+    };
     const bouge = (e) => {
       if (!doigts.has(e.pointerId)) return; doigts.set(e.pointerId, { ...doigts.get(e.pointerId), x: e.clientX, y: e.clientY }); const n = etat();
       if (!avant || n.n !== avant.n) { avant = n; return; }
-      const dx = n.x - avant.x, dy = n.y - avant.y, k = 2.4 / Math.max(300, toile.clientHeight);
-      const glisser = n.n === 2 || [...doigts.values()][0].bouton === 2;
-      if (n.n === 2 && avant.d) dist *= avant.d / Math.max(1, n.d);
-      if (glisser) { const s = dist * k * 0.6, cA = Math.cos(az), sA = Math.sin(az); cible.x -= (dx * cA + dy * sA) * s; cible.z -= (-dx * sA + dy * cA) * s; }
-      else { az -= dx * k; el += dy * k; }
-      borne(); avant = n;
+      const dx = n.x - avant.x, dy = n.y - avant.y, k = 3.2 / Math.max(320, toile.clientWidth);
+      if (Math.abs(dx) + Math.abs(dy) > 3) dernierTap = 0;
+      if (n.n === 2 || [...doigts.values()][0].bouton === 2) { // se déplacer (et zoomer en pinçant)
+        if (n.n === 2 && avant.d && n.d) zoomVers(avant.d / n.d, n.x, n.y);
+        const s = (dist * 1.6) / Math.max(320, toile.clientHeight), cA = Math.cos(az), sA = Math.sin(az);
+        cible.x -= (dx * cA + dy * sA) * s; cible.z -= (-dx * sA + dy * cA) * s;
+      } else { az -= dx * k; el += dy * k * 0.5; } // tourner surtout ; pencher doucement
+      but.az = az; but.el = el; but.dist = dist; but.x = cible.x; but.z = cible.z; borne(but); el = but.el; dist = but.dist; sale = true; avant = n;
     };
     const haut = (e) => { doigts.delete(e.pointerId); avant = doigts.size ? etat() : null; };
-    const molette = (e) => { e.preventDefault(); auto = false; dist *= Math.exp(e.deltaY * 0.001); borne(); };
-    const menu = (e) => e.preventDefault();
-    toile.addEventListener("pointerdown", bas); toile.addEventListener("pointermove", bouge); toile.addEventListener("pointerup", haut); toile.addEventListener("pointercancel", haut); toile.addEventListener("wheel", molette, { passive: false }); toile.addEventListener("contextmenu", menu);
-    return { maj, fin: () => { toile.removeEventListener("pointerdown", bas); toile.removeEventListener("pointermove", bouge); toile.removeEventListener("pointerup", haut); toile.removeEventListener("pointercancel", haut); toile.removeEventListener("wheel", molette); toile.removeEventListener("contextmenu", menu); } };
+    const molette = (e) => { e.preventDefault(); touche = true; zoomVers(Math.exp(e.deltaY * 0.0015), e.clientX, e.clientY); };
+    const rien = (e) => e.preventDefault();
+    const boutons = {
+      v3Gauche: () => { touche = true; but.az += Math.PI / 4; },
+      v3Droite: () => { touche = true; but.az -= Math.PI / 4; },
+      v3Plus: () => { touche = true; but.dist = Math.max(2, but.dist * 0.65); },
+      v3Moins: () => { touche = true; but.dist = Math.min(taille * 3, but.dist / 0.65); },
+      v3Tout: () => { touche = false; cadrer(true); touche = true; sale = true; },
+    };
+    const ecoute = [["pointerdown", bas], ["pointermove", bouge], ["pointerup", haut], ["pointercancel", haut], ["wheel", molette, { passive: false }], ["contextmenu", rien]];
+    ecoute.forEach(([t, f, o]) => toile.addEventListener(t, f, o));
+    const geste = (e) => e.preventDefault(); dlg.addEventListener("gesturestart", geste); // Safari : pas de zoom de la page
+    const clics = Object.entries(boutons).map(([id, f]) => { const b = $("#" + id), g = () => { f(); sale = true; }; b.addEventListener("click", g); return [b, g]; });
+    return { maj, cadrer, fin: () => { ecoute.forEach(([t, f]) => toile.removeEventListener(t, f)); dlg.removeEventListener("gesturestart", geste); clics.forEach(([b, g]) => b.removeEventListener("click", g)); } };
   }
 }

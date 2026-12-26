@@ -1106,3 +1106,7 @@ body.epure .panneau:not(.leger) .ligne-nom { flex-wrap: wrap; } body.epure .pann
 .v3-aide { position: absolute; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: 6px 12px; border-radius: 99px; background: rgba(20,56,42,.78); color: #fff; font-size: 13px; white-space: nowrap; pointer-events: none; }
 .v3-charge { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-size: 18px; font-weight: 600; color: var(--vert); pointer-events: none; }
 .v3-charge[hidden] { display: none; }
+.vue3d { touch-action: none; overscroll-behavior: none; }
+.v3-boutons { position: absolute; right: 10px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 44px); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.v3-boutons .outil { min-width: 52px; height: 52px; font-size: 22px; padding: 0; }
+.v3-boutons #v3Tout { grid-column: 1 / -1; font-size: 15px; height: 44px; }
