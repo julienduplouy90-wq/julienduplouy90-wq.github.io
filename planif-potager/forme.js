@@ -86,7 +86,7 @@ function creerCoins(j) {
     const t = s.terrain, x = Math.round(t.l / 2), y = Math.round(t.w / 2), ici = (Q) => Q.map((p) => [p[0] + x, p[1] + y]); s.nord = (rot + 360) % 360; s.calque = { x, y, l: Math.round(l), w: Math.round(w), rot: s.nord, vu: true, v: G.v };
     E = { o: null, P: ici(P), sel: -1, cote: -1, avant, neuf, vieille: G.vieille, photo: true, t, bats: bats.map((b) => ({ ...b, P: ici(b.P) })), avec }; app.sauver(); app.rendre(); app.versJardin(); image(); panneau(); recadrer();
   }
-  const tourDe = (r) => ((Math.round(r) % 360) + 360) % 360, dessine = () => S().planches.some((p) => Number.isFinite(p.x)) || !!S().objets?.length;
+  const tourDe = (r) => ((Math.round(r) % 360) + 360) % 360, dessine = () => !S().exemple && (S().planches.some((p) => Number.isFinite(p.x)) || !!S().objets?.length);
   /* Caler la photo sous le plan. E.base + E.fin = son angle ; ciel : le terrain trouvé, autour du milieu de la photo. */
   function caler({ avant, vieille, ciel }) { const q = S().calque; q.vu = true; E = { cale: true, photo: true, o: null, P: [], sel: -1, cote: -1, avant, vieille, ciel, t: S().terrain, base: q.rot, fin: 0 }; app.rendre(); app.versJardin(); image(); panneau(); recadrer(); }
   function recaler() { fermer(); let vieille = null; try { vieille = localStorage.getItem(cle()); } catch { /* rien */ } const avant = etatAvant(); app.memo(); S().calque = { ...S().calque }; caler({ avant, vieille }); }
