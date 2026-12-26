@@ -1,0 +1,12 @@
+{
+  "name": "Bâgh, un mot de persan par jour",
+  "short_name": "Bâgh",
+  "description": "Un mot de persan par jour, sa phrase, un jeu et une mission",
+  "id": "./", "start_url": "./", "scope": "./", "display": "standalone", "lang": "fr",
+  "background_color": "#0b4a5e", "theme_color": "#0b4a5e",
+  "icons": [
+    { "src": "icones/bagh-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/bagh-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/bagh-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
