@@ -167,3 +167,7 @@ Règles dans `meteo.js`. Seuils tirés de résumés de recherche, pages non lues
 - Adresses, photo (BD ORTHO) et parcelles et bâtiments (Parcellaire Express, cadastre) : Géoplateforme de l'IGN, `data.geopf.fr`, gratuit et sans clé, licence ouverte 2.0 (source citée dans l'app).
 - Limites : 50 recherches d'adresse, 40 photos et 30 demandes de contours par seconde et par adresse IP (https://cartes.gouv.fr/cgu/). Le contour du cadastre n'est pas un bornage ; toits décalés d'environ un mètre par rapport à la photo sur trois exemples regardés.
 - Planches de maraîchage (« Tout le terrain ») : largeur de 75 cm, repère le plus courant en maraîchage bio-intensif ; longueurs de 10 à 30 m et passe-pieds de 25 à 45 cm selon les fermes ; l'app garde 50 cm, son passage minimum. [Le jardinier-maraîcher, planches permanentes](https://lejardiniermaraicher.com/agriculture/maraichage-bio-intensif-quest-ce-que-la-culture-en-planches-permanentes/), [Triple Performance, maraîchage bio-intensif](https://wiki.tripleperformance.fr/wiki/Mara%C3%AEchage_bio-intensif). L'allée de 3 m entre les blocs est un choix de l'app.
+
+## Film d'attente de la vue 3D (v102)
+
+- `img/pousse.mp4` : image de synthèse faite pour l'app avec Blender (Cycles), pas une photo. Terre « farm_soil » et lumière « sunny_rose_garden » de [Poly Haven](https://polyhaven.com/license), CC0 (libres de droits, sans mention obligatoire). Recette : `docs/pousse.py`.

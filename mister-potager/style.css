@@ -42,19 +42,16 @@ a { color: inherit; }
 .plan { position: relative; background: #6f9a4b url("img/plan.webp") 100% 50% / cover; min-height: min(86svh, 780px); display: flex; align-items: center; }
 .plan > div { background: var(--papier); border-radius: 22px; padding: clamp(24px, 3vw, 40px); width: min(470px, 100%); } .plan p { margin-top: 16px; }
 
-/* La 3D : deux films de la vraie vue, et la visite en plein écran */
-button.bouton { border: 0; font-family: inherit; cursor: pointer; }
-.bouton.creux { background: none; color: inherit; box-shadow: inset 0 0 0 2px currentColor; } .bouton.creux:hover { background: var(--creme); color: var(--vert); }
-.choix { display: flex; flex-wrap: wrap; gap: 12px; }
-.film { display: block; padding: 0; border: 0; background: #b9d3e2; cursor: pointer; overflow: hidden; width: 100%; } .film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* La 3D : deux films de la vraie vue, qui deviennent la vraie 3D au doigt ou à la souris */
+.film { position: relative; display: block; background: #b9d3e2; overflow: hidden; width: 100%; } .film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; pointer-events: none; transition: opacity .6s; } .film.vivant iframe { opacity: 1; pointer-events: auto; }
+.film button { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: none; cursor: grab; } .film-mot { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 9px 18px; border-radius: 99px; background: var(--vert); color: #fff; font: 500 16px/1.3 "Outfit", sans-serif; }
+.film.vivant button { z-index: 1; pointer-events: none; } .film.vivant .film-mot { bottom: auto; top: 14px; animation: partir .5s 5s forwards; } @keyframes partir { to { opacity: 0; } }
 .en3d { background: var(--vert); color: var(--creme); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: stretch; }
-.en3d > div { padding: clamp(40px, 5vw, 80px) clamp(28px, 4vw, 64px) clamp(40px, 5vw, 80px) max(var(--bord), calc((100vw - 1240px) / 2)); align-self: center; } .en3d p { margin: 16px 0 26px; } .en3d small { display: block; margin-top: 14px; font-size: 15px; opacity: .85; }
+.en3d > div:not(.film) { padding: clamp(40px, 5vw, 80px) clamp(28px, 4vw, 64px) clamp(40px, 5vw, 80px) max(var(--bord), calc((100vw - 1240px) / 2)); align-self: center; } .en3d p { margin: 16px 0 26px; } .en3d small { display: block; margin-top: 14px; font-size: 15px; opacity: .85; }
 .en3d .film { min-height: min(74svh, 640px); }
 .poules { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 76px); align-items: center; padding-bottom: 0; } .poules .film { border-radius: 22px; aspect-ratio: 8 / 5; } .poules p { margin: 16px 0 26px; }
-.film:focus-visible { outline-color: var(--rouge); }
-.visite { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #d8ecf3; color: var(--vert); overflow: hidden; }
-.visite iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-#visiteAttente { position: absolute; inset: 0; z-index: 1; background: #d8ecf3; display: grid; place-content: center; justify-items: center; gap: 22px; padding: 24px; text-align: center; } #visiteAttente[hidden] { display: none; } #visiteMot { font: 700 26px/1.25 "Mister", "Outfit", sans-serif; max-width: 26ch; }
+.film button:focus-visible { outline-color: var(--rouge); outline-offset: -5px; }
 
 /* Trois vrais écrans, posés sur le bas de la bande */
 .ecrans { background: var(--creme); padding-bottom: 0; }
@@ -84,7 +81,7 @@ footer { background: #0e291e; color: var(--creme); padding: 24px max(var(--bord)
   .jardin { min-height: 0; } .scene { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 14px; } .scene p { font-size: 18px; margin: 14px 0 20px; } .vue { max-height: none; margin: 0 -8px; width: calc(100% + 16px); }
   .annee { grid-template-columns: 52px minmax(0, 1fr); } .annee input, .lettres { grid-column: 1 / -1; } .lettres span { width: 30px; } .gestes { grid-template-columns: minmax(0, 1fr); gap: 6px; min-height: 150px; align-content: start; } .gestes div { display: flex; gap: 8px; } .gestes dt { flex: 0 0 74px; }
   .plan { min-height: 0; padding: min(86vw, 640px) 14px 14px; align-items: end; background: #6f9a4b url("img/plan-p.webp") 50% 0 / 100% auto no-repeat; } .plan > div { width: 100%; }
-  .en3d, .poules { grid-template-columns: minmax(0, 1fr); } .en3d > div { padding: 44px var(--bord) 52px; } .en3d .film { order: -1; min-height: 0; aspect-ratio: 8 / 6; } .poules .film { border-radius: 18px; }
+  .en3d, .poules { grid-template-columns: minmax(0, 1fr); } .en3d > div:not(.film) { padding: 44px var(--bord) 52px; } .en3d .film { order: -1; min-height: 0; aspect-ratio: 1; } .poules .film { border-radius: 18px; aspect-ratio: 1; }
   .trois, .dire, .questions, .aussi dl, .fin { grid-template-columns: minmax(0, 1fr); } .trois { gap: 44px; } .tel { height: 490px; } .trois article:not(:last-child) .tel { border-bottom: 9px solid #17211b; border-radius: 40px; }
   .fin > div { padding-bottom: 0; } .fin img { width: 78%; margin: 0 auto -11%; }
 }

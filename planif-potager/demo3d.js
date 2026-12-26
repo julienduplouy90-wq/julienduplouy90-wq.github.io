@@ -1,6 +1,6 @@
 "use strict";
 /* Mode démo de la vue 3D, pour le site de présentation (mister-potager/) : ./?demo3d ouvre directement le jardin d'exemple en 3D,
-   ./?demo3d=poules commence devant le poulailler. Chargé avant tout le reste ; sans ce mot dans l'adresse, il ne fait rien.
+   ./?demo3d=poules commence devant le poulailler ; &cadre : posé dans la page du site, un doigt fait tourner le jardin et la page défile toujours. Chargé avant tout le reste ; sans ce mot dans l'adresse, il ne fait rien.
    Rien n'est lu ni écrit sur l'appareil, rien n'est envoyé : le vrai potager du visiteur n'est jamais touché. */
 if (/[?&]demo3d\b/.test(location.search)) {
   const memoire = () => { const m = new Map(); return { getItem: (k) => (m.has(String(k)) ? m.get(String(k)) : null), setItem: (k, v) => { m.set(String(k), String(v)); }, removeItem: (k) => { m.delete(String(k)); }, clear: () => m.clear(), key: (i) => [...m.keys()][i] ?? null, get length() { return m.size; } }; };
@@ -30,8 +30,8 @@ if (/[?&]demo3d\b/.test(location.search)) {
   localStorage.setItem("planif-potager-sondage", "passe");
 
   // Où regarder en arrivant : lu par vue3d.js.
-  window.DEMO3D = { depart: /demo3d=poules/.test(location.search) ? { az: 0.62, el: 0.27, dist: 4.5, x: 16.7, z: 5.5 } : null };
-  document.head.insertAdjacentHTML("beforeend", "<style>body > :not(dialog) { display: none !important; } html, body { background: #d8ecf3; } #vue3dDlg, #vue3dDlg::backdrop { animation: none; }</style>");
+  window.DEMO3D = { cadre: /[?&]cadre\b/.test(location.search), depart: /demo3d=poules/.test(location.search) ? { az: 0.62, el: 0.27, dist: 4.5, x: 16.7, z: 5.5 } : null };
+  document.head.insertAdjacentHTML("beforeend", "<style>body > :not(dialog) { display: none !important; } html, body { background: #d8ecf3; } #vue3dDlg, #vue3dDlg::backdrop { animation: none; }" + (DEMO3D.cadre ? " html, body { overflow: hidden; } .vue3d .v3-haut, .vue3d .v3-hauteur, .vue3d .v3-aide, .vue3d .v3-meteo, #v3Gauche, #v3Droite { display: none !important; } #vue3dDlg, #vue3dToile { touch-action: pan-y !important; overscroll-behavior: auto; } .vue3d .v3-boutons { bottom: 12px; } .vue3d .v3-boutons .outil { width: 44px; height: 44px; }" : "") + "</style>");
   document.addEventListener("DOMContentLoaded", () => {
     const dlg = document.querySelector("#vue3dDlg"), charge = document.querySelector("#v3Charge");
     document.title = "Le potager en 3D";

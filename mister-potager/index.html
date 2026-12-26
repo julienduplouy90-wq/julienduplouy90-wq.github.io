@@ -18,7 +18,7 @@
   <link rel="icon" href="img/mister-64.png" type="image/png">
   <link rel="apple-touch-icon" href="img/mister-180.png">
   <link rel="preload" href="polices/mister.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <section class="jardin" id="haut">
@@ -31,7 +31,7 @@
       <div>
         <h1>Voyez votre potager avant de planter</h1>
         <p>Dessinez vos planches, choisissez vos légumes. Mister Potager vous dit quand semer, quoi récolter et combien.</p>
-        <div class="choix"><a class="bouton" href="app/">Ouvrir l'application</a><button type="button" class="bouton creux" data-visite="">Visiter en 3D</button></div>
+        <a class="bouton" href="app/">Ouvrir l'application</a>
         <small>Gratuit pour le moment. Sans compte, sans installation.</small>
       </div>
       <div class="vue" id="vue"><img class="la" src="img/jardin-07.webp" srcset="img/jardin-07-p.webp 720w, img/jardin-07.webp 1046w" sizes="(max-width: 860px) 100vw, 58vw" width="1046" height="842" alt="Jardin en 3D vu de haut : maison, serre, trois planches de légumes, arbres fruitiers et haie" fetchpriority="high"></div>
@@ -57,11 +57,10 @@
     <section class="en3d" id="en3d">
       <div>
         <h2>Entrez dans votre jardin</h2>
-        <p>La vue 3D reprend votre plan tel quel. Tournez, zoomez, descendez au ras du sol. Touchez un légume pour savoir ce que c'est, ou faites passer les mois.</p>
-        <button type="button" class="bouton" data-visite="">Visiter en 3D</button>
+        <p>La vue 3D reprend votre plan tel quel. Essayez-la ici : tournez le jardin, touchez un légume pour savoir ce que c'est, faites passer les mois.</p>
         <small>Un jardin d'exemple, dans la vraie vue 3D de l'application.</small>
       </div>
-      <button type="button" class="film" data-visite="" aria-label="Visiter le jardin en 3D"><video src="img/visite.mp4" poster="img/visite.webp" width="1040" height="650" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></button>
+      <div class="film" data-visite=""><video src="img/visite.mp4" poster="img/visite.webp" width="1040" height="650" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button"><span class="film-mot" role="status">Touchez pour prendre la main</span></button></div>
     </section>
 
     <section class="ecrans bande" id="ecrans">
@@ -80,11 +79,10 @@
     </section>
 
     <section class="poules bande" id="poulailler">
-      <button type="button" class="film" data-visite="poules" aria-label="Voir le poulailler en 3D"><video src="img/poules.mp4" poster="img/poules.webp" width="960" height="600" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></button>
+      <div class="film" data-visite="poules"><video src="img/poules.mp4" poster="img/poules.webp" width="960" height="600" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button"><span class="film-mot" role="status">Touchez pour prendre la main</span></button></div>
       <div>
         <h2>Le poulailler aussi</h2>
         <p>Dites combien de poules vous voulez : l'application donne la taille du parc et de l'abri. En 3D, elles se promènent, picorent, et rentrent quand il pleut chez vous.</p>
-        <button type="button" class="bouton" data-visite="poules">Voir les poules en 3D</button>
       </div>
     </section>
 
@@ -116,10 +114,7 @@
     </section>
   </main>
   <footer><span>Mister Potager</span><a href="mailto:contact@misterpotager.com">contact@misterpotager.com</a><span>Photos de légumes : crédits dans les réglages de l'application</span></footer>
-  <dialog class="visite" id="visite" aria-label="Visite du jardin en 3D">
-    <div id="visiteAttente"><p id="visiteMot" role="status">Le jardin arrive…</p><button type="button" class="bouton" id="visiteFermer">Fermer</button></div>
-  </dialog>
   <script src="annee.js?v=2"></script>
-  <script src="visite.js?v=3"></script>
+  <script src="visite.js?v=4"></script>
 </body>
 </html>

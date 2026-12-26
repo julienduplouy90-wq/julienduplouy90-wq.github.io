@@ -23,9 +23,20 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
   $("#lieuDlg").addEventListener("close", () => { if (dlg.open) actualiser(); });
   dlg.addEventListener("close", () => { if (!dlg.open) fermer(); }); // rouverte aussitôt : ouvrir() a déjà rangé la vue d'avant
 
+  // L'attente : une vraie pousse de tomate qui lève (img/pousse.mp4). Lue d'un bloc : Safari refuse une vidéo gardée hors ligne servie autrement.
+  const vPousse = $("#v3Pousse"); let film = null;
+  async function pousser() {
+    if (window.DEMO3D && DEMO3D.cadre) return;
+    try { if (!film) { const r = await fetch(`img/pousse.mp4?v=${V3D}`); if (!r.ok) return; film = URL.createObjectURL(await r.blob()); } } catch { return; } // sans réseau la première fois : la photo suffit
+    if ($("#v3Charge").hidden || !dlg.open) return;
+    if (!vPousse.src) vPousse.src = film;
+    vPousse.muted = true; vPousse.playbackRate = 1.15; vPousse.currentTime = 0;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) vPousse.play().catch(() => {});
+  }
+
   async function ouvrir() {
     ouvrirDlg("#vue3dDlg");
-    $("#v3Charge").hidden = false; dlg.classList.remove("v3-vu"); clearTimeout(ouvrir.t); ouvrir.t = setTimeout(() => dlg.classList.add("v3-vu"), 9000); // l'aide s'efface au premier geste (ou après quelques secondes)
+    $("#v3Charge").hidden = false; pousser(); dlg.classList.remove("v3-vu"); clearTimeout(ouvrir.t); ouvrir.t = setTimeout(() => dlg.classList.add("v3-vu"), 9000); // l'aide s'efface au premier geste (ou après quelques secondes)
     try { T = T || (await import(`./vendor/three.module.min.js?v=${V3D}`)); }
     catch { dlg.close(); info("La vue 3D n'a pas pu se charger. Réessayez avec du réseau."); return; }
     if (!dlg.open) return;
@@ -983,6 +994,8 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
     const cible = new T.Vector3(cx, 0.3, cz), but = { az: 0.4, el: 0.9, dist: taille, x: cx, z: cz };
     let az = but.az, el = but.el, dist = but.dist, touche = false, sale = true, elan = null, dernierTap = null;
     const doigts = new Map(); let geste = null;
+    // Sur le site de présentation (demo3d.js, « cadre ») : le jardin tourne doucement jusqu'au premier geste, un doigt le fait tourner, la molette fait défiler la page.
+    const cadre = !!(window.DEMO3D && DEMO3D.cadre); let balade = cadre && !matchMedia("(prefers-reduced-motion: reduce)").matches ? performance.now() : 0;
     const EL = [0.03, 1.5], borneD = (d) => Math.max(1, Math.min(taille * 3, d));
     // Plus la vue s'approche de l'horizontale, plus on regarde haut : au ras du sol, on est à hauteur d'yeux (1,6 m).
     const yeux = () => 0.3 + 1.3 * Math.max(0, 1 - el / 0.6);
@@ -1013,6 +1026,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
     };
     const maj = () => {
       const t = performance.now();
+      if (balade) { but.az += Math.min(60, t - balade) * 0.00009; balade = t; }
       if (elan) { const dt = Math.min(40, t - elan.t); elan.t = t; cible.x += elan.vx * dt; cible.z += elan.vz * dt; borneC(); but.x = cible.x; but.z = cible.z; elan.vx *= Math.pow(0.992, dt); elan.vz *= Math.pow(0.992, dt); if (Math.hypot(elan.vx, elan.vz) < 0.00005) elan = null; sale = true; }
       const lisse = 0.2, avant = az + el + dist + cible.x + cible.z;
       az += (but.az - az) * lisse; el += (but.el - el) * lisse; dist += (but.dist - dist) * lisse; cible.x += (but.x - cible.x) * lisse; cible.z += (but.z - cible.z) * lisse;
@@ -1022,16 +1036,18 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
     const centre = () => { const l = [...doigts.values()]; if (l.length === 1) return { x: l[0].x, y: l[0].y, d: 0 }; const [a, b] = l; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) }; };
     const commencer = (e, suite) => {
       const c = centre(), n = doigts.size, souris = e && e.pointerType === "mouse";
+      if (n === 1 && cadre) return (geste = { mode: "tourner", px: c.x, py: c.y, x0: c.x, y0: c.y });
       if (n === 1 && souris && (e.button === 2 || e.shiftKey)) return (geste = { mode: "tourner", px: c.x, py: c.y });
       const fs = [...doigts.values()];
       geste = { mode: n === 2 ? "pince" : "carte", A: prise(c.x, c.y), lx: c.x, ly: c.y, A1: n === 2 && sol(fs[0].x, fs[0].y), A2: n === 2 && sol(fs[1].x, fs[1].y), tourne: false, ang0: n === 2 ? Math.atan2(fs[1].y - fs[0].y, fs[1].x - fs[0].x) : 0, d0: c.d, dist0: dist, x0: c.x, y0: c.y, t0: performance.now(), deja: !!suite, traces: [] };
     };
     const JEU = 14; // un doigt qui se pose tremble de quelques pixels : en deçà, c'est un toucher et rien ne glisse
-    const bas = (e) => { e.preventDefault(); if (e.isPrimary) doigts.clear(); /* un doigt dont on aurait raté la levée */ dlg.classList.add("v3-vu"); touche = true; elan = null; toile.setPointerCapture(e.pointerId); toile.style.cursor = "grabbing"; doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (doigts.size > 2) return; commencer(e, doigts.size === 2); };
+    const bas = (e) => { e.preventDefault(); if (e.isPrimary) doigts.clear(); /* un doigt dont on aurait raté la levée */ dlg.classList.add("v3-vu"); touche = true; balade = 0; elan = null; toile.setPointerCapture(e.pointerId); toile.style.cursor = "grabbing"; doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (doigts.size > 2) return; commencer(e, doigts.size === 2); };
     const bouge = (e) => {
       if (!doigts.has(e.pointerId) || !geste) return; doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const c = centre();
       if (!geste.bouge && Math.hypot(c.x - geste.x0, c.y - geste.y0) > (e.pointerType === "mouse" ? 5 : JEU)) { geste.bouge = true; dernierTap = null; if (geste.mode === "carte" && !geste.deja) Object.assign(geste, { A: prise(c.x, c.y), lx: c.x, ly: c.y }); } // le glissement part d'ici, sans à-coup
       if (geste.mode === "carte" && !geste.bouge && !geste.deja) return;
+      if (geste.mode === "tourner" && cadre && !geste.bouge) { geste.px = c.x; geste.py = c.y; return; }
       if (geste.mode === "tourner") { az -= (c.x - geste.px) * 0.006; el = Math.max(EL[0], Math.min(EL[1], el + (c.y - geste.py) * 0.004)); geste.px = c.x; geste.py = c.y; fixe(); return; }
       if (geste.mode === "pince" && !geste.penche && !geste.tourne && Math.abs(c.y - geste.y0) > 18 && Math.abs(c.d - geste.d0) < Math.abs(c.y - geste.y0) * 0.4 && Math.abs(c.x - geste.x0) < Math.abs(c.y - geste.y0) * 0.6) { geste.penche = true; geste.el0 = el; geste.y0 = c.y; }
       if (geste.penche) { el = Math.max(EL[0], Math.min(EL[1], geste.el0 + (c.y - geste.y0) * 0.0045)); fixe(); return; } // deux doigts vers le haut : on descend vers le sol
@@ -1045,7 +1061,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
       if (doigts.size) { commencer(null, true); return; } // il reste un doigt : on continue à glisser, sans à-coup
       geste = null; if (!g) return;
       if (g.mode === "carte" && g.bouge && g.traces.length > 2) { const [t0, x0, z0] = g.traces[0], [t1, x1, z1] = g.traces[g.traces.length - 1], dt = t1 - t0; if (dt > 0 && performance.now() - t1 < 80) elan = { vx: (x1 - x0) / dt, vz: (z1 - z0) / dt, t: performance.now() }; }
-      if (e.type !== "pointercancel" && !g.bouge && !g.deja && g.mode === "carte") { // un toucher
+      if (e.type !== "pointercancel" && !g.bouge && !g.deja && (g.mode === "carte" || (cadre && g.mode === "tourner"))) { // un toucher
         const t = e.timeStamp; // l'heure du doigt, pas celle où l'appareil a fini de dessiner : le double toucher marche même s'il est chargé
         if (dernierTap && t - dernierTap.t < 320 && Math.hypot(g.x0 - dernierTap.x, g.y0 - dernierTap.y) < 24) { dernierTap = null; zoomVers(0.55, g.x0, g.y0); return; }
         dernierTap = { t, x: g.x0, y: g.y0 }; rayon.setFromCamera(ndc(g.x0, g.y0), cam); const h = rayon.intersectObject(racine, true)[0]; montrer(h ? { point: h.point, o: h.object.userData.o, px: toile.clientHeight / (2 * Math.tan((cam.fov * Math.PI) / 360) * h.distance) } : null);
@@ -1060,7 +1076,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
       const az0 = az; az = az0 + d; const d2 = ecart(); if (d2 == null || Math.abs(d2) > Math.abs(d)) { az = az0 - d; const d3 = ecart(); if (d3 == null || Math.abs(d3) > Math.abs(d)) az = az0; }
     }
     function zoomVers(f, px, py) { const A = px == null ? null : prise(px, py); touche = true; dist = borneD(dist * f); if (A) tenir(A, px, py); fixe(); }
-    const molette = (e) => { e.preventDefault(); elan = null; zoomVers(Math.exp(e.deltaY * 0.0015), e.clientX, e.clientY); };
+    const molette = (e) => { if (cadre && !e.ctrlKey) return; e.preventDefault(); elan = null; zoomVers(Math.exp(e.deltaY * 0.0015), e.clientX, e.clientY); };
     const rien = (e) => e.preventDefault();
     const boutons = {
       v3Gauche: () => { but.az += Math.PI / 4; },
@@ -1084,7 +1100,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, fiche, meteo, pousse, re
     };
     dlg.addEventListener("keydown", touches);
     const pasZoom = (e) => e.preventDefault(); dlg.addEventListener("gesturestart", pasZoom); // Safari : pas de zoom de la page
-    const clics = Object.entries(boutons).map(([id, f]) => { const b = $("#" + id), g = () => { touche = true; elan = null; f(); sale = true; }; b.addEventListener("click", g); return [b, g]; });
+    const clics = Object.entries(boutons).map(([id, f]) => { const b = $("#" + id), g = () => { touche = true; balade = 0; elan = null; f(); sale = true; }; b.addEventListener("click", g); return [b, g]; });
     return { viser: (o) => { touche = true; elan = null; az = o.az; el = o.el; dist = o.dist; cible.x = o.x; cible.z = o.z; fixe(); placer(); }, decaler: () => { decaler(); cadrer(); }, maj: () => { const r = maj(); if (r) versCurseur(); return r; }, cadrer, tenu: () => doigts.size > 0, sale: () => { sale = true; }, fin: () => { dlg.removeEventListener("keydown", touches); curseur.removeEventListener("input", surCurseur); ecoute.forEach(([t, f]) => toile.removeEventListener(t, f)); dlg.removeEventListener("gesturestart", pasZoom); clics.forEach(([b, g]) => b.removeEventListener("click", g)); } };
   }
 }
