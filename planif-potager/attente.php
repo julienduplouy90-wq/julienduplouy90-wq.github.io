@@ -30,7 +30,7 @@ const PAGE = <<<'HTML'
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tableau de bord · Mister Potager</title><link rel="icon" href="icones/mister-64.png" type="image/png">
+<title>Tableau de bord · Mister Potager</title><link rel="icon" href="icones/favicon-96.png" type="image/png">
 <style>
 @font-face { font-family: "Outfit"; src: url("polices/outfit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 :root { color-scheme: light; --vert: #1f4d2b; --feuille: #5f9a4a; --fond: #f6f7f2; --encre: #1d2a1f; --gris: #5f6a60; --ligne: #e3e7dd; }
