@@ -6,6 +6,9 @@
                { quoi: "usage", choix }               compte une réponse à « Votre potager, c'est pour… », sans rien sur la personne
                { quoi: "nouvelles", email, choix, accord } garde l'adresse, la réponse, la date et le texte de l'accord
                { quoi: "effacer", cle, email, compte } depuis le tableau de bord : retire l'adresse des listes ; compte: true supprime aussi le compte et ses potagers en ligne
+               { quoi: "la", id, ou }                 une page ouverte en ce moment et son écran (presence.js) ; id : tiré au hasard à chaque ouverture
+               { quoi: "parti", id }                  la page se ferme
+               { quoi: "direct", cle }                pour le tableau de bord : combien de personnes en ce moment, et où
                { quoi: "essai" }                      dit si le serveur peut enregistrer
    GET ?utilisateurs                                  combien de personnes ont utilisé l'appli depuis le début (public : juste ce nombre, et 0 tant qu'il est sous MONTRER_DES)
    GET ?bilan=<clé>                                   la page des résultats
@@ -15,6 +18,9 @@ const EMPREINTE = '91705b60932a9ae02b70a4f098b172c4ec45df71ea120c4114b71478e5ac2
 const MAX_PAR_JOUR = 500; // au-delà, un robot
 const GARDE = '-3 years'; // durée annoncée dans vos-donnees.html : passé ce délai après l'inscription, l'adresse est effacée
 const MONTRER_DES = 100; // en dessous, l'appli n'affiche pas le nombre de personnes (choix de l'utilisateur) ; le tableau de bord, si
+// Les écrans que presence.js peut annoncer.
+const ECRANS = ['site', 'accueil', 'question', 'creation', 'plan', '3d', 'aujardin', 'calendrier', 'recoltes', 'depenses', 'compte', 'reglages', 'complete'];
+const MAX_LA = 3000; // pages suivies en même temps : au-delà, on ne compte plus
 // Réponses possibles à la question d'ouverture ; « passe » : la personne n'a pas répondu.
 const CHOIX = ['plaisir' => 'Le plaisir et la table', 'surplus' => 'Manger et vendre un peu le surplus', 'revenu' => 'En tirer un revenu', 'passe' => 'Passé'];
 // Texte exact de la case cochée, gardé avec chaque adresse (preuve de l'accord). Le changer = nouvelle version.
@@ -37,6 +43,10 @@ header { display: flex; align-items: center; gap: 12px; padding: 16px 0 14px; } 
 .per { display: flex; gap: 4px; background: #e9ede3; border-radius: 14px; padding: 4px; } .per button { flex: 1; border: 0; background: none; border-radius: 11px; min-height: 44px; padding: 4px 6px; white-space: nowrap; } .per [aria-pressed="true"] { background: var(--vert); color: #fff; font-weight: 600; }
 .trois { background: var(--vert); color: #fff; border-radius: 20px; padding: 18px; display: grid; gap: 16px; } .trois ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .trois b { display: block; font-size: 40px; line-height: 1; font-weight: 700; margin-bottom: 6px; } .trois li { font-size: 15px; line-height: 1.25; } .trois p { border-top: 1px solid rgba(255,255,255,.25); padding-top: 14px; }
 .total { gap: 6px !important; } .total p { font-size: 18px; font-weight: 600; line-height: 1.25; } .total b { font-size: 40px; line-height: 1; font-weight: 700; color: var(--vert); margin-right: 4px; }
+.direct { gap: 12px !important; } .direct h2 { display: flex; align-items: center; gap: 9px; } .direct h2 i { width: 11px; height: 11px; border-radius: 50%; background: #35a853; animation: bat 2s infinite; } .direct.coupe h2 i { background: #b9c0b4; animation: none; }
+@keyframes bat { 0% { box-shadow: 0 0 0 0 rgba(53,168,83,.55); } 70%, 100% { box-shadow: 0 0 0 10px rgba(53,168,83,0); } } @media (prefers-reduced-motion: reduce) { .direct h2 i { animation: none; } }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .duo b { display: block; font-size: 40px; line-height: 1; font-weight: 700; color: var(--vert); margin-bottom: 4px; }
+#dOu li { position: relative; display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; margin-top: 6px; background: linear-gradient(90deg, #dcebd3 var(--l), #f3f6ee var(--l)); } #dOu b { font-weight: 650; }
 .carte { background: #fff; border-radius: 20px; padding: 18px; display: grid; gap: 14px; }
 ul { list-style: none; margin: 0; padding: 0; }
 .graph { position: relative; touch-action: pan-y; border-radius: 8px; } .bars { display: flex; align-items: flex-end; height: 110px; border-bottom: 1px solid #cfd6c8; } .bars i { flex: 1 1 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; } .bars i::before { content: ""; width: calc(100% - 2px); max-width: 28px; height: var(--h); background: var(--feuille); border-radius: 4px 4px 0 0; } .bars i.la { background: #eef2e8; } .bars i.la::before { background: var(--vert); }
@@ -56,6 +66,7 @@ form { display: grid; gap: 10px; } label { display: grid; gap: 4px; font-size: 1
 <body>
 <header><img src="icones/mister-192.png" alt=""><div><h1>Tableau de bord</h1><small id="maj"></small></div><button type="button" class="btn rond" id="re" aria-label="Actualiser" title="Actualiser"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></header>
 <main>
+  <section class="carte direct" id="direct"><h2><i></i>En ce moment</h2><div class="duo"><p><b id="dS">–</b><span id="dST">sur le site</span></p><p><b id="dA">–</b><span id="dAT">sur l'appli</span></p></div><ul id="dOu"></ul><small id="dM">Un instant…</small></section>
   <section class="carte total"><p><b id="nT"></b> <span id="tT"></span></p><small>Un appareil compte une seule fois, à sa première connexion.</small></section>
   <div class="per" role="group" aria-label="Période"><button type="button" data-p="7">7 jours</button><button type="button" data-p="30">30 jours</button><button type="button" data-p="0">Tout</button></div>
   <section class="trois" aria-label="Les chiffres"><ul><li><b id="nS"></b><span id="tS"></span></li><li><b id="nA"></b><span id="tA"></span></li><li><b id="nR"></b><span id="tR"></span></li></ul><p id="avis"></p></section>
@@ -69,7 +80,7 @@ form { display: grid; gap: 10px; } label { display: grid; gap: 4px; font-size: 1
     <section><h3>Boîte e-mail de l'appli</h3><p class="doux" id="mailE" role="status">…</p>
       <form id="mailF"><label>Adresse<input type="email" id="mailA" autocomplete="username" value="contact@misterpotager.com" required></label><label>Mot de passe de cette boîte<input type="password" id="mailM" autocomplete="current-password" required></label><button class="btn" id="mailB">Brancher et envoyer un essai</button><small>Le mot de passe reste sur votre serveur. Il ne sert qu'à envoyer les codes de connexion.</small></form></section>
     <section><h3>Vos visites</h3><p class="doux" id="moiE" role="status"></p><button type="button" class="btn" id="moiB"></button></section>
-    <section><h3>Comment c'est compté</h3><p class="doux">Un appareil compte une seule fois comme nouvelle personne ; s'il revient un autre jour, c'est un retour. Les visites du site sont comptées depuis son arrivée sur misterpotager.com. Gardez l'adresse de cette page pour vous.</p></section>
+    <section><h3>Comment c'est compté</h3><p class="doux">Un appareil compte une seule fois comme nouvelle personne ; s'il revient un autre jour, c'est un retour. Les visites du site sont comptées depuis son arrivée sur misterpotager.com. « En ce moment » compte les pages ouvertes et regardées ; quelqu'un qui ferme disparaît aussitôt, ou en une minute si son réseau coupe. Gardez l'adresse de cette page pour vous.</p></section>
   </details>
 </main>
 <script>
@@ -149,6 +160,22 @@ if (rep) $("#usage").innerHTML = REP.map(([k, t]) => `<li><span>${t}</span><b>${
 const MOI = "planif-potager-moi"; let moi = "1"; try { moi = localStorage.getItem(MOI) ?? "1"; localStorage.setItem(MOI, moi); } catch { moi = "0"; }
 const direMoi = () => { $("#moiE").textContent = moi === "1" ? "Cet appareil est le vôtre : ses visites ne sont pas comptées." : "Cet appareil est compté comme un visiteur."; $("#moiB").textContent = moi === "1" ? "Compter cet appareil" : "Ne plus compter cet appareil"; };
 $("#moiB").onclick = () => { moi = moi === "1" ? "0" : "1"; try { localStorage.setItem(MOI, moi); } catch {} direMoi(); }; direMoi();
+// En ce moment : redemandé toutes les 5 secondes tant que ce tableau est sous vos yeux.
+{
+  const ECRANS = { accueil: "Écran d'accueil", question: "Question et e-mail d'entrée", creation: "Création du potager", plan: "Plan", "3d": "Vue 3D", aujardin: "Au jardin", calendrier: "Calendrier", recoltes: "Récoltes", depenses: "Mes dépenses", compte: "Compte", reglages: "Réglages", complete: "Version complète" };
+  let tour = 0;
+  async function direct() {
+    clearTimeout(tour); if (document.hidden) return;
+    const r = await fetch("attente.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ quoi: "direct", cle: CLE }) }).then((r) => r.json()).catch(() => ({}));
+    clearTimeout(tour); tour = setTimeout(direct, 5000); $("#direct").classList.toggle("coupe", !r.ok);
+    if (!r.ok) { $("#dM").textContent = "Pas de réponse du serveur. Nouvel essai dans 5 secondes."; return; }
+    const { site = 0, ...app } = r.ou, L = Object.entries(app).sort((a, b) => b[1] - a[1]), n = L.reduce((t, x) => t + x[1], 0);
+    $("#dS").textContent = f(site); $("#dA").textContent = f(n);
+    $("#dOu").innerHTML = L.map(([k, v]) => `<li style="--l:${Math.round((100 * v) / n)}%"><span>${ECRANS[k] || "Ailleurs"}</span><b>${f(v)}</b></li>`).join(""); $("#dOu").hidden = !n;
+    $("#dM").textContent = (site + n ? "" : "Personne pour l'instant. ") + "Mis à jour tout seul. Vos appareils ne sont pas comptés.";
+  }
+  document.addEventListener("visibilitychange", direct); direct();
+}
 // Boîte e-mail des codes de connexion (compte.php), avec la clé de cette page.
 {
   const cle = CLE, api = (x) => fetch("compte.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cle, ...x }) }).then((r) => r.json()).catch(() => ({}));
@@ -246,6 +273,30 @@ if ($quoi === 'effacer') {
     foreach (["$d/codes/$id.json", "$d/comptes/$id.json", ...(glob("$d/photos/$id-*") ?: [])] as $c) if (is_file($c) && !@unlink($c)) $ok = false;
   }
   repondre($ok ? 200 : 503, ['ok' => (bool)$ok]);
+}
+// Qui est là en ce moment : un fichier à part, { numéro: [expire, écran] }. Une page qui ne donne plus signe de vie en sort toute seule.
+function presents($d, $faire) {
+  $f = fopen("$d/presence.json", 'c+');
+  if (!$f || !flock($f, LOCK_EX)) return null;
+  $x = json_decode(stream_get_contents($f), true) ?: []; $t = time(); $x = array_filter($x, fn($v) => is_array($v) && ($v[0] ?? 0) > $t);
+  $r = $faire($x, $t); rewind($f); ftruncate($f, 0); fwrite($f, json_encode((object)$x)); fflush($f); flock($f, LOCK_UN); fclose($f);
+  return $r;
+}
+if ($quoi === 'la' || $quoi === 'parti') {
+  $id = $q['id'] ?? ''; $ou = $q['ou'] ?? '';
+  if (!is_string($id) || !preg_match('/^[a-f0-9]{16}$/D', $id) || ($quoi === 'la' && !in_array($ou, ECRANS, true))) repondre(422, ['ok' => false]);
+  $dans = presents($d, function (&$x, $t) use ($quoi, $id, $ou) {
+    if ($quoi === 'parti') { unset($x["p$id"]); return 20; }
+    $n = count($x); $dans = $n < 100 ? 20 : ($n < 500 ? 45 : 90); // beaucoup de monde : chacun donne des nouvelles moins souvent, le serveur respire
+    if (isset($x["p$id"]) || $n < MAX_LA) $x["p$id"] = [$t + (int)($dans * 2.5), $ou];
+    return $dans;
+  });
+  repondre($dans ? 200 : 503, ['ok' => (bool)$dans, 'dans' => $dans ?: 60]);
+}
+if ($quoi === 'direct') {
+  if (!is_string($q['cle'] ?? null) || !hash_equals(EMPREINTE, hash('sha256', $q['cle']))) { sleep(1); repondre(403, ['ok' => false]); }
+  $ou = presents($d, fn(&$x) => array_count_values(array_column($x, 1)));
+  repondre($ou === null ? 503 : 200, ['ok' => $ou !== null, 'ou' => (object)($ou ?? [])]);
 }
 if ($quoi === 'essai') repondre(200, ['ok' => true]);
 if (in_array($quoi, ['ouverture', 'clic', 'site'], true)) {
