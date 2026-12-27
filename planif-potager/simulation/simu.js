@@ -282,7 +282,18 @@
   }
   // Pas trop d'étiquettes à la fois : par mois, les plus grosses récoltes et les plantations les plus parlantes.
   function trier(j) { const par = (L, n, poids) => { const M = {}; for (const e of L) (M[Math.floor(e.t)] ||= []).push(e); return Object.values(M).flatMap((l) => { const vus = new Set(); return l.sort((a, b) => poids(b) - poids(a)).filter((e) => !vus.has(e.c.idb) && vus.add(e.c.idb)).slice(0, n); }).map((e, i) => ({ ...e, t: Math.floor(e.t) + ((i * 0.61803) % 1) * 0.97 })).sort((a, b) => a.t - b.t); }; return { cueilles: par(j.X.cueilles, 2, (e) => e.kg), pousses: par(j.X.pousses, 1, (e) => (e.suite ? 9 : 1)) }; }
-  function installer(j) { g = $("#film").getContext("2d", { alpha: false }); j.plan = decouper(j); j.film ||= trier(j); j.finie = false; j.nVus = formesVues(j).T.length + 1; j.nCreation = [...j.posees.filter((o) => o.type !== "arbre").map((o) => o.type), ...j.S.planches.map(() => "planche"), ...j.posees.filter((o) => o.type === "arbre").map(() => "arbre")]; V3.nettete(j.nettete); }
+  // Les instants du film, pour que chaque son tombe sur son image : ce que l'appli reconnaît (part de la scène) et les étiquettes de l'année qu'on voit vraiment (mois, et place à l'écran).
+  function oeil(c, x, y, z) { // le calcul de la caméra de la 3D (vue3d.js, placer), sans rien dessiner
+    const cy = 0.3 + 1.3 * Math.max(0, 1 - c.el / 0.6), se = Math.sin(c.el), ce = Math.cos(c.el), sa = Math.sin(c.az), ca = Math.cos(c.az), d = [x - c.x - c.dist * ce * sa, y - cy - c.dist * se, z - c.z - c.dist * ce * ca], av = -d[0] * ce * sa - d[1] * se - d[2] * ce * ca, k = 1 / (av * Math.tan((25 * Math.PI) / 180));
+    return [(1 + ((d[0] * ca - d[2] * sa) * k * H) / W) / 2, (1 - (-d[0] * se * sa + d[1] * ce - d[2] * se * ca) * k) / 2 + c.dec, av > 0];
+  }
+  function instants(j) {
+    const T = cadreT(j), s = W / T.w, y = (cm) => T.my + (cm / 100 - j.K.w / 2) * s, y0 = y(0) - 60, y1 = y(j.K.w * 100) + 60, part = (v) => { let a = 0, b = 1; for (let i = 0; i < 20; i++) { const m = (a + b) / 2; if (doux(m) < v) a = m; else b = m; } return a; };
+    const vus = formesVues(j).F.map((e) => ({ u: 0.03 + 0.62 * part((y(e.y) + 55 - y0) / (y1 - y0)), type: e.type, S: e.S, x: 0.5 + ((e.x / 100 - j.K.l / 2) * s) / W })).sort((a, b) => a.u - b.u);
+    const vues = (L, duree, h) => L.flatMap((e) => { for (let t = e.t; t < e.t + duree * 0.6; t += 0.03) { const [x, v, ok] = oeil(camera(j, t), e.p.x / 100, h, e.p.y / 100); if (ok && x > 0 && x < 1 && v > 0.21 && v < 0.49) return [{ t, x, kg: e.kg || 0, suite: !!e.suite, idb: e.c.idb }]; } return []; });
+    return { vus, plante: vues(j.film.pousses, 1.32, 0.5), cueille: vues(j.film.cueilles, 1.16, 0.9), planches: j.S.planches.map((p) => ({ d: Math.hypot(p.x / 100 - j.K.l / 2, p.y / 100 - j.K.w / 2), x: p.x / 100 / j.K.l })), R: Math.hypot(j.K.l, j.K.w) * 0.62 + 9 };
+  }
+  function installer(j) { g = $("#film").getContext("2d", { alpha: false }); j.plan = decouper(j); j.film ||= trier(j); j.finie = false; j.nVus = formesVues(j).T.length + 1; j.nCreation = [...j.posees.filter((o) => o.type !== "arbre").map((o) => o.type), ...j.S.planches.map(() => "planche"), ...j.posees.filter((o) => o.type === "arbre").map(() => "arbre")]; j.instants = instants(j); V3.nettete(j.nettete); }
   // Le son se réveille dans le geste même, sinon l'iPhone le refuse ; il passe même téléphone en silencieux, puisqu'on vient ici pour faire une vidéo.
   let ctx = null; function reveiller() { if ($("#sSon").value === "0") return; const C = window.AudioContext || window.webkitAudioContext; if (!C) return; try { if (navigator.audioSession) navigator.audioSession.type = "playback"; ctx ||= new C(); ctx.resume().catch(() => {}); SONS.charger(ctx); } catch { ctx = null; } }
   async function jouer(garder) {
