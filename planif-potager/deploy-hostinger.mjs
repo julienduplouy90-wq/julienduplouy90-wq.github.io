@@ -12,7 +12,6 @@ import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
-import { allegerDossier } from "./alleger.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SERVIS = ["index.html", "style.css", "app.js", "parler.js", "voix.js", "sol.js", "journal.js", "jeu.js", "depenses.js", "protege.js", "poules.js", "eau.js", "potagers.js", "quantites.js", "ranger.js", "apres.js", "suite.js", "dossier.js", "complete.js", "presence.js", "sondage.js", "compte.js", "realisme.js", "pousse.js", "vue3d.js", "demo3d.js", "vendor", "compte.php", "meteo.js", "meteo.php", "attente.php", "forme.js", "ciel.js", "reperer.js", "jardin.js", "data.js", "varietes.js", "credits.js", "sw.js", "manifest.webmanifest", "icones", "polices", "img", "matieres"];
@@ -71,8 +70,6 @@ else {
 }
 // Le site de présentation est ouvert à Google (accord de l'utilisateur, 2026-12-26). L'appli (/app/) et l'ancienne adresse restent cachées :
 // on doit arriver sur la présentation, pas sur la demande d'e-mail. Rien n'est bloqué dans robots.txt, sinon Google ne lirait pas l'en-tête noindex.
-// Code allégé dans la copie envoyée seulement (voir alleger.mjs). sw.js reste tel quel : on y lit la version en ligne.
-await allegerDossier(ANCIENNE ? extra : join(extra, "app"), SERVIS.filter((f) => /\.(js|css)$/.test(f) && f !== "sw.js"));
 const CACHE = 'Header set X-Robots-Tag "noindex, nofollow"\n';
 if (!ANCIENNE) {
   await writeFile(join(extra, "app", ".htaccess"), CACHE);

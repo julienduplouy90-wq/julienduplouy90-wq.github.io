@@ -20,7 +20,6 @@ Lire `PRD.md` avant toute modification : c'est la référence du périmètre. Av
 ## Technique
 
 - Après chaque changement de fichier servi, incrémenter `V` dans `sw.js` **et** le `?v=` des fichiers CSS/JS dans `index.html` (sinon le téléphone garde l'ancien code : page neuve, boutons sans effet).
-- À la mise en ligne, `alleger.mjs` enlève commentaires et espaces de la copie envoyée (jamais des fichiers du dossier). Les fichiers en ligne ne sont donc plus identiques octet pour octet : pour comparer, passer d'abord la version locale dans `allegerJs` / `allegerCss`.
 - Les données sauvegardées doivent rester lisibles : toute évolution du format passe par une migration dans `charger()`.
 - Photos : WebP carré 192 px dans `img/<id>.webp`, sujet détouré et entièrement dans le cadre (marge d'environ 15 %, l'image est affichée à 112 %), crédit ajouté dans `credits.js`.
 - Pas d'`alert`, `confirm` ni téléchargement direct (bloqués dans l'aperçu artifact) : utiliser `demander()`, `info()` et le bouton « Copier ».
