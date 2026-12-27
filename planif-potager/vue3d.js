@@ -870,19 +870,36 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
       if (vrai) { horizon = vrai.groupe; racine.add(horizon); if (R3.uHor.value) R3.uHor.value.set(...vrai.hor); } else if (R3.image("herbe")) { const g = c.genre, ici = scene; R3.preparer(g, 15000).then(() => { if (scene === ici && cielPose === teinte && R3.image("ciel-" + (g === "brume" ? "gris" : g))) { cielPose = ""; installer(); } }); } // le ciel éclaire la scène et se reflète dans les vitres
     }
     const [sol, haut, amb] = { beau: [3.2, 0.55, 0.75], nuages: [2.5, 0.65, 0.8], gris: [0.75, 1.1, 1], brume: [0.55, 1.2, 1] }[c.genre]; lumieres.soleil.intensity = sol; lumieres.haut.intensity = haut; scene.environmentIntensity = amb;
-    const { taille, boite: [x1, z1, x2, z2] } = P3; scene.fog = c.brume ? new T.FogExp2("#d4d9d8", 0.2 / taille) : c.quantite ? new T.FogExp2("#c4cccd", 0.12 / taille) : null;
+    const { taille } = P3; scene.fog = c.brume ? new T.FogExp2("#d4d9d8", 0.2 / taille) : c.quantite ? new T.FogExp2("#c4cccd", 0.12 / taille) : null;
     const terre = mats["terreau#ffffff"]; if (terre) { terre.color.set(c.pluie ? "#a59b92" : "#ffffff"); terre.roughness = c.pluie ? 0.55 : 1; } // la terre mouillée fonce et brille un peu
     if (precip) { racine.remove(precip); precip = null; }
-    if (c.quantite) {
-      const r = hasard(77), H = 7, S = (x2 - x1 + 4) * (z2 - z1 + 4), n = Math.round(Math.min(innerWidth < 820 ? 1500 : 3000, S * 9) * (0.35 + 0.65 * c.quantite)), pos = [], bas = [], bout = [], toits = emprises(etat()).filter((e) => ["serre", "maison", "cabanon"].includes(e.o.type));
+    if (c.quantite) racine.add(precip = averse(c));
+    legende(); if (vue) vue.sale();
+  }
+  function averse(c) {
+      const { boite: [x1, z1, x2, z2] } = P3, r = hasard(77), H = 7, S = (x2 - x1 + 4) * (z2 - z1 + 4), n = Math.round(Math.min(innerWidth < 820 ? 1500 : 3000, S * 9) * (0.35 + 0.65 * c.quantite)), pos = [], bas = [], bout = [], toits = emprises(etat()).filter((e) => ["serre", "maison", "cabanon"].includes(e.o.type));
       for (let i = 0; i < n; i++) { const x = x1 - 2 + r() * (x2 - x1 + 4), z = z1 - 2 + r() * (z2 - z1 + 4), y = r() * H, b = toits.some((e) => sur(e, x, z, 0.1)) ? 2.6 : 0; for (const k of c.pluie ? [0, 1] : [0]) { pos.push(x, y, z); bas.push(b); bout.push(k); } }
       const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setAttribute("bas", new T.Float32BufferAttribute(bas, 1)); g.setAttribute("bout", new T.Float32BufferAttribute(bout, 1));
-      const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uT: U.uT, uDir: U.uDir, uV: { value: Math.min(c.pluie ? 0.45 : 0.9, c.v * (c.pluie ? 0.03 : 0.09)) }, uE: eauT },
+      const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uT: U.uT, uDir: U.uDir, uV: { value: Math.min(c.pluie ? 0.45 : 0.9, c.v * (c.pluie ? 0.03 : 0.09)) }, uE: eauT, uOp: { value: 1 } },
         vertexShader: `attribute float bas, bout; uniform float uT, uV, uE; uniform vec2 uDir; varying float vA; void main() { float ch = ${c.pluie ? "7.5" : "0.9"}, y = mod(position.y - uT * ch, 7.0); vec3 p = vec3(position.x, y + bout * 0.2, position.z); p.xz += uDir * uV * (3.5 - p.y) ${c.pluie ? "" : "+ 0.15 * vec2(sin(uT + position.x * 5.0), cos(uT * 0.8 + position.z * 5.0))"}; vA = y < bas ? 0.0 : 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); gl_PointSize = clamp(uE * 0.045 / gl_Position.w, 1.5, 14.0); }`,
-        fragmentShader: `varying float vA; void main() { ${c.pluie ? "" : "if (length(gl_PointCoord - 0.5) > 0.5) discard;"} gl_FragColor = vec4(${c.pluie ? "0.86, 0.91, 0.95, 0.42" : "1.0, 1.0, 1.0, 0.92"}); gl_FragColor.a *= vA; }` });
-      jeter.push(g, m); precip = c.pluie ? new T.LineSegments(g, m) : new T.Points(g, m); precip.frustumCulled = false; precip.raycast = () => {}; racine.add(precip);
-    }
-    legende(); if (vue) vue.sale();
+        fragmentShader: `varying float vA; uniform float uOp; void main() { ${c.pluie ? "" : "if (length(gl_PointCoord - 0.5) > 0.5) discard;"} gl_FragColor = vec4(${c.pluie ? "0.86, 0.91, 0.95, 0.42" : "1.0, 1.0, 1.0, 0.92"}); gl_FragColor.a *= vA * uOp; }` });
+      jeter.push(g, m); const me = c.pluie ? new T.LineSegments(g, m) : new T.Points(g, m); me.frustumCulled = false; me.raycast = () => {}; return me;
+  }
+  /* Pour le film de la page de simulation : le temps passe d'un mois à l'autre sans marche. Tout est prêt d'avance (ciels, pluie, neige, brume), seules leurs forces varient ;
+     rien n'est donc reconstruit en route. ciels : les noms de temps (« rain »…) dont le film a besoin. Rend (a, b, k) => … : le temps à mi-chemin k entre a et b. */
+  function tempsContinu(signes) {
+    const L = {}, cle = (c) => (c.neige ? "gris*" : c.genre); annee.meteo = { temp: 15, vent: 3, signe: "partlycloudy" }; installer(); if (horizon) { racine.remove(horizon); horizon = null; } if (precip) { racine.remove(precip); precip = null; }
+    let rang = -140; for (const c of [{ signe: "partlycloudy" }, ...signes].map(lire)) { const k = cle(c); if (L[k]) continue; const v = R3.ciel(c.genre, c.neige ? 0.85 : 0); if (!v) continue; L[k] = v; v.M = []; v.groupe.children.forEach((me, i) => { const m = me.material; me.renderOrder = rang + i; v.M.push([m, m.opacity]); m.blending = T.CustomBlending; m.needsUpdate = true; }); rang += 4; v.groupe.visible = false; racine.add(v.groupe); }
+    const eau = averse(lire({ signe: "rain", vent: 6 })), neige = averse(lire({ signe: "snow", vent: 3 })); racine.add(eau, neige); scene.background = null; const { taille } = P3, terre = mats["terreau#ffffff"], sec = new T.Color("#ffffff"), mou = new T.Color("#a59b92"), voile = [new T.Color("#d4d9d8"), new T.Color("#c4cccd")], brume = (scene.fog = new T.FogExp2("#c4cccd", 1e-6));
+    const LUM = { beau: [3.2, 0.55, 0.75], nuages: [2.5, 0.65, 0.8], gris: [0.95, 1.1, 1], brume: [0.7, 1.2, 1] };
+    return (a, b, k) => {
+      const A = lire(a), B = lire(b), m = (f) => f(A) + (f(B) - f(A)) * k, lum = [0, 1, 2].map((i) => m((c) => LUM[c.genre][i])), P = {}; P[cle(A)] = 1 - k; P[cle(B)] = (P[cle(B)] || 0) + k; let bas = 0; const hor = [0, 0, 0];
+      for (const n in L) { const v = L[n], p = P[n] || 0; v.groupe.visible = p > 0.001; if (!v.groupe.visible) continue; bas += p; for (const [mt, o] of v.M) mt.opacity = (o * p) / bas; v.hor.forEach((x, i) => { hor[i] += x * p; }); } // chaque ciel couvre les précédents juste de sa part
+      if (bas && R3.uHor.value) R3.uHor.value.set(...hor.map((x) => x / bas)); [lumieres.soleil.intensity, lumieres.haut.intensity, scene.environmentIntensity] = lum;
+      U.uGel.value = m((c) => (c.neige ? 0.85 : 0)); U.uForce.value = m((c) => 0.012 + 0.027 * c.v); U.uFrisson.value = m((c) => 0.05 + 0.03 * c.v + 0.08 * c.quantite); U.uMou.value = 0;
+      const p = m((c) => (c.pluie ? 1 : 0)), n = m((c) => (c.neige ? 1 : 0)), f = m((c) => (c.brume ? 1 : 0)); eau.visible = p > 0.01; eau.material.uniforms.uOp.value = p; neige.visible = n > 0.01; neige.material.uniforms.uOp.value = n;
+      brume.density = Math.max(1e-6, (0.2 * f + 0.12 * Math.max(p, n)) / taille); brume.color.copy(voile[1]).lerp(voile[0], f / Math.max(1e-6, f + p + n)); if (terre) { terre.color.copy(sec).lerp(mou, p); terre.roughness = 1 - 0.45 * p; } return p > 0.6;
+    };
   }
 
   /* ---------- Mois par mois ----------
@@ -898,13 +915,14 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
   const VERTS = new Set(["sapin", "olivier", "buis", "lavande", "romarin", "laurierrose"]); // gardent leurs feuilles
   const monter = (t, a, b) => borne((t - a) / (b - a)), dansL = (t, p, lent, fin) => (p ? Math.min(monter(t, p[0] - lent, p[0] + 0.1), 1 - monter(t, p[1] - fin, p[1])) : 0);
   // Un légume : il sort de terre, grandit jusqu'à la récolte, puis les pieds sont enlevés un par un. `h` (0 à 1) décale un peu chaque pied.
-  const suivis = new Map();
+  const suivis = new Map(), lisse = (x) => { x = borne(x); return x * x * (3 - 2 * x); };
   function legumeA(id, serre, h) {
     const cle = id + "|" + serre; if (!suivis.has(cle)) suivis.set(cle, { P: Array.from({ length: 12 }, (_, m) => pousse(id, serre, m)), R: recolte(id, serre) });
     const { P, R } = suivis.get(cle);
+    const long = !!(window.DEMO3D && DEMO3D.film); // film de la page de simulation : les pieds se relaient tout au long du mois, sans changer tous ensemble
     return (t) => {
-      const u = Math.max(0, Math.min(11.99, t + (h - 0.5) * 0.24)), m = Math.floor(u), f = u - m, a = P[m], b = m < 11 ? P[m + 1] : a, v = Math.max(0, (f - 0.7) / 0.3);
-      const taille = a && b ? a + (b - a) * f : a ? a * borne((1 - v - h * 0.8) * 6) : b * v;
+      const u = Math.max(0, Math.min(11.99, t + (h - 0.5) * (long ? 0.7 : 0.24))), m = Math.floor(u), f = u - m, a = P[m], b = m < 11 ? P[m + 1] : a, v = Math.max(0, (f - 0.7) / 0.3);
+      const taille = a && b ? a + (b - a) * f : long ? (a ? a * lisse((1 - f - h * 0.45) / 0.3) : b * lisse((f - 0.2 - h * 0.2) / 0.6)) : a ? a * borne((1 - v - h * 0.8) * 6) : b * v;
       return { taille, present: borne(taille * 6), fruits: Math.max(0, ...R.map(([x, y]) => (u > y + 0.05 ? 0 : monter(u, x - 0.9, x + 0.1)))), feuilles: 1.01, fleurs: borne((taille - 0.45) * 5), roux: 0 };
     };
   }
@@ -936,7 +954,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
   function fermerAnnee() { if (!annee) return; annee = null; $("#v3Annee").hidden = true; $("#v3Mois").hidden = false; dlg.classList.remove("v3-annee"); montrer(null); ecrire(); rendu.shadowMap.needsUpdate = true; hauteurs(); installer(); vue.decaler(); $("#v3Mois").focus(); }
   let ombreT = 0;
   function allerA(t) {
-    annee.t = Math.max(0, Math.min(11.99, t)); ecrire(); const h = performance.now(); if (!annee.joue || h - ombreT > 220) { rendu.shadowMap.needsUpdate = true; hauteurs(); ombreT = h; }
+    annee.t = Math.max(0, Math.min(11.99, t)); ecrire(); const h = performance.now(); if (window.DEMO3D && DEMO3D.film) { rendu.shadowMap.needsUpdate = true; if (h - ombreT > 150) { hauteurs(); ombreT = h; } } else if (!annee.joue || h - ombreT > 220) { rendu.shadowMap.needsUpdate = true; hauteurs(); ombreT = h; }
     const m = Math.floor(annee.t), f = annee.t - m, nom = ["Début ", "Mi-", "Fin "][Math.min(2, Math.floor(f * 3))] + MOIS3[m]; $("#v3AnneeT").value = annee.t;
     if (annee.nom !== nom) {
       annee.nom = nom; $("#v3AnneeNom").textContent = nom; $("#v3AnneeT").setAttribute("aria-valuetext", nom);
@@ -1090,9 +1108,9 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
     };
     boucle = requestAnimationFrame(tour);
     if (window.DEMO3D && DEMO3D.film) { // le film commande tout : le moment de l'année, le temps qu'il fait, la caméra
-      cancelAnimationFrame(boucle); ouvrirAnnee(); if (annee) annee.joue = true; const v = new T.Vector3();
-      DEMO3D.film({ nettete: (r) => rendu.setPixelRatio(r), meteo(m) { annee.meteo = m; installer(); },
-        image(dt, c, t) { if (t != null) allerA(t); const l = lire(annee.meteo), a = abriter(l); U.uT.value = (U.uT.value + dt) % 3600; for (const b of bandes) b.avancer(dt, a, false); if (c.dec) cam.setViewOffset(540, 960, 0, -960 * c.dec, 540, 960); else cam.clearViewOffset(); vue.viser(c); vue.maj(); rendu.render(scene, cam); return toile; },
+      cancelAnimationFrame(boucle); ouvrirAnnee(); if (annee) annee.joue = true; const v = new T.Vector3(); let regler = null, pluie = false;
+      DEMO3D.film({ nettete: (r) => rendu.setPixelRatio(r), ciels(l) { regler = tempsContinu(l); }, meteo(a, b, k) { pluie = regler(a, b, k); }, attendre() { const g = rendu.getContext(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); },
+        image(dt, c, t) { if (t != null) allerA(t); U.uT.value = (U.uT.value + dt) % 3600; for (const b of bandes) b.avancer(dt, pluie, false); if (c.dec) cam.setViewOffset(540, 960, 0, -960 * c.dec, 540, 960); else cam.clearViewOffset(); vue.viser(c); vue.maj(); rendu.render(scene, cam); return toile; },
         ou(x, y, z) { v.set(x, y, z).project(cam); return [(v.x + 1) / 2, (1 - v.y) / 2, v.z < 1]; } });
     }
   }
