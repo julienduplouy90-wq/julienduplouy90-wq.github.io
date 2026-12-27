@@ -13,8 +13,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/mister-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=130">
-  <script src="demo3d.js?v=130"></script>
+  <link rel="stylesheet" href="style.css?v=131">
+  <script src="demo3d.js?v=131"></script>
 </head>
 <body>
   <header class="top">
@@ -147,6 +147,7 @@
         <p class="note" id="recNote">Estimations moyennes d'un potager amateur ; valeur au prix des légumes bio au marché.</p>
       </div>
     </section>
+    <p class="dire-avis"><button type="button" class="lien" data-retour>Une idée, un problème ? Dites-le-nous</button></p>
   </main>
 
   <dialog id="reglages">
@@ -154,6 +155,8 @@
       <h2>Réglages</h2>
       <div class="demenage" id="demenage" hidden><p><b>Mister Potager déménage.</b> Emportez vos potagers vers la nouvelle adresse : ils ne suivent pas d'eux-mêmes.</p><button type="button" class="btn plein" id="btnEmporter">Emporter mes potagers</button></div>
       <button type="button" class="btn" id="regCompte" data-compte>Mon compte</button>
+      <button type="button" class="btn" data-retour>Donner mon avis</button>
+      <p class="aide-mail"><b>Un problème ? Écrivez-nous</b><a href="mailto:contact@misterpotager.com">contact@misterpotager.com</a></p>
       <label>Mon climat
         <button type="button" class="btn" id="btnTrouver">Le trouver avec mon département</button>
         <select id="inClimat" aria-label="Choisir mon climat dans la liste"></select>
@@ -286,6 +289,24 @@
         <button type="button" class="lien" id="compRetrait"></button>
       </div>
       <button type="button" class="btn" id="compFermer">Fermer</button>
+    </form>
+  </dialog>
+
+  <dialog id="retDlg" aria-labelledby="retTitre">
+    <form class="dlg" novalidate>
+      <div class="tete-dlg"><h2 id="retTitre">Votre avis</h2><button type="button" class="rond" id="retCroix" aria-label="Fermer">✕</button></div>
+      <p class="fini" id="retFini" role="status" hidden></p>
+      <div id="retForm">
+        <fieldset class="ret-genres"><legend>C'est plutôt…</legend><label><input type="radio" name="retGenre" value="idee"><span>Une idée</span></label><label><input type="radio" name="retGenre" value="probleme"><span>Un problème</span></label><label><input type="radio" name="retGenre" value="merci"><span>J'aime bien</span></label></fieldset>
+        <label>Votre message<textarea id="retTexte" rows="5" maxlength="1000" placeholder="Écrivez ici…"></textarea></label>
+        <label>Votre e-mail, si vous voulez une réponse<input type="email" id="retMail" autocomplete="email" inputmode="email" maxlength="200" placeholder="Facultatif"></label>
+        <input type="text" id="retSite" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="alerte" id="retErreur" role="alert" hidden></p>
+        <button class="btn plein gros" id="retOk">Envoyer</button>
+        <p class="aide-mail"><b>Vous préférez un e-mail ?</b><a href="mailto:contact@misterpotager.com">contact@misterpotager.com</a></p>
+        <p class="note">Avec votre message, nous recevons la page ouverte, la version de l'appli et le genre d'appareil (téléphone, tablette ou ordinateur). Rien de votre potager.</p>
+      </div>
+      <button type="button" class="btn" id="retFermer">Fermer</button>
     </form>
   </dialog>
 
@@ -593,33 +614,34 @@
   </dialog>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=130"></script>
-  <script src="varietes.js?v=130"></script>
-  <script src="credits.js?v=130"></script>
-  <script src="forme.js?v=130"></script>
-  <script src="ciel.js?v=130"></script>
-  <script src="jardin.js?v=130"></script>
-  <script src="parler.js?v=130"></script>
-  <script src="voix.js?v=130"></script>
-  <script src="sol.js?v=130"></script>
-  <script src="journal.js?v=130"></script>
-  <script src="jeu.js?v=130"></script>
-  <script src="depenses.js?v=130"></script>
-  <script src="protege.js?v=130"></script>
-  <script src="poules.js?v=130"></script>
-  <script src="eau.js?v=130"></script>
-  <script src="potagers.js?v=130"></script>
-  <script src="quantites.js?v=130"></script>
-  <script src="ranger.js?v=130"></script>
-  <script src="apres.js?v=130"></script>
-  <script src="suite.js?v=130"></script>
-  <script src="dossier.js?v=130"></script>
-  <script src="meteo.js?v=130"></script>
-  <script src="complete.js?v=130"></script>
-  <script src="sondage.js?v=130"></script>
-  <script src="compte.js?v=130"></script>
-  <script src="realisme.js?v=130"></script><script src="pousse.js?v=130"></script><script src="vue3d.js?v=130"></script>
-  <script src="app.js?v=130"></script>
-  <script src="presence.js?v=130"></script>
+  <script src="data.js?v=131"></script>
+  <script src="varietes.js?v=131"></script>
+  <script src="credits.js?v=131"></script>
+  <script src="forme.js?v=131"></script>
+  <script src="ciel.js?v=131"></script>
+  <script src="jardin.js?v=131"></script>
+  <script src="parler.js?v=131"></script>
+  <script src="voix.js?v=131"></script>
+  <script src="sol.js?v=131"></script>
+  <script src="journal.js?v=131"></script>
+  <script src="jeu.js?v=131"></script>
+  <script src="depenses.js?v=131"></script>
+  <script src="protege.js?v=131"></script>
+  <script src="poules.js?v=131"></script>
+  <script src="eau.js?v=131"></script>
+  <script src="potagers.js?v=131"></script>
+  <script src="quantites.js?v=131"></script>
+  <script src="ranger.js?v=131"></script>
+  <script src="apres.js?v=131"></script>
+  <script src="suite.js?v=131"></script>
+  <script src="dossier.js?v=131"></script>
+  <script src="meteo.js?v=131"></script>
+  <script src="complete.js?v=131"></script>
+  <script src="sondage.js?v=131"></script>
+  <script src="compte.js?v=131"></script>
+  <script src="retour.js?v=131"></script>
+  <script src="realisme.js?v=131"></script><script src="pousse.js?v=131"></script><script src="vue3d.js?v=131"></script>
+  <script src="app.js?v=131"></script>
+  <script src="presence.js?v=131"></script>
 </body>
 </html>

@@ -11,6 +11,9 @@
                { quoi: "la", id, ou }                 une page ouverte en ce moment et son écran (presence.js) ; id : tiré au hasard à chaque ouverture
                { quoi: "parti", id }                  la page se ferme ; le temps passé sur l'appli s'ajoute au total du jour, sans rien sur la personne
                { quoi: "direct", cle }                pour le tableau de bord : combien de personnes en ce moment, et où
+               { quoi: "avis", genre, texte, email, ou, v, appareil } un message écrit dans « Donner mon avis » (retour.js) ; e-mail facultatif
+               { quoi: "avis-fait", cle, id, fait }   depuis le tableau de bord : range un message dans les traités, ou l'en ressort
+               { quoi: "avis-supprimer", cle, id }    depuis le tableau de bord : efface un message
                { quoi: "essai" }                      dit si le serveur peut enregistrer
    GET ?utilisateurs                                  combien de personnes ont utilisé l'appli depuis le début (public : juste ce nombre, et 0 tant qu'il est sous MONTRER_DES)
    GET ?bilan=<clé>                                   la page des résultats
@@ -21,12 +24,14 @@ const MAX_PAR_JOUR = 500; // au-delà, un robot
 const GARDE = '-3 years'; // durée annoncée dans vos-donnees.html : passé ce délai après l'inscription, l'adresse est effacée
 const MONTRER_DES = 100; // en dessous, l'appli n'affiche pas le nombre de personnes (choix de l'utilisateur) ; le tableau de bord, si
 // Les écrans que presence.js peut annoncer.
-const ECRANS = ['site', 'accueil', 'question', 'creation', 'plan', '3d', 'aujardin', 'calendrier', 'recoltes', 'depenses', 'compte', 'reglages', 'complete', 'progression', 'potagers', 'recolte', 'voix', 'fiche'];
+const ECRANS = ['site', 'accueil', 'question', 'creation', 'plan', '3d', 'aujardin', 'calendrier', 'recoltes', 'depenses', 'compte', 'reglages', 'complete', 'progression', 'potagers', 'recolte', 'voix', 'fiche', 'avis'];
 const MAX_LA = 3000; // pages suivies en même temps : au-delà, on ne compte plus
 // Réponses possibles à la question d'ouverture ; « passe » : la personne n'a pas répondu.
 const CHOIX = ['plaisir' => 'Le plaisir et la table', 'surplus' => 'Manger et vendre un peu le surplus', 'revenu' => 'En tirer un revenu', 'passe' => 'Passé'];
 const NIVEAUX = ['debutant', 'intermediaire', 'avance'];
 const GESTES_JEU = ['vu', 'objectif', 'defi', 'grade1', 'grade2', 'grade3', 'grade4', 'grade5'];
+const GENRES_AVIS = ['idee', 'probleme', 'merci'];
+const AVIS_PAR_HEURE = 5; const AVIS_PAR_JOUR = 200; const AVIS_MAX = 3000; // par connexion, puis pour tout le monde
 // Texte exact de la case cochée, gardé avec chaque adresse (preuve de l'accord). Le changer = nouvelle version.
 const ACCORD_NOUVELLES = "J'accepte de recevoir par e-mail des nouvelles et des conseils de Mister Potager. (v1)";
 const PAGE = <<<'HTML'
@@ -50,6 +55,9 @@ header { display: flex; align-items: center; gap: 12px; padding: 16px 0 14px; } 
 .direct { gap: 12px !important; } .direct h2 { display: flex; align-items: center; gap: 9px; } .direct h2 i { width: 11px; height: 11px; border-radius: 50%; background: #35a853; animation: bat 2s infinite; } .direct.coupe h2 i { background: #b9c0b4; animation: none; }
 @keyframes bat { 0% { box-shadow: 0 0 0 0 rgba(53,168,83,.55); } 70%, 100% { box-shadow: 0 0 0 10px rgba(53,168,83,0); } } @media (prefers-reduced-motion: reduce) { .direct h2 i { animation: none; } }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .duo b { display: block; font-size: 40px; line-height: 1; font-weight: 700; color: var(--vert); margin-bottom: 4px; }
+#avT b { font-size: 40px; line-height: 1; font-weight: 700; margin-right: 8px; color: var(--vert); } #avisC li { padding: 14px 0 8px; border-top: 1px solid var(--ligne); display: grid; gap: 6px; } #avisC li > p { white-space: pre-wrap; overflow-wrap: anywhere; } #avisC li > p:first-of-type { font-size: 14px; color: var(--gris); }
+.genre { display: inline-block; background: #e9ede3; color: var(--encre); font-weight: 600; border-radius: 99px; padding: 2px 10px; margin-right: 8px; } .genre.probleme { background: #fbe3dd; color: #8a2a17; } .genre.idee { background: #fff1c2; color: #4d3a00; } .genre.merci { background: #dcebd3; color: var(--vert); }
+.gestes { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; } .gestes a.btn { display: inline-flex; align-items: center; color: inherit; text-decoration: none; } .gestes .suppr { margin-left: auto; } #avF summary { color: var(--gris); }
 #tpsD b { font-size: 32px; white-space: nowrap; margin-bottom: 6px; }
 #dOu li { position: relative; display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; margin-top: 6px; background: linear-gradient(90deg, #dcebd3 var(--l), #f3f6ee var(--l)); } #dOu b { font-weight: 650; }
 .carte { background: #fff; border-radius: 20px; padding: 18px; display: grid; gap: 14px; }
@@ -75,6 +83,7 @@ form { display: grid; gap: 10px; } label { display: grid; gap: 4px; font-size: 1
   <section class="carte direct" id="direct"><h2><i></i>En ce moment</h2><div class="duo"><p><b id="dS">–</b><span id="dST">sur le site</span></p><p><b id="dA">–</b><span id="dAT">sur l'appli</span></p></div><ul id="dOu"></ul><small id="dM">Un instant…</small></section>
   <section class="carte total"><p><b id="nT"></b> <span id="tT"></span></p><small>Un appareil compte une seule fois, à sa première connexion.</small></section>
   <section class="carte total"><p><b id="nC"></b> <span id="tC"></span></p><small id="cD"></small></section>
+  <section class="carte" id="avisC"><h2 id="avT"></h2><p class="doux" id="avD" role="status"></p><ul id="av"></ul><button type="button" class="btn" id="avPlus"></button><details id="avF"><summary id="avFT"></summary><ul id="avFL"></ul></details></section>
   <div class="per" role="group" aria-label="Période"><button type="button" data-p="7">7 jours</button><button type="button" data-p="30">30 jours</button><button type="button" data-p="0">Tout</button></div>
   <section class="trois" aria-label="Les chiffres"><ul><li><b id="nS"></b><span id="tS"></span></li><li><b id="nA"></b><span id="tA"></span></li><li><b id="nR"></b><span id="tR"></span></li></ul><p id="avis"></p></section>
   <section class="carte"><h2>Temps passé sur l'appli</h2><div class="duo" id="tpsD"><p><b id="tpsM"></b>par personne et par jour, en moyenne</p><p><b id="tpsT"></b>en tout, sur la période</p></div><p class="doux" id="tpsV"></p></section>
@@ -188,7 +197,7 @@ const direMoi = () => { $("#moiE").textContent = moi === "1" ? "Cet appareil est
 $("#moiB").onclick = () => { moi = moi === "1" ? "0" : "1"; try { localStorage.setItem(MOI, moi); } catch {} direMoi(); }; direMoi();
 // En ce moment : redemandé toutes les 5 secondes tant que ce tableau est sous vos yeux.
 {
-  const ECRANS = { accueil: "Écran d'accueil", question: "Question et e-mail d'entrée", creation: "Création du potager", plan: "Plan", "3d": "Vue 3D", aujardin: "Au jardin", calendrier: "Calendrier", recoltes: "Récoltes", depenses: "Mes dépenses", compte: "Compte", reglages: "Réglages", complete: "Version complète", progression: "Ma progression", potagers: "Mes potagers", recolte: "Note une récolte", voix: "Parle à l'appli", fiche: "Fiche d'un légume" };
+  const ECRANS = { accueil: "Écran d'accueil", question: "Question et e-mail d'entrée", creation: "Création du potager", plan: "Plan", "3d": "Vue 3D", aujardin: "Au jardin", calendrier: "Calendrier", recoltes: "Récoltes", depenses: "Mes dépenses", compte: "Compte", reglages: "Réglages", complete: "Version complète", progression: "Ma progression", potagers: "Mes potagers", recolte: "Note une récolte", voix: "Parle à l'appli", fiche: "Fiche d'un légume", avis: "Donne son avis" };
   let tour = 0;
   async function direct() {
     clearTimeout(tour); if (document.hidden) return;
@@ -201,6 +210,34 @@ $("#moiB").onclick = () => { moi = moi === "1" ? "0" : "1"; try { localStorage.s
     $("#dM").textContent = (site + n ? "" : "Personne pour l'instant. ") + "Mis à jour tout seul. Vos appareils ne sont pas comptés.";
   }
   document.addEventListener("visibilitychange", direct); direct();
+}
+// Les retours : ceux à lire d'abord, les traités rangés dessous.
+{
+  const GENRE = { idee: "Idée", probleme: "Problème", merci: "J'aime bien" }, PAGES = { plan: "Plan", aujardin: "Au jardin", calendrier: "Calendrier", recoltes: "Récoltes" }, APP = { telephone: "téléphone", tablette: "tablette", ordinateur: "ordinateur" }, VUS = 5;
+  let tout = false; const api = (x) => fetch("attente.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cle: CLE, ...x }) }).then((r) => r.json()).catch(() => ({}));
+  const dire = (t) => { $("#avD").textContent = t; }, rate = "Cela n'a pas marché. Actualisez la page, puis réessayez.";
+  function ligne(a) {
+    const li = document.createElement("li"), p = document.createElement("p"), t = document.createElement("p"), g = document.createElement("div"), e = document.createElement("span");
+    const b = (txt, c, fait) => { const x = document.createElement("button"); x.type = "button"; x.className = c; x.textContent = txt; x.onclick = () => fait(x); g.append(x); return x; };
+    e.className = "genre " + a.genre; e.textContent = GENRE[a.genre] || "Message"; const [d, h] = a.date.split(" ");
+    p.append(e, [`Le ${jour(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} à ${h}`, PAGES[a.ou], APP[a.appareil], a.v && "version " + a.v].filter(Boolean).join(" · ")); t.textContent = a.texte; g.className = "gestes";
+    if (a.email) { const m = document.createElement("a"); m.className = "btn"; m.textContent = "Répondre"; m.title = a.email; m.href = `mailto:${encodeURIComponent(a.email)}?subject=${encodeURIComponent("Votre message à Mister Potager")}&body=${encodeURIComponent("Bonjour,\r\n\r\n\r\n\r\nVotre message :\r\n" + a.texte)}`; g.append(m); }
+    b(a.fait ? "Remettre à traiter" : "Traité", "btn", async (x) => { x.disabled = true; const r = await api({ quoi: "avis-fait", id: a.id, fait: !a.fait }); x.disabled = false; if (!r.ok) return dire(rate); a.fait = !a.fait; dessinerAvis(); });
+    const s = b("Supprimer", "suppr", () => {
+      const z = document.createElement("div"), q = document.createElement("p"), w = document.createElement("div"), oui = document.createElement("button"), non = document.createElement("button");
+      z.className = "sur"; q.textContent = "Effacer ce message ? C'est définitif."; oui.type = non.type = "button"; oui.className = "btn rouge"; oui.textContent = "Oui, effacer"; non.className = "btn"; non.textContent = "Annuler"; g.hidden = true;
+      non.onclick = () => { z.remove(); g.hidden = false; s.focus(); }; oui.onclick = async () => { oui.disabled = true; const r = await api({ quoi: "avis-supprimer", id: a.id }); if (!r.ok) { oui.disabled = false; q.textContent = rate; return; } DON.avis = DON.avis.filter((y) => y !== a); dessinerAvis(); dire("Message effacé."); };
+      w.append(oui, non); z.append(q, w); li.append(z); non.focus();
+    });
+    li.append(p, t); if (a.email) { const m = document.createElement("p"); m.className = "doux"; m.textContent = "Attend une réponse : " + a.email; li.append(m); } li.append(g); return li;
+  }
+  function dessinerAvis() {
+    const A = DON.avis || [], N = A.filter((a) => !a.fait), F = A.filter((a) => a.fait);
+    $("#avT").innerHTML = N.length ? `<b>${f(N.length)}</b>retour${s(N.length)} à lire` : "Leurs retours"; dire(N.length ? "Écrits dans l'appli avec « Donner mon avis ». Les plus récents d'abord." : A.length ? "Tout est traité." : "Pas encore de message. Ils arriveront ici dès que quelqu'un touchera « Donner mon avis » dans l'appli.");
+    $("#av").replaceChildren(...N.slice(0, tout ? N.length : VUS).map(ligne)); $("#av").hidden = !N.length; $("#avPlus").hidden = N.length <= VUS; $("#avPlus").textContent = tout ? "Réduire la liste" : `Voir les ${f(N.length)} retours`;
+    $("#avF").hidden = !F.length; $("#avFT").textContent = `${f(F.length)} déjà traité${s(F.length)}`; $("#avFL").replaceChildren(...F.map(ligne));
+  }
+  $("#avPlus").onclick = () => { tout = !tout; dessinerAvis(); }; dessinerAvis();
 }
 // Boîte e-mail des codes de connexion (compte.php), avec la clé de cette page.
 {
@@ -264,6 +301,15 @@ function presents($d, $faire) {
   return $r;
 }
 
+// Les messages de « Donner mon avis » : un fichier à part, { numéro: { date, genre, texte, email, ou, v, appareil, fait } }. Trop vieux, ils partent tout seuls.
+function lesAvis($d, $faire) {
+  $f = fopen("$d/avis.json", 'c+');
+  if (!$f || !flock($f, LOCK_EX)) return null;
+  $limite = date('Y-m-d', strtotime(GARDE)); $x = array_filter(json_decode(stream_get_contents($f), true) ?: [], fn($a) => is_array($a) && ($a['date'] ?? '') >= $limite);
+  $r = $faire($x); rewind($f); ftruncate($f, 0); fwrite($f, json_encode((object)$x, JSON_UNESCAPED_UNICODE)); fflush($f); flock($f, LOCK_UN); fclose($f);
+  return $r;
+}
+
 // Un appareil compte une seule fois, à sa première connexion : ceux qui reviennent n'ajoutent personne.
 function utilisateurs($jours) { $n = 0; foreach ($jours as $v) $n += max(0, (int)($v['ouverture'] ?? 0) - (int)($v['ouverture_retour'] ?? 0)); return $n; }
 
@@ -286,6 +332,7 @@ if ($methode === 'GET') {
   $don['nouvelles'] = array_map(fn($m, $v) => [(string)$m, $v['choix'] ?? '', $v['date'] ?? '', $v['niveau'] ?? ''], array_keys($x['nouvelles'] ?? []), array_values($x['nouvelles'] ?? []));
   // Les comptes (compte.php) : adresse et date de création, lues en tête de fichier, sans ouvrir les potagers.
   $don['comptes'] = []; foreach (($d ? glob("$d/comptes/*.json") : null) ?: [] as $c) if (preg_match('/^\{"email":("(?:[^"\\\\]|\\\\.)*"),"cree":"(\d{4}-\d\d-\d\d)/', (string)file_get_contents($c, false, null, 0, 600), $m)) $don['comptes'][] = [json_decode($m[1]), $m[2]];
+  $don['avis'] = $d && is_file("$d/avis.json") ? (lesAvis($d, fn(&$x) => array_reverse(array_map(fn($id, $a) => ['id' => (string)$id] + $a, array_keys($x), array_values($x)))) ?? []) : [];
   // Code demandé mais jamais tapé : pas de compte à ce nom, et le code (valable 1 h) est dépassé. Juste un nombre.
   $don['abandons'] = count(array_filter(($d ? glob("$d/codes/*.json") : null) ?: [], fn($c) => !is_file("$d/comptes/" . basename($c)) && filemtime($c) < time() - 3600));
   $t = []; foreach ($jours as $j => $v) { $r = (int)($v['ouverture_retour'] ?? 0); $t[$j] = [max(0, (int)($v['ouverture'] ?? 0) - $r), $r, max(0, (int)($v['site'] ?? 0) - (int)($v['site_retour'] ?? 0)), (int)($v['temps'] ?? 0), (int)($v['chrono'] ?? 0)]; } // des personnes : celles qui reviennent sont à part
@@ -296,7 +343,7 @@ if ($methode === 'GET') {
 }
 if ($methode !== 'POST') repondre(405, ['ok' => false]);
 if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) repondre(415, ['ok' => false]);
-$q = json_decode(file_get_contents('php://input', false, null, 0, 2000), true);
+$q = json_decode(file_get_contents('php://input', false, null, 0, 8000), true);
 $quoi = is_array($q) ? ($q['quoi'] ?? '') : '';
 $d = dossier();
 if (!$d) repondre(500, ['ok' => false]);
@@ -308,6 +355,7 @@ if ($quoi === 'effacer') {
   $mail = is_string($q['email'] ?? null) ? $q['email'] : '';
   if ($mail === '' || strlen($mail) > 200) repondre(422, ['ok' => false, 'erreur' => 'email']);
   $ok = modifier($d, function (&$x) use ($mail) { unset($x['liste'][$mail], $x['nouvelles'][$mail]); return true; });
+  if ($ok && is_file("$d/avis.json")) $ok = lesAvis($d, function (&$x) use ($mail) { foreach ($x as &$a) if (($a['email'] ?? '') === $mail) $a['email'] = ''; return true; }); // ses messages restent, sans son adresse
   if ($ok && ($q['compte'] ?? false) === true) { // mêmes fichiers que compte.php, nommés par l'empreinte de l'adresse
     $id = hash('sha256', 'mister-potager|' . $mail);
     foreach (["$d/codes/$id.json", "$d/comptes/$id.json", ...(glob("$d/photos/$id-*") ?: [])] as $c) if (is_file($c) && !@unlink($c)) $ok = false;
@@ -330,6 +378,33 @@ if ($quoi === 'direct') {
   if (!is_string($q['cle'] ?? null) || !hash_equals(EMPREINTE, hash('sha256', $q['cle']))) { sleep(1); repondre(403, ['ok' => false]); }
   $ou = presents($d, fn(&$x) => array_count_values(array_column($x, 1)));
   repondre($ou === null ? 503 : 200, ['ok' => $ou !== null, 'ou' => (object)($ou ?? [])]);
+}
+if ($quoi === 'avis-fait' || $quoi === 'avis-supprimer') {
+  if (!is_string($q['cle'] ?? null) || !hash_equals(EMPREINTE, hash('sha256', $q['cle']))) { sleep(1); repondre(403, ['ok' => false]); }
+  $id = is_string($q['id'] ?? null) ? $q['id'] : ''; $fait = ($q['fait'] ?? false) === true;
+  $ok = lesAvis($d, function (&$x) use ($id, $quoi, $fait) { if (!isset($x[$id])) return false; if ($quoi === 'avis-supprimer') unset($x[$id]); else $x[$id]['fait'] = $fait; return true; });
+  repondre($ok ? 200 : ($ok === null ? 503 : 404), ['ok' => (bool)$ok]);
+}
+if ($quoi === 'avis') {
+  $texte = is_string($q['texte'] ?? null) ? trim(preg_replace('/[\x00-\x09\x0B-\x1F\x7F]/', '', $q['texte'])) : '';
+  $mail = is_string($q['email'] ?? null) ? strtolower(trim($q['email'])) : '';
+  $un = fn($k, $l) => in_array($q[$k] ?? '', $l, true) ? $q[$k] : '';
+  if (mb_strlen($texte) < 3 || mb_strlen($texte) > 1000) repondre(422, ['ok' => false, 'erreur' => 'texte']);
+  if ($mail !== '' && (strlen($mail) > 200 || !filter_var($mail, FILTER_VALIDATE_EMAIL))) repondre(422, ['ok' => false, 'erreur' => 'email']);
+  if (!empty($q['site'])) repondre(200, ['ok' => true]); // champ caché rempli : un robot
+  // Limite par connexion, dans le même fichier que compte.php : l'empreinte de l'IP, jamais l'IP, gardée une heure.
+  $ip = 'av|' . hash('sha256', 'ip|' . ($_SERVER['REMOTE_ADDR'] ?? '')); $t = time(); $f = fopen("$d/limites.json", 'c+');
+  if (!$f || !flock($f, LOCK_EX)) repondre(503, ['ok' => false]);
+  $x = json_decode(stream_get_contents($f), true) ?: []; foreach ($x as $k => $l) { $x[$k] = array_values(array_filter($l, fn($h) => $h > $t - 3600)); if (!$x[$k]) unset($x[$k]); }
+  $trop = count($x[$ip] ?? []) >= AVIS_PAR_HEURE; if (!$trop) $x[$ip][] = $t;
+  rewind($f); ftruncate($f, 0); fwrite($f, json_encode($x)); fflush($f); flock($f, LOCK_UN); fclose($f);
+  if ($trop) repondre(429, ['ok' => false, 'erreur' => 'trop']);
+  $a = ['date' => date('Y-m-d H:i'), 'genre' => $un('genre', GENRES_AVIS), 'texte' => $texte, 'email' => $mail, 'ou' => $un('ou', ECRANS), 'v' => is_string($q['v'] ?? null) && preg_match('/^\d{1,5}$/D', $q['v']) ? $q['v'] : '', 'appareil' => $un('appareil', ['telephone', 'tablette', 'ordinateur']), 'fait' => false];
+  $ok = lesAvis($d, function (&$x) use ($a, $jour) {
+    if (count($x) >= AVIS_MAX || count(array_filter($x, fn($y) => str_starts_with($y['date'], $jour))) >= AVIS_PAR_JOUR) return false;
+    $x['a' . bin2hex(random_bytes(8))] = $a; return true;
+  });
+  repondre($ok ? 200 : 503, ['ok' => (bool)$ok]);
 }
 if ($quoi === 'essai') repondre(200, ['ok' => true]);
 if (in_array($quoi, ['ouverture', 'clic', 'site'], true)) {

@@ -161,7 +161,8 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
         <p>Le message s'appelle « Votre code Mister Potager ». Le code est dans son titre et marche pendant 1 heure.</p>
         <label>Code reçu par e-mail<input id="compteCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456"></label>
         <p class="alerte" id="compteErreur" role="alert" hidden></p>
-        <div class="actions"><button type="submit" class="btn plein" data-c="entrer">Me connecter</button><button type="button" class="lien" data-c="autre">Retour, ou renvoyer un code</button></div>`
+        <div class="actions"><button type="submit" class="btn plein" data-c="entrer">Me connecter</button><button type="button" class="lien" data-c="autre">Retour, ou renvoyer un code</button></div>
+        <p class="aide-mail"><b>Toujours pas de code ? Écrivez-nous</b><a href="mailto:contact@misterpotager.com">contact@misterpotager.com</a></p>`
       : `<p>Vos potagers vous suivent sur le téléphone et l'ordinateur.</p>
         <label>Votre e-mail<input type="email" id="compteMail" autocomplete="username" inputmode="email" maxlength="200" placeholder="vous@exemple.fr" value="${esc(adresseVue)}"></label>
         <label>Mot de passe<span class="mdp"><input type="password" id="compteMdp" autocomplete="current-password" maxlength="72" autocapitalize="none"><button type="button" class="lien" data-c="voir">Voir</button></span></label>

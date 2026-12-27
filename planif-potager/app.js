@@ -514,7 +514,7 @@ function ouvrirDlg(id) {
 }
 /* Toucher à côté d'une fenêtre la ferme. Pas la dictée (le plan reste utilisable à côté) ni l'accueil ;
    et rien de tapé ne se perd : une note ou une récolte commencée reste ouverte. */
-{ let dehors = null; const ecrit = new WeakSet(), GARDE = ["noteDlg", "recolteDlg", "terrainDlg", "faireDlg"];
+{ let dehors = null; const ecrit = new WeakSet(), GARDE = ["noteDlg", "recolteDlg", "terrainDlg", "faireDlg", "retDlg"];
   const aCote = (e) => { const d = e.target; if (!(d instanceof HTMLDialogElement) || !d.open || ["ditDlg", "accueil"].includes(d.id)) return null; const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom ? d : null; };
   addEventListener("pointerdown", (e) => { dehors = aCote(e); }, true);
   addEventListener("input", (e) => { const d = e.target.closest?.("dialog"); if (d && GARDE.includes(d.id)) ecrit.add(d); }, true);
@@ -710,6 +710,7 @@ function gestes(planches, m) {
 const eau = creerEau({ $, etat: () => S, culture: (id) => CULTURE[id], casesValides: apres.casesAn, enTerre: (id, serre, m) => pousse(CULTURE[id], serre, m) > 0, chaud: () => !!zone().ete, memo, rendre, ouvrirDlg, MOIS_LONG, versPlan: () => $('.onglet[data-v="plan"]').click() });
 $("#plusEau").onclick = eau.ouvrir;
 const meteo = creerMeteo({ signaler: (l) => signaler("meteo", l), isoJour: () => isoJour(), $, esc, etat: () => S, culture: (id) => CULTURE[id], casesValides: apres.casesAn, enTerre: (id, serre, m) => pousse(CULTURE[id], serre, m) > 0, nomBas: (c) => nomBas(c), memo, rendre, ouvrirDlg, ouvrirPlanche: (p) => { $('.onglet[data-v="plan"]').click(); if (S.terrain) ouvrirPlanche(p); else document.querySelector(`#jardin [data-id="${p.id}"]`)?.scrollIntoView({ block: "center" }); } });
+creerRetour({ $, ouvrirDlg });
 creerComplete({ $, info: (t) => info(t), ouvrirDlg, isoJour: () => isoJour() });
 creerSondage({ $, info: (t) => info(t), ouvrirDlg });
 creerCompte({ $, esc: (t) => esc(t), info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg });
