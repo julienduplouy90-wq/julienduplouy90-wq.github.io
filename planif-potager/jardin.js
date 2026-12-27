@@ -85,6 +85,7 @@ const ageArbre = (o) => new Date().getFullYear() - o.ne;
 const largeurAge = (aspect, age) => { const d = ESPECES[aspect]?.d || 400, A = ANS_ADULTE[aspect] || 20, b = Math.min(100, d * 0.25); return Math.round((b + (d - b) * Math.min(1, age / A) ** 0.85) / 10) * 10; };
 function suivreAge(o) { if (o.type === "arbre" && o.auto && Number.isFinite(o.ne)) o.l = o.w = largeurAge(o.aspect, Math.max(0, ageArbre(o))); return o; }
 const mettreAge = (o, age) => { o.ne = new Date().getFullYear() - Math.max(0, Math.min(150, Math.round(age))); o.auto = true; suivreAge(o); };
+const HAUTS = new Set(["maison", "cabanon", "arbre", "arbuste", "haie", "cloture"]); // leur hauteur peut être connue (o.haut, en cm ; o.mur : celle des murs)
 const PASSAGE_MIN = 50; // en dessous, on ne circule plus entre deux planches
 
 // La vigne : les pieds sur leur rang, en cm depuis son milieu. L'écart est celui du jardinier, sinon celui conseillé (docs/SOURCES.md).
@@ -98,11 +99,11 @@ function nettoyerJardin(s) {
   const t = s.terrain && typeof s.terrain === "object" ? { l: n(s.terrain.l, 200, PLAN_MAX, 1000), w: n(s.terrain.w, 200, PLAN_MAX, 1000) } : null;
   if (t) { const P = nettoyerForme(s.terrain.pts, t.l, t.w); if (P) t.pts = P; }
   const place = (o) => (t && Number.isFinite(o.x) && Number.isFinite(o.y) ? { x: n(o.x, 0, t.l, 0), y: n(o.y, 0, t.w, 0), rot: angleNet(Number.isFinite(o.rot) ? o.rot : 0), ...(Number.isFinite(o.ordre) ? { ordre: Math.max(-99, Math.min(99, o.ordre)) } : {}) } : null);
-  const objets = !t || !Array.isArray(s.objets) ? [] : s.objets.slice(0, 200).flatMap((o) => {
+  const objets = !t || !Array.isArray(s.objets) ? [] : s.objets.slice(0, 300).flatMap((o) => {
     const T = o && Object.hasOwn(TYPES_JARDIN, o.type) && !["planche", "bac", "bacrect"].includes(o.type) && TYPES_JARDIN[o.type], p = T && place(o);
     if (!p) return [];
     const l = n(o.l, 10, PLAN_MAX, T.l), w0 = n(o.w, 5, PLAN_MAX, T.w), F = A_COINS.has(o.type) && Array.isArray(o.pts) && nettoyerForme(o.pts.map((q) => (Array.isArray(q) ? [q[0] + l / 2, q[1] + w0 / 2] : null)), l, w0, 400);
-    return [suivreAge({ id: Math.random().toString(36).slice(2, 9), type: o.type, ...p, l, w: T.rond && !(o.type === "eau" && o.aspect === "carree") ? l : n(o.w, 5, PLAN_MAX, T.w), aspect: T.aspects ? (T.aspects.includes(o.aspect) ? o.aspect : o.type === "arbre" ? "fruitier" : T.aspects[0]) : undefined, nom: o.nom ? String(o.nom).slice(0, 40) : undefined, ...(F ? { pts: F.map((q) => [q[0] - l / 2, q[1] - w0 / 2]) } : {}), ...(o.type === "revetement" && Object.hasOwn(BORDS, o.bord) ? { bord: o.bord } : {}), ...(o.type === "poulailler" ? { poules: nbPoules(o.poules), ...(o.coq ? { coq: true } : {}), ...(Array.isArray(o.cabane) && o.cabane.length === 2 && o.cabane.every(Number.isFinite) ? { cabane: o.cabane.map((v) => Math.max(0, Math.min(1, v))) } : {}) } : {}), ...(o.type === "eau" && litresCuve(o.litres) ? { litres: litresCuve(o.litres) } : {}), ...(o.type === "arbre" && Number.isFinite(o.ne) && o.ne > 1800 && o.ne < 2200 ? { ne: Math.round(o.ne), ...(o.auto ? { auto: true } : {}) } : {}), ...(o.type === "vigne" && +o.ecart >= 30 && +o.ecart <= 1000 ? { ecart: Math.round(+o.ecart) } : {}), ...(o.note ? { note: String(o.note).slice(0, 1000) } : {}) })];
+    return [suivreAge({ id: Math.random().toString(36).slice(2, 9), type: o.type, ...p, l, w: T.rond && !(o.type === "eau" && o.aspect === "carree") ? l : n(o.w, 5, PLAN_MAX, T.w), aspect: T.aspects ? (T.aspects.includes(o.aspect) ? o.aspect : o.type === "arbre" ? "fruitier" : T.aspects[0]) : undefined, nom: o.nom ? String(o.nom).slice(0, 40) : undefined, ...(F ? { pts: F.map((q) => [q[0] - l / 2, q[1] - w0 / 2]) } : {}), ...(o.type === "revetement" && Object.hasOwn(BORDS, o.bord) ? { bord: o.bord } : {}), ...(o.type === "poulailler" ? { poules: nbPoules(o.poules), ...(o.coq ? { coq: true } : {}), ...(Array.isArray(o.cabane) && o.cabane.length === 2 && o.cabane.every(Number.isFinite) ? { cabane: o.cabane.map((v) => Math.max(0, Math.min(1, v))) } : {}) } : {}), ...(o.type === "eau" && litresCuve(o.litres) ? { litres: litresCuve(o.litres) } : {}), ...(o.type === "arbre" && Number.isFinite(o.ne) && o.ne > 1800 && o.ne < 2200 ? { ne: Math.round(o.ne), ...(o.auto ? { auto: true } : {}) } : {}), ...(o.type === "vigne" && +o.ecart >= 30 && +o.ecart <= 1000 ? { ecart: Math.round(+o.ecart) } : {}), ...(+o.haut >= 20 && +o.haut <= 6000 && (HAUTS.has(o.type)) ? { haut: Math.round(+o.haut), ...(+o.mur >= 100 && +o.mur <= +o.haut ? { mur: Math.round(+o.mur) } : {}) } : {}), ...(o.note ? { note: String(o.note).slice(0, 1000) } : {}) })];
   });
   const q = s.calque, calque = t && q && typeof q === "object" && [q.x, q.y, q.l, q.w].every(Number.isFinite) && q.l > 0 && q.w > 0 ? { x: n(q.x, -1e5, 1e5, 0), y: n(q.y, -1e5, 1e5, 0), l: n(q.l, 100, 2e5, 1000), w: n(q.w, 100, 2e5, 1000), rot: n(q.rot, 0, 360, 0), vu: !!q.vu, ...(q.seule ? { seule: true } : q.glisse ? { glisse: true } : {}), v: n(q.v, 0, 1e14, 1) } : null; // la photo vue du ciel : sa place ; l'image est gardée à part
   return { terrain: t, objets, place, calque };
@@ -941,7 +942,7 @@ function creerJardin(app) {
   const decaler = (dx, dy) => { const [x, y] = versSol(dx, dy); vue.x += x; vue.y += y; };
   const cadreE = (o) => { const P = coins(o).map((p) => ecran(...p)), X = P.map((p) => p[0]), Y = P.map((p) => p[1]); return { x1: Math.min(...X), x2: Math.max(...X), y1: Math.min(...Y), y2: Math.max(...Y) }; };
   // Ce que la vue doit pouvoir montrer : le terrain, et la photo tant qu'on trace dessus. (x, y) : son coin en haut à gauche.
-  const zone = () => { const t = S().terrain; if (!coinsP.enPhoto() || !S().calque) return { x: 0, y: 0, l: t.l, w: t.w }; const c = cadreForme([...coinsP.coinsPhoto(), ...(coinsP.cale() ? [[0, 0], [t.l, t.w]] : [])]); return c; };
+  const zone = () => { const t = S().terrain; if (coinsP.zone()) return cadreForme(coinsP.zone()); if (!coinsP.enPhoto() || !S().calque) return { x: 0, y: 0, l: t.l, w: t.w }; const c = cadreForme([...coinsP.coinsPhoto(), ...(coinsP.cale() ? [[0, 0], [t.l, t.w]] : [])]); return c; };
   const zoomTout = () => { const t = zone(), v = visible(), c = Math.abs(Math.cos(ang)), s = Math.abs(Math.sin(ang)); return (Math.min((LW - v.gauche - 16) / (t.l * c + t.w * s), (LH - v.haut - v.bas) / (t.l * s + t.w * c))) * (coinsP.actif() ? 0.84 : 1); };
   /* Quand le panneau ou la dictée ne laisse qu'une bande, faire tenir tout le terrain dedans le rendrait minuscule :
      on garde l'échelle du plan entier à l'écran, et on montre le milieu. Le bouton ⤢ (tout) montre vraiment tout. */
@@ -1371,7 +1372,7 @@ function creerJardin(app) {
     }
     const g = geste; geste = null; guides = [];
     if (!g) return;
-    if (coinsP.actif()) { if (!g.bouge && g.mode === "vue") coinsP.vide(); rendrePanneau(); dessinerBientot(); return; }
+    if (coinsP.actif()) { if (!g.bouge && g.mode === "vue") coinsP.vide(g.px, g.py); rendrePanneau(); dessinerBientot(); return; }
     if (g.mode === "point" || metre) {
       if (!annule && !g.bouge && g.mode === "vue" && metre.length < 60) metre.push(coller(g.px, g.py));
       rendrePanneau(); dessinerBientot(); return;
@@ -1725,7 +1726,7 @@ function creerJardin(app) {
   $("#zoomPlus").onclick = () => zoomer(1.5); $("#zoomMoins").onclick = () => { zoomer(1 / 1.5); recentrer(); }; $("#zoomTout").onclick = toutVoir;
 
   /* ---------- Coins libres et photo vue du ciel ---------- */
-  const coinsP = creerCoins({ $, app: { ...app, fini, versJardin: () => app.versJardin(), deplacerTout(dx, dy) { for (const o of tous()) if (Number.isFinite(o.x)) { o.x += dx; o.y += dy; dansTerrain(o); } majSerres(); } }, S, tous, ecran, versSol, versMonde, versLocal, pastille, mt, m2, esc, coins, k: () => vue?.k || 1, nom: (o) => o.nom || T(o).nom, nouveau: (type) => ({ id: app.uid(), type, rot: 0, l: 100, w: 100, aspect: TYPES_JARDIN[type].aspects[0] }), redessiner: () => { boutonPhoto(); dessinerBientot(); }, panneau: () => rendrePanneau(), recadrer: () => { if (S().terrain && mesurer()) toutVoir(true); } });
+  const coinsP = creerCoins({ $, app: { ...app, fini, versJardin: () => app.versJardin(), deplacerTout(dx, dy) { for (const o of tous()) if (Number.isFinite(o.x)) { o.x += dx; o.y += dy; dansTerrain(o); } majSerres(); } }, S, tous, ecran, versSol, versMonde, versLocal, contient, dansTerrain, ranger: () => { for (const p of S().planches) if (Number.isFinite(p.x) && !Object.keys(p.cases).length) placeLogique(p, true); }, pastille, mt, m2, esc, coins, k: () => vue?.k || 1, nom: (o) => o.nom || T(o).nom, nouveau: (type) => ({ id: app.uid(), type, rot: 0, l: 100, w: 100, ...(TYPES_JARDIN[type].aspects ? { aspect: TYPES_JARDIN[type].aspects[0] } : {}) }), redessiner: () => { boutonPhoto(); dessinerBientot(); }, panneau: () => rendrePanneau(), recadrer: () => { if (S().terrain && mesurer()) toutVoir(true); } });
   function boutonPhoto() { const b = $("#planPhoto"); const sans = S().terrain && !S().exemple && !coinsP.enPhoto() && !coinsP.actif() && (!S().calque || coinsP.manque()); if (sans) { b.hidden = false; b.dataset.vue = "manque"; b.textContent = NOMS_VUES.glisse; b.setAttribute("aria-label", "Avant / après : ajouter la photo aérienne"); b.title = "Comparer avec la photo aérienne"; return; } b.hidden = !S().calque || !coinsP.aPhoto() || coinsP.enPhoto(); const v = coinsP.vues(); b.dataset.vue = v; b.textContent = NOMS_VUES[v]; b.setAttribute("aria-label", `Vue : ${NOMS_VUES[v]}. Toucher pour changer`); b.title = "Dessin, les deux, avant / après ou photo"; }
   const vueSuivante = () => { const V = Object.keys(NOMS_VUES); return V[(V.indexOf(coinsP.vues()) + 1) % V.length]; };
   addEventListener("mister-photo", (e) => { if (e.detail.pid === S().pid) coinsP.relire(); });
@@ -1737,7 +1738,7 @@ function creerJardin(app) {
   function changerVue(v) { if ((v === "photo" || v === "glisse") && choisi && !attente) choisir(null); coinsP.voir(v); boutonPhoto(); if (v === "glisse") balayer(); }
   $("#terPhoto").onclick = () => $("#terFichier").click();
   $("#terFichier").addEventListener("change", (e) => { const f = e.target.files[0]; e.target.value = ""; if (f) { $("#terrainDlg").close(); if (choisi) choisir(null); coinsP.choisirPhoto(f); } });
-  const ciel = creerCiel({ $, esc, m2, ouvrirDlg: app.ouvrirDlg, poserVue: (x) => { if (choisi) choisir(null); coinsP.poserVue(x); }, aMaison: () => (S().objets || []).some((o) => o.type === "maison") });
+  const ciel = creerCiel({ $, esc, m2, ouvrirDlg: app.ouvrirDlg, poserVue: (x) => { if (choisi) choisir(null); coinsP.poserVue(x); } });
   $("#terCiel").onclick = () => { $("#terrainDlg").close(); ciel.ouvrir(); };
   $("#terCielVide").onclick = () => ciel.ouvrir(); $("#terAutre").onclick = () => { $("#terrainDlg").close(); app.nouveauPotager(); };
   $("#terSansPhoto").onclick = () => { coinsP.retirer(); $("#terSansPhoto").hidden = true; app.info("Photo retirée ✔"); };
