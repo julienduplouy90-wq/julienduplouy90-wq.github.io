@@ -148,5 +148,7 @@ function creerCiel({ $, esc, m2, ouvrirDlg, poserVue }) {
   $("#cielSeul").onclick = () => { const [l, h] = taille(), d = Math.min(45, Math.min(l, h) * V.k * 0.35); utiliser([[V.x - d, V.y - d], [V.x + d, V.y - d], [V.x + d, V.y + d], [V.x - d, V.y + d]]); };
   $("#cielDlg").addEventListener("close", () => { tour++; tourV++; clearTimeout(demande); clearTimeout(tempo); doigts.clear(); geste = null; occupe = false; img = null; });
   $("#cielForm").addEventListener("submit", (e) => { e.preventDefault(); if (e.submitter?.value === "ok") $("#cielDlg").close(); });
-  return { ouvrir };
+  // Pour la page de simulation : la même reconnaissance, sans passer par la fenêtre.
+  async function reconnaitre(lon, lat, P, plan, rot) { const [kx, ky] = metresParDegre(lat); O = { lon, lat, kx, ky }; batis = new Map(); return surLePlan(await regarder(P), plan, rot); }
+  return { ouvrir, reconnaitre };
 }

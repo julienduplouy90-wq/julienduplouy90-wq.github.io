@@ -1217,7 +1217,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
     boucle = requestAnimationFrame(tour);
     if (window.DEMO3D && DEMO3D.film) { // le film commande tout : le moment de l'année, le temps qu'il fait, la caméra
       cancelAnimationFrame(boucle); ouvrirAnnee(); if (annee) annee.joue = true; const v = new T.Vector3(); let regler = null, pluie = false;
-      DEMO3D.film({ nettete: (r) => rendu.setPixelRatio(r), ciels(l) { regler = tempsContinu(l); }, meteo(a, b, k) { pluie = regler(a, b, k); }, attendre() { const g = rendu.getContext(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); },
+      DEMO3D.film({ T, scene, racine, nettete: (r) => rendu.setPixelRatio(r), ciels(l) { regler = tempsContinu(l); }, meteo(a, b, k) { pluie = regler(a, b, k); }, attendre() { const g = rendu.getContext(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); },
         image(dt, c, t) { if (t != null) allerA(t); U.uT.value = (U.uT.value + dt) % 3600; for (const b of bandes) b.avancer(dt, pluie, false); if (c.dec) cam.setViewOffset(540, 960, 0, -960 * c.dec, 540, 960); else cam.clearViewOffset(); vue.viser(c); vue.maj(); rendu.render(scene, cam); return toile; },
         ou(x, y, z) { v.set(x, y, z).project(cam); return [(v.x + 1) / 2, (1 - v.y) / 2, v.z < 1]; } });
     }
