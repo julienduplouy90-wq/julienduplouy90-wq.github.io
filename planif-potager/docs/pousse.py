@@ -1,8 +1,10 @@
-# Un semis de tomate qui lève, en image de synthèse (Cycles). Unité : le centimètre.
-# Outil : pip install bpy==4.2.0 (python 3.11). Lancer : python pousse.py -- SORTIE 700 30 0,1,2,... 60 160
+# Les images détourées de « Votre jardin pousse » (img/pousse/, animées par pousse.js), en image de synthèse (Cycles). Unité : le centimètre.
+# Outil : pip install bpy==4.2.0 (python 3.11). Lancer : python pousse.py -- SORTIE 1500 36 fond, puis : python pousse.py -- SORTIE 1000 40 feuilles,coty,tige,tomates,terre
+# À côté, un dossier tex/ : farm_soil_{Diffuse,Rough,nor_gl,Displacement}.jpg et sunny_rose_garden_hdri.hdr (2k, polyhaven.com, CC0), f-tomate.png, f-pdt.png et f-ovale2.png (cases 10, 11 et 3 de matieres/feuilles.webp).
+# Ensuite : WebP qualité 80 ; le fond est réchauffé (saturation du haut x1,9, halo de soleil en haut à gauche), la motte éclaircie de 35 %.
 import bpy, math, random, sys, numpy as np
 from mathutils import Vector, Matrix, noise
-a=sys.argv[sys.argv.index('--')+1:]; SORTIE,TAILLE,ECH,IMAGES,TOT=a[0],int(a[1]),int(a[2]),[int(x) for x in a[3].split(',')],int(a[4])
+a=sys.argv[sys.argv.index('--')+1:]; SORTIE,TAILLE,ECH,QUOI=a[0],int(a[1]),int(a[2]),a[3].split(','); a=a[:4]
 TEX=sys.argv[0].rsplit('/',1)[0]+'/tex/'  # farm_soil_{Diffuse,Rough,nor_gl,Displacement}.jpg et sunny_rose_garden_hdri.hdr, 2k, polyhaven.com (CC0)
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; sc.render.engine='CYCLES'; cy=sc.cycles; cy.device='CPU'; cy.samples=ECH; cy.use_denoising=True; cy.denoiser='OPENIMAGEDENOISE'; cy.adaptive_threshold=.03; cy.max_bounces=8; cy.transparent_max_bounces=8; cy.transmission_bounces=6; cy.seed=3
 sc.render.resolution_y=TAILLE; sc.render.resolution_x=int(TAILLE*1.6); sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.55; sc.render.use_persistent_data=False; sc.render.image_settings.file_format='PNG'
@@ -87,55 +89,75 @@ coty=lambda u:(.10+.0*u if u<.10 else .10+.90*(math.sin(math.pi*min(1,(u-.10)/.9
 def lobe(u):
     if u<.22: return .07
     q=(u-.22)/.78; return max(.02,(math.sin(math.pi*q**.72))**.9*(.72+.28*abs(math.sin(q*9.2+.5))**.7))
-def plante(k):
-    for o2 in CL: bpy.data.objects.remove(o2)
-    CL.clear()
-    for ob in VIVANT:
-        d=ob.data; bpy.data.objects.remove(ob); (bpy.data.meshes if isinstance(d,bpy.types.Mesh) else bpy.data.curves).remove(d,do_unlink=True)
-    VIVANT.clear()
-    lev=S(k,.02,.30); L=.35+1.15*S(k,.06,.34)+3.7*S(k,.22,.86); th=math.radians(172)*(1-S(k,.24,.62))+math.radians(7); ouv=math.radians(3)+math.radians(66)*S(k,.44,.84); gc=.50+.50*S(k,.24,.88); vr=S(k,.66,1.0)
-    # la tige : une crosse qui se redresse
-    N=60; sommet=min(.75,1.0/L); p=Vector((-.30*(1-S(k,.2,.6)),0,-.62)); ds=(L+.62)/N; C=[p.copy()]; TT=[]
-    for i in range(N):
-        s=i/N; an=th*S(s,1-sommet,1.0)+(.20*math.sin(s*4.4+.4)-.05)*S(k,.45,.85); d=Vector((math.sin(an),.05*math.sin(s*4),math.cos(an))).normalized(); p=p+d*ds; C.append(p.copy()); TT.append(d)
-    TT.append(TT[-1]); R=.092+.020*S(k,.3,1); vs=[];uv=[];pl=[];rr=random.Random(5)
-    for i,(P,d) in enumerate(zip(C,TT)):
-        s=i/N; n1=Vector((d.z,0,-d.x)).normalized(); n2=d.cross(n1); r_=R*(1.12-.30*s+.10*S(s,.93,1))
-        for j in range(14): an=j/14*2*math.pi; vs.append(P+(n1*math.cos(an)+n2*math.sin(an))*r_); uv.append((s,j/14))
-        if P.z>-.1:
-            for _ in range(34): an=rr.random()*6.283; o_=n1*math.cos(an)+n2*math.sin(an); q=P+d*rr.random()*ds; pl.append((q+o_*r_*.95,q+o_*(r_+(.03+.065*rr.random()**1.5))+d*(rr.random()-.35)*.05,Vector((0,0,.004))))
-    fs=[(i*14+j,i*14+(j+1)%14,(i+1)*14+(j+1)%14,(i+1)*14+j) for i in range(N) for j in range(14)]; objet('tige',vs,fs,uv,m_s)
-    O,T=C[-1],TT[-1]; e1=Vector((T.z,0,-T.x)).normalized(); e2=T.cross(e1); f=math.radians(38); D=(e1*math.cos(f)+e2*math.sin(f)).normalized()
-    haut=[]
-    for sg,g,k2 in ((1,1.3,1.0),(-1,4.1,.93)):
-        vv,ph,NV=limbe('coty',O-T*.03+D*sg*R*.55,T,D*sg,2.75*gc*k2,.60*gc*(.72+.28*S(k,.4,.75)),ouv*(1.0 if sg>0 else .92),m_c,coty,.05,.30-.16*S(k,.5,.9),g); haut.append(vv)
-    if vr>.02:
-        E=(T.cross(D)).normalized()
-        for sg,g,q in ((1,2.2,1.0),(-1,5.7,.8)):
-            _,ph,_=limbe('vraie',O+T*.02+E*sg*.05,(T+E*sg*.05).normalized(),E*sg,.12+1.55*vr*q,.05+.36*vr*q,math.radians(6+44*S(k,.76,1)*q),m_f,lobe,.022,.75-.4*vr,g,pte=.55); pl+=ph
-    poils(pl)
-    # une goutte de rosée sur une feuille
-    if k>.0:
-        vv=haut[0]; NV=12; g_=S(k,.80,.92)
-        if g_>.05:
-            q=vv[21*(NV+1)+4]; q2=vv[21*(NV+1)+5]; q3=vv[22*(NV+1)+4]; no=(q2-q).cross(q3-q).normalized(); no=no if no.z>0 else -no
-            bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,radius=1); go=bpy.context.object; go.data.materials.append(m_e); go.data.polygons.foreach_set('use_smooth',[True]*len(go.data.polygons)); go.matrix_world=Matrix.Translation(q+no*.045)@no.to_track_quat('Z','Y').to_matrix().to_4x4()@Matrix.Diagonal((.095*g_,.095*g_,.066*g_,1)); VIVANT.append(go)
-    # la terre se soulève puis s'écarte
-    co=BASE.copy(); r2=np.hypot(co[:,0]-.12,co[:,1]); bosse=.36*lev*(1-.45*S(k,.34,.6)); co[:,2]+=bosse*np.exp(-(r2/.62)**2)-.30*S(k,.12,.32)*np.exp(-(r2/.17)**2); sol.data.vertices.foreach_set('co',co.ravel()); sol.data.update()
+
+# --- les images de l'animation : chacune seule, sur fond transparent, sous la même lumière
+rx=sc.render; cd=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',cd); sc.collection.objects.link(cam); sc.camera=cam; cd.clip_end=2000
+def viser(oeil,vers): cam.location=Vector(oeil); cam.rotation_euler=(Vector(vers)-Vector(oeil)).to_track_quat('-Z','Y').to_euler()
+def rendre(n,l,h): rx.resolution_x,rx.resolution_y=l,h; rx.filepath=f'{SORTIE}/{n}.png'; bpy.ops.render.render(write_still=True)
+def ortho(cx,cz,larg,l,h,n): cd.type='ORTHO'; cd.ortho_scale=larg*max(1,h/l); cd.dof.use_dof=False; viser((cx,-40,cz+40*math.tan(math.radians(9))),(cx,0,cz)); rendre(n,l,h)
+if 'fond' in QUOI: # la terre et le jardin flou derrière ; le pied de la plante est en (0, 0)
+    cd.lens=85; cd.sensor_fit='VERTICAL'; cd.sensor_height=36; cd.dof.use_dof=True; cd.dof.aperture_fstop=.11; D_=26; el=math.radians(13); vz=2.35
+    viser((0,-D_*math.cos(el),vz+D_*math.sin(el)),(0,0,vz)); cd.dof.focus_distance=D_-.1; sc.view_settings.exposure=.8; rendre('fond',TAILLE,TAILLE); sc.view_settings.exposure=.55
+    from bpy_extras.object_utils import world_to_camera_view as wv; q=wv(sc,cam,Vector((0,0,rel(0,0)))); h=wv(sc,cam,Vector((0,0,5))); print('PIED',q.x,1-q.y,'5cm',q.y-h.y)
+sol.hide_render=loin.hide_render=True; rx.film_transparent=True; rx.image_settings.color_mode='RGBA'
+for g in GR: g[0].hide_render=True
+def photo(nom,f,teinte,trans=.45):
+    m,t,o=mat(nom); i=t.nodes.new('ShaderNodeTexImage'); i.image=bpy.data.images.load(TEX+f,check_existing=True); uv=t.nodes.new('ShaderNodeUVMap'); t.links.new(uv.outputs[0],i.inputs[0])
+    mu=t.nodes.new('ShaderNodeMix'); mu.data_type='RGBA'; mu.blend_type='MULTIPLY'; mu.inputs[0].default_value=1; mu.inputs[7].default_value=(*teinte,1); t.links.new(i.outputs[0],mu.inputs[6])
+    b=t.nodes.new('ShaderNodeBsdfPrincipled'); b.inputs['Roughness'].default_value=.45; b.inputs['Specular IOR Level'].default_value=.35; t.links.new(mu.outputs[2],b.inputs['Base Color']); bu=t.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.5; bu.inputs['Distance'].default_value=.05; t.links.new(i.outputs[0],bu.inputs['Height']); t.links.new(bu.outputs[0],b.inputs['Normal'])
+    tr=t.nodes.new('ShaderNodeBsdfTranslucent'); g=t.nodes.new('ShaderNodeHueSaturation'); g.inputs['Hue'].default_value=.475; g.inputs['Saturation'].default_value=1.1; g.inputs['Value'].default_value=2.4; t.links.new(mu.outputs[2],g.inputs['Color']); t.links.new(g.outputs[0],tr.inputs[0]); mi=t.nodes.new('ShaderNodeMixShader'); mi.inputs[0].default_value=trans; t.links.new(b.outputs[0],mi.inputs[1]); t.links.new(tr.outputs[0],mi.inputs[2])
+    tp=t.nodes.new('ShaderNodeBsdfTransparent'); al=t.nodes.new('ShaderNodeMixShader'); t.links.new(i.outputs[1],al.inputs[0]); t.links.new(tp.outputs[0],al.inputs[1]); t.links.new(mi.outputs[0],al.inputs[2]); t.links.new(al.outputs[0],o.inputs[0]); return m
+def lame(nom,m,Lg,La,monte,tombe,penche,creux,onde=.02): # part de (0,0,0) vers la droite ; monte puis retombe ; penche : la face tournée vers nous
+    N,V_=40,16; vs=[];uv=[];p=Vector((0,0,0)); an=monte
+    for i in range(N+1):
+        u=i/N; an=monte-(monte+tombe)*u**1.25; d=Vector((math.cos(an),-.12,math.sin(an))).normalized(); 
+        if i: p=p+d*Lg/N
+        B=(Vector((0,math.cos(penche),math.sin(penche)))).normalized(); no=d.cross(B).normalized()
+        for j in range(V_+1):
+            v=j/V_*2-1; vs.append(p+B*(v*La/2)+no*(creux*La*(v*v)+onde*Lg*math.sin(u*14+v*2)*abs(v))); uv.append((u,(v+1)/2))
+    fs=[(i*(V_+1)+j,i*(V_+1)+j+1,(i+1)*(V_+1)+j+1,(i+1)*(V_+1)+j) for i in range(N) for j in range(V_)]; n0=len(VIVANT); objet(nom,vs,fs,uv,m,0); return VIVANT[n0:]
+def seul(obs): 
+    for o_ in VIVANT: o_.hide_render=o_ not in obs
+PX=TAILLE//2
+if 'feuilles' in QUOI:
+    T1=(.17,.36,.045); T2=(.14,.31,.05); mt,mp=photo('ft','f-tomate.png',T1),photo('fp','f-pdt.png',T2); mo=photo('fo','f-ovale2.png',(.2,.42,.05))
+    for n,(m_,la,mo_,to,pe,cr) in dict(f1=(mp,.66,.55,.35,1.05,.10),f2=(mt,.66,.7,.75,.95,.12),f3=(mp,.62,.95,.2,1.25,.08),f4=(mt,.6,.3,.6,.8,.1)).items():
+        seul(lame(n,m_,4.,4*la,mo_,to,pe,cr)); ortho(2,.7,4.6,PX,PX,n)
+if 'coty' in QUOI:
+    n0=len(VIVANT); limbe('c1',Vector((0,0,0)),Vector((0,0,1)),Vector((1,-.25,0)).normalized(),2.9,.62,math.radians(68),m_c,coty,.05,.16,1.3); seul(VIVANT[n0:]); [setattr(o_,'rotation_euler',(math.radians(-38),0,0)) for o_ in VIVANT[n0:]]; ortho(1.35,.5,3.4,PX,PX*3//4,'coty')
+if 'tige' in QUOI:
+    n0=len(VIVANT); N=60; vs=[];uv=[];pl=[];rr=random.Random(5); R=.16
+    for i in range(N+1):
+        for j in range(20): an=j/20*2*math.pi; vs.append(Vector((math.cos(an)*R,math.sin(an)*R,i/N*4-2))); uv.append((.85,j/20))
+        for _ in range(26): an=rr.random()*6.283; o_=Vector((math.cos(an),math.sin(an),0)); q=Vector((0,0,i/N*4-2+rr.random()*.07)); pl.append((q+o_*R*.95,q+o_*(R+.04+.07*rr.random()**1.5)+Vector((0,0,(rr.random()-.35)*.05)),Vector((0,0,.004))))
+    fs=[(i*20+j,i*20+(j+1)%20,(i+1)*20+(j+1)%20,(i+1)*20+j) for i in range(N) for j in range(20)]; objet('tg',vs,fs,uv,m_s); poils(pl); seul(VIVANT[n0:]); cd.ortho_scale=1; cd.type='ORTHO'; viser((0,-40,0),(0,0,0)); cd.dof.use_dof=False; cd.ortho_scale=3.2; rendre('tige',PX//5,PX)
+def tomate(n,c1,c2,sss):
+    m,t,o=mat(n); b=t.nodes.new('ShaderNodeBsdfPrincipled'); g=t.nodes.new('ShaderNodeTexCoord'); sx=t.nodes.new('ShaderNodeSeparateXYZ'); cr=t.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color=(*c1,1); cr.color_ramp.elements[1].color=(*c2,1); cr.color_ramp.elements[0].position=.55; t.links.new(g.outputs['Generated'],sx.inputs[0]); t.links.new(sx.outputs[2],cr.inputs[0]); t.links.new(cr.outputs[0],b.inputs['Base Color']); b.inputs['Roughness'].default_value=.3; b.inputs['Specular IOR Level'].default_value=.38; b.inputs['Coat Weight'].default_value=.12; b.inputs['Coat Roughness'].default_value=.12; b.inputs['Subsurface Weight'].default_value=.35; b.inputs['Subsurface Radius'].default_value=sss; b.inputs['Subsurface Scale'].default_value=.3; t.links.new(b.outputs[0],o.inputs[0])
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=96,ring_count=64,radius=1); ob=bpy.context.object
+    for v in ob.data.vertices:
+        p=v.co; an=math.atan2(p.y,p.x); r_=math.hypot(p.x,p.y); k=1+.035*math.cos(an*5+.7)*r_*max(0,p.z+.4); p.x*=k*1.06; p.y*=k*1.06; p.z*=.86; p.z-=.24*math.exp(-(r_/.3)**2)*(1 if p.z>0 else -.25)
+    ob.data.polygons.foreach_set('use_smooth',[True]*len(ob.data.polygons)); ob.data.materials.append(m); VIVANT.append(ob); ob.rotation_euler=(math.radians(14),math.radians(-6),0); return ob
+if 'tomates' in QUOI:
+    obs=[]; n0=len(VIVANT); mc=feuille('calice',(.05,.14,.02),(.08,.2,.03),.35,30)
+    for k in range(5): an=k*1.2566+.35; limbe('cal',Vector((0,-.1,.72)),Vector((0,0,1)),Vector((math.cos(an),math.sin(an),0)),.72,.17,math.radians(98),mc,lambda u:max(.02,(1-u)**.7*min(1,u*6+.3)),.03,.3,k)
+    n1=len(VIVANT); vs=[];uv=[]
+    for i in range(13):
+        for j in range(12): an=j/12*6.283; vs.append(Vector((math.cos(an)*.075+.05*(i/12)**2,math.sin(an)*.075-.1,.66+i/12*.62))); uv.append((.85,j/12))
+    objet('queue',vs,[(i*12+j,i*12+(j+1)%12,(i+1)*12+(j+1)%12,(i+1)*12+j) for i in range(12) for j in range(12)],uv,m_s); cal=VIVANT[n0:]
+    for n,c1,c2,s_ in (('tomate-verte',(.16,.30,.05),(.10,.22,.035),(.1,.16,.04)),('tomate-rouge',(.62,.022,.010),(.50,.03,.010),(.3,.05,.02))): seul([tomate(n,c1,c2,s_)]+cal); ortho(0,.12,2.7,PX,PX,n)
+def grains(cond,dz=lambda d:0):
+    L_=[]
     for ob,x,y,z,r_,s,ro in GR:
-        if r_>2.2: continue
-        d=math.hypot(x-.12,y); po=.34*S(k,.10,.34)*math.exp(-(d/.42)**2); ux,uy=((x-.12)/max(d,.05),y/max(d,.05)); ob.location=(x+ux*po,y+uy*po,z+bosse*math.exp(-((d+po)/.62)**2)); ob.rotation_euler=(ro.x+po*3*uy,ro.y+po*3*ux,ro.z)
-    for nx,ny,ech,ro in ((-6.2,9,.95,.7),(5.6,12,.85,2.4),(-1.8,17,.9,4.0),(11,20,.95,1.2),(-13,18,.9,5.1)): # d'autres semis, flous, derrière
-        M_=Matrix.Translation((nx,ny,rel(nx,ny)))@Matrix.Rotation(ro,4,'Z')@Matrix.Scale(ech*(.55+.45*S(k,.15,.9)),4)
-        for ob in [o for o in VIVANT if o.name.split('.')[0] in('tige','coty','vraie')]:
-            o2=bpy.data.objects.new('clone',ob.data); sc.collection.objects.link(o2); o2.matrix_world=M_
-            for md in ob.modifiers:
-                if md.type=='SOLIDIFY': q=o2.modifiers.new('e','SOLIDIFY'); q.thickness=.05; q.offset=0
-            CL.append(o2)
-    return C[-1]
-# --- appareil photo
-cd=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',cd); sc.collection.objects.link(cam); sc.camera=cam; cd.lens=85; cd.sensor_fit='VERTICAL'; cd.sensor_height=36; cd.dof.use_dof=True; cd.dof.aperture_fstop=.11; cd.clip_end=2000
-for im in IMAGES:
-    k=im/(TOT-1); k=k**.92; hx=plante(k).z; q=S(k,0,1); vise=Vector((.12,0,1.35+.34*max(0,hx))); dist=18+5*q; an=math.radians(-90+9-12*q); el=math.radians(15.5)
-    cam.location=vise+Vector((math.cos(an)*math.cos(el),math.sin(an)*math.cos(el),math.sin(el)))*dist; cam.rotation_euler=(vise-cam.location).to_track_quat('-Z','Y').to_euler(); cd.dof.focus_distance=dist-.1
-    sc.render.filepath=f'{SORTIE}/{im:03d}.png'; bpy.ops.render.render(write_still=True)
+        ob.hide_render=True
+        if cond(x,y,s): ob.hide_render=False; ob.location=(x,y,z+dz(math.hypot(x,y))); L_.append(ob)
+    return L_
+if 'terre' in QUOI: # la motte que la pousse soulève, et des mottes isolées qui roulent
+    seul([]); rm=random.Random(3); plus=[]
+    for i in range(900):
+        an=rm.random()*6.283; d=1.05*rm.random()**.55; h=.62*(1-(d/1.08)**2)**1.0*rm.random()**.35 if d<1.08 else 0; s=.045+.12*rm.random()**3
+        ob=bpy.data.objects.new('m',rm.choice(formes)); sc.collection.objects.link(ob); ob.scale=(s,)*3; ob.rotation_euler=[rm.random()*6.28 for _ in range(3)]; ob.location=(d*math.cos(an),d*math.sin(an)*.8,h); plus.append(ob)
+    ortho(0,.2,2.6,PX,PX//2,'motte')
+    for ob in plus: ob.hide_render=True
+    l.energy=1.2; sc.view_settings.exposure=1.5 # éclairées de face : pas de liseré clair
+    for k in range(3):
+        ob=bpy.data.objects.new('m',formes[k*2]); sc.collection.objects.link(ob); ob.rotation_euler=(k,k*2,k*3); ortho(0,0,2.9,96,96,f'grain{k}'); ob.hide_render=True

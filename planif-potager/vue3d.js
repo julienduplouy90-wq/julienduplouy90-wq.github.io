@@ -23,59 +23,46 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
   $("#lieuDlg").addEventListener("close", () => { if (dlg.open) actualiser(); });
   dlg.addEventListener("close", () => { if (!dlg.open) fermer(); }); // rouverte aussitôt : ouvrir() a déjà rangé la vue d'avant
 
-  // L'attente : une vraie pousse de tomate qui lève (img/pousse.mp4). Lue d'un bloc : Safari refuse une vidéo gardée hors ligne servie autrement.
-  const vPousse = $("#v3Pousse"); let film = null, vue1 = false;
-  /* Son petit bruit, à chaque ouverture : la terre se soulève, la tige s'étire, une note monte à chaque étape, calé sur le film ; derrière, un merle une fois, des feuilles la fois suivante (vrais enregistrements mêlés, 3 s, docs/SOURCES.md). Il ne dépend ni du film ni de « Réduire les animations », et va jusqu'au bout même si le jardin est déjà là.
+  // L'attente : une graine lève et donne ses tomates (pousse.js), jouée en entier, puis le jardin apparaît.
+  /* Son petit bruit, à chaque ouverture : la terre craque, les feuilles s'ouvrent une à une, une note quand les tomates rougissent ; derrière, un merle une fois, des feuilles la fois suivante (vrais enregistrements mêlés, 3 s, docs/pousse-son.py). Il suit l'image : arrivé en retard, il reprend au bon moment.
      Le son se prépare dans le geste même, sinon l'iPhone le refuse ; il suit le bouton silencieux et ne coupe pas la musique en cours. Réglages, « Son de la vue 3D : oui / non », gardé sur l'appareil ; le remettre sur « oui » le fait entendre. */
   const SON = "planif-potager-son"; let son = null, volume = null, avecSon = true; try { avecSon = localStorage.getItem(SON) !== "0"; } catch { /* rien */ }
   const direSon = () => { $("#v3Son").textContent = `Son de la vue 3D : ${avecSon ? "oui" : "non"}`; $("#v3Son").setAttribute("aria-pressed", avecSon); };
-  $("#v3Son").addEventListener("click", () => { avecSon = !avecSon; try { localStorage.setItem(SON, avecSon ? "1" : "0"); } catch { /* rien */ } direSon(); taire(); if (avecSon) bruiter(); }); direSon();
-  // depart : ce qu'on attend un instant pour partir avec l'image (le film). Rend une promesse tenue quand le son est lancé, ou n'aura pas lieu.
-  async function bruiter(depart) {
-    const C = window.AudioContext || window.webkitAudioContext; if (!C || !avecSon || (window.DEMO3D && DEMO3D.cadre)) return;
-    taire(); const debut = performance.now(); let s;
+  $("#v3Son").addEventListener("click", () => { avecSon = !avecSon; try { localStorage.setItem(SON, avecSon ? "1" : "0"); } catch { /* rien */ } direSon(); taire(); if (avecSon) bruiter().then((f) => f()); }); direSon();
+  // Rend une promesse tenue quand le son est prêt (ou n'aura pas lieu) : elle donne de quoi le lancer, à la seconde t de l'animation.
+  async function bruiter() {
+    const rien = () => {}, C = window.AudioContext || window.webkitAudioContext; if (!C || !avecSon || (window.DEMO3D && DEMO3D.cadre)) return rien;
+    taire(); let s;
     try {
       if (navigator.audioSession) navigator.audioSession.type = "ambient";
-      s = son = new C(); s.resume().catch(() => {}); volume = s.createGain(); volume.gain.value = 1; volume.connect(s.destination); const sortie = volume;
-      const rien = s.createBufferSource(); rien.buffer = s.createBuffer(1, 1, 22050); rien.connect(s.destination); rien.start(0); // un son vide joué dans le geste : l'iPhone laisse passer la suite
+      s = son = new C(); const marche = s.resume().catch(rien); volume = s.createGain(); volume.gain.value = 1; volume.connect(s.destination); const sortie = volume;
+      const vide = s.createBufferSource(); vide.buffer = s.createBuffer(1, 1, 22050); vide.connect(s.destination); vide.start(0); // un son vide joué dans le geste : l'iPhone laisse passer la suite
       let tour = 0; try { tour = localStorage.getItem(SON + "-tour") === "1" ? 1 : 0; localStorage.setItem(SON + "-tour", 1 - tour); } catch { /* rien */ }
       const r = await fetch(`img/${["pousse-merle", "pousse-feuilles"][tour]}.mp3?v=${V3D}`); if (!r.ok) throw 0; const o = await r.arrayBuffer(), b = await new Promise((f, g) => s.decodeAudioData(o, f, g));
-      if (depart) await Promise.race([depart, new Promise((f) => setTimeout(f, 700))]);
-      if (son !== s) return; if (performance.now() - debut > 5000) return taire(); // vue fermée, ou réseau si lent que le son n'aurait plus de sens
-      if (s.state !== "running") s.resume().catch(() => {});
-      const n = s.createBufferSource(); n.buffer = b; n.connect(sortie); n.onended = () => { if (son === s) taire(); }; n.start(0);
-    } catch { if (s && son === s) taire(); }
+      await Promise.race([marche, new Promise((f) => setTimeout(f, 400))]);
+      return (temps) => {
+        if (son !== s) return; if (s.state !== "running") s.resume().catch(rien);
+        const t = temps ? temps() : 0; if (t > b.duration - 0.3) return taire(); // vue fermée, ou réseau si lent que le son n'aurait plus de sens
+        const n = s.createBufferSource(); n.buffer = b; n.connect(sortie); n.onended = () => { if (son === s) taire(); }; n.start(0, Math.max(0, t));
+      };
+    } catch { if (s && son === s) taire(); return rien; }
   }
   function taire() { if (!son) return; const s = son; if (volume) volume.gain.setTargetAtTime(0, s.currentTime, 0.08); son = volume = null; setTimeout(() => s.close().catch(() => {}), 500); }
 
-  // Le film se prépare dès que l'appli est ouverte et au repos : il est là quand on touche « 3D », même avec un réseau lent.
-  let preparation = null;
-  function preparer() {
-    if (window.DEMO3D && DEMO3D.cadre) return Promise.resolve(false);
-    return preparation ||= (async () => {
-      try { const r = await fetch(`img/pousse.mp4?v=${V3D}`); if (!r.ok) throw 0; film = URL.createObjectURL(await r.blob()); vPousse.preload = "auto"; vPousse.muted = true; vPousse.src = film; vPousse.load(); return true; }
-      catch { preparation = null; return false; } // sans réseau la première fois : la photo suffit
-    })();
-  }
+  // Les images de la pousse se préparent dès que l'appli est ouverte et au repos : elles sont là quand on touche « 3D », même avec un réseau lent.
+  const preparer = () => (window.DEMO3D && DEMO3D.cadre ? Promise.resolve(false) : POUSSE.preparer("?v=" + V3D));
   const bientot = () => setTimeout(() => { if (!navigator.connection?.saveData) (window.requestIdleCallback || setTimeout)(preparer); }, 2500);
   if (document.readyState === "complete") bientot(); else addEventListener("load", bientot, { once: true });
-  // Rend une promesse tenue quand le film tourne. Déjà prêt, il part dans le geste même : l'iPhone en économie d'énergie refuse sinon.
-  function lancer() {
-    vPousse.muted = true; vPousse.playbackRate = 1.25; try { vPousse.currentTime = 0.5; } catch { /* pas encore de durée */ } // les premières images ne montrent que la terre
-    return vPousse.play().then(() => true, () => false);
-  }
-  function filmer() { return film ? lancer() : preparer().then((ok) => (ok && dlg.open && !$("#v3Charge").hidden ? lancer() : false)); }
-  function pousser() { const f = filmer(); return Promise.all([f, bruiter(f)]).then(([ok]) => ok); }
-
-  // On voit la pousse sortir de terre avant le jardin : en entier la première fois, le début ensuite. Sans film, on n'attend pas.
-  function vuJusqua(t, max) {
-    if (vPousse.ended || vPousse.paused || vPousse.currentTime >= t) return null;
-    return new Promise((f) => { const fin = performance.now() + max, voir = () => (vPousse.ended || vPousse.paused || vPousse.currentTime >= t || performance.now() > fin || !dlg.open ? f() : setTimeout(voir, 40)); voir(); });
+  const attendre = (ms) => new Promise((f) => setTimeout(f, ms));
+  // L'image et le son partent ensemble ; si le son se fait attendre, l'image part et il la rattrape. Rend de quoi suivre l'animation, ou null (images pas arrivées).
+  async function pousser() {
+    const bruit = bruiter(), ok = await Promise.race([preparer(), attendre(1500)]); await Promise.race([bruit, attendre(450)]); if (!ok || !dlg.open || $("#v3Charge").hidden) { bruit.then((f) => f()); return null; }
+    const p = POUSSE.jouer($("#v3Charge"), matchMedia("(prefers-reduced-motion: reduce)").matches); bruit.then((f) => f(p.temps)); return p;
   }
 
   async function ouvrir() {
     ouvrirDlg("#vue3dDlg");
-    $("#v3Charge").hidden = false; const part = pousser(); R3.preparer("beau", 0); dlg.classList.remove("v3-vu"); clearTimeout(ouvrir.t); ouvrir.t = setTimeout(() => dlg.classList.add("v3-vu"), 9000); // l'aide s'efface au premier geste (ou après quelques secondes)
+    $("#v3Charge").hidden = false; const part = pousser(); let pousse = null; part.then((p) => { pousse = p; }); R3.preparer("beau", 0); dlg.classList.remove("v3-vu"); clearTimeout(ouvrir.t); ouvrir.t = setTimeout(() => dlg.classList.add("v3-vu"), 9000); // l'aide s'efface au premier geste (ou après quelques secondes)
     try { T = T || (await import(`./vendor/three.module.min.js?v=${V3D}`)); }
     catch { dlg.close(); info("La vue 3D n'a pas pu se charger. Réessayez avec du réseau."); return; }
     if (!dlg.open) return;
@@ -85,12 +72,12 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
     if (window.DEMO3D && DEMO3D.film) { await Promise.all(["beau", "nuages", "gris"].map((g) => R3.preparer(g, 20000))); construire(etat()); $("#v3Charge").hidden = true; return; } // page de simulation : le film est dessiné image par image
     temps = null; temps = await Promise.race([meteo.maintenant().catch(() => null), new Promise((f) => setTimeout(f, 1500))]) || null; // le temps qu'il fait, s'il arrive vite ; sinon il s'installe ensuite
     if (!dlg.open || neuve !== toile) return;
-    await Promise.race([part, new Promise((f) => setTimeout(f, 2500))]); await vuJusqua(2, 1800); if (!dlg.open || neuve !== toile) return; // le film et son bruit démarrent avant que la construction du jardin n'occupe l'appareil
-    await R3.preparer(lire(temps).genre, 7000); if (!dlg.open || neuve !== toile) return; // les vraies matières, si le réseau suit
+    await R3.preparer(lire(temps).genre, 7000); // les vraies matières, si le réseau suit
+    await part; if (pousse) await Promise.race([pousse.jusqua(2.85), attendre(4000)]); if (!dlg.open || neuve !== toile) return; // toute la pousse d'abord : construire le jardin occupe l'appareil et la ferait saccader
     try { construire(etat()); }
     catch (e) { dlg.close(); info("La vue 3D n'a pas pu s'afficher sur cet appareil."); console.warn(e); return; }
-    if (!vue1) await vuJusqua(2.9, 1800); if (!vPousse.paused || vPousse.ended) vue1 = true; if (!dlg.open || neuve !== toile) return;
-    $("#v3Charge").hidden = true; vPousse.pause(); actualiser();
+    await new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f))); if (!dlg.open || neuve !== toile) return; // le jardin est dessiné : il apparaît en fondu
+    $("#v3Charge").hidden = true; setTimeout(() => { if ($("#v3Charge").hidden) POUSSE.arreter(); }, 700); actualiser();
   }
 
   function fermer() {
