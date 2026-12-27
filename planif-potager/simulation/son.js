@@ -2,7 +2,7 @@
 /* Les bruitages du film (page de simulation) : de vrais enregistrements libres de droits (simulation/sons/, docs/SOURCES.md), posés d'avance sur le film.
    partition(j) dit quoi jouer et quand, en secondes du film ; poser(...) le programme dans un AudioContext (écoute, vidéo gardée) ou un OfflineAudioContext (essais). */
 const SONS = (() => {
-  const COURTS = ["tic", "note", "trait", "pop", "pose", "terre", "swoosh", "feuilles", "craque", "poule", "piece", "caisse"], BOUCLES = ["oiseaux", "rouge", "grillons", "cigales", "pluie", "vent"], B = {}; let charge = null;
+  const COURTS = ["tic", "note", "trait", "pop", "pose", "terre", "swoosh", "feuilles", "craque", "poule", "piece", "caisse", "pousse"], BOUCLES = ["oiseaux", "rouge", "grillons", "cigales", "pluie", "vent"], B = {}; let charge = null;
   const base = (document.currentScript?.src || "simulation/son.js").replace(/son\.js.*/, "sons/"), GAMME = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24], demi = (n) => Math.pow(2, n / 12), borne = (x) => Math.max(0, Math.min(1, x));
   const charger = (ctx) => (charge ||= Promise.all([...COURTS, ...BOUCLES].map(async (n) => { try { const r = await fetch(`${base}${n}.mp3`); if (r.ok) { const o = await r.arrayBuffer(); B[n] = await new Promise((f, g) => ctx.decodeAudioData(o, f, g)); } } catch { /* un son manque : le film continue */ } })).then(() => { if (!Object.keys(B).length) charge = null; }));
   function partition(j) {
@@ -19,6 +19,7 @@ const SONS = (() => {
     // l'année : on gratte la terre pour planter, ça craque et une note monte pour récolter, une pièce tous les 100 €
     const s = (t) => a("saisons", t / 12), pris = []; const libre = (t, e) => { if (pris.some((x) => Math.abs(x - t) < e)) return false; pris.push(t); return true; }; const ck = j.film.cueilles, total = Math.max(1, j.X.kg(12));
     ck.forEach((e) => { const t = s(e.t); if (!libre(t, 0.1)) return; met(t, "craque", 0.6, has(0.9, 1.2), has(-0.3, 0.3)); note(t + 0.02, Math.round((j.X.kg(e.t) / total) * 7) + (Math.round(has(0, 1)) ? 0 : 2), 0.38 + 0.2 * borne(e.kg / 4)); }); j.film.pousses.forEach((e) => { const t = s(e.t); if (libre(t, 0.12)) met(t, e.suite ? "terre" : "feuilles", 0.34, has(0.9, 1.2), has(-0.3, 0.3)); });
+    let der = -9; [...j.film.pousses].sort((x, y) => x.t - y.t).forEach((e) => { const t = s(e.t + 0.15); if (t - der < 1.5) return; der = t; met(t, "pousse", e.suite ? 0.42 : 0.55, 0.94 + 0.03 * Math.round(has(0, 4)), has(-0.25, 0.25)); }); // le jardin pousse : la tige s'étire, les notes montent
     let cent = 100; for (let t = 0; t < 12; t += 0.02) if (j.X.eur(t) >= cent) { met(s(t), "piece", 0.3); cent += 100; } if (j.poules) for (const t of [1.6, 5.3, 8.7]) met(s(t), "poule", 0.16, has(0.9, 1.1), 0.4);
     // la fin : le compte tombe
     met(a("fin", 0), "swoosh", 0.35, 0.7); [0, 2, 3, 5].forEach((i, k) => note(a("fin", 0.03) + k * 0.1, i, 0.55)); met(a("fin", 0.17), "caisse", 0.42); met(a("fin", 0.39), "pop", 0.4); [3, 5, 7].forEach((i, k) => note(a("fin", 0.4) + k * 0.1, i, 0.5));

@@ -25,7 +25,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
 
   // L'attente : une vraie pousse de tomate qui lève (img/pousse.mp4). Lue d'un bloc : Safari refuse une vidéo gardée hors ligne servie autrement.
   const vPousse = $("#v3Pousse"); let film = null, vue1 = false;
-  /* Son petit bruit, à chaque ouverture : un merle une fois, la plante qui pousse la fois suivante (vrais enregistrements de 3 s, docs/SOURCES.md). Il ne dépend ni du film ni de « Réduire les animations », et va jusqu'au bout même si le jardin est déjà là.
+  /* Son petit bruit, à chaque ouverture : la terre se soulève, la tige s'étire, une note monte à chaque étape, calé sur le film ; derrière, un merle une fois, des feuilles la fois suivante (vrais enregistrements mêlés, 3 s, docs/SOURCES.md). Il ne dépend ni du film ni de « Réduire les animations », et va jusqu'au bout même si le jardin est déjà là.
      Le son se prépare dans le geste même, sinon l'iPhone le refuse ; il suit le bouton silencieux et ne coupe pas la musique en cours. Réglages, « Son de la vue 3D : oui / non », gardé sur l'appareil ; le remettre sur « oui » le fait entendre. */
   const SON = "planif-potager-son"; let son = null, volume = null, avecSon = true; try { avecSon = localStorage.getItem(SON) !== "0"; } catch { /* rien */ }
   const direSon = () => { $("#v3Son").textContent = `Son de la vue 3D : ${avecSon ? "oui" : "non"}`; $("#v3Son").setAttribute("aria-pressed", avecSon); };
@@ -36,7 +36,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
     taire(); const debut = performance.now(); let s;
     try {
       if (navigator.audioSession) navigator.audioSession.type = "ambient";
-      s = son = new C(); s.resume().catch(() => {}); volume = s.createGain(); volume.gain.value = 0.8; volume.connect(s.destination); const sortie = volume;
+      s = son = new C(); s.resume().catch(() => {}); volume = s.createGain(); volume.gain.value = 1; volume.connect(s.destination); const sortie = volume;
       const rien = s.createBufferSource(); rien.buffer = s.createBuffer(1, 1, 22050); rien.connect(s.destination); rien.start(0); // un son vide joué dans le geste : l'iPhone laisse passer la suite
       let tour = 0; try { tour = localStorage.getItem(SON + "-tour") === "1" ? 1 : 0; localStorage.setItem(SON + "-tour", 1 - tour); } catch { /* rien */ }
       const r = await fetch(`img/${["pousse-merle", "pousse-feuilles"][tour]}.mp3?v=${V3D}`); if (!r.ok) throw 0; const o = await r.arrayBuffer(), b = await new Promise((f, g) => s.decodeAudioData(o, f, g));
@@ -574,7 +574,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
     courant = o;
     let L = Math.max(0.05, (o.l || 100) / 100), W = Math.max(0.05, (o.w || 100) / 100), ry = -((o.rot || 0) * Math.PI) / 180;
     const x = o.x / 100, z = o.y / 100, r = hasard(Math.round(o.x * 7 + o.y * 13));
-    if (LINEAIRES.has(o.type) && W > L && !o.pts) { [L, W] = [W, L]; ry -= Math.PI / 2; } // une clôture dessinée en hauteur sur le plan
+    if (LINEAIRES.has(o.type) && W > L && !o.pts && !(o.type === "treillis" && o.aspect && o.aspect !== "droit")) { [L, W] = [W, L]; ry -= Math.PI / 2; } // une clôture dessinée en hauteur sur le plan
     const M = matrice(x, 0, z, ry);
     if (!["allee", "terrasse", "revetement", "mare", "poulailler", "serre"].includes(o.type)) { const k = o.type === "arbre" ? 0 : o.type === "arbuste" ? 0.55 : 1; contact(M, k ? L * k : 0.4, k ? W * k : 0.4); }
     const plat = (nom, couleur, y = 0.012) => {
@@ -594,15 +594,15 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
         const mMur = maison ? mat(o.aspect === "brun" ? "#c4a07c" : "#ece2cf", { map: tex("enduit", 0.7), cle: "enduit", relief: 1.5 }) : boisN;
         piece(boite(L, mur, W, 0, mur / 2, 0), mMur, M);
         if (toit > 0) {
-          const nomT = o.aspect === "ardoise" ? "ardoise" : "tuile", mT = mat("#ffffff", { map: tex(nomT, 0.55), cle: "toit" + nomT, relief: 6, rug: nomT === "tuile" ? 0.9 : 0.6 });
+          const nomT = o.aspect === "ardoise" ? "ardoise" : "tuile", tole = o.aspect === "tole", brun = o.aspect === "brun", mT = tole ? mat("#8d9ba3") : mat(brun ? "#acc8b8" : "#ffffff", { map: tex(nomT, 0.55), cle: "toit" + nomT, relief: 6, rug: nomT === "tuile" ? 0.9 : 0.6 });
           const pignon = new T.ExtrudeGeometry(new T.Shape([new T.Vector2(-W / 2, 0), new T.Vector2(W / 2, 0), new T.Vector2(0, toit)]), { depth: L, bevelEnabled: false }).translate(0, 0, -L / 2).rotateY(Math.PI / 2).translate(0, mur, 0); piece(cubique(pignon), mMur, M);
           const deb = 0.32, a = Math.atan2(toit, W / 2), pan = (W / 2 + deb) / Math.cos(a), ep = 0.11;
           for (const c of [-1, 1]) {
-            const g = boite(L + 0.5, ep, pan, 0, ep / 2, pan / 2).rotateX(a).translate(0, mur + toit, 0); if (c < 0) g.rotateY(Math.PI); piece(g, mT, M);
+            const g = boite(L + 0.5, ep, pan, 0, ep / 2, pan / 2).rotateX(a).translate(0, mur + toit, 0); if (c < 0) g.rotateY(Math.PI); piece(g, mT, M); if (tole) for (let i = 0, nt = Math.round((L + 0.5) / 0.18); i <= nt; i++) poser(F.cube, "#a3b0b7", -L / 2 - 0.25 + (i * (L + 0.5)) / nt, mur + toit - Math.sin(a) * pan * 0.5 + ep, c * Math.cos(a) * pan * 0.5, 0.05, 0.05, pan, 0, c * a, 0, M); // les ondes
             const zb = c * (W / 2 + deb), yb = mur + toit - Math.sin(a) * pan; poser(F.tube, "#8b9094", 0, yb + 0.02, zb + c * 0.05, 0.12, L + 0.5, 0.12, 0, 0, Math.PI / 2, M); // la gouttière
             poser(F.cyl, "#8b9094", c * (L / 2 - 0.1), yb / 2, c * (W / 2 + 0.06), 0.08, yb, 0.08, 0, 0, 0, M);
           }
-          for (let i = 0, n = Math.round((L + 0.5) / 0.4); i < n; i++) poser(F.tube, nomT === "tuile" ? "#96604a" : "#4a525b", -L / 2 - 0.25 + (i + 0.5) * ((L + 0.5) / n), mur + toit + ep * 0.9, 0, 0.2 + (i % 2) * 0.015, (L + 0.5) / n + 0.03, 0.26, 0, 0, Math.PI / 2, M); // les faîtières
+          for (let i = 0, n = Math.round((L + 0.5) / 0.4); i < n; i++) poser(F.tube, tole ? "#7c8a92" : brun ? "#6d4f37" : nomT === "tuile" ? "#96604a" : "#4a525b", -L / 2 - 0.25 + (i + 0.5) * ((L + 0.5) / n), mur + toit + ep * 0.9, 0, 0.2 + (i % 2) * 0.015, (L + 0.5) / n + 0.03, 0.26, 0, 0, Math.PI / 2, M); // les faîtières
         } else piece(boite(L + 0.3, 0.18, W + 0.3, 0, mur + 0.09, 0), mat("#a9abac", { map: tex("beton", 0.5), cle: "toitplat" }), M);
         if (maison) { // porte et fenêtres côté jardin (en bas du plan), cheminée, soubassement
           const f = W / 2, porte = L > 6 ? Math.max(-L * 0.15, Math.min(0, 3.05 - L / 2)) : -L * 0.15, vitre = "#3d5566|b";
@@ -659,6 +659,16 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
       }
       case "arbuste": case "petitfruit": case "vigne": case "haie": {
         const haut = { haie: 1.6, vigne: 1.5, petitfruit: 1.1, arbuste: 1.1 }[o.type], n = Math.max(1, Math.round(L / Math.max(0.5, W * 0.9)));
+        if (o.type === "vigne") { // un cep par pied, à l'écart choisi sur le plan ; des piquets et trois fils
+          const X = (typeof piedsVigne === "function" ? piedsVigne(o) : [0]).map((v) => v / 100), e = X.length > 1 ? X[1] - X[0] : L, np = Math.max(1, Math.round(L / 2.5)), B = [], bras = Math.min(e / 2, L / 2, 1.6), feuilles = Math.min(e, 2.4);
+          for (let i = 0; i <= np; i++) poser(F.cyl, "#7d684c", -L / 2 + 0.04 + (i * (L - 0.08)) / np, haut * 0.52, 0, 0.07, haut * 1.04, 0.07, 0, 0, 0, M); for (const y of [0.6, 1, 1.4]) poser(F.cube, "#8d9296", 0, y, 0, L, 0.008, 0.008, 0, 0, 0, M);
+          const verger = arbreA(o.aspect); if (verger) planter(M, verger);
+          for (const px of X) { tige(M, px, 0, 0, px + 0.05, 0.62, 0, 0.055, "#5a4430"); for (const s of [-1, 1]) { const bout = Math.max(-L / 2, Math.min(L / 2, px + s * bras * 0.92)); tige(M, px + 0.05, 0.6, 0, bout, 0.66, 0, 0.026, "#5a4430"); for (let k = 1; k <= 3; k++) { const a = px + ((bout - px) * k) / 3.4; tige(M, a, 0.64, 0, a + (r() - 0.5) * 0.12, 1.25 + r() * 0.2, (r() - 0.5) * 0.12, 0.009, "#6e5236"); } }
+            B.push([px, haut * 0.7, 0, Math.min(feuilles * 0.55, L / 2), haut * 0.3, Math.min(0.32, W * 0.35)]); }
+          coeur(B, M); const surface = surBoules(B); feuillage(M, r, "#a2c36f", 330 * X.length * Math.max(0.5, feuilles * haut), 0.24, surface);
+          const baies = { noir: "#3b2350", blanc: "#c9cf76", kiwi: "#7d6440" }[o.aspect] || "#3b2350"; montre = FRUIT; for (let i = 0; i < Math.round(16 * Math.max(1, feuilles / 1.2)) * X.length; i++) { const { p } = surface(r); if (o.aspect === "kiwi") poser(F.boule, baies, p[0], p[1] - 0.03, p[2] * 1.05, 0.05, 0.065, 0.05, 0, 0, 0, M); else grappe(M, r, p[0], p[1], p[2], 5, baies + "|b", 0.014); }
+          pied = 0; montre = TOUT; return;
+        }
         if (o.type === "haie") { // une haie taillée : ses quatre faces et son dessus, couverts de feuilles
           let pas = 0; const w = W * 0.86, S0 = [L * haut, L * haut, L * w, w * haut, w * haut], tot = S0.reduce((a, b) => a + b); poser(F.cube, "#46632f", 0, haut * 0.47, 0, L * 0.985, haut * 0.92, w * 0.82, 0, 0, 0, M);
           for (let m = 0, morceaux = Math.ceil(L / 4); m < morceaux; m++) feuillage(M, r, F.povale ? "#9cbb6c" : "#86a860", (tot * 95) / morceaux, 0.29, (r) => {
@@ -666,25 +676,29 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
             return f < 2 ? { p: [lx, ly, (f ? 1 : -1) * (w / 2 + dx)], n: [0, 0.1, f ? 1 : -1] } : f === 2 ? { p: [lx, haut + dx, lz], n: [0, 1, 0] } : { p: [(f === 3 ? 1 : -1) * (L / 2 + dx), ly, lz], n: [f === 3 ? 1 : -1, 0.1, 0] };
           });
         } else {
-          const vigne = o.type === "vigne", B = [];
-          if (vigne) { for (let i = 0; i <= n; i++) poser(F.cyl, "#7d684c", -L / 2 + (i * L) / n, haut / 2, 0, 0.06, haut, 0.06, 0, 0, 0, M); for (const y of [0.6, 1, 1.4]) poser(F.cube, "#8d9296", 0, y, 0, L, 0.008, 0.008, 0, 0, 0, M); }
+          const B = [];
           const verger = arbreA(o.aspect); if (verger) planter(M, verger);
-          for (let i = 0; i < n; i++) { const px = -L / 2 + ((i + 0.5) * L) / n; if (vigne) tige(M, px, 0, 0, px + 0.05, haut * 0.6, 0, 0.05, "#5a4430"); else for (let k = 0; k < 9; k++) { const a = k * 2.4, d = 0.35 + 0.5 * (k / 9), X = Math.cos(a) * (L / n) * 0.5 * d, Z = Math.sin(a) * W * 0.42 * d, h = haut * (0.55 + (k % 3) * 0.15); tige(M, px, 0, 0, px + X, h, Z, 0.018, "#6a5138"); tige(M, px + X * 0.6, h * 0.6, Z * 0.6, px + X * 1.25 + 0.05, h * 0.92, Z * 1.2, 0.01, "#6a5138"); } B.push([px, haut * (vigne ? 0.7 : 0.5), 0, (L / n) * 0.55, haut * (vigne ? 0.3 : 0.5), W * (vigne ? 0.35 : 0.48)]); }
+          for (let i = 0; i < n; i++) { const px = -L / 2 + ((i + 0.5) * L) / n; for (let k = 0; k < 9; k++) { const a = k * 2.4, d = 0.35 + 0.5 * (k / 9), X = Math.cos(a) * (L / n) * 0.5 * d, Z = Math.sin(a) * W * 0.42 * d, h = haut * (0.55 + (k % 3) * 0.15); tige(M, px, 0, 0, px + X, h, Z, 0.018, "#6a5138"); tige(M, px + X * 0.6, h * 0.6, Z * 0.6, px + X * 1.25 + 0.05, h * 0.92, Z * 1.2, 0.01, "#6a5138"); } B.push([px, haut * 0.5, 0, (L / n) * 0.55, haut * 0.5, W * 0.48]); }
           coeur(B, M); const surface = surBoules(B); feuillage(M, r, o.aspect === "lavande" ? "#a8b69c" : "#a2c36f", 330 * n * Math.max(0.5, (L / n) * haut), 0.24, surface);
-          const baies = { framboisier: "#c22a50", groseillier: "#cf2a30", cassissier: "#2b1a3a", myrtillier: "#3d4a80", murier: "#2b1a3a", maquereau: "#9bb54a", fraisier: "#cf2a30", rosier: "#d2557f", hortensia: "#8aa6d6", lavande: "#8a74bf", noir: "#3b2350", blanc: "#c9cf76", kiwi: "#7d6440", lilas: "#ab88c9", forsythia: "#e8c62e", romarin: "#8ea4dc", laurierrose: "#d97a9c" }[o.aspect]; montre = ESPECES[o.aspect] && ESPECES[o.aspect].fl ? FLEUR : FRUIT;
+          const baies = { framboisier: "#c22a50", groseillier: "#cf2a30", cassissier: "#2b1a3a", myrtillier: "#3d4a80", murier: "#2b1a3a", maquereau: "#9bb54a", fraisier: "#cf2a30", rosier: "#d2557f", hortensia: "#8aa6d6", lavande: "#8a74bf", lilas: "#ab88c9", forsythia: "#e8c62e", romarin: "#8ea4dc", laurierrose: "#d97a9c" }[o.aspect]; montre = ESPECES[o.aspect] && ESPECES[o.aspect].fl ? FLEUR : FRUIT;
           if (baies) for (let i = 0, m0 = o.type === "arbuste" ? 45 : 16; i < m0 * n; i++) { const { p } = surface(r), f = 0.04; if (["rosier", "hortensia", "lilas", "laurierrose"].includes(o.aspect)) { if (p[1] < 0.25) continue; const g = o.aspect === "rosier" ? 0.03 : 0.045; for (let k = 0; k < 7; k++) { const a = k * 1.05, d = k ? g * 0.75 : 0, l = Math.hypot(p[0], p[2]) || 1; poser(F.petite, baies, p[0] * 1.05 + Math.cos(a) * d * (-p[2] / l), p[1] + Math.sin(a) * d, p[2] * 1.05 + Math.cos(a) * d * (p[0] / l), g * 1.3, g * 1.3, g * 1.3, a, a, 0, M); } } // une fleur : six pétales autour d'un cœur
-            else if (vigne) grappe(M, r, p[0], p[1], p[2], 5, baies + "|b", 0.014); else poser(F.boule, baies + "|b", p[0] * 1.02, p[1], p[2] * 1.05, f, f, f, 0, 0, 0, M); }
+            else poser(F.boule, baies + "|b", p[0] * 1.02, p[1], p[2] * 1.05, f, f, f, 0, 0, 0, M); }
           pied = 0; montre = TOUT;
         }
         return;
       }
       case "cloture": case "portail": case "portillon": case "treillis": {
-        const h = o.type === "treillis" ? 1.8 : o.type === "cloture" ? 1.3 : 1.4, n = Math.max(1, Math.round(L / 1.8)), metal = o.aspect === "metal", barres = o.type === "cloture" ? 3 : o.type === "treillis" ? 6 : 5;
+        const h = o.type === "treillis" ? 1.8 : o.type === "cloture" ? 1.3 : 1.4, n = Math.max(1, Math.round(L / 1.8)), metal = o.aspect === "metal" || o.type === "portail", barres = o.type === "cloture" ? 3 : o.type === "treillis" ? 6 : 5;
+        if (o.type === "treillis" && o.aspect !== "droit" && o.aspect) { // une arche : des arceaux et des fils, on passe dessous
+          const bois = o.aspect === "arche", c = bois ? "#a87a4d" : "#6f8a7c", H = bois ? 2.1 : Math.max(1.5, Math.min(2.1, L * 0.9)), nk = 16, na = Math.max(2, Math.round(W / 0.35)), P = Array.from({ length: nk + 1 }, (_, i) => { const a = Math.PI * (1 - i / nk); return [(Math.cos(a) * L) / 2, Math.sin(a) ** 0.7 * H]; });
+          for (let k = 0; k <= na; k++) { const e = k === 0 || k === na ? 0.05 : 0.018; for (let i = 0; i < nk; i++) { const [a, b] = P[i], [d, f] = P[i + 1]; poser(F.cube, c, (a + d) / 2, (b + f) / 2, -W / 2 + (k * W) / na, Math.hypot(d - a, f - b) + e * 0.6, e, e, 0, 0, Math.atan2(f - b, d - a), M); } }
+          for (const [a, b] of P) poser(F.cube, c, a, Math.max(0.02, b), 0, 0.018, 0.018, W, 0, 0, 0, M); return;
+        }
         const portail = o.type === "portail" || o.type === "portillon";
         const pi = (a, b, c, x0, y0, z0) => (metal ? poser(F.cube, "#4d5459", x0, y0, z0, a, b, c, 0, 0, 0, M) : piece(boite(a, b, c, x0, y0, z0), mat("#ffffff", { map: tex("bois", 1.4), cle: "planches" }), M));
         if (portail) { // deux gros poteaux, un ou deux battants à lattes debout, avec leur écharpe et leur poignée
           for (const b of [-1, 1]) { pi(0.15, h + 0.15, 0.15, b * (L / 2 - 0.075), (h + 0.15) / 2, 0); pi(0.2, 0.04, 0.2, b * (L / 2 - 0.075), h + 0.17, 0); }
-          const nb = o.type === "portail" && L > 1.6 ? 2 : 1, l = (L - 0.32) / nb;
+          const nb = o.type === "portail" && L > 1.6 && o.aspect !== "coulissant" ? 2 : 1, l = (L - 0.32) / nb;
           for (let k = 0; k < nb; k++) {
             const c = -L / 2 + 0.16 + (k + 0.5) * l, lb = l - 0.03, hb = h - 0.12, yb = hb / 2 + 0.08, sens = k ? -1 : 1, nl = Math.max(3, Math.round(lb / 0.14)), inc = Math.atan2(hb - 0.4, lb);
             for (const y of [0.26, h - 0.24]) pi(lb, 0.09, 0.04, c, y, -0.025);
@@ -709,6 +723,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
       }
       case "eau": { // le récupérateur vert de la vidéo, sur ses parpaings
         const R = Math.min(L, W) / 2, h = Math.max(0.9, R * 2.2);
+        if (o.aspect === "carree") { const hc = Math.max(0.8, Math.min(1.3, Math.max(L, W))); poser(F.cube, "#d8d2c4", 0, 0.08, 0, L, 0.16, W, 0, 0, 0, M); poser(F.cube, "#4b7a52", 0, 0.16 + hc / 2, 0, L * 0.94, hc, W * 0.94, 0, 0, 0, M); for (let i = 1; i < 5; i++) poser(F.cube, "#456f4b", 0, 0.16 + (hc * i) / 5, 0, L * 0.97, 0.04, W * 0.97, 0, 0, 0, M); poser(F.cube, "#3b6242", 0, 0.18 + hc, 0, L, 0.06, W, 0, 0, 0, M); poser(F.cyl, "#8b9094", 0, 0.3, W * 0.5, 0.04, 0.1, 0.04, 0, Math.PI / 2, 0, M); return; }
         poser(F.cube, "#d8d2c4", 0, 0.1, 0, R * 2.1, 0.2, R * 2.1, 0, 0, 0, M);
         poser(F.tube, "#4b7a52", 0, 0.2 + h / 2, 0, R * 1.94, h, R * 1.94, 0, 0, 0, M); for (let i = 1; i < 5; i++) poser(F.tube, "#456f4b", 0, 0.2 + (h * i) / 5, 0, R * 2, 0.035, R * 2, 0, 0, 0, M);
         poser(F.tube, "#3b6242", 0, 0.2 + h + 0.03, 0, R * 2.06, 0.06, R * 2.06, 0, 0, 0, M); poser(F.cyl, "#8b9094", 0, 0.34, R * 1.02, 0.04, 0.1, 0.04, 0, Math.PI / 2, 0, M);
@@ -725,6 +740,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
       }
       case "mare": {
         if (o.pts) { objet(dalle(o.pts.map(([a, b]) => [a / 100, b / 100]), 0.02), eauM(), x, 0.025, z, ry, false); return; }
+        if (o.aspect === "bassin") { const m0 = mat("#cfc8ba", { map: tex("dalles", 1.1), cle: "bassin", relief: 5 }), b = Math.min(0.28, Math.min(L, W) * 0.14); piece(boite(L - b, 0.02, W - b, 0, 0.1, 0), eauM(), M, false); for (const c of [-1, 1]) { piece(boite(L, 0.2, b, 0, 0.1, c * (W / 2 - b / 2)), m0, M); piece(boite(b, 0.2, W - 2 * b, c * (L / 2 - b / 2), 0.1, 0), m0, M); } return; }
         piece(new T.CylinderGeometry(0.5, 0.5, 1, 40).scale(L, 0.02, W).translate(0, 0.015, 0), eauM(), M, false);
         const tour = Math.PI * (L + W) / 2, nb = Math.min(90, Math.round(tour / 0.2)); for (let i = 0; i < nb; i++) { const a = (i / nb) * 6.283, t = 0.17 + r() * 0.1; poser(F.boule, choisir(["#a59d8f", "#8f8a80", "#b8ae9c", "#7f7a70"], r), Math.cos(a) * (L / 2 + 0.03), 0.03, Math.sin(a) * (W / 2 + 0.03), t, t * 0.55, t * 0.8, a + r(), 0, 0, M); } // des galets tout autour
         for (let i = 0; i < 3; i++) { plante = { y: 0.03, souple: 1, ph: r() * 255 }; const a = 3.6 + i * 0.35 + r() * 0.2, X = Math.cos(a) * L * 0.42, Z = Math.sin(a) * W * 0.42; for (let k = 0; k < 6; k++) feuille(F.etroite, choisir(["#5b8a3c", "#6b9a48"], r), M, X + (r() - 0.5) * 0.12, 0.03, Z + (r() - 0.5) * 0.12, 0.5 + r() * 0.25, r() * 6.28, 1.25 + r() * 0.2, 1.1); } plante = null; // quelques iris
@@ -735,8 +751,9 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
         poser(F.tube, m, 0, 0.7, 0.1, 0.035, 0.12, 0.035, 0, Math.PI / 2, 0, M); poser(F.tube, m, 0, 0.66, 0.155, 0.032, 0.09, 0.032, 0, 0, 0, M); poser(F.tube, m, 0, 0.75, 0.1, 0.02, 0.07, 0.02, 0, 0, 0, M); poser(F.cube, "#c0392b", 0, 0.785, 0.1, 0.09, 0.015, 0.02, 0, 0, 0, M); return;
       }
       case "elec": poser(F.cube, "#4d5459", 0, 0.4, 0, 0.12, 0.8, 0.12, 0, 0, 0, M); poser(F.cube, "#e6e2d6", 0, 0.65, 0.07, 0.1, 0.12, 0.03, 0, 0, 0, M); poser(F.tube, "#2f6fb5", 0, 0.65, 0.09, 0.055, 0.02, 0.055, 0, Math.PI / 2, 0, M); return;
-      case "banc": { // assise et dossier en lattes
-        const b0 = mat("#ffffff", { map: tex("bois", 1.4), cle: "planches" }), P = Math.max(0.35, Math.min(0.5, W)), nl = 4;
+      case "banc": { // en pierre : une dalle sur deux blocs, sans dossier, comme sur le plan ; sinon assise et dossier en lattes
+        if (o.aspect === "pierre") { const m0 = mat("#f6f1e6", { map: tex("beton", 0.9), cle: "bancpierre", relief: 1.2, rug: 0.95 }), P = Math.max(0.3, Math.min(0.6, W)); piece(boite(L, 0.11, P, 0, 0.42, 0), m0, M); for (const b of [-1, 1]) piece(boite(Math.min(0.24, L * 0.2), 0.37, P * 0.78, b * L * 0.33, 0.185, 0), m0, M); return; }
+        const b0 = o.aspect === "metal" ? mat("#46575b") : o.aspect === "autre" ? mat("#e6e2d6") : mat("#ffffff", { map: tex("bois", 1.4), cle: "planches" }), P = Math.max(0.35, Math.min(0.5, W)), nl = 4;
         for (let i = 0; i < nl; i++) piece(boite(L, 0.035, (P / nl) * 0.82, 0, 0.45, ((i + 0.5) / nl - 0.5) * P), b0, M); for (const y of [0.64, 0.8]) piece(boite(L, 0.11, 0.03, 0, y, -P / 2 - 0.02), b0, M);
         for (const b of [-1, 1]) { piece(boite(0.07, 0.88, 0.05, b * L * 0.42, 0.44, -P / 2 + 0.02), b0, M); piece(boite(0.07, 0.43, 0.07, b * L * 0.42, 0.215, P / 2 - 0.05), b0, M); piece(boite(0.06, 0.05, P, b * L * 0.42, 0.41, 0), b0, M); } return;
       }

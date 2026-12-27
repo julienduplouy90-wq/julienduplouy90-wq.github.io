@@ -87,6 +87,10 @@ function suivreAge(o) { if (o.type === "arbre" && o.auto && Number.isFinite(o.ne
 const mettreAge = (o, age) => { o.ne = new Date().getFullYear() - Math.max(0, Math.min(150, Math.round(age))); o.auto = true; suivreAge(o); };
 const PASSAGE_MIN = 50; // en dessous, on ne circule plus entre deux planches
 
+// La vigne : les pieds sur leur rang, en cm depuis son milieu. L'écart est celui du jardinier, sinon celui conseillé (docs/SOURCES.md).
+const ecartVigne = (o) => (o.ecart >= 30 && o.ecart <= 1000 ? o.ecart : o.aspect === "kiwi" ? 350 : 130);
+const piedsVigne = (o) => { const L = Math.max(o.l, o.w), e = ecartVigne(o), n = Math.max(1, Math.floor((L - 20) / e + 1e-6) + 1); return Array.from({ length: n }, (_, i) => (i - (n - 1) / 2) * e); };
+
 // Remet d'équerre ce qui vient d'un fichier ou du navigateur.
 const angleNet = (a) => { const r = Math.round((((a % 360) + 360) % 360) * 10) / 10; return r === 360 ? 0 : r; }; // au dixième de degré
 function nettoyerJardin(s) {
@@ -98,7 +102,7 @@ function nettoyerJardin(s) {
     const T = o && Object.hasOwn(TYPES_JARDIN, o.type) && !["planche", "bac", "bacrect"].includes(o.type) && TYPES_JARDIN[o.type], p = T && place(o);
     if (!p) return [];
     const l = n(o.l, 10, PLAN_MAX, T.l), w0 = n(o.w, 5, PLAN_MAX, T.w), F = A_COINS.has(o.type) && Array.isArray(o.pts) && nettoyerForme(o.pts.map((q) => (Array.isArray(q) ? [q[0] + l / 2, q[1] + w0 / 2] : null)), l, w0, 400);
-    return [suivreAge({ id: Math.random().toString(36).slice(2, 9), type: o.type, ...p, l, w: T.rond && !(o.type === "eau" && o.aspect === "carree") ? l : n(o.w, 5, PLAN_MAX, T.w), aspect: T.aspects ? (T.aspects.includes(o.aspect) ? o.aspect : o.type === "arbre" ? "fruitier" : T.aspects[0]) : undefined, nom: o.nom ? String(o.nom).slice(0, 40) : undefined, ...(F ? { pts: F.map((q) => [q[0] - l / 2, q[1] - w0 / 2]) } : {}), ...(o.type === "revetement" && Object.hasOwn(BORDS, o.bord) ? { bord: o.bord } : {}), ...(o.type === "poulailler" ? { poules: nbPoules(o.poules), ...(o.coq ? { coq: true } : {}), ...(Array.isArray(o.cabane) && o.cabane.length === 2 && o.cabane.every(Number.isFinite) ? { cabane: o.cabane.map((v) => Math.max(0, Math.min(1, v))) } : {}) } : {}), ...(o.type === "eau" && litresCuve(o.litres) ? { litres: litresCuve(o.litres) } : {}), ...(o.type === "arbre" && Number.isFinite(o.ne) && o.ne > 1800 && o.ne < 2200 ? { ne: Math.round(o.ne), ...(o.auto ? { auto: true } : {}) } : {}), ...(o.note ? { note: String(o.note).slice(0, 1000) } : {}) })];
+    return [suivreAge({ id: Math.random().toString(36).slice(2, 9), type: o.type, ...p, l, w: T.rond && !(o.type === "eau" && o.aspect === "carree") ? l : n(o.w, 5, PLAN_MAX, T.w), aspect: T.aspects ? (T.aspects.includes(o.aspect) ? o.aspect : o.type === "arbre" ? "fruitier" : T.aspects[0]) : undefined, nom: o.nom ? String(o.nom).slice(0, 40) : undefined, ...(F ? { pts: F.map((q) => [q[0] - l / 2, q[1] - w0 / 2]) } : {}), ...(o.type === "revetement" && Object.hasOwn(BORDS, o.bord) ? { bord: o.bord } : {}), ...(o.type === "poulailler" ? { poules: nbPoules(o.poules), ...(o.coq ? { coq: true } : {}), ...(Array.isArray(o.cabane) && o.cabane.length === 2 && o.cabane.every(Number.isFinite) ? { cabane: o.cabane.map((v) => Math.max(0, Math.min(1, v))) } : {}) } : {}), ...(o.type === "eau" && litresCuve(o.litres) ? { litres: litresCuve(o.litres) } : {}), ...(o.type === "arbre" && Number.isFinite(o.ne) && o.ne > 1800 && o.ne < 2200 ? { ne: Math.round(o.ne), ...(o.auto ? { auto: true } : {}) } : {}), ...(o.type === "vigne" && +o.ecart >= 30 && +o.ecart <= 1000 ? { ecart: Math.round(+o.ecart) } : {}), ...(o.note ? { note: String(o.note).slice(0, 1000) } : {}) })];
   });
   const q = s.calque, calque = t && q && typeof q === "object" && [q.x, q.y, q.l, q.w].every(Number.isFinite) && q.l > 0 && q.w > 0 ? { x: n(q.x, -1e5, 1e5, 0), y: n(q.y, -1e5, 1e5, 0), l: n(q.l, 100, 2e5, 1000), w: n(q.w, 100, 2e5, 1000), rot: n(q.rot, 0, 360, 0), vu: !!q.vu, ...(q.seule ? { seule: true } : q.glisse ? { glisse: true } : {}), v: n(q.v, 0, 1e14, 1) } : null; // la photo vue du ciel : sa place ; l'image est gardée à part
   return { terrain: t, objets, place, calque };
@@ -832,8 +836,9 @@ function creerJardin(app) {
     elec(g, o) { point(g, o, "#e0a100", (g) => { g.beginPath(); for (const [x, y] of [[2, -9], [-5.5, 1.5], [-0.8, 1.5], [-2, 9], [5.5, -2.5], [0.8, -2.5]]) g.lineTo(x, y); g.closePath(); g.fill(); }); },
     vigne(g, o) {
       g.drawImage(...massif(o)); // piquets et fil par-dessus le feuillage
-      const l = o.l, n = Math.max(1, Math.round(l / 150)); g.strokeStyle = "rgba(240,240,235,.75)"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(-l / 2, 0); g.lineTo(l / 2, 0); g.stroke();
+      if (o.w > o.l) g.rotate(Math.PI / 2); const l = Math.max(o.l, o.w), n = Math.max(1, Math.round(l / 250)); g.strokeStyle = "rgba(240,240,235,.75)"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(-l / 2, 0); g.lineTo(l / 2, 0); g.stroke();
       for (let i = 0; i <= n; i++) { const x = -l / 2 + 4 + ((l - 8) * i) / n; g.fillStyle = "rgba(0,0,0,.3)"; g.beginPath(); g.arc(x + 2, 3, 5, 0, 7); g.fill(); g.fillStyle = "#b08a5c"; g.beginPath(); g.arc(x, 0, 5, 0, 7); g.fill(); }
+      if (o.id !== "v") for (const x of piedsVigne(o)) { g.fillStyle = "rgba(255,255,255,.85)"; g.beginPath(); g.arc(x, 0, 8, 0, 7); g.fill(); g.fillStyle = "#4a3222"; g.beginPath(); g.arc(x, 0, 5.5, 0, 7); g.fill(); } // chaque pied, à sa place
     },
     bacrect(g, o) { PEINDRE.planche(g, o); },
     planche(g, o) { if (o.bac) ombre(g, o, 8 + Math.min(80, o.prof || 30) * 0.15 + (o.pieds ? 22 : 0)); const i = imagePlanche(o); g.drawImage(i, -long(o) / 2 - BORD, -larg(o) / 2 - BORD, long(o) + 2 * BORD, larg(o) + 2 * BORD); enSaison(g, o); proteges(g, o); },
@@ -1515,7 +1520,7 @@ function creerJardin(app) {
       panneau.innerHTML = '<div class="ligne-nom"><b class="metre-titre">La cabane des poules</b></div><p class="mot">Glissez-la, ou touchez sa place dans le parc.</p><div class="actes"><button type="button" class="btn plein" data-act="cabane-fin">Terminé</button></div>'; return;
     }
     panneau.classList.toggle("apercu", !!attente);
-    const cle = o ? (o === attente ? "a" : "o") + o.id + (o === attente ? "" : ligneOrdre(o)) + ligneAvis(o) + JSON.stringify([long(o), larg(o), o.rot, o.aspect, o.nom, o.litres, o.abri, o.note, o.ne, o.auto, o.prof, o.bac, o.pieds, genreVu === o.id && o.cols ? app.autresGenre(o).length : 0, o.poules, o.coq, o.bord, o.type === "poulailler" ? recouvertes(o).map((p) => p.nom) : o.type === "serre" ? dansSerre(o).map((p) => [p.id, p.nom, p.cols, p.rows, Object.keys(p.cases).length > 0]) : 0, !!o.pts, o.cols ? app.manque(o) : "", o.cols ? app.aProteger(o) : 0]) : "liste" + epure() + cultivees().length;
+    const cle = o ? (o === attente ? "a" : "o") + o.id + (o === attente ? "" : ligneOrdre(o)) + ligneAvis(o) + JSON.stringify([long(o), larg(o), o.rot, o.aspect, o.nom, o.litres, o.abri, o.note, o.ne, o.auto, o.prof, o.bac, o.pieds, o.ecart, genreVu === o.id && o.cols ? app.autresGenre(o).length : 0, o.poules, o.coq, o.bord, o.type === "poulailler" ? recouvertes(o).map((p) => p.nom) : o.type === "serre" ? dansSerre(o).map((p) => [p.id, p.nom, p.cols, p.rows, Object.keys(p.cases).length > 0]) : 0, !!o.pts, o.cols ? app.manque(o) : "", o.cols ? app.aProteger(o) : 0]) : "liste" + epure() + cultivees().length;
     if (panneau.dataset.cle === cle) return;
     const defile = panneau.querySelector(".aspects")?.scrollLeft || 0; // la liste des espèces reste où elle était
     panneau.dataset.cle = cle; panneau.classList.toggle("ouvert", !!o); panneau.classList.remove("deplie");
@@ -1533,7 +1538,7 @@ function creerJardin(app) {
         ${T(o).rond || !A_COINS.has(t) ? "" : '<button type="button" data-act="coins">Modifier les coins</button>'}</div>
       ${T(o).rond ? "" : `<div class="angle"><span>Angle</span><button type="button" data-act="tourne-1" aria-label="Un degré de moins">−</button><label><input type="text" inputmode="decimal" data-champ="rot" value="${String(angleNet(o.rot || 0)).replace(".", ",")}" maxlength="6" aria-label="Angle en degrés"><em>°</em></label><button type="button" data-act="tourne1" aria-label="Un degré de plus">+</button><button type="button" data-act="tourne15" aria-label="Tourner de 15 degrés">↻ 15°</button><button type="button" data-act="tourne90" aria-label="Tourner d'un quart de tour">↻ 90°</button></div>`}`}
       ${o === attente ? "" : ligneOrdre(o)}
-      ${t === "arbre" ? ligneAge(o) : ""}
+      ${t === "arbre" ? ligneAge(o) : ""}${t === "vigne" ? ligneVigne(o) : ""}
       ${t === "revetement" ? `<label class="ligne-bord"><span>Contour</span><select data-bord>${["", ...Object.keys(BORDS)].map((b) => `<option value="${b}"${b === (o.bord || "") ? " selected" : ""}>${b ? BORDS[b][0] : "Aucun"}</option>`).join("")}</select></label>` : ""}
       ${T(o).aspects ? `<div class="aspects">${T(o).aspects.map((a) => `<button type="button" data-aspect="${a}" class="${a === o.aspect ? "sel" : ""}" aria-pressed="${a === o.aspect}"><img src="${vignette(t, a)}" alt="">${ASPECTS_JARDIN[a]}</button>`).join("")}</div>` : ""}
       ${ESPECES[o.aspect]?.re ? `<p class="mot recolte">Récolte : ${ESPECES[o.aspect].re}</p>` : ESPECES[o.aspect]?.fl ? `<p class="mot recolte">Floraison : ${ESPECES[o.aspect].fl}</p>` : ""}
@@ -1542,6 +1547,11 @@ function creerJardin(app) {
       ${t === "eau" ? `<div class="ligne-eau"><label><span>Capacité</span><input type="number" inputmode="numeric" min="1" max="100000" step="any" data-champ="litres" value="${o.litres || ""}" placeholder="?" aria-label="Capacité en litres"><em>litres</em></label>${o === attente ? "" : '<button type="button" class="lien" data-act="eau">Combien en faut-il ?</button>'}</div>` : ""}
       <div class="actes">${o === attente ? '<button type="button" class="btn" data-act="fermer">Annuler</button><button type="button" class="btn plein" data-act="poser">Poser ici</button></div>' : `${o.cols ? '<button type="button" class="btn plein" data-act="planter">Planter</button>' : ""}<button type="button" class="btn" data-act="copier">Dupliquer</button><button type="button" class="btn danger" data-act="supprimer">Supprimer</button></div>`}`;
     const A = panneau.querySelector(".aspects"); if (A) A.scrollLeft = defile;
+  }
+  // La vigne : combien de place entre deux pieds, demandé dès qu'on la pose.
+  function ligneVigne(o) {
+    const n = piedsVigne(o).length, k = o.aspect === "kiwi";
+    return `<div class="ligne-eau ligne-vigne"><label><span>Entre les pieds</span><input type="text" inputmode="decimal" maxlength="5" data-champ="ecart" value="${String(ecartVigne(o) / 100).replace(".", ",")}" aria-label="Distance entre les pieds en mètres"><em>m</em></label><span>${n} pied${n > 1 ? "s" : ""} sur ce rang</span></div><p class="mot">Conseillé : ${k ? "3 à 4 m pour un kiwi" : "1,20 à 1,50 m"}.</p>`;
   }
   // Le terrain vu dans le sens du parc : tourné d'un quart de tour, sa longueur suit la largeur du terrain.
   const terrainPour = (o) => { const t = S().terrain, q = (o.rot || 0) % 180; return q > 45 && q < 135 ? { l: t.w, w: t.l } : t; };
@@ -1700,6 +1710,7 @@ function creerJardin(app) {
     changer(o);
     if (q === "nom") o.nom = e.target.value.trim() || (o.cols ? (estBac(o) ? "Bac" : "Planche") : undefined);
     else if (q === "litres") { const v = litresCuve(e.target.value); if (v) o.litres = v; else delete o.litres; }
+    else if (q === "ecart") { const v = parseFloat(e.target.value.replace(",", ".")) * 100; if (v > 0) o.ecart = Math.round(Math.max(30, Math.min(1000, v))); else delete o.ecart; }
     else if (q === "age") { const v = parseFloat(e.target.value.replace(",", ".")); if (v >= 0) mettreAge(o, v); else { delete o.ne; delete o.auto; } }
     else if (q === "prof") { const v = profBac(e.target.value); if (v) o.prof = v; else delete o.prof; }
     else {
