@@ -1,5 +1,5 @@
 /* Hors-ligne : tout est gardé dès la première visite, sons compris. V doit être égal au ?v= de index.html. */
-const V = "1", CACHE = "bagh-v" + V, SONS = "bagh-sons-1"; // changer SONS seulement si des fichiers audio changent
+const V = "2", CACHE = "bagh-v" + V, SONS = "bagh-sons-1"; // changer SONS seulement si des fichiers audio changent
 const FICHIERS = ["./", ...["style.css", "mots.js", "jardin.js", "voix.js", "app.js"].map((f) => `${f}?v=${V}`), "manifest.webmanifest", "icones/bagh.svg", "icones/bagh-192.png", "polices/lalezar.woff2", "polices/vazirmatn.woff2", "polices/vazirmatn-persan.woff2"];
 importScripts("mots.js?v=" + V);
 const LISTE = MOTS.flatMap((m) => [`audio/m${m.id}.mp3`, `audio/p${m.id}.mp3`]);
@@ -8,7 +8,11 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith("bagh-") && k !== CACHE && k !== SONS) await caches.delete(k);
   await self.clients.claim();
 })()));
-async function prendreSons() { const c = await caches.open(SONS); for (const u of LISTE) if (!(await c.match(u))) await c.add(u).catch(() => {}); }
+let prise = null; // une seule prise à la fois, 8 sons en parallèle ; ce qui manque est repris à la visite suivante
+const prendreSons = () => prise ??= (async () => {
+  const c = await caches.open(SONS), deja = new Set((await c.keys()).map((r) => new URL(r.url).pathname)), reste = LISTE.filter((u) => !deja.has(new URL(u, location).pathname));
+  await Promise.all(Array.from({ length: 8 }, async () => { for (let u; (u = reste.shift());) await c.add(u).catch(() => {}); }));
+})().finally(() => prise = null);
 /* Safari demande l'audio par morceaux (Range) : on découpe la réponse gardée. */
 async function son(req) {
   const c = await caches.open(SONS), u = new URL(req.url).pathname;

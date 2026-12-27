@@ -1,4 +1,5 @@
 # Avancement
 
 - **2026-12-26, V1 construite** (étapes 1 à 5) : 90 mots, 180 sons, séance, jeux, jardin, enregistrement de voix, sauvegarde, hors-ligne. Vérifiée dans Chromium sur 35 jours simulés, téléphone, petit écran, ordinateur, clair et sombre, sans erreur. Pas essayée sur un vrai téléphone.
-- **Reste** : retours de l'utilisateur, relecture du persan, mise en ligne sur Hostinger (étape 6) avec son accord. Le micro, la sauvegarde et le hors-ligne ne marchent qu'une fois en ligne.
+- **2026-12-27, en ligne** (étape 6), avec l'accord de l'utilisateur : https://caring-mistyrose-herring-86.hostingersite.com/, sous-domaine gratuit, noindex. Redéploiement : `NODE_USE_ENV_PROXY=1 node bagh/deploy-hostinger.mjs`. Garder cette adresse : la progression y est liée.
+- **Reste** : essai sur le téléphone de l'utilisateur, relecture du persan, retours avant toute V2.
