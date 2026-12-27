@@ -1153,7 +1153,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
       const d = Math.hypot(Math.max(0, x1 - x, x - x2), Math.max(0, z1 - z, z - z2)); if (r() < d / etal || occupe.some((o) => sur(o, x, z, 0.05))) continue;
       const tf = 0.5 + 0.5 * Math.sin(x * 1.7 + Math.sin(z * 1.1) * 2) * Math.sin(z * 1.3 + x * 0.4), h = (0.09 + r() * r() * 0.2) * (0.5 + tf), l = 0.09 + r() * 0.06; M.compose(v.set(x, -0.02, z), q().setFromAxisAngle(e.set(0, 1, 0), r() * 6.28), new T.Vector3(l, h, l)); H.setMatrixAt(k, M); H.setColorAt(k++, c.setHSL(0.2 + r() * 0.05, 0.42 + r() * 0.16, 0.18 + r() * 0.1));
     }
-    H.count = k; H.receiveShadow = true; H.frustumCulled = false; H.raycast = () => {}; racine.add(H); jeter.push(H);
+    H.count = k; H.userData.prairie = true; H.receiveShadow = true; H.frustumCulled = false; H.raycast = () => {}; racine.add(H); jeter.push(H);
   }
   function polyDedans(pts) { return (x, z) => { let d = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, zi] = pts[i], [xj, zj] = pts[j]; if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) d = !d; } return d; }; }
 
