@@ -1,9 +1,9 @@
 # Le son de « Votre jardin pousse », calé sur pousse.js. Lancer depuis planif-potager/ : python docs/pousse-son.py DOSSIER
-# DOSSIER contient fond-merle.mp3 et fond-feuilles.mp3 : les deux fonds seuls (git show fea2055^:planif-potager/img/pousse-merle.mp3, et pousse-feuilles.mp3). Le reste vient de simulation/sons/ (docs/SOURCES.md).
+# DOSSIER contient fond-merle.mp3 et fond-feuilles.mp3 : les deux fonds seuls (git show fea2055^:planif-potager/img/pousse-merle.mp3, et pousse-feuilles.mp3). Le reste vient de docs/pousse-sons/ (docs/SOURCES.md).
 import numpy as np, subprocess, sys
 SR=44100
 def lire(f): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2)
-B={n:lire(f'simulation/sons/{n}.mp3') for n in('terre','craque','feuilles','note','pop')}
+B={n:lire(f'docs/pousse-sons/{n}.mp3') for n in('terre','craque','feuilles','note','pop')}
 def met(M,t,n,g,h=1.0,pan=0,fin=None): # t : moment, g : force, h : hauteur, pan : gauche (-) ou droite (+)
     b=B[n]; k=np.arange(0,len(b)-1,h); i=k.astype(int); f=(k-i)[:,None]; b=b[i]*(1-f)+b[i+1]*f
     if fin: b=b[:int(fin*SR)].copy(); r=min(len(b),int(.12*SR)); b[-r:]*=np.linspace(1,0,r)[:,None]
