@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quelle serre choisir</title>
+<meta name="claude:search" content="Comparateur de serres de jardin en français. On répond à sept questions (usage, place, budget, vent, hiver, montage, durée) et la page conseille trois types de serres, dessinés à l'échelle, avec un tableau côte à côte, le coût sur dix ans et les démarches en mairie. Fond vert bouteille et ciel d'aube.">
+<meta name="description" content="Tunnel, polycarbonate, verre, adossée, dôme ou palettes : sept questions pour trouver la serre qui convient à votre jardin, son coût sur dix ans et les démarches.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#123a2c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123a2c'/%3E%3Cpath d='M6 26V15L16 7l10 8v11zM16 7v19M6 17h20' fill='none' stroke='%23ffd3a1' stroke-width='2.200'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <h1>Quelle serre pour votre jardin&nbsp;?</h1>
+  <p>Répondez comme ça vous vient, la réponse change aussitôt.</p>
+</header>
+
+<main>
+  <div class="outil">
+    <section class="reponse" id="reponse" aria-label="La serre conseillée">
+      <div id="scene"></div>
+      <div class="gagnante" id="gagnante" aria-live="polite"></div>
+    </section>
+    <form class="questions" id="questions" aria-label="Votre projet" onsubmit="return false"></form>
+  </div>
+
+  <section class="band podium"><h2 id="titre-podium">Les trois serres qui vous vont le mieux</h2><div id="podium" class="trois"></div>
+    <details id="ecartees"></details></section>
+
+  <section class="band compare"><h2>Côte à côte</h2>
+    <p>Touchez une serre pour l'ajouter ou l'enlever, trois au plus. Les barres vont de 1, faible, à 5, fort.</p>
+    <div id="choix" class="puces" role="group" aria-label="Serres à comparer"></div>
+    <div id="tableau"></div></section>
+
+  <section class="band couts"><h2>Ce qu'elles coûtent vraiment en dix ans</h2>
+    <p id="phrase-cout"></p><div id="couts"></div>
+    <p class="petit">Milieu des fourchettes de prix relevées en ligne, sans livraison ni pose par un professionnel. Ancrage, ouverture automatique et bâche de rechange sont des estimations.</p></section>
+
+  <section class="band demarches"><h2>Faut-il demander à la mairie&nbsp;?</h2>
+    <div class="deux"><div class="reglages">
+      <label for="haut">Hauteur de la serre <output id="haut-v" for="haut"></output></label>
+      <input type="range" id="haut" min="0.5" max="4.5" step="0.1">
+      <label class="coche"><input type="checkbox" id="protege"><span>Je suis en secteur protégé (abords d'un monument historique, site classé…)</span></label>
+      <p class="petit">La surface est celle de vos réponses&nbsp;: <b id="surf-v"></b>.</p>
+    </div><div id="verdict" aria-live="polite"></div></div></section>
+
+  <section class="band avant"><h2>Avant de payer, vérifiez</h2><ul id="verifs"></ul></section>
+
+  <section class="band methode"><details><summary>D'où viennent ces conseils&nbsp;?</summary>
+    <p>Cette page compare des types de serres, pas des modèles en vente, et ne les couvre pas tous. Chaque type reçoit une note de 1 à 5 par critère, que nous attribuons d'après les sources ci-dessous. Vos réponses décident de l'importance de chaque critère. Une serre est écartée quand la place, le budget, le mur, le vent, la neige ou le montage ne vont pas.</p>
+    <p>Les prix ont été relevés en <span id="releve"></span>, et plusieurs sources sont des vendeurs&nbsp;: leurs chiffres de solidité et de durée sont sans doute optimistes. <b>Aucun marchand ne nous paie aujourd'hui, ni pour figurer ici, ni pour être mieux classé.</b></p>
+    <ul id="sources"></ul></details></section>
+</main>
+<a class="barre" id="barre" href="#reponse"></a>
+<script src="data.js"></script>
+<script src="moteur.js"></script>
+<script src="dessin.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
