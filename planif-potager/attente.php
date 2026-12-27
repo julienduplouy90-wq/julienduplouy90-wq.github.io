@@ -4,7 +4,8 @@
                { quoi: "inscrit", email, accord }     ajoute l'adresse
                { quoi: "retrait", email }             l'efface, de la liste d'attente ET des nouvelles
                { quoi: "usage", choix }               compte une réponse à « Votre potager, c'est pour… », sans rien sur la personne
-               { quoi: "nouvelles", email, choix, accord } garde l'adresse, la réponse, la date et le texte de l'accord
+               { quoi: "niveau", niveau }             compte une réponse à « Au potager, vous êtes plutôt… », sans rien sur la personne
+               { quoi: "nouvelles", email, choix, niveau, accord } garde l'adresse, les réponses, la date et le texte de l'accord
                { quoi: "effacer", cle, email, compte } depuis le tableau de bord : retire l'adresse des listes ; compte: true supprime aussi le compte et ses potagers en ligne
                { quoi: "la", id, ou }                 une page ouverte en ce moment et son écran (presence.js) ; id : tiré au hasard à chaque ouverture
                { quoi: "parti", id }                  la page se ferme
@@ -23,6 +24,7 @@ const ECRANS = ['site', 'accueil', 'question', 'creation', 'plan', '3d', 'aujard
 const MAX_LA = 3000; // pages suivies en même temps : au-delà, on ne compte plus
 // Réponses possibles à la question d'ouverture ; « passe » : la personne n'a pas répondu.
 const CHOIX = ['plaisir' => 'Le plaisir et la table', 'surplus' => 'Manger et vendre un peu le surplus', 'revenu' => 'En tirer un revenu', 'passe' => 'Passé'];
+const NIVEAUX = ['debutant', 'intermediaire', 'avance'];
 // Texte exact de la case cochée, gardé avec chaque adresse (preuve de l'accord). Le changer = nouvelle version.
 const ACCORD_NOUVELLES = "J'accepte de recevoir par e-mail des nouvelles et des conseils de Mister Potager. (v1)";
 const PAGE = <<<'HTML'
@@ -56,7 +58,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 #ins li { padding: 10px 0; border-top: 1px solid var(--ligne); } #ins b { display: block; font-weight: 600; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
 #ins .qui { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .suppr { flex: none; border: 0; background: none; color: #a3241c; min-height: 44px; padding: 0 2px; text-decoration: underline; text-underline-offset: 3px; }
 .sur { background: #fdf1ee; border-radius: 14px; padding: 14px; margin-top: 8px; display: grid; gap: 10px; } .sur div { display: flex; flex-wrap: wrap; gap: 8px; } .sur .rouge { background: #a3241c; border-color: #a3241c; color: #fff; } .sur .btn:disabled { opacity: .6; }
-#usage { margin-top: 8px; } #usage li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--ligne); } #usage b { font-weight: 600; white-space: nowrap; }
+#usage, #niv { margin-top: 8px; } #usage li, #niv li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--ligne); } #usage b, #niv b { font-weight: 600; white-space: nowrap; }
 details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; } summary::-webkit-details-marker { display: none; } summary::after { content: "▾"; color: var(--gris); } details[open] > summary::after { transform: rotate(180deg); }
 .reg { padding: 7px 18px; display: block; } .reg section { display: grid; gap: 10px; border-top: 1px solid var(--ligne); padding: 16px 0; } .etat { margin-left: auto; font-size: 14px; color: #8a4b00; }
 form { display: grid; gap: 10px; } label { display: grid; gap: 4px; font-size: 15px; } input { font: inherit; min-height: 46px; border: 1.5px solid #8a9489; border-radius: 10px; padding: 0 12px; }
@@ -75,7 +77,7 @@ form { display: grid; gap: 10px; } label { display: grid; gap: 4px; font-size: 1
     <ul id="ins"></ul><button type="button" class="btn" id="insPlus"></button>
     <div class="ligne" id="nouvL"><span id="nouvT"></span><button type="button" class="btn" id="copierN">Copier</button></div>
     <div class="ligne" id="attenteL"><span id="attenteT"></span><button type="button" class="btn" id="copierA">Copier</button></div></section>
-  <section class="carte"><div><p id="usageT"></p><ul id="usage"></ul></div></section>
+  <section class="carte"><div><p id="usageT"></p><ul id="usage"></ul></div><div id="nivC"><p>Au potager, ils sont plutôt…</p><ul id="niv"></ul></div></section>
   <details class="carte reg" id="reg"><summary><h2>Réglages</h2><span class="etat" id="etat"></span></summary>
     <section><h3>Boîte e-mail de l'appli</h3><p class="doux" id="mailE" role="status">…</p>
       <form id="mailF"><label>Adresse<input type="email" id="mailA" autocomplete="username" value="contact@misterpotager.com" required></label><label>Mot de passe de cette boîte<input type="password" id="mailM" autocomplete="current-password" required></label><button class="btn" id="mailB">Brancher et envoyer un essai</button><small>Le mot de passe reste sur votre serveur. Il ne sert qu'à envoyer les codes de connexion.</small></form></section>
@@ -131,7 +133,7 @@ function inscrits(tout) {
     q.className = "qui"; k.type = "button"; k.className = "suppr"; k.textContent = "Supprimer"; k.setAttribute("aria-label", `Supprimer ${m}`); k.onclick = () => demander(li, k, m, x.q, tout); g.append(b, p); q.append(g, k); li.append(q); return li;
   }));
   $("#ins").hidden = !TOUS.length; $("#insPlus").hidden = TOUS.length <= DEBUT; $("#insPlus").textContent = tout ? "Réduire la liste" : `Voir les ${f(TOUS.length)} inscrits`; $("#insPlus").onclick = () => { inscrits(!tout); if (tout) $("#inscrits").scrollIntoView(); };
-  $("#nouvL").hidden = !NV.length; $("#nouvT").textContent = `${f(NV.length)} e-mail${s(NV.length)} pour vos nouvelles`; copier("#copierN", ["email;reponse;date", ...NV.map((x) => x.join(";"))]);
+  $("#nouvL").hidden = !NV.length; $("#nouvT").textContent = `${f(NV.length)} e-mail${s(NV.length)} pour vos nouvelles`; copier("#copierN", ["email;reponse;date;niveau", ...NV.map((x) => x.join(";"))]);
   $("#attenteL").hidden = !A.length; $("#attenteT").textContent = `${f(A.length)} e-mail${s(A.length)} pour la version complète`; copier("#copierA", A.map((x) => x[0]));
 }
 // Supprimer un inscrit : toujours une confirmation. Avec un compte, on peut ne retirer que l'adresse des listes.
@@ -156,6 +158,8 @@ inscrits(false);
 $("#nT").textContent = f(DON.total); $("#tT").textContent = `personne${s(DON.total)} ${DON.total > 1 ? "ont" : "a"} utilisé l'appli depuis le début`;
 $("#usageT").className = rep ? "" : "doux"; $("#usageT").textContent = rep ? "Leur potager, c'est pour…" : "Personne n'a encore dit à quoi sert son potager.";
 if (rep) $("#usage").innerHTML = REP.map(([k, t]) => `<li><span>${t}</span><b>${f(U[k] || 0)}</b></li>`).join("");
+const NI = DON.niveau || {}, NIVS = [["debutant", "Débutants"], ["intermediaire", "Intermédiaires"], ["avance", "Avancés"]]; $("#nivC").hidden = !NIVS.some(([k]) => NI[k]);
+$("#niv").innerHTML = NIVS.map(([k, t]) => `<li><span>${t}</span><b>${f(NI[k] || 0)}</b></li>`).join("");
 // Ouvrir ce tableau suffit : sur ce navigateur, l'appli et le site ne comptent alors plus rien (complete.js, visite.js).
 const MOI = "planif-potager-moi"; let moi = "1"; try { moi = localStorage.getItem(MOI) ?? "1"; localStorage.setItem(MOI, moi); } catch { moi = "0"; }
 const direMoi = () => { $("#moiE").textContent = moi === "1" ? "Cet appareil est le vôtre : ses visites ne sont pas comptées." : "Cet appareil est compté comme un visiteur."; $("#moiB").textContent = moi === "1" ? "Compter cet appareil" : "Ne plus compter cet appareil"; };
@@ -217,7 +221,7 @@ function modifier($d, $faire) {
   $f = fopen($d . '/attente.json', 'c+');
   if (!$f || !flock($f, LOCK_EX)) return null;
   $x = json_decode(stream_get_contents($f), true) ?: [];
-  $x += ['jours' => [], 'liste' => [], 'usage' => [], 'nouvelles' => []];
+  $x += ['jours' => [], 'liste' => [], 'usage' => [], 'niveau' => [], 'nouvelles' => []];
   // Chaque visite passe ici : les adresses trop vieilles partent toutes seules.
   $limite = date('Y-m-d', strtotime(GARDE)); $x['liste'] = array_filter($x['liste'], fn($j) => !is_string($j) || $j >= $limite); $x['nouvelles'] = array_filter($x['nouvelles'], fn($v) => ($v['date'] ?? $limite) >= $limite);
   $r = $faire($x);
@@ -244,8 +248,8 @@ if ($methode === 'GET') {
   $jours = $x['jours'] ?? []; $liste = $x['liste'] ?? [];
   $don = ['auj' => date('Y-m-d'), 'heure' => date('H:i'), 'jours' => (object)[], 'liste' => array_map(null, array_map('strval', array_keys($liste)), array_values($liste))];
   $don['total'] = utilisateurs($jours);
-  $don['usage'] = (object)($x['usage'] ?? []);
-  $don['nouvelles'] = array_map(fn($m, $v) => [(string)$m, $v['choix'] ?? '', $v['date'] ?? ''], array_keys($x['nouvelles'] ?? []), array_values($x['nouvelles'] ?? []));
+  $don['usage'] = (object)($x['usage'] ?? []); $don['niveau'] = (object)($x['niveau'] ?? []);
+  $don['nouvelles'] = array_map(fn($m, $v) => [(string)$m, $v['choix'] ?? '', $v['date'] ?? '', $v['niveau'] ?? ''], array_keys($x['nouvelles'] ?? []), array_values($x['nouvelles'] ?? []));
   // Les comptes (compte.php) : adresse et date de création, lues en tête de fichier, sans ouvrir les potagers.
   $don['comptes'] = []; foreach (($d ? glob("$d/comptes/*.json") : null) ?: [] as $c) if (preg_match('/^\{"email":("(?:[^"\\\\]|\\\\.)*"),"cree":"(\d{4}-\d\d-\d\d)/', (string)file_get_contents($c, false, null, 0, 600), $m)) $don['comptes'][] = [json_decode($m[1]), $m[2]];
   $t = []; foreach ($jours as $j => $v) { $r = (int)($v['ouverture_retour'] ?? 0); $t[$j] = [max(0, (int)($v['ouverture'] ?? 0) - $r), $r, max(0, (int)($v['site'] ?? 0) - (int)($v['site_retour'] ?? 0))]; } // des personnes : celles qui reviennent sont à part
@@ -309,16 +313,23 @@ if ($quoi === 'usage') {
   modifier($d, function (&$x) use ($c, $jour) { $x['usage'][$c] = ($x['usage'][$c] ?? 0) + 1; $x['jours'][$jour]['usage'] = ($x['jours'][$jour]['usage'] ?? 0) + 1; return true; });
   repondre(200, ['ok' => true]);
 }
+if ($quoi === 'niveau') {
+  $n = $q['niveau'] ?? '';
+  if (!in_array($n, NIVEAUX, true)) repondre(422, ['ok' => false]);
+  modifier($d, function (&$x) use ($n) { $x['niveau'][$n] = ($x['niveau'][$n] ?? 0) + 1; return true; });
+  repondre(200, ['ok' => true]);
+}
 if ($quoi === 'nouvelles') {
   $mail = is_string($q['email'] ?? null) ? strtolower(trim($q['email'])) : '';
   $c = $q['choix'] ?? '';
   if (strlen($mail) > 200 || !filter_var($mail, FILTER_VALIDATE_EMAIL)) repondre(422, ['ok' => false, 'erreur' => 'email']);
   if (($q['accord'] ?? false) !== true) repondre(422, ['ok' => false, 'erreur' => 'accord']);
   if (!is_string($c) || !isset(CHOIX[$c]) || $c === 'passe') repondre(422, ['ok' => false]);
+  $n = in_array($q['niveau'] ?? '', NIVEAUX, true) ? $q['niveau'] : ''; // absent : page d'avant la v126
   if (!empty($q['site'])) repondre(200, ['ok' => true]); // champ caché rempli : un robot
-  $ok = modifier($d, function (&$x) use ($mail, $c, $jour) {
+  $ok = modifier($d, function (&$x) use ($mail, $c, $n, $jour) {
     if (!isset($x['nouvelles'][$mail]) && count(array_filter($x['nouvelles'], fn($v) => ($v['date'] ?? '') === $jour)) >= MAX_PAR_JOUR) return false;
-    $x['nouvelles'][$mail] = ['choix' => $c, 'date' => $jour, 'accord' => ACCORD_NOUVELLES];
+    $x['nouvelles'][$mail] = ['choix' => $c, 'niveau' => $n, 'date' => $jour, 'accord' => ACCORD_NOUVELLES];
     return true;
   });
   repondre($ok ? 200 : 503, ['ok' => (bool)$ok]);

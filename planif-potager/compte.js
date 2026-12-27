@@ -254,7 +254,7 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
     return await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
   }
   const ailleurs = /\.hostingersite\.com$/.test(location.hostname) && !window.DEMO3D, PARTI = "planif-potager-emporte";
-  const REGLAGES = ["sondage", "moi", "ouverture", "aide-vue", "install-vu"], photoDe = (pid) => "planif-potager-photo-" + pid, lireT = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+  const REGLAGES = ["sondage", "niveau", "moi", "ouverture", "aide-vue", "install-vu"], photoDe = (pid) => "planif-potager-photo-" + pid, lireT = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
   // Les photos vues du ciel suivent aussi, tant que l'adresse reste d'une longueur que tous les navigateurs acceptent.
   // Une photo trop lourde pour cette place part en plus légère, plutôt que de manquer à l'arrivée.
   async function alleger(d, max) {
