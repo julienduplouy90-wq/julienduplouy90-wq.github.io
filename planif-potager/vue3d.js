@@ -99,7 +99,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
     jeter.forEach((x) => x.dispose()); jeter = [];
     if (rendu) { rendu.dispose(); rendu.forceContextLoss(); rendu = null; }
     for (const c of [mats, texCache]) for (const k in c) delete c[k];
-    scene = cam = vue = racine = repere = horizon = null; limbes = []; cieux.clear(); bandes = []; precip = null; lumieres = null; net = null; annee = null; pieds = [null]; carnet = null; herbeM = []; $("#v3Annee").hidden = true; $("#v3Mois").hidden = false; dlg.classList.remove("v3-annee"); cielPose = ""; plante = null; $("#v3Fiche").hidden = true;
+    scene = cam = vue = racine = repere = horizon = null; limbes = []; cieux.clear(); bandes = []; precip = null; lumieres = null; net = null; annee = null; jour = null; pieds = [null]; carnet = null; herbeM = []; $("#v3Annee").hidden = true; $("#v3Quand").hidden = false; $("#v3Repos").hidden = true; dlg.classList.remove("v3-annee"); cielPose = ""; plante = null; $("#v3Fiche").hidden = true;
   }
 
   /* ---------- Textures dessinées (pas d'image à télécharger) ---------- */
@@ -328,7 +328,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
     tas.clear();
   }
   // Son ombre suit sa taille ; et au fil de l'année, le doigt passe à travers (une plante pas encore sortie ne se touche pas).
-  function vivant(me, cle) { me.customDepthMaterial = matOmbre(cle); me.raycast = function (a, b) { if (!annee) T.Mesh.prototype.raycast.call(this, a, b); }; }
+  function vivant(me, cle) { me.customDepthMaterial = matOmbre(cle); me.raycast = function (a, b) { if (moment() === null) T.Mesh.prototype.raycast.call(this, a, b); }; }
   // Un objet à part (texture, verre) : il garde sa propre forme.
   function objet(geo, matiere, x, y, z, ry = 0, ombre = true) {
     const me = new T.Mesh(geo, matiere); me.position.set(x, y, z); me.rotation.y = ry; me.castShadow = ombre; me.receiveShadow = true; me.userData.o = courant; if (matiere.transparent) me.raycast = () => {}; racine.add(me); jeter.push(geo); return me;
@@ -728,7 +728,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
         if (o.type === "haie") { // une haie taillée : ses quatre faces et son dessus, couverts de feuilles
           let pas = 0; const w = W * 0.86, S0 = [L * haut, L * haut, L * w, w * haut, w * haut], tot = S0.reduce((a, b) => a + b); poser(F.cube, "#46632f", 0, haut * 0.47, 0, L * 0.985, haut * 0.92, w * 0.82, 0, 0, 0, M);
           for (let m = 0, morceaux = Math.ceil(L / 4); m < morceaux; m++) feuillage(M, r, F.povale ? "#9cbb6c" : "#86a860", (tot * 95) / morceaux, 0.29, (r) => {
-            const j = pas++; let k = r() * tot, f = 0; while (f < 4 && k > S0[f]) k -= S0[f++]; const lx = -L / 2 + ((m + suite(j, 0.7548776662)) * L) / morceaux, ly = suite(j, 0.5698402910) * haut, lz = (suite(j, 0.5698402910) - 0.5) * w, dx = (r() - 0.5) * 0.07;
+            const j = pas++; let k = r() * tot, f = 0; while (f < 4 && k > S0[f]) k -= S0[f++]; const lx = -L / 2 + ((m + suite(j, 0.7548776662)) * L) / morceaux, ly = suite(j, 0.5698402910) * haut, lz = (suite(j, f > 2 ? 0.7548776662 : 0.5698402910) - 0.5) * w, dx = (r() - 0.5) * 0.07;
             return f < 2 ? { p: [lx, ly, (f ? 1 : -1) * (w / 2 + dx)], n: [0, 0.1, f ? 1 : -1] } : f === 2 ? { p: [lx, haut + dx, lz], n: [0, 1, 0] } : { p: [(f === 3 ? 1 : -1) * (L / 2 + dx), ly, lz], n: [f === 3 ? 1 : -1, 0.1, 0] };
           });
         } else {
@@ -1005,6 +1005,8 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
      annee : null = tout le plan, chaque légume à sa taille de récolte ; sinon { t : moment de l'année en mois (0 = 1er janvier), joue }.
      Les dates sont celles du plan et du calendrier (app.js) ; celles des arbres viennent de ESPECES (jardin.js). */
   let annee = null, herbeM = [];
+  // jour : la vue s'ouvre à la date d'aujourd'hui (arbres nus en hiver, légumes prévus ce mois-ci) ; null = « Pleine saison », tout le plan à sa taille de récolte.
+  let jour = null; const moment = () => (annee ? annee.t : jour), aujourdhui = () => { const d = new Date(); return d.getMonth() + (d.getDate() - 0.5) / 31; };
   const PLEIN = { taille: 1, fruits: 1, present: 1, feuilles: 1.01, fleurs: 1, roux: 0 }, VIDE = { taille: 0, fruits: 0, present: 0, feuilles: 0, fleurs: 0, roux: 0 }, borne = (x) => Math.max(0, Math.min(1, x));
   const MOIS3 = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(" ");
   // « août à octobre selon la variété » devient [7, 10] : du début d'août à la fin d'octobre.
@@ -1035,12 +1037,12 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
   function ecrire() {
     if (!carnet) { const lignes = Math.ceil((pieds.length * 3) / LARGE), d = new Float32Array(LARGE * lignes * 4); carnet = new T.DataTexture(d, LARGE, lignes, T.RGBAFormat, T.FloatType); carnet.minFilter = carnet.magFilter = T.NearestFilter; jeter.push(carnet); U.uPl.value = carnet; suivis.clear(); }
     const d = carnet.image.data;
-    for (let i = 1; i < pieds.length; i++) { const p = pieds[i], e = annee ? p.etat(annee.t) : p.etat?.suite ? VIDE : PLEIN, k = i * 12; d[k] = p.x; d[k + 1] = p.y; d[k + 2] = p.z; d[k + 3] = e.taille; d[k + 4] = e.fruits; d[k + 5] = e.present; d[k + 6] = e.feuilles; d[k + 7] = !annee && p.fleurs0 ? 0 : e.fleurs; d[k + 8] = e.roux; }
+    const an = moment(); for (let i = 1; i < pieds.length; i++) { const p = pieds[i], e = an !== null ? p.etat(an) : p.etat?.suite ? VIDE : PLEIN, k = i * 12; d[k] = p.x; d[k + 1] = p.y; d[k + 2] = p.z; d[k + 3] = e.taille; d[k + 4] = e.fruits; d[k + 5] = e.present; d[k + 6] = e.feuilles; d[k + 7] = an === null && p.fleurs0 ? 0 : e.fleurs; d[k + 8] = e.roux; }
     carnet.needsUpdate = true;
     // Le gazon et le soleil : terne et bas l'hiver, jauni et haut l'été.
-    const G = [[0.84, 0.86, 0.76], [0.86, 0.89, 0.77], [0.93, 0.98, 0.84], [1, 1.06, 0.9], [1, 1.07, 0.92], [1.03, 1.04, 0.88], [1.12, 1.02, 0.82], [1.15, 1.01, 0.8], [1.07, 1, 0.84], [1, 0.98, 0.84], [0.92, 0.92, 0.8], [0.86, 0.88, 0.77]], t = annee ? annee.t : 0, m = Math.floor(t), g = annee ? G[m].map((x, i) => x + (G[(m + 1) % 12][i] - x) * (t - m)) : [1, 1, 1];
+    const G = [[0.84, 0.86, 0.76], [0.86, 0.89, 0.77], [0.93, 0.98, 0.84], [1, 1.06, 0.9], [1, 1.07, 0.92], [1.03, 1.04, 0.88], [1.12, 1.02, 0.82], [1.15, 1.01, 0.8], [1.07, 1, 0.84], [1, 0.98, 0.84], [0.92, 0.92, 0.8], [0.86, 0.88, 0.77]], t = an ?? 0, m = Math.floor(t), g = an !== null ? G[m].map((x, i) => x + (G[(m + 1) % 12][i] - x) * (t - m)) : [1, 1, 1];
     for (const x of herbeM) x.color.setRGB(...g);
-    if (lumieres) { const { soleil, cx, cz, taille } = lumieres, e = annee ? ((44 + 17 * Math.cos(((t - 5.7) / 12) * 6.283)) * Math.PI) / 180 : 0.833, D = taille * 1.487; soleil.position.set(cx - D * Math.cos(e) * 0.6, D * Math.sin(e), cz + D * Math.cos(e) * 0.8); R3.uSol.value.copy(soleil.position).sub(soleil.target.position).normalize(); }
+    if (lumieres) { const { soleil, cx, cz, taille } = lumieres, e = an !== null ? ((44 + 17 * Math.cos(((t - 5.7) / 12) * 6.283)) * Math.PI) / 180 : 0.833, D = taille * 1.487; soleil.position.set(cx - D * Math.cos(e) * 0.6, D * Math.sin(e), cz + D * Math.cos(e) * 0.8); R3.uSol.value.copy(soleil.position).sub(soleil.target.position).normalize(); }
   }
   const plantes = () => (etat().planches || []).filter((p) => p && p.cols && plants(p).length);
   function ouvrirAnnee() {
@@ -1048,9 +1050,18 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
     if (premier === undefined && P.length) return info("Rien ne pousse cette année-là : regardez le mois de démarrage du potager.");
     if (!P.length && !(S.objets || []).some((o) => ["arbre", "arbuste", "petitfruit", "vigne"].includes(o.type))) return info("Plantez d'abord quelques légumes sur le plan.");
     montrer(null); annee = { t: Math.max(0, (premier ?? 0) - 0.4), joue: !fige && !matchMedia("(prefers-reduced-motion: reduce)").matches, kg: kgMois(P), G: Array.from({ length: 12 }, (_, m) => gestes(P, m)) }; annee.de = annee.t;
-    $("#v3Annee").hidden = false; $("#v3Mois").hidden = true; dlg.classList.add("v3-annee", "v3-vu"); installer(); allerA(annee.t); vue.decaler();
+    $("#v3Annee").hidden = false; $("#v3Quand").hidden = true; $("#v3Repos").hidden = true; dlg.classList.add("v3-annee", "v3-vu"); installer(); allerA(annee.t); vue.decaler();
   }
-  function fermerAnnee() { if (!annee) return; annee = null; $("#v3Annee").hidden = true; $("#v3Mois").hidden = false; dlg.classList.remove("v3-annee"); montrer(null); ecrire(); rendu.shadowMap.needsUpdate = true; hauteurs(); installer(); vue.decaler(); $("#v3Mois").focus(); }
+  function fermerAnnee() { if (!annee) return; annee = null; $("#v3Annee").hidden = true; $("#v3Quand").hidden = false; dlg.classList.remove("v3-annee"); choisirJour(jour); vue.decaler(); $("#v3Mois").focus(); }
+  // « Aujourd'hui » ou « Pleine saison ».
+  function direJour() {
+    $("#v3Jour").setAttribute("aria-pressed", jour !== null); $("#v3Plein").setAttribute("aria-pressed", jour === null);
+    const P = plantes(), dort = jour !== null && P.length && !P.some((p) => plantsAn(p).some((t) => legumeA(t.id, !!p.serre, 0.5)(jour).taille > 0.04)), z = $("#v3Repos"); z.hidden = !dort;
+    if (dort) z.textContent = `${["Début ", "Mi-", "Fin "][Math.min(2, Math.floor((jour % 1) * 3))]}${MOIS3[Math.floor(jour)]} : vos planches se reposent. « Pleine saison » montre le jardin tout poussé.`;
+  }
+  function choisirJour(t) { if (!rendu) return; jour = t; montrer(null); ecrire(); direJour(); rendu.shadowMap.needsUpdate = true; hauteurs(); installer(); vue.sale(); }
+  $("#v3Jour").addEventListener("click", () => choisirJour(aujourdhui()));
+  $("#v3Plein").addEventListener("click", () => choisirJour(null));
   let ombreT = 0;
   function allerA(t) {
     annee.t = Math.max(0, Math.min(11.99, t)); ecrire(); const h = performance.now(); if (window.DEMO3D && DEMO3D.film) { rendu.shadowMap.needsUpdate = true; if (h - ombreT > 150) { hauteurs(); ombreT = h; } } else if (!annee.joue || h - ombreT > 220) { rendu.shadowMap.needsUpdate = true; hauteurs(); ombreT = h; }
@@ -1087,7 +1098,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
      Dit ce qui est planté là (ou ce qu'est l'élément). Rien n'est modifiable ici. */
   function montrer(touche) { // touche : { point, o, px : pixels par mètre } sous le doigt, ou null
     if (repere) { racine.remove(repere); repere = null; }
-    const S = etat(), la = annee ? (o, id) => legumeA(id, !!o.serre, 0.5)(annee.t).taille > 0.04 : () => true, P = touche && touche.point, tous = P ? [...lits, ...emprises(S).filter((e) => !e.o.cols)] : [];
+    const S = etat(), quand = moment(), la = quand !== null ? (o, id) => legumeA(id, !!o.serre, 0.5)(quand).taille > 0.04 : () => true, P = touche && touche.point, tous = P ? [...lits, ...emprises(S).filter((e) => !e.o.cols)] : [];
     let e = touche && touche.o ? tous.find((x) => x.o === touche.o) : null;
     if (P && (!e || e.plat || e.o.type === "serre")) e = tous.filter((x) => sur(x, P.x, P.z, 0.2)).sort((a, b) => a.L * a.W * (a.plat ? 50 : 1) - b.L * b.W * (b.plat ? 50 : 1))[0]; // le plus petit élément à cet endroit
     // Le doigt couvre une vingtaine de pixels : une planche toute proche passe avant la pelouse, une allée ou la serre.
@@ -1096,11 +1107,11 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
     let t = null, cadre = e;
     if (e && e.o.cols) { // le plant touché, sinon le plus proche
       const [a, b] = local(e, P.x, P.z), cx = (a + e.L / 2) / CASE, cy = (b + e.W / 2) / CASE; let mieux = 0.8;
-      for (const x of (annee ? plantsAn : plants)(e.o).filter((x) => la(e.o, x.id))) { const d = Math.hypot(Math.max(x.c - cx, 0, cx - x.c - x.w), Math.max(x.r - cy, 0, cy - x.r - x.h)); if (d < mieux) { mieux = d; t = x; } }
+      for (const x of (quand !== null ? plantsAn : plants)(e.o).filter((x) => la(e.o, x.id))) { const d = Math.hypot(Math.max(x.c - cx, 0, cx - x.c - x.w), Math.max(x.r - cy, 0, cy - x.r - x.h)); if (d < mieux) { mieux = d; t = x; } }
       if (t && Math.max(t.w, t.h) * CASE * touche.px < 26) t = null; // de trop loin, le doigt couvre plusieurs légumes : on donne toute la planche
       if (t) { const lx = (t.c + t.w / 2) * CASE - e.L / 2, lz = (t.r + t.h / 2) * CASE - e.W / 2, c = Math.cos(e.r), s = Math.sin(e.r); cadre = { x: e.x + lx * c - lz * s, z: e.z + lx * s + lz * c, L: t.w * CASE, W: t.h * CASE, r: e.r }; }
     }
-    const html = e ? fiche(e.o, t, annee ? (id) => la(e.o, id) : null) : ""; $("#v3FicheTexte").innerHTML = html; $("#v3Fiche").hidden = !html;
+    const html = e ? fiche(e.o, t, quand !== null ? (id) => la(e.o, id) : null) : ""; $("#v3FicheTexte").innerHTML = html; $("#v3Fiche").hidden = !html;
     if (html) { // un cadre clair au sol, le temps de lire
       const p = e.o, bac = !!(p.bac || p.rond), y = p.cols ? (bac ? Math.max(0.15, Math.min(0.8, (p.prof || 35) / 100)) + (p.pieds ? 0.6 : 0) : 0.14) + 0.02 : 0.05, b = 0.03, m = new T.MeshBasicMaterial({ color: "#ffe27a" }); jeter.push(m);
       repere = new T.Group(); repere.position.set(cadre.x, y, cadre.z); repere.rotation.y = -cadre.r;
@@ -1114,7 +1125,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
   // Fabrique le jardin.
   const hauteurs = () => { if (scene && racine) R3.carteHauteurs(scene, P3.boite, { uniforms: { uPl: U.uPl }, tete: PIEDS, corps: POUSSER }); };
   function batir() {
-    const S = etat();
+    const S = etat(); jour = window.DEMO3D && !DEMO3D.jour ? null : aujourdhui(); // la démo du site reste en pleine saison
     racine = new T.Group(); scene.add(racine);
     const P = (S.planches || []).filter((p) => p && p.cols);
     const places = P.map((p) => (S.terrain && Number.isFinite(p.x) && Number.isFinite(p.y) ? [p.x / 100, p.y / 100, -((p.rot || 0) * Math.PI) / 180] : P3.rangees.get(p)));
@@ -1125,7 +1136,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
     const ordre = (o) => ({ revetement: 0, terrasse: 1, allee: 2 }[o.type] ?? 9);
     objets.sort((a, b) => ordre(a) - ordre(b)).forEach(element); courant = null;
     herbes(S); const pl = R3.plaine(P3.boite[0] / 2 + P3.boite[2] / 2, P3.boite[1] / 2 + P3.boite[3] / 2); if (pl) { racine.add(pl); herbeM.push(pl.material); }
-    fusionner(); ecrire(); racine.traverse((x) => { for (const m of [].concat(x.material || [])) R3.brancher(m); }); hauteurs();
+    fusionner(); ecrire(); racine.traverse((x) => { for (const m of [].concat(x.material || [])) R3.brancher(m); }); hauteurs(); direJour();
   }
 
   // Le gazon : des milliers de touffes, un seul objet pour la carte graphique.
@@ -1190,15 +1201,26 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
     vue = controles({ cx, cz, lx: x2 - x1, lz: z2 - z1, taille });
     const taillage = () => { const w = toile.clientWidth, h = toile.clientHeight; if (!w || !h) return; rendu.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < h ? 50 : 40; cam.updateProjectionMatrix(); vue.cadrer(); vue.sale(); };
     // Deux nettetés : la courante, qui s'adapte à l'appareil, et la pleine, pour une image arrêtée ou une photo (au moins deux points par pixel d'écran, 12 millions au plus).
-    let courante = rendu.getPixelRatio(), pleine = false;
-    net = (max) => { const w = toile.clientWidth, h = toile.clientHeight; pleine = max; const fin = affine && affine.possible, v = max ? Math.max(courante, Math.min(fin ? 2.5 : 3, Math.max(fin ? 1.5 : 2, devicePixelRatio || 1), Math.sqrt((fin ? 6e6 : 12e6) / Math.max(1, w * h)))) : courante; if (Math.abs(rendu.getPixelRatio() - v) > 0.01) rendu.setPixelRatio(v); eauT.value = (h * v) / Math.tan((cam.fov * Math.PI) / 360); };
+    let courante = rendu.getPixelRatio(), pleine = false, geste3 = false, vive = courante; // vive : la netteté tant que les doigts bougent, baissée seulement si l'appareil ne suit pas
+    net = (max) => { const w = toile.clientWidth, h = toile.clientHeight; pleine = max; const fin = affine && affine.possible, v = max ? Math.max(courante, Math.min(fin ? 2.5 : 3, Math.max(fin ? 1.5 : 2, devicePixelRatio || 1), Math.sqrt((fin ? 6e6 : 12e6) / Math.max(1, w * h)))) : geste3 ? Math.min(vive, courante) : courante; if (Math.abs(rendu.getPixelRatio() - v) > 0.01) rendu.setPixelRatio(v); eauT.value = (h * v) / Math.tan((cam.fov * Math.PI) / 360); };
     taillage(); net(false); if (window.DEMO3D) { DEMO3D.viser = vue.viser; if (DEMO3D.depart) vue.viser(DEMO3D.depart); } const ro = new ResizeObserver(taillage); ro.observe(toile); jeter.push({ dispose: () => ro.disconnect() });
     rendu.shadowMap.autoUpdate = false; rendu.shadowMap.needsUpdate = true; // les ombres se calculent une seule fois (celles des poules les suivent à part)
     /* Le jardin bouge tout seul, 30 images par seconde au plus ; sous le doigt, autant d'images que l'appareil sait en faire.
        S'il peine, on baisse un peu la netteté, puis la cadence du vent : le toucher passe toujours en premier. */
     let avant = 0, dernier = 0, cadence = 31, lentes = 0, suivies = 0, bouge = 0;
+    /* Tant que les doigts bougent, on vise 45 images par seconde au moins : si l'appareil n'y arrive pas, l'image est dessinée moins fine le temps du geste, puis nette aussitôt après.
+       Si baisser n'arrange rien (écran limité à 30 images par seconde), on n'y touche plus. */
+    let der = 0, durees = [], essai = null, inutile = false, repos = 0;
+    const fluide = (t, geste) => {
+      if (geste) repos = t; const actif = geste || (geste3 && t - repos < 180);
+      if (actif !== geste3) { geste3 = actif; der = 0; durees = []; if (!pleine && vive < courante) { net(false); if (!actif) { der = 0; return true; } } }
+      if (!geste) { der = 0; return false; } if (der) durees.push(t - der); der = t; if (durees.length < 10 || inutile) return;
+      const m = durees.sort((a, b) => a - b)[5]; durees = []; if (m < 23) { essai = null; return; }
+      if (essai && m > essai.m * 0.9) { if (essai.n > 1) { inutile = true; vive = essai.de; net(false); return; } essai.n++; } else essai = { m, n: 1, de: essai ? essai.de : Math.min(vive, courante) };
+      if (vive > 0.8) { vive = Math.max(0.8, Math.min(vive, courante) * 0.78); if (!pleine) net(false); }
+    };
     const tour = (t) => {
-      boucle = requestAnimationFrame(tour); const main = vue.maj(), film = annee && annee.joue, vit = (!fige || film) && t - dernier >= cadence; if (main) bouge = t;
+      boucle = requestAnimationFrame(tour); const suivi = vue.maj(), main = fluide(t, vue.bouge()) || suivi, film = annee && annee.joue, vit = (!fige || film) && t - dernier >= cadence; if (main) bouge = t;
       if (!main && !vit) { avant = t; if (fige && !film && !vue.tenu() && t - bouge > 120) { if (!pleine) { net(true); rendu.render(scene, cam); if (affine.possible) affine.recommencer(scene, cam); } else if (affine.possible && !affine.fini()) { for (let k = 0; k < 3; k++) affine.pas(scene, cam, lumieres, vue.foyer()); affine.montrer(); } } return; } // figé et immobile : une image en pleine netteté
       if (pleine) { net(false); avant = 0; rendu.shadowMap.needsUpdate = true; }
       if (vit) { const dt = Math.min(0.1, (t - dernier) / 1000); dernier = t; if (!fige) { const c = lire(annee ? null : temps), a = abriter(c); U.uT.value = (U.uT.value + dt) % 3600; for (const b of bandes) b.avancer(dt, a, c.t >= 30); } if (film) defiler(dt); }
@@ -1251,11 +1273,16 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
       if (geste) { geste.lx = px; geste.ly = py; }
       borneC(); placer();
     };
+    let avantMaj = 0;
     const maj = () => {
-      const t = performance.now();
+      const t = performance.now(), ecoule = Math.min(100, t - avantMaj); avantMaj = t; suivre();
       if (balade) { but.az += Math.min(60, t - balade) * 0.00009; balade = t; }
-      if (elan) { const dt = Math.min(40, t - elan.t); elan.t = t; cible.x += elan.vx * dt; cible.z += elan.vz * dt; borneC(); but.x = cible.x; but.z = cible.z; elan.vx *= Math.pow(0.992, dt); elan.vz *= Math.pow(0.992, dt); if (Math.hypot(elan.vx, elan.vz) < 0.00005) elan = null; sale = true; }
-      const lisse = 0.2, avant = az + el + dist + cible.x + cible.z;
+      if (elan) { // le doigt levé, le jardin finit sa course : il glisse, tourne ou zoome encore un peu
+        const dt = Math.min(40, t - elan.t), f = Math.pow(0.9945, dt); elan.t = t; cible.x += elan.vx * dt; cible.z += elan.vz * dt; az += elan.va * dt; dist = borneD(dist * Math.exp(elan.vd * dt));
+        if (elan.A) tenir(elan.A, elan.px, elan.py); else borneC(); for (const k of ["vx", "vz", "va", "vd"]) elan[k] *= f;
+        if (Math.hypot(elan.vx, elan.vz) < 0.00005 * dist / 10 && Math.abs(elan.va) < 0.00004 && Math.abs(elan.vd) < 0.00004) elan = null; fixe();
+      }
+      const lisse = 1 - Math.exp(-ecoule / 75), avant = az + el + dist + cible.x + cible.z; // même vitesse quel que soit le nombre d'images par seconde
       az += (but.az - az) * lisse; el += (but.el - el) * lisse; dist += (but.dist - dist) * lisse; cible.x += (but.x - cible.x) * lisse; cible.z += (but.z - cible.z) * lisse;
       if (Math.abs(az + el + dist + cible.x + cible.z - avant) < 1e-5 && !sale) return false;
       placer(); sale = false; return true;
@@ -1265,43 +1292,48 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
       const c = centre(), n = doigts.size, souris = e && e.pointerType === "mouse";
       if (n === 1 && cadre) return (geste = { mode: "tourner", px: c.x, py: c.y, x0: c.x, y0: c.y });
       if (n === 1 && souris && (e.button === 2 || e.shiftKey)) return (geste = { mode: "tourner", px: c.x, py: c.y });
-      const fs = [...doigts.values()];
-      geste = { mode: n === 2 ? "pince" : "carte", A: prise(c.x, c.y), lx: c.x, ly: c.y, A1: n === 2 && sol(fs[0].x, fs[0].y), A2: n === 2 && sol(fs[1].x, fs[1].y), tourne: false, ang0: n === 2 ? Math.atan2(fs[1].y - fs[0].y, fs[1].x - fs[0].x) : 0, d0: c.d, dist0: dist, x0: c.x, y0: c.y, t0: performance.now(), deja: !!suite, traces: [] };
+      geste = { mode: n === 2 ? "pince" : "carte", A: prise(c.x, c.y), lx: c.x, ly: c.y, tourne: false, ang0: angle(), az0: az, d0: c.d, dist0: dist, x0: c.x, y0: c.y, reste: !!suite && n === 1, traces: [] };
     };
-    const JEU = 14; // un doigt qui se pose tremble de quelques pixels : en deçà, c'est un toucher et rien ne glisse
-    const bas = (e) => { e.preventDefault(); if (e.isPrimary) doigts.clear(); /* un doigt dont on aurait raté la levée */ dlg.classList.add("v3-vu"); touche = true; balade = 0; elan = null; toile.setPointerCapture(e.pointerId); toile.style.cursor = "grabbing"; doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (doigts.size > 2) return; commencer(e, doigts.size === 2); };
-    const bouge = (e) => {
-      if (!doigts.has(e.pointerId) || !geste) return; doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const c = centre();
-      if (!geste.bouge && Math.hypot(c.x - geste.x0, c.y - geste.y0) > (e.pointerType === "mouse" ? 5 : JEU)) { geste.bouge = true; dernierTap = null; if (geste.mode === "carte" && !geste.deja) Object.assign(geste, { A: prise(c.x, c.y), lx: c.x, ly: c.y }); } // le glissement part d'ici, sans à-coup
-      if (geste.mode === "carte" && !geste.bouge && !geste.deja) return;
-      if (geste.mode === "tourner" && cadre && !geste.bouge) { geste.px = c.x; geste.py = c.y; return; }
-      if (geste.mode === "tourner") { az -= (c.x - geste.px) * 0.006; el = Math.max(EL[0], Math.min(EL[1], el + (c.y - geste.py) * 0.004)); geste.px = c.x; geste.py = c.y; fixe(); return; }
-      if (geste.mode === "pince" && !geste.penche && !geste.tourne && Math.abs(c.y - geste.y0) > 18 && Math.abs(c.d - geste.d0) < Math.abs(c.y - geste.y0) * 0.4 && Math.abs(c.x - geste.x0) < Math.abs(c.y - geste.y0) * 0.6) { geste.penche = true; geste.el0 = el; geste.y0 = c.y; }
-      if (geste.penche) { el = Math.max(EL[0], Math.min(EL[1], geste.el0 + (c.y - geste.y0) * 0.0045)); fixe(); return; } // deux doigts vers le haut : on descend vers le sol
-      if (geste.mode === "pince" && geste.d0 && c.d) { dist = borneD(geste.dist0 * (geste.d0 / c.d)); tordre(); }
-      tenir(geste.A, c.x, c.y);
-      geste.traces.push([performance.now(), cible.x, cible.z]); if (geste.traces.length > 6) geste.traces.shift();
-      fixe();
+    const angle = () => { const [a, b] = doigts.values(); return b ? Math.atan2(b.y - a.y, b.x - a.x) : 0; };
+    const JEU = 9; // un doigt qui se pose tremble de quelques pixels : en deçà, c'est un toucher et rien ne glisse
+    const bas = (e) => { e.preventDefault(); if (e.isPrimary) doigts.clear(); /* un doigt dont on aurait raté la levée */ dlg.classList.add("v3-vu"); touche = true; balade = 0; elan = null; toile.setPointerCapture(e.pointerId); toile.style.cursor = "grabbing"; doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (doigts.size > 2) return; aSuivre = null; commencer(e, doigts.size === 2); };
+    // Les doigts ne font que noter où ils sont : la vue les suit une fois par image, au moment de la dessiner. Un téléphone chargé ne prend donc jamais de retard sur eux.
+    let aSuivre = null;
+    const bouge = (e) => { if (!doigts.has(e.pointerId) || !geste) return; doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); aSuivre = e.pointerType; };
+    const suivre = () => {
+      const genre = aSuivre, g = geste; aSuivre = null; if (!genre || !g) return; const c = centre();
+      if (!g.bouge && Math.hypot(c.x - g.x0, c.y - g.y0) > (genre === "mouse" ? 5 : JEU)) { g.bouge = true; dernierTap = null; if (g.mode === "carte") { elan = null; Object.assign(g, { A: prise(c.x, c.y), lx: c.x, ly: c.y }); } } // le glissement part d'ici, sans à-coup
+      if (g.mode === "carte" && !g.bouge) return;
+      if (g.mode === "tourner" && cadre && !g.bouge) { g.px = c.x; g.py = c.y; return; }
+      if (g.mode === "tourner") { az -= (c.x - g.px) * 0.006; el = Math.max(EL[0], Math.min(EL[1], el + (c.y - g.py) * 0.004)); g.px = c.x; g.py = c.y; fixe(); return; }
+      if (g.mode === "pince") {
+        const a = rond(angle() - g.ang0);
+        if (!g.penche && !g.tourne && Math.abs(c.y - g.y0) > 16 && Math.abs(c.d - g.d0) < Math.abs(c.y - g.y0) * 0.4 && Math.abs(c.x - g.x0) < Math.abs(c.y - g.y0) * 0.6) { g.penche = true; g.el0 = el; g.y0 = c.y; }
+        if (g.penche) { el = Math.max(EL[0], Math.min(EL[1], g.el0 + (c.y - g.y0) * 0.0045)); fixe(); return; } // deux doigts vers le haut : on descend vers le sol
+        // Les doigts pivotent : le jardin pivote avec eux, à partir d'une dizaine de degrés (davantage si on zoome), et part de là : jamais de saut.
+        if (!g.tourne && Math.abs(a) > 0.14 && Math.abs(a) * c.d > Math.abs(c.d - g.d0) * 0.6) { g.tourne = true; g.ang0 = angle(); g.az0 = az; }
+        else if (g.tourne) az = g.az0 + a;
+        if (g.d0 && c.d) dist = borneD((g.dist0 * g.d0) / c.d);
+      }
+      tenir(g.A, c.x, c.y); fixe();
+      g.traces.push([performance.now(), cible.x, cible.z, az, Math.log(dist)]); if (g.traces.length > 6) g.traces.shift();
+    };
+    const rond = (a) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
+    const lancer = (g) => { // la vitesse des derniers instants
+      if (g.traces.length < 3) return; const A = g.traces[0], B = g.traces[g.traces.length - 1], dt = B[0] - A[0]; if (dt <= 0 || performance.now() - B[0] > 110) return; const v = (i, m) => Math.max(-m, Math.min(m, (B[i] - A[i]) / dt));
+      elan = g.mode === "pince" ? { vx: 0, vz: 0, va: g.tourne ? v(3, 0.004) : 0, vd: v(4, 0.004), A: g.A, px: g.lx, py: g.ly, t: performance.now() } : { vx: v(1, 1), vz: v(2, 1), va: 0, vd: 0, t: performance.now() };
     };
     const haut = (e) => {
-      if (!doigts.has(e.pointerId)) return; doigts.delete(e.pointerId); const g = geste; toile.style.cursor = "";
-      if (doigts.size) { commencer(null, true); return; } // il reste un doigt : on continue à glisser, sans à-coup
+      if (!doigts.has(e.pointerId)) return; suivre(); doigts.delete(e.pointerId); const g = geste; toile.style.cursor = "";
+      if (doigts.size) { if (g && g.mode === "pince" && !g.penche) lancer(g); if (doigts.size < 3) commencer(null, true); return; } // il reste un doigt : il reprend le jardin dès qu'il glisse vraiment
       geste = null; if (!g) return;
-      if (g.mode === "carte" && g.bouge && g.traces.length > 2) { const [t0, x0, z0] = g.traces[0], [t1, x1, z1] = g.traces[g.traces.length - 1], dt = t1 - t0; if (dt > 0 && performance.now() - t1 < 80) elan = { vx: (x1 - x0) / dt, vz: (z1 - z0) / dt, t: performance.now() }; }
-      if (e.type !== "pointercancel" && !g.bouge && !g.deja && (g.mode === "carte" || (cadre && g.mode === "tourner"))) { // un toucher
+      if (g.mode === "carte" && g.bouge && e.type !== "pointercancel") lancer(g);
+      if (e.type !== "pointercancel" && !g.bouge && !g.reste && (g.mode === "carte" || (cadre && g.mode === "tourner"))) { // un toucher
         const t = e.timeStamp; // l'heure du doigt, pas celle où l'appareil a fini de dessiner : le double toucher marche même s'il est chargé
         if (dernierTap && t - dernierTap.t < 320 && Math.hypot(g.x0 - dernierTap.x, g.y0 - dernierTap.y) < 24) { dernierTap = null; zoomVers(0.55, g.x0, g.y0); return; }
         dernierTap = { t, x: g.x0, y: g.y0 }; rayon.setFromCamera(ndc(g.x0, g.y0), cam); const h = rayon.intersectObject(racine, true)[0]; montrer(h ? { point: h.point, o: h.object.userData.o, px: toile.clientHeight / (2 * Math.tan((cam.fov * Math.PI) / 360) * h.distance) } : null);
       }
     };
-    // Deux doigts qui pivotent : le jardin pivote avec eux (au-delà de 15° à l'écran, pour ne pas tourner en zoomant ou en penchant).
-    function tordre() {
-      const g = geste; if (!g.A1 || !g.A2) return;
-      const fs = [...doigts.values()], ecart = () => { placer(); const P1 = sol(fs[0].x, fs[0].y), P2 = sol(fs[1].x, fs[1].y); if (!P1 || !P2) return null; let d = Math.atan2(g.A2.z - g.A1.z, g.A2.x - g.A1.x) - Math.atan2(P2.z - P1.z, P2.x - P1.x); while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
-      const d = ecart(); if (d == null) return;
-      if (!g.tourne) { let a = Math.atan2(fs[1].y - fs[0].y, fs[1].x - fs[0].x) - g.ang0; while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; if (Math.abs(a) < 0.26 || g.penche) return; g.tourne = true; } // un vrai pivot des doigts à l'écran (15°)
-      const az0 = az; az = az0 + d; const d2 = ecart(); if (d2 == null || Math.abs(d2) > Math.abs(d)) { az = az0 - d; const d3 = ecart(); if (d3 == null || Math.abs(d3) > Math.abs(d)) az = az0; }
-    }
     function zoomVers(f, px, py) { const A = px == null ? null : prise(px, py); touche = true; dist = borneD(dist * f); if (A) tenir(A, px, py); fixe(); }
     const molette = (e) => { if (cadre && !e.ctrlKey) return; e.preventDefault(); elan = null; zoomVers(Math.exp(e.deltaY * 0.0015), e.clientX, e.clientY); };
     const rien = (e) => e.preventDefault();
@@ -1328,6 +1360,6 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
     dlg.addEventListener("keydown", touches);
     const pasZoom = (e) => e.preventDefault(); dlg.addEventListener("gesturestart", pasZoom); // Safari : pas de zoom de la page
     const clics = Object.entries(boutons).map(([id, f]) => { const b = $("#" + id), g = () => { touche = true; balade = 0; elan = null; f(); sale = true; }; b.addEventListener("click", g); return [b, g]; });
-    return { foyer: () => dist, viser: (o) => { touche = true; elan = null; az = o.az; el = o.el; dist = o.dist; cible.x = o.x; cible.z = o.z; fixe(); placer(); }, decaler: () => { decaler(); cadrer(); }, maj: () => { const r = maj(); if (r) versCurseur(); return r; }, cadrer, tenu: () => doigts.size > 0, sale: () => { sale = true; }, fin: () => { dlg.removeEventListener("keydown", touches); curseur.removeEventListener("input", surCurseur); ecoute.forEach(([t, f]) => toile.removeEventListener(t, f)); dlg.removeEventListener("gesturestart", pasZoom); clics.forEach(([b, g]) => b.removeEventListener("click", g)); } };
+    return { foyer: () => dist, viser: (o) => { touche = true; elan = null; az = o.az; el = o.el; dist = o.dist; cible.x = o.x; cible.z = o.z; fixe(); placer(); }, decaler: () => { decaler(); cadrer(); }, maj: () => { const r = maj(); if (r) versCurseur(); return r; }, cadrer, tenu: () => doigts.size > 0, bouge: () => !!elan || (doigts.size > 0 && !!geste && (geste.bouge || geste.mode === "pince")), sale: () => { sale = true; }, fin: () => { dlg.removeEventListener("keydown", touches); curseur.removeEventListener("input", surCurseur); ecoute.forEach(([t, f]) => toile.removeEventListener(t, f)); dlg.removeEventListener("gesturestart", pasZoom); clics.forEach(([b, g]) => b.removeEventListener("click", g)); } };
   }
 }
