@@ -9,7 +9,7 @@
                { quoi: "nouvelles", email, choix, niveau, accord } garde l'adresse, les réponses, la date et le texte de l'accord
                { quoi: "effacer", cle, email, compte } depuis le tableau de bord : retire l'adresse des listes ; compte: true supprime aussi le compte et ses potagers en ligne
                { quoi: "la", id, ou }                 une page ouverte en ce moment et son écran (presence.js) ; id : tiré au hasard à chaque ouverture
-               { quoi: "parti", id }                  la page se ferme
+               { quoi: "parti", id }                  la page se ferme ; le temps passé sur l'appli s'ajoute au total du jour, sans rien sur la personne
                { quoi: "direct", cle }                pour le tableau de bord : combien de personnes en ce moment, et où
                { quoi: "essai" }                      dit si le serveur peut enregistrer
    GET ?utilisateurs                                  combien de personnes ont utilisé l'appli depuis le début (public : juste ce nombre, et 0 tant qu'il est sous MONTRER_DES)
@@ -50,6 +50,7 @@ header { display: flex; align-items: center; gap: 12px; padding: 16px 0 14px; } 
 .direct { gap: 12px !important; } .direct h2 { display: flex; align-items: center; gap: 9px; } .direct h2 i { width: 11px; height: 11px; border-radius: 50%; background: #35a853; animation: bat 2s infinite; } .direct.coupe h2 i { background: #b9c0b4; animation: none; }
 @keyframes bat { 0% { box-shadow: 0 0 0 0 rgba(53,168,83,.55); } 70%, 100% { box-shadow: 0 0 0 10px rgba(53,168,83,0); } } @media (prefers-reduced-motion: reduce) { .direct h2 i { animation: none; } }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .duo b { display: block; font-size: 40px; line-height: 1; font-weight: 700; color: var(--vert); margin-bottom: 4px; }
+#tpsD b { font-size: 32px; white-space: nowrap; margin-bottom: 6px; }
 #dOu li { position: relative; display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; margin-top: 6px; background: linear-gradient(90deg, #dcebd3 var(--l), #f3f6ee var(--l)); } #dOu b { font-weight: 650; }
 .carte { background: #fff; border-radius: 20px; padding: 18px; display: grid; gap: 14px; }
 ul { list-style: none; margin: 0; padding: 0; }
@@ -65,7 +66,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; } summary::-webkit-details-marker { display: none; } summary::after { content: "▾"; color: var(--gris); } details[open] > summary::after { transform: rotate(180deg); }
 .reg { padding: 7px 18px; display: block; } .reg section { display: grid; gap: 10px; border-top: 1px solid var(--ligne); padding: 16px 0; } .etat { margin-left: auto; font-size: 14px; color: #8a4b00; }
 form { display: grid; gap: 10px; } label { display: grid; gap: 4px; font-size: 15px; } input { font: inherit; min-height: 46px; border: 1.5px solid #8a9489; border-radius: 10px; padding: 0 12px; }
-@media (max-width: 340px) { .trois ul { gap: 8px; } .trois b { font-size: 32px; } .trois li { font-size: 14px; } .per button { font-size: 15px; } .carte, .trois { padding: 14px; } .reg { padding: 4px 14px; } }
+@media (max-width: 340px) { #tpsD b { font-size: 25px; } summary h2 { flex: none; } .trois ul { gap: 8px; } .trois b { font-size: 32px; } .trois li { font-size: 14px; } .per button { font-size: 15px; } .carte, .trois { padding: 14px; } .reg { padding: 4px 14px; } }
 </style>
 </head>
 <body>
@@ -73,8 +74,10 @@ form { display: grid; gap: 10px; } label { display: grid; gap: 4px; font-size: 1
 <main>
   <section class="carte direct" id="direct"><h2><i></i>En ce moment</h2><div class="duo"><p><b id="dS">–</b><span id="dST">sur le site</span></p><p><b id="dA">–</b><span id="dAT">sur l'appli</span></p></div><ul id="dOu"></ul><small id="dM">Un instant…</small></section>
   <section class="carte total"><p><b id="nT"></b> <span id="tT"></span></p><small>Un appareil compte une seule fois, à sa première connexion.</small></section>
+  <section class="carte total"><p><b id="nC"></b> <span id="tC"></span></p><small id="cD"></small></section>
   <div class="per" role="group" aria-label="Période"><button type="button" data-p="7">7 jours</button><button type="button" data-p="30">30 jours</button><button type="button" data-p="0">Tout</button></div>
   <section class="trois" aria-label="Les chiffres"><ul><li><b id="nS"></b><span id="tS"></span></li><li><b id="nA"></b><span id="tA"></span></li><li><b id="nR"></b><span id="tR"></span></li></ul><p id="avis"></p></section>
+  <section class="carte"><h2>Temps passé sur l'appli</h2><div class="duo" id="tpsD"><p><b id="tpsM"></b>par personne et par jour, en moyenne</p><p><b id="tpsT"></b>en tout, sur la période</p></div><p class="doux" id="tpsV"></p></section>
   <section class="carte" id="jours"><h2>L'appli, jour par jour</h2><div class="graph" id="graph" tabindex="0" role="group" aria-label="Ouvertures de l'appli par jour. Flèches gauche et droite pour changer de jour."></div><p class="doux" id="lire" role="status"></p></section>
   <section class="carte" id="inscrits"><h2 id="insT"></h2><p class="doux" id="insD" role="status"></p>
     <ul id="ins"></ul><button type="button" class="btn" id="insPlus"></button>
@@ -86,28 +89,30 @@ form { display: grid; gap: 10px; } label { display: grid; gap: 4px; font-size: 1
     <section><h3>Boîte e-mail de l'appli</h3><p class="doux" id="mailE" role="status">…</p>
       <form id="mailF"><label>Adresse<input type="email" id="mailA" autocomplete="username" value="contact@misterpotager.com" required></label><label>Mot de passe de cette boîte<input type="password" id="mailM" autocomplete="current-password" required></label><button class="btn" id="mailB">Brancher et envoyer un essai</button><small>Le mot de passe reste sur votre serveur. Il ne sert qu'à envoyer les codes de connexion.</small></form></section>
     <section><h3>Vos visites</h3><p class="doux" id="moiE" role="status"></p><button type="button" class="btn" id="moiB"></button></section>
-    <section><h3>Comment c'est compté</h3><p class="doux">Un appareil compte une seule fois comme nouvelle personne ; s'il revient un autre jour, c'est un retour. Les visites du site sont comptées depuis son arrivée sur misterpotager.com. « En ce moment » compte les pages ouvertes et regardées ; quelqu'un qui ferme disparaît aussitôt, ou en une minute si son réseau coupe. Gardez l'adresse de cette page pour vous.</p></section>
+    <section><h3>Comment c'est compté</h3><p class="doux">Un appareil compte une seule fois comme nouvelle personne ; s'il revient un autre jour, c'est un retour. Le temps passé est celui où l'appli est ouverte sous les yeux : il s'arrête quand on la quitte, ou après 5 minutes sans toucher l'écran. Il s'ajoute quand la personne part. Les visites du site sont comptées depuis son arrivée sur misterpotager.com. « En ce moment » compte les pages ouvertes et regardées ; quelqu'un qui ferme disparaît aussitôt, ou en une minute si son réseau coupe. Gardez l'adresse de cette page pour vous.</p></section>
   </details>
 </main>
 <script>
 "use strict";
 const DON = "%DON%", $ = (s) => document.querySelector(s), f = (n) => n.toLocaleString("fr-FR"), s = (n) => (n > 1 ? "s" : "");
 const jour = (k) => { const [a, m, j] = k.split("-").map(Number); return new Date(a, m - 1, j); }, cle = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, court = (k) => jour(k).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
-let per = 30, L = [], ici = -1; // un jour : [nouveaux sur l'appli, retours sur l'appli, nouveaux sur le site]
+let per = 30, L = [], ici = -1; // un jour : [nouveaux sur l'appli, retours sur l'appli, nouveaux sur le site, secondes passées sur l'appli, personnes dont le temps est compté]
 function periode() {
   const auj = jour(DON.auj), prem = Object.keys(DON.jours).sort()[0] || DON.auj, il = (n) => new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() - n), out = [];
   let d = per ? il(per - 1) : jour(prem); if (d > il(6)) d = il(6);
-  for (; d <= auj; d.setDate(d.getDate() + 1)) { const k = cle(d); out.push({ k, v: DON.jours[k] || [0, 0, 0] }); }
+  for (; d <= auj; d.setDate(d.getDate() + 1)) { const k = cle(d); out.push({ k, v: DON.jours[k] || [0, 0, 0, 0, 0] }); }
   return out;
 }
-const somme = (l) => [0, 1, 2].map((q) => l.reduce((a, x) => a + x.v[q], 0));
+const somme = (l) => [0, 1, 2, 3, 4].map((q) => l.reduce((a, x) => a + x.v[q], 0));
+const duree = (x) => { const m = Math.round(x / 60); return m < 1 ? "< 1 min" : m < 60 ? `${m} min` : `${f(Math.floor(m / 60))} h${m % 60 && m < 6000 ? " " + String(m % 60).padStart(2, "0") : ""}`; };
 // Longue période : une barre par semaine, sinon elles deviennent illisibles.
 function grouper(l) { if (l.length <= 62) return l.map((x) => ({ ...x, n: court(x.k) })); const g = []; for (let i = l.length; i > 0; i -= 7) { const t = l.slice(Math.max(0, i - 7), i); g.unshift({ n: `Du ${court(t[0].k)} au ${court(t.at(-1).k)}`, v: somme(t) }); } return g; }
 function dessiner() {
-  const T = periode(), [v, r, w] = somme(T); L = grouper(T); ici = -1;
+  const T = periode(), [v, r, w, tps, qui] = somme(T); L = grouper(T); ici = -1;
   document.querySelectorAll("[data-p]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.p === per));
   $("#maj").textContent = `Mis à jour à ${DON.heure}`;
   $("#nS").textContent = f(w); $("#tS").textContent = `personne${s(w)} sur le site`; $("#nA").textContent = f(v); $("#tA").textContent = `nouveau${v > 1 ? "x" : ""} sur l'appli`; $("#nR").textContent = f(r); $("#tR").textContent = `retour${s(r)} sur l'appli`;
+  $("#tpsD").hidden = !tps || !qui; $("#tpsV").hidden = !!tps && !!qui; $("#tpsV").textContent = "Pas encore de temps mesuré sur cette période."; if (tps && qui) { $("#tpsM").textContent = duree(tps / qui); $("#tpsT").textContent = duree(tps); }
   const part = Math.round((100 * r) / (v + r));
   $("#avis").textContent = !v && !r && !w ? "Personne sur cette période. Les chiffres viendront avec vos premières vidéos." : v < 100 ? "Trop tôt pour conclure : attendez 100 personnes sur l'appli." : part >= 20 ? `Bon signe : ${part} % des ouvertures viennent de gens déjà venus.` : r ? `On vient, mais on revient peu : ${part} % des ouvertures sont des retours.` : "On vient, mais personne n'est encore revenu.";
   const m = Math.max(...L.map((x) => x.v[0] + x.v[1])); $("#jours").hidden = !m;
@@ -154,7 +159,7 @@ function demander(li, k, m, q, tout) {
     const L = d.querySelectorAll("button"); L.forEach((b) => (b.disabled = true)); p.textContent = "Suppression…";
     const r = await fetch("attente.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ quoi: "effacer", cle: CLE, email: m, compte: avecCompte }) }).then((r) => r.json()).catch(() => ({}));
     if (!r.ok) { L.forEach((b) => (b.disabled = false)); p.textContent = "Cela n'a pas marché. Actualisez la page, puis réessayez."; return; }
-    const reste = (l) => (l || []).filter((x) => x[0] !== m); DON.nouvelles = reste(DON.nouvelles); DON.liste = reste(DON.liste); if (avecCompte) DON.comptes = reste(DON.comptes);
+    const reste = (l) => (l || []).filter((x) => x[0] !== m); DON.nouvelles = reste(DON.nouvelles); DON.liste = reste(DON.liste); if (avecCompte) { DON.comptes = reste(DON.comptes); comptes(); }
     inscrits(tout); $("#insD").textContent = avecCompte || !compte ? `${m} est supprimé.` : `${m} est retiré de vos listes. Son compte reste.`;
   };
   if (listes && compte) bouton("Retirer des listes seulement", "", () => partir(false));
@@ -163,6 +168,13 @@ function demander(li, k, m, q, tout) {
 }
 inscrits(false);
 $("#nT").textContent = f(DON.total); $("#tT").textContent = `personne${s(DON.total)} ${DON.total > 1 ? "ont" : "a"} utilisé l'appli depuis le début`;
+// Un compte n'existe qu'une fois le code reçu par e-mail tapé dans l'appli : ceux-là sont allés au bout.
+function comptes() {
+  const n = (DON.comptes || []).length, a = DON.abandons || 0;
+  $("#nC").textContent = f(n); $("#tC").textContent = n > 1 ? "personnes ont créé leur compte jusqu'au bout" : "personne a créé son compte jusqu'au bout";
+  $("#cD").textContent = "Compte terminé : le code reçu par e-mail a été tapé dans l'appli." + (a ? ` ${f(a)} autre${s(a)} ${a > 1 ? "ont" : "a"} demandé un code sans aller au bout.` : "");
+}
+comptes();
 $("#usageT").hidden = parts("#usage", REP.map(([k, t]) => [t, U[k] || 0])) > 0; $("#usageT").textContent = "Personne n'a encore répondu.";
 $("#nivT").hidden = parts("#niv", NIVS.map(([k, t]) => [t, NI[k] || 0])) > 0; $("#nivT").textContent = "Personne n'a encore répondu.";
 // Chaque appareil compte une fois par grade atteint : ceux du grade même sont ceux qui ne sont pas encore au suivant.
@@ -240,6 +252,18 @@ function modifier($d, $faire) {
   return $r;
 }
 
+// Qui est là en ce moment : un fichier à part, { numéro: [expire, écran, dernier signe, secondes sur l'appli] }. Une page qui ne donne plus signe de vie en sort toute seule.
+// Son temps rejoint alors le total du jour (« temps ») et son numéro est oublié.
+function presents($d, $faire) {
+  $f = fopen("$d/presence.json", 'c+');
+  if (!$f || !flock($f, LOCK_EX)) return null;
+  $avant = json_decode(stream_get_contents($f), true) ?: []; $t = time(); $x = array_filter($avant, fn($v) => is_array($v) && ($v[0] ?? 0) > $t);
+  $fini = 0; foreach (array_diff_key($avant, $x) as $v) $fini += is_array($v) ? (int)($v[3] ?? 0) : 0;
+  $r = $faire($x, $t, $fini); rewind($f); ftruncate($f, 0); fwrite($f, json_encode((object)$x)); fflush($f); flock($f, LOCK_UN); fclose($f);
+  if ($fini > 0) modifier($d, function (&$y) use ($fini) { $j = date('Y-m-d'); $y['jours'][$j]['temps'] = ($y['jours'][$j]['temps'] ?? 0) + $fini; return true; });
+  return $r;
+}
+
 // Un appareil compte une seule fois, à sa première connexion : ceux qui reviennent n'ajoutent personne.
 function utilisateurs($jours) { $n = 0; foreach ($jours as $v) $n += max(0, (int)($v['ouverture'] ?? 0) - (int)($v['ouverture_retour'] ?? 0)); return $n; }
 
@@ -253,7 +277,7 @@ if ($methode === 'GET') {
   if (!is_string($_GET['bilan'] ?? null) || !hash_equals(EMPREINTE, hash('sha256', $_GET['bilan']))) repondre(403, ['ok' => false]);
   // Une seule adresse pour ce tableau : c'est là que « mon appareil » est reconnu.
   if (str_ends_with($_SERVER['HTTP_HOST'] ?? '', '.hostingersite.com')) { header('Location: https://misterpotager.com/app/attente.php?bilan=' . rawurlencode($_GET['bilan'])); http_response_code(302); exit; }
-  $d = dossier();
+  $d = dossier(); if ($d) presents($d, fn() => true); // le temps de ceux qui sont partis sans prévenir
   $x = ($d && is_file("$d/attente.json") ? json_decode(file_get_contents("$d/attente.json"), true) : null) ?: [];
   $jours = $x['jours'] ?? []; $liste = $x['liste'] ?? [];
   $don = ['auj' => date('Y-m-d'), 'heure' => date('H:i'), 'jours' => (object)[], 'liste' => array_map(null, array_map('strval', array_keys($liste)), array_values($liste))];
@@ -262,7 +286,9 @@ if ($methode === 'GET') {
   $don['nouvelles'] = array_map(fn($m, $v) => [(string)$m, $v['choix'] ?? '', $v['date'] ?? '', $v['niveau'] ?? ''], array_keys($x['nouvelles'] ?? []), array_values($x['nouvelles'] ?? []));
   // Les comptes (compte.php) : adresse et date de création, lues en tête de fichier, sans ouvrir les potagers.
   $don['comptes'] = []; foreach (($d ? glob("$d/comptes/*.json") : null) ?: [] as $c) if (preg_match('/^\{"email":("(?:[^"\\\\]|\\\\.)*"),"cree":"(\d{4}-\d\d-\d\d)/', (string)file_get_contents($c, false, null, 0, 600), $m)) $don['comptes'][] = [json_decode($m[1]), $m[2]];
-  $t = []; foreach ($jours as $j => $v) { $r = (int)($v['ouverture_retour'] ?? 0); $t[$j] = [max(0, (int)($v['ouverture'] ?? 0) - $r), $r, max(0, (int)($v['site'] ?? 0) - (int)($v['site_retour'] ?? 0))]; } // des personnes : celles qui reviennent sont à part
+  // Code demandé mais jamais tapé : pas de compte à ce nom, et le code (valable 1 h) est dépassé. Juste un nombre.
+  $don['abandons'] = count(array_filter(($d ? glob("$d/codes/*.json") : null) ?: [], fn($c) => !is_file("$d/comptes/" . basename($c)) && filemtime($c) < time() - 3600));
+  $t = []; foreach ($jours as $j => $v) { $r = (int)($v['ouverture_retour'] ?? 0); $t[$j] = [max(0, (int)($v['ouverture'] ?? 0) - $r), $r, max(0, (int)($v['site'] ?? 0) - (int)($v['site_retour'] ?? 0)), (int)($v['temps'] ?? 0), (int)($v['chrono'] ?? 0)]; } // des personnes : celles qui reviennent sont à part
   if ($t) $don['jours'] = $t;
   header('Content-Type: text/html; charset=utf-8');
   echo str_replace('"%DON%"', json_encode($don, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE), PAGE);
@@ -288,21 +314,14 @@ if ($quoi === 'effacer') {
   }
   repondre($ok ? 200 : 503, ['ok' => (bool)$ok]);
 }
-// Qui est là en ce moment : un fichier à part, { numéro: [expire, écran] }. Une page qui ne donne plus signe de vie en sort toute seule.
-function presents($d, $faire) {
-  $f = fopen("$d/presence.json", 'c+');
-  if (!$f || !flock($f, LOCK_EX)) return null;
-  $x = json_decode(stream_get_contents($f), true) ?: []; $t = time(); $x = array_filter($x, fn($v) => is_array($v) && ($v[0] ?? 0) > $t);
-  $r = $faire($x, $t); rewind($f); ftruncate($f, 0); fwrite($f, json_encode((object)$x)); fflush($f); flock($f, LOCK_UN); fclose($f);
-  return $r;
-}
 if ($quoi === 'la' || $quoi === 'parti') {
   $id = $q['id'] ?? ''; $ou = $q['ou'] ?? '';
   if (!is_string($id) || !preg_match('/^[a-f0-9]{16}$/D', $id) || ($quoi === 'la' && !in_array($ou, ECRANS, true))) repondre(422, ['ok' => false]);
-  $dans = presents($d, function (&$x, $t) use ($quoi, $id, $ou) {
-    if ($quoi === 'parti') { unset($x["p$id"]); return 20; }
+  $dans = presents($d, function (&$x, $t, &$fini) use ($quoi, $id, $ou) {
+    $v = $x["p$id"] ?? null; $sec = $v ? (int)($v[3] ?? 0) + ($v[1] !== 'site' ? max(0, $t - (int)($v[2] ?? $t)) : 0) : 0; // le temps écoulé depuis son dernier signe
+    if ($quoi === 'parti') { unset($x["p$id"]); $fini += $sec; return 20; }
     $n = count($x); $dans = $n < 100 ? 20 : ($n < 500 ? 45 : 90); // beaucoup de monde : chacun donne des nouvelles moins souvent, le serveur respire
-    if (isset($x["p$id"]) || $n < MAX_LA) $x["p$id"] = [$t + (int)($dans * 2.5), $ou];
+    if (isset($x["p$id"]) || $n < MAX_LA) $x["p$id"] = [$t + (int)($dans * 2.5), $ou, $t, $sec];
     return $dans;
   });
   repondre($dans ? 200 : 503, ['ok' => (bool)$dans, 'dans' => $dans ?: 60]);
@@ -314,7 +333,9 @@ if ($quoi === 'direct') {
 }
 if ($quoi === 'essai') repondre(200, ['ok' => true]);
 if (in_array($quoi, ['ouverture', 'clic', 'site'], true)) {
-  modifier($d, function (&$x) use ($quoi, $jour, $q) { foreach (($q['retour'] ?? false) === true ? [$quoi, $quoi . '_retour'] : [$quoi] as $k) $x['jours'][$jour][$k] = ($x['jours'][$jour][$k] ?? 0) + 1; return true; });
+  modifier($d, function (&$x) use ($quoi, $jour, $q) { foreach (($q['retour'] ?? false) === true ? [$quoi, $quoi . '_retour'] : [$quoi] as $k) $x['jours'][$jour][$k] = ($x['jours'][$jour][$k] ?? 0) + 1;
+    if ($quoi === 'ouverture') $x['jours'][$jour]['chrono'] = ($x['jours'][$jour]['chrono'] ?? 0) + 1; // les personnes dont on compte le temps : celles venues depuis que cette mesure existe
+    return true; });
   repondre(200, ['ok' => true]);
 }
 if ($quoi === 'usage') {
