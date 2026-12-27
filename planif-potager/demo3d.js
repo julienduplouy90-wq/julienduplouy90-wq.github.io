@@ -31,7 +31,7 @@ if (/[?&]demo3d\b/.test(location.search)) {
 
   // Où regarder en arrivant : lu par vue3d.js.
   window.DEMO3D = { cadre: /[?&]cadre\b/.test(location.search), depart: /demo3d=poules/.test(location.search) ? { az: 0.62, el: 0.27, dist: 4.5, x: 16.7, z: 5.5 } : null };
-  document.head.insertAdjacentHTML("beforeend", "<style>body > :not(dialog) { display: none !important; } html, body { background: #d8ecf3; } #vue3dDlg, #vue3dDlg::backdrop { animation: none; }" + (DEMO3D.cadre ? " html, body { overflow: hidden; } .vue3d .v3-haut, .vue3d .v3-hauteur, .vue3d .v3-aide, .vue3d .v3-meteo, #v3Gauche, #v3Droite { display: none !important; } #vue3dDlg, #vue3dToile { touch-action: pan-y !important; overscroll-behavior: auto; } .vue3d .v3-boutons { bottom: 12px; } .vue3d .v3-boutons .outil { width: 44px; height: 44px; }" : "") + "</style>");
+  document.head.insertAdjacentHTML("beforeend", "<style>body > :not(dialog) { display: none !important; } html, body { background: #d8ecf3; } #vue3dDlg, #vue3dDlg::backdrop { animation: none; }" + (DEMO3D.cadre ? " html, body { overflow: hidden; } .vue3d .v3-haut, .vue3d .v3-hauteur, .vue3d .v3-aide, .vue3d .v3-meteo, #v3Gauche, #v3Droite { display: none !important; } #vue3dDlg, #vue3dToile { touch-action: pan-y !important; overscroll-behavior: auto; } .vue3d .v3-boutons { bottom: 66px; } .vue3d .v3-boutons .outil { width: 44px; height: 44px; }" : "") + "</style>");
   document.addEventListener("DOMContentLoaded", () => {
     const dlg = document.querySelector("#vue3dDlg"), charge = document.querySelector("#v3Charge");
     document.title = "Le potager en 3D";
