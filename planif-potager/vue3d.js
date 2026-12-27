@@ -348,7 +348,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
   /* Le feuillage des arbres, haies et arbustes : des centaines de bouquets de feuilles tournés vers l'extérieur, autour d'un cœur sombre.
      semer(r) donne un point { p, n } du contour, dans le repère de l'élément. */
   function feuillage(M, r, couleur, nb, taille, semer) {
-    const voulu = Math.max(20, Math.round(nb)); nb = Math.min(innerWidth < 820 ? 1400 : 2200, voulu); taille *= Math.min(1.6, Math.sqrt(voulu / nb)); // un grand arbre : moins de feuilles, mais plus larges, pour ne pas laisser de trou
+    const voulu = Math.max(20, Math.round(nb)); nb = Math.round(Math.min((innerWidth < 820 ? 1400 : 2200) * (voulu > 7000 ? 1.4 : 1), voulu)); taille *= Math.min(voulu > 7000 ? 2.3 : 1.6, Math.sqrt(voulu / nb)); // un grand arbre : moins de feuilles, mais plus larges, pour ne pas laisser de trou
     const photo = !!R3.image("feuilles"), pos = [], nor = [], uv = [], col = [], ven = [], X = new T.Vector3(), Y = new T.Vector3(), N = new T.Vector3();
     for (let i = 0; i < nb; i++) {
       const { p, n } = semer(r); N.set(n[0] + (r() - 0.5) * 1.1, n[1] + (r() - 0.5) * 1.1, n[2] + (r() - 0.5) * 1.1).normalize();
@@ -569,7 +569,96 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
     const sh = new T.Shape(pts.map(([a, b]) => new T.Vector2(a, b)));
     const g = new T.ExtrudeGeometry(sh, { depth: ep, bevelEnabled: false }); g.rotateX(Math.PI / 2); return g;
   }
+  // Le grillage : une petite image répétée, percée (alphaTest), à 2 répétitions par mètre.
+  const grilleM = (genre) => mats["grille" + genre] || (() => {
+    const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"); g.strokeStyle = genre === "carre" ? "#2f5442" : "#7d9486"; g.lineWidth = genre === "carre" ? 3.4 : 2.6; g.beginPath();
+    if (genre === "carre") { for (let i = 0; i < 9; i++) { g.moveTo(i * 14.22 + 7, 0); g.lineTo(i * 14.22 + 7, 128); } for (const y of [32, 96]) { g.moveTo(0, y); g.lineTo(128, y); } } else for (let i = -8; i <= 16; i++) { g.moveTo(i * 16, 0); g.lineTo(i * 16 + 128, 128); g.moveTo(i * 16, 0); g.lineTo(i * 16 - 128, 128); }
+    g.stroke(); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4; t.colorSpace = T.SRGBColorSpace; const m = new T.MeshStandardMaterial({ map: t, transparent: true, side: T.DoubleSide, roughness: 0.6, depthWrite: false }); jeter.push(t, m); return (mats["grille" + genre] = m);
+  })();
   const eauM = () => { if (!mats.eau) { mats.eau = new T.MeshStandardMaterial({ color: "#2c4a4a", roughness: 0.06, metalness: 0.1, envMapIntensity: 1.6 }); jeter.push(mats.eau); } return mats.eau; }; // sombre et lisse : elle reflète le ciel
+  /* ---------- Maison, cabanon ----------
+     Une forme à coins libres est découpée en corps rectangulaires : le grand, puis ses ailes. Chacun a son toit ; une aile plus étroite entre dans le grand toit, une bande le long d'un mur devient un appentis. */
+  function corpsDe(pts) { // [{ x1, x2, z1, z2 }] en mètres, du plus grand au plus petit ; null si la forme n'est pas à angles droits
+    const X = pts.map((p) => p[0]), Z = pts.map((p) => p[1]), x0 = Math.min(...X), z0 = Math.min(...Z), q = 0.2, l = Math.ceil((Math.max(...X) - x0) / q), h = Math.ceil((Math.max(...Z) - z0) / q); if (l * h > 90000 || l < 3 || h < 3) return null;
+    const G = new Uint8Array(l * h); let tot = 0; for (let j = 0; j < h; j++) for (let i = 0; i < l; i++) if (dansForme(pts, x0 + (i + 0.5) * q, z0 + (j + 0.5) * q, 0.02)) { G[j * l + i] = 1; tot++; }
+    const R = []; let fait = 0;
+    for (let n = 0; n < 6; n++) { // le plus grand rectangle encore libre
+      const H = new Int32Array(l + 1); let m = null;
+      for (let j = 0; j < h; j++) { const P = []; for (let i = 0; i <= l; i++) { H[i] = i < l && G[j * l + i] ? H[i] + 1 : 0; let d = i; while (P.length && P[P.length - 1][1] >= H[i]) { const [a, b] = P.pop(), s = b * (i - a); if (!m || s > m.s) m = { s, i1: a, i2: i, j1: j - b + 1, j2: j + 1 }; d = a; } P.push([d, H[i]]); } }
+      if (!m || m.s * q * q < 2.5 || Math.min(m.i2 - m.i1, m.j2 - m.j1) * q < 0.9) break;
+      for (let j = m.j1; j < m.j2; j++) for (let i = m.i1; i < m.i2; i++) G[j * l + i] = 0; fait += m.s; R.push({ x1: x0 + m.i1 * q, x2: x0 + m.i2 * q, z1: z0 + m.j1 * q, z2: z0 + m.j2 * q });
+    }
+    return R.length && fait > tot * 0.86 ? R : null;
+  }
+  function batiment(o, M, L, W) {
+    const maison = o.type === "maison", tuile = o.aspect === "tuile" || o.aspect === "brun" || !o.aspect, ardoise = o.aspect === "ardoise", tole = o.aspect === "tole", brun = o.aspect === "brun", plat = o.aspect === "plat", P = o.pts && o.pts.map(([a, b]) => [a / 100, b / 100]);
+    const boisN = mat("#ffffff", { map: tex("bois", 0.9), cle: "bardage" }), mMur = maison ? mat(brun ? "#c4a07c" : "#ece2cf", { map: tex("enduit", 0.7), cle: "enduit", relief: 1.5 }) : boisN, nomT = ardoise ? "ardoise" : "tuile", mT = tole ? mat("#8d9ba3") : mat(brun ? "#acc8b8" : "#ffffff", { map: tex(nomT, 0.55), cle: "toit" + nomT, relief: 6, rug: nomT === "tuile" ? 0.9 : 0.6 }), faitiere = tole ? "#7c8a92" : brun ? "#6d4f37" : tuile ? "#96604a" : "#4a525b"; void tuile;
+    const R = (P ? corpsDe(P) : null) || (P ? null : [{ x1: -L / 2, x2: L / 2, z1: -W / 2, z2: W / 2 }]), g0 = R ? R[0] : { x1: -L / 2, x2: L / 2, z1: -W / 2, z2: W / 2 }, demi = Math.min(g0.x2 - g0.x1, g0.z2 - g0.z1) / 2, defaut = maison ? 2.6 : 2;
+    // Hauteurs : mesurées vu du ciel (o.haut au faîte, o.mur aux murs), réglées à la main, ou habituelles.
+    const H = o.haut ? Math.max(1.4, o.haut / 100) : 0, pente = plat ? 0 : H && o.mur ? Math.max(0.22, Math.min(1.25, (H - Math.max(o.mur / 100, H * 0.42)) / demi)) : 0.64, mur = H ? Math.max(maison ? 2.1 : 1.3, plat ? H - 0.2 : H - pente * demi) : defaut;
+    const gouttiere = (Mg, l, y, z) => { poser(F.tube, "#8b9094", 0, y + 0.02, z, 0.12, l, 0.12, 0, 0, Math.PI / 2, Mg); };
+    if (!R) { // forme libre : quatre pans et plus, qui montent vers un faîte au milieu
+      const n = P.length, tourne = P.reduce((t, a, i) => { const b = P[(i + 1) % n]; return t + a[0] * b[1] - b[0] * a[1]; }, 0) > 0, Q = tourne ? P : [...P].reverse(), u = [Q.reduce((t, p) => t + p[0], 0) / n, Q.reduce((t, p) => t + p[1], 0) / n], a = Math.max(0, (L - W) / 2), a2 = Math.max(0, (W - L) / 2), T0 = [], V = [], ht = plat ? 0.18 : Math.min(pente * demi, 3.2), haut = ([x, z]) => [Math.max(u[0] - a, Math.min(u[0] + a, x)), mur + ht, Math.max(u[1] - a2, Math.min(u[1] + a2, z))];
+      const mg = dalle(P, mur); mg.translate(0, mur, 0); piece(cubique(mg.index ? mg.toNonIndexed() : mg), mMur, M);
+      if (plat) { const g = dalle(P, 0.2); g.translate(0, mur + 0.2, 0); piece(g, mat("#a9abac", { map: tex("beton", 0.5), cle: "toitplat" }), M); return; }
+      Q.forEach((p, i) => { const q = Q[(i + 1) % n], ep = [p[0], mur, p[1]], eq = [q[0], mur, q[1]], hp = haut(p), hq = haut(q), lg = Math.hypot(q[0] - p[0], q[1] - p[1]), mt = Math.hypot(hp[0] - p[0], ht, hp[2] - p[1]); T0.push(...ep, ...hp, ...eq); V.push(0, 0, 0, mt, lg, 0); if (Math.hypot(hp[0] - hq[0], hp[2] - hq[2]) > 0.05) { T0.push(...eq, ...hp, ...hq); V.push(lg, 0, 0, mt, lg, mt); } });
+      const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(T0, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(V, 2)); g.computeVertexNormals(); piece(g, mT, M); return;
+    }
+    const touche = (c, x, z) => R.some((q) => q !== c && x > q.x1 - 0.05 && x < q.x2 + 0.05 && z > q.z1 - 0.05 && z < q.z2 + 0.05), F4 = []; // les façades libres, pour la porte et les fenêtres
+    R.forEach((c, k) => {
+      let l = c.x2 - c.x1, w = c.z2 - c.z1, cx = (c.x1 + c.x2) / 2, cz = (c.z1 + c.z2) / 2, droit = l >= w, hm = mur, appentis = null, plus = [0, 0];
+      if (k) { // quel côté touche le grand corps ?
+        const cote = [["x", c.x1 - 0.3, cz, -1], ["x", c.x2 + 0.3, cz, 1], ["z", cx, c.z1 - 0.3, -1], ["z", cx, c.z2 + 0.3, 1]].map((q) => ({ axe: q[0], s: q[3], n: q[0] === "x" ? w : l, prof: q[0] === "x" ? l : w, ok: [0.2, 0.5, 0.8].filter((f) => R.slice(0, k).some((r) => { const X = q[0] === "x" ? q[1] : c.x1 + l * f, Z = q[0] === "z" ? q[2] : c.z1 + w * f; return X > r.x1 && X < r.x2 && Z > r.z1 && Z < r.z2; })).length })).sort((a, b) => b.ok - a.ok)[0];
+        if (cote.ok) { if (cote.prof < Math.min(3.2, cote.n * 0.55) && !plat) { appentis = cote; hm = Math.max(1.9, mur - cote.prof * 0.22); } else { droit = cote.axe === "x"; const e = Math.min(cote.n / 2 + 0.2, demi); plus = cote.s < 0 ? [e, 0] : [0, e]; } }
+      }
+      const Mc = m4().multiplyMatrices(M, m4().makeTranslation(cx, 0, cz)), Mr = droit ? Mc : m4().multiplyMatrices(Mc, m4().makeRotationY(Math.PI / 2)); piece(boite(l, hm, w, 0, hm / 2, 0), mMur, Mc);
+      if (maison) piece(boite(l + 0.05, 0.3, w + 0.05, 0, 0.15, 0), mat("#b3a893", { map: tex("beton", 0.8), cle: "socle" }), Mc);
+      if (plat) { piece(boite(l + 0.3, 0.18, w + 0.3, 0, mur + 0.09, 0), mat("#a9abac", { map: tex("beton", 0.5), cle: "toitplat" }), Mc); }
+      else if (appentis) { // un seul pan, qui descend en s'éloignant du mur
+        const { axe, s, n, prof } = appentis, a = Math.atan(0.22), pan = (prof + 0.35) / Math.cos(a), ry = axe === "z" ? (s < 0 ? 0 : Math.PI) : s < 0 ? Math.PI / 2 : -Math.PI / 2, Ma = m4().multiplyMatrices(Mc, m4().makeRotationY(ry)), hh = hm + prof * 0.22;
+        const cale = new T.ExtrudeGeometry(new T.Shape([new T.Vector2(-prof / 2, 0), new T.Vector2(prof / 2, 0), new T.Vector2(prof / 2, prof * 0.22)]), { depth: n, bevelEnabled: false }).translate(0, 0, -n / 2).rotateY(Math.PI / 2).translate(0, hm, 0); piece(cubique(cale), mMur, Ma);
+        piece(boite(n + 0.2, 0.1, pan, 0, 0.05, pan / 2).rotateX(a).translate(0, hh, -prof / 2), mT, Ma); gouttiere(Ma, n + 0.2, hh - Math.sin(a) * pan, prof / 2 + 0.38);
+      } else {
+        const lg = droit ? l : w, lr = droit ? w : l, toit = Math.min(pente * lr / 2, k ? pente * demi : 99), [e1, e2] = droit ? plus : [plus[1], plus[0]], long = lg + e1 + e2, mx = (e2 - e1) / 2, deb = maison ? 0.32 : 0.2, dep = [e1 ? 0 : 0.25, e2 ? 0 : 0.25], a = Math.atan2(toit, lr / 2), pan = (lr / 2 + deb) / Math.cos(a), ep = 0.11, lt = long + dep[0] + dep[1], xt = mx + (dep[1] - dep[0]) / 2;
+        const pignon = new T.ExtrudeGeometry(new T.Shape([new T.Vector2(-lr / 2, 0), new T.Vector2(lr / 2, 0), new T.Vector2(0, toit)]), { depth: long, bevelEnabled: false }).translate(0, 0, -long / 2).rotateY(Math.PI / 2).translate(mx, mur, 0); piece(cubique(pignon), mMur, Mr);
+        for (const s of [-1, 1]) {
+          const g = boite(lt, ep, pan, s < 0 ? -xt : xt, ep / 2, pan / 2).rotateX(a).translate(0, mur + toit, 0); if (s < 0) g.rotateY(Math.PI); piece(g, mT, Mr); if (tole) for (let i = 0, nt = Math.round(lt / 0.18); i <= nt; i++) poser(F.cube, "#a3b0b7", xt - lt / 2 + (i * lt) / nt, mur + toit - Math.sin(a) * pan * 0.5 + ep, s * Math.cos(a) * pan * 0.5, 0.05, 0.05, pan, 0, s * a, 0, Mr); // les ondes
+          const zb = s * (lr / 2 + deb), yb = mur + toit - Math.sin(a) * pan, lib = lg + (e1 ? 0 : 0.25) + (e2 ? 0 : 0.25); poser(F.tube, "#8b9094", (dep[1] - dep[0]) / 2, yb + 0.02, zb + s * 0.05, 0.12, lib, 0.12, 0, 0, Math.PI / 2, Mr); // la gouttière
+          if (!k) poser(F.cyl, "#8b9094", s * (lg / 2 - 0.1), yb / 2, s * (lr / 2 + 0.06), 0.08, yb, 0.08, 0, 0, 0, Mr);
+        }
+        for (let i = 0, n = Math.max(1, Math.round(lt / 0.4)); i < n; i++) poser(F.tube, faitiere, xt - lt / 2 + (i + 0.5) * (lt / n), mur + toit + ep * 0.9, 0, 0.2 + (i % 2) * 0.015, lt / n + 0.03, 0.26, 0, 0, Math.PI / 2, Mr); // les faîtières
+        if (maison && !k) { const hc = toit * 0.9 + 0.5, yc = mur + toit * 0.75; piece(boite(0.55, hc, 0.55, lg * 0.28, yc, -lr * 0.12), mat("#c08b72", { map: tex("pave", 1.2), cle: "cheminee" }), Mr); poser(F.cube, "#b9b1a2", lg * 0.28, yc + hc / 2, -lr * 0.12, 0.68, 0.08, 0.68, 0, 0, 0, Mr); poser(F.tube, "#a5603f", lg * 0.28, yc + hc / 2 + 0.15, -lr * 0.12, 0.2, 0.26, 0.2, 0, 0, 0, Mr); }
+      }
+      // Les façades : on garde les bouts de mur que rien ne touche.
+      for (const [n, prof, ry] of [[l, w, 0], [w, l, Math.PI / 2], [l, w, Math.PI], [w, l, -Math.PI / 2]]) {
+        const c0 = Math.cos(ry), s0 = Math.sin(ry), monde = (u) => [cx + u * c0 + (prof / 2 + 0.4) * s0, cz - u * s0 + (prof / 2 + 0.4) * c0]; let d = null; const N = Math.max(4, Math.round(n / 0.25)), sm = m4().multiplyMatrices(Mc, m4().makeRotationY(ry));
+        for (let i = 0; i <= N; i++) { const u = -n / 2 + ((i + 0.5) * n) / N, libre = i < N && !touche(c, ...monde(u)); if (libre) d ??= i; else if (d !== null) { const a = -n / 2 + (d * n) / N, b = -n / 2 + (i * n) / N; if (b - a > 0.9) F4.push({ a, b, f: prof / 2, M: sm, h: hm, ry, k, m: monde((a + b) / 2) }); d = null; } }
+      }
+    });
+    if (!F4.length) return; const vitre = "#3d5566|b";
+    // La porte : sur la façade principale, celle du bas du plan si elle est libre.
+    const S1 = etat().terrain, sens = (q) => { const d = -((o.rot || 0) * Math.PI) / 180, [x, z] = q.m, X = o.x / 100 + x * Math.cos(d) + z * Math.sin(d), Z = o.y / 100 - x * Math.sin(d) + z * Math.cos(d); return S1 ? Math.hypot(X - S1.l / 200, Z - S1.w / 200) : 0; }, facade = !P && F4.find((q) => q.ry === 0) || [...F4].sort((p, q) => Math.min(9, q.b - q.a) - sens(q) * 0.35 - (Math.min(9, p.b - p.a) - sens(p) * 0.35))[0];
+    if (!maison) { const { a, b, f, M: Mf, h } = facade, x = (a + b) / 2, lp = Math.min(0.8, (b - a) * 0.4), hp = Math.min(1.95, h * 0.78); poser(F.cube, "#5d4630", x, hp / 2 + 0.02, f + 0.01, lp, hp, 0.05, 0, 0, 0, Mf); for (const y of [0.3, 0.75]) poser(F.cube, "#4a3724", x, hp * y, f + 0.045, lp, 0.09, 0.02, 0, 0, 0, Mf); poser(F.boule, "#b8bcc0|b", x + lp * 0.38, hp * 0.52, f + 0.06, 0.05, 0.05, 0.05, 0, 0, 0, Mf); return; }
+    const fenetre = (X, y0, f, volets, Mf) => {
+      poser(F.cube, "#efeade", X, y0, f + 0.01, 1.16, 1.26, 0.07, 0, 0, 0, Mf); poser(F.cube, vitre, X, y0, f + 0.035, 1, 1.1, 0.04, 0, 0, 0, Mf);
+      poser(F.cube, "#efeade", X, y0, f + 0.06, 0.07, 1.1, 0.03, 0, 0, 0, Mf); for (const y of [-0.18, 0.18]) poser(F.cube, "#efeade", X, y0 + y, f + 0.055, 1, 0.03, 0.02, 0, 0, 0, Mf);
+      poser(F.cube, "#d8d0c0", X, y0 - 0.64, f + 0.07, 1.3, 0.07, 0.18, 0, 0, 0, Mf);
+      if (volets) for (const b of [-1, 1]) { const v = X + b * 0.79; poser(F.cube, "#5f7a68", v, y0, f + 0.03, 0.4, 1.24, 0.04, 0, 0, 0, Mf); for (let i = 0; i < 9; i++) poser(F.cube, "#6d8876", v, y0 - 0.5 + i * 0.125, f + 0.055, 0.32, 0.07, 0.02, 0, 0.5, 0, Mf); } // volets à lames
+    };
+    // Autant de fenêtres qu'il en tient entre a et b, bien espacées ; sans volets si la place manque.
+    const rang = (a, b, y, q) => { const v = b - a >= 2.1, k = Math.min(4, Math.floor((b - a) / (v ? 2.5 : 1.4)) || (v ? 1 : 0)); for (let i = 0; i < k; i++) fenetre(a + ((i + 0.5) * (b - a)) / k, y, q.f, v, q.M); };
+    for (const q of F4) {
+      const l = q.b - q.a, seul = !P && !o.haut, long = q.ry === 0 || Math.abs(q.ry) > 3; if (seul && !long) continue; // la maison simple garde ses pignons pleins
+      if (q === facade) {
+        const m = (q.a + q.b) / 2, porte = l > 6 ? Math.max(m - l * 0.15, Math.min(m, q.a + 3.05)) : m - l * 0.15, f = q.f, Mf = q.M;
+        poser(F.cube, "#e9e2d2", porte, 1.09, f + 0.01, 1.12, 2.18, 0.07, 0, 0, 0, Mf); poser(F.cube, "#5b4431", porte, 1.05, f + 0.03, 0.94, 2.06, 0.07, 0, 0, 0, Mf);
+        for (const py of [0.5, 1.22]) for (const px of [-0.21, 0.21]) poser(F.cube, "#4a3626", porte + px, py, f + 0.07, 0.32, 0.56, 0.02, 0, 0, 0, Mf);
+        poser(F.cube, vitre, porte, 1.8, f + 0.07, 0.7, 0.34, 0.015, 0, 0, 0, Mf); poser(F.boule, "#c9b26a|b", porte + 0.38, 1.02, f + 0.1, 0.06, 0.06, 0.06, 0, 0, 0, Mf);
+        poser(F.cube, "#b9b1a2", porte, 0.06, f + 0.2, 1.3, 0.12, 0.4, 0, 0, 0, Mf); rang(q.a + 0.25, porte - 0.65, 1.5, q); rang(porte + 0.65, q.b - 0.25, 1.5, q);
+      } else if (q.h > 2.2) rang(q.a + 0.4, q.b - 0.4, 1.5, q);
+      if (q.h > 4.7) rang(q.a + 0.3, q.b - 0.3, 4.15, q); // l'étage
+    }
+  }
   function element(o) {
     courant = o;
     let L = Math.max(0.05, (o.l || 100) / 100), W = Math.max(0.05, (o.w || 100) / 100), ry = -((o.rot || 0) * Math.PI) / 180;
@@ -589,41 +678,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
         return plat(o.aspect || "beton", null, o.type === "revetement" ? 0.008 : 0.014);
       }
       case "poulailler": return poulailler(o, x, z, L, W, ry, M, r);
-      case "maison": case "cabanon": {
-        const maison = o.type === "maison", mur = maison ? 2.6 : 2, toit = Math.min(L, W) * (o.aspect === "plat" ? 0 : 0.32), boisN = mat("#ffffff", { map: tex("bois", 0.9), cle: "bardage" });
-        const mMur = maison ? mat(o.aspect === "brun" ? "#c4a07c" : "#ece2cf", { map: tex("enduit", 0.7), cle: "enduit", relief: 1.5 }) : boisN;
-        piece(boite(L, mur, W, 0, mur / 2, 0), mMur, M);
-        if (toit > 0) {
-          const nomT = o.aspect === "ardoise" ? "ardoise" : "tuile", tole = o.aspect === "tole", brun = o.aspect === "brun", mT = tole ? mat("#8d9ba3") : mat(brun ? "#acc8b8" : "#ffffff", { map: tex(nomT, 0.55), cle: "toit" + nomT, relief: 6, rug: nomT === "tuile" ? 0.9 : 0.6 });
-          const pignon = new T.ExtrudeGeometry(new T.Shape([new T.Vector2(-W / 2, 0), new T.Vector2(W / 2, 0), new T.Vector2(0, toit)]), { depth: L, bevelEnabled: false }).translate(0, 0, -L / 2).rotateY(Math.PI / 2).translate(0, mur, 0); piece(cubique(pignon), mMur, M);
-          const deb = 0.32, a = Math.atan2(toit, W / 2), pan = (W / 2 + deb) / Math.cos(a), ep = 0.11;
-          for (const c of [-1, 1]) {
-            const g = boite(L + 0.5, ep, pan, 0, ep / 2, pan / 2).rotateX(a).translate(0, mur + toit, 0); if (c < 0) g.rotateY(Math.PI); piece(g, mT, M); if (tole) for (let i = 0, nt = Math.round((L + 0.5) / 0.18); i <= nt; i++) poser(F.cube, "#a3b0b7", -L / 2 - 0.25 + (i * (L + 0.5)) / nt, mur + toit - Math.sin(a) * pan * 0.5 + ep, c * Math.cos(a) * pan * 0.5, 0.05, 0.05, pan, 0, c * a, 0, M); // les ondes
-            const zb = c * (W / 2 + deb), yb = mur + toit - Math.sin(a) * pan; poser(F.tube, "#8b9094", 0, yb + 0.02, zb + c * 0.05, 0.12, L + 0.5, 0.12, 0, 0, Math.PI / 2, M); // la gouttière
-            poser(F.cyl, "#8b9094", c * (L / 2 - 0.1), yb / 2, c * (W / 2 + 0.06), 0.08, yb, 0.08, 0, 0, 0, M);
-          }
-          for (let i = 0, n = Math.round((L + 0.5) / 0.4); i < n; i++) poser(F.tube, tole ? "#7c8a92" : brun ? "#6d4f37" : nomT === "tuile" ? "#96604a" : "#4a525b", -L / 2 - 0.25 + (i + 0.5) * ((L + 0.5) / n), mur + toit + ep * 0.9, 0, 0.2 + (i % 2) * 0.015, (L + 0.5) / n + 0.03, 0.26, 0, 0, Math.PI / 2, M); // les faîtières
-        } else piece(boite(L + 0.3, 0.18, W + 0.3, 0, mur + 0.09, 0), mat("#a9abac", { map: tex("beton", 0.5), cle: "toitplat" }), M);
-        if (maison) { // porte et fenêtres côté jardin (en bas du plan), cheminée, soubassement
-          const f = W / 2, porte = L > 6 ? Math.max(-L * 0.15, Math.min(0, 3.05 - L / 2)) : -L * 0.15, vitre = "#3d5566|b";
-          poser(F.cube, "#e9e2d2", porte, 1.09, f + 0.01, 1.12, 2.18, 0.07, 0, 0, 0, M); poser(F.cube, "#5b4431", porte, 1.05, f + 0.03, 0.94, 2.06, 0.07, 0, 0, 0, M);
-          for (const py of [0.5, 1.22]) for (const px of [-0.21, 0.21]) poser(F.cube, "#4a3626", porte + px, py, f + 0.07, 0.32, 0.56, 0.02, 0, 0, 0, M);
-          poser(F.cube, vitre, porte, 1.8, f + 0.07, 0.7, 0.34, 0.015, 0, 0, 0, M); poser(F.boule, "#c9b26a|b", porte + 0.38, 1.02, f + 0.1, 0.06, 0.06, 0.06, 0, 0, 0, M);
-          poser(F.cube, "#b9b1a2", porte, 0.06, f + 0.2, 1.3, 0.12, 0.4, 0, 0, 0, M);
-          const fenetre = (X, volets, Mf) => {
-            poser(F.cube, "#efeade", X, 1.5, f + 0.01, 1.16, 1.26, 0.07, 0, 0, 0, Mf); poser(F.cube, vitre, X, 1.5, f + 0.035, 1, 1.1, 0.04, 0, 0, 0, Mf);
-            poser(F.cube, "#efeade", X, 1.5, f + 0.06, 0.07, 1.1, 0.03, 0, 0, 0, Mf); for (const y of [-0.18, 0.18]) poser(F.cube, "#efeade", X, 1.5 + y, f + 0.055, 1, 0.03, 0.02, 0, 0, 0, Mf);
-            poser(F.cube, "#d8d0c0", X, 0.86, f + 0.07, 1.3, 0.07, 0.18, 0, 0, 0, Mf);
-            if (volets) for (const b of [-1, 1]) { const v = X + b * 0.79; poser(F.cube, "#5f7a68", v, 1.5, f + 0.03, 0.4, 1.24, 0.04, 0, 0, 0, Mf); for (let i = 0; i < 9; i++) poser(F.cube, "#6d8876", v, 1 + i * 0.125, f + 0.055, 0.32, 0.07, 0.02, 0, 0.5, 0, Mf); } // volets à lames
-          };
-          // Autant de fenêtres qu'il en tient entre a et b, bien espacées ; sans volets si la place manque.
-          const rang = (a, b, Mf) => { const v = b - a >= 2.1, k = Math.min(4, Math.floor((b - a) / (v ? 2.5 : 1.4)) || (v ? 1 : 0)); for (let i = 0; i < k; i++) fenetre(a + ((i + 0.5) * (b - a)) / k, v, Mf); };
-          rang(-L / 2 + 0.25, porte - 0.65, M); rang(porte + 0.65, L / 2 - 0.25, M); rang(-L / 2 + 0.4, L / 2 - 0.4, m4().multiplyMatrices(M, m4().makeRotationY(Math.PI))); // et l'arrière
-          piece(boite(L + 0.05, 0.3, W + 0.05, 0, 0.15, 0), mat("#b3a893", { map: tex("beton", 0.8), cle: "socle" }), M);
-          if (toit > 0) { const hc = toit * 0.9 + 0.5, yc = mur + toit * 0.75; piece(boite(0.55, hc, 0.55, L * 0.28, yc, -W * 0.12), mat("#c08b72", { map: tex("pave", 1.2), cle: "cheminee" }), M); poser(F.cube, "#b9b1a2", L * 0.28, yc + hc / 2, -W * 0.12, 0.68, 0.08, 0.68, 0, 0, 0, M); poser(F.tube, "#a5603f", L * 0.28, yc + hc / 2 + 0.15, -W * 0.12, 0.2, 0.26, 0.2, 0, 0, 0, M); }
-        } else { const lp = Math.min(0.8, L * 0.4); poser(F.cube, "#5d4630", 0, mur * 0.4, W / 2 + 0.01, lp, mur * 0.78, 0.05, 0, 0, 0, M); for (const y of [0.25, 0.6]) poser(F.cube, "#4a3724", 0, mur * y, W / 2 + 0.045, lp, 0.09, 0.02, 0, 0, 0, M); poser(F.boule, "#b8bcc0|b", lp * 0.38, mur * 0.42, W / 2 + 0.06, 0.05, 0.05, 0.05, 0, 0, 0, M); }
-        return;
-      }
+      case "maison": case "cabanon": return batiment(o, M, L, W);
       case "serre": {
         const h = 2.3, he = h * 0.72, verre = mat("#eaf6fb", { verre: true }), n = Math.max(2, Math.round(L / 1.2)), alu = "#c3c9cc", a = Math.atan2(h - he, W / 2), pan = Math.hypot(h - he, W / 2);
         for (const c of [-1, 1]) { piece(new T.PlaneGeometry(L, he).translate(0, he / 2, (c * W) / 2), verre, M, false); piece(new T.PlaneGeometry(W, he).rotateY(Math.PI / 2).translate((c * L) / 2, he / 2, 0), verre, M, false); piece(new T.PlaneGeometry(L, pan).rotateX(-Math.PI / 2 + c * a).translate(0, (h + he) / 2, (c * W) / 4), verre, M, false); }
@@ -635,13 +690,14 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
       }
       case "arbre": {
         const R = Math.min(L, W) / 2, sapin = /sapin|conif|pin|thuya/.test(o.aspect || ""), tronc = Math.max(1, R * 0.85), e = 0.12 + R * 0.05, ecorce = mat("#8b7a68", { map: tex("bois", 1.6), cle: "ecorce", relief: 6 });
+        if (o.haut) M.scale(new T.Vector3(1, Math.max(0.55, Math.min(2.2, o.haut / 100 / (sapin ? tronc * 0.35 + R * 2.9 : tronc + R * 1.75))), 1)); // sa hauteur mesurée vu du ciel
         { // le tronc : écorce dans le sens de la montée, pied évasé
           const g = new T.CylinderGeometry(e * 0.42, e * 0.7, tronc * 1.35, 14, 8), p = g.attributes.position, u = g.attributes.uv; for (let i = 0; i < p.count; i++) { const t = (p.getY(i) / (tronc * 1.35)) + 0.5, k = 1 + 0.55 * Math.pow(1 - t, 7) + 0.05 * Math.sin(Math.atan2(p.getZ(i), p.getX(i)) * 5 + t * 3); p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); u.setXY(i, t * tronc * 0.7, u.getX(i) * 1.25); }
           g.computeVertexNormals(); piece(g.translate(0, tronc * 0.67, 0), ecorce, M);
         }
         if (sapin) {
           const y0 = tronc * 0.35, H = R * 3; poser(F.cone, "#1d3220", 0, y0 + H / 2, 0, R * 1.5, H * 0.96, R * 1.5, 0, 0, 0, M);
-          return feuillage(M, r, "#6a8f66", 620 * R * R, 0.4, (r) => { const t = 1 - Math.sqrt(r()), a = r() * 6.28, d = R * (1 - t) * (0.72 + r() * 0.3); return { p: [Math.cos(a) * d, y0 + t * H, Math.sin(a) * d], n: [Math.cos(a) * 0.9, 0.25, Math.sin(a) * 0.9] }; });
+          return feuillage(M, r, F.povale ? "#8ea985" : "#6a8f66", 620 * R * R, 0.4, (r) => { const t = 1 - Math.sqrt(r()), a = r() * 6.28, d = R * (1 - t) * (0.72 + r() * 0.3); return { p: [Math.cos(a) * d, y0 + t * H, Math.sin(a) * d], n: [Math.cos(a) * 0.9, 0.25, Math.sin(a) * 0.9] }; });
         }
         const verger = arbreA(o.aspect); if (verger) { planter(M, verger); pieds[pied].fleurs0 = true; }
         const B = []; for (let i = 0; i < 9; i++) { const a = i * 2.4 + r(), d = i ? R * (0.42 + r() * 0.16) : 0, q0 = R * (i ? 0.42 + r() * 0.14 : 0.6); B.push([Math.cos(a) * d, tronc + R * (i ? 0.45 + (i % 3) * 0.28 + r() * 0.12 : 0.95), Math.sin(a) * d, q0, q0 * 0.85, q0]); }
@@ -658,7 +714,7 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
         pied = 0; montre = TOUT; return;
       }
       case "arbuste": case "petitfruit": case "vigne": case "haie": {
-        const haut = { haie: 1.6, vigne: 1.5, petitfruit: 1.1, arbuste: 1.1 }[o.type], n = Math.max(1, Math.round(L / Math.max(0.5, W * 0.9)));
+        const haut = o.type === "haie" && o.haut ? Math.max(0.4, Math.min(6, o.haut / 100)) : o.type === "arbuste" && o.haut ? Math.max(0.5, Math.min(3, o.haut / 100)) : { haie: 1.6, vigne: 1.5, petitfruit: 1.1, arbuste: 1.1 }[o.type], n = Math.max(1, Math.round(L / Math.max(0.5, W * 0.9)));
         if (o.type === "vigne") { // un cep par pied, à l'écart choisi sur le plan ; des piquets et trois fils
           const X = (typeof piedsVigne === "function" ? piedsVigne(o) : [0]).map((v) => v / 100), e = X.length > 1 ? X[1] - X[0] : L, np = Math.max(1, Math.round(L / 2.5)), B = [], bras = Math.min(e / 2, L / 2, 1.6), feuilles = Math.min(e, 2.4);
           for (let i = 0; i <= np; i++) poser(F.cyl, "#7d684c", -L / 2 + 0.04 + (i * (L - 0.08)) / np, haut * 0.52, 0, 0.07, haut * 1.04, 0.07, 0, 0, 0, M); for (const y of [0.6, 1, 1.4]) poser(F.cube, "#8d9296", 0, y, 0, L, 0.008, 0.008, 0, 0, 0, M);
@@ -688,19 +744,37 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
         return;
       }
       case "cloture": case "portail": case "portillon": case "treillis": {
-        const h = o.type === "treillis" ? 1.8 : o.type === "cloture" ? 1.3 : 1.4, n = Math.max(1, Math.round(L / 1.8)), metal = o.aspect === "metal" || o.type === "portail", barres = o.type === "cloture" ? 3 : o.type === "treillis" ? 6 : 5;
+        const clo = o.type === "cloture", modele = clo ? o.aspect || "lisses" : o.type === "portail" ? o.modele || "barreaux" : { metal: "barreaux" }[o.aspect] || o.aspect || "bois", h = o.type === "treillis" ? 1.8 : clo ? Math.max(0.3, Math.min(4, (o.haut || HAUT_CLOTURE[modele]) / 100)) : 1.4, n = Math.max(1, Math.round(L / 1.8)), metal = !clo && o.type !== "treillis" && modele !== "bois", barres = o.type === "cloture" ? 3 : o.type === "treillis" ? 6 : 5;
         if (o.type === "treillis" && o.aspect !== "droit" && o.aspect) { // une arche : des arceaux et des fils, on passe dessous
           const bois = o.aspect === "arche", c = bois ? "#a87a4d" : "#6f8a7c", H = bois ? 2.1 : Math.max(1.5, Math.min(2.1, L * 0.9)), nk = 16, na = Math.max(2, Math.round(W / 0.35)), P = Array.from({ length: nk + 1 }, (_, i) => { const a = Math.PI * (1 - i / nk); return [(Math.cos(a) * L) / 2, Math.sin(a) ** 0.7 * H]; });
           for (let k = 0; k <= na; k++) { const e = k === 0 || k === na ? 0.05 : 0.018; for (let i = 0; i < nk; i++) { const [a, b] = P[i], [d, f] = P[i + 1]; poser(F.cube, c, (a + d) / 2, (b + f) / 2, -W / 2 + (k * W) / na, Math.hypot(d - a, f - b) + e * 0.6, e, e, 0, 0, Math.atan2(f - b, d - a), M); } }
           for (const [a, b] of P) poser(F.cube, c, a, Math.max(0.02, b), 0, 0.018, 0.018, W, 0, 0, 0, M); return;
         }
         const portail = o.type === "portail" || o.type === "portillon";
+        // Un grillage dessiné fil par fil coûterait trop : c'est une image transparente sur un plan.
+        const mailles = (l, hh, c, y0, z0, genre) => { const g = new T.PlaneGeometry(l, hh).translate(c, y0 + hh / 2, z0), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * l * 2, u.getY(i) * hh * 2); piece(g, grilleM(genre), M, false); };
+        if (clo && modele !== "lisses") {
+          const poteaux = (pas, e, c, hp = h + 0.05) => { const k = Math.max(1, Math.round(L / pas)); for (let i = 0; i <= k; i++) poser(F.cube, c, -L / 2 + e / 2 + (i * (L - e)) / k, hp / 2, 0, e, hp, e, 0, 0, 0, M); return k; };
+          if (modele === "mur") { const e = Math.max(0.12, Math.min(0.6, W)); piece(boite(L, h, e, 0, h / 2, 0), mat("#efe6d4", { map: tex("enduit", 0.7), cle: "murjardin", relief: 1.5 }), M); piece(boite(L + 0.04, 0.06, e + 0.08, 0, h + 0.03, 0), mat("#cfc8ba", { map: tex("beton", 0.8), cle: "socle" }), M); return; }
+          if (modele === "grillage") { poteaux(2.5, 0.05, "#3f5f4e", h + 0.06); for (const y of [0.05, h * 0.5, h]) poser(F.cube, "#6d8578", 0, y, 0, L, 0.008, 0.008, 0, 0, 0, M); mailles(L, h, 0, 0.02, 0, "losange"); return; }
+          if (modele === "rigide") { poteaux(2.5, 0.06, "#2c4a3b"); mailles(L, h - 0.05, 0, 0.05, 0.02, "carre"); for (let y = 0.12; y < h; y += h > 1 ? (h - 0.24) / 3 : h) poser(F.cube, "#2f5442", 0, y, 0.04, L, 0.012, 0.03, 0, 0, 0, M); return; }
+          if (modele === "lames") { poteaux(1.8, 0.08, "#2b3134"); const k = Math.max(3, Math.round(h / 0.16)); for (let i = 0; i < k; i++) poser(F.cube, i % 2 ? "#525c61" : "#495257", 0, 0.05 + ((i + 0.5) * (h - 0.05)) / k, 0, L - 0.04, (h - 0.05) / k - 0.012, 0.03, 0, 0, 0, M); return; }
+          const bp = mat("#ffffff", { map: tex("bois", 1.4), cle: "planches" });
+          if (modele === "ganivelle") { const k = Math.round(L / 0.085); for (let i = 0; i < k; i++) poser(F.cube, ["#a98a63", "#97794f", "#b59770"][i % 3], -L / 2 + ((i + 0.5) * L) / k, (h - 0.06 * r()) / 2, 0, 0.042, h - 0.06 * r(), 0.018, 0, 0, (r() - 0.5) * 0.05, M); for (const y of [h * 0.25, h * 0.75]) for (const z0 of [-0.013, 0.013]) poser(F.cube, "#8d9296", 0, y, z0, L, 0.007, 0.007, 0, 0, 0, M); poteaux(1.6, 0.07, "#7c6243", h + 0.1); return; }
+          const k = Math.max(1, Math.round(L / 1.8)); for (let i = 0; i <= k; i++) piece(boite(0.09, h + 0.06, 0.09, -L / 2 + 0.045 + (i * (L - 0.09)) / k, (h + 0.06) / 2, 0), bp, M); // panneaux de bois : des planches debout entre les poteaux
+          const np = Math.round(L / 0.13); for (let i = 0; i < np; i++) piece(boite((L / np) * 0.97, h - 0.08, 0.02, -L / 2 + ((i + 0.5) * L) / np, 0.05 + (h - 0.08) / 2, i % 2 ? 0.012 : -0.012), bp, M); for (const y of [0.3, h - 0.25]) piece(boite(L, 0.08, 0.05, 0, y, -0.035), bp, M); return;
+        }
         const pi = (a, b, c, x0, y0, z0) => (metal ? poser(F.cube, "#4d5459", x0, y0, z0, a, b, c, 0, 0, 0, M) : piece(boite(a, b, c, x0, y0, z0), mat("#ffffff", { map: tex("bois", 1.4), cle: "planches" }), M));
         if (portail) { // deux gros poteaux, un ou deux battants à lattes debout, avec leur écharpe et leur poignée
           for (const b of [-1, 1]) { pi(0.15, h + 0.15, 0.15, b * (L / 2 - 0.075), (h + 0.15) / 2, 0); pi(0.2, 0.04, 0.2, b * (L / 2 - 0.075), h + 0.17, 0); }
           const nb = o.type === "portail" && L > 1.6 && o.aspect !== "coulissant" ? 2 : 1, l = (L - 0.32) / nb;
           for (let k = 0; k < nb; k++) {
             const c = -L / 2 + 0.16 + (k + 0.5) * l, lb = l - 0.03, hb = h - 0.12, yb = hb / 2 + 0.08, sens = k ? -1 : 1, nl = Math.max(3, Math.round(lb / 0.14)), inc = Math.atan2(hb - 0.4, lb);
+            if (modele === "plein" || modele === "grille") { // un cadre, rempli de lames ou de grillage
+              const cd = modele === "plein" ? "#3a4448" : "#2f5442"; for (const y of [0.1, h - 0.06]) poser(F.cube, cd, c, y, 0, lb, 0.06, 0.05, 0, 0, 0, M); for (const s of [-1, 1]) poser(F.cube, cd, c + s * (lb / 2 - 0.03), hb / 2 + 0.08, 0, 0.06, hb, 0.05, 0, 0, 0, M);
+              if (modele === "grille") mailles(lb - 0.08, hb - 0.08, c, 0.12, 0, "carre"); else for (let i = 0, k2 = Math.round(hb / 0.15); i < k2; i++) poser(F.cube, i % 2 ? "#5d6b72" : "#54626a", c, 0.12 + ((i + 0.5) * (hb - 0.08)) / k2, 0, lb - 0.1, (hb - 0.08) / k2 - 0.01, 0.028, 0, 0, 0, M);
+              poser(F.cube, "#c9cdd0|b", nb > 1 ? c + sens * (lb / 2 - 0.1) : c + lb / 2 - 0.1, 0.95, 0.045, 0.03, 0.14, 0.04, 0, 0, 0, M); continue;
+            }
             for (const y of [0.26, h - 0.24]) pi(lb, 0.09, 0.04, c, y, -0.025);
             for (let i = 0; i < nl; i++) pi(metal ? 0.025 : (lb / nl) * 0.72, hb, 0.025, c + ((i + 0.5) / nl - 0.5) * lb, yb, 0.01);
             const e = boite(Math.hypot(lb, hb - 0.4), 0.08, 0.03, 0, 0, 0).rotateZ(sens * inc).translate(c, (h + 0.02) / 2, -0.03); if (metal) { piece(e, mat("#4d5459"), M); } else piece(e, mat("#ffffff", { map: tex("bois", 1.4), cle: "planches" }), M);
@@ -739,6 +813,11 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
         return;
       }
       case "mare": {
+        if (o.aspect === "piscine") { // une margelle de pierre claire au ras du sol, l'eau turquoise un peu plus bas
+          const P = o.pts ? o.pts.map(([a, b]) => [a / 100, b / 100]) : [[-L / 2, -W / 2], [L / 2, -W / 2], [L / 2, W / 2], [-L / 2, W / 2]], c = [P.reduce((s, p) => s + p[0], 0) / P.length, P.reduce((s, p) => s + p[1], 0) / P.length], k = 1 - (2 * Math.min(0.32, Math.min(L, W) * 0.12)) / Math.min(L, W), Q = P.map(([a, b]) => [c[0] + (a - c[0]) * k, c[1] + (b - c[1]) * k]);
+          const sh = new T.Shape(P.map(([a, b]) => new T.Vector2(a, b))); sh.holes.push(new T.Path(Q.map(([a, b]) => new T.Vector2(a, b)))); const g = new T.ExtrudeGeometry(sh, { depth: 0.07, bevelEnabled: false }).rotateX(Math.PI / 2).translate(0, 0.07, 0); piece(g, mat("#fbf5e8", { map: tex("beton", 0.9), cle: "margelle2", relief: 1.2 }), M);
+          if (!mats.turquoise) { mats.turquoise = new T.MeshStandardMaterial({ color: "#1c86a8", roughness: 0.05, metalness: 0.12, envMapIntensity: 1.5 }); jeter.push(mats.turquoise); } objet(dalle(Q, 0.02), mats.turquoise, x, 0.045, z, ry, false); return;
+        }
         if (o.pts) { objet(dalle(o.pts.map(([a, b]) => [a / 100, b / 100]), 0.02), eauM(), x, 0.025, z, ry, false); return; }
         if (o.aspect === "bassin") { const m0 = mat("#cfc8ba", { map: tex("dalles", 1.1), cle: "bassin", relief: 5 }), b = Math.min(0.28, Math.min(L, W) * 0.14); piece(boite(L - b, 0.02, W - b, 0, 0.1, 0), eauM(), M, false); for (const c of [-1, 1]) { piece(boite(L, 0.2, b, 0, 0.1, c * (W / 2 - b / 2)), m0, M); piece(boite(b, 0.2, W - 2 * b, c * (L / 2 - b / 2), 0.1, 0), m0, M); } return; }
         piece(new T.CylinderGeometry(0.5, 0.5, 1, 40).scale(L, 0.02, W).translate(0, 0.015, 0), eauM(), M, false);
@@ -746,11 +825,14 @@ function creerVue3d({ $, etat, info, ouvrirDlg, plants, plantsAn, fiche, meteo, 
         for (let i = 0; i < 3; i++) { plante = { y: 0.03, souple: 1, ph: r() * 255 }; const a = 3.6 + i * 0.35 + r() * 0.2, X = Math.cos(a) * L * 0.42, Z = Math.sin(a) * W * 0.42; for (let k = 0; k < 6; k++) feuille(F.etroite, choisir(["#5b8a3c", "#6b9a48"], r), M, X + (r() - 0.5) * 0.12, 0.03, Z + (r() - 0.5) * 0.12, 0.5 + r() * 0.25, r() * 6.28, 1.25 + r() * 0.2, 1.1); } plante = null; // quelques iris
         return;
       }
-      case "robinet": {
-        piece(boite(0.12, 0.85, 0.12, 0, 0.425, 0), mat("#ffffff", { map: tex("bois", 1.4), cle: "planches" }), M); const m = "#b9bdbf|b";
+      case "robinet": case "elec": { // devant vers +z ; contre un mur, ils y sont fixés
+        const S0 = sensPoint(o, etat().objets), mural = S0.mur !== undefined && S0.mur < 45, Ms = matrice(mural ? S0.x / 100 : x, 0, mural ? S0.y / 100 : z, -(S0.rot * Math.PI) / 180), m = "#b9bdbf|b"; M.copy(Ms);
+        if (mural && o.type === "elec") { poser(F.cube, "#d9d6cc", 0, 1.05, 0.03, 0.17, 0.2, 0.06, 0, 0, 0, M); poser(F.cube, "#c3c1b8", 0, 1.06, 0.075, 0.14, 0.15, 0.03, 0, -0.12, 0, M); poser(F.tube, "#2f6fb5", 0, 1.05, 0.093, 0.06, 0.02, 0.06, 0, Math.PI / 2, 0, M); poser(F.cyl, "#c9c6bb", 0, 0.5, 0.012, 0.025, 1, 0.025, 0, 0, 0, M); return; }
+        if (mural) { poser(F.cyl, "#b57a48|b", 0, 0.37, 0.02, 0.022, 0.74, 0.022, 0, 0, 0, M); poser(F.tube, m, 0, 0.72, 0.012, 0.08, 0.02, 0.08, 0, Math.PI / 2, 0, M); poser(F.tube, m, 0, 0.72, 0.07, 0.035, 0.13, 0.035, 0, Math.PI / 2, 0, M); poser(F.tube, m, 0, 0.68, 0.13, 0.032, 0.09, 0.032, 0, 0, 0, M); poser(F.tube, m, 0, 0.77, 0.08, 0.02, 0.07, 0.02, 0, 0, 0, M); poser(F.cube, "#c0392b", 0, 0.805, 0.08, 0.09, 0.015, 0.02, 0, 0, 0, M); return; }
+        if (o.type === "elec") { poser(F.cube, "#4d5459", 0, 0.4, 0, 0.12, 0.8, 0.12, 0, 0, 0, M); poser(F.cube, "#e6e2d6", 0, 0.65, 0.07, 0.1, 0.12, 0.03, 0, 0, 0, M); poser(F.tube, "#2f6fb5", 0, 0.65, 0.09, 0.055, 0.02, 0.055, 0, Math.PI / 2, 0, M); return; }
+        piece(boite(0.12, 0.85, 0.12, 0, 0.425, 0), mat("#ffffff", { map: tex("bois", 1.4), cle: "planches" }), M);
         poser(F.tube, m, 0, 0.7, 0.1, 0.035, 0.12, 0.035, 0, Math.PI / 2, 0, M); poser(F.tube, m, 0, 0.66, 0.155, 0.032, 0.09, 0.032, 0, 0, 0, M); poser(F.tube, m, 0, 0.75, 0.1, 0.02, 0.07, 0.02, 0, 0, 0, M); poser(F.cube, "#c0392b", 0, 0.785, 0.1, 0.09, 0.015, 0.02, 0, 0, 0, M); return;
       }
-      case "elec": poser(F.cube, "#4d5459", 0, 0.4, 0, 0.12, 0.8, 0.12, 0, 0, 0, M); poser(F.cube, "#e6e2d6", 0, 0.65, 0.07, 0.1, 0.12, 0.03, 0, 0, 0, M); poser(F.tube, "#2f6fb5", 0, 0.65, 0.09, 0.055, 0.02, 0.055, 0, Math.PI / 2, 0, M); return;
       case "banc": { // en pierre : une dalle sur deux blocs, sans dossier, comme sur le plan ; sinon assise et dossier en lattes
         if (o.aspect === "pierre") { const m0 = mat("#f6f1e6", { map: tex("beton", 0.9), cle: "bancpierre", relief: 1.2, rug: 0.95 }), P = Math.max(0.3, Math.min(0.6, W)); piece(boite(L, 0.11, P, 0, 0.42, 0), m0, M); for (const b of [-1, 1]) piece(boite(Math.min(0.24, L * 0.2), 0.37, P * 0.78, b * L * 0.33, 0.185, 0), m0, M); return; }
         const b0 = o.aspect === "metal" ? mat("#46575b") : o.aspect === "autre" ? mat("#e6e2d6") : mat("#ffffff", { map: tex("bois", 1.4), cle: "planches" }), P = Math.max(0.35, Math.min(0.5, W)), nl = 4;
