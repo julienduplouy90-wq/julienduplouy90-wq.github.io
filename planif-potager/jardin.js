@@ -1492,7 +1492,7 @@ function creerJardin(app) {
     return memoire("v" + t + aspect, () => {
       const [c, g] = feuille(120), D = TYPES_JARDIN[t], o = { id: "v", type: t, x: 0, y: 0, rot: 0, l: D.l, w: D.w, aspect: aspect || D.aspects?.[0] };
       if (["allee", "haie", "cloture", "vigne"].includes(t)) { o.l = 200; o.w = t === "cloture" ? 130 : 90; }
-      if (String(aspect).startsWith("m:")) { g.translate(60, 60); g.scale(0.5, 0.5); deFace(g, aspect.slice(2), 200, 150, true); return c; }
+      if (String(aspect).startsWith("m:")) { g.translate(60, 60); g.scale(0.5, 0.5); deFace(g, aspect.slice(2), 200, 150, true); return c.toDataURL(); }
       if (t === "arbuste") o.l = o.w = 100;
       if (t === "portail") o.l = 200;
       if (t === "petitfruit" || t === "vigne") { const E = ESPECES[o.aspect]; o.l = t === "vigne" ? 170 : 110; o.w = t === "vigne" ? 70 : E.l > E.w ? 65 : 110; }
