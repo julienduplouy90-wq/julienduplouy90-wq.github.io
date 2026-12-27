@@ -4,7 +4,7 @@
    Rien n'est envoyé quand la page est cachée, sans geste depuis 5 minutes, ou sur un appareil du propriétaire (complete.js). */
 {
   const URL_P = new URL("attente.php", document.currentScript.src).href, APPLI = !!document.querySelector(".onglets"), REPOS = 5 * 60e3;
-  const FENETRES = { sondDlg: "question", accueil: "accueil", suiteDlg: "creation", vue3dDlg: "3d", compteDlg: "compte", reglages: "reglages", depDlg: "depenses", compDlg: "complete" };
+  const FENETRES = { sondDlg: "question", accueil: "accueil", suiteDlg: "creation", vue3dDlg: "3d", compteDlg: "compte", reglages: "reglages", depDlg: "depenses", compDlg: "complete", jeuDlg: "progression", potDlg: "potagers", faireDlg: "creation", recolteDlg: "recolte", ditDlg: "voix", ficheDlg: "fiche" };
   const id = [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, "0")).join("");
   let minuterie = 0, geste = Date.now(), dit = "", quand = 0, dans = 20;
   const muet = () => { try { return navigator.webdriver || top !== self || window.DEMO3D || !/^http/.test(location.protocol) || /\.hostingersite\.com$/.test(location.hostname) || localStorage.getItem("planif-potager-moi") === "1"; } catch { return true; } };

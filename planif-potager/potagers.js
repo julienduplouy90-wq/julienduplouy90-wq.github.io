@@ -24,7 +24,7 @@ function creerPotagers({ optionsDebut, ceMois, debutLong, $, esc, etat, montrer,
     if (L.length >= MAX_POTAGERS) return info(`${MAX_POTAGERS} potagers au maximum.`);
     const N = new Set(L.map((q) => nomDe(q.etat).toLowerCase())), racine = "Copie de " + nomDe(x.etat).replace(/^Copie de /, "").replace(/^(.*) \(\d+\)$/, N.has(nomDe(x.etat).toLowerCase()) && /^Copie de /.test(nomDe(x.etat)) ? "$1" : "$&"); let i = 1, titre;
     do { const fin = i > 1 ? ` (${i})` : ""; titre = racine.slice(0, 30 - fin.length).trim() + fin; i++; } while (N.has(titre.toLowerCase()));
-    s.pid = Math.max(Date.now(), ...L.map((q) => q.pid + 1)); s.titre = titre; s.recoltes = []; delete s.depenses; delete s.journal; let sans = false;
+    s.pid = Math.max(Date.now(), ...L.map((q) => q.pid + 1)); s.titre = titre; s.recoltes = []; delete s.depenses; delete s.journal; delete s.jeu; let sans = false;
     if (!ecrire([...L, { pid: s.pid, etat: s }])) return;
     if (s.calque) { // la photo, s'il reste assez de place pour continuer à travailler ensuite
       let ok = false; try { const d = localStorage.getItem(photo(pid)); if (d) { localStorage.setItem(photo(s.pid), d); localStorage.setItem("planif-potager-essai", "x".repeat(4e5)); } ok = true; sans = !d; } catch { try { localStorage.removeItem(photo(s.pid)); } catch { /* rien */ } }
@@ -90,7 +90,7 @@ function creerPotagers({ optionsDebut, ceMois, debutLong, $, esc, etat, montrer,
     if (d.potSup) { const x = liste().find((q) => q.pid === +d.potSup); if (!x || !(await demander(`Supprimer « ${nomDe(x.etat)} » avec son carnet de récolte et ses notes ? C'est définitif.`))) return; supprimer([x.pid]); }
   });
   $("#potListe").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "potSaisie") { e.preventDefault(); renommer(renomme); } });
-  const vierge = (debut) => { const v = planVide(); delete v.debut; return ajouter({ ...v, recoltes: [], depenses: [], notes: [], journal: [], ...(debut ? { debut } : {}) }); };
+  const vierge = (debut) => { const v = planVide(); delete v.debut; delete v.jeu; return ajouter({ ...v, recoltes: [], depenses: [], notes: [], journal: [], ...(debut ? { debut } : {}) }); };
   $("#potVide").onclick = () => { if (!vierge()) return; $("#potDlg").close(); versPlan(); };
   $("#potCiel").onclick = () => { $("#potDlg").close(); parLeCiel(() => vierge(ceMois())); }; // le potager n'est créé qu'une fois le terrain choisi
   $("#potFaire").onclick = () => { $("#potDlg").close(); composer(); };
@@ -98,5 +98,6 @@ function creerPotagers({ optionsDebut, ceMois, debutLong, $, esc, etat, montrer,
   addEventListener("storage", (e) => { if (e.key !== "planif-potager-v2" || !e.newValue) return; try { const p = JSON.parse(e.newValue).pid; if (p && p !== etat().pid) location.reload(); } catch { /* illisible */ } });
   // neuf : seulement les trois façons d'en ajouter un
   function ouvrir(neuf) { neuf = neuf === true; renomme = 0; dessiner(); $("#potDlg").classList.toggle("neuf", neuf); $("#potDlgT").textContent = neuf ? "Nouveau potager" : "Mes potagers"; ouvrirDlg("#potDlg"); }
-  return { redessiner: dessiner, nomDe, ajouter, majNom, ouvrir };
+  const tous = () => { const s = etat(), l = liste().map((x) => x.etat); return l.includes(s) ? l : [...l, s]; }; // ceux de l'appareil, et le potager d'exemple s'il est affiché
+  return { tous, redessiner: dessiner, nomDe, ajouter, majNom, ouvrir };
 }

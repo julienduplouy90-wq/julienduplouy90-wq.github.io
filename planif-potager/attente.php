@@ -5,6 +5,7 @@
                { quoi: "retrait", email }             l'efface, de la liste d'attente ET des nouvelles
                { quoi: "usage", choix }               compte une réponse à « Votre potager, c'est pour… », sans rien sur la personne
                { quoi: "niveau", niveau }             compte une réponse à « Au potager, vous êtes plutôt… », sans rien sur la personne
+               { quoi: "jeu", geste }                  compte une étape de « Ma progression » (jeu.js), une fois par appareil, sans rien sur la personne
                { quoi: "nouvelles", email, choix, niveau, accord } garde l'adresse, les réponses, la date et le texte de l'accord
                { quoi: "effacer", cle, email, compte } depuis le tableau de bord : retire l'adresse des listes ; compte: true supprime aussi le compte et ses potagers en ligne
                { quoi: "la", id, ou }                 une page ouverte en ce moment et son écran (presence.js) ; id : tiré au hasard à chaque ouverture
@@ -20,11 +21,12 @@ const MAX_PAR_JOUR = 500; // au-delà, un robot
 const GARDE = '-3 years'; // durée annoncée dans vos-donnees.html : passé ce délai après l'inscription, l'adresse est effacée
 const MONTRER_DES = 100; // en dessous, l'appli n'affiche pas le nombre de personnes (choix de l'utilisateur) ; le tableau de bord, si
 // Les écrans que presence.js peut annoncer.
-const ECRANS = ['site', 'accueil', 'question', 'creation', 'plan', '3d', 'aujardin', 'calendrier', 'recoltes', 'depenses', 'compte', 'reglages', 'complete'];
+const ECRANS = ['site', 'accueil', 'question', 'creation', 'plan', '3d', 'aujardin', 'calendrier', 'recoltes', 'depenses', 'compte', 'reglages', 'complete', 'progression', 'potagers', 'recolte', 'voix', 'fiche'];
 const MAX_LA = 3000; // pages suivies en même temps : au-delà, on ne compte plus
 // Réponses possibles à la question d'ouverture ; « passe » : la personne n'a pas répondu.
 const CHOIX = ['plaisir' => 'Le plaisir et la table', 'surplus' => 'Manger et vendre un peu le surplus', 'revenu' => 'En tirer un revenu', 'passe' => 'Passé'];
 const NIVEAUX = ['debutant', 'intermediaire', 'avance'];
+const GESTES_JEU = ['vu', 'objectif', 'defi', 'grade1', 'grade2', 'grade3', 'grade4', 'grade5'];
 // Texte exact de la case cochée, gardé avec chaque adresse (preuve de l'accord). Le changer = nouvelle version.
 const ACCORD_NOUVELLES = "J'accepte de recevoir par e-mail des nouvelles et des conseils de Mister Potager. (v1)";
 const PAGE = <<<'HTML'
@@ -58,7 +60,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 #ins li { padding: 10px 0; border-top: 1px solid var(--ligne); } #ins b { display: block; font-weight: 600; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
 #ins .qui { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .suppr { flex: none; border: 0; background: none; color: #a3241c; min-height: 44px; padding: 0 2px; text-decoration: underline; text-underline-offset: 3px; }
 .sur { background: #fdf1ee; border-radius: 14px; padding: 14px; margin-top: 8px; display: grid; gap: 10px; } .sur div { display: flex; flex-wrap: wrap; gap: 8px; } .sur .rouge { background: #a3241c; border-color: #a3241c; color: #fff; } .sur .btn:disabled { opacity: .6; }
-#usage, #niv { margin-top: 8px; } #usage li, #niv li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--ligne); } #usage b, #niv b { font-weight: 600; white-space: nowrap; }
+.part li { position: relative; display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; margin-top: 6px; background: linear-gradient(90deg, #dcebd3 var(--l), #f3f6ee var(--l)); } .part b { font-weight: 650; white-space: nowrap; } .part b small { font-weight: 400; margin-left: 6px; } .carte h3 + ul { margin-top: 2px; }
+.jeu3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .jeu3 b { display: block; font-size: 32px; line-height: 1; font-weight: 700; color: var(--vert); margin-bottom: 5px; } .jeu3 li { font-size: 15px; line-height: 1.25; }
 details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; } summary::-webkit-details-marker { display: none; } summary::after { content: "▾"; color: var(--gris); } details[open] > summary::after { transform: rotate(180deg); }
 .reg { padding: 7px 18px; display: block; } .reg section { display: grid; gap: 10px; border-top: 1px solid var(--ligne); padding: 16px 0; } .etat { margin-left: auto; font-size: 14px; color: #8a4b00; }
 form { display: grid; gap: 10px; } label { display: grid; gap: 4px; font-size: 15px; } input { font: inherit; min-height: 46px; border: 1.5px solid #8a9489; border-radius: 10px; padding: 0 12px; }
@@ -77,7 +80,8 @@ form { display: grid; gap: 10px; } label { display: grid; gap: 4px; font-size: 1
     <ul id="ins"></ul><button type="button" class="btn" id="insPlus"></button>
     <div class="ligne" id="nouvL"><span id="nouvT"></span><button type="button" class="btn" id="copierN">Copier</button></div>
     <div class="ligne" id="attenteL"><span id="attenteT"></span><button type="button" class="btn" id="copierA">Copier</button></div></section>
-  <section class="carte"><div><p id="usageT"></p><ul id="usage"></ul></div><div id="nivC"><p>Au potager, ils sont plutôt…</p><ul id="niv"></ul></div></section>
+  <section class="carte"><h2>Qui sont-ils ?</h2><div><h3>Leur niveau au potager</h3><p class="doux" id="nivT"></p><ul id="niv" class="part"></ul></div><div><h3>Leur potager, c'est pour…</h3><p class="doux" id="usageT"></p><ul id="usage" class="part"></ul></div></section>
+  <section class="carte"><h2>Ma progression, dans l'appli</h2><ul class="jeu3" id="jeu3"></ul><div id="graC"><h3>Leur grade</h3><ul id="gra" class="part"></ul></div><small id="jeuT"></small></section>
   <details class="carte reg" id="reg"><summary><h2>Réglages</h2><span class="etat" id="etat"></span></summary>
     <section><h3>Boîte e-mail de l'appli</h3><p class="doux" id="mailE" role="status">…</p>
       <form id="mailF"><label>Adresse<input type="email" id="mailA" autocomplete="username" value="contact@misterpotager.com" required></label><label>Mot de passe de cette boîte<input type="password" id="mailM" autocomplete="current-password" required></label><button class="btn" id="mailB">Brancher et envoyer un essai</button><small>Le mot de passe reste sur votre serveur. Il ne sert qu'à envoyer les codes de connexion.</small></form></section>
@@ -120,16 +124,19 @@ G.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 
 $(".per").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (b) { per = +b.dataset.p; dessiner(); } }); $("#re").onclick = () => location.reload();
 // Les inscrits : une ligne par adresse, même si elle est dans plusieurs listes. Chaque bouton ne copie que les adresses qui ont donné cet accord-là.
 const copier = (id, lignes) => { $(id).onclick = async () => { const b = $(id); let ok = true; try { await navigator.clipboard.writeText(lignes.join("\n")); } catch { ok = false; } b.textContent = ok ? "Copié ✔" : "Copie impossible"; setTimeout(() => (b.textContent = "Copier"), 2000); }; };
-const U = DON.usage || {}, REP = [["plaisir", "Le plaisir et la table"], ["surplus", "Manger et vendre un peu"], ["revenu", "En tirer un revenu"]], rep = REP.reduce((n, [k]) => n + (U[k] || 0), 0), DEBUT = 10;
+const U = DON.usage || {}, REP = [["plaisir", "Le plaisir et la table"], ["surplus", "Manger et vendre un peu"], ["revenu", "En tirer un revenu"]], DEBUT = 10;
+const NI = DON.niveau || {}, NIVS = [["debutant", "Débutants", "Débutant"], ["intermediaire", "Intermédiaires", "Intermédiaire"], ["avance", "Avancés", "Avancé"]];
+// Une liste de réponses : le nombre, sa part, et une barre derrière.
+const parts = (id, l) => { const n = l.reduce((a, x) => a + x[1], 0); $(id).innerHTML = n ? l.map(([t, v]) => `<li style="--l:${Math.round((100 * v) / n)}%"><span>${t}</span><b>${f(v)}<small>${Math.round((100 * v) / n)} %</small></b></li>`).join("") : ""; $(id).hidden = !n; return n; };
 const CLE = new URLSearchParams(location.search).get("bilan") || "";
 function inscrits(tout) {
   const NV = DON.nouvelles || [], A = [...DON.liste].reverse(), INS = new Map(), noter = (m, d, quoi) => { const x = INS.get(m) || { d, q: [] }; if (d && (!x.d || d < x.d)) x.d = d; x.q.push(quoi); INS.set(m, x); };
-  (DON.comptes || []).forEach(([m, d]) => noter(m, d, "a un compte")); NV.forEach(([m, , d]) => noter(m, d, "veut vos nouvelles")); A.forEach(([m, d]) => noter(m, d, "attend la version complète"));
+  (DON.comptes || []).forEach(([m, d]) => noter(m, d, "a un compte")); NV.forEach(([m, , d, n]) => { noter(m, d, "veut vos nouvelles"); INS.get(m).n = NIVS.find(([k]) => k === n)?.[2]; }); A.forEach(([m, d]) => noter(m, d, "attend la version complète"));
   const TOUS = [...INS].sort((a, b) => (b[1].d || "").localeCompare(a[1].d || ""));
   $("#insT").innerHTML = TOUS.length ? `<b>${f(TOUS.length)}</b>inscrit${s(TOUS.length)}` : "Pas encore d'inscrit"; $("#insD").textContent = TOUS.length ? "Une personne compte une seule fois. Les plus récents d'abord." : "Les adresses s'afficheront ici dès que quelqu'un laissera la sienne.";
   $("#ins").replaceChildren(...TOUS.slice(0, tout ? TOUS.length : DEBUT).map(([m, x]) => {
     const li = document.createElement("li"), q = document.createElement("div"), g = document.createElement("div"), b = document.createElement("b"), p = document.createElement("small"), k = document.createElement("button");
-    b.textContent = m; p.textContent = [x.d && `Le ${jour(x.d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}`, ...x.q].filter(Boolean).join(" · ");
+    b.textContent = m; p.textContent = [x.n, x.d && `Le ${jour(x.d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}`, ...x.q].filter(Boolean).join(" · ");
     q.className = "qui"; k.type = "button"; k.className = "suppr"; k.textContent = "Supprimer"; k.setAttribute("aria-label", `Supprimer ${m}`); k.onclick = () => demander(li, k, m, x.q, tout); g.append(b, p); q.append(g, k); li.append(q); return li;
   }));
   $("#ins").hidden = !TOUS.length; $("#insPlus").hidden = TOUS.length <= DEBUT; $("#insPlus").textContent = tout ? "Réduire la liste" : `Voir les ${f(TOUS.length)} inscrits`; $("#insPlus").onclick = () => { inscrits(!tout); if (tout) $("#inscrits").scrollIntoView(); };
@@ -156,17 +163,20 @@ function demander(li, k, m, q, tout) {
 }
 inscrits(false);
 $("#nT").textContent = f(DON.total); $("#tT").textContent = `personne${s(DON.total)} ${DON.total > 1 ? "ont" : "a"} utilisé l'appli depuis le début`;
-$("#usageT").className = rep ? "" : "doux"; $("#usageT").textContent = rep ? "Leur potager, c'est pour…" : "Personne n'a encore dit à quoi sert son potager.";
-if (rep) $("#usage").innerHTML = REP.map(([k, t]) => `<li><span>${t}</span><b>${f(U[k] || 0)}</b></li>`).join("");
-const NI = DON.niveau || {}, NIVS = [["debutant", "Débutants"], ["intermediaire", "Intermédiaires"], ["avance", "Avancés"]]; $("#nivC").hidden = !NIVS.some(([k]) => NI[k]);
-$("#niv").innerHTML = NIVS.map(([k, t]) => `<li><span>${t}</span><b>${f(NI[k] || 0)}</b></li>`).join("");
+$("#usageT").hidden = parts("#usage", REP.map(([k, t]) => [t, U[k] || 0])) > 0; $("#usageT").textContent = "Personne n'a encore répondu.";
+$("#nivT").hidden = parts("#niv", NIVS.map(([k, t]) => [t, NI[k] || 0])) > 0; $("#nivT").textContent = "Personne n'a encore répondu.";
+// Chaque appareil compte une fois par grade atteint : ceux du grade même sont ceux qui ne sont pas encore au suivant.
+{ const J = DON.jeu || {}, g = (i) => J["grade" + i] || 0;
+  $("#jeu3").innerHTML = [["vu", "l'a ouverte", "l'ont ouverte"], ["objectif", "objectif de l'année choisi", "objectifs de l'année choisis"], ["defi", "défi du mois relevé", "défis du mois relevés"]].map(([k, un, des]) => `<li><b>${f(J[k] || 0)}</b>${(J[k] || 0) > 1 ? des : un}</li>`).join("");
+  $("#graC").hidden = !parts("#gra", ["Jeune pousse", "Jardinier", "Bon jardinier", "Expert", "Maître du potager"].map((t, i) => [t, Math.max(0, g(i + 1) - g(i + 2))]));
+  $("#jeuT").textContent = "Grades, défis et trophées. Un appareil compte une fois ; les récoltes de chacun restent chez lui."; }
 // Ouvrir ce tableau suffit : sur ce navigateur, l'appli et le site ne comptent alors plus rien (complete.js, visite.js).
 const MOI = "planif-potager-moi"; let moi = "1"; try { moi = localStorage.getItem(MOI) ?? "1"; localStorage.setItem(MOI, moi); } catch { moi = "0"; }
 const direMoi = () => { $("#moiE").textContent = moi === "1" ? "Cet appareil est le vôtre : ses visites ne sont pas comptées." : "Cet appareil est compté comme un visiteur."; $("#moiB").textContent = moi === "1" ? "Compter cet appareil" : "Ne plus compter cet appareil"; };
 $("#moiB").onclick = () => { moi = moi === "1" ? "0" : "1"; try { localStorage.setItem(MOI, moi); } catch {} direMoi(); }; direMoi();
 // En ce moment : redemandé toutes les 5 secondes tant que ce tableau est sous vos yeux.
 {
-  const ECRANS = { accueil: "Écran d'accueil", question: "Question et e-mail d'entrée", creation: "Création du potager", plan: "Plan", "3d": "Vue 3D", aujardin: "Au jardin", calendrier: "Calendrier", recoltes: "Récoltes", depenses: "Mes dépenses", compte: "Compte", reglages: "Réglages", complete: "Version complète" };
+  const ECRANS = { accueil: "Écran d'accueil", question: "Question et e-mail d'entrée", creation: "Création du potager", plan: "Plan", "3d": "Vue 3D", aujardin: "Au jardin", calendrier: "Calendrier", recoltes: "Récoltes", depenses: "Mes dépenses", compte: "Compte", reglages: "Réglages", complete: "Version complète", progression: "Ma progression", potagers: "Mes potagers", recolte: "Note une récolte", voix: "Parle à l'appli", fiche: "Fiche d'un légume" };
   let tour = 0;
   async function direct() {
     clearTimeout(tour); if (document.hidden) return;
@@ -221,7 +231,7 @@ function modifier($d, $faire) {
   $f = fopen($d . '/attente.json', 'c+');
   if (!$f || !flock($f, LOCK_EX)) return null;
   $x = json_decode(stream_get_contents($f), true) ?: [];
-  $x += ['jours' => [], 'liste' => [], 'usage' => [], 'niveau' => [], 'nouvelles' => []];
+  $x += ['jours' => [], 'liste' => [], 'usage' => [], 'niveau' => [], 'jeu' => [], 'nouvelles' => []];
   // Chaque visite passe ici : les adresses trop vieilles partent toutes seules.
   $limite = date('Y-m-d', strtotime(GARDE)); $x['liste'] = array_filter($x['liste'], fn($j) => !is_string($j) || $j >= $limite); $x['nouvelles'] = array_filter($x['nouvelles'], fn($v) => ($v['date'] ?? $limite) >= $limite);
   $r = $faire($x);
@@ -248,7 +258,7 @@ if ($methode === 'GET') {
   $jours = $x['jours'] ?? []; $liste = $x['liste'] ?? [];
   $don = ['auj' => date('Y-m-d'), 'heure' => date('H:i'), 'jours' => (object)[], 'liste' => array_map(null, array_map('strval', array_keys($liste)), array_values($liste))];
   $don['total'] = utilisateurs($jours);
-  $don['usage'] = (object)($x['usage'] ?? []); $don['niveau'] = (object)($x['niveau'] ?? []);
+  $don['usage'] = (object)($x['usage'] ?? []); $don['niveau'] = (object)($x['niveau'] ?? []); $don['jeu'] = (object)($x['jeu'] ?? []);
   $don['nouvelles'] = array_map(fn($m, $v) => [(string)$m, $v['choix'] ?? '', $v['date'] ?? '', $v['niveau'] ?? ''], array_keys($x['nouvelles'] ?? []), array_values($x['nouvelles'] ?? []));
   // Les comptes (compte.php) : adresse et date de création, lues en tête de fichier, sans ouvrir les potagers.
   $don['comptes'] = []; foreach (($d ? glob("$d/comptes/*.json") : null) ?: [] as $c) if (preg_match('/^\{"email":("(?:[^"\\\\]|\\\\.)*"),"cree":"(\d{4}-\d\d-\d\d)/', (string)file_get_contents($c, false, null, 0, 600), $m)) $don['comptes'][] = [json_decode($m[1]), $m[2]];
@@ -317,6 +327,12 @@ if ($quoi === 'niveau') {
   $n = $q['niveau'] ?? '';
   if (!in_array($n, NIVEAUX, true)) repondre(422, ['ok' => false]);
   modifier($d, function (&$x) use ($n) { $x['niveau'][$n] = ($x['niveau'][$n] ?? 0) + 1; return true; });
+  repondre(200, ['ok' => true]);
+}
+if ($quoi === 'jeu') {
+  $g = $q['geste'] ?? '';
+  if (!in_array($g, GESTES_JEU, true)) repondre(422, ['ok' => false]);
+  modifier($d, function (&$x) use ($g) { $x['jeu'][$g] = ($x['jeu'][$g] ?? 0) + 1; return true; });
   repondre(200, ['ok' => true]);
 }
 if ($quoi === 'nouvelles') {

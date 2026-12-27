@@ -31,13 +31,13 @@ function creerSondage({ $, info, ouvrirDlg }) {
   const entrer = () => { verrou = false; D.close(); };
   for (const b of D.querySelectorAll("[data-choix]")) b.onclick = () => { choix = b.dataset.choix; ecrire(FAIT, choix); compter("usage", choix); retrait = false; etape(niveau() ? 2 : "niveau"); $(niveau() ? "#sondEmail" : "#sondTitreN").focus(); };
   for (const b of D.querySelectorAll("[data-niveau]")) b.onclick = () => {
-    ecrire(NIV, b.dataset.niveau); compter("niveau", b.dataset.niveau);
+    ecrire(NIV, b.dataset.niveau); compter("niveau", b.dataset.niveau); dispatchEvent(new Event("mister-niveau"));
     if (seul) { D.close(); return info("C'est noté ✔ Votre niveau se change dans les Réglages."); }
     etape(2); $("#sondEmail").focus();
   };
   // Réglages : changer de niveau. Pas recompté : le tableau de bord montre la réponse donnée à l'entrée.
   $("#btnReglages").addEventListener("click", () => { $("#inNiveau").value = niveau(); });
-  $("#inNiveau").onchange = (e) => { if (!niveau()) compter("niveau", e.target.value); ecrire(NIV, e.target.value); info("Niveau enregistré ✔"); };
+  $("#inNiveau").onchange = (e) => { if (!niveau()) compter("niveau", e.target.value); ecrire(NIV, e.target.value); dispatchEvent(new Event("mister-niveau")); info("Niveau enregistré ✔"); };
   $("#sondNon").onclick = () => D.close();
   $("#sondFermer").onclick = () => D.close();
   // Échap, toucher à côté, bouton retour du téléphone : la fenêtre reste, ou se rouvre si le navigateur l'a fermée d'office.
