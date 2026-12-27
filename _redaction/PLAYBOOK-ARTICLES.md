@@ -148,7 +148,8 @@ Valider aussi `python3 -c "import xml.dom.minidom as m; m.parse('sitemap.xml')"`
 
 | Date | Slug | Mot-clé principal | Secondaires | Liens inter-sites |
 | --- | --- | --- | --- | --- |
+| 2026-12-27 | `rituel-chamanique-nouvel-an` | rituel chamanique nouvel an | intention nouvelle année, bilan de l'année, voyage chamanique intention, Lune du Loup 2027, tambour chamanique | carolineloire-energeticienne.fr/ateliers-chamaniques/ |
 | 2026-12-11 | `solstice-hiver-chamanisme` | solstice d'hiver chamanisme | rituel solstice d'hiver, nuit la plus longue, retour de la lumière, tambour chamanique, voyage chamanique | carolineloire-energeticienne.fr/chamanisme/ |
 
-Prochaines idées (non traitées) : nouvel an et intention chamanique (janvier), Imbolc / sortie de l'hiver (début février),
+Prochaines idées (non traitées) : Imbolc / sortie de l'hiver (début février),
 équinoxe de printemps 2027 (20 mars), le loup comme animal de pouvoir, choisir son premier tambour, tenir un journal de voyage.
