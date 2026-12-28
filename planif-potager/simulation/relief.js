@@ -19,13 +19,15 @@ const RELIEF = (() => {
   const N = 28, POSER = `uniform vec4 uObj[${N}], uEtat[${N}]; uniform int uNb;
     vec3 place(vec3 p){
       #ifdef POSABLE
-      for (int i = 0; i < ${N}; i++) { if (i >= uNb) break; vec4 b = uObj[i]; if (abs(p.x - b.x) < b.z && abs(p.z - b.y) < b.w) { vec4 e = uEtat[i];
+      vec4 b, e; float pres = 1e6; // chaque point suit la chose dont il est le plus près : un piquet du poulailler ne s'envole pas avec le pommier d'à côté
+      for (int i = 0; i < ${N}; i++) { if (i >= uNb) break; vec4 c = uObj[i], f = uEtat[i]; float d = max(abs(p.x - c.x) - c.z, abs(p.z - c.y) - c.w); if (d < f.w && d < pres) { pres = d; b = c; e = f; } }
+      if (pres < 1e5) {
         #ifdef OMBRE
         if (e.z != 0.0) return vec3(p.x, -90.0, p.z); // l'ombre du pied reste au sol, et n'arrive qu'avec la chose
         #endif
-        return vec3(b.x + (p.x - b.x) * e.x, p.y * e.y + e.z, b.y + (p.z - b.y) * e.x); } }
+        return vec3(b.x + (p.x - b.x) * e.x, p.y * e.y + e.z, b.y + (p.z - b.y) * e.x); }
       #endif
-      if (p.y > 0.0) p.y *= leve(p.xz); return p; }`; // uObj : les choses posées une à une (milieu, demi-tailles) ; uEtat : leur grosseur, leur hauteur, et de combien elles sont au-dessus du sol. uOnde : centre, distance atteinte par la vague, largeur de son front ; uBat : les bâtiments, qui se lèvent d'un bloc
+      if (p.y > 0.0) p.y *= leve(p.xz); return p; }`; // uObj : les choses posées une à une (milieu, demi-tailles) ; uEtat : leur grosseur, leur hauteur, de combien elles sont au-dessus du sol, et ce qui en dépasse autour. uOnde : centre, distance atteinte par la vague, largeur de son front ; uBat : les bâtiments, qui se lèvent d'un bloc
   function poser(j, V3) {
     const { T, scene, racine } = V3, { H, n, r, toile } = j.relief, cx = j.K.l / 2, cz = j.K.w / 2, U = { uBat: { value: Array.from({ length: 8 }, (_, i) => { const b = j.bats[i], c = b && cadreForme(b.P); return b ? new T.Vector4(c.x / 100 - 1.2, c.y / 100 - 1.2, (c.x + c.l) / 100 + 1.2, (c.y + c.w) / 100 + 1.2) : new T.Vector4(1e6, 1e6, 1e6, 1e6); }) }, uOnde: { value: new T.Vector4(cx, cz, 999, 9) }, uOndeP: { value: new T.Vector4(cx, cz, 999, 9) }, uDans: { value: 1 }, uHaut: { value: 1 }, uTout: { value: 1 }, uGris: { value: 0 }, uLum: { value: 1 }, uBlanc: { value: 0 }, uOeil: { value: new T.Vector4(0, 99, 0, 0) }, uCible: { value: new T.Vector3(cx, 4, cz) }, uObj: { value: Array.from({ length: N }, () => new T.Vector4(1e6, 1e6, 0, 0)) }, uEtat: { value: Array.from({ length: N }, () => new T.Vector4(1, 1, 0, 0)) }, uNb: { value: 0 } };
     // Tout ce que l'appli a dessiné se lève avec la vague, ombres comprises.
