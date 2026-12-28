@@ -17,15 +17,15 @@ a { color: inherit; }
 .bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 26px; border-radius: 14px; background: var(--rouge); color: #fff; font-weight: 600; font-size: 18px; text-decoration: none; white-space: nowrap; }
 .bouton:hover { background: #b81814; }
 
-/* Le jardin, mois par mois : le fond suit la saison */
-.jardin { overflow-x: clip; background: var(--saison, #1c4a26); color: var(--creme); padding: 0 max(var(--bord), calc((100vw - 1320px) / 2)) 26px; min-height: min(100svh, 900px); display: flex; flex-direction: column; }
+/* Le haut de page : un film de la vraie 3D (une année au potager) remplit l'écran, le titre par-dessus */
+.jardin { position: relative; isolation: isolate; overflow: clip; background: #12331f; color: var(--creme); padding: 0 max(var(--bord), calc((100vw - 1320px) / 2)) 26px; min-height: min(100svh, 1000px); display: flex; flex-direction: column; }
 .tete { display: flex; align-items: center; gap: 12px; padding: 16px 0; }
 .tete > a:first-child { display: flex; align-items: center; gap: 10px; font: 700 21px "Mister", "Outfit", sans-serif; text-decoration: none; margin-right: auto; white-space: nowrap; }
 .tete .petit { min-height: 44px; padding: 0 18px; font-size: 16px; background: var(--creme); color: var(--vert); } .tete .petit:hover { background: #fff; }
-.scene { flex: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: center; gap: 0; }
+.scene { text-shadow: 0 1px 12px rgba(12, 36, 23, .75); flex: 1; display: grid; grid-template-columns: minmax(0, 520px); align-items: center; }
 .scene p { font-size: 20px; margin: 20px 0 28px; max-width: 34ch; } .scene small { display: block; margin-top: 14px; font-size: 15px; opacity: .85; }
-.vue { position: relative; aspect-ratio: 1046 / 842; width: calc(100% + var(--bord) * .7); max-height: 74svh; isolation: isolate; } /* le fondu d'un mois à l'autre se fait à lumière constante (plus-lighter) */
-.vue img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; mix-blend-mode: plus-lighter; } .vue img.la { opacity: 1; }
+.fond { position: absolute; inset: 0; z-index: -1; } .fond img, .fond video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 60%; } .fond video { opacity: 0; transition: opacity .6s; } .fond video.la { opacity: 1; }
+.fond::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(12, 36, 23, .85), rgba(12, 36, 23, .6) 12%, rgba(12, 36, 23, 0) 24%), linear-gradient(90deg, rgba(12, 36, 23, .88), rgba(12, 36, 23, .74) 30%, rgba(12, 36, 23, 0) 56%); }
 .annee { display: grid; grid-template-columns: 52px minmax(150px, 210px) minmax(0, 1fr); gap: 4px 18px; align-items: center; padding-top: 10px; }
 .annee button { width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--creme); color: var(--vert); display: grid; place-items: center; cursor: pointer; } .annee button:hover { background: #fff; }
 .annee output { font: 700 25px/1.1 "Mister", "Outfit", sans-serif; } .annee output small { display: block; font: 400 15px "Outfit", sans-serif; opacity: .85; margin-top: 3px; min-height: 19px; }
@@ -88,7 +88,9 @@ footer { background: #0e291e; color: var(--creme); padding: 24px max(var(--bord)
 @media (max-width: 380px) { .tete .petit span { display: none; } }
 @media (max-width: 860px) {
   .tete > a:first-child { font-size: 18px; gap: 7px; } .tete .petit { padding: 0 13px; font-size: 15px; }
-  .jardin { min-height: 0; } .scene { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 14px; } .scene p { font-size: 18px; margin: 14px 0 20px; } .vue { max-height: none; width: 108vw; margin: -6px 0 -4px calc(50% - 54vw); }
+  .jardin { min-height: 0; } .scene { flex: none; grid-template-columns: minmax(0, 1fr); padding-top: 14px; } .scene p { font-size: 18px; margin: 14px 0 20px; }
+  .fond { position: relative; inset: auto; height: 118vw; max-height: 86svh; margin: -34px calc(var(--bord) * -1) -128px; } .fond img, .fond video { object-position: 50% 70%; }
+  .fond::after { background: linear-gradient(180deg, #12331f, rgba(18, 51, 31, 0) 20%), linear-gradient(0deg, #0c2417, rgba(12, 36, 23, .72) 24%, rgba(12, 36, 23, 0) 40%); }
   .annee { grid-template-columns: 52px minmax(0, 1fr); } .annee input, .lettres { grid-column: 1 / -1; } .lettres span { width: 30px; }
   .ciel { --h: max(300px, min(100vw, 62svh)); --m: min(90vw / 38.45, var(--h) * .68 / 19.89, 22px); background: var(--papier); } .ciel-vue { height: var(--h); } .ciel-monde { left: 50%; top: 51%; }
   .ciel-photo { width: calc(130 * var(--m)); height: calc(120 * var(--m)); left: calc(-65 * var(--m)); top: calc(-60 * var(--m)); }
@@ -106,7 +108,7 @@ footer { background: #0e291e; color: var(--creme); padding: 24px max(var(--bord)
 .legal main { max-width: 760px; margin: 0 auto; padding: 40px 18px 64px; } .legal h1 { font-size: clamp(34px, 5vw, 50px); margin-bottom: 20px; } .legal h2 { font-size: 24px; margin: 36px 0 10px; }
 .legal main p, .legal main ul { margin: 0 0 12px; } .legal main ul { padding-left: 22px; } .legal li { margin-bottom: 7px; } .legal main a { color: var(--vert); overflow-wrap: anywhere; } .legal .chapo { background: var(--creme); border-radius: 14px; padding: 16px 18px; font-weight: 500; } .legal .doux { margin-top: 36px; font-size: 15px; opacity: .75; }
 
-.sur { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 16px 0 0; padding: 0; font-size: 16px; } .sur li::before { content: "✓"; margin-right: 7px; font-weight: 700; }
+.scene .bouton { text-shadow: none; } .sur { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 16px 0 0; padding: 0; font-size: 16px; } .sur li::before { content: "✓"; margin-right: 7px; font-weight: 700; }
 
 /* Boutons au fil de la page, et barre qui suit sur téléphone (appel.js) */
 .ciel-mots .bouton { margin-top: 24px; } .en3d .bouton { margin-top: 26px; } .fin small { display: block; margin-top: 14px; font-size: 15px; opacity: .85; }

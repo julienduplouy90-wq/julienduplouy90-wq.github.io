@@ -17,7 +17,7 @@
   <link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="img/mister-180.png">
   <link rel="preload" href="polices/mister.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
   <section class="jardin" id="haut">
@@ -32,12 +32,12 @@
         <a class="bouton" href="app/">Créer mon potager</a>
         <ul class="sur"><li>Gratuit pour le moment</li><li>Sans carte bancaire</li><li>Rien à installer</li></ul>
       </div>
-      <div class="vue" id="vue"><img class="la" src="img/jardin-07.webp?v=2" srcset="img/jardin-07-p.webp?v=2 880w, img/jardin-07.webp?v=2 1046w" sizes="(max-width: 860px) 108vw, 62vw" width="1046" height="842" alt="Jardin en 3D vu de haut : maison, serre, trois planches de légumes, arbres fruitiers et haie" fetchpriority="high"></div>
     </div>
+    <div class="fond" id="fond"><picture><source media="(max-width: 860px)" srcset="img/annee-tel.webp" width="720" height="900"><img src="img/annee.webp" width="1600" height="900" alt="Le potager en 3D au mois d'août : la maison, la serre, les tomates, les haricots, les choux et les courgettes dans leurs planches" fetchpriority="high"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
     <div class="annee">
       <button type="button" id="jouer" aria-label="Faire défiler l'année"></button>
-      <output id="mois" for="curseur"><span id="nomMois">Mi-juillet</span><small id="kilos">8 kg récoltés</small></output>
-      <input type="range" id="curseur" min="0" max="11" step="any" value="6" aria-label="Mois de l'année" aria-valuetext="Mi-juillet">
+      <output id="mois" for="curseur"><span id="nomMois">Août</span><small id="kilos">19 kg récoltés</small></output>
+      <input type="range" id="curseur" min="0" max="12" step="any" value="7.25" aria-label="Moment de l'année" aria-valuetext="Août">
       <div class="lettres" aria-hidden="true"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
     </div>
   </section>
@@ -107,7 +107,7 @@
   <footer><span>Mister Potager</span><a href="mailto:contact@misterpotager.com">contact@misterpotager.com</a><a href="mentions-legales.html">Mentions légales</a><a href="vos-donnees.html">Vos données</a><span>Photos de légumes : crédits dans les réglages de l'application</span></footer>
   <div class="suivre" id="suivre" hidden><a class="bouton" href="app/">Créer mon potager</a></div>
   <script src="appel.js?v=1"></script>
-  <script src="annee.js?v=4"></script>
+  <script src="annee.js?v=5"></script>
   <script src="visite.js?v=5"></script>
   <script src="app/presence.js?v=1" defer></script>
   <script src="ciel.js?v=1"></script>

@@ -1,0 +1,35 @@
+--- demo3d.js
++++ demo3d.js
+@@ -16,21 +16,24 @@
+   const jardin = {
+     pid: 1, climat: "par", grille: 25, terrain: { l: 2050, w: 1150 }, recoltes: [], notes: [], faits: {},
+     planches: [
+-      planche("Planche 1", 16, 1040, 210, [["tomate", 0, 0, 12, 2], ["poivron", 12, 0, 4, 2], ["basilic", 0, 2, 6, 2], ["carotte", 6, 2, 4, 2], ["aubergine", 10, 2, 6, 2]], { serre: true, abri: true }),
+-      planche("Planche 2", 16, 1000, 560, [["carotte", 0, 0, 8, 2], ["laitue", 8, 0, 4, 2], ["betterave", 12, 0, 4, 4], ["oignon", 0, 2, 8, 2], ["radis", 8, 2, 4, 2]]),
+-      planche("Planche 3", 16, 1000, 720, [["haricot", 0, 0, 6, 4], ["courgette", 6, 0, 4, 4], ["courge", 10, 0, 6, 4]]),
+-      planche("Carré d'hiver", 8, 900, 880, [["poireau", 0, 0, 8, 2], ["chou", 0, 2, 8, 2]]),
++      planche("Serre", 16, 1130, 215, [["tomate", 0, 0, 16, 2], ["poivron", 0, 2, 8, 2], ["aubergine", 8, 2, 8, 2]], { serre: true, abri: true }),
++      planche("Planche 1", 12, 820, 590, [["haricot", 0, 0, 12, 2], ["laitue", 0, 2, 12, 2]]),
++      planche("Planche 2", 12, 1190, 590, [["tomate", 0, 0, 12, 2], ["basilic", 0, 2, 6, 2], ["carotte", 6, 2, 6, 2]]),
++      planche("Planche 3", 12, 820, 770, [["courge", 0, 0, 12, 4]]),
++      planche("Planche 4", 12, 1190, 770, [["chou", 0, 0, 8, 4], ["poireau", 8, 0, 4, 4]]),
++      planche("Planche 5", 12, 820, 950, [["laitue", 0, 0, 4, 4], ["betterave", 4, 0, 4, 4], ["carotte", 8, 0, 4, 4]]),
++      planche("Planche 6", 12, 1190, 950, [["courgette", 0, 0, 8, 4], ["oignon", 8, 0, 4, 4]]),
+     ],
+-    objets: [["maison", 400, 230, 720, 400, "tuile", "Maison"], ["terrasse", 400, 505, 500, 150, "dalles"], ["allee", 700, 810, 100, 460, "beton"], ["serre", 1040, 210, 600, 260],
+-      ["arbre", 210, 840, 340, 340, "fruitier", "Pommier"], ["arbre", 480, 930, 220, 220, "fruitier", "Prunier"], ["haie", 1025, 1105, 2030, 70], ["compost", 1090, 890, 100, 100], ["eau", 70, 480, 80, 80],
+-      ["poulailler", 1710, 560, 600, 860, , "Poulailler", { poules: 5, coq: true }]]
++    objets: [["maison", 420, 230, 720, 400, "tuile", "Maison"], ["terrasse", 420, 500, 560, 140, "dalles"], ["allee", 1005, 770, 70, 560, "gravier"], ["serre", 1130, 215, 600, 260],
++      ["arbre", 190, 800, 340, 340, "fruitier", "Pommier"], ["arbre", 440, 1000, 240, 240, "fruitier", "Prunier"], ["arbre", 1900, 1010, 260, 260, "fruitier", "Cerisier"], ["haie", 1025, 25, 2040, 50], ["compost", 600, 640, 100, 100], ["eau", 760, 420, 80, 80],
++      ["poulailler", 1740, 420, 560, 640, , "Poulailler", { poules: 5, coq: true }]]
+       .map(([type, x, y, l, w, aspect, nom, plus], i) => ({ id: "demo" + i, type, x, y, l, w, rot: 0, aspect, nom, ...plus })),
+   };
+   localStorage.setItem("planif-potager-v2", JSON.stringify(jardin));
+   localStorage.setItem("planif-potager-email", "1");
+ 
+   // Où regarder en arrivant : lu par vue3d.js.
+-  window.DEMO3D = { cadre: /[?&]cadre\b/.test(location.search), depart: /demo3d=poules/.test(location.search) ? { az: 0.62, el: 0.27, dist: 4.5, x: 16.7, z: 5.5 } : null };
++  window.DEMO3D = { jour: 0, film: (a) => { window.API = a; }, cadre: /[?&]cadre\b/.test(location.search), depart: /demo3d=poules/.test(location.search) ? { az: 0.62, el: 0.27, dist: 4.5, x: 16.7, z: 5.5 } : null };
+   document.head.insertAdjacentHTML("beforeend", "<style>body > :not(dialog) { display: none !important; } html, body { background: #d8ecf3; } #vue3dDlg, #vue3dDlg::backdrop { animation: none; }" + (DEMO3D.cadre ? " html, body { overflow: hidden; } .vue3d .v3-haut, .vue3d .v3-hauteur, .vue3d .v3-aide, .vue3d .v3-meteo, #v3Gauche, #v3Droite { display: none !important; } #vue3dDlg, #vue3dToile { touch-action: pan-y !important; overscroll-behavior: auto; } .vue3d .v3-boutons { bottom: 66px; } .vue3d .v3-boutons .outil { width: 44px; height: 44px; }" : "") + "</style>");
+   document.addEventListener("DOMContentLoaded", () => {
+     const dlg = document.querySelector("#vue3dDlg"), charge = document.querySelector("#v3Charge");
