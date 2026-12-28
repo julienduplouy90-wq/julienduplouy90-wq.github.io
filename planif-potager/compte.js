@@ -1,5 +1,5 @@
 "use strict";
-/* Compte facultatif et sauvegarde en ligne (compte.php). L'app marche toujours sans compte.
+/* Compte et sauvegarde en ligne (compte.php). Obligatoire à l'entrée depuis la v132 (sondage.js) ; sans réseau, l'app s'ouvre quand même.
    Ce qui part en ligne : tous les potagers de l'appareil (plan, carnet de récolte, historique, notes), tels qu'ils sont
    enregistrés dans le navigateur, et leur photo vue du ciel, envoyée à part et une seule fois (photos()).
    Synchronisation : rien n'est jamais écrasé sans prévenir. Si deux appareils ont changé, les deux versions sont gardées
@@ -170,7 +170,7 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
         <p class="alerte" id="compteErreur" role="alert" hidden></p>
         <button type="submit" class="btn plein" data-c="entrer-mdp">Me connecter</button>
         <div class="sinon"><p><b>Première fois, ou mot de passe oublié ?</b> Écrivez votre e-mail ci-dessus, puis :</p><button type="button" class="btn" data-c="code">Recevoir un code par e-mail</button></div>
-        <p class="note">Le compte est facultatif. Il ne vous inscrit à aucune liste d'e-mails.</p>`;
+        <p class="note">Le compte est gratuit. Vous pouvez le supprimer quand vous voulez.</p>`;
   }
   // parCode : première fois ou mot de passe oublié, c'est le moment d'en choisir un.
   function connecter(email, r, parCode) {
@@ -179,6 +179,13 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
     dispatchEvent(new CustomEvent("mister-connecte", { detail: { nouveau: !!r.nouveau } }));
     return synchro();
   }
+  // Un code part vers cette adresse. 1 : parti, l'écran du code s'affiche. Sinon, la réponse du serveur (0 : pas de réseau).
+  async function demanderCode(email, site) {
+    let r; try { r = await appel({ quoi: "code", email, site }); } catch { r = { code: 0 }; }
+    if (r.ok) { adresseVue = email; etape = "code"; ecrireJ(ATTEND, { email, t: Date.now() }); dessiner(); }
+    return r;
+  }
+  function voirCode() { if (!$("#compteDlg").open) ouvrirDlg("#compteDlg"); $("#compteDlg").scrollTop = 0; if (matchMedia("(pointer: coarse)").matches) document.activeElement?.blur(); else $("#compteCode")?.focus(); } // au doigt, le clavier cacherait « Regardez dans vos spams »
   $("#compteDlg").addEventListener("close", () => { if (etape === "mdp") { etape = "adresse"; dessiner(); } });
   const erreur = (t) => { const e = $("#compteErreur"); if (e) { e.textContent = t; e.hidden = false; } };
   async function action(c, b) {
@@ -186,8 +193,8 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
       const email = $("#compteMail").value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return erreur("Vérifiez votre adresse e-mail.");
       const dit = b.textContent; b.disabled = true; b.textContent = "Envoi en cours…"; // le serveur d'e-mails répond en 10 à 15 s
-      let r; try { r = await appel({ quoi: "code", email, site: $("#compteSite").value }); } catch { r = { code: 0 }; } b.disabled = false; b.textContent = dit;
-      if (r.ok) { adresseVue = email; etape = "code"; ecrireJ(ATTEND, { email, t: Date.now() }); dessiner(); $("#compteDlg").scrollTop = 0; return matchMedia("(pointer: coarse)").matches ? document.activeElement?.blur() : $("#compteCode")?.focus(); } // au doigt, le clavier cacherait « Regardez dans vos spams »
+      const r = await demanderCode(email, $("#compteSite").value); b.disabled = false; b.textContent = dit;
+      if (r.ok) return voirCode();
       return erreur(r.code === 429 ? "Trop de demandes : réessayez dans une heure." : r.code === 422 ? "Vérifiez votre adresse e-mail." : r.code === 0 ? "Pas de réseau : réessayez une fois connecté." : "L'e-mail n'a pas pu partir. Réessayez plus tard.");
     }
     if (c === "voir") { const i = b.parentElement.querySelector("input"), vu = i.type === "password"; i.type = vu ? "text" : "password"; b.textContent = vu ? "Cacher" : "Voir"; return i.focus(); }
@@ -231,7 +238,7 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
     }
     if (c === "supprimer") {
       $("#compteDlg").close();
-      if (!(await demander("Supprimer votre compte et toutes vos données en ligne ? Vos potagers restent sur cet appareil."))) return;
+      if (!(await demander("Supprimer votre compte et toutes vos données en ligne ? Vos potagers restent sur cet appareil. Pour rouvrir l'appli plus tard, il faudra créer un nouveau compte."))) return;
       let r; try { r = await appel({ quoi: "supprimer", jeton: st.jeton }); } catch { r = {}; }
       if (!r.ok) return info("La suppression n'a pas pu se faire : vérifiez votre connexion, puis réessayez.");
       return oublier("Compte et données en ligne supprimés. Vos potagers restent sur cet appareil.");
@@ -311,5 +318,7 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
   setInterval(() => { if (st && !document.hidden) synchro(); }, 30000);
   addEventListener("online", () => synchro());
   document.addEventListener("visibilitychange", () => { if (st) synchro(); });
-  return { synchro, connecte: () => !!st };
+  return { synchro, connecte: () => !!st, adresse: () => adresseVue,
+    envoyerCode: async (email, site) => { const r = await demanderCode(email, site); if (r.ok) voirCode(); return !!r.ok; },
+    reprendre: () => { if (!st && etape === "code") voirCode(); } };
 }

@@ -712,8 +712,8 @@ $("#plusEau").onclick = eau.ouvrir;
 const meteo = creerMeteo({ signaler: (l) => signaler("meteo", l), isoJour: () => isoJour(), $, esc, etat: () => S, culture: (id) => CULTURE[id], casesValides: apres.casesAn, enTerre: (id, serre, m) => pousse(CULTURE[id], serre, m) > 0, nomBas: (c) => nomBas(c), memo, rendre, ouvrirDlg, ouvrirPlanche: (p) => { $('.onglet[data-v="plan"]').click(); if (S.terrain) ouvrirPlanche(p); else document.querySelector(`#jardin [data-id="${p.id}"]`)?.scrollIntoView({ block: "center" }); } });
 creerRetour({ $, ouvrirDlg });
 creerComplete({ $, info: (t) => info(t), ouvrirDlg, isoJour: () => isoJour() });
-creerSondage({ $, info: (t) => info(t), ouvrirDlg });
-creerCompte({ $, esc: (t) => esc(t), info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg });
+const monCompte = creerCompte({ $, esc: (t) => esc(t), info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg });
+creerSondage({ $, info: (t) => info(t), ouvrirDlg, compte: monCompte });
 creerVue3d({ $, etat: () => S, info: (t) => info(t), ouvrirDlg, plants: tousPlants, plantsAn: apres.plantsAn, fiche: fiche3d, meteo, pousse: (id, serre, m) => pousse(CULTURE[id], serre, m), recolte: (id, serre) => cal(CULTURE[id], serre).rec, gestes, kgMois });
 // Vue 3D : ce qui est planté là où l'on touche. o : planche ou élément du jardin ; t : le plant touché, s'il y en a un ; la : dit ce qui est en terre au mois regardé (absent : tout le plan).
 function fiche3d(o, t, la) {
@@ -1537,7 +1537,7 @@ voix = creerVoix({ etat: () => S, avec: (s, f) => { const x = S; S = s; try { re
   gain: (s) => { const av = ((x) => { S = s; try { return bilan(); } finally { S = x; } })(S), ap = bilan(), kg = ap.kg - av.kg, eur = ap.eur - av.eur; const l = [kg > 0.004 && (kg < 1 ? Math.round(kg * 1000) + " g" : kgBandeau(kg) + " kg"), eur >= 0.5 && `${eurEst(eur)} €`].filter(Boolean); return l.length ? "+ " + l.join(" · ") : ""; }, ouverte: () => (document.body.dataset.vue === "plan" && ouverte) || "", $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg, nomBas, plants, casesDe, nouvellePlanche, reperes: jardin.reperes, poserPres: jardin.poserPres, nouvelObjet: jardin.nouvelObjet, placerObjet: jardin.placerObjet, recopier: jardin.recopier, mettreTerrain: jardin.mettreTerrain, regler: jardin.regler, dansLaSerre: jardin.dansLaSerre, agencerSerre: jardin.agencerSerre, contour: jardin.contour, tourDuTerrain: jardin.tourDuTerrain, tailleDite: jardin.tailleDite, choisi: jardin.choisi, genre: (p, g) => sol.genre(p, g), nomType: jardin.nomType, preciser: (l) => journal.preciser(l),
   montrerPlanche: (p) => { allerA("plan"); if (S.terrain) { versJardin(); if (p) jardin.ouvrir(p); } } });
 allerA("plan"); // partout, on ouvre sur le plan ; un point sur « Au jardin » dit s'il y a du nouveau à y faire
-if (premiereVisite) ouvrirAccueil(true);
+if (premiereVisite || (S.exemple && !monCompte.connecte() && !window.DEMO3D)) ouvrirAccueil(true); // le téléphone a pu fermer l'appli le temps de lire le code reçu par e-mail
 // L'app reste ouverte des jours sur un téléphone : on remet la date à jour au retour.
 let jourVu = isoJour();
 document.addEventListener("visibilitychange", () => { if (!document.hidden && isoJour() !== jourVu) { jourVu = isoJour(); moisN = ceMoisN(); rendre(); } });

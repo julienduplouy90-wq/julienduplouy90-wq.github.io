@@ -13,8 +13,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/mister-180.png">
   <link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=131">
-  <script src="demo3d.js?v=131"></script>
+  <link rel="stylesheet" href="style.css?v=132">
+  <script src="demo3d.js?v=132"></script>
 </head>
 <body>
   <header class="top">
@@ -175,7 +175,7 @@
       <button type="button" class="btn" id="v3Son" aria-pressed="true">Son de la vue 3D : oui</button>
       <p class="note">Un petit bruit de jardin quand la 3D s'ouvre. Il se tait si votre iPhone est en mode silencieux.</p>
       <p class="note total" data-total hidden></p>
-      <p class="note">Sans compte, votre potager et votre carnet restent sur cet appareil. Avec un compte, ils sont aussi gardés en ligne, avec la photo vue du ciel, pour les retrouver sur un autre appareil. L'app compte les visites, sans savoir qui vous êtes. Votre e-mail, demandé à l'entrée, sert à vous envoyer des nouvelles et des conseils de Mister Potager ; il est gardé avec vos réponses aux deux questions d'accueil. Il n'est ni vendu ni partagé, et vous pouvez l'effacer avec le bouton ci-dessous, sans perdre l'accès à l'appli. « Trouver mon terrain vu du ciel » envoie l'adresse ou la position à l'IGN, service public ; la météo envoie la position du potager à l'institut météorologique norvégien (MET Norway). « Sauvegarder » crée un fichier à garder ou à recharger sur un autre appareil.</p>
+      <p class="note">Votre potager et votre carnet sont gardés sur cet appareil et en ligne, dans votre compte, avec la photo vue du ciel, pour les retrouver sur un autre appareil. L'app compte les visites, sans savoir qui vous êtes. Votre e-mail, demandé à l'entrée, sert à votre compte et à vous envoyer des nouvelles et des conseils de Mister Potager ; il est gardé avec vos réponses aux deux questions d'accueil. Il n'est ni vendu ni partagé, et vous pouvez le retirer de nos envois avec le bouton ci-dessous, sans perdre l'accès à l'appli. « Trouver mon terrain vu du ciel » envoie l'adresse ou la position à l'IGN, service public ; la météo envoie la position du potager à l'institut météorologique norvégien (MET Norway). « Sauvegarder » crée un fichier à garder ou à recharger sur un autre appareil.</p>
       <button type="button" class="lien" id="btnRetraitMail">Effacer mon e-mail et ne plus rien recevoir</button>
       <p class="liens-legaux" id="liensLegaux"><a href="https://misterpotager.com/mentions-legales.html" target="_blank" rel="noopener">Mentions légales</a> · <a href="https://misterpotager.com/vos-donnees.html" target="_blank" rel="noopener">Vos données</a></p>
       <details class="credits"><summary>Crédits photos</summary>
@@ -338,13 +338,13 @@
         </div>
       </div>
       <div id="sondMail" hidden>
-        <h2 id="sondTitre2">Votre e-mail pour entrer</h2>
-        <p class="note" id="sondTxt2">L'appli est gratuite. En échange, nous vous envoyons des nouvelles et des conseils de Mister Potager.</p>
+        <h2 id="sondTitre2">Créez votre compte gratuit</h2>
+        <p class="note" id="sondTxt2">Votre potager est gardé en ligne : vous le retrouvez sur tous vos appareils. Nous vous envoyons un code par e-mail pour entrer.</p>
         <label>Votre e-mail<input type="email" id="sondEmail" autocomplete="email" inputmode="email" maxlength="200" enterkeyhint="send" placeholder="vous@exemple.fr"></label>
         <input type="text" id="sondSite" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="accord" id="sondAccordL"><input type="checkbox" id="sondAccord"><span>J'accepte de recevoir par e-mail des nouvelles et des conseils de Mister Potager.</span></label>
         <p class="alerte" id="sondErreur" role="alert" hidden></p>
-        <div class="sond-duo"><button type="button" class="btn" id="sondNon" hidden>Annuler</button><button class="btn plein" id="sondOk">Entrer dans l'appli</button></div>
+        <div class="sond-duo"><button type="button" class="btn" id="sondNon" hidden>Annuler</button><button class="btn plein" id="sondOk">Recevoir mon code</button></div>
         <p class="note">Votre adresse n'est ni vendue ni partagée. Vous pouvez la faire effacer à tout moment dans les Réglages, et continuer à utiliser l'appli. <a href="https://misterpotager.com/vos-donnees.html" target="_blank" rel="noopener">Vos données</a></p>
       </div>
       <button type="button" class="lien" id="sondCompte" data-compte>J'ai déjà un compte : me connecter</button>
@@ -478,7 +478,7 @@
       <button type="button" class="btn plein" id="terCiel">Trouver mon terrain vu du ciel</button>
       <p class="note">Avec votre adresse : forme, surface et bâtiments se placent tout seuls.</p>
       <button type="button" class="lien" id="terPhoto">Utiliser ma propre photo</button><input type="file" id="terFichier" accept="image/*" hidden>
-      <p class="note">Une capture d'écran de Google Earth ou de Géoportail, avec sa barre d'échelle. Sans compte, elle reste sur cet appareil.</p>
+      <p class="note">Une capture d'écran de Google Earth ou de Géoportail, avec sa barre d'échelle. Elle est gardée avec votre potager, sur cet appareil et dans votre compte.</p>
       <button type="button" class="lien" id="terRecaler" hidden>Tourner ou déplacer la photo</button>
       <button type="button" class="lien" id="terSansPhoto" hidden>Retirer la photo du plan</button>
       <div class="ter-formes" id="terFormes" role="group" aria-label="Forme du terrain"></div>
@@ -614,34 +614,34 @@
   </dialog>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="data.js?v=131"></script>
-  <script src="varietes.js?v=131"></script>
-  <script src="credits.js?v=131"></script>
-  <script src="forme.js?v=131"></script>
-  <script src="ciel.js?v=131"></script>
-  <script src="jardin.js?v=131"></script>
-  <script src="parler.js?v=131"></script>
-  <script src="voix.js?v=131"></script>
-  <script src="sol.js?v=131"></script>
-  <script src="journal.js?v=131"></script>
-  <script src="jeu.js?v=131"></script>
-  <script src="depenses.js?v=131"></script>
-  <script src="protege.js?v=131"></script>
-  <script src="poules.js?v=131"></script>
-  <script src="eau.js?v=131"></script>
-  <script src="potagers.js?v=131"></script>
-  <script src="quantites.js?v=131"></script>
-  <script src="ranger.js?v=131"></script>
-  <script src="apres.js?v=131"></script>
-  <script src="suite.js?v=131"></script>
-  <script src="dossier.js?v=131"></script>
-  <script src="meteo.js?v=131"></script>
-  <script src="complete.js?v=131"></script>
-  <script src="sondage.js?v=131"></script>
-  <script src="compte.js?v=131"></script>
-  <script src="retour.js?v=131"></script>
-  <script src="realisme.js?v=131"></script><script src="pousse.js?v=131"></script><script src="vue3d.js?v=131"></script>
-  <script src="app.js?v=131"></script>
-  <script src="presence.js?v=131"></script>
+  <script src="data.js?v=132"></script>
+  <script src="varietes.js?v=132"></script>
+  <script src="credits.js?v=132"></script>
+  <script src="forme.js?v=132"></script>
+  <script src="ciel.js?v=132"></script>
+  <script src="jardin.js?v=132"></script>
+  <script src="parler.js?v=132"></script>
+  <script src="voix.js?v=132"></script>
+  <script src="sol.js?v=132"></script>
+  <script src="journal.js?v=132"></script>
+  <script src="jeu.js?v=132"></script>
+  <script src="depenses.js?v=132"></script>
+  <script src="protege.js?v=132"></script>
+  <script src="poules.js?v=132"></script>
+  <script src="eau.js?v=132"></script>
+  <script src="potagers.js?v=132"></script>
+  <script src="quantites.js?v=132"></script>
+  <script src="ranger.js?v=132"></script>
+  <script src="apres.js?v=132"></script>
+  <script src="suite.js?v=132"></script>
+  <script src="dossier.js?v=132"></script>
+  <script src="meteo.js?v=132"></script>
+  <script src="complete.js?v=132"></script>
+  <script src="sondage.js?v=132"></script>
+  <script src="compte.js?v=132"></script>
+  <script src="retour.js?v=132"></script>
+  <script src="realisme.js?v=132"></script><script src="pousse.js?v=132"></script><script src="vue3d.js?v=132"></script>
+  <script src="app.js?v=132"></script>
+  <script src="presence.js?v=132"></script>
 </body>
 </html>
