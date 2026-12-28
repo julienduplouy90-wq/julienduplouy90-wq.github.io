@@ -2,7 +2,8 @@
 
 Une page sans build : `index.html`, `style.css`, `annee.js`, `visite.js`, `ciel.js`, et deux pages de texte : `mentions-legales.html`, `vos-donnees.html` (à tenir à jour dès que l'appli garde ou envoie autre chose). L'application elle-même est dans `planif-potager/`.
 
-- **Adresse de l'application** : `app/`, à côté de cette page (trois liens et `data-appli` dans `index.html`).
+- **Adresse de l'application** : `app/`, à côté de cette page (boutons, barre `#suivre` et `data-appli` dans `index.html`).
+- **Boutons** : un par grande partie ; sur téléphone, `appel.js` en garde un en bas de l'écran quand aucun autre n'est visible.
 - **En ligne** : https://misterpotager.com/ depuis le 2026-12-26, l'application sous `/app/`, par `planif-potager/deploy-hostinger.mjs` (les deux partent ensemble).
 - **Images** : `img/jardin-01` à `jardin-12` (vue 3D « Mois par mois » du potager d'exemple, `-p` pour les téléphones), `semaine`, `recoltes`, `depenses` (vrais écrans). Les textes et kilos de `annee.js` viennent du même potager : si on refait les images, relever aussi les textes.
 - **3D dans la page** (`visite.js`) : un film court tourne en boucle ; au toucher (ou dès que la souris passe dessus), la vraie application prend sa place dans le même cadre (`app/?demo3d&cadre` ou `?demo3d=poules&cadre`, adresse dans `data-appli` de la balise `html`). Glisser de côté tourne le jardin, glisser en hauteur ou la molette fait défiler la page. Hors de l'écran, la 3D se ferme et le film reprend. Le mode démo (`planif-potager/demo3d.js`) montre un jardin d'exemple avec une mémoire à part : le potager du visiteur n'est jamais lu ni modifié, rien n'est envoyé. Pour l'essayer en local, servir une copie de ce dossier avec `planif-potager/` copié dans `app/`.

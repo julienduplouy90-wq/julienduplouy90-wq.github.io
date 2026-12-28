@@ -17,7 +17,7 @@
   <link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="img/mister-180.png">
   <link rel="preload" href="polices/mister.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <section class="jardin" id="haut">
@@ -30,7 +30,7 @@
       <div>
         <h1>Voyez votre potager avant de planter</h1>
         <p>Dessinez vos planches, choisissez vos légumes. Mister Potager vous dit quand semer, quoi récolter et combien.</p>
-        <a class="bouton" href="app/">Ouvrir l'application</a>
+        <a class="bouton" href="app/">Créer mon potager</a>
         <small>Gratuit pour le moment, avec un compte. Sans installation.</small>
       </div>
       <div class="vue" id="vue"><img class="la" src="img/jardin-07.webp" srcset="img/jardin-07-p.webp 720w, img/jardin-07.webp 1046w" sizes="(max-width: 860px) 100vw, 58vw" width="1046" height="842" alt="Jardin en 3D vu de haut : maison, serre, trois planches de légumes, arbres fruitiers et haie" fetchpriority="high"></div>
@@ -77,6 +77,7 @@
           <li><b>Touchez votre terrain</b>Le plan prend sa forme et ses vraies mesures. La maison se place toute seule.</li>
           <li><b>Dessinez votre potager</b>36 cultures, de la tomate à la fraise, chacune à la place qu'elle prendra en terre. L'application vous prévient quand deux voisins se gênent.</li>
         </ol>
+        <a class="bouton" href="app/">Partir de mon jardin</a>
       </div>
     </section>
 
@@ -85,6 +86,7 @@
         <h2>Entrez dans votre jardin</h2>
         <p>La vue 3D reprend votre plan tel quel. Essayez-la ici : tournez le jardin, touchez un légume pour savoir ce que c'est, faites passer les mois.</p>
         <small>Un jardin d'exemple, dans la vraie vue 3D de l'application.</small>
+        <a class="bouton" href="app/">Voir mon jardin en 3D</a>
       </div>
       <div class="film" data-visite=""><video src="img/visite.mp4" poster="img/visite.webp" width="1040" height="650" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button"><span class="film-mot" role="status">Touchez pour prendre la main</span></button></div>
     </section>
@@ -98,6 +100,7 @@
       </div>
     </section>
     <p class="exemple">Écrans de l'application, avec un potager d'exemple.</p>
+    <div class="appel"><p>Et chez vous, cette semaine ?</p><a class="bouton" href="app/">Créer mon potager</a></div>
 
     <section class="dire bande">
       <div><h2>Les mains dans la terre ? Dites-le</h2><p>Dictez avec le micro du clavier de votre téléphone. Le plan change en direct ou le carnet se remplit, et vous pouvez tout annuler.</p></div>
@@ -120,6 +123,7 @@
         <div><dt>Les protections</dt><dd>Voile, tunnel ou filet : lequel, pour quel légume, à quel moment.</dd></div>
         <div><dt>Le dossier à imprimer</dt><dd>Plan, calendrier et liste de graines, dans un PDF.</dd></div>
       </dl>
+      <a class="bouton" href="app/">Faire mon potager</a>
     </section>
 
     <section class="questions bande" id="questions">
@@ -144,11 +148,13 @@
     </section>
 
     <section class="fin bande">
-      <div><h2>Commencez par une planche</h2><p>Trois légumes suffisent pour voir le calendrier et les premiers kilos.</p><a class="bouton" href="app/">Ouvrir l'application</a></div>
+      <div><h2>Commencez par une planche</h2><p>Trois légumes suffisent pour voir le calendrier et les premiers kilos.</p><a class="bouton" href="app/">Créer mon potager</a><small>Gratuit pour le moment, sans carte bancaire.</small></div>
       <img src="img/mister.webp" width="600" height="601" loading="lazy" alt="Mister Potager, une tomate à lunettes de soleil">
     </section>
   </main>
   <footer><span>Mister Potager</span><a href="mailto:contact@misterpotager.com">contact@misterpotager.com</a><a href="mentions-legales.html">Mentions légales</a><a href="vos-donnees.html">Vos données</a><span>Photos de légumes : crédits dans les réglages de l'application</span></footer>
+  <div class="suivre" id="suivre" hidden><a class="bouton" href="app/">Créer mon potager</a></div>
+  <script src="appel.js?v=1"></script>
   <script src="annee.js?v=2"></script>
   <script src="visite.js?v=4"></script>
   <script src="app/presence.js?v=1" defer></script>
