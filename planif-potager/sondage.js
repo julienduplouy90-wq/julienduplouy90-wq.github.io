@@ -3,9 +3,9 @@
    celle du niveau (débutant, intermédiaire, avancé ; demande du 2026-12-27, v126), puis l'e-mail et la case « J'accepte de recevoir… », obligatoire aussi (choix de l'utilisateur :
    une seule liste, « nouvelles » dans attente.php, sans tri). La case n'est jamais cochée d'avance, et on peut se retirer
    dans les Réglages sans perdre l'accès. La fenêtre ne se ferme pas avant, et revient à chaque ouverture.
-   Compte obligatoire depuis la v132 (demande de l'utilisateur, 2026-12-28) : l'e-mail donné, un code part tout seul et la fenêtre
-   du compte (compte.js) s'ouvre par-dessus ; on entre une fois le code tapé. Déjà entré sans compte : seul l'e-mail est redemandé.
-   Sans réseau, serveur en panne ou code qui ne part pas : on laisse entrer, et on redemande à la visite suivante. Au jardin, l'appli doit s'ouvrir. */
+   Compte obligatoire depuis la v132 (demande de l'utilisateur, 2026-12-28) : l'e-mail donné, on entre tout de suite (v133, demande du même jour) ; un code part
+   pendant ce temps, et un rappel reste en haut de l'appli jusqu'à ce qu'il soit tapé (compte.js). Déjà entré sans compte : seul l'e-mail est redemandé.
+   Sans réseau ou serveur en panne : on laisse entrer, et on redemande à la visite suivante. Au jardin, l'appli doit s'ouvrir. */
 function creerSondage({ $, info, ouvrirDlg, compte }) {
   const FAIT = "planif-potager-sondage", DONNE = "planif-potager-email", ATTENTE = "planif-potager-sondage-attente", NIV = "planif-potager-niveau", ATTENTE_N = "planif-potager-niveau-attente", NIVEAUX = ["debutant", "intermediaire", "avance"];
   const lire = (k) => { try { return localStorage.getItem(k); } catch { return "x"; } }; // stockage bloqué : on ne demande rien
@@ -27,10 +27,10 @@ function creerSondage({ $, info, ouvrirDlg, compte }) {
     $("#sondErreur").hidden = true; $("#sondCompte").hidden = n === 3 || seul || retrait || !!lire("planif-potager-compte");
     const ancien = !!lire(DONNE); // déjà entré avant le compte obligatoire, ou déconnecté : l'accord est déjà donné
     $("#sondAccordL").hidden = retrait || ancien; $("#sondTitre2").textContent = retrait ? "Ne plus recevoir d'e-mails" : ancien ? "Votre compte pour entrer" : "Créez votre compte gratuit";
-    $("#sondTxt2").textContent = ancien ? "Votre potager est toujours là. Avec un compte, il est aussi gardé en ligne : vous le retrouvez si vous changez d'appareil. Nous vous envoyons un code par e-mail." : "Votre potager est gardé en ligne : vous le retrouvez sur tous vos appareils. Nous vous envoyons un code par e-mail pour entrer.";
+    $("#sondTxt2").textContent = ancien ? "Votre potager est toujours là. Avec un compte, il est aussi gardé en ligne : vous le retrouvez si vous changez d'appareil. Nous vous envoyons un code par e-mail pour le valider." : "Votre potager est gardé en ligne : vous le retrouvez sur tous vos appareils. Nous vous envoyons un code par e-mail pour valider le compte.";
     $("#sondTxt2").hidden = retrait; $("#sondOk").textContent = libelle(); $("#sondNon").hidden = !retrait;
   }
-  const libelle = () => (retrait ? "Retirer mon adresse" : compte.connecte() ? "Entrer dans l'appli" : "Recevoir mon code");
+  const libelle = () => (retrait ? "Retirer mon adresse" : compte.connecte() ? "Entrer dans l'appli" : "Créer mon compte");
   const erreur = (t) => { $("#sondErreur").textContent = t; $("#sondErreur").hidden = false; };
   function fin(texte, bouton = "Fermer") { verrou = false; $("#sondFini").textContent = texte; $("#sondFermer").textContent = bouton; etape(3); }
   const entrer = () => { verrou = false; D.close(); };
@@ -54,14 +54,13 @@ function creerSondage({ $, info, ouvrirDlg, compte }) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { erreur("Vérifiez votre adresse e-mail."); return $("#sondEmail").focus(); }
     const accord = !retrait && !lire(DONNE);
     if (accord && !$("#sondAccord").checked) { erreur("Cochez la case pour entrer dans l'appli."); return $("#sondAccord").focus(); }
-    b.disabled = true; if (!retrait && !compte.connecte()) b.textContent = "Envoi du code…"; // 10 à 15 s
+    b.disabled = true;
     try {
       if (retrait || accord) await envoyer(retrait ? { quoi: "retrait", email } : { quoi: "nouvelles", email, choix, niveau: niveau(), accord: true, site: $("#sondSite").value });
       if (retrait) { $("#sondEmail").value = ""; fin("C'est fait : votre adresse est effacée, vous ne recevrez plus aucun e-mail de Mister Potager."); }
       else {
-        ecrire(DONNE, "1");
-        if (compte.connecte()) entrer();
-        else if (!(await compte.envoyerCode(email, $("#sondSite").value))) fin("Le code n'a pas pu partir. Vous pouvez entrer quand même : nous vous le redemanderons la prochaine fois. Votre potager reste sur cet appareil.", "Entrer dans l'appli");
+        ecrire(DONNE, "1"); entrer();
+        if (!compte.connecte()) compte.inscrire(email, $("#sondSite").value); // le code part pendant qu'on entre
       }
       $("#sondAccord").checked = false;
     } catch (x) {
@@ -71,16 +70,15 @@ function creerSondage({ $, info, ouvrirDlg, compte }) {
     }
     b.disabled = false; b.textContent = libelle();
   });
-  // Code tapé : on entre. Un compte tout neuf créé par « J'ai déjà un compte » ne remplace pas les questions.
+  // Connecté : on entre. Un compte tout neuf créé par « J'ai déjà un compte » ne remplace pas les questions.
   addEventListener("mister-connecte", (e) => { $("#sondCompte").hidden = true; $("#sondOk").textContent = libelle(); if (verrou && (lire(DONNE) || !e.detail.nouveau)) { ecrire(DONNE, "1"); entrer(); } });
   // Réglages : se retirer des e-mails (nouvelles et liste d'attente).
   $("#btnRetraitMail").onclick = () => { $("#reglages").close(); seul = false; retrait = true; etape(2); ouvrirDlg("#sondDlg"); };
   // Dès l'ouverture, par-dessus l'accueil. L'ancienne adresse mène à la nouvelle, qui demandera ; qui a déjà répondu passe à l'e-mail.
   function poser() {
-    if (window.DEMO3D || lire(DONNE) === "x" || (lire(DONNE) && compte.connecte()) || !navigator.onLine || /\.hostingersite\.com$/.test(location.hostname)) return;
+    if (window.DEMO3D || lire(DONNE) === "x" || (lire(DONNE) && (compte.connecte() || compte.aValider())) || !navigator.onLine || /\.hostingersite\.com$/.test(location.hostname)) return;
     const deja = lire(FAIT); choix = deja === "passe" ? "" : deja || "";
     verrou = true; retrait = false; etape(lire(DONNE) ? 2 : !choix ? 1 : niveau() ? 2 : "niveau"); $("#sondEmail").value = compte.adresse(); ouvrirDlg("#sondDlg");
-    if (lire(DONNE)) compte.reprendre(); // un code est attendu : l'appli avait été fermée le temps de lire l'e-mail
   }
   // Déjà entré avant cette question : elle est posée une seule fois, seule, et peut être passée. Jamais par-dessus une autre fenêtre.
   function demanderNiveau() {

@@ -1,11 +1,11 @@
 "use strict";
-/* Compte et sauvegarde en ligne (compte.php). Obligatoire à l'entrée depuis la v132 (sondage.js) ; sans réseau, l'app s'ouvre quand même.
+/* Compte et sauvegarde en ligne (compte.php). Demandé à l'entrée depuis la v132 (sondage.js) ; tant que le code n'est pas tapé, un rappel reste en haut de l'app (rappel()).
    Ce qui part en ligne : tous les potagers de l'appareil (plan, carnet de récolte, historique, notes), tels qu'ils sont
    enregistrés dans le navigateur, et leur photo vue du ciel, envoyée à part et une seule fois (photos()).
    Synchronisation : rien n'est jamais écrasé sans prévenir. Si deux appareils ont changé, les deux versions sont gardées
    (la seconde sous un nom « (version du …) ») et la personne choisit celle à supprimer. Hors ligne, l'app continue ;
    l'envoi se fait au retour du réseau.
-   Déménagement : l'ancienne adresse propose à chaque ouverture d'« emporter » ses potagers vers NOUVELLE_ADRESSE (le navigateur
+   Déménagement : l'ancienne adresse envoie tout droit vers NOUVELLE_ADRESSE, avec ses potagers (le navigateur
    garde les potagers par adresse : ils ne suivent pas d'eux-mêmes). Ils voyagent dans l'adresse après le « # », jamais envoyés
    à un serveur, et restent aussi à l'ancienne adresse. Sans potager, on passe directement à la nouvelle. */
 const NOUVELLE_ADRESSE = "https://misterpotager.com/app/"; // depuis le 2026-12-26 ; l'ancienne adresse est en .hostingersite.com
@@ -133,7 +133,7 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
 
   /* ---------- La fenêtre « Se connecter » / « Mon compte », ouverte par tout bouton data-compte ---------- */
   // Le temps d'aller lire l'e-mail, le téléphone peut fermer l'appli : on retient qu'un code est attendu (il vaut 1 h).
-  const ATTEND = "planif-potager-code", attendu = lireJ(ATTEND, null), encore = attendu && attendu.email && Date.now() - attendu.t < 3600000;
+  const VALIDER = "planif-potager-a-valider", ATTEND = "planif-potager-code", attendu = lireJ(ATTEND, null), encore = attendu && attendu.email && Date.now() - attendu.t < 3600000;
   let etape = encore ? "code" : "adresse", adresseVue = encore ? attendu.email : "";
   const quandTxt = (iso) => iso ? new Date(iso).toLocaleString("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "";
   function dessiner() {
@@ -174,7 +174,7 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
   }
   // parCode : première fois ou mot de passe oublié, c'est le moment d'en choisir un.
   function connecter(email, r, parCode) {
-    st = { email: email.toLowerCase(), jeton: r.jeton, version: null, signature: "", mdp: !!r.mdp }; garder(); etape = parCode ? "mdp" : "adresse"; adresseVue = ""; ecrireJ(ATTEND, null);
+    st = { email: email.toLowerCase(), jeton: r.jeton, version: null, signature: "", mdp: !!r.mdp }; garder(); etape = parCode ? "mdp" : "adresse"; adresseVue = ""; ecrireJ(ATTEND, null); ecrireJ(VALIDER, null); rappel();
     etatTxt = "Première sauvegarde en cours…"; dessiner(); info(r.nouveau ? "Compte créé ✔ Vos potagers partent en ligne." : "Connecté ✔");
     dispatchEvent(new CustomEvent("mister-connecte", { detail: { nouveau: !!r.nouveau } }));
     return synchro();
@@ -182,9 +182,24 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
   // Un code part vers cette adresse. 1 : parti, l'écran du code s'affiche. Sinon, la réponse du serveur (0 : pas de réseau).
   async function demanderCode(email, site) {
     let r; try { r = await appel({ quoi: "code", email, site }); } catch { r = { code: 0 }; }
-    if (r.ok) { adresseVue = email; etape = "code"; ecrireJ(ATTEND, { email, t: Date.now() }); dessiner(); }
+    if (r.ok) { adresseVue = email; etape = "code"; ecrireJ(ATTEND, { email, t: Date.now() }); if (lireJ(VALIDER, null)) ecrireJ(VALIDER, email); dessiner(); }
     return r;
   }
+  /* Inscrit, compte pas encore validé : on se sert de l'appli, le potager reste sur l'appareil, et un rappel attend le code. */
+  let envoi = "";
+  const codeAttendu = () => { const a = lireJ(ATTEND, null); return !!(a && a.email && Date.now() - a.t < 3600000); };
+  function rappel() {
+    const m = !st && lireJ(VALIDER, null); $("#valider").hidden = !m; if (!m) return;
+    const parti = codeAttendu(), b = $("#validerOk");
+    $("#validerTxt").textContent = envoi === "part" ? `Nous envoyons un code à ${m}…` : parti ? `Tapez le code envoyé à ${m}. Il est souvent dans les spams.` : envoi === "rate" ? "Le code n'a pas pu partir. Votre potager reste sur cet appareil en attendant." : "Votre potager n'est que sur cet appareil. Un code par e-mail, et il est aussi gardé en ligne.";
+    b.textContent = parti ? "Taper mon code" : "Recevoir un code"; b.disabled = envoi === "part";
+  }
+  async function envoyerRappel(email, site) {
+    envoi = "part"; rappel(); const r = await demanderCode(email, site); envoi = r.ok ? "" : "rate"; rappel();
+    if (!r.ok) info(r.code === 429 ? "Trop de demandes : réessayez dans une heure." : r.code === 0 ? "Pas de réseau : réessayez une fois connecté." : "Le code n'a pas pu partir. Réessayez plus tard.");
+    return r.ok;
+  }
+  $("#validerOk").onclick = async () => { const m = lireJ(VALIDER, ""); if (codeAttendu()) { if (etape !== "code") { etape = "code"; adresseVue = lireJ(ATTEND, null).email; } dessiner(); voirCode(); } else if (await envoyerRappel(m, "")) voirCode(); };
   function voirCode() { if (!$("#compteDlg").open) ouvrirDlg("#compteDlg"); $("#compteDlg").scrollTop = 0; if (matchMedia("(pointer: coarse)").matches) document.activeElement?.blur(); else $("#compteCode")?.focus(); } // au doigt, le clavier cacherait « Regardez dans vos spams »
   $("#compteDlg").addEventListener("close", () => { if (etape === "mdp") { etape = "adresse"; dessiner(); } });
   const erreur = (t) => { const e = $("#compteErreur"); if (e) { e.textContent = t; e.hidden = false; } };
@@ -215,7 +230,7 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
       if (!r.ok) return erreur(r.erreur === "facile" ? "Trop facile à deviner : choisissez-en un autre." : r.erreur === "long" ? "Trop long : 72 caractères au plus, sans caractère spécial rare." : r.code === 0 ? "Pas de réseau : réessayez une fois connecté." : "Cela n'a pas marché. Réessayez dans un instant.");
       st.mdp = true; garder(); etape = "adresse"; dessiner(); return info(r.change ? "Mot de passe changé ✔ Vos autres appareils devront se reconnecter." : "Mot de passe enregistré ✔");
     }
-    if (c === "autre") { etape = "adresse"; ecrireJ(ATTEND, null); return dessiner(); }
+    if (c === "autre") { etape = "adresse"; ecrireJ(ATTEND, null); rappel(); return dessiner(); }
     if (c === "entrer") {
       const code = $("#compteCode").value.replace(/\D/g, "");
       if (code.length !== 6) return erreur("Le code a 6 chiffres.");
@@ -278,19 +293,13 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
     return p;
   }
   async function emporter() {
-    const p = await emballer(); if (vide(p)) { location.href = NOUVELLE_ADRESSE; return; }
-    const colis = await serrer(JSON.stringify(p)); ecrireJ(PARTI, signature(p)); location.href = NOUVELLE_ADRESSE + "#emporter=" + colis;
+    const p = await emballer(); const colis = await serrer(JSON.stringify(p)); ecrireJ(PARTI, signature(p)); location.replace(NOUVELLE_ADRESSE + "#emporter=" + colis);
   }
-  $("#demenage").hidden = !ailleurs;
-  if (ailleurs) $("#btnEmporter").onclick = emporter;
-  function proposerDepart() {
-    const p = paquet(); if (vide(p)) { if (navigator.onLine) location.replace(NOUVELLE_ADRESSE); return; }
-    const parti = lireJ(PARTI, "") === signature(p); // déjà emportés, et rien n'a changé ici depuis
-    $("#partirTxt").textContent = parti ? "Vos potagers y sont déjà. Utilisez cette adresse à partir de maintenant." : "Vos potagers vous suivent en un toucher : plan, carnet de récolte, dépenses et photos. Ils restent aussi ici, rien n'est effacé.";
-    $("#partirOui").textContent = parti ? "Ouvrir misterpotager.com" : "Emporter mes potagers"; $("#partirEncore").hidden = !parti;
-    $("#partirOui").onclick = () => (parti ? (location.href = NOUVELLE_ADRESSE) : emporter()); $("#partirEncore").onclick = emporter; $("#partirNon").onclick = () => $("#partirDlg").close();
-    if (document.querySelector("dialog[open]")) return setTimeout(proposerDepart, 1500);
-    ouvrirDlg("#partirDlg");
+  // À l'ancienne adresse : on va tout droit à la nouvelle, sans message (demande de l'utilisateur, 2026-12-28), avec ses potagers s'ils n'y sont pas déjà.
+  function partir() {
+    if (!navigator.onLine) return void addEventListener("online", partir, { once: true });
+    const p = paquet(); if (vide(p) || lireJ(PARTI, "") === signature(p)) return location.replace(NOUVELLE_ADRESSE);
+    emporter();
   }
   async function accueillir() {
     const m = location.hash.match(/^#emporter=([jz][A-Za-z0-9_-]+)$/); if (!m) return;
@@ -307,10 +316,10 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
   }
 
   /* ---------- Démarrage ---------- */
-  dessiner();
+  dessiner(); rappel(); addEventListener("focus", rappel);
   addEventListener("load", () => {
     try { const m = sessionStorage.getItem(FLASH); if (m) { sessionStorage.removeItem(FLASH); setTimeout(() => info(m), 600); } } catch { /* rien */ }
-    if (ailleurs) proposerDepart(); else accueillir();
+    if (ailleurs) partir(); else accueillir();
     if (st && !st.sansVue) { const p = paquet(); if (st.signature && st.signature === signature(p, true)) st.signature = signature(p); st.sansVue = 1; garder(); } // empreintes d'avant la v113
     if (st?.resigner) { st.signature = signature(paquet()); delete st.resigner; garder(); }
     if (st) setTimeout(synchro, 1500);
@@ -319,6 +328,5 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
   addEventListener("online", () => synchro());
   document.addEventListener("visibilitychange", () => { if (st) synchro(); });
   return { synchro, connecte: () => !!st, adresse: () => adresseVue,
-    envoyerCode: async (email, site) => { const r = await demanderCode(email, site); if (r.ok) voirCode(); return !!r.ok; },
-    reprendre: () => { if (!st && etape === "code") voirCode(); } };
+    aValider: () => !!lireJ(VALIDER, null), inscrire: (email, site) => { ecrireJ(VALIDER, email); envoyerRappel(email, site); } };
 }

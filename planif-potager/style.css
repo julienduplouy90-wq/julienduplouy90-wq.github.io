@@ -1102,7 +1102,6 @@ body.epure .panneau:not(.leger) .ligne-nom { flex-wrap: wrap; } body.epure .pann
 .deux-liens { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 10px; } .bienvenue .deux-liens .lien { padding: 0 8px; } #sondCompte { align-self: center; min-height: 44px; font-size: 16px; } #compteDlg h2 { margin: 0; } .mdp { position: relative; display: block; } .mdp input { width: 100%; padding-right: 76px !important; } .mdp .lien { position: absolute; right: 4px; top: 0; height: 100%; padding: 0 10px; font-size: 15px; } #compteZone .actions { align-items: center; } #compteZone .actions .lien { align-self: center; min-height: 44px; padding: 0 8px; font-size: 16px; } #compteDlg [hidden] { display: none; } .sinon { border-top: 1px solid var(--ligne); padding-top: 12px; display: grid; gap: 10px; } .sinon .btn { justify-content: center; min-height: 48px; }
 #compteZone { display: grid; gap: 10px; } #compteZone p { margin: 0; } #compteZone input:not(.piege) { font: inherit; min-height: 48px; border: 1.5px solid #8a9489; border-radius: 12px; padding: 0 12px; background: #fff; color: inherit; } #compteZone [hidden] { display: none !important; }
 .lien.rouge { color: #b3261e; }
-.demenage { background: #fff5da; border-radius: 12px; padding: 12px 14px; display: grid; gap: 10px; } .demenage p { margin: 0; } .demenage[hidden] { display: none; }
 .liens-legaux { margin: 0; font-size: 14px; color: var(--gris); } .liens-legaux a, #sondMail .note a { color: var(--vert); }
 
 /* Vue 3D (vue3d.js) : plein écran */
@@ -1241,3 +1240,10 @@ html { touch-action: pan-x pan-y; }
 .ret-genres span { display: grid; place-items: center; min-height: 46px; padding: 0 7px; border: 1.5px solid var(--ligne); border-radius: 12px; font-size: 15px; font-weight: 500; white-space: nowrap; } .ret-genres input:checked + span { background: var(--vert); border-color: var(--vert); color: #fff; } .ret-genres input:focus-visible + span { outline: 3px solid var(--feuille); outline-offset: 2px; }
 /* L'adresse où écrire en cas de problème : le mot et l'adresse, toujours entiers. */
 .dlg .aide-mail, #compteZone .aide-mail { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 14px; margin: 0; padding: 8px 14px; border-radius: 12px; background: var(--herbe); color: var(--encre); font-size: 15px; } .aide-mail b { font-weight: 600; } .aide-mail a { display: inline-flex; align-items: center; min-height: 44px; color: var(--vert); font-weight: 700; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+
+/* Compte à valider : rappel en haut de l'appli jusqu'au code tapé (compte.js) */
+.valider { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; background: #fff0bf; border: 2px solid #e0a913; border-radius: 14px; padding: 10px 14px; margin: 10px; color: #4a3600; }
+.valider[hidden] { display: none; }
+.valider p { flex: 1 1 200px; margin: 0; font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+.valider b { display: block; font-size: 16px; }
+@media (max-height: 500px) { body[data-vue="plan"] .valider { display: none; } } /* téléphone couché : toute la place au plan, le rappel reste sur les autres pages */

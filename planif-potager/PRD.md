@@ -31,7 +31,7 @@ Décisions de l'utilisateur du 2026-12-25 : l'app deviendra payante pour tous (p
 
 Décision de l'utilisateur du 2026-12-26 (v106) : répondre à la question d'ouverture et donner son e-mail deviennent obligatoires pour utiliser l'appli. La case « nouvelles et conseils » est obligatoire aussi : une seule liste, sans tri. Sans réseau ou serveur en panne, l'appli s'ouvre et redemande à la visite suivante.
 
-Décision de l'utilisateur du 2026-12-28 (v132) : le compte devient obligatoire pour utiliser l'appli (e-mail, puis code à taper), aussi pour ceux qui étaient déjà entrés sans compte ; leur potager est gardé. Sans réseau, serveur en panne ou code qui ne part pas, l'appli s'ouvre et redemande à la visite suivante. Remplace le « compte facultatif » du 2026-12-25.
+Décision de l'utilisateur du 2026-12-28 (v132) : le compte devient obligatoire pour utiliser l'appli (e-mail, puis code à taper), aussi pour ceux qui étaient déjà entrés sans compte ; leur potager est gardé. Sans réseau, serveur en panne ou code qui ne part pas, l'appli s'ouvre et redemande à la visite suivante. Remplace le « compte facultatif » du 2026-12-25. Le même jour (v133), à sa demande, l'ordre s'inverse : on s'inscrit, on entre tout de suite, puis on tape le code pour valider ; un rappel reste affiché jusque-là.
 
 Décision de l'utilisateur du 2026-12-27 (v126) : une deuxième question à l'entrée, le niveau du jardinier (débutant, intermédiaire, avancé).
 
