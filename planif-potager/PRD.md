@@ -31,6 +31,10 @@ Décisions de l'utilisateur du 2026-12-25 : l'app deviendra payante pour tous (p
 
 Décision de l'utilisateur du 2026-12-26 (v106) : répondre à la question d'ouverture et donner son e-mail deviennent obligatoires pour utiliser l'appli. La case « nouvelles et conseils » est obligatoire aussi : une seule liste, sans tri. Sans réseau ou serveur en panne, l'appli s'ouvre et redemande à la visite suivante.
 
+Décision de l'utilisateur du 2026-12-27 (v126) : une deuxième question à l'entrée, le niveau du jardinier (débutant, intermédiaire, avancé).
+
+Décision de l'utilisateur du 2026-12-27 (v127) : « Ma progression », un jeu sobre qui récompense ce qui est fait au jardin, jamais le temps passé dans l'app (`docs/JEU.md`).
+
 Exception décidée par l'utilisateur (2026-12-23) : une liste d'attente pour une future version complète (`complete.js`, `attente.php`), afin de mesurer l'intérêt. Le même jour, l'utilisateur a demandé de développer cette version complète, une fonction à la fois (ordre dans `docs/AVANCEMENT.md`), en aperçu réservé (`?complete=1`). Le paiement reste hors cadre tant que l'intérêt n'est pas mesuré.
 
 ## V2 — une fois la V1 en ligne et utilisée

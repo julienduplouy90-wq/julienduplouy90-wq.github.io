@@ -156,11 +156,13 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
       return;
     }
     Z.innerHTML = etape === "code"
-      ? `<p>Code envoyé à <b>${esc(adresseVue)}</b>. Cherchez le message « Votre code Mister Potager » : le code est dans son titre et marche pendant 1 heure.</p>
-        <p><b>Rien dans la boîte de réception ?</b> Ouvrez le dossier Indésirables (ou Spam) : il peut y être rangé.</p>
+      ? `<p>Code envoyé à <b>${esc(adresseVue)}</b></p>
+        <div class="spam" role="status"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 22 20.5H2z"/><path d="M12 10v4.5M12 17.6v.1"/></svg><div><b>Regardez dans vos spams</b><p>Le code y arrive souvent. Ouvrez le dossier « Spam » ou « Indésirables » de votre messagerie.</p><p>Une fois trouvé, touchez « Non spam » : cela aide les prochains à arriver au bon endroit.</p></div></div>
+        <p>Le message s'appelle « Votre code Mister Potager ». Le code est dans son titre et marche pendant 1 heure.</p>
         <label>Code reçu par e-mail<input id="compteCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456"></label>
         <p class="alerte" id="compteErreur" role="alert" hidden></p>
-        <div class="actions"><button type="submit" class="btn plein" data-c="entrer">Me connecter</button><button type="button" class="lien" data-c="autre">Retour, ou renvoyer un code</button></div>`
+        <div class="actions"><button type="submit" class="btn plein" data-c="entrer">Me connecter</button><button type="button" class="lien" data-c="autre">Retour, ou renvoyer un code</button></div>
+        <p class="aide-mail"><b>Toujours pas de code ? Écrivez-nous</b><a href="mailto:contact@misterpotager.com">contact@misterpotager.com</a></p>`
       : `<p>Vos potagers vous suivent sur le téléphone et l'ordinateur.</p>
         <label>Votre e-mail<input type="email" id="compteMail" autocomplete="username" inputmode="email" maxlength="200" placeholder="vous@exemple.fr" value="${esc(adresseVue)}"></label>
         <label>Mot de passe<span class="mdp"><input type="password" id="compteMdp" autocomplete="current-password" maxlength="72" autocapitalize="none"><button type="button" class="lien" data-c="voir">Voir</button></span></label>
@@ -185,7 +187,7 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return erreur("Vérifiez votre adresse e-mail.");
       const dit = b.textContent; b.disabled = true; b.textContent = "Envoi en cours…"; // le serveur d'e-mails répond en 10 à 15 s
       let r; try { r = await appel({ quoi: "code", email, site: $("#compteSite").value }); } catch { r = { code: 0 }; } b.disabled = false; b.textContent = dit;
-      if (r.ok) { adresseVue = email; etape = "code"; ecrireJ(ATTEND, { email, t: Date.now() }); dessiner(); return $("#compteCode")?.focus(); }
+      if (r.ok) { adresseVue = email; etape = "code"; ecrireJ(ATTEND, { email, t: Date.now() }); dessiner(); $("#compteDlg").scrollTop = 0; return matchMedia("(pointer: coarse)").matches ? document.activeElement?.blur() : $("#compteCode")?.focus(); } // au doigt, le clavier cacherait « Regardez dans vos spams »
       return erreur(r.code === 429 ? "Trop de demandes : réessayez dans une heure." : r.code === 422 ? "Vérifiez votre adresse e-mail." : r.code === 0 ? "Pas de réseau : réessayez une fois connecté." : "L'e-mail n'a pas pu partir. Réessayez plus tard.");
     }
     if (c === "voir") { const i = b.parentElement.querySelector("input"), vu = i.type === "password"; i.type = vu ? "text" : "password"; b.textContent = vu ? "Cacher" : "Voir"; return i.focus(); }
@@ -254,7 +256,7 @@ function creerCompte({ $, esc, info, demander, ouvrirDlg }) {
     return await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
   }
   const ailleurs = /\.hostingersite\.com$/.test(location.hostname) && !window.DEMO3D, PARTI = "planif-potager-emporte";
-  const REGLAGES = ["sondage", "moi", "ouverture", "aide-vue", "install-vu"], photoDe = (pid) => "planif-potager-photo-" + pid, lireT = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+  const REGLAGES = ["sondage", "niveau", "moi", "ouverture", "aide-vue", "install-vu"], photoDe = (pid) => "planif-potager-photo-" + pid, lireT = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
   // Les photos vues du ciel suivent aussi, tant que l'adresse reste d'une longueur que tous les navigateurs acceptent.
   // Une photo trop lourde pour cette place part en plus légère, plutôt que de manquer à l'arrivée.
   async function alleger(d, max) {

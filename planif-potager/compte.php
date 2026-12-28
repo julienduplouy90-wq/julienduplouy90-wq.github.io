@@ -20,7 +20,7 @@
 
    Envoi des e-mails : Hostinger refuse l'envoi simple (mail()) depuis une adresse qui n'est pas une vraie boîte.
    On passe donc par une boîte e-mail Hostinger (SMTP). Son adresse et son mot de passe sont saisis par le propriétaire
-   dans son tableau de bord (attente.php?bilan=…, carte « E-mails de connexion »), qui appelle :
+   dans son tableau de bord (/dashboard, carte « E-mails de connexion »), qui appelle :
      { quoi: "reglage-mail", cle, adresse, mdp }   vérifie la clé du tableau de bord, essaie d'envoyer un e-mail
                                                    d'essai à cette adresse, puis seulement enregistre le réglage
      { quoi: "photo-ecrire", jeton, pid, photo } garde la photo aérienne d'un potager du compte (« version|data:image/jpeg;base64,… »)
@@ -309,7 +309,10 @@ if ($quoi === 'supprimer') {
 }
 
 if ($quoi === 'reglage-mail' || $quoi === 'etat-mail') {
-  if (!is_string($q['cle'] ?? null) || !hash_equals(EMPREINTE_BILAN, hash('sha256', $q['cle']))) { sleep(1); repondre(403, ['ok' => false]); }
+  // La clé envoyée, ou le témoin de l'appareil du propriétaire (attente.php, acces.json).
+  $t = $_COOKIE['mp_tableau'] ?? null; $a = dossier() . '/acces.json';
+  $la = isset($q['cle']) ? is_string($q['cle']) && hash_equals(EMPREINTE_BILAN, hash('sha256', $q['cle'])) : is_string($t) && is_file($a) && ((json_decode(file_get_contents($a), true) ?: [])['temoins'][hash('sha256', $t)] ?? 0) > time();
+  if (!$la) { sleep(1); repondre(403, ['ok' => false]); }
   $c = reglages(); $f = dossier() . '/config-compte.json';
   if ($quoi === 'etat-mail') repondre(200, ['ok' => true, 'adresse' => !empty($c['smtp_mdp']) ? $c['smtp_utilisateur'] : null]);
   $adr = is_string($q['adresse'] ?? null) ? strtolower(trim($q['adresse'])) : '';

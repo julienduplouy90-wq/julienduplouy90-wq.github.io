@@ -72,6 +72,7 @@ function nettoyer(s) {
     })),
     recoltes: (Array.isArray(s.recoltes) ? s.recoltes : []).filter((r) => r && Object.hasOwn(CULTURE, r.c) && !CULTURE[r.c].variete && r.g > 0 && jour.test(r.d)).map((r) => ({ id: uid(), c: r.c, g: +r.g, d: r.d, ...(r.n > 0 ? { n: Math.min(999, Math.round(r.n)) } : {}), ...(r.v && nomVariete(r.v) ? { v: nomVariete(r.v) } : {}) })),
     ...(Array.isArray(s.depenses) && s.depenses.length ? { depenses: nettoyerDepenses(s.depenses, uid) } : {}),
+    ...(nettoyerJeu(s.jeu) ? { jeu: nettoyerJeu(s.jeu) } : {}),
     ...(Array.isArray(s.journal) ? { journal: nettoyerJournal(s.journal) } : {}),
     notes: (Array.isArray(s.notes) ? s.notes : []).filter((n) => n && n.t && jour.test(n.d)).map((n) => ({ id: uid(), t: String(n.t).slice(0, 1000), d: n.d })),
     faits: Object.fromEntries(Object.entries(s.faits || {}).filter(([k, v]) => jour.test(v))),
@@ -111,7 +112,7 @@ function sauver() {
   try { localStorage.setItem(CLE, JSON.stringify(S)); }
   catch { if (!alerteStockage) { alerteStockage = true; setTimeout(() => info("Attention : ce navigateur n'enregistre pas votre potager (navigation privée ?)."), 300); } }
 }
-const planVide = () => ({ pid: S.pid, ...(S.titre ? { titre: S.titre } : {}), climat: S.climat, ...(S.debut && !S.exemple ? { debut: S.debut } : {}), grille: 25, recoltes: S.recoltes || [], ...(S.depenses ? { depenses: S.depenses } : {}), notes: S.notes || [], ...(S.journal && !S.exemple ? { journal: S.journal } : {}), faits: {}, terrain: null, objets: [], planches: [{ id: uid(), nom: "Planche 1", cols: 16, rows: 4, cases: {} }] });
+const planVide = () => ({ pid: S.pid, ...(S.titre ? { titre: S.titre } : {}), climat: S.climat, ...(S.debut && !S.exemple ? { debut: S.debut } : {}), grille: 25, recoltes: S.recoltes || [], ...(S.depenses ? { depenses: S.depenses } : {}), notes: S.notes || [], ...(S.journal && !S.exemple ? { journal: S.journal } : {}), ...jeuGarde(S), faits: {}, terrain: null, objets: [], planches: [{ id: uid(), nom: "Planche 1", cols: 16, rows: 4, cases: {} }] });
 
 /* ---------- Climats de France ----------
    Les dates de chaque légume sont dans data.js (DATES). gel, gelA : dernières et premières gelées, relevés de Météo-France
@@ -409,7 +410,7 @@ function rendre() {
   $("#retour").hidden = !S.terrain;
   for (const p of S.planches) if (p.sous) { p.sous = sousDe(p); if (!Object.keys(p.sous).length) delete p.sous; } // plus de gros plant : plus d'associé
   S.planches.forEach(apres.ranger);
-  journal.suivre();
+  journal.suivre(); jeu.suivre();
   sauver();
   const B = bilan(), K = conflits();
   $("#zoneNom").textContent = zone().nom.replace(/ \(.*\)/, "") + " ▾";
@@ -422,7 +423,7 @@ function rendre() {
   if (!cpt || cpt.pid !== S.pid) cpt = { pid: S.pid, kg: B.kg, eur: B.eur }; // un autre potager : pas de défilement
   rendrePastilles(); rendreFiche(); rendreJardin(); jardin.rendre();
   rendreVerifs();
-  rendreCalendrier(B); rendreRecoltes(B); depenses.rendre(B); rendreAuJardin(B);
+  rendreCalendrier(B); rendreRecoltes(B); depenses.rendre(B); rendreAuJardin(B); jeu.rendre();
   $("#plusSuiteT").textContent = `${suite.pret() ? "Mon plan" : "Préparer l'année"} ${anPlan() + 1}`; $("#plusSuiteD").textContent = suite.pret() ? "Il est prêt : le revoir, ou le commencer" : "Chaque légume change de place tout seul";
 }
 
@@ -513,7 +514,7 @@ function ouvrirDlg(id) {
 }
 /* Toucher à côté d'une fenêtre la ferme. Pas la dictée (le plan reste utilisable à côté) ni l'accueil ;
    et rien de tapé ne se perd : une note ou une récolte commencée reste ouverte. */
-{ let dehors = null; const ecrit = new WeakSet(), GARDE = ["noteDlg", "recolteDlg", "terrainDlg", "faireDlg"];
+{ let dehors = null; const ecrit = new WeakSet(), GARDE = ["noteDlg", "recolteDlg", "terrainDlg", "faireDlg", "retDlg"];
   const aCote = (e) => { const d = e.target; if (!(d instanceof HTMLDialogElement) || !d.open || ["ditDlg", "accueil"].includes(d.id)) return null; const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom ? d : null; };
   addEventListener("pointerdown", (e) => { dehors = aCote(e); }, true);
   addEventListener("input", (e) => { const d = e.target.closest?.("dialog"); if (d && GARDE.includes(d.id)) ecrit.add(d); }, true);
@@ -709,6 +710,7 @@ function gestes(planches, m) {
 const eau = creerEau({ $, etat: () => S, culture: (id) => CULTURE[id], casesValides: apres.casesAn, enTerre: (id, serre, m) => pousse(CULTURE[id], serre, m) > 0, chaud: () => !!zone().ete, memo, rendre, ouvrirDlg, MOIS_LONG, versPlan: () => $('.onglet[data-v="plan"]').click() });
 $("#plusEau").onclick = eau.ouvrir;
 const meteo = creerMeteo({ signaler: (l) => signaler("meteo", l), isoJour: () => isoJour(), $, esc, etat: () => S, culture: (id) => CULTURE[id], casesValides: apres.casesAn, enTerre: (id, serre, m) => pousse(CULTURE[id], serre, m) > 0, nomBas: (c) => nomBas(c), memo, rendre, ouvrirDlg, ouvrirPlanche: (p) => { $('.onglet[data-v="plan"]').click(); if (S.terrain) ouvrirPlanche(p); else document.querySelector(`#jardin [data-id="${p.id}"]`)?.scrollIntoView({ block: "center" }); } });
+creerRetour({ $, ouvrirDlg });
 creerComplete({ $, info: (t) => info(t), ouvrirDlg, isoJour: () => isoJour() });
 creerSondage({ $, info: (t) => info(t), ouvrirDlg });
 creerCompte({ $, esc: (t) => esc(t), info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg });
@@ -725,12 +727,13 @@ function montrerPotager(s, meme) { S = s; if (!meme) { histo.length = 0; refaits
 const potagers = creerPotagers({ ...demarrage, repartir() { const n = exemple(); n.climat = S.climat; montrerPotager(n); allerA("plan"); ouvrirAccueil(true); }, montrer: montrerPotager, $, esc, etat: () => S, nettoyer, surface, planVide, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, composer: () => suite.ouvrirFaire(true), versPlan: () => { $('.onglet[data-v="plan"]').click(); jardin.demanderTaille(); }, parLeCiel: (creer) => jardin.parLeCiel(creer) });
 $("#potDebut").addEventListener("change", (e) => { memo(); poserDebut(e.target.value); rendre(); potagers.redessiner(); info(S.debut ? `Dates recalées : démarrage en ${debutLong(S.debut)}` : "Dates recalées sur une année entière"); });
 function poserDebut(v) { if (v) S.debut = v; else delete S.debut; }
+const jeu = creerJeu({ $, etat: () => S, tous: potagers.tous, culture: (id) => CULTURE[id], cultures: CULTURES, calPlein: (c, serre) => calPlein(c, serre), abri, moitie, ico, nomBas: (c) => nomBas(c, ""), kgTxt: (g) => kgTxt(g), fmt, isoJour: () => isoJour(), jourTxt: (d) => jourTxt(d), bilan: () => bilan(), memo, rendre, info: (t) => info(t), ouvrirDlg, ouvrirQuand, ouvrirRecolte, ouvrirNote, MOIS_LONG });
 $("#plusPotagers").onclick = potagers.ouvrir;
 const suite = creerSuite({ ...demarrage, potagers, gestes, MOIS_LONG, avecEtat: (n, f) => { const v = S; try { S = n; return f(); } finally { S = v; } }, $, esc, ico, fmt, etat: () => S, poserEtat: (n) => { S = n; }, planVide, rangeur, jardin, casesValides, plants: tousPlants, nbPlants, hors, bilan, anPlan, abri, uid, nomLibre, memo, rendre, sauver, info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg, isoJour: () => isoJour(), allerPlan: () => { essais = {}; ouverte = null; $('.onglet[data-v="plan"]').click(); } });
 const dossier = creerDossier({ demarrage: () => (S.debut ? ` · démarré en ${debutLong(S.debut)}` : ""), quandRec: (l) => quandRec(l), $, etat: () => S, avecPlanches: (l, f) => { const v = S; try { S = { ...v, planches: l }; return f(); } finally { S = v; } }, jardin, bilan, cal, poids, moitie, periode, plants: apres.plantsAn, etiquette: apres.etiquette, nbPlants, casesValides, surface, resumeSol: (p) => sol.resume(p), zone, anPlan, fmt, info: (t) => info(t), ouvrirDlg, isoJour: () => isoJour(), mobile, MOIS, MOIS_LONG, actions: () => ACTIONS });
 $("#plusFaire").onclick = () => suite.ouvrirFaire(); $("#plusSuite").onclick = suite.ouvrirSuite; $("#plusDossier").onclick = dossier.ouvrir;
 if (window.SIMU) SIMU.appli({ jardin, suite, apres, bilan, casesValides, plants: tousPlants, pousse, cal, culture: (id) => CULTURE[id], etat: () => S, poser(s) { S = s; memoPousse.clear(); rendre(); }, zoneDe: (d) => { const z = Object.keys(DEPTS).find((k) => DEPTS[k].split(" ").includes(d)); return ZONES.find((x) => x.id === z); } }); // page de simulation (dossier simulation/), jamais dans l'appli en ligne
-if (location.hostname === "localhost") { window.__J = jardin; window.__R = { R: rangeur, plants, conflits, S: () => S, apres, periode, bilan, ZONES, cal, rendre, pousse, tousPlants }; } // essais
+if (location.hostname === "localhost") { window.__J = jardin; window.__R = { R: rangeur, plants, conflits, S: () => S, apres, periode, bilan, jeu, ZONES, cal, rendre, pousse, tousPlants }; } // essais
 function ouvrirPlanche(p) { ouverte = p.id; choix = ""; pris.clear(); rendre(); scrollTo(0, 0); majFondu(); }
 function versJardin() { ouverte = null; essais = {}; pris.clear(); rendre(); scrollTo(0, 0); }
 $("#retour").onclick = async () => { if (!nouveaux().length || (await demander("Quitter sans planter l'aperçu ?"))) versJardin(); };
@@ -1233,7 +1236,7 @@ $("#poidsNoter").onclick = () => {
   recoltes().push({ id: uid(), c: rId, g: rG, d: d && d <= isoJour() ? d : isoJour(), ...(v ? { v } : {}) });
   $("#recolteDlg").close();
   rendre();
-  info(`${kgTxt(rG)} de ${nomBas(CULTURE[rId], v)} noté ✔`);
+  info(`${kgTxt(rG)} de ${nomBas(CULTURE[rId], v)} noté ✔${jeu.nouvelle(rId) ? " Une carte de plus dans votre collection !" : ""}`);
 };
 $("#btnRecolte").onclick = () => ouvrirRecolte();
 

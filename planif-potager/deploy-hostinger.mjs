@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const SERVIS = ["index.html", "style.css", "app.js", "parler.js", "voix.js", "sol.js", "journal.js", "depenses.js", "protege.js", "poules.js", "eau.js", "potagers.js", "quantites.js", "ranger.js", "apres.js", "suite.js", "dossier.js", "complete.js", "presence.js", "sondage.js", "compte.js", "realisme.js", "pousse.js", "vue3d.js", "demo3d.js", "vendor", "compte.php", "meteo.js", "meteo.php", "attente.php", "forme.js", "ciel.js", "reperer.js", "jardin.js", "data.js", "varietes.js", "credits.js", "sw.js", "manifest.webmanifest", "icones", "polices", "img", "matieres"];
+const SERVIS = ["index.html", "style.css", "app.js", "parler.js", "voix.js", "sol.js", "journal.js", "jeu.js", "depenses.js", "protege.js", "poules.js", "eau.js", "potagers.js", "quantites.js", "ranger.js", "apres.js", "suite.js", "dossier.js", "complete.js", "presence.js", "sondage.js", "compte.js", "retour.js", "realisme.js", "pousse.js", "vue3d.js", "demo3d.js", "vendor", "compte.php", "meteo.js", "meteo.php", "attente.php", "forme.js", "ciel.js", "reperer.js", "jardin.js", "data.js", "varietes.js", "credits.js", "sw.js", "manifest.webmanifest", "icones", "polices", "img", "matieres"];
 const API = "https://developers.hostinger.com/api/hosting/v1";
 const TOKEN = process.env.HOSTINGER_API_TOKEN ?? "proxy-injected";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -78,7 +78,8 @@ if (!ANCIENNE) {
 await writeFile(join(extra, "robots.txt"), "User-agent: *\nAllow: /\n" + (ANCIENNE ? "" : `Sitemap: https://${cfg.domain}/sitemap.xml\n`));
 await writeFile(join(extra, ".htaccess"), `RewriteEngine On
 ${ANCIENNE ? `RewriteRule ^presentation(/.*)?$ https://${cfg.domain}/ [R=302,L]` : `RewriteCond %{HTTP_HOST} ^www\\. [NC]
-RewriteRule ^ https://${cfg.domain}%{REQUEST_URI} [R=301,L]`}
+RewriteRule ^ https://${cfg.domain}%{REQUEST_URI} [R=301,L]
+RewriteRule ^dashboard/?$ tableau.php [L]`}
 ${ANCIENNE ? CACHE : ""}<FilesMatch "\\.(js|css|html|webmanifest)$">
   Header set Cache-Control "no-cache"
 </FilesMatch>
