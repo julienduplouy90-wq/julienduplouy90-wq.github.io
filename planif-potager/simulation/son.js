@@ -7,7 +7,8 @@ const SONS = (() => {
   const FONDS = ["jardin", "vent", "pluie", "grillons", "marche"], B = {}; let charge = null;
   // Les bruits : [combien de prises, durée]. Une prise tous les (durée + 0,15 s) dans le fichier, l'attaque 0,02 s après le début.
   const BRUITS = { craque: [1, 1.07], maison: [1, 2], jaillit: [1, 1.3], arret: [1, 0.5], pique: [1, 1.5], atterrit: [1, 1.1], arbre: [1, 1], patates: [1, 0.95], saisie: [1, 0.87], ruban: [1, 0.6], porte: [1, 0.8], cisaille: [1, 1.2], gravier: [1, 0.95], portillon: [1, 0.8], croque: [1, 0.7], vitre: [1, 0.65], eau: [2, 0.95], pelle: [6, 0.45], poule: [1, 1.6],
-    neige: [1, 3.4], graines: [3, 0.6], casse: [5, 0.28], coupe: [5, 0.65], merle: [3, 2.6], coucou: [2, 0.75], bourdon: [1, 1.4], corneille: [1, 2.2], pieces: [1, 0.85], toc: [1, 0.75] };
+    neige: [1, 3.4], graines: [3, 0.6], casse: [5, 0.28], coupe: [5, 0.65], merle: [3, 2.6], coucou: [2, 0.75], bourdon: [1, 1.4], corneille: [1, 2.2], pieces: [1, 0.85], toc: [1, 0.75],
+    voix: [5, 2], pose: [1, 1.3], tronc: [1, 0.9], planches: [1, 1.1], affole: [1, 1.1], plouf: [1, 1.3] };
   const base = (document.currentScript?.src || "simulation/son.js").replace(/son\.js.*/, "sons/"), borne = (x) => Math.max(0, Math.min(1, x)), cloche = (t, m, l) => Math.exp(-Math.pow((t - m) / l, 2));
   const charger = (ctx) => (charge ||= Promise.all([...FONDS, ...Object.keys(BRUITS)].map(async (n) => { try { const r = await fetch(`${base}${n}.mp3`); if (r.ok) { const o = await r.arrayBuffer(); B[n] = await new Promise((f, g) => ctx.decodeAudioData(o, f, g)); } } catch { /* un son manque : le film continue */ } })).then(() => { if (!Object.keys(B).length) charge = null; }));
   // Le geste de chaque récolte : on casse un fruit net sur sa tige, on déterre une racine à la bêche, on coupe les feuilles.
@@ -19,9 +20,16 @@ const SONS = (() => {
     const bruit = (t, n, v, { x = 0.5, vers = x, d = 0, i } = {}) => { const [c, l] = BRUITS[n], k = i ?? (rang[n] = ((rang[n] ?? -1) + 1) % c), p = (z) => (z - 0.5) * 1.1; L.push({ t: t - 0.026, n, i: k, v, p: p(x), vers: p(vers), d: d ? Math.min(d, l + 0.02) : l + 0.02, coupe: !!d }); };
     const VU = 0.05; // une étiquette se voit vraiment un vingtième de seconde après sa première image
 
+    // l'ouverture où l'on parle à son jardin : on dit la chose, elle tombe du ciel avec son bruit à elle (la serre de métal et de verre, les trois arbres un par un, le poulailler de planches et ses poules, la mare), puis tout le potager jaillit
+    if (j.dites) {
+      const { mots, chutes, fini } = I.parole; if (j.voix) mots.forEach((t, k) => bruit(t, "voix", 1.5, { i: k, d: 1.4 })); bruit(0.02, "craque", 0.1, { d: 1.02 });
+      let na = 0; for (const c of chutes) { if (c.type === "serre") bruit(c.t, "pose", 0.62, { d: 0.62 }); else if (c.type === "arbre") { const x = [0.3, 0.7, 0.5][na++ % 3]; bruit(c.t, "tronc", 0.5, { x, d: na < 3 ? 0.3 : 0.45 }); } else if (c.type === "poulailler") { bruit(c.t, "planches", 0.6, { d: 0.42 }); bruit(c.t + 0.16, "affole", 0.8, { x: 0.6, d: 0.5 }); } else if (c.type === "mare") bruit(c.t, "plouf", 0.62); }
+      bruit(fini + 0.05, "arbre", 0.9, { x: 0.35, vers: 0.65 }); bruit(fini + 0.03, "pelle", 0.7, { x: 0.35 }); bruit(fini + 0.24, "pelle", 0.6, { x: 0.65 });
+      fond("jardin", 0, 0); fond("jardin", 1.3, 0.12); fond("jardin", fini, 0.16); fond("jardin", fini + 0.5, 0.5); fond("vent", 0, 0);
+    } else {
     // l'ouverture : la terre et le bois craquent dès la première image, de plus en plus fort ; un vide ; la maison s'abat sur son terrain ; le potager jaillit ; tout s'arrête net sur « ? »
     bruit(0.01, "craque", 0.3); bruit(1.2, "maison", 0.64, { d: 0.85 }); bruit(2.85 - 1.3, "jaillit", 0.42, { x: 0.4, vers: 0.6 }); bruit(2.86, "arret", 0.4);
-    fond("jardin", 0, 0); fond("jardin", 2.95, 0); fond("jardin", 3.15, 0.5); fond("vent", 0, 0);
+    fond("jardin", 0, 0); fond("jardin", 2.95, 0); fond("jardin", 3.15, 0.5); fond("vent", 0, 0); }
     // l'adresse : on l'entend se taper
     fond("jardin", a("adresse", 0), 0.3); fond("jardin", a("adresse", 0.1), 0); bruit(a("adresse", 0.15), "saisie", 1.3);
     // la plongée depuis l'espace : un avion en piqué et le vent, de plus en plus aigus ; un vide ; on percute la parcelle, puis le silence du jardin
@@ -59,7 +67,7 @@ const SONS = (() => {
       if (!B[e.n]) continue; const s = ctx.createBufferSource(), v = ctx.createGain(), t = t0 + Math.max(0, e.t); let x = v; s.buffer = B[e.n]; v.gain.setValueAtTime(e.v, t);
       if (e.coupe) { v.gain.setValueAtTime(e.v, t + e.d - Math.min(0.25, e.d / 3)); v.gain.linearRampToValueAtTime(0, t + e.d); }
       if (ctx.createStereoPanner) { x = ctx.createStereoPanner(); x.pan.setValueAtTime(e.p, t); if (e.vers !== e.p) x.pan.linearRampToValueAtTime(e.vers, t + e.d); v.connect(x); }
-      s.connect(v); x.connect(/craque|maison|pique|atterrit/.test(e.n) ? fort : g); s.start(t, e.i * (BRUITS[e.n][1] + 0.15), e.d); N.push(s);
+      s.connect(v); x.connect(/craque|maison|pique|atterrit|voix|pose|tronc|planches|plouf/.test(e.n) ? fort : g); s.start(t, e.i * (BRUITS[e.n][1] + 0.15), e.d); N.push(s);
     }
     for (const n in D) { if (!B[n]) continue; const s = ctx.createBufferSource(), v = ctx.createGain(); s.buffer = B[n]; s.loop = true; s.loopStart = 0.03; s.loopEnd = Math.min(B[n].duration, 20.02); v.gain.setValueAtTime(0, t0); for (const [t, x] of D[n]) v.gain.linearRampToValueAtTime(x, t0 + Math.max(0.03, t)); s.connect(v); v.connect(/jardin|pluie|grillons/.test(n) ? recul : g); s.start(t0, 0.03); s.stop(t0 + j.plan.total + 0.1); N.push(s); }
     return () => { for (const z of [g, fort]) z.gain.setTargetAtTime(0, ctx.currentTime, 0.05); setTimeout(() => N.forEach((s) => { try { s.stop(); } catch { /* déjà fini */ } }), 300); };

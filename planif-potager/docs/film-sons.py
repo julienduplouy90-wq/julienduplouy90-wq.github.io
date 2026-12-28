@@ -16,7 +16,8 @@ BRUITS = {
     "neige": (432285, 3.4, [5.5]), "graines": (501064, 0.6, [2.37, 5.37, 1.01]), "casse": (0, 0.28, [(264480, 18.02), (264480, 15.62), (264480, 9.12), (264480, 4.42), (264480, 0.5)]),
     "coupe": (0, 0.65, [(390169, 2.13), (625652, 5.16), (390169, 4.82), (625652, 4.58), (390169, 7.46)]),
     "merle": (725332, 2.6, [0.9, 6.9, 12.0], 0.05), "coucou": (688844, 0.75, [32.25, 33.25]), "bourdon": (512663, 1.4, [0.8], 0.15), "corneille": (256485, 2.2, [18.9], 0.05),
-    "pieces": (419469, 0.85, [0.2]), "toc": (553297, 0.75, [0.33]),
+    "pieces": (419469, 0.85, [0.2]), "toc": (553297, 0.75, [0.33]), "affole": (232495, 1.1, [6.0]),
+    "voix": ("voix", 2.0, [1.0, 4.0, 7.0, 10.0, 13.0], 0.012), # la seule qui n'est pas un enregistrement : docs/film-voix.py la fabrique, et le film l'écrit (« Voix de synthèse »)
 }
 # Les grands moments (l'ouverture, la plongée) : plusieurs vrais enregistrements joués ensemble, comme au cinéma. nom : (durée, [couches])
 # couche : numéro, pris à, posé à, durée, force, puis au besoin : monte (force de départ, la montée s'accélère), vite (vitesse au départ, à l'arrivée), envers (joué à l'envers : il aspire vers le choc), fin (fondu de sortie)
@@ -26,6 +27,11 @@ GRANDS = {
     "jaillit": (1.3, [dict(n=637547, a=36.6, t=0.0, d=1.3, v=1.0, monte=0.25), dict(n=637547, a=20.0, t=0.0, d=1.3, v=0.6, monte=0.2)]),
     "arret": (0.5, [dict(n=584891, a=3.86, t=0.0, d=0.5, v=1.0, fin=0.35), dict(n=669719, a=4.55, t=0.0, d=0.4, v=0.6, fin=0.3)]),
     "pique": (1.5, [dict(n=721250, a=1.7, t=0.0, d=1.5, v=1.0, monte=0.12, vite=(0.75, 1.6)), dict(n=182837, a=3.0, t=0.0, d=1.5, v=0.6, monte=0.3, vite=(0.8, 1.5)), dict(n=611197, a=6.0, t=0.0, d=1.5, v=0.5, monte=0.4), dict(n=338089, a=0.7, t=0.75, d=0.75, v=0.6, monte=0.02, envers=1)]),
+    # On parle à son jardin : chaque chose tombe du ciel.
+    "pose": (1.3, [dict(n=372877, a=0.05, t=0.0, d=1.2, v=1.0, fin=0.8), dict(n=584891, a=3.86, t=0.0, d=0.7, v=0.6, fin=0.5), dict(n=104347, a=1.0, t=0.03, d=1.2, v=0.45, fin=0.9)]),
+    "tronc": (0.9, [dict(n=504626, a=0.4, t=0.0, d=0.6, v=1.0, fin=0.4), dict(n=457531, a=2.93, t=0.0, d=0.6, v=0.7, fin=0.4), dict(n=637547, a=20.0, t=0.02, d=0.88, v=0.5, fin=0.5)]),
+    "planches": (1.1, [dict(n=577455, a=0.1, t=0.0, d=1.1, v=1.0, fin=0.6), dict(n=596484, a=0.7, t=0.02, d=1.0, v=0.7, fin=0.5), dict(n=584891, a=3.86, t=0.0, d=0.6, v=0.5, fin=0.45)]),
+    "plouf": (1.3, [dict(n=666549, a=0.0, t=0.0, d=1.3, v=1.0, fin=0.9), dict(n=378262, a=1.15, t=0.0, d=1.3, v=0.8, fin=0.8)]),
     "atterrit": (1.1, [dict(n=584891, a=3.86, t=0.0, d=0.9, v=0.9, fin=0.6), dict(n=457531, a=2.93, t=0.0, d=0.8, v=1.0, fin=0.5), dict(n=338089, a=0.69, t=0.0, d=1.1, v=0.8, fin=0.8), dict(n=396813, a=20.88, t=0.0, d=0.5, v=0.9, fin=0.35), dict(n=494071, a=4.59, t=0.0, d=0.9, v=0.35, fin=0.6)]),
 }
 lire = lambda i, f: np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"{E}/{i}.mp3", "-af", f, "-ac", "2", "-ar", str(R), "-f", "f32le", "-"], capture_output=True).stdout, np.float32).reshape(-1, 2)
