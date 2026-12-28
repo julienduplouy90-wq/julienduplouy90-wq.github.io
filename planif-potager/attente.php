@@ -81,7 +81,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; } summary::-webkit-details-marker { display: none; } summary::after { content: "▾"; color: var(--gris); } details[open] > summary::after { transform: rotate(180deg); }
 .reg { padding: 7px 18px; display: block; } .reg section { display: grid; gap: 10px; border-top: 1px solid var(--ligne); padding: 16px 0; } .etat { margin-left: auto; font-size: 14px; color: #8a4b00; }
 form { display: grid; gap: 10px; } label { display: grid; gap: 4px; font-size: 15px; } input { font: inherit; min-height: 46px; border: 1.5px solid #8a9489; border-radius: 10px; padding: 0 12px; }
-@media (max-width: 340px) { #tpsD b { font-size: 25px; } summary h2 { flex: none; } .trois ul { gap: 8px; } .trois b { font-size: 32px; } .trois li { font-size: 14px; } .per button { font-size: 15px; } .carte, .trois { padding: 14px; } .reg { padding: 4px 14px; } }
+@media (max-width: 340px) { .part li:has(.pm) { flex-wrap: wrap; } .part li:has(.pm) > span:first-child { flex: 1 1 100%; } #tpsD b { font-size: 25px; } summary h2 { flex: none; } .trois ul { gap: 8px; } .trois b { font-size: 32px; } .trois li { font-size: 14px; } .per button { font-size: 15px; } .carte, .trois { padding: 14px; } .reg { padding: 4px 14px; } }
 </style>
 </head>
 <body>
