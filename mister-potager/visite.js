@@ -5,7 +5,7 @@ addEventListener("load", () => {
   try { if (navigator.webdriver || localStorage.getItem("planif-potager-moi") === "1") return; avant = localStorage.getItem(K); if (avant === auj) return; } catch { return; }
   fetch(document.documentElement.dataset.appli + "attente.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ quoi: "site", ...(avant ? { retour: true } : {}) }) }).then((r) => { if (r.ok) localStorage.setItem(K, auj); }).catch(() => {});
 }, { once: true });
-/* La 3D : deux films courts tournent en boucle. Au doigt ou à la souris, le film laisse place, dans le même cadre, à la vraie vue 3D
+/* La 3D : un film court tourne en boucle. Au doigt ou à la souris, le film laisse place, dans le même cadre, à la vraie vue 3D
    de l'application (./?demo3d&cadre, voir planif-potager/demo3d.js). Hors de l'écran, elle se range et le film reprend. */
 {
   const APPLI = document.documentElement.dataset.appli, doux = matchMedia("(prefers-reduced-motion: reduce)"), souris = matchMedia("(hover: hover) and (pointer: fine)").matches;
