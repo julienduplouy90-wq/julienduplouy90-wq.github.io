@@ -78,7 +78,8 @@ if (!ANCIENNE) {
 await writeFile(join(extra, "robots.txt"), "User-agent: *\nAllow: /\n" + (ANCIENNE ? "" : `Sitemap: https://${cfg.domain}/sitemap.xml\n`));
 await writeFile(join(extra, ".htaccess"), `RewriteEngine On
 ${ANCIENNE ? `RewriteRule ^presentation(/.*)?$ https://${cfg.domain}/ [R=302,L]` : `RewriteCond %{HTTP_HOST} ^www\\. [NC]
-RewriteRule ^ https://${cfg.domain}%{REQUEST_URI} [R=301,L]`}
+RewriteRule ^ https://${cfg.domain}%{REQUEST_URI} [R=301,L]
+RewriteRule ^dashboard/?$ tableau.php [L]`}
 ${ANCIENNE ? CACHE : ""}<FilesMatch "\\.(js|css|html|webmanifest)$">
   Header set Cache-Control "no-cache"
 </FilesMatch>
