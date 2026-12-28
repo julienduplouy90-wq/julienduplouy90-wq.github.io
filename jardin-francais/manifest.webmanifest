@@ -1,0 +1,12 @@
+{
+  "name": "Jardin، هر روز یک کلمهٔ فرانسوی",
+  "short_name": "Jardin",
+  "description": "هر روز یک کلمهٔ فرانسوی، یک جمله، یک بازی و یک کار کوچک",
+  "id": "./", "start_url": "./", "scope": "./", "display": "standalone", "lang": "fa", "dir": "rtl",
+  "background_color": "#22326e", "theme_color": "#22326e",
+  "icons": [
+    { "src": "icones/jardin-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/jardin-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/jardin-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

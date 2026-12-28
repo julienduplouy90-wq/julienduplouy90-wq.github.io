@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Jardin، هر روز یک کلمهٔ فرانسوی</title>
+<meta name="claude:search" content="Appli en persan pour apprendre le français parlé, un mot utile par jour avec sa phrase, le son, des mini-jeux de révision espacée et une petite mission. Chaque mot est une plante d'un jardin qui pousse. Fenêtre française, champ de lavande, fleurs. آموزش زبان فرانسه برای فارسی‌زبانان.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="هر روز یک کلمهٔ فرانسوی، یک جمله، یک بازی و یک کار کوچک. باغ شما با کلمه‌هایتان بزرگ می‌شود.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#22326e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/jardin.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/jardin-192.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<main id="vue" tabindex="-1"></main>
+<nav id="onglets" aria-label="بخش‌ها">
+  <button id="o-jour" data-vue="jour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11c0-4 4-5 7-8 3 3 7 4 7 8v10M3 21h18M12 21v-7"/></svg>امروز</button>
+  <button id="o-jardin" data-vue="jardin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 16c-4 0-6-2-6-5 4 0 6 2 6 5Zm0-1c3 0 5-2 5-4-3 0-5 1-5 4ZM12 11c-3-1-4-3-4-7l2 1 2-2 2 2 2-1c0 4-1 6-4 7Z"/></svg>باغ</button>
+  <button id="o-reglages" data-vue="reglages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>تنظیمات</button>
+</nav>
+<dialog id="feuille"></dialog>
+<div id="info" role="status" aria-live="polite"></div>
+<noscript>این برنامه به جاوااسکریپت نیاز دارد.</noscript>
+<script src="mots.js?v=1"></script>
+<script src="jardin.js?v=1"></script>
+<script src="voix.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

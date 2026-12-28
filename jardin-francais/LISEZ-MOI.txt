@@ -1,0 +1,32 @@
+JARDIN : apprendre le français parlé, un mot par jour, pour une personne qui lit le persan
+=========================================================================================
+
+L'appli est entièrement en persan. 90 mots français, chacun avec une phrase, le son,
+la prononciation en lettres persanes, des jeux et une petite mission à faire en famille.
+
+POUR L'ESSAYER SUR UN ORDINATEUR
+Décompresser le zip, puis ouvrir index.html dans Chrome, Edge, Safari ou Firefox.
+(L'installation sur téléphone et le hors-ligne marchent seulement une fois l'appli en ligne.)
+
+POUR LA METTRE EN LIGNE
+1. Prendre un hébergement avec une adresse en https (Hostinger, par exemple).
+2. Envoyer le CONTENU de ce dossier (index.html doit être à la racine du site).
+   Attention : utiliser un site vide, pour ne pas écraser un site existant.
+3. Ouvrir l'adresse sur le téléphone, puis :
+   - iPhone : Safari, bouton Partager, « Sur l'écran d'accueil » ;
+   - Android : Chrome, menu à trois points, « Installer l'application ».
+
+POUR CHANGER QUELQUE CHOSE
+- Les mots, phrases et missions : mots.js (une ligne par jour).
+  Corriger sur place ; ne jamais changer l'ordre des lignes, le numéro sert de clé.
+- Les textes de l'interface : app.js. Les couleurs : le haut de style.css. Le décor : jardin.js.
+- Les sons : dossier audio (m1.mp3 = le mot 1, p1.mp3 = sa phrase).
+  Le plus simple est d'enregistrer une vraie voix dans l'appli : تنظیمات (réglages), puis ضبط صدا (enregistrer).
+- Après un changement en ligne : augmenter V dans sw.js et tous les ?v= de index.html,
+  sinon les téléphones gardent l'ancienne version.
+
+DONNÉES
+Tout reste sur l'appareil : pas de compte, pas de serveur. Une sauvegarde se fait dans les réglages.
+
+CRÉDITS
+Voix de synthèse : Piper, voix « siwis » (CC BY 4.0). Polices : Lalezar et Vazirmatn (SIL OFL, dossier polices).
