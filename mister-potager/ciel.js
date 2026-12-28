@@ -27,9 +27,9 @@
   for (const f of ["pointerup", "pointercancel"]) vue.addEventListener(f, (e) => { if (e.pointerId === pris) { if (f === "pointerup") poser(ou(e)); pris = null; } });
   poignee.addEventListener("keydown", (e) => { const d = { ArrowLeft: -4, ArrowDown: -4, ArrowRight: 4, ArrowUp: 4, Home: -100, End: 100 }[e.key]; if (!d) return; e.preventDefault(); touche = true; arreter(); poser(p + d); });
   poser(REPOS);
-  // Rejouée à chaque retour sur la section, tant que la personne n'a pas pris la poignée.
+  // Jouée une seule fois par visite ; ensuite, l'image reste immobile.
   new IntersectionObserver(([x]) => {
     if (x.isIntersecting && x.intersectionRatio >= 0.45) { if (vu || touche || doux.matches) return; vu = true; const i = [...C.querySelectorAll("img")]; Promise.race([Promise.all(i.map((q) => q.decode().catch(() => {}))), new Promise((f) => setTimeout(f, 2500))]).then(() => { if (vu && !touche) jouer(); }); }
-    else if (!x.isIntersecting && vu) { vu = false; if (!touche) { arreter(); poser(REPOS); } }
+    else if (!x.isIntersecting && vu && !touche) { touche = true; arreter(); poser(REPOS); }
   }, { threshold: [0, 0.45] }).observe(vue);
 }

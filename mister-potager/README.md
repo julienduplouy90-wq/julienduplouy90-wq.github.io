@@ -4,6 +4,7 @@ Une page sans build : `index.html`, `style.css`, `annee.js`, `visite.js`, `ciel.
 
 - **Adresse de l'application** : `app/`, à côté de cette page (boutons, barre `#suivre` et `data-appli` dans `index.html`).
 - **Page courte exprès** (demande de l'utilisateur, 2026-12-28) : un seul but, « Créer mon potager », partout le même mot. Ne pas y remettre une liste de fonctions.
+- **Rythme** : jamais deux parties animées à la suite. Film d'accueil, écrans, vue du ciel (jouée une seule fois), écran des dépenses, 3D, questions.
 - **Boutons** : un par grande partie ; sur téléphone, `appel.js` en garde un en bas de l'écran quand aucun autre n'est visible.
 - **En ligne** : https://misterpotager.com/ depuis le 2026-12-26, l'application sous `/app/`, par `planif-potager/deploy-hostinger.mjs` (les deux partent ensemble).
 - **Haut de page** (`annee.js`) : `img/annee.mp4` (ordinateur, 1600 × 900) et `img/annee-tel.mp4` (téléphone, 720 × 900), une année au potager de 15 secondes, tournée image par image dans la vraie vue 3D (mode « film » de `vue3d.js`), avec un jardin composé pour l'occasion. Le film commence début avril, ralentit pendant la pousse et boucle ; `annee.js` contient la même formule de temps et les kilos relevés dans l'application pour ce jardin. L'image d'attente (`annee.webp`, `annee-tel.webp`) est prise en août. `semaine`, `recoltes`, `depenses` : vrais écrans du potager d'exemple.

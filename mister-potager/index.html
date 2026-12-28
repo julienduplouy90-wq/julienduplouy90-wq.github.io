@@ -17,7 +17,7 @@
   <link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="img/mister-180.png">
   <link rel="preload" href="polices/mister.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
   <section class="jardin" id="haut">
@@ -44,6 +44,16 @@
 
   <main>
 
+    <!-- Une partie immobile entre deux parties animées (demande de l'utilisateur du 28 décembre 2026) -->
+    <section class="ecrans bande" id="ecrans">
+      <div><h2>Vous savez quoi faire, toute l'année</h2><a class="bouton" href="app/">Créer mon potager</a></div>
+      <div class="deux">
+        <article><h3>Les gestes de la semaine</h3><p>Quoi semer, planter et récolter, selon votre climat.</p><div class="tel"><img src="img/semaine.webp" width="585" height="1170" loading="lazy" alt="Écran « Cette semaine » au 18 avril : courge, courgette et chou à semer au chaud, carotte et betterave en place"></div></article>
+        <article><h3>Vos paniers, mois par mois</h3><p>Une estimation des kilos à récolter chaque mois.</p><div class="tel"><img src="img/recoltes.webp" width="585" height="1170" loading="lazy" alt="Écran des récoltes : 48 kilos estimés, avec un graphique des kilos par mois"></div></article>
+      </div>
+    </section>
+    <p class="exemple">Écrans de l'application, avec un potager d'exemple.</p>
+
     <section class="ciel" id="ciel">
       <div class="ciel-vue" id="cielVue">
         <div class="ciel-monde">
@@ -68,6 +78,12 @@
       </div>
     </section>
 
+    <section class="ecrans seul bande">
+      <div><h2>Ce que le potager rapporte</h2><p>Vos achats, face à la valeur de vos récoltes.</p><a class="bouton" href="app/">Créer mon potager</a></div>
+      <div class="tel"><img src="img/depenses.webp" width="585" height="1170" loading="lazy" alt="Écran des dépenses : 154 euros récoltés, 97 euros dépensés, le potager rapporte 57 euros"></div>
+    </section>
+    <p class="exemple">Écran de l'application, avec un potager d'exemple.</p>
+
     <section class="en3d" id="en3d">
       <div>
         <h2>Entrez dans votre jardin</h2>
@@ -76,17 +92,6 @@
       </div>
       <div class="film" data-visite=""><video src="img/visite.mp4?v=2" poster="img/visite.webp" width="1040" height="650" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button"><span class="film-mot" role="status">Touchez pour prendre la main</span></button></div>
     </section>
-
-    <section class="ecrans bande" id="ecrans">
-      <h2>Vous savez quoi faire, toute l'année</h2>
-      <div class="trois">
-        <article><h3>Les gestes de la semaine</h3><p>Quoi semer, planter et récolter, selon votre climat.</p><div class="tel"><img src="img/semaine.webp" width="585" height="1170" loading="lazy" alt="Écran « Cette semaine » au 18 avril : courge, courgette et chou à semer au chaud, carotte et betterave en place"></div></article>
-        <article><h3>Vos paniers, mois par mois</h3><p>Une estimation des kilos à récolter chaque mois.</p><div class="tel"><img src="img/recoltes.webp" width="585" height="1170" loading="lazy" alt="Écran des récoltes : 48 kilos estimés, avec un graphique des kilos par mois"></div></article>
-        <article><h3>Ce que le potager rapporte</h3><p>Vos achats, face à la valeur de vos récoltes.</p><div class="tel"><img src="img/depenses.webp" width="585" height="1170" loading="lazy" alt="Écran des dépenses : 154 euros récoltés, 97 euros dépensés, le potager rapporte 57 euros"></div></article>
-      </div>
-    </section>
-    <p class="exemple">Écrans de l'application, avec un potager d'exemple.</p>
-    <div class="appel"><a class="bouton" href="app/">Créer mon potager</a></div>
 
     <section class="questions bande" id="questions">
       <h2>Vos questions</h2>
@@ -110,6 +115,6 @@
   <script src="annee.js?v=5"></script>
   <script src="visite.js?v=5"></script>
   <script src="app/presence.js?v=1" defer></script>
-  <script src="ciel.js?v=1"></script>
+  <script src="ciel.js?v=2"></script>
 </body>
 </html>

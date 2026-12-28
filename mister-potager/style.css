@@ -68,11 +68,11 @@ a { color: inherit; }
 .en3d .film { min-height: min(74svh, 640px); }
 .film button:focus-visible { outline-color: var(--rouge); outline-offset: -5px; }
 
-/* Trois vrais écrans, posés sur le bas de la bande */
-.ecrans { background: var(--creme); padding-bottom: 0; }
-.ecrans h2 { max-width: 22ch; }
-.trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 60px); margin-top: clamp(30px, 4vw, 54px); }
-.trois article { display: flex; flex-direction: column; } .trois p { margin: 8px 0 26px; }
+/* Vrais écrans, immobiles, entre deux parties animées : texte à gauche, écrans posés sur le bas de la bande */
+.ecrans { background: var(--creme); padding-bottom: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 80px); } .ecrans > div:first-child { align-self: center; padding-bottom: clamp(52px, 7vw, 104px); }
+.ecrans h2 { max-width: 14ch; } .ecrans .bouton { margin-top: 28px; } .ecrans h2 + p { margin: 16px 0 0; }
+.deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 60px); }
+.deux article { display: flex; flex-direction: column; } .deux p { margin: 8px 0 26px; }
 .tel { margin: auto auto 0; width: min(100%, 330px); height: 470px; overflow: hidden; border: 9px solid #17211b; border-bottom: 0; border-radius: 40px 40px 0 0; background: #fff; } .tel img { width: 100%; }
 .exemple { font-size: 14px; padding: 12px 0; text-align: center; background: var(--creme); margin: 0; max-width: none; border-top: 9px solid #17211b; }
 
@@ -98,7 +98,8 @@ footer { background: #0e291e; color: var(--creme); padding: 24px max(var(--bord)
   .en3d { grid-template-columns: minmax(0, 1fr); } .en3d > div:not(.film) { padding: 44px var(--bord) 52px; } .en3d .film { order: -1; min-height: 0; aspect-ratio: 1; }
   .questions, .fin { grid-template-columns: minmax(0, 1fr); }
   /* Les écrans se suivent en glissant de côté */
-  .trois { grid-template-columns: repeat(3, min(76vw, 300px)); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--bord); margin-inline: calc(var(--bord) * -1); padding: 0 var(--bord); scrollbar-width: none; } .trois::-webkit-scrollbar { display: none; } .trois article { scroll-snap-align: start; } .trois p { margin-bottom: 20px; } .tel { height: 400px; }
+  .ecrans { grid-template-columns: minmax(0, 1fr); } .ecrans > div:first-child { padding-bottom: 0; } .ecrans h2 { max-width: 22ch; } .ecrans .bouton { margin-top: 22px; } .seul .bouton { display: none; }
+  .deux { grid-template-columns: repeat(2, min(76vw, 300px)); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--bord); margin-inline: calc(var(--bord) * -1); padding: 0 var(--bord); scrollbar-width: none; } .deux::-webkit-scrollbar { display: none; } .deux article { scroll-snap-align: start; } .deux p { margin-bottom: 20px; } .tel { height: 400px; }
   .fin > div { padding-bottom: 0; } .fin img { width: 78%; margin: 0 auto -11%; }
 }
 @media (min-width: 861px) { .annee input { grid-column: 3; } .lettres { grid-column: 3; grid-row: 2; } .annee output { grid-row: 1 / 3; } .annee button { grid-row: 1 / 3; } }
@@ -112,10 +113,10 @@ footer { background: #0e291e; color: var(--creme); padding: 24px max(var(--bord)
 
 /* Boutons au fil de la page, et barre qui suit sur téléphone (appel.js) */
 .ciel-mots .bouton { margin-top: 24px; } .en3d .bouton { margin-top: 26px; } .fin small { display: block; margin-top: 14px; font-size: 15px; opacity: .85; }
-.appel { background: var(--creme); display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 18px 32px; padding: 34px var(--bord) 44px; }
+
 .suivre { display: none; }
 @media (max-width: 860px) {
-  .scene .bouton, .ciel-mots .bouton, .en3d .bouton, .appel .bouton, .fin .bouton { width: 100%; } .appel { text-align: center; }
+  .scene .bouton, .ciel-mots .bouton, .en3d .bouton, .ecrans .bouton, .fin .bouton { width: 100%; }
   .suivre:not([hidden]) { display: block; position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 250, 240, .96); box-shadow: 0 -4px 18px rgba(20, 37, 28, .18); }
   .suivre .bouton { width: 100%; min-height: 52px; }
 }
