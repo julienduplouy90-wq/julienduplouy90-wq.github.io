@@ -38,6 +38,7 @@ const EDITEUR = { "@type": "Organization", "@id": URL0 + "/#editeur", name: "Mis
 function ecrire(chemin, { titre, h1, desc, fil = [], corps, plus = [], appel = "Voyez ces dates sur votre propre jardin", type = "Article" }) {
   const u = URL0 + chemin, F = [["Accueil", "/"], ...fil, [h1, chemin]];
   const ld = { "@context": "https://schema.org", "@graph": [{ "@type": type, "@id": u + "#page", headline: h1, name: h1, description: desc, url: u, mainEntityOfPage: u, inLanguage: "fr", datePublished: "2026-12-29", dateModified: MAJ, author: { "@id": EDITEUR["@id"] }, publisher: { "@id": EDITEUR["@id"] }, image: URL0 + "/img/partage.jpg" }, EDITEUR, { "@type": "BreadcrumbList", itemListElement: F.map(([n, h], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: URL0 + h })) }, ...plus] };
+  if (desc.length < 25 || desc.length > 155) throw new Error(`résumé de ${desc.length} signes, Bing en veut 25 à 160 : ${chemin}`);
   let html = `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -94,7 +95,7 @@ for (const c of LEG) {
   const froid = ete ? `    <h2>Attention au gel</h2>\n    <p>${maj(un)} ne supporte pas le gel. En plaine, la dernière gelée tombe en moyenne le ${jour(GEL.climat.par.m)} dans le Bassin parisien et le Centre, mais dans les coins froids, une année sur dix, elle arrive encore après le ${jour(GEL.climat.par.froid)}. C'est pour cela que nous y conseillons d'attendre le ${debut(P[geste][0][0])}. Regardez ${lien("/dernieres-gelees/", "les dernières gelées dans votre département")}, et la météo avant de planter.</p>\n` : "";
   ecrire(page.leg(c.id), {
     titre: `${h1.replace(" ?", "")} : dates par région`, h1, fil: [["Quand planter", "/quand-planter/"]],
-    desc: `${h1} Dans le Bassin parisien, ${dit("par")}. Dates pour 9 climats de France, distances et rendement.`,
+    desc: `${h1} Dans le Bassin parisien, ${dit("par")}. Dates pour 9 climats, distances, rendement.`,
     corps: `    <p class="reponse">${rep}</p>
     <h2>Les dates selon votre climat</h2>
 ${T}
@@ -132,7 +133,7 @@ for (const z of FROIDS) {
   const mois = MOIS.map((m, i) => { const q = (k) => K.filter(([, C]) => dansMois(C[k], i)).map(([c]) => lien(page.leg(c.id), c.nom.toLowerCase())); const L = [["Semer au chaud", q("sa")], ["Semer en pleine terre", q("sd")], ["Planter", q("pl")], ["Récolter", q("re")]].filter(([, l]) => l.length); return `    <h3 id="${m.normalize("NFD").replace(/[\u0300-\u036f]/g, "")}">${maj(m)}</h3>\n    ${L.length ? `<ul>${L.map(([t, l]) => `<li><b>${t} :</b> ${l.join(", ")}.</li>`).join("")}</ul>` : "<p>Rien à semer ni à récolter : le moment de préparer le plan.</p>"}`; }).join("\n");
   ecrire(page.cli(z), {
     titre: `Calendrier des semis ${ou}, mois par mois`, h1: `Calendrier du potager ${ou}`, fil: [["Calendrier des semis", "/calendrier-des-semis/"]],
-    desc: `Quoi semer, planter et récolter chaque mois ${ou} : 35 légumes. Dernière gelée en moyenne le ${jour(g.m)}, d'après 30 ans de relevés.`,
+    desc: `Quoi semer, planter et récolter chaque mois ${ou} : 35 légumes. Dernière gelée en moyenne le ${jour(g.m)}.`,
     corps: `    <p class="reponse">${maj(ou)}, les légumes qui craignent le gel se plantent dehors <b>à partir du ${debut(D.cal(D.CULTURE.tomate, z).pl[0][0])}</b>. ${gelDit(z)}</p>
     <p>${deps ? `Départements concernés, en dessous de 500 m : ${liste(deps)}.` : z === "mont" ? "Ce calendrier vaut pour tous les jardins situés entre 500 et 1 000 m : Massif central, Jura, Vosges, piémonts des Alpes et des Pyrénées." : "Ce calendrier vaut pour tous les jardins situés au-dessus de 1 000 m, dans les Alpes, les Pyrénées et sur les hauts plateaux."}${deps ? ` Plus haut, prenez ${lien(page.cli("mont"), "le calendrier de moyenne montagne")}.` : ""}</p>
     <h2>Mois par mois</h2>
@@ -147,7 +148,7 @@ ${tableau(["Légume", "Semis au chaud", "Semis en place", "Plantation", "Récolt
   });
 }
 ecrire("/calendrier-des-semis/", {
-  titre: "Calendrier des semis 2027 par région : 9 climats de France", h1: "Calendrier des semis et plantations par région", desc: "Le calendrier du potager change selon la région. Trouvez votre département parmi 9 climats de France métropolitaine : semis, plantation et récolte de 35 légumes.",
+  titre: "Calendrier des semis 2027 par région : 9 climats de France", h1: "Calendrier des semis et plantations par région", desc: "Le calendrier du potager change selon la région. Trouvez votre département parmi 9 climats : semis, plantation et récolte de 35 légumes.",
   corps: `    <p class="reponse">Il n'y a pas un calendrier des semis pour la France, mais plusieurs. Entre le pourtour méditerranéen et la moyenne montagne, <b>la date pour planter les tomates dehors va du ${debut(D.cal(D.CULTURE.tomate, "med").pl[0][0])} au ${debut(D.cal(D.CULTURE.tomate, "mont").pl[0][0])}</b>, soit un mois et demi d'écart. Choisissez votre climat, puis suivez son calendrier. Ces dates valent chaque année, donc pour 2027 aussi : seule la météo du moment peut les décaler.</p>
 ${tableau(["Climat", "Dernière gelée, en moyenne", "Passée 9 années sur 10 le", "Planter les tomates à partir du"], FROIDS.map((z) => [lien(page.cli(z), maj(CLIMATS[z][2])), jour(GEL.climat[z].m), jour(GEL.climat[z].h), debut(D.cal(D.CULTURE.tomate, z).pl[0][0])]), "Les neuf climats du potager en France métropolitaine")}
     <h2 id="departements">Quel est le climat de mon département ?</h2>
@@ -165,7 +166,7 @@ const csv = [["departement", "nom", "altitude", "stations", "derniere_gelee_moye
 const CALCUL = `<p>Nous avons repris les ${SOURCE_GEL}, de 1996 à 2025 : la température minimale de chaque nuit, dans ${nb(GEL.postes, 0)} stations qui ont au moins quinze années complètes, soit ${nb(GEL.annees, 0)} années de relevés. Une gelée est une nuit où le thermomètre, sous abri à environ 1,50 m du sol, descend à 0 °C ou moins. Pour chaque station, nous avons noté la dernière gelée du printemps et la première de l'automne, puis fait la moyenne par département. Une année sans gel après le Nouvel An compte pour un 1er janvier : c'est pourquoi la moyenne tombe si tôt sur la Côte d'Azur et en Corse. Les stations des villes sont plus douces que les jardins de campagne autour, et au ras du sol il peut geler alors que la station reste juste au-dessus de 0 °C.</p>`;
 ecrire("/dernieres-gelees/", {
   titre: "Dernières gelées par département : dates sur 30 ans", h1: "Date des dernières gelées par département", type: "Article",
-  desc: `Date moyenne de la dernière gelée dans chaque département, calculée sur 30 ans de relevés de Météo-France (${nb(GEL.postes, 0)} stations). Première gelée et risque après les saints de glace.`,
+  desc: `Date moyenne de la dernière gelée dans chaque département, d'après 30 ans de relevés de Météo-France dans ${nb(GEL.postes, 0)} stations.`,
   corps: `    <p class="reponse">En plaine, la dernière gelée tombe en moyenne <b>le ${jour(GEL.climat.med.m)} en climat méditerranéen, le ${jour(GEL.climat.so.m)} dans le Sud-Ouest, le ${jour(GEL.climat.par.m)} dans le Bassin parisien et le Centre et le ${jour(GEL.climat.cont.m)} dans l'Est</b>. Pour planter sans grand risque, regardez plutôt la date à laquelle le gel est passé neuf années sur dix : le ${jour(GEL.climat.med.h)}, le ${jour(GEL.climat.so.h)}, le ${jour(GEL.climat.par.h)} et le ${jour(GEL.climat.cont.h)}. Calcul de Mister Potager sur les relevés de Météo-France, 1996 à 2025.</p>
     <h2>Votre département, en dessous de 500 m</h2>
 ${tableau(TG, ligneG("bas"), "Gelées par département, jardins en dessous de 500 m, 1996 à 2025", "gel")}
@@ -242,7 +243,7 @@ ${tableau(["Légume", "Bons voisins", "À éloigner"], LEG.map((c) => [lien(page
 /* ---------- L'application, en faits ---------- */
 ecrire("/application-planifier-potager/", {
   titre: "Application pour planifier son potager : ce que fait Mister Potager", h1: "Une application pour planifier son potager", type: "Article",
-  desc: "Application française pour dessiner son potager à l'échelle, sur la photo aérienne de son jardin. Ce que fait Mister Potager, ce qu'il ne fait pas, prix et appareils.",
+  desc: "Application française pour dessiner son potager à l'échelle, sur la photo aérienne de son jardin. Ce que fait Mister Potager, ses limites, son prix.",
   corps: `    <p class="reponse"><b>Mister Potager est une application française, gratuite pour le moment, qui sert à planifier un potager avant de planter.</b> On écrit son adresse, on touche son terrain sur la photo aérienne, puis on place ses légumes à leur vraie taille. L'application donne les dates de semis et de récolte selon le département et l'altitude, estime les kilos récoltés, et montre le jardin en 3D mois par mois. Elle marche dans le navigateur, sur téléphone, tablette et ordinateur, sans installation.</p>
 ${tableau(["Question", "Réponse"], [["Prix", "Gratuit pour le moment, sans carte bancaire"], ["Appareils", "iPhone, Android, tablette, ordinateur : dans le navigateur, ou posée sur l'écran d'accueil"], ["Sans réseau", "Oui, après une première visite"], ["Langue et pays", "En français, pour la France métropolitaine"], ["Climats", "9 climats, choisis d'après le département et l'altitude"], ["Légumes", `${LEG.length} légumes, aromates et fraisiers, avec leurs variétés courantes, plus des arbres fruitiers et des petits fruits`], ["Plan", "À l'échelle : terrain, maison, planches, bacs, serre, allées, arbres, poulailler"], ["Point de départ", "Photo aérienne de l'IGN et contour du cadastre, photo personnelle, ou plan vide"], ["Compte", "Oui, avec un e-mail, pour garder son potager en ligne"], ["Éditeur", "Julien Duplouy, entrepreneur individuel, France"]], "Mister Potager en bref")}
     <h2>Ce qu'elle fait bien</h2>
