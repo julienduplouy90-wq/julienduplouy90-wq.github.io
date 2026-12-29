@@ -123,7 +123,7 @@ function creerCoins(j) {
   }
   /* ---------- Ce qui a été reconnu vu du ciel ----------
      Deuxième étape, après les coins : tout est montré sur la photo ; on touche ce qui est faux, on décoche ce qu'on ne veut pas. */
-  const FAMILLES = { bati: ["Bâtiments", "#ff9350", ["maison", "cabanon"]], arbre: ["Arbres", "#9cf06e", ["arbre", "arbuste"]], haie: ["Haies", "#2fd07c", ["haie"]], cloture: ["Clôtures", "#ffe14d", ["cloture", "portail", "portillon"]], sol: ["Allées, terrasses", "#a9dcff", ["allee", "terrasse"]], eau: ["Piscine, bassin", "#2f8dff", ["mare"]], tour: ["Clôturer le reste", "#ffb3e6", []] };
+  const FAMILLES = { bati: ["Bâtiments", "#ff9350", ["maison", "cabanon", "serre"]], arbre: ["Arbres", "#9cf06e", ["arbre", "arbuste"]], haie: ["Haies", "#2fd07c", ["haie"]], cloture: ["Clôtures", "#ffe14d", ["cloture", "portail", "portillon"]], sol: ["Allées, terrasses", "#a9dcff", ["allee", "terrasse"]], eau: ["Piscine, bassin", "#2f8dff", ["mare"]], tour: ["Clôturer le reste", "#ffb3e6", []] };
   const famille = (e) => (e.devine ? "tour" : Object.keys(FAMILLES).find((k) => FAMILLES[k][2].includes(e.type)));
   const rectE = (e) => { const a = (e.rot * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), l = e.l / 2, w = Math.max(e.w, 14) / 2; return [[-l, -w], [l, -w], [l, w], [-l, w]].map(([u, v]) => [e.x + u * c - v * s, e.y + u * s + v * c]); };
   const pointsE = (e) => e.P || (e.type === "arbre" || e.type === "arbuste" ? Array.from({ length: 20 }, (_, i) => [e.x + Math.cos((i * Math.PI) / 10) * e.l / 2, e.y + Math.sin((i * Math.PI) / 10) * e.l / 2]) : rectE(e));
@@ -139,7 +139,7 @@ function creerCoins(j) {
   const DUREE = 320, retard = (i, n) => i * Math.min(45, 1800 / n), calme = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   function animer() { const e = E; if (!e?.L || calme()) return redessiner(); redessiner(); if (performance.now() - e.t0 < retard(e.L.length, e.L.length) + DUREE) requestAnimationFrame(() => E === e && animer()); }
   const gardes = () => (E.L || []).filter((z) => !z.ote && !E.non.has(famille(z)));
-  const ordreE = (e) => ({ allee: 0, terrasse: 1, mare: 2, maison: 4, cabanon: 5, haie: 6, cloture: 7, portail: 8, portillon: 8 }[e.type] ?? 9);
+  const ordreE = (e) => ({ allee: 0, terrasse: 1, mare: 2, maison: 4, cabanon: 5, serre: 5, haie: 6, cloture: 7, portail: 8, portillon: 8 }[e.type] ?? 9);
   function dessinerVus(ctx) {
     const t = performance.now(), n = E.L.length; [...E.L].map((z, i) => [z, i]).sort((a, b) => ordreE(a[0]) - ordreE(b[0])).forEach(([z, i], rang) => {
       const f = famille(z); if (E.non.has(f)) return; const u = calme() ? 1 : Math.max(0, Math.min(1, (t - E.t0 - retard(rang, n)) / DUREE)); if (!u) return; const k = u < 1 ? 1 + 0.35 * (1 - u) ** 2 - 0.4 * (1 - u) ** 4 : 1, [mx, my] = milieuE(z), Q = pointsE(z).map(([x, y]) => ecran(mx + (x - mx) * k, my + (y - my) * k)), coul = FAMILLES[f][1];
@@ -149,7 +149,7 @@ function creerCoins(j) {
   }
   function taper(px, py) { // enlève l'élément touché, ou le remet
     if (E?.etape !== 2 || !E.L) return false; const d = (z) => { const Q = pointsE(z).map((p) => ecran(...p)), b = bordForme(Q, px, py); return dansForme(Q, px, py, 0) ? -1 : Math.hypot(b[0] - px, b[1] - py); };
-    const z = E.L.filter((q) => !E.non.has(famille(q)) && d(q) < (["arbre", "arbuste", "maison", "allee", "terrasse"].includes(q.type) ? 4 : 13)).sort((a, b) => aireForme(pointsE(a)) - aireForme(pointsE(b)))[0]; if (!z) return false; if (z.ote) delete z.ote; else z.ote = true; return true;
+    const z = E.L.filter((q) => !E.non.has(famille(q)) && d(q) < (["arbre", "arbuste", "maison", "serre", "allee", "terrasse"].includes(q.type) ? 4 : 13)).sort((a, b) => aireForme(pointsE(a)) - aireForme(pointsE(b)))[0]; if (!z) return false; if (z.ote) delete z.ote; else z.ote = true; return true;
   }
   function htmlVus(fin) {
     if (!E.L) return `<div class="ligne-nom"><b class="metre-titre">Je regarde votre terrain…</b></div><p class="mot attend-vus">Je cherche la maison, les arbres, les haies et les allées sur la photo et le relief.</p><div class="actes"><button type="button" class="btn" data-coins="retour">Retour</button><button type="button" class="btn" data-coins="sans">Passer</button></div>`;
