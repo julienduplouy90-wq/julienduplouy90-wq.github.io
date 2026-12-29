@@ -393,7 +393,42 @@ const REPERER = (() => {
       const t = Math.atan2(mur[1][1] - mur[0][1], mur[1][0] - mur[0][0]), c = Math.cos(t), s = Math.sin(t), U = z.I.map((i) => (G.X(i) - x) * c + (G.Yy(i) - y) * s).sort((p, q) => p - q), V = z.I.map((i) => -(G.X(i) - x) * s + (G.Yy(i) - y) * c).sort((p, q) => p - q), p = (L, k) => L[Math.min(L.length - 1, Math.floor(L.length * k))], u1 = p(U, 0.02), u2 = p(U, 0.98), v1 = p(V, 0.02), v2 = p(V, 0.98), m = (u1 + u2) / 2, n = (v1 + v2) / 2, P = rectangle(x + m * c - n * s, y + m * s + n * c, u2 - u1 + pas, v2 - v1 + pas, t), Q = remplir([P], l, h, pas), M = new Uint8Array(N); let e = 0, o = 0; for (const i of z.I) M[i] = 1; for (let i = 0; i < N; i++) { if (Q[i] && M[i]) e++; if (Q[i] || M[i]) o++; }
       if (e / o > (z.type === "terrasse" ? 0.62 : z.S < 30 ? 0.55 : 0.66) && P.every(([a, d]) => dans(terrain, a, d) || auBord(terrain, a, d) < 0.6)) z.P = P;
     }
+    collerAuxMurs(T, bats);
     return T.map(({ I, eau, droite, ...z }) => { void I; void eau; void droite; return z; });
+  }
+  /* Dernière étape, après tous les redressements : aucun vide entre un bâtiment (maison, garage, cabanon, serre) et l'allée ou la terrasse qui lui fait face.
+     Chaque bord de sol tourné vers un mur est tiré, d'équerre, jusque sous ce mur. */
+  function collerAuxMurs(T, bats) {
+    const aire = (P) => P.reduce((t, p, i) => { const q = P[(i + 1) % P.length]; return t + p[0] * q[1] - q[0] * p[1]; }, 0) / 2, SOUS = 0.4;
+    const murs = bats.flatMap((b) => { const P = aire(b.P) < 0 ? [...b.P].reverse() : b.P; return cotes(P).map(([p, q]) => { const L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, u = [(q[0] - p[0]) / L, (q[1] - p[1]) / L]; return { p, u, n: [u[1], -u[0]], L, b, loin: b.type === "maison" ? 2.6 : 1.8 }; }).filter((m) => m.L > 0.5); });
+    // Deux formes qui se croisent n'en font plus qu'une (dessinées sur une grille de 10 cm, petites fentes bouchées).
+    const fondre = (P, Q) => { const p = 0.1, t = [...P, ...Q], x0 = Math.min(...t.map((a) => a[0])) - 1, y0 = Math.min(...t.map((a) => a[1])) - 1, w = Math.ceil((Math.max(...t.map((a) => a[0])) + 1 - x0) / p), h = Math.ceil((Math.max(...t.map((a) => a[1])) + 1 - y0) / p), d = (R) => R.map(([a, b]) => [a - x0, b - y0]), M = remplir([d(P), d(Q)], w, h, p); const c = morceaux(fermerM(M, w, h, 2), w, h).L.sort((a, b) => b.length - a.length)[0], R = c && simplifier(contour(c, w, h, p), 0.12); if (!R || R.length < 3 || croisee(R)) return null; const S = R.map(([a, b]) => [a + x0, b + y0]); return aire(S) < 0 ? S.reverse() : S; };
+    // L'application accepte 16 coins au plus (POINTS_MAX, forme.js) : on retire les coins qui se voient le moins. Sous un toit, rien ne se voit ; contre un mur, un vide compte double.
+    const contre = murs.map((m) => [m.p, [m.p[0] + m.u[0] * m.L, m.p[1] + m.u[1] * m.L]]), prix = (a, b, c) => { const S = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2; let v = 0, t = 0; for (let i = 0; i < 9; i++) for (let j = 0; j < 9 - i; j++) { const u = (i + 1 / 3) / 9, w = (j + 1 / 3) / 9, x = a[0] + (b[0] - a[0]) * u + (c[0] - a[0]) * w, y = a[1] + (b[1] - a[1]) * u + (c[1] - a[1]) * w; t++; if (bats.some((o) => dans(o.P, x, y))) continue; v += contre.some(([p, q]) => { const k = surSeg(p, q, x, y); return Math.hypot(k[0] - x, k[1] - y) < 0.35; }) ? 5 : 1; } return (S * v) / t; };
+    const alleger = (P, avant) => { let Q = P; for (;;) { const n = Q.length; if (n < 5) return Q; const L = Q.map((b, i) => [prix(Q[(i + n - 1) % n], b, Q[(i + 1) % n]), i]).sort((a, b) => a[0] - b[0]); if (n <= 14 && L[0][0] > 0.12) return Q; const ok = L.find(([c, i]) => (n > 14 || c <= 0.12) && !croisee(Q.filter((_, k) => k !== i))); if (!ok) return n <= 16 ? Q : avant; Q = Q.filter((_, k) => k !== ok[1]); } };
+    const sols = T.filter((z) => z.type === "allee" || z.type === "terrasse"), ailleurs = (z, x, y) => sols.some((o) => o !== z && dans(o.P, x, y)) || bats.some((b) => dans(b.P, x, y));
+    for (const z of [...sols].sort((p, q) => q.S - p.S)) {
+      let P = aire(z.P) < 0 ? [...z.P].reverse() : z.P.slice();
+      const refus = new Set(), cle = (m) => [m.A2, m.B2].map((p) => p.map((v) => v.toFixed(1))).join(); if (z.sentier && !croisee(simplifier(P, 0.2))) P = simplifier(P, 0.2);
+      for (let tour = 0; tour < 20; tour++) {
+        let mieux = null;
+        P.forEach((a, k) => { const b = P[(k + 1) % P.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < (z.sentier ? 0.6 : 0.3)) return; const n = [(b[1] - a[1]) / L, -(b[0] - a[0]) / L];
+          for (const m of murs) {
+            if (n[0] * m.n[0] + n[1] * m.n[1] > -0.35) continue; const bout = L < 1.6, loin = z.sentier && !bout ? 1.3 : m.loin;
+            const D = (p) => (p[0] - m.p[0]) * m.n[0] + (p[1] - m.p[1]) * m.n[1], U = (p) => (p[0] - m.p[0]) * m.u[0] + (p[1] - m.p[1]) * m.u[1];
+            // La partie du bord qui est vraiment en face du mur, et assez près.
+            let t1 = 0, t2 = 1; const garder = (v0, v1, min, max) => { const e = v1 - v0; if (Math.abs(e) < 1e-9) { if (v0 < min || v0 > max) t2 = -1; return; } const x = (min - v0) / e, y = (max - v0) / e; t1 = Math.max(t1, Math.min(x, y)); t2 = Math.min(t2, Math.max(x, y)); };
+            garder(D(a), D(b), -SOUS, loin); garder(U(a), U(b), 0, m.L); if (t2 <= t1) continue;
+            const pt = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], A = pt(t1), B = pt(t2), dA = D(A), dB = D(B), long = Math.abs(U(B) - U(A)); if (Math.max(dA, dB) < 0.04 || long < 0.3) continue;
+            // Rien d'autre entre les deux.
+            let libre = 0, tout = 0; for (let i = 1; i < 6; i++) for (let j = 1; j < 5; j++) { const p = pt(t1 + ((t2 - t1) * i) / 6), d = D(p); if (d < 0.04) continue; const e = d * (1 - j / 5), x = p[0] - m.n[0] * (d - e), y = p[1] - m.n[1] * (d - e); tout++; if (!ailleurs(z, x, y)) libre++; } if (!tout || libre < tout * 0.5) continue;
+            const g = ((Math.max(0, dA) + Math.max(0, dB)) / 2) * long; if (mieux && g <= mieux.g) continue; const x = { g, k, t1, t2, A, B, A2: [A[0] - m.n[0] * (dA + SOUS), A[1] - m.n[1] * (dA + SOUS)], B2: [B[0] - m.n[0] * (dB + SOUS), B[1] - m.n[1] * (dB + SOUS)] }; if (!refus.has(cle(x))) mieux = x;
+          } });
+        if (!mieux || mieux.g < 0.03) break;
+        const { k, t1, t2, A, B, A2, B2 } = mieux, Q = [...P.slice(0, k + 1), ...(t1 > 0.01 ? [A] : []), A2, B2, ...(t2 < 0.99 ? [B] : []), ...P.slice(k + 1)], R = simplifier(Q, 0.05), S = croisee(R) ? fondre(P, [A, A2, B2, B]) : R; if (!S) { refus.add(cle(mieux)); continue; } P = S;
+      }
+      z.P = alleger(P, z.P);
+    }
   }
   // Une ligne brisée avec moins de points (Douglas-Peucker).
   function simplifierLigne(P, tol) { if (P.length < 3) return P; const a = P[0], b = P[P.length - 1]; let m = 0, k = 0; for (let i = 1; i < P.length - 1; i++) { const q = surSeg(a, b, ...P[i]), d = Math.hypot(q[0] - P[i][0], q[1] - P[i][1]); if (d > m) { m = d; k = i; } } return m <= tol ? [a, b] : [...simplifierLigne(P.slice(0, k + 1), tol).slice(0, -1), ...simplifierLigne(P.slice(k), tol)]; }
