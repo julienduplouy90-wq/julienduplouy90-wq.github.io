@@ -38,11 +38,11 @@ a { color: inherit; }
 
 
 /* Vu du ciel : tout est placé en mètres (--m = un mètre à l'écran), la photo et le potager de l'application se superposent exactement */
-.ciel { --m: min(58vw / 38.45, 58svh / 19.89, 27px); --p: 42%; position: relative; background: #39443c; color: var(--creme); overflow: hidden; }
+.ciel { --m: min(60vw / 53.87, 62svh / 24.75, 21px); --p: 42%; position: relative; background: #39443c; color: var(--creme); overflow: hidden; }
 .ciel-vue { touch-action: pan-y; position: relative; height: min(90svh, 820px); overflow: hidden; }
 .ciel-monde { position: absolute; left: 67.5%; top: 50%; width: 0; height: 0; transform: scale(var(--z, 1)); }
 .ciel-photo { position: absolute; max-width: none; width: calc(260 * var(--m)); height: calc(190 * var(--m)); left: calc(-130 * var(--m)); top: calc(-95 * var(--m)); }
-.ciel-terrain { position: absolute; width: calc(38.45 * var(--m)); height: calc(19.89 * var(--m)); left: calc(-19.225 * var(--m)); top: calc(-9.945 * var(--m)); }
+.ciel-terrain { position: absolute; width: calc(53.87 * var(--m)); height: calc(24.75 * var(--m)); left: calc(-26.935 * var(--m)); top: calc(-12.375 * var(--m)); }
 .ciel-potager { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: inset(0 0 0 var(--p)); }
 .ciel-terrain > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .ciel-terrain polygon { fill: none; stroke: #ffd84d; stroke-width: 4px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .ciel-aire { position: absolute; left: 0; bottom: calc(100% + 12px); padding: 5px 14px; border-radius: 10px; background: #ffd84d; color: var(--encre); font: 700 20px/1.3 "Mister", "Outfit", sans-serif; }
@@ -92,7 +92,7 @@ footer { background: #0e291e; color: var(--creme); padding: 24px max(var(--bord)
   .fond { position: relative; inset: auto; height: 118vw; max-height: 86svh; margin: -34px calc(var(--bord) * -1) -128px; } .fond img, .fond video { object-position: 50% 70%; }
   .fond::after { background: linear-gradient(180deg, #12331f, rgba(18, 51, 31, 0) 20%), linear-gradient(0deg, #0c2417, rgba(12, 36, 23, .72) 24%, rgba(12, 36, 23, 0) 40%); }
   .annee { grid-template-columns: 52px minmax(0, 1fr); } .annee input, .lettres { grid-column: 1 / -1; } .lettres span { width: 30px; }
-  .ciel { --h: max(300px, min(100vw, 62svh)); --m: min(90vw / 38.45, var(--h) * .68 / 19.89, 22px); background: var(--papier); } .ciel-vue { height: var(--h); } .ciel-monde { left: 50%; top: 51%; }
+  .ciel { --h: max(300px, min(100vw, 62svh)); --m: min(93vw / 53.87, var(--h) * .68 / 24.75, 18px); background: var(--papier); } .ciel-vue { height: var(--h); } .ciel-monde { left: 50%; top: 51%; }
   .ciel-photo { width: calc(130 * var(--m)); height: calc(120 * var(--m)); left: calc(-65 * var(--m)); top: calc(-60 * var(--m)); }
   .ciel-mots { position: static; transform: none; width: auto; border-radius: 0; padding: 34px var(--bord) 52px; } .ciel-mots h2 { font-size: clamp(30px, 8.4vw, 42px); }
   .en3d { grid-template-columns: minmax(0, 1fr); } .en3d > div:not(.film) { padding: 44px var(--bord) 52px; } .en3d .film { order: -1; min-height: 0; aspect-ratio: 1; }
