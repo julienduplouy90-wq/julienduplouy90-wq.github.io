@@ -33,6 +33,8 @@ Décision de l'utilisateur du 2026-12-26 (v106) : répondre à la question d'ouv
 
 Décision de l'utilisateur du 2026-12-28 (v132) : le compte devient obligatoire pour utiliser l'appli (e-mail, puis code à taper), aussi pour ceux qui étaient déjà entrés sans compte ; leur potager est gardé. Sans réseau, serveur en panne ou code qui ne part pas, l'appli s'ouvre et redemande à la visite suivante. Remplace le « compte facultatif » du 2026-12-25. Le même jour (v133), à sa demande, l'ordre s'inverse : on s'inscrit, on entre tout de suite, puis on tape le code pour valider ; un rappel reste affiché jusque-là.
 
+Décision de l'utilisateur du 2026-12-29 (v134) : on peut partir de son adresse, écrite sur la page de présentation. Le visiteur voit son terrain vu du ciel et le dessine d'abord ; les deux questions et l'e-mail viennent juste après. « Commencer sans adresse » garde l'ordre d'avant. L'adresse n'est jamais enregistrée.
+
 Décision de l'utilisateur du 2026-12-27 (v126) : une deuxième question à l'entrée, le niveau du jardinier (débutant, intermédiaire, avancé).
 
 Décision de l'utilisateur du 2026-12-27 (v127) : « Ma progression », un jeu sobre qui récompense ce qui est fait au jardin, jamais le temps passé dans l'app (`docs/JEU.md`).

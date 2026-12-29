@@ -6,7 +6,7 @@
    Compte obligatoire depuis la v132 (demande de l'utilisateur, 2026-12-28) : l'e-mail donné, on entre tout de suite (v133, demande du même jour) ; un code part
    pendant ce temps, et un rappel reste en haut de l'appli jusqu'à ce qu'il soit tapé (compte.js). Déjà entré sans compte : seul l'e-mail est redemandé.
    Sans réseau ou serveur en panne : on laisse entrer, et on redemande à la visite suivante. Au jardin, l'appli doit s'ouvrir. */
-function creerSondage({ $, info, ouvrirDlg, compte }) {
+function creerSondage({ $, info, ouvrirDlg, compte, retenu }) {
   const FAIT = "planif-potager-sondage", DONNE = "planif-potager-email", ATTENTE = "planif-potager-sondage-attente", NIV = "planif-potager-niveau", ATTENTE_N = "planif-potager-niveau-attente", NIVEAUX = ["debutant", "intermediaire", "avance"];
   const lire = (k) => { try { return localStorage.getItem(k); } catch { return "x"; } }; // stockage bloqué : on ne demande rien
   const ecrire = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* rien */ } };
@@ -76,7 +76,7 @@ function creerSondage({ $, info, ouvrirDlg, compte }) {
   $("#btnRetraitMail").onclick = () => { $("#reglages").close(); seul = false; retrait = true; etape(2); ouvrirDlg("#sondDlg"); };
   // Dès l'ouverture, par-dessus l'accueil. L'ancienne adresse mène à la nouvelle, qui demandera ; qui a déjà répondu passe à l'e-mail.
   function poser() {
-    if (window.DEMO3D || lire(DONNE) === "x" || (lire(DONNE) && (compte.connecte() || compte.aValider())) || !navigator.onLine || /\.hostingersite\.com$/.test(location.hostname)) return;
+    if (retenu() || window.DEMO3D || lire(DONNE) === "x" || (lire(DONNE) && (compte.connecte() || compte.aValider())) || !navigator.onLine || /\.hostingersite\.com$/.test(location.hostname)) return;
     const deja = lire(FAIT); choix = deja === "passe" ? "" : deja || "";
     verrou = true; retrait = false; etape(lire(DONNE) ? 2 : !choix ? 1 : niveau() ? 2 : "niveau"); $("#sondEmail").value = compte.adresse(); ouvrirDlg("#sondDlg");
   }
@@ -85,6 +85,12 @@ function creerSondage({ $, info, ouvrirDlg, compte }) {
     if (!lire(DONNE) || lire(NIV) || document.querySelector("dialog[open]")) return;
     seul = true; retrait = false; etape("niveau"); ouvrirDlg("#sondDlg");
   }
+  /* Venu avec une adresse (page de présentation) : on dessine d'abord son jardin, les questions et l'e-mail viennent ensuite pour le garder
+     (demande de l'utilisateur, 2026-12-29). app.js envoie « mister-adresse-finie » quand le terrain est posé, ou abandonné. */
+  addEventListener("mister-adresse-finie", (e) => {
+    if (e.detail) { $("#sondTitre").textContent = "Votre jardin est dessiné. Votre potager, c'est pour…"; $("#sondAvant").textContent = "Deux questions et votre e-mail, pour garder ce plan et y placer vos légumes."; }
+    poser(); setTimeout(demanderNiveau, 1200);
+  });
   addEventListener("load", () => {
     for (const [k, quoi] of [[ATTENTE, "usage"], [ATTENTE_N, "niveau"]]) { const a = lire(k); if (a && a !== "x") compter(quoi, a); }
     poser(); setTimeout(demanderNiveau, 1200);

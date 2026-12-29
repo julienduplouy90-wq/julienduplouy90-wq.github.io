@@ -25,18 +25,18 @@ regroupées par climat et par altitude : https://www.data.gouv.fr/datasets/donne
 
 | Climat | Stations | Dernière gelée, année moyenne | 9 années sur 10 : station moyenne | 9 années sur 10 : une station froide sur dix | Première gelée, année moyenne | Première gelée, 1 année sur 10 |
 |---|---|---|---|---|---|---|
-| Méditerranéen | 194 | 11 mars | 2 avril | 19 avril | 24 nov. | 8 nov. |
-| Littoral atlantique | 131 | 28 mars | 16 avril | 4 mai | 18 nov. | 25 oct. |
-| Sud-Ouest | 198 | 31 mars | 18 avril | 4 mai | 10 nov. | 21 oct. |
-| Vallée du Rhône | 163 | 7 avril | 19 avril | 4 mai | 7 nov. | 19 oct. |
-| Océanique | 279 | 11 avril | 28 avril | 14 mai | 14 nov. | 22 oct. |
-| Bassin parisien et Centre | 326 | 14 avril | 29 avril | 10 mai | 4 nov. | 19 oct. |
-| Semi-continental | 307 | 16 avril | 2 mai | 16 mai | 1er nov. | 16 oct. |
-| 500 à 1000 m | 327 | 17 avril | 6 mai | 28 mai | 30 oct. | 13 oct. |
-| Plus de 1000 m | 152 | 7 mai | 28 mai | 9 juin | 15 oct. | 27 sept. |
+| Méditerranéen | 193 | 4 mars | 27 mars | 20 avril | 30 nov. | 14 nov. |
+| Littoral atlantique | 131 | 22 mars | 15 avril | 4 mai | 19 nov. | 29 oct. |
+| Sud-Ouest | 185 | 26 mars | 17 avril | 2 mai | 12 nov. | 22 oct. |
+| Vallée du Rhône | 90 | 29 mars | 15 avril | 29 avril | 12 nov. | 25 oct. |
+| Océanique | 277 | 3 avril | 25 avril | 14 mai | 17 nov. | 28 oct. |
+| Bassin parisien et Centre | 404 | 11 avril | 29 avril | 10 mai | 4 nov. | 16 oct. |
+| Semi-continental | 307 | 16 avril | 2 mai | 16 mai | 1er nov. | 14 oct. |
+| 500 à 1000 m | 321 | 18 avril | 7 mai | 28 mai | 29 oct. | 11 oct. |
+| 1000 à 1500 m | 147 | 6 mai | 26 mai | 7 juin | 17 oct. | 28 sept. |
 
-Tableau calculé avec l'ancien découpage des départements ; ensuite l'Aveyron, l'Ain, la Loire et la Saône-et-Loire, dont les gelées durent plus tard
-que dans leur zone, sont passés dans « Bassin parisien et Centre ».
+Tableau refait le 2026-12-29 avec le découpage actuel des départements ; année complète = au moins 350 jours relevés ; une année sans gel après le Nouvel An compte pour un 1er janvier.
+Recette et chiffres par département : `docs/guide/` (`gel-telecharger.sh`, `gel-calculer.py`, `gel.json`), publiés sur le site à `/dernieres-gelees/`.
 Règle : un légume qui craint le gel ne sort qu'à la quinzaine qui suit la colonne « une station froide sur dix » (à quatre jours près dans la moitié sud).
 
 Contrôle sur les mêmes relevés : part des années (toutes stations) où il gèle encore après le premier jour de plantation conseillé, avant puis après la version 80.

@@ -73,13 +73,14 @@ else {
 const CACHE = 'Header set X-Robots-Tag "noindex, nofollow"\n';
 if (!ANCIENNE) {
   await writeFile(join(extra, "app", ".htaccess"), CACHE);
-  await writeFile(join(extra, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://${cfg.domain}/</loc></url></urlset>\n`);
+  // sitemap.xml et llms.txt viennent de docs/guide/generer.mjs, avec les pages de conseils.
 }
-await writeFile(join(extra, "robots.txt"), "User-agent: *\nAllow: /\n" + (ANCIENNE ? "" : `Sitemap: https://${cfg.domain}/sitemap.xml\n`));
+await writeFile(join(extra, "robots.txt"), (ANCIENNE ? "" : `# Moteurs de recherche et assistants (ChatGPT, Claude, Perplexity, Copilot, Gemini) : bienvenue.\n${["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "DuckAssistBot", "MistralAI-User"].map((b) => `User-agent: ${b}`).join("\n")}\nAllow: /\n\n`) + "User-agent: *\nAllow: /\n" + (ANCIENNE ? "" : `Sitemap: https://${cfg.domain}/sitemap.xml\n`));
 await writeFile(join(extra, ".htaccess"), `RewriteEngine On
 ${ANCIENNE ? `RewriteRule ^presentation(/.*)?$ https://${cfg.domain}/ [R=302,L]` : `RewriteCond %{HTTP_HOST} ^www\\. [NC]
 RewriteRule ^ https://${cfg.domain}%{REQUEST_URI} [R=301,L]
-RewriteRule ^dashboard/?$ tableau.php [L]`}
+RewriteRule ^dashboard/?$ tableau.php [L]
+AddDefaultCharset utf-8`}
 ${ANCIENNE ? CACHE : ""}<FilesMatch "\\.(js|css|html|webmanifest)$">
   Header set Cache-Control "no-cache"
 </FilesMatch>

@@ -121,3 +121,15 @@ footer { background: #0e291e; color: var(--creme); padding: 24px max(var(--bord)
   .suivre .bouton { width: 100%; min-height: 52px; }
 }
 @media (max-width: 860px) and (max-height: 480px) { .suivre:not([hidden]) { display: none; } }
+
+/* Le champ d'adresse du haut de page (adresse.js) */
+.adresse { position: relative; max-width: 520px; text-shadow: none; scroll-margin: 90px; } .adresse label { display: block; font-weight: 600; font-size: 17px; line-height: 1.35; margin-bottom: 9px; text-wrap: balance; text-shadow: 0 1px 12px rgba(12, 36, 23, .75); }
+.ou { display: flex; gap: 6px; background: #fff; border-radius: 17px; padding: 6px; box-shadow: 0 10px 34px rgba(8, 26, 16, .35); } .ou:focus-within { outline: 3px solid #ffd84d; outline-offset: 2px; }
+.ou > div { flex: 1; position: relative; } .ou input { width: 100%; border: 0; background: none; outline: 0; padding: 0 12px; min-height: 54px; font: 400 18px "Outfit", system-ui, sans-serif; color: var(--encre); } .ou input::placeholder { color: #66736b; opacity: 1; }
+.ou .bouton { border: 0; cursor: pointer; font-family: inherit; padding: 0 20px; border-radius: 12px; }
+.ou-liste { list-style: none; margin: 0; padding: 6px; background: #fff; border-radius: 17px; box-shadow: 0 14px 40px rgba(8, 26, 16, .4); position: absolute; z-index: 5; top: calc(100% + 12px); left: -6px; right: -6px; } .ou-liste:empty { display: none; }
+.ou-liste button { display: block; width: 100%; min-height: 48px; padding: 9px 12px; border: 0; border-radius: 11px; background: none; color: var(--encre); font: 400 17px/1.3 "Outfit", system-ui, sans-serif; text-align: left; cursor: pointer; } .ou-liste button:hover, .ou-liste button:focus-visible { background: var(--creme); outline-offset: -2px; }
+.scene .ou-aide { margin: 10px 0 0; font-size: 16px; font-weight: 600; max-width: none; } .scene .ou-aide:empty { display: none; }
+.scene .ou-note { margin: 12px 0 0; font-size: 15px; line-height: 1.5; max-width: none; text-shadow: 0 1px 10px rgba(12, 36, 23, .8); } .ou-note a { display: inline-block; font-weight: 600; font-size: 16px; padding: 10px 0; margin: -10px 0; }
+@media (max-width: 860px) { .adresse { max-width: 560px; z-index: 2; } .adresse .ou .bouton { width: auto; } }
+@media (max-width: 520px) { .ou { flex-direction: column; } .ou > div { flex: none; } .ou input { min-height: 50px; } .adresse .ou .bouton { width: 100%; } }

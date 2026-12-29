@@ -922,7 +922,7 @@ section.verifs[hidden], #verifs[hidden] { display: none; }
 .piege { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; clip-path: inset(50%); }
 #compDlg .fini { background: var(--herbe); color: var(--vert); font-weight: 600; border-radius: 12px; padding: 12px 14px; }
 @media (max-width: 340px) { .complete { padding: 10px 12px; } .complete em { display: none; } }
-#compDlg #compMail { width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #b9c2b4; border-radius: 12px; font: inherit; font-size: 16px; background: #fff; color: var(--encre); } #compFermer { justify-content: center; text-align: center; } .uni { white-space: nowrap; }
+#compDlg #compMail, #sondDlg #sondEmail { width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #b9c2b4; border-radius: 12px; font: inherit; font-size: 16px; background: #fff; color: var(--encre); } #compFermer { justify-content: center; text-align: center; } .uni { white-space: nowrap; }
 @media (max-width: 600px) { #compDlg .dlg { gap: 10px; } }
 
 /* La météo du potager */

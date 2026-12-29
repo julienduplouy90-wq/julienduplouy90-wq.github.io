@@ -3,6 +3,8 @@
 Une page sans build : `index.html`, `style.css`, `annee.js`, `visite.js`, `ciel.js`, et deux pages de texte : `mentions-legales.html`, `vos-donnees.html` (à tenir à jour dès que l'appli garde ou envoie autre chose). L'application elle-même est dans `planif-potager/`.
 
 - **Adresse de l'application** : `app/`, à côté de cette page (boutons, barre `#suivre` et `data-appli` dans `index.html`).
+- **Champ d'adresse** (`adresse.js`, demande de l'utilisateur, 2026-12-29) : l'IGN trouve l'adresse, l'application s'ouvre sur la photo du terrain, l'e-mail vient après. L'adresse passe par `sessionStorage` (`planif-potager-adresse`), effacée aussitôt lue. Tous les « Créer mon potager » ramènent à ce champ.
+- **Pages de conseils** (`guide/`, `quand-planter/`, `calendrier-des-semis/`, `dernieres-gelees/`…, avec `sitemap.xml` et `llms.txt`) : **ne pas les modifier à la main**. Changer les données de l'application ou `planif-potager/docs/guide/generer.mjs`, puis `node planif-potager/docs/guide/generer.mjs`. À relancer dès que `data.js`, les climats ou les variétés changent, en avançant `MAJ` seulement si le contenu change. Mise en page : `guide.css` (version dans `CSS`, en tête du générateur).
 - **Page courte exprès** (demande de l'utilisateur, 2026-12-28) : un seul but, « Créer mon potager », partout le même mot. Ne pas y remettre une liste de fonctions.
 - **Rythme** : jamais deux parties animées à la suite. Film d'accueil, écrans, vue du ciel (jouée une seule fois), écran des dépenses, 3D, questions.
 - **Boutons** : un par grande partie ; sur téléphone, `appel.js` en garde un en bas de l'écran quand aucun autre n'est visible.

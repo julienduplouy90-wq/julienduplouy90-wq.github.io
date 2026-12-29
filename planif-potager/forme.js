@@ -170,7 +170,7 @@ function creerCoins(j) {
   function fermer() { // sans garder
     if (!E) return; const e = E; E = null; if (e.o) { const a = JSON.parse(e.avant); for (const k of ["x", "y", "l", "w", "pts"]) if (a[k] === undefined) delete e.o[k]; else e.o[k] = a[k]; }
     else if ((e.regle || e.photo) && S().calque) { const [t, q, n] = JSON.parse(e.avant), s = S(); s.terrain = t; if (n === null) delete s.nord; else s.nord = n; if (q) s.calque = q; else delete s.calque; try { if (e.vieille) localStorage.setItem(cle(), e.vieille); else localStorage.removeItem(cle()); } catch { /* rien */ } app.finMemo(); }
-    panneau();
+    panneau(); if (e.photo) dispatchEvent(new Event("mister-terrain"));
   }
   function finir() {
     const e = E, s = S(); if (e.o) { const P = e.P, touche = e.touche; fermer(); if (touche) { app.memo(); poserForme(e.o, P); } app.fini(e.o); return; }
@@ -179,7 +179,7 @@ function creerCoins(j) {
     const vus = e.etape === 2 && e.L; if (e.photo && !e.neuf && s.calque && s.planches.length) s.calque.glisse = true; /* un jardin déjà dessiné : on montre tout de suite l'avant / après */ const c = cadreForme(e.P), v = s.terrain, l = Math.round(c.l), w = Math.round(c.w); if (!e.photo) app.memo();
     const P = nettoyerForme(e.P.map(([x, y]) => [x - c.x, y - c.y]), l, w), dx = e.photo && !e.neuf && !e.place ? l / 2 - v.l / 2 : -c.x, dy = e.photo && !e.neuf && !e.place ? w / 2 - v.w / 2 : -c.y; // photo : l'ancien plan vient au milieu du nouveau contour
     s.terrain = { l, w, ...(P ? { pts: P } : {}) }; if (s.calque) { s.calque.x = Math.round(s.calque.x - c.x); s.calque.y = Math.round(s.calque.y - c.y); }
-    app.deplacerTout(dx, dy); const n = vus ? placerVus(-c.x, -c.y) : 0; if (n) j.ranger(); E = null; app.finMemo(); app.sauver(); app.rendre(); panneau(); recadrer(); app.info(n ? `Votre jardin est dessiné ✔ ${n} élément${n > 1 ? "s" : ""} placé${n > 1 ? "s" : ""}. Ajoutez maintenant vos planches.` : e.photo && s.calque?.glisse ? "Photo placée ✔ Glissez la barre blanche pour comparer avant et après." : e.photo ? "Terrain tracé ✔ Placez maintenant la maison, les terrasses… par-dessus la photo." : "Terrain modifié ✔");
+    app.deplacerTout(dx, dy); const n = vus ? placerVus(-c.x, -c.y) : 0; if (n) j.ranger(); E = null; app.finMemo(); app.sauver(); app.rendre(); panneau(); recadrer(); app.info(n ? `Votre jardin est dessiné ✔ ${n} élément${n > 1 ? "s" : ""} placé${n > 1 ? "s" : ""}. Ajoutez maintenant vos planches.` : e.photo && s.calque?.glisse ? "Photo placée ✔ Glissez la barre blanche pour comparer avant et après." : e.photo ? "Terrain tracé ✔ Placez maintenant la maison, les terrasses… par-dessus la photo." : "Terrain modifié ✔"); if (e.photo) dispatchEvent(new Event("mister-terrain"));
   }
   // Où sont les poignées à l'écran : coins, « + » au milieu des côtés, étiquettes de longueur.
   function poignees() {

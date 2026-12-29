@@ -99,5 +99,5 @@ function creerPotagers({ optionsDebut, ceMois, debutLong, $, esc, etat, montrer,
   // neuf : seulement les trois façons d'en ajouter un
   function ouvrir(neuf) { neuf = neuf === true; renomme = 0; dessiner(); $("#potDlg").classList.toggle("neuf", neuf); $("#potDlgT").textContent = neuf ? "Nouveau potager" : "Mes potagers"; ouvrirDlg("#potDlg"); }
   const tous = () => { const s = etat(), l = liste().map((x) => x.etat); return l.includes(s) ? l : [...l, s]; }; // ceux de l'appareil, et le potager d'exemple s'il est affiché
-  return { tous, redessiner: dessiner, nomDe, ajouter, majNom, ouvrir };
+  return { tous, redessiner: dessiner, nomDe, ajouter, nouveau: () => vierge(ceMois()), majNom, ouvrir };
 }

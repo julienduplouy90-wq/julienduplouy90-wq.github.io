@@ -22,6 +22,9 @@ const ico = (c) => (PHOTOS.has(c.idb) ? `<img src="img/${c.idb}.webp" alt="" dra
 
 /* ---------- État : planches de cases, chaque case = id de culture ---------- */
 const premiereVisite = !charger();
+/* L'adresse écrite sur la page de présentation (../mister-potager/adresse.js) : lue une fois, puis effacée. Jamais enregistrée avec le potager. */
+let adresse = null;
+try { const k = "planif-potager-adresse", a = JSON.parse(sessionStorage.getItem(k)); sessionStorage.removeItem(k); if (a && Math.abs(a.lon) <= 180 && Math.abs(a.lat) <= 90 && Date.now() - a.t < 6e5) adresse = a; } catch { /* rien */ }
 let S = charger() || exemple();
 let duo = "", duoDe = ""; // légume associé à celui qu'on plante, et celui pour lequel on l'a choisi
 let choix = ""; // culture à planter, ou "" : toucher le plan sélectionne
@@ -713,7 +716,7 @@ const meteo = creerMeteo({ signaler: (l) => signaler("meteo", l), isoJour: () =>
 creerRetour({ $, ouvrirDlg });
 creerComplete({ $, info: (t) => info(t), ouvrirDlg, isoJour: () => isoJour() });
 const monCompte = creerCompte({ $, esc: (t) => esc(t), info: (t) => info(t), demander: (t) => demander(t), ouvrirDlg });
-creerSondage({ $, info: (t) => info(t), ouvrirDlg, compte: monCompte });
+creerSondage({ $, info: (t) => info(t), ouvrirDlg, compte: monCompte, retenu: () => !!adresse });
 creerVue3d({ $, etat: () => S, info: (t) => info(t), ouvrirDlg, plants: tousPlants, plantsAn: apres.plantsAn, fiche: fiche3d, meteo, pousse: (id, serre, m) => pousse(CULTURE[id], serre, m), recolte: (id, serre) => cal(CULTURE[id], serre).rec, gestes, kgMois });
 // Vue 3D : ce qui est planté là où l'on touche. o : planche ou élément du jardin ; t : le plant touché, s'il y en a un ; la : dit ce qui est en terre au mois regardé (absent : tout le plan).
 function fiche3d(o, t, la) {
@@ -1473,6 +1476,17 @@ function majTrouve() {
 $("#inDep").addEventListener("input", () => { if (depDe($("#inDep").value).length === 2) $("#inAlt").value = HAUTS.has(depDe($("#inDep").value)) ? "1" : "0"; majTrouve(); });
 $("#inDep").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
 $("#inAlt").addEventListener("change", majTrouve);
+/* Arrivée avec une adresse : la photo de son jardin d'abord, puis les questions et l'e-mail pour le garder (sondage.js).
+   Le climat vient du département et de l'altitude. Un potager déjà dessiné n'est pas touché : on en ajoute un. */
+function arriver() {
+  const dep = depDe(String(adresse.dep || "")), base = Object.keys(DEPTS).find((z) => DEPTS[z].split(" ").includes(dep)), neuf = premiereVisite || S.exemple;
+  let climat = base && (HAUTS.has(dep) ? "mont" : base), pose = false;
+  const finir = (dessine) => { if (!adresse) return; adresse = null; removeEventListener("mister-terrain", termine); if (!dessine && neuf && !pose) ouvrirAccueil(true); dispatchEvent(new CustomEvent("mister-adresse-finie", { detail: dessine })); };
+  const termine = () => setTimeout(() => finir(!!S.terrain), 1800); // le temps de voir son jardin dessiné
+  if (base) fetch(`https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json?lon=${adresse.lon}&lat=${adresse.lat}&resource=ign_rge_alti_wld&zonly=true`, { signal: AbortSignal.timeout?.(10000) }).then((r) => r.json()).then((r) => { const h = r.elevations?.[0]; if (!(h > -50 && h < 5000)) return; const avant = climat; climat = h > 1000 ? "haut" : h > 500 ? "mont" : base; if (pose && S.climat === avant && climat !== avant) { S.climat = climat; rendre(); } }).catch(() => {});
+  addEventListener("mister-terrain", termine);
+  jardin.aCetteAdresse(adresse, () => { if (neuf) { S = planVide(); S.debut = ceMois(); rendre(); } else if (!potagers.nouveau()) { finir(false); return false; } pose = true; if (climat) S.climat = climat; rendre(); return true; }, () => finir(false));
+}
 function ouvrirAccueil(debut) {
   $("#bienvenue").hidden = !debut; $("#accueilLieu").hidden = debut; $("#accueil").classList.toggle("ecran", debut);
   if (!debut) demanderLieu("");
@@ -1537,7 +1551,8 @@ voix = creerVoix({ etat: () => S, avec: (s, f) => { const x = S; S = s; try { re
   gain: (s) => { const av = ((x) => { S = s; try { return bilan(); } finally { S = x; } })(S), ap = bilan(), kg = ap.kg - av.kg, eur = ap.eur - av.eur; const l = [kg > 0.004 && (kg < 1 ? Math.round(kg * 1000) + " g" : kgBandeau(kg) + " kg"), eur >= 0.5 && `${eurEst(eur)} €`].filter(Boolean); return l.length ? "+ " + l.join(" · ") : ""; }, ouverte: () => (document.body.dataset.vue === "plan" && ouverte) || "", $, forme, hors, nbPlants, casesValides, base, ico, esc, uid, isoJour, jourTxt, kgTxt, cleL, recoltes, memo, rendre, info, ouvrirDlg, nomBas, plants, casesDe, nouvellePlanche, reperes: jardin.reperes, poserPres: jardin.poserPres, nouvelObjet: jardin.nouvelObjet, placerObjet: jardin.placerObjet, recopier: jardin.recopier, mettreTerrain: jardin.mettreTerrain, regler: jardin.regler, dansLaSerre: jardin.dansLaSerre, agencerSerre: jardin.agencerSerre, contour: jardin.contour, tourDuTerrain: jardin.tourDuTerrain, tailleDite: jardin.tailleDite, choisi: jardin.choisi, genre: (p, g) => sol.genre(p, g), nomType: jardin.nomType, preciser: (l) => journal.preciser(l),
   montrerPlanche: (p) => { allerA("plan"); if (S.terrain) { versJardin(); if (p) jardin.ouvrir(p); } } });
 allerA("plan"); // partout, on ouvre sur le plan ; un point sur « Au jardin » dit s'il y a du nouveau à y faire
-if (premiereVisite || (S.exemple && !monCompte.connecte() && !window.DEMO3D)) ouvrirAccueil(true); // l'appli a pu être fermée avant de commencer
+if (adresse) arriver();
+else if (premiereVisite || (S.exemple && !monCompte.connecte() && !window.DEMO3D)) ouvrirAccueil(true); // l'appli a pu être fermée avant de commencer
 // L'app reste ouverte des jours sur un téléphone : on remet la date à jour au retour.
 let jourVu = isoJour();
 document.addEventListener("visibilitychange", () => { if (!document.hidden && isoJour() !== jourVu) { jourVu = isoJour(); moisN = ceMoisN(); rendre(); } });

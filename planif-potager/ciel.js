@@ -66,8 +66,12 @@ function creerCiel({ $, esc, m2, ouvrirDlg, poserVue }) {
   // Les éléments trouvés, tournés comme le plan, en cm autour du milieu de la photo.
   const surLePlan = (R, plan, rot) => R.L.map((e) => { const p = ([x, y]) => plan([x + R.x1, y + R.y1]), cm = (v) => (v > 0 ? Math.round(v * 100) : undefined), r = { type: e.type, aspect: e.aspect, haut: cm(e.faite ?? e.haut), mur: cm(e.mur), devine: e.devine, rond: e.rond }; if (e.P) return { ...r, P: e.P.map(p) }; const [x, y] = p([e.x, e.y]); return { ...r, x, y, l: (e.d ?? e.l) * 100, w: (e.d ?? e.w) * 100, rot: ((e.rot || 0) * 180) / Math.PI + rot }; });
   /* ---------- Chercher ---------- */
-  let avant = null; // pour un nouveau potager : le créer juste avant de poser le terrain ; faux = impossible
+  // avant : pour un nouveau potager, le créer juste avant de poser le terrain (faux = impossible). sansSuite : la fenêtre s'est fermée sans terrain choisi.
+  let avant = null, sansSuite = null;
   function ouvrir(creer) { avant = typeof creer === "function" ? creer : null; $("#cielT").textContent = avant ? "Mon nouveau terrain" : "Mon terrain vu du ciel"; $("#cielQ").value = ""; $("#cielListe").innerHTML = ""; $("#cielVue").hidden = true; O = null; dire("Écrivez votre adresse, ou au moins la rue et la ville."); ouvrirDlg("#cielDlg"); $("#cielQ").focus(); }
+  /* Venu de la page de présentation avec une adresse : on montre tout de suite son jardin. */
+  function ouvrirA({ lon, lat, large, texte }, creer, sinon) { ouvrir(creer); $("#cielT").textContent = "Touchez votre terrain"; $("#cielQ").value = texte || ""; sansSuite = sinon; montrer(lon, lat, large || 0); }
+  $("#cielDlg").addEventListener("close", () => { const f = sansSuite; sansSuite = null; f?.(); });
   $("#cielQ").addEventListener("input", () => { clearTimeout(tempo); tempo = setTimeout(chercher, 300); });
   $("#cielQ").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("#cielListe button")?.focus(); } });
   async function chercher() {
@@ -142,7 +146,7 @@ function creerCiel({ $, esc, m2, ouvrirDlg, poserVue }) {
     occupe = true; $("#cielOk").disabled = true; dire("Je prépare votre terrain…"); const vus = regarder(P); vus.catch(() => {}); const marge = Math.max(6, Math.max(F.l, F.w) * 0.12), L = F.l + 2 * marge, H = F.w + 2 * marge, e = Math.min(12, 1600 / Math.max(L, H)), moi = ++tour; let i;
     try { i = await photo(mx - L / 2, my - H / 2, mx + L / 2, my + H / 2, Math.round(L * e), Math.round(H * e)); } catch { return fini("La photo n'arrive pas. Vérifiez votre connexion et recommencez."); } if (moi !== tour || !$("#cielDlg").open) return fini();
     const B = [...batis.values()].flatMap((b) => b.P.map((Q) => ({ leger: b.leger, Q, S: aireForme(Q), m: milieuForme(Q.map((q) => [q[0] - cadreForme(Q).x, q[1] - cadreForme(Q).y]), cadreForme(Q).l, cadreForme(Q).w), C: cadreForme(Q) }))).filter((b) => b.S >= 3 && dansForme(P, b.C.x + b.m[0], b.C.y + b.m[1], 0)).sort((x, y) => x.leger - y.leger || y.S - x.S).slice(0, 12), bats = B.flatMap((b, n) => { const Q = contourSimple(b.Q, 14, 0.2); return Q ? [{ type: !n && !b.leger && b.S > 25 ? "maison" : "cabanon", P: Q.map(plan) }] : []; });
-    const z = document.createElement("canvas"); z.width = i.naturalWidth; z.height = i.naturalHeight; z.getContext("2d").drawImage(i, 0, 0); occupe = false; $("#cielDlg").close(); if (avant && !avant()) return; poserVue({ image: z, l: L * 100, w: H * 100, rot, P: T, bats, vus: vus.then((R) => surLePlan(R, plan, rot)).catch(() => bats.map((b) => ({ ...b, aspect: b.type === "maison" ? "tuile" : "brun" }))) });
+    const z = document.createElement("canvas"); z.width = i.naturalWidth; z.height = i.naturalHeight; z.getContext("2d").drawImage(i, 0, 0); occupe = false; sansSuite = null; $("#cielDlg").close(); if (avant && !avant()) return; poserVue({ image: z, l: L * 100, w: H * 100, rot, P: T, bats, vus: vus.then((R) => surLePlan(R, plan, rot)).catch(() => bats.map((b) => ({ ...b, aspect: b.type === "maison" ? "tuile" : "brun" }))) });
   }
   $("#cielOk").onclick = () => { suivi(); if (garde?.P) utiliser(garde.P, garde.rot); };
   $("#cielSeul").onclick = () => { const [l, h] = taille(), d = Math.min(45, Math.min(l, h) * V.k * 0.35); utiliser([[V.x - d, V.y - d], [V.x + d, V.y - d], [V.x + d, V.y + d], [V.x - d, V.y + d]]); };
@@ -150,5 +154,5 @@ function creerCiel({ $, esc, m2, ouvrirDlg, poserVue }) {
   $("#cielForm").addEventListener("submit", (e) => { e.preventDefault(); if (e.submitter?.value === "ok") $("#cielDlg").close(); });
   // Pour la page de simulation : la même reconnaissance, sans passer par la fenêtre.
   async function reconnaitre(lon, lat, P, plan, rot) { const [kx, ky] = metresParDegre(lat); O = { lon, lat, kx, ky }; batis = new Map(); return surLePlan(await regarder(P), plan, rot); }
-  return { ouvrir, reconnaitre };
+  return { ouvrir, ouvrirA, reconnaitre };
 }
