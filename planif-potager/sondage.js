@@ -88,7 +88,7 @@ function creerSondage({ $, info, ouvrirDlg, compte, retenu }) {
   /* Venu avec une adresse (page de présentation) : on dessine d'abord son jardin, les questions et l'e-mail viennent ensuite pour le garder
      (demande de l'utilisateur, 2026-12-29). app.js envoie « mister-adresse-finie » quand le terrain est posé, ou abandonné. */
   addEventListener("mister-adresse-finie", (e) => {
-    if (e.detail) { $("#sondTitre").textContent = "Votre jardin est dessiné. Votre potager, c'est pour…"; $("#sondAvant").textContent = "Deux questions et votre e-mail, pour garder ce plan et y placer vos légumes."; }
+    if (e.detail) { const P = e.detail === "potager"; $("#sondTitre").textContent = `${P ? "Un premier potager est planté chez vous." : "Votre jardin est dessiné."} Votre potager, c'est pour…`; $("#sondAvant").textContent = P ? "Deux questions et votre e-mail, pour garder ce plan et tout changer à votre goût." : "Deux questions et votre e-mail, pour garder ce plan et y placer vos légumes."; }
     poser(); setTimeout(demanderNiveau, 1200);
   });
   addEventListener("load", () => {

@@ -763,7 +763,7 @@ button { touch-action: manipulation; } /* deux touchers rapides sur + ou − : p
 .histoire li:not(.jour)::first-letter { text-transform: uppercase; } .histoire-bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-top: 8px; } .histoire-bas .lien { min-height: 36px; }
 /* Très petit écran (iPhone en affichage agrandi) : tout un peu plus petit, les champs gardent 16 px pour que Safari ne zoome pas */
 @media (max-width: 340px), (orientation: landscape) and (max-height: 300px) {
-  .top, .bandeau, #exemple, #v-aujardin, #v-calendrier, #v-recoltes { zoom: .85; }
+  .top, .bandeau, #exemple, #modele, #v-aujardin, #v-calendrier, #v-recoltes { zoom: .85; }
   dialog > .dlg { zoom: .88; } dialog > .dlg :is(input, select, textarea) { font-size: 18.2px !important; }
   .outil { height: 36px; min-width: 36px; font-size: 13px; padding: 0 9px; border-radius: 10px; } .zooms { gap: 5px; } .zooms .outil { font-size: 18px; }
   .retours, #planDire { top: 49px; }
@@ -951,7 +951,7 @@ section.verifs[hidden], #verifs[hidden] { display: none; }
 body:not([data-vue]) > * { visibility: hidden; } /* rien ne se montre avant le bon écran : pas de « Plan » qui passe en un éclair */
 .dit-accueil b { white-space: nowrap; } #ditDlg.clavier .dlg { padding: 8px 10px; gap: 6px; } #ditDlg.clavier .dit-accueil > b { display: none; } /* clavier ouvert : toute la hauteur va au plan */
 .dicte[data-plan="jardin"] { background: #cfdabd; } .dit-gain { display: none; } .dicte .dit-gain:not([hidden]) { display: block; position: fixed; z-index: 57; top: calc(var(--plan-t, 0px) + 8px + env(safe-area-inset-top)); left: calc(var(--plan-l, 100vw) / 2); transform: translateX(-50%); margin: 0; background: var(--vert); color: #fff; font-weight: 650; font-size: 17px; border-radius: 999px; padding: 4px 16px; white-space: nowrap; box-shadow: 0 3px 12px rgba(20,40,20,.3); }
-.dicte > header, .dicte > .bandeau, .dicte #exemple, .dicte #v-plan .palette, .dicte .haut-planche, .dicte #aide, .dicte #alerte, .dicte #carte > :not(canvas) { display: none !important; }
+.dicte > header, .dicte > .bandeau, .dicte #exemple, .dicte #modele, .dicte #v-plan .palette, .dicte .haut-planche, .dicte #aide, .dicte #alerte, .dicte #carte > :not(canvas) { display: none !important; }
 .dicte #carte { position: fixed; z-index: 50; left: 0; top: var(--plan-t, 0px); width: var(--plan-l, 100%); height: var(--plan-h, 50vh) !important; min-height: 0; border-radius: 0; } .dicte main { padding-bottom: 80vh; padding-top: 48px; } .dicte .planche { scroll-margin-top: 48px; }
 @media (max-height: 480px) and (min-width: 480px) { #ditDlg { inset: auto 0 0 auto; margin: 0; width: 52%; border-radius: 20px 0 0 0; max-height: var(--vu, 100vh); } #ditListe, #ditListe:has(.ouvert) { max-height: calc(var(--vu, 100vh) - 74px); } }
 @media (max-width: 400px) { #ditDlg .dit-bas .btn { padding: 6px 10px; font-size: 15px; } .dit-tete .lien { font-size: 13.5px; } }

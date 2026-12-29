@@ -68,7 +68,7 @@ function nettoyer(s) {
     ...(s.an > 2000 && s.an < 2200 ? { an: Math.round(s.an) } : {}), ...(/^20\d\d-(0[1-9]|1[0-2])$/.test(s.debut) ? { debut: s.debut } : {}), pid: s.pid > 0 ? Math.round(s.pid) : Date.now(), ...(s.titre ? { titre: String(s.titre).slice(0, 30) } : {}), grille: 25, terrain: J.terrain, objets: J.objets, ...(typeof s.nord === "number" && Number.isFinite(s.nord) ? { nord: ((Math.round(s.nord) % 360) + 360) % 360 } : {}), ...(Number.isFinite(+s.sens) && Math.round(s.sens) % 360 ? { sens: Math.round(s.sens) % 360 } : {}),
     ...(J.calque ? { calque: J.calque } : {}), ...(nettoyerEau(s.eau) ? { eau: nettoyerEau(s.eau) } : {}), ...(nettoyerLieu(s.lieu) ? { lieu: nettoyerLieu(s.lieu) } : {}), climat: ["string", "number"].includes(typeof s.climat) ? s.climat : "par",
     planches: s.planches.filter((p) => p && typeof p === "object").map((p) => ({
-      id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols * k, 120), rows: ent(p.rows * k, 40), serre: !!p.serre, ...(p.rond ? { rond: true, rows: ent(p.cols * k, 40), cols: ent(p.cols * k, 40) } : {}), ...J.place(p), ...(p.bac && !p.rond ? { bac: true } : {}), ...((p.bac || p.rond) && p.pieds ? { pieds: true } : {}), ...((p.bac || p.rond) && profBac(p.prof) ? { prof: profBac(p.prof) } : {}), ...(p.abri ? { abri: true } : {}), ...(nettoyerProtec(p.protec).length ? { protec: nettoyerProtec(p.protec) } : {}), ...(p.note ? { note: String(p.note).slice(0, 1000) } : {}), ...(Array.isArray(p.tu) && p.tu.length ? { tu: p.tu.slice(-60).map((x) => String(x).slice(0, 200)) } : {}), ...(Object.hasOwn(EXPOS, p.expo) ? { expo: p.expo } : {}), ...(nettoyerSol(p.sol) ? { sol: nettoyerSol(p.sol) } : {}),
+      id: uid(), nom: String(p.nom || "Planche").slice(0, 40), cols: ent(p.cols * k, 120), rows: ent(p.rows * k, 40), serre: !!p.serre, ...(p.rond ? { rond: true, rows: ent(p.cols * k, 40), cols: ent(p.cols * k, 40) } : {}), ...J.place(p), ...(p.bac && !p.rond ? { bac: true } : {}), ...(p.modele ? { modele: true } : {}), ...((p.bac || p.rond) && p.pieds ? { pieds: true } : {}), ...((p.bac || p.rond) && profBac(p.prof) ? { prof: profBac(p.prof) } : {}), ...(p.abri ? { abri: true } : {}), ...(nettoyerProtec(p.protec).length ? { protec: nettoyerProtec(p.protec) } : {}), ...(p.note ? { note: String(p.note).slice(0, 1000) } : {}), ...(Array.isArray(p.tu) && p.tu.length ? { tu: p.tu.slice(-60).map((x) => String(x).slice(0, 200)) } : {}), ...(Object.hasOwn(EXPOS, p.expo) ? { expo: p.expo } : {}), ...(nettoyerSol(p.sol) ? { sol: nettoyerSol(p.sol) } : {}),
       // v1 : une case était un objet { p: culture }
       cases: cases(p.cases), ...(p.sous && typeof p.sous === "object" && Object.keys(cases(p.sous)).length ? { sous: cases(p.sous) } : {}), ...(p.apres && typeof p.apres === "object" && Object.keys(cases(p.apres)).length ? { apres: cases(p.apres) } : {}), ...(p.suiv && typeof p.suiv === "object" ? { suiv: cases(p.suiv) } : {}),
       ...(Array.isArray(p.hist) && p.hist.length ? { hist: p.hist.filter((h) => h && h.an > 2000 && h.an < 2200).slice(0, 5).map((h) => ({ an: Math.round(h.an), cases: cases(h.cases), ...(h.apres ? { apres: cases(h.apres) } : {}) })) } : {}),
@@ -422,7 +422,7 @@ function rendre() {
     <div><b><i id="cptKg">${kgBandeau(B.kg)}</i><small> kg</small></b><span>de légumes estimés</span></div>
     <div><b><i id="cptEur">${eurEst(B.eur)}</i><small> €</small></b><span>au prix du bio au marché</span></div>
     <div><b>${m2(B.surf)}<small> m²</small></b><span>cultivés sur ${m2(B.total)}&nbsp;m²</span></div>`;
-  $("#exemple").hidden = !S.exemple;
+  $("#exemple").hidden = !S.exemple; $("#modele").hidden = !!S.exemple || !S.planches.some((p) => p.modele);
   if (!cpt || cpt.pid !== S.pid) cpt = { pid: S.pid, kg: B.kg, eur: B.eur }; // un autre potager : pas de défilement
   rendrePastilles(); rendreFiche(); rendreJardin(); jardin.rendre();
   rendreVerifs();
@@ -1440,6 +1440,20 @@ $("#btnVider").onclick = () => {
   rendre(); allerA("plan"); jardin.demanderTaille();
 };
 $("#btnGarder").onclick = () => { delete S.exemple; rendre(); };
+/* Potager d'exemple planté dans le jardin du visiteur, quand il arrive avec son adresse (demande de l'utilisateur, 2026-12-29).
+   Ses planches portent « modele » : on les garde, ou on les enlève d'un toucher sans rien perdre du jardin dessiné. */
+async function planterExemple() {
+  if (S.exemple || !S.terrain || S.planches.some((p) => Object.keys(p.cases).length)) return false;
+  memo(); // « Annuler » rend le terrain vide
+  const depart = S.debut, m = +(depart || "").slice(5), gouts = m > 6 && m < 11 ? [...GOUTS_DEPART, "mache", "epinard", "navet", "ail"] : GOUTS_DEPART; let fait = null; // fin d'été : de quoi garnir l'automne
+  // 12 m² pour deux personnes, moins si le jardin est petit ; une année entière si la saison est trop avancée.
+  for (const debut of [depart || "", ""]) { for (const surf of [12, 8, 4]) { try { fait = await suite.proposer({ gouts, n: 2, surf, debut }); } catch { fait = null; } if (fait) break; } if (fait || !debut) break; }
+  if (!fait) { histo.pop(); majAnnuler(); info("Votre jardin est dessiné ✔ Ajoutez maintenant vos planches."); return false; }
+  for (const p of S.planches) p.modele = true; if (S.calque) S.calque.glisse = false;
+  rendre(); allerA("plan"); if (fait.zone) jardin.versZone(fait.zone); info(`Un potager d'exemple est planté chez vous ✔ Environ ${kgBandeau(bilan().kg)} kg de légumes.`); return true;
+}
+$("#btnModeleOui").onclick = () => { memo(); for (const p of S.planches) delete p.modele; rendre(); info("Ce potager est à vous ✔ Touchez une planche pour la changer."); };
+$("#btnModeleNon").onclick = () => { memo(); S.planches = S.planches.filter((p) => !p.modele); rendre(); info("Potager d'exemple enlevé. Votre jardin n'a pas bougé : ajoutez vos planches."); };
 
 /* ---------- Mode d'emploi (affiché jusqu'à « Compris ») ---------- */
 const CLE_AIDE = "planif-potager-aide-vue";
@@ -1482,7 +1496,9 @@ function arriver() {
   const dep = depDe(String(adresse.dep || "")), base = Object.keys(DEPTS).find((z) => DEPTS[z].split(" ").includes(dep)), neuf = premiereVisite || S.exemple;
   let climat = base && (HAUTS.has(dep) ? "mont" : base), pose = false;
   const finir = (dessine) => { if (!adresse) return; adresse = null; removeEventListener("mister-terrain", termine); if (!dessine && neuf && !pose) ouvrirAccueil(true); dispatchEvent(new CustomEvent("mister-adresse-finie", { detail: dessine })); };
-  const termine = () => setTimeout(() => finir(!!S.terrain), 1800); // le temps de voir son jardin dessiné
+  const termine = () => setTimeout(async () => { // le temps de voir son jardin dessiné, puis le potager d'exemple dedans, puis les questions
+    removeEventListener("mister-terrain", termine); const plante = pose && S.terrain && (await planterExemple()); setTimeout(() => finir(plante ? "potager" : !!S.terrain), plante ? 4500 : 300);
+  }, 1500);
   if (base) fetch(`https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json?lon=${adresse.lon}&lat=${adresse.lat}&resource=ign_rge_alti_wld&zonly=true`, { signal: AbortSignal.timeout?.(10000) }).then((r) => r.json()).then((r) => { const h = r.elevations?.[0]; if (!(h > -50 && h < 5000)) return; const avant = climat; climat = h > 1000 ? "haut" : h > 500 ? "mont" : base; if (pose && S.climat === avant && climat !== avant) { S.climat = climat; rendre(); } }).catch(() => {});
   addEventListener("mister-terrain", termine);
   jardin.aCetteAdresse(adresse, () => { if (neuf) { S = planVide(); S.debut = ceMois(); rendre(); } else if (!potagers.nouveau()) { finir(false); return false; } pose = true; if (climat) S.climat = climat; rendre(); return true; }, () => finir(false));

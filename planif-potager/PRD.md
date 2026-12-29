@@ -35,6 +35,8 @@ Décision de l'utilisateur du 2026-12-28 (v132) : le compte devient obligatoire 
 
 Décision de l'utilisateur du 2026-12-29 (v134) : on peut partir de son adresse, écrite sur la page de présentation. Le visiteur voit son terrain vu du ciel et le dessine d'abord ; les deux questions et l'e-mail viennent juste après. « Commencer sans adresse » garde l'ordre d'avant. L'adresse n'est jamais enregistrée.
 
+Décision de l'utilisateur du 2026-12-29 (v136) : avec son adresse, le visiteur trouve aussitôt un potager d'exemple planté dans son jardin (12 m², moins si la place manque, légumes courants, selon son climat et le mois). Un bandeau le dit : « Le garder » ou « L'enlever ».
+
 Décision de l'utilisateur du 2026-12-27 (v126) : une deuxième question à l'entrée, le niveau du jardinier (débutant, intermédiaire, avancé).
 
 Décision de l'utilisateur du 2026-12-27 (v127) : « Ma progression », un jeu sobre qui récompense ce qui est fait au jardin, jamais le temps passé dans l'app (`docs/JEU.md`).
