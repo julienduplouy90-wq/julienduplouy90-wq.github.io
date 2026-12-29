@@ -1450,7 +1450,7 @@ async function planterExemple() {
   for (const debut of [depart || "", ""]) { for (const surf of [12, 8, 4]) { try { fait = await suite.proposer({ gouts, n: 2, surf, debut }); } catch { fait = null; } if (fait) break; } if (fait || !debut) break; }
   if (!fait) { histo.pop(); majAnnuler(); info("Votre jardin est dessiné ✔ Ajoutez maintenant vos planches."); return false; }
   for (const p of S.planches) p.modele = true; if (S.calque) S.calque.glisse = false;
-  rendre(); allerA("plan"); if (fait.zone) jardin.versZone(fait.zone); info(`Un potager d'exemple est planté chez vous ✔ Environ ${kgBandeau(bilan().kg)} kg de légumes.`); return true;
+  rendre(); allerA("plan"); if (fait.zone) jardin.versZone(fait.zone); info(`Un potager d'exemple est planté chez vous ✔ ${fait.soleil >= 6 ? `Au soleil ${Math.round(fait.soleil)} h par jour en saison. ` : ""}Environ ${kgBandeau(bilan().kg)} kg de légumes.`); return true;
 }
 $("#btnModeleOui").onclick = () => { memo(); for (const p of S.planches) delete p.modele; rendre(); info("Ce potager est à vous ✔ Touchez une planche pour la changer."); };
 $("#btnModeleNon").onclick = () => { memo(); S.planches = S.planches.filter((p) => !p.modele); rendre(); info("Potager d'exemple enlevé. Votre jardin n'a pas bougé : ajoutez vos planches."); };

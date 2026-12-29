@@ -208,22 +208,40 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
     }
     return [...out.values()].sort((a, b) => a.note - b.note).slice(0, 14);
   }
-  // Où mettre ce coin potager : au plus près de l'endroit touché, sinon des planches déjà cultivées, sinon de la maison (pas du côté de son ombre), sinon au milieu.
+  // Où mettre ce coin potager : au plus près de l'endroit touché, sinon des planches déjà cultivées, sinon de la maison, sinon au milieu ; et toujours là où le soleil donne, loin de l'ombre de la maison et des arbres (demande de l'utilisateur, 2026-12-29).
   const centreDe = (c) => [(c[0] + c[2]) / 2, (c[1] + c[3]) / 2];
+  /* Le soleil sur le plan : ce qui est posé fait de l'ombre (soleil.js). Gardé en mémoire tant que rien ne bouge. */
+  let cleS = "", dejaS = null;
+  function soleilIci() {
+    const S = etat(), O = (S.objets || []).filter((o) => Number.isFinite(o.x) && SOLEIL.hauteur(o)), lat = S.lieu?.lat || 46.5, cle = JSON.stringify([S.terrain, S.nord, lat, O.map((o) => [o.type, o.x, o.y, o.l, o.w, o.rot, o.haut, o.mur, o.aspect, o.pts])]); if (cle === cleS) return dejaS;
+    const tour = (o) => { const a = ((o.rot || 0) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); return (o.pts || [[-o.l / 2, -o.w / 2], [o.l / 2, -o.w / 2], [o.l / 2, o.w / 2], [-o.l / 2, o.w / 2]]).map(([u, v]) => [o.x + u * c - v * s, o.y + u * s + v * c]); };
+    dejaS = SOLEIL.carte({ terrain: S.terrain, nord: S.nord || 0, lat, obstacles: O.map((o) => (o.type === "arbre" || o.type === "arbuste" ? { rond: true, x: o.x, y: o.y, r: o.l / 2, h: SOLEIL.hauteur(o) } : { P: tour(o), h: SOLEIL.hauteur(o) })) }); cleS = cle; return dejaS;
+  }
+  // Où l'on ne peut pas cultiver : ce qui est posé, avec de quoi passer, à sa vraie forme (une allée en L ne prend pas tout son carré). Répond « ce rectangle est-il libre ? ».
+  function placePrise(vides, sols) {
+    const S = etat(), t = S.terrain, K = Math.max(25, Math.max(t.l, t.w) / 240), C = Math.ceil(t.l / K), R = Math.ceil(t.w / K), T = new Int32Array((C + 1) * (R + 1)), B = new Uint8Array(C * R);
+    for (const o of [...(S.objets || []), ...(vides ? [] : S.planches)]) {
+      if (!Number.isFinite(o.x) || o.type === "treillis") continue; const sol = ["allee", "terrasse", "revetement"].includes(o.type); if (o.type === "revetement" && ["herbe", "terre", "paillage", "paille"].includes(o.aspect)) continue; if (sol && !sols) continue;
+      const m = (o.type === "maison" ? 200 : sol ? 30 : 70) + K / 2, c = jardin.cadreDe(o); for (let r = Math.max(0, Math.floor((c[1] - m) / K)); r < Math.min(R, (c[3] + m) / K); r++) for (let q = Math.max(0, Math.floor((c[0] - m) / K)); q < Math.min(C, (c[2] + m) / K); q++) if (!B[r * C + q] && jardin.contient(o, (q + 0.5) * K, (r + 0.5) * K, m)) B[r * C + q] = 1;
+    }
+    for (let r = 0; r < R; r++) for (let q = 0; q < C; q++) T[(r + 1) * (C + 1) + q + 1] = B[r * C + q] + T[r * (C + 1) + q + 1] + T[(r + 1) * (C + 1) + q] - T[r * (C + 1) + q];
+    return (x1, y1, x2, y2) => { const a = Math.max(0, Math.floor(x1 / K)), b = Math.max(0, Math.floor(y1 / K)), c = Math.min(C, Math.ceil(x2 / K)), d = Math.min(R, Math.ceil(y2 / K)); return T[d * (C + 1) + c] - T[b * (C + 1) + c] - T[d * (C + 1) + a] + T[b * (C + 1) + a] === 0; };
+  }
   function placerCoin(R, vides) {
-    const S = etat(), t = S.terrain, P = t.pts, nord = Number.isFinite(S.nord) ? S.nord : 0, q = (((Math.round(nord / 90) % 4) + 4) % 4), a = (nord * Math.PI) / 180, N = [Math.sin(a), -Math.cos(a)];
-    const O = [...(S.objets || []).filter((o) => Number.isFinite(o.x) && !["revetement", "treillis"].includes(o.type)), ...(vides ? [] : S.planches.filter((p) => Number.isFinite(p.x)))].map((o) => { const c = jardin.cadreDe(o), e = o.type === "maison" ? 200 : 70; return [c[0] - e, c[1] - e, c[2] + e, c[3] + e]; });
+    const S = etat(), t = S.terrain, P = t.pts, nord = Number.isFinite(S.nord) ? S.nord : 0, q = (((Math.round(nord / 90) % 4) + 4) % 4), clair = F.point ? null : soleilIci();
     const maison = (S.objets || []).filter((o) => o.type === "maison").map(jardin.cadreDe)[0], miennes = vides ? [] : S.planches.filter((p) => Number.isFinite(p.x)), but = F.point || (miennes.length ? [0, 1].map((i) => miennes.reduce((s, p) => s + (i ? p.y : p.x), 0) / miennes.length) : maison ? centreDe(maison) : P ? milieuForme(P, t.l, t.w) : [t.l / 2, t.w / 2]);
-    let m = null; const pas = Math.max(25, Math.max(t.l, t.w) / 120);
-    R.forEach((r, i) => {
+    const pas = Math.max(25, Math.max(t.l, t.w) / 120);
+    const chercher = (sols) => { let m = null; const libre = placePrise(vides, sols); R.forEach((r, i) => {
       const [L, W] = q % 2 ? [r.w, r.l] : [r.l, r.w]; if (L > t.l || W > t.w) return;
       const essai = (x, y) => {
-        x = Math.max(L / 2, Math.min(t.l - L / 2, x)); y = Math.max(W / 2, Math.min(t.w - W / 2, y)); let c = Math.hypot(x - but[0], y - but[1]) + i * 40; if (maison && !F.point) { const [hx, hy] = centreDe(maison), d = (x - hx) * N[0] + (y - hy) * N[1]; if (d > 0) c += Math.min(800, d * 2); } if (m && c >= m.c) return;
-        const x1 = x - L / 2, y1 = y - W / 2, x2 = x + L / 2, y2 = y + W / 2; if (O.some((o) => o[0] < x2 && o[2] > x1 && o[1] < y2 && o[3] > y1) || (P && !rectDansForme(P, x1, y1, x2, y2))) return; m = { c, r, q, x: Math.round(x), y: Math.round(y), L, W };
+        x = Math.max(L / 2, Math.min(t.l - L / 2, x)); y = Math.max(W / 2, Math.min(t.w - W / 2, y)); let c = Math.hypot(x - but[0], y - but[1]) + i * 40; if (m && c >= m.c) return;
+        const x1 = x - L / 2, y1 = y - W / 2, x2 = x + L / 2, y2 = y + W / 2; if (!libre(x1, y1, x2, y2) || (P && !rectDansForme(P, x1, y1, x2, y2))) return;
+        let h; if (clair) { h = clair.zone(x1, y1, x2, y2); c += Math.max(0, clair.max - 0.5 - h) * 700 + Math.max(0, 7 - h) * 900; if (m && c >= m.c) return; } // une heure de soleil vaut 7 m de marche, bien plus sous 7 h par jour
+        m = { c, r, q, h, x: Math.round(x), y: Math.round(y), L, W };
       };
       essai(...but); for (let x = L / 2; x <= t.l - L / 2 + pas; x += pas) for (let y = W / 2; y <= t.w - W / 2 + pas; y += pas) essai(x, y);
-    });
-    return m;
+    }); return m; };
+    return chercher(true) || chercher(false); // un jardin tout en dur : des bacs posés dessus
   }
   /* Jardin maraîcher : tout le terrain en planches de même largeur, séparées de passe-pieds, par blocs séparés d'allées.
      Repères (75 cm de large, 10 à 30 m de long) : docs/SOURCES.md. Évite les bords, ce qui est posé et les endroits que l'on touche. */
@@ -303,7 +321,7 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
       const [c, s] = [[1, 0], [0, 1], [-1, 0], [0, -1]][G.q], plus = [];
       for (const [o, x, y] of G.r.L) { const u = x - G.r.l / 2, v = y - G.r.w / 2; o.x = Math.round(G.x + u * c - v * s); o.y = Math.round(G.y + u * s + v * c); o.rot = o.cols ? (o.rond ? 0 : (G.q % 2) * 90) : G.q * 90; if (o.type === "haie") o.l = G.r.haie; if (!o.cols) plus.push(nue(o)); }
       if (G.serre) meubler(plus.find((o) => o.id === G.serre.id), dedans, V);
-      const mis = new Set(G.r.L.map(([o]) => o.k)); return { ok: [...dedans, ...liste], plus, rate: [...new Set(G.rate)].filter((k) => !mis.has(k)), zone: zoneDe(G) };
+      const mis = new Set(G.r.L.map(([o]) => o.k)); return { ok: [...dedans, ...liste], plus, rate: [...new Set(G.rate)].filter((k) => !mis.has(k)), zone: zoneDe(G), soleil: G.h };
     }
     const S = etat(), E = { ...S, planches: vides ? [] : [...S.planches], objets: [...(S.objets || [])] }, plus = [], rate = new Set(), mis = new Set(); let ok = [];
     avecEtat(E, () => {
@@ -424,7 +442,7 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
   const sansRecolte = (c, serre) => tropTard(c, serre) || (!part(c, serre) && !["ail", "fraisier"].includes(c.idb));
   async function composer() {
     const S = etat(); if (!F.gouts.size) return info("Choisissez au moins un légume.");
-    let planches, neuves = false, note = "", carre = null, plus = [], rates = "", zone = null, grand = null; arreter();
+    let planches, neuves = false, note = "", carre = null, plus = [], rates = "", zone = null, soleil = 0, grand = null; arreter();
     if (F.ou === "la") planches = S.planches.map((p) => ({ p, passe: passe(p, anPlan()), fixes: F.garder ? Object.fromEntries(casesValides(p)) : {} }));
     else if (enGrand()) {
       neuves = true; const vides = S.exemple || S.planches.every((p) => !casesValides(p).length); grand = maraicher(vides); if (!grand) return info("Pas la place ici. Essayez des bacs plus petits."); const prises = new Set(vides ? [] : S.planches.map((p) => p.nom)), rang = { Planche: 0, Bac: 0 }, nomme = (m) => { let x; do x = `${m} ${++rang[m]}`; while (prises.has(x)); return x; };
@@ -436,7 +454,7 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
       const sol = F.tech === "lasagne" ? () => ({ sol: { type: "lasagne", couches: COUCHES_LASAGNE.map(([m, e]) => ({ m, ...(e ? { e } : {}) })), apports: [] } }) : () => ({});
       for (const x of decoupe()) l.push({ id: uid(), nom: nomLibre(x.k === "sol" ? "Planche" : "Bac", [...(vides ? [] : S.planches), ...l]), cols: x.cols, rows: x.rows, cases: {}, ...(x.k === "rond" ? { rond: true } : x.k === "sol" ? {} : { bac: true }), ...(x.k === "haut" ? { pieds: true } : sol()) });
       const dedans = []; if (V) for (const _ of V.dy) dedans.push({ id: uid(), nom: nomLibre("Planche", [...(vides ? [] : S.planches), ...l, ...dedans]), cols: V.cols, rows: 4, cases: {}, serre: true, abri: true, ...sol() });
-      let ok = [...l, ...dedans]; if (C) carre = jardinCarre(l, dedans, V); else { const m = surMonTerrain(l, dedans, V, vides); ok = m.ok; plus = m.plus; zone = m.zone || null; l.push(...dedans); if (m.rate.length) rates = `Pas la place sur votre terrain pour : ${et(m.rate.map((k) => AMENAGEMENTS[k][0].toLowerCase()))}.`; } if (!ok.length) return info("Plus de place sur votre terrain pour une nouvelle planche.");
+      let ok = [...l, ...dedans]; if (C) carre = jardinCarre(l, dedans, V); else { const m = surMonTerrain(l, dedans, V, vides); ok = m.ok; plus = m.plus; zone = m.zone || null; soleil = m.soleil; l.push(...dedans); if (m.rate.length) rates = `Pas la place sur votre terrain pour : ${et(m.rate.map((k) => AMENAGEMENTS[k][0].toLowerCase()))}.`; } if (!ok.length) return info("Plus de place sur votre terrain pour une nouvelle planche.");
       if (ok.length < l.length) note = `Votre terrain n'a la place que pour ${fmt(ok.reduce((a, p) => a + p.cols * p.rows, 0) / 16)} m² de plus, en gardant de quoi passer.`;
       planches = ok.map((p) => ({ p, passe: [], fixes: {} })); planches.vides = vides;
     }
@@ -444,7 +462,7 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
     const D = { ...S, debut: F.debut || undefined }, tard = avecEtat(D, () => CULTURES.filter((c) => F.gouts.has(c.id) && sansRecolte(c) && (!serreDe() || sansRecolte(c, true))).map((c) => c.id)), anD = avecEtat(D, anPlan); if (tard.length === F.gouts.size) return info(`Trop tard en ${anD} pour ces légumes : choisissez-en d'autres, ou changez le démarrage.`);
     const K = grand && culturesEnGrand(planches.map((x) => x.p), CULTURES.filter((c) => F.gouts.has(c.id) && !tard.includes(c.id)).map((c) => c.id)), Q = K ? { sans: K.sans, part: 1 } : quantites(libres, tard), r = K ? { planches: K.cases, manque: [] } : rangeur.composer(planches, Q.lots, graine()), poses = new Set(r.planches.flatMap((c) => Object.values(c)));
     if (!neuves && !S.terrain) carre = {};
-    const enPlace = [...new Set(r.planches.flatMap((c) => Object.values(c)))].filter((id) => CULTURE[id].sd && !CULTURE[id].pl); compo = { carre, plus, zone, conseil: neuves ? TECHNIQUES[F.tech][2] : "", neuves, vides: planches.vides, liste: planches.map((x, i) => ({ ...x.p, cases: r.planches[i] })) };
+    const enPlace = [...new Set(r.planches.flatMap((c) => Object.values(c)))].filter((id) => CULTURE[id].sd && !CULTURE[id].pl); compo = { carre, plus, zone, soleil, conseil: neuves ? TECHNIQUES[F.tech][2] : "", neuves, vides: planches.vides, liste: planches.map((x, i) => ({ ...x.p, cases: r.planches[i] })) };
     if (carre && !carre.terrain) compo.carre = jardinCarre(compo.liste);
     const pleinS = !S.exemple && S.planches.some((p) => casesValides(p).length); compo.choix = pleinS; F.dans = !pleinS ? "actuel" : compo.auto = neuves && carre ? "neuf" : "actuel"; if (F.voulu && pleinS) F.dans = "neuf";
     const base = compo.vides || !neuves ? [] : S.planches; compo.debut = F.debut; vueJ = compo.carre ? { ...D, nord: undefined, ...compo.carre, planches: compo.liste } : { ...D, objets: [...(S.objets || []), ...plus], planches: [...base, ...compo.liste] };
@@ -479,6 +497,6 @@ function creerSuite({ optionsDebut, ceMois, debutLong, tropTard, posDebut, part,
        dessinerFaire(); ouvrirDlg("#faireDlg"); },
     pret: garde,
     // Composer et poser un potager sans passer par l'écran (page de simulation, et potager d'exemple quand on arrive avec une adresse).
-    async proposer({ gouts, terrain, ...o }) { Object.assign(F, { ou: "neuf", lieu: "mien", debutVoulu: "", dans: "actuel", voulu: false, point: null, plein: true, grimpe: false, tech: "classique", longueur: false }, o, { gouts: new Set(gouts), formes: new Set(o.formes || ["sol"]) }); F.amen.mien = new Set(o.amen || []); regler("surf", F.surf); compo = null; F.debut = o.debut || ""; await composer(); const L = compo; arreter(); compo = null; if (!L) return null; const S = etat(); poserEtat({ ...S, objets: [...(S.objets || []), ...L.plus], planches: L.liste }); return { zone: L.zone }; },
+    async proposer({ gouts, terrain, ...o }) { Object.assign(F, { ou: "neuf", lieu: "mien", debutVoulu: "", dans: "actuel", voulu: false, point: null, plein: true, grimpe: false, tech: "classique", longueur: false }, o, { gouts: new Set(gouts), formes: new Set(o.formes || ["sol"]) }); F.amen.mien = new Set(o.amen || []); regler("surf", F.surf); compo = null; F.debut = o.debut || ""; await composer(); const L = compo; arreter(); compo = null; if (!L) return null; const S = etat(); poserEtat({ ...S, objets: [...(S.objets || []), ...L.plus], planches: L.liste }); return { zone: L.zone, soleil: L.soleil }; },
   };
 }

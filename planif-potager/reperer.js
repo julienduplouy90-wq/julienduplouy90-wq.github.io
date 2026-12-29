@@ -270,7 +270,7 @@ const REPERER = (() => {
   function resoudre(M, b) { // petit système, pivot de Gauss
     const n = b.length, A = M.map((r, i) => [...r, b[i]]); for (let k = 0; k < n; k++) { let p = k; for (let i = k + 1; i < n; i++) if (Math.abs(A[i][k]) > Math.abs(A[p][k])) p = i; [A[k], A[p]] = [A[p], A[k]]; for (let i = 0; i < n; i++) if (i !== k) { const f = A[i][k] / A[k][k]; for (let j = k; j <= n; j++) A[i][j] -= f * A[k][j]; } } return A.map((r, i) => r[n] / r[i]);
   }
-  function sols(G, plan) {
+  function sols(G, plan, L = []) {
     const { H, l, h, pas, N, C, vi, Y, S, interieur, terrain, ia, veg, fin } = G, { out, bassins } = eaux(G, plan), ba = gonfler(bassins, l, h, C(0.3));
     // Au sol : ce qui n'est ni toit ni feuillage. Une voiture ou une table sur du dur ne le cache pas.
     const bas = (i, partout) => (partout || interieur[i]) && !plan[i] && (ia ? !veg[i] && (!fin || H[i] < 0.6 || (EN_DUR.has(ia[i]) && H[i] < 2.6)) : H[i] < 0.6), { note, photo } = duretes(G, plan, bas), M = new Uint8Array(N); for (let i = 0; i < N; i++) M[i] = (note[i] > 0 && !ba[i]) || ba[i] ? 1 : 0; // la terrasse fait le tour de la piscine : une seule forme, la piscine par-dessus
@@ -294,10 +294,70 @@ const REPERER = (() => {
     if (ia) { const pris = gonfler(remplir(out.map((z) => z.P), l, h, pas), l, h, C(0.3)), X = new Uint8Array(N); for (let i = 0; i < N; i++) X[i] = photo[i] > 0.9 && !pris[i] && !ba[i] && !plan[i] && ia[i] !== SOL.LABOUR && ia[i] !== SOL.NU ? 1 : 0;
       for (const c of morceaux(fermerM(X, l, h, C(0.6)), l, h, true).L) { const A = c.length * pas * pas; if (A < 2.5) continue; let x = 0, y = 0, a = 0, b = 0, d = 0; for (const i of c) { x += G.X(i) / c.length; y += G.Yy(i) / c.length; } for (const i of c) { const u = G.X(i) - x, v = G.Yy(i) - y; a += u * u; b += v * v; d += u * v; } const t = 0.5 * Math.atan2(2 * d, a - b), U = c.map((i) => (G.X(i) - x) * Math.cos(t) + (G.Yy(i) - y) * Math.sin(t)), V = c.map((i) => -(G.X(i) - x) * Math.sin(t) + (G.Yy(i) - y) * Math.cos(t)), u1 = Math.min(...U), u2 = Math.max(...U), L = u2 - u1 + pas, W = A / L, e = mediane(V.map(Math.abs), 0.92) * 2;
         if (L < 5 || L / W < 4.5 || W < 0.4 || W > 1.8 || e > W * 1.6 + 0.3 || c.filter((i) => murs[i] < C(1.1) || auBord(terrain, G.X(i), G.Yy(i)) < 0.7).length > c.length * 0.4) continue; const m = (u1 + u2) / 2, P = rectangle(x + m * Math.cos(t), y + m * Math.sin(t), L, Math.max(0.6, W), t); out.push({ type: "allee", P, S: A, cour: true, sur: 0.5, aspect: "dalles", bord: 0, sentier: true }); } }
+    const ok = relier(G, plan, L, out, bassins, note, photo); out.length = 0; out.push(...ok);
     // Une seule matière pour toutes les allées : celle qui couvre le plus.
     const m = {}; for (const z of out) if (z.type === "allee" && !z.sentier) m[z.aspect] = (m[z.aspect] || 0) + z.S; const a = Object.keys(m).sort((p, q) => m[q] - m[p])[0]; for (const z of out) if (z.type === "allee" && !z.sentier) z.aspect = a;
     return { out, mineral: net, bassins, note };
   }
+  /* ---------- La logique d'un jardin (demande de l'utilisateur, 2026-12-29) ----------
+     Une terrasse touche la maison (ou la piscine) ; une allée va d'un endroit à un autre : la rue, la maison, un abri. On recolle ce qui s'arrête juste avant,
+     on ajoute l'allée que la photo montre entre deux endroits, et on laisse de côté les taches qui ne mènent nulle part. */
+  function relier(G, plan, L, out, bassins, note, photo) {
+    const { l, h, pas, N, C, veg, H, interieur, terrain, ia, Y } = G, bats = L.filter((b) => b.P && ["maison", "cabanon", "serre"].includes(b.type)), maisons = bats.filter((b) => b.type === "maison"), abris = bats.filter((b) => b.type !== "maison"); if (!maisons.length) return out;
+    const Mm = remplir(maisons.map((b) => b.P), l, h, pas), dM = distances(Mm, l, h), cadre = (I) => I.reduce((m, i) => (dM.d[i] < m ? dM.d[i] : m), 1e9) * pas, casesDe = (P) => { const M = remplir([P], l, h, pas), I = []; for (let i = 0; i < N; i++) if (M[i]) I.push(i); return I; };
+    const rue = new Uint8Array(N); for (let i = 0; i < N; i++) { if (!interieur[i] || plan[i]) continue; const x = i % l, y = Math.floor(i / l); if (x > 1 && y > 1 && x < l - 2 && y < h - 2 && interieur[i - 2] && interieur[i + 2] && interieur[i - 2 * l] && interieur[i + 2 * l]) continue; if (!G.routes.length || versRue(G, G.X(i), G.Yy(i)) < 6) rue[i] = 1; }
+    const dR = distances(rue, l, h).d, dE = distances(bassins, l, h).d, dA = abris.map((b) => distances(remplir([b.P], l, h, pas), l, h).d);
+    const redessine = (z, plus) => { const M = new Uint8Array(N); for (const i of z.I) M[i] = 1; for (const i of plus) M[i] = 1; const F = fermerM(M, l, h, C(0.4)), c = morceaux(F, l, h).L.sort((a, b) => b.length - a.length)[0], P = c && reduire(contour(c, l, h, pas), 14, 0.25); if (!P) return false; z.P = P; z.I = c; z.S = c.filter((i) => !plan[i]).length * pas * pas; return true; };
+    let T = out.map((z) => ({ ...z, I: casesDe(z.P) }));
+    // De la terrasse au mur : on comble l'espace, sur toute sa longueur.
+    const coller = (z, max) => { const e = cadre(z.I); if (e <= 0.3) return true; if (e > max) return false; const M = new Uint8Array(N); for (const i of z.I) M[i] = 1; const d = distances(M, l, h).d, plus = []; for (let i = 0; i < N; i++) if (interieur[i] && !bassins[i] && d[i] + dM.d[i] <= C(e + 0.35)) plus.push(i); return redessine(z, plus); };
+    for (const z of T) { z.eau = z.I.some((i) => dE[i] < C(0.8)); if (z.type === "terrasse") coller(z, 2.5); }
+    // Ce que touche chaque ensemble de sols qui se suivent.
+    const ensembles = () => {
+      const M = new Uint8Array(N); for (const z of T) for (const i of z.I) M[i] = 1; const m = morceaux(m8(gonfler(M, l, h, C(0.5))), l, h, true), E = m.L.map(() => ({ T: [], S: 0, I: [] })); for (const z of T) { const e = E[m.etiq[z.I[z.I.length >> 1]] - 1]; if (!e) continue; e.T.push(z); e.S += z.S; for (const i of z.I) e.I.push(i); }
+      return E.filter((e) => e.T.length).map((e) => ({ ...e, maison: cadre(e.I) < 0.9, rue: e.I.filter((i) => dR[i] < C(0.7)).length * pas * pas > 0.5, eau: e.T.some((z) => z.eau), abris: dA.flatMap((d, k) => (e.I.some((i) => d[i] < C(1)) ? [k] : [])) }));
+    };
+    let E = ensembles(); const garde = new Set();
+    for (const e of E) {
+      const z = e.T.reduce((a, b) => (b.S > a.S ? b : a)), bouts = e.maison + e.rue + e.eau + e.abris.length;
+      // Un sentier qui longe tout sans rien toucher, une petite tache dans l'herbe : une ombre, une voiture, de la terre.
+      if (!bouts && e.S < 30 && cadre(e.I) > 1.3) continue;
+      if (!e.maison && !e.eau && !coller(z, e.rue && e.S > 6 ? 4.5 : z.sentier ? 1.5 : 2.2) && !(bouts > 1 || (e.S > 14 && bouts) || e.S >= 30)) continue;
+      for (const y of e.T) garde.add(y);
+    }
+    T = T.filter((z) => garde.has(z)); E = ensembles();
+    // Contre la maison et sans mener à la rue : c'est une terrasse. Un passage étroit le long du mur reste une allée.
+    for (const e of E) if (e.maison && !e.rue) for (const z of e.T) if (z.type === "allee" && !z.sentier && z.S <= 70 && cadre(z.I) < 0.9 && (16 * z.S) / cotes(z.P).reduce((t, [a, b]) => t + Math.hypot(b[0] - a[0], b[1] - a[1]), 0) ** 2 > 0.42) { z.type = "terrasse"; z.cour = false; if (z.aspect === "gravier" && ia) z.aspect = "dalles"; }
+    /* Les allées que la photo montre entre deux endroits, trop étroites pour la carte : le chemin le plus facile, gardé s'il se voit vraiment tout du long. */
+    const sol = new Uint8Array(N), clair = new Uint8Array(N); for (const z of T) for (const i of z.I) sol[i] = 1; const pres = flou(Y, l, h, C(0.3)), loin = flou(Y, l, h, C(1.6)); for (let i = 0; i < N; i++) if (note[i] > 0 || (pres[i] > loin[i] + 9 && Y[i] > 95 && (!ia || photo[i] > -2.2))) clair[i] = 1; // une bande plus claire que ce qui l'entoure
+    const cout = (i) => (!interieur[i] || (plan[i] && !sol[i]) || bassins[i] ? Infinity : sol[i] ? 0.12 : veg[i] || H[i] > 1 ? 5 : clair[i] ? 0.3 : 2.4);
+    const chemin = (depart, but) => { // au plus court (Dijkstra), 8 voisins
+      const D = new Float64Array(N).fill(1e9), de = new Int32Array(N).fill(-1), Q = [], monte = (k) => { while (k) { const p = (k - 1) >> 1; if (Q[p][0] <= Q[k][0]) break; [Q[p], Q[k]] = [Q[k], Q[p]]; k = p; } }, tire = () => { const r = Q[0], f = Q.pop(); if (Q.length) { Q[0] = f; let k = 0; for (;;) { let m = k; for (const c of [2 * k + 1, 2 * k + 2]) if (c < Q.length && Q[c][0] < Q[m][0]) m = c; if (m === k) break; [Q[m], Q[k]] = [Q[k], Q[m]]; k = m; } } return r; };
+      for (const i of depart) { D[i] = 0; Q.push([0, i]); } while (Q.length) { const [d, i] = tire(); if (d > D[i]) continue; if (but(i)) { const R = []; for (let k = i; k >= 0; k = de[k]) R.push(k); return R.reverse(); } if (d > C(70)) return null; const x = i % l; for (const v of [1, -1, l, -l, l + 1, l - 1, 1 - l, -l - 1]) { const j = i + v; if (j < 0 || j >= N || Math.abs((j % l) - x) > 1) continue; const c = cout(j); if (c === Infinity) continue; const e = d + c * (v === 1 || v === -1 || v === l || v === -l ? 1 : 1.414); if (e < D[j]) { D[j] = e; de[j] = i; monte(Q.push([e, j]) - 1); } } } return null;
+    };
+    const colles = dA.filter((d, k) => cadre(casesDe(abris[k].P)) < 0.8); // le porche, le garage : c'est encore la maison
+    const tracer = (but, neuf) => { // neuf : une autre allée que celles qui sont déjà là
+     
+      const lie = new Set(ensembles().filter((e) => e.maison).flatMap((e) => e.I)), dep = []; for (let i = 0; i < N; i++) if (!plan[i] && interieur[i] && ((!neuf && lie.has(i)) || dM.d[i] < 1.6 || colles.some((d) => d[i] < 1.6)) && !(neuf && sol[i])) dep.push(i); if (dep.some(but)) return; const R = chemin(dep, but); if (!R) return;
+      const nu = R.filter((i) => !sol[i]), lg = nu.length * pas; if (lg < 1.5 || lg > 40) return; const a = R[0], b = R[R.length - 1], droit = Math.hypot((a % l) - (b % l), Math.floor(a / l) - Math.floor(b / l)) * pas; const vus = nu.filter((i) => !veg[i] && H[i] < 1); /* ce qu'une haie cache ne compte pas */ if (vus.length < nu.length * 0.6 || vus.filter((i) => clair[i]).length < vus.length * 0.7 || (neuf && lg < droit * 0.7) || R.length * pas > droit * 1.5 + 2) return;
+      // Une vraie bande : le sol change des deux côtés. Sinon c'est une pelouse sèche.
+      const dedans = (i, e) => { const k = nu.indexOf(i), p = nu[Math.max(0, k - 4)], q = nu[Math.min(nu.length - 1, k + 4)], u = (q % l) - (p % l), v = Math.floor(q / l) - Math.floor(p / l), n = Math.hypot(u, v) || 1, x = Math.round((i % l) - (v / n) * e), y = Math.round(Math.floor(i / l) + (u / n) * e); return x >= 0 && y >= 0 && x < l && y < h && (clair[y * l + x] || sol[y * l + x]); };
+      const net = nu.filter((i) => !dedans(i, C(1.5)) && !dedans(i, -C(1.5))).length / nu.length; if (net < 0.4) return;
+      const pts = simplifierLigne(R.map((i) => [G.X(i), G.Yy(i)]), 0.9), M = new Uint8Array(N); for (let k = 1; k < pts.length; k++) { const [p, q] = [pts[k - 1], pts[k]], n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / pas); for (let i = 0; i <= n; i++) { const x = p[0] + ((q[0] - p[0]) * i) / n, y = p[1] + ((q[1] - p[1]) * i) / n, r = C(0.5); for (let v = -Math.ceil(r); v <= r; v++) for (let u = -Math.ceil(r); u <= r; u++) { const X = Math.floor(x / pas) + u, Z = Math.floor(y / pas) + v, j = Z * l + X; if (u * u + v * v <= r * r && X >= 0 && Z >= 0 && X < l && Z < h && interieur[j] && !plan[j] && !sol[j]) M[j] = 1; } } }
+      for (const c of morceaux(M, l, h, true).L) { if (c.length * pas * pas < 1.2) continue; const P = reduire(contour(c, l, h, pas), 14, 0.15); if (!P) continue; T.push({ type: "allee", P, I: c, S: c.length * pas * pas, cour: true, sur: 0.5, aspect: "dalles", bord: 0, sentier: true, passe: rue[b] ? [G.X(b), G.Yy(b)] : undefined }); for (const i of c) sol[i] = 1; }
+    };
+    { const d = distances(sol, l, h).d, deja = ensembles().some((e) => e.maison && e.rue); tracer((i) => rue[i] === 1 && (!deja || d[i] > C(3)), deja); }
+    dA.forEach((d, k) => { if (abris[k].S < 60 && cadre(casesDe(abris[k].P)) > 1.5) tracer((i) => d[i] < 1.6); });
+    // Une terrasse presque rectangulaire se dessine d'équerre, dans le sens de la maison.
+    for (const z of T) if (z.type === "terrasse" && !z.eau && z.S < 90) {
+      const x = z.I.reduce((t, i) => t + G.X(i), 0) / z.I.length, y = z.I.reduce((t, i) => t + G.Yy(i), 0) / z.I.length, b = maisons.reduce((a, m) => (auBord(m.P, x, y) < auBord(a.P, x, y) ? m : a)), mur = cotes(b.P).filter(([p, q]) => Math.hypot(q[0] - p[0], q[1] - p[1]) > 1.5).sort((p, q) => { const d = ([a, c]) => { const k = surSeg(a, c, x, y); return Math.hypot(k[0] - x, k[1] - y); }; return d(p) - d(q); })[0]; if (!mur) continue;
+      const t = Math.atan2(mur[1][1] - mur[0][1], mur[1][0] - mur[0][0]), c = Math.cos(t), s = Math.sin(t), U = z.I.map((i) => (G.X(i) - x) * c + (G.Yy(i) - y) * s).sort((p, q) => p - q), V = z.I.map((i) => -(G.X(i) - x) * s + (G.Yy(i) - y) * c).sort((p, q) => p - q), p = (L, k) => L[Math.min(L.length - 1, Math.floor(L.length * k))], u1 = p(U, 0.02), u2 = p(U, 0.98), v1 = p(V, 0.02), v2 = p(V, 0.98), m = (u1 + u2) / 2, n = (v1 + v2) / 2, P = rectangle(x + m * c - n * s, y + m * s + n * c, u2 - u1 + pas, v2 - v1 + pas, t), Q = remplir([P], l, h, pas), M = new Uint8Array(N); let e = 0, o = 0; for (const i of z.I) M[i] = 1; for (let i = 0; i < N; i++) { if (Q[i] && M[i]) e++; if (Q[i] || M[i]) o++; }
+      if (e / o > 0.74 && P.every(([a, d]) => dans(terrain, a, d) || auBord(terrain, a, d) < 0.6)) z.P = P;
+    }
+    return T.map(({ I, eau, ...z }) => { void I; void eau; return z; });
+  }
+  // Une ligne brisée avec moins de points (Douglas-Peucker).
+  function simplifierLigne(P, tol) { if (P.length < 3) return P; const a = P[0], b = P[P.length - 1]; let m = 0, k = 0; for (let i = 1; i < P.length - 1; i++) { const q = surSeg(a, b, ...P[i]), d = Math.hypot(q[0] - P[i][0], q[1] - P[i][1]); if (d > m) { m = d; k = i; } } return m <= tol ? [a, b] : [...simplifierLigne(P.slice(0, k + 1), tol).slice(0, -1), ...simplifierLigne(P.slice(k), tol)]; }
   // Les serres : la carte les reconnaît à leur vitre ou à leur bâche.
   function serres(G, L) {
     const { ia, l, h, pas, interieur } = G; if (!ia) return []; for (const b of L) { const I = remplir([b.P], l, h, pas); let n = 0, k = 0; for (let i = 0; i < I.length; i++) if (I[i]) { n++; if (ia[i] === SOL.SERRE) k++; } if (k > n * 0.5) { b.type = "serre"; b.aspect = undefined; } }
@@ -324,12 +384,14 @@ const REPERER = (() => {
     const G = lire(E), { out, plan } = batiments(G);
     // Un petit morceau du cadastre pris dans le grand toit voisin (auvent, conduit) : c'est le même bâtiment.
     const bats = [...out].sort((a, b) => b.S - a.S).filter((b, i, T) => { const X = b.P.map((p) => p[0]), Y = b.P.map((p) => p[1]), x0 = Math.min(...X), y0 = Math.min(...Y), dx = Math.max(...X) - x0, dy = Math.max(...Y) - y0; let n = 0, m = 0; for (let u = 0.5; u < 12; u++) for (let v = 0.5; v < 12; v++) { const x = x0 + (dx * u) / 12, y = y0 + (dy * v) / 12; if (!dans(b.P, x, y)) continue; n++; if (T.slice(0, i).some((g) => dans(g.P, x, y))) m++; } const petit = b.S < 5 || boite(remplir([b.P], G.l, G.h, G.pas).reduce((t, v, k) => (v && t.push(k), t), []), G)?.some((q, k, Q) => Math.hypot(Q[(k + 1) % 4][0] - q[0], Q[(k + 1) % 4][1] - q[1]) < 1.3), cx = b.P.reduce((t, q) => t + q[0], 0) / b.P.length, cy = b.P.reduce((t, q) => t + q[1], 0) / b.P.length; if (petit && T.slice(0, i).some((g) => dans(g.P, cx, cy) || auBord(g.P, cx, cy) < 1.2)) return false; return m < n * 0.5; }), verre = serres(G, bats); for (const v of verre) remplir([v.P], G.l, G.h, G.pas, plan); let L = [...bats, ...verre];
-    if (G.relief) { const lim = limites(G, plan), libres = haiesLibres(G, plan, lim.occupe), s = sols(G, plan), sansEau = lim.occupe.map((v, i) => v || s.bassins[i]), A = arbres(G, plan, sansEau); const portes = entree(G, lim, s.mineral);
+    if (G.relief) { const lim = limites(G, plan), libres = haiesLibres(G, plan, lim.occupe), s = sols(G, plan, L), sansEau = lim.occupe.map((v, i) => v || s.bassins[i]), A = arbres(G, plan, sansEau); const portes = entree(G, lim, s.mineral);
+      // Une allée qui sort sur la rue traverse la haie : on y laisse le passage.
+      const ouvrir = (z) => { if (z.type !== "haie" || z.P) return [z]; let M = [[-z.l / 2, z.l / 2]]; const c = Math.cos(z.rot), d = Math.sin(z.rot); for (const { passe: q } of s.out) if (q) { const u = (q[0] - z.x) * c + (q[1] - z.y) * d, v = -(q[0] - z.x) * d + (q[1] - z.y) * c; if (Math.abs(v) < z.w / 2 + 1 && Math.abs(u) < z.l / 2) M = M.flatMap(([a, b]) => [[a, Math.min(b, u - 0.7)], [Math.max(a, u + 0.7), b]].filter(([p, r]) => r - p > 0.8)); } return M.length === 1 && M[0][1] - M[0][0] === z.l ? [z] : M.map(([a, b]) => ({ ...z, l: b - a, x: z.x + (c * (a + b)) / 2, y: z.y + (d * (a + b)) / 2 })); };
       // On ne clôture pas devant un portail trouvé.
       const tour = lim.tour.flatMap((z) => { let M = [[z.de, z.a]]; for (const q of portes) if (Math.abs((q.x - z.cote.a[0]) * z.cote.v[0] + (q.y - z.cote.a[1]) * z.cote.v[1]) < 0.5) { const c = (q.x - z.cote.a[0]) * z.cote.u[0] + (q.y - z.cote.a[1]) * z.cote.u[1]; M = M.flatMap(([d, f]) => [[d, Math.min(f, c - q.l / 2)], [Math.max(d, c + q.l / 2), f]].filter(([p, r]) => r - p >= 0.8)); } return M.map(([d, f]) => { const { de, a, cote, ...r } = z; void de; void a; return { ...r, l: f - d, x: cote.a[0] + (cote.u[0] * (d + f)) / 2, y: cote.a[1] + (cote.u[1] * (d + f)) / 2 }; }); });
-      L.push(...sansDoublon([...lim.out, ...libres]), ...A, ...s.out, ...portes, ...tour); }
-    else L.push(...sols(G, plan).out);
-    return { relief: G.relief, L, ...(E.essai ? { G, s: sols(G, plan) } : {}) };
+      L.push(...sansDoublon([...lim.out, ...libres]).flatMap(ouvrir), ...A, ...s.out, ...portes, ...tour); }
+    else L.push(...sols(G, plan, L).out);
+    return { relief: G.relief, L, ...(E.essai ? { G, s: sols(G, plan, bats) } : {}) };
   }
   return { reperer, reduire, aire };
 })();

@@ -37,6 +37,8 @@ Décision de l'utilisateur du 2026-12-29 (v134) : on peut partir de son adresse,
 
 Décision de l'utilisateur du 2026-12-29 (v136) : avec son adresse, le visiteur trouve aussitôt un potager d'exemple planté dans son jardin (12 m², moins si la place manque, légumes courants, selon son climat et le mois). Un bandeau le dit : « Le garder » ou « L'enlever ».
 
+Décision de l'utilisateur du 2026-12-29 (v137) : ce que l'appli reconnaît doit être logique (terrasse collée à la maison, allée d'un point à un autre) et le potager proposé va sur une zone libre et bien ensoleillée, hors de l'ombre de la maison.
+
 Décision de l'utilisateur du 2026-12-27 (v126) : une deuxième question à l'entrée, le niveau du jardinier (débutant, intermédiaire, avancé).
 
 Décision de l'utilisateur du 2026-12-27 (v127) : « Ma progression », un jeu sobre qui récompense ce qui est fait au jardin, jamais le temps passé dans l'app (`docs/JEU.md`).
