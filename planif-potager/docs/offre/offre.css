@@ -32,7 +32,8 @@ main .bande > h2 { margin-bottom: 12px; }
 }
 .nota { font-size: 15px; margin-top: 18px; max-width: none; }
 /* Page du pass, tout payant : on regarde d'abord, on paie pour garder */
-.vente .adresse { margin-top: 28px; }
+.vente .cent { display: inline-block; max-width: none; margin-top: 22px; padding: 8px 18px; border-radius: 12px; background: #ffd84d; color: var(--encre); font-size: 19px; }
+.vente .adresse { margin-top: 24px; }
 .vente .adresse small { max-width: 52ch; line-height: 1.5; }
 .ciel { align-self: end; }
 .ciel img { display: block; width: 100%; height: clamp(320px, 42vw, 560px); object-fit: cover; border-radius: 22px 22px 0 0; }

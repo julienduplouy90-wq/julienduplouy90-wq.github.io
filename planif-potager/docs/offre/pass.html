@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Le pass Mister Potager : un an pour 29 €</title>
-  <meta name="claude:search" content="Brouillon de page de vente en français pour le pass d'un an de Mister Potager, une application de potager. Champ d'adresse, jardin vu du ciel avant et après, prix, exemple de dossier imprimé, questions courantes. Vert, crème et rouge tomate.">
-  <meta name="description" content="Écrivez votre adresse et voyez votre potager avant de le planter. Pour le garder : 29 € pour un an, sans renouvellement automatique.">
+  <title>Mister Potager : un an offert aux 100 premiers</title>
+  <meta name="claude:search" content="Brouillon de page de vente en français pour Mister Potager, une application de potager : un an offert aux 100 premiers inscrits, puis pass à 29 €. Champ d'adresse, jardin vu du ciel avant et après, prix, exemple de dossier imprimé, questions courantes. Vert, crème et rouge tomate.">
+  <meta name="description" content="Écrivez votre adresse et voyez votre potager avant de le planter. Un an offert aux 100 premiers inscrits, puis 29 € par an sans renouvellement automatique.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#14382a">
   <link rel="stylesheet" href="../../../mister-potager/style.css">
@@ -18,6 +18,7 @@
     <div class="haut">
       <div>
         <h1>Voyez votre potager avant de le planter</h1>
+        <p class="cent"><b>Un an offert</b> aux 100 premiers inscrits</p>
         <form class="adresse" id="adresse">
           <label for="ou">Écrivez votre adresse, votre jardin s'affiche vu du ciel</label>
           <div class="ou"><div><input id="ou" type="text" autocomplete="off" maxlength="160" placeholder="Numéro, rue, ville"></div><button class="bouton">Voir</button></div>
@@ -38,9 +39,9 @@
       <div class="garder" id="prix">
         <div>
           <h2>Il vous plaît ? Gardez-le.</h2>
-          <p class="prix"><b>29 €</b> <span>pour un an, en une fois.<br>Aucun renouvellement automatique.</span></p>
-          <button type="button" class="bouton" id="pass">Garder mon potager</button>
-          <small>Remboursé pendant 30 jours, tant que vous n'avez pas téléchargé le dossier complet.</small>
+          <p class="prix"><b>0 €</b> <span>pendant un an, pour les 100 premiers.<br>Ensuite, le pass d'un an coûte 29 €.</span></p>
+          <button type="button" class="bouton" id="pass">Garder mon potager, offert</button>
+          <small>Sans carte bancaire. Rien ne sera prélevé au bout d'un an.</small>
           <p id="avis" role="status"></p>
         </div>
         <ul>
@@ -54,7 +55,7 @@
     </section>
     <section class="bande pages creme">
       <h2>Un dossier à emporter au jardin</h2>
-      <p>L'application le prépare à partir de votre plan et de votre climat. Vous en voyez un aperçu, puis vous téléchargez le dossier complet quand votre plan vous convient.</p>
+      <p>L'application le prépare à partir de votre plan et de votre climat. Vous l'imprimez, puis vous cochez.</p>
       <div class="defile" tabindex="0" role="region" aria-label="Pages du dossier d'exemple">
         <figure><img src="img/dossier-1.webp" width="820" height="1160" loading="lazy" alt="Première page du dossier : 48 kilos estimés et le plan du jardin avec la maison et quatre planches"><figcaption>Votre plan</figcaption></figure>
         <figure><img src="img/dossier-2.webp" width="820" height="1160" loading="lazy" alt="Page du dossier : deux planches avec leurs légumes, le nombre de plants et les dates"><figcaption>Où planter, et combien</figcaption></figure>
@@ -67,19 +68,21 @@
     <section class="questions bande">
       <h2>Vos questions</h2>
       <div>
-        <details open><summary>Qu'est-ce que je vois avant de payer ?</summary><p>Votre jardin vu du ciel, le plan proposé et la visite en 3D. Le pass sert à garder ce potager, à le modifier et à le suivre toute l'année.</p></details>
-        <details><summary>Que se passe-t-il au bout d'un an ?</summary><p>Rien n'est prélevé. Votre plan reste à vous : vous pouvez toujours le consulter. Si vous voulez continuer, vous reprenez un pass.</p></details>
-        <details><summary>Et si ça ne me convient pas ?</summary><p>Écrivez-nous dans les 30 jours après l'achat : vous êtes remboursé en entier, sans avoir à vous justifier. Une seule condition : ne pas avoir téléchargé le dossier complet. L'application vous prévient avant, et vous demande votre accord.</p></details>
+        <details open><summary>Qu'est-ce que je vois avant de m'inscrire ?</summary><p>Votre jardin vu du ciel, le plan proposé et la visite en 3D. Si ça vous plaît, vous vous inscrivez pour garder ce potager, le modifier et le suivre toute l'année.</p></details>
+        <details><summary>Pourquoi offrir un an ?</summary><p>Mister Potager est tout jeune. Les 100 premiers m'aident à l'améliorer sur une vraie saison. Vous pouvez m'envoyer votre avis, ce n'est pas obligatoire.</p></details>
+        <details><summary>Et si les 100 places sont prises ?</summary><p>Le pass coûte 29 € pour un an, en une fois. La page affichera ce prix avant votre inscription : pas de mauvaise surprise.</p></details>
+        <details><summary>Que se passe-t-il au bout d'un an ?</summary><p>Rien n'est prélevé. Votre plan reste à vous : vous pouvez toujours le consulter. Si vous voulez continuer à le suivre, vous prenez un pass à 29 €.</p></details>
+        <details><summary>Le pass payant est-il remboursable ?</summary><p>Oui. Écrivez-nous dans les 30 jours après l'achat : vous êtes remboursé en entier, sans avoir à vous justifier. Une seule condition : ne pas avoir téléchargé le dossier complet. L'application vous prévient avant, et vous demande votre accord.</p></details>
         <details><summary>Je débute, c'est pour moi ?</summary><p>Oui. Dites combien vous êtes à table et ce que vous aimez : l'application vous propose un plan. Un seul bac suffit pour commencer.</p></details>
         <details><summary>Il faut un téléphone récent ?</summary><p>Un navigateur à jour suffit, sur téléphone, tablette ou ordinateur. Après une première visite, l'application s'ouvre aussi sans réseau.</p></details>
       </div>
     </section>
-    <section class="vente bas bande"><h2>Commencez par regarder votre jardin</h2><p>Le pass coûte 29 € pour un an, en un seul paiement. Rien à résilier.</p><a class="bouton" href="#haut">Écrire mon adresse</a></section>
+    <section class="vente bas bande"><h2>Commencez par regarder votre jardin</h2><p>L'année est offerte aux 100 premiers inscrits. Sans carte bancaire, et rien à résilier.</p><a class="bouton" href="#haut">Écrire mon adresse</a></section>
   </main>
   <footer><span>Mister Potager</span><span>contact@misterpotager.com</span></footer>
   <script>
     const $ = (s) => document.querySelector(s);
-    $("#pass").onclick = () => { $("#avis").textContent = "Brouillon : le paiement n'est pas branché."; };
+    $("#pass").onclick = () => { $("#avis").textContent = "Brouillon : l'inscription n'est pas branchée ici."; };
     $("#adresse").onsubmit = (e) => {
       e.preventDefault();
       $("#exemple").textContent = "Brouillon : l'adresse n'est pas cherchée ici. Voici un jardin d'exemple.";

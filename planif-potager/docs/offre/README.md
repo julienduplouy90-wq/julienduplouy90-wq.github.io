@@ -8,6 +8,13 @@ Deux pages **pas en ligne** (ce dossier n'est pas envoyé par `deploy-hostinger.
 - `img/ciel-terrain.webp` : recadrage de `mister-potager/img/ciel-photo.webp` sur le terrain (mention « Photo aérienne : IGN » obligatoire).
 - `img/` : pages de vrais dossiers fabriqués par l'application (potager d'exemple, et un jardin d'école créé pour la page).
 
+## Lancement : un an offert aux 100 premiers
+
+Demandé par l'utilisateur le 2026-12-30, nombre choisi par Claude. Sans carte bancaire. Les comptes gratuits déjà créés sont à compter dans les 100 (à confirmer).
+
+- À construire : un vrai compteur côté serveur. Ne jamais afficher de « places restantes » inventées.
+- À la 100e inscription, `pass.html` repasse au prix de 29 € avec la règle de remboursement : reprendre la version précédente dans l'historique Git (« Page du pass : remboursé 30 jours… »).
+
 ## Repères de prix (relevés le 2026-12-30)
 
 - GrowVeg, planificateur britannique : 1 an sans renouvellement 35 £, ou 25 £ avec renouvellement ; à partir de 10 comptes, 23,80 £ par compte.
