@@ -10,10 +10,10 @@ Deux pages **pas en ligne** (ce dossier n'est pas envoyé par `deploy-hostinger.
 
 ## Lancement : un an offert aux 100 premiers
 
-Demandé par l'utilisateur le 2026-12-30, nombre choisi par Claude. Sans carte bancaire. Les comptes gratuits déjà créés sont à compter dans les 100 (à confirmer).
+Demandé par l'utilisateur le 2026-12-30, nombre choisi par Claude. Fin au plus tard le 28 février 2027 au soir (validé par l'utilisateur), pour vendre le pass à 29 € dès le 1er mars. Sans carte bancaire. Les comptes gratuits déjà créés sont à compter dans les 100 (à confirmer).
 
 - À construire : un vrai compteur côté serveur. Ne jamais afficher de « places restantes » inventées.
-- À la 100e inscription, `pass.html` repasse au prix de 29 € avec la règle de remboursement : reprendre la version précédente dans l'historique Git (« Page du pass : remboursé 30 jours… »).
+- À la 100e inscription, ou le 1er mars 2027, `pass.html` repasse au prix de 29 € avec la règle de remboursement : reprendre la version précédente dans l'historique Git (« Page du pass : remboursé 30 jours… »).
 
 ## Repères de prix (relevés le 2026-12-30)
 
