@@ -3,60 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Le pass Mister Potager : un an pour 29 €</title>
-  <meta name="claude:search" content="Brouillon de page de vente en français pour le pass d'un an de Mister Potager, une application de potager. Prix, exemple de dossier imprimé, comparaison entre gratuit et payant, questions courantes. Vert, crème et rouge tomate.">
-  <meta name="description" content="Votre plan, vos dates et votre dossier à imprimer pour toute l'année. 29 €, un seul paiement, sans renouvellement automatique.">
+  <title>Le pass Mister Potager : un an pour 29 €</title>
+  <meta name="claude:search" content="Brouillon de page de vente en français pour le pass d'un an de Mister Potager, une application de potager. Champ d'adresse, jardin vu du ciel avant et après, prix, exemple de dossier imprimé, questions courantes. Vert, crème et rouge tomate.">
+  <meta name="description" content="Écrivez votre adresse et voyez votre potager avant de le planter. Pour le garder : 29 € pour un an, sans renouvellement automatique.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#14382a">
   <link rel="stylesheet" href="../../../mister-potager/style.css">
   <link rel="stylesheet" href="offre.css">
 </head>
 <body>
-  <p class="essai">Brouillon : cette page n'est pas en ligne et rien n'est à vendre pour l'instant.</p>
+  <p class="essai">Brouillon : cette page n'est pas en ligne et rien n'est à vendre pour l'instant.</p>
   <section class="vente bande" id="haut">
     <header class="tete"><a href="#haut"><img src="../../../mister-potager/img/mister-tete.webp" alt="" width="42" height="42">Mister Potager</a></header>
     <div class="haut">
       <div>
-        <h1>Votre potager 2027, prêt à planter</h1>
-        <p>Partez de votre adresse. Mister Potager vous propose un plan, vous dit quoi faire chaque semaine et prépare votre liste de graines.</p>
-        <p class="prix"><b>29 €</b> <span>pour un an, en une fois.<br>Aucun renouvellement automatique.</span></p>
-        <button type="button" class="bouton" data-pass>Prendre mon pass d'un an</button>
-        <small>Satisfait ou remboursé pendant 30 jours.</small>
+        <h1>Voyez votre potager avant de le planter</h1>
+        <form class="adresse" id="adresse">
+          <label for="ou">Écrivez votre adresse, votre jardin s'affiche vu du ciel</label>
+          <div class="ou"><div><input id="ou" type="text" autocomplete="off" maxlength="160" placeholder="Numéro, rue, ville"></div><button class="bouton">Voir</button></div>
+          <small>Regarder ne coûte rien. Votre adresse sert seulement à trouver la photo aérienne de l'IGN, nous ne l'enregistrons pas.</small>
+        </form>
       </div>
-      <div class="page"><img src="img/dossier-1.webp" width="820" height="1160" alt="Première page d'un dossier : Mon potager 2027, 48 kilos estimés, et le plan du jardin avec la maison et quatre planches"></div>
+      <div class="ciel"><img src="../../../mister-potager/img/annee.webp" width="1600" height="900" alt="Un potager en 3D devant une maison : choux, courgettes, haricots, tomates et une serre"></div>
     </div>
   </section>
   <main>
-    <section class="bande pages">
+    <section class="bande" id="jardin">
+      <h2 tabindex="-1">D'abord votre jardin, puis votre potager</h2>
+      <p id="exemple" role="status">Voici un jardin d'exemple.</p>
+      <div class="avant">
+        <figure><img src="img/ciel-terrain.webp" width="1100" height="505" loading="lazy" alt="Un jardin vu du ciel : la maison, la piscine et la pelouse"><figcaption>Le jardin vu du ciel. Photo aérienne : IGN</figcaption></figure>
+        <figure><img src="../../../mister-potager/img/ciel-potager-p.webp" width="1100" height="505" loading="lazy" alt="Le même jardin dessiné par l'application, avec huit planches de légumes sur la pelouse"><figcaption>Le même, avec le potager proposé</figcaption></figure>
+      </div>
+      <div class="garder" id="prix">
+        <div>
+          <h2>Il vous plaît ? Gardez-le.</h2>
+          <p class="prix"><b>29 €</b> <span>pour un an, en une fois.<br>Aucun renouvellement automatique.</span></p>
+          <button type="button" class="bouton" id="pass">Garder mon potager</button>
+          <small>Satisfait ou remboursé pendant 30 jours.</small>
+          <p id="avis" role="status"></p>
+        </div>
+        <ul>
+          <li>Changez le plan comme vous voulez</li>
+          <li>Sachez quoi faire chaque semaine, selon votre climat</li>
+          <li>Imprimez votre dossier et votre liste de graines</li>
+          <li>Notez vos récoltes et vos dépenses</li>
+          <li>Revenez toute l'année, sur téléphone ou ordinateur</li>
+        </ul>
+      </div>
+    </section>
+    <section class="bande pages creme">
       <h2>Un dossier à emporter au jardin</h2>
       <p>L'application le prépare à partir de votre plan et de votre climat. Vous l'imprimez, puis vous cochez.</p>
       <div class="defile" tabindex="0" role="region" aria-label="Pages du dossier d'exemple">
-        <figure><img src="img/dossier-2.webp" width="820" height="1160" loading="lazy" alt="Page du dossier : deux planches avec leurs légumes, le nombre de plants et les dates"><figcaption>Où planter, et combien</figcaption></figure>
-        <figure><img src="img/dossier-4.webp" width="820" height="1160" loading="lazy" alt="Page du dossier : calendrier de l'année pour semer, planter et récolter"><figcaption>Quand semer et récolter</figcaption></figure>
-        <figure><img src="img/dossier-5.webp" width="820" height="1160" loading="lazy" alt="Page du dossier : les travaux de janvier à mai, avec des cases à cocher"><figcaption>Quoi faire chaque mois</figcaption></figure>
-        <figure><img src="img/dossier-7.webp" width="820" height="1160" loading="lazy" alt="Page du dossier : la liste des graines et des plants, avec les quantités"><figcaption>Quoi acheter</figcaption></figure>
+        <figure><img src="img/dossier-1.webp" width="820" height="1160" loading="lazy" alt="Première page du dossier : 48 kilos estimés et le plan du jardin avec la maison et quatre planches"><figcaption>Votre plan</figcaption></figure>
+        <figure><img src="img/dossier-2.webp" width="820" height="1160" loading="lazy" alt="Page du dossier : deux planches avec leurs légumes, le nombre de plants et les dates"><figcaption>Où planter, et combien</figcaption></figure>
+        <figure><img src="img/dossier-4.webp" width="820" height="1160" loading="lazy" alt="Page du dossier : calendrier de l'année pour semer, planter et récolter"><figcaption>Quand semer et récolter</figcaption></figure>
+        <figure><img src="img/dossier-5.webp" width="820" height="1160" loading="lazy" alt="Page du dossier : les travaux de janvier à mai, avec des cases à cocher"><figcaption>Quoi faire chaque mois</figcaption></figure>
+        <figure><img src="img/dossier-7.webp" width="820" height="1160" loading="lazy" alt="Page du dossier : la liste des graines et des plants, avec les quantités"><figcaption>Quoi acheter</figcaption></figure>
       </div>
       <p class="nota">Pages tirées d'un potager d'exemple. Les dates et les kilos sont des repères, pas une garantie.</p>
-    </section>
-    <section class="bande creme deuxcol">
-      <h2>Essayez d'abord, décidez ensuite</h2>
-      <div class="offres">
-        <div><h3>Gratuit</h3><p>Pour voir votre jardin</p><ul><li>Votre terrain vu du ciel, à ses vraies mesures</li><li>Votre plan, à dessiner vous-même</li><li>Votre jardin en 3D</li></ul></div>
-        <div class="fort"><h3>Pass d'un an, 29 €</h3><p>Pour réussir votre saison</p><ul><li>Un plan complet proposé selon vos goûts et votre place</li><li>Les gestes de la semaine, selon votre climat</li><li>Le dossier à imprimer et la liste de graines</li><li>Le suivi des récoltes et des dépenses</li><li>Plusieurs potagers, jusqu'à 20</li></ul></div>
-      </div>
     </section>
     <section class="questions bande">
       <h2>Vos questions</h2>
       <div>
-        <details open><summary>Que se passe-t-il au bout d'un an ?</summary><p>Rien n'est prélevé. Votre plan reste à vous : vous pouvez toujours le consulter. Si vous voulez continuer, vous reprenez un pass.</p></details>
-        <details><summary>Et si ça ne me convient pas ?</summary><p>Écrivez-nous dans les 30 jours après l'achat : vous êtes remboursé en entier, sans avoir à vous justifier.</p></details>
-        <details><summary>Je débute, c'est pour moi ?</summary><p>Oui. Dites combien vous êtes à table et ce que vous aimez : l'application vous propose un plan, que vous changez comme vous voulez. Un seul bac suffit pour commencer.</p></details>
+        <details open><summary>Qu'est-ce que je vois avant de payer ?</summary><p>Votre jardin vu du ciel, le plan proposé et la visite en 3D. Le pass sert à garder ce potager, à le modifier et à le suivre toute l'année.</p></details>
+        <details><summary>Que se passe-t-il au bout d'un an ?</summary><p>Rien n'est prélevé. Votre plan reste à vous : vous pouvez toujours le consulter. Si vous voulez continuer, vous reprenez un pass.</p></details>
+        <details><summary>Et si ça ne me convient pas ?</summary><p>Écrivez-nous dans les 30 jours après l'achat : vous êtes remboursé en entier, sans avoir à vous justifier.</p></details>
+        <details><summary>Je débute, c'est pour moi ?</summary><p>Oui. Dites combien vous êtes à table et ce que vous aimez : l'application vous propose un plan. Un seul bac suffit pour commencer.</p></details>
         <details><summary>Il faut un téléphone récent ?</summary><p>Un navigateur à jour suffit, sur téléphone, tablette ou ordinateur. Après une première visite, l'application s'ouvre aussi sans réseau.</p></details>
       </div>
     </section>
-    <section class="vente bas bande"><h2>Un an de potager, 29 €</h2><p>Un seul paiement, et rien à résilier.</p><button type="button" class="bouton" data-pass>Prendre mon pass d'un an</button><p id="avis" role="status"></p></section>
+    <section class="vente bas bande"><h2>Commencez par regarder votre jardin</h2><p>Le pass coûte 29 € pour un an, en un seul paiement. Rien à résilier.</p><a class="bouton" href="#haut">Écrire mon adresse</a></section>
   </main>
-  <footer><span>Mister Potager</span><a href="ecoles.html">Écoles et jardins collectifs</a><span>contact@misterpotager.com</span></footer>
-  <script>for (const b of document.querySelectorAll("[data-pass]")) b.onclick = () => { const a = document.querySelector("#avis"); a.textContent = "Brouillon : le paiement n'est pas branché."; a.scrollIntoView({ block: "center" }); };</script>
+  <footer><span>Mister Potager</span><span>contact@misterpotager.com</span></footer>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    $("#pass").onclick = () => { $("#avis").textContent = "Brouillon : le paiement n'est pas branché."; };
+    $("#adresse").onsubmit = (e) => {
+      e.preventDefault();
+      $("#exemple").textContent = "Brouillon : l'adresse n'est pas cherchée ici. Voici un jardin d'exemple.";
+      $("#jardin").scrollIntoView();
+      $("#jardin h2").focus({ preventScroll: true });
+    };
+  </script>
 </body>
 </html>
