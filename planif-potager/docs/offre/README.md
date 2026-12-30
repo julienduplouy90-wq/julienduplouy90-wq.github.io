@@ -4,6 +4,7 @@ Deux pages **pas en ligne** (ce dossier n'est pas envoyé par `deploy-hostinger.
 
 - `pass.html` : pass d'un an à 29 €, un seul paiement, sans renouvellement automatique (idée de l'utilisateur, 2026-12-30).
 - `ecoles.html` : pass collectif pour écoles, jardins partagés et communes. **79 € par lieu est une proposition**, pas encore validée.
+- `demo/` : démo pour les écoles (en classe, l'enseignant, les parents, la pancarte), potager de septembre à juin, bacs vides l'été. L'espace parents et l'écran de l'enseignant ne sont pas construits dans l'application.
 - `img/` : pages de vrais dossiers fabriqués par l'application (potager d'exemple, et un jardin d'école créé pour la page).
 
 ## Repères de prix (relevés le 2026-12-30)
