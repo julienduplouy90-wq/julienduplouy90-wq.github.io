@@ -19,5 +19,6 @@ Deux pages **pas en ligne** (ce dossier n'est pas envoyé par `deploy-hostinger.
 1. Prix validés. Choix du 2026-12-30 : tout payant. On voit son jardin, le plan proposé et la 3D, puis on paie pour garder, modifier et suivre. L'application est encore gratuite : cette limite est à construire, et le sort des comptes déjà créés à décider.
 2. Après un an : la page promet que le plan reste consultable. À construire.
 3. Prestataire de paiement, conditions de vente, droit de rétractation (voir `../PAIEMENT.md`). Sans renouvellement, le rappel annuel et le bouton de résiliation prévus là-bas sont à revoir.
-4. Une facture à une commune ou à une école publique passe par Chorus Pro : à vérifier avant la première vente.
-5. Pas de modification à plusieurs en même temps : la page des écoles le dit. Ne pas promettre le contraire.
+4. Règle de remboursement choisie par l'utilisateur le 2026-12-30 : 30 jours, tant que le dossier complet n'a pas été téléchargé. À construire : aperçu du dossier (première page nette, les autres floutées), avertissement avec case à cocher, date du téléchargement gardée. À faire valider avec les conditions de vente : le délai légal de 14 jours et la renonciation pour un contenu numérique, car le pass mélange un document et un service d'un an.
+5. Une facture à une commune ou à une école publique passe par Chorus Pro : à vérifier avant la première vente.
+6. Pas de modification à plusieurs en même temps : la page des écoles le dit. Ne pas promettre le contraire.
