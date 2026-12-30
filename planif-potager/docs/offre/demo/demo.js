@@ -34,8 +34,8 @@
 
   /* ---------- L'enseignant ---------- */
   const trait = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const ICO = { semer: trait('<path d="M12 21v-9M12 12C12 7 9 5 4 5c0 5 3 7 8 7M12 14c0-4 3-6 8-6 0 4-3 6-8 6"/>'), arroser: trait('<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>'), recolter: trait('<path d="M3 10h18l-2 10H5zM7 10a5 5 0 0 1 10 0"/>') };
-  const GESTES = { semer: ["Semé", "semé"], arroser: ["Arrosé", "arrosé"], recolter: ["Récolté", "récolté"] }, LES = { feve: "les fèves", epinard: "les épinards" };
+  const ICO = { semer: trait('<path d="M12 21v-9M12 12C12 7 9 5 4 5c0 5 3 7 8 7M12 14c0-4 3-6 8-6 0 4-3 6-8 6"/>'), arroser: trait('<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>'), desherber: trait('<path d="M12 15V8M12 11C9 11 7 9 7 6c3 0 5 2 5 5M12 9c0-3 2-5 5-5 0 3-2 5-5 5M4 15h16M12 15v3M12 18l-3 3M12 18l3 3"/>'), pailler: trait('<path d="M3 19h18M5 15l6-3M13 15l6-3M4 10l5 2M12 9l6 1M9 16l5 1"/>'), observer: trait('<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>'), recolter: trait('<path d="M3 10h18l-2 10H5zM7 10a5 5 0 0 1 10 0"/>') };
+  const GESTES = { semer: ["Semé", "semé"], arroser: ["Arrosé", "arrosé"], desherber: ["Désherbé", "désherbé autour des"], pailler: ["Paillé", "paillé autour des"], observer: ["Observé", "observé"], recolter: ["Récolté", "récolté"] }, LES = { feve: "les fèves", epinard: "les épinards" };
   const NEWS = [{ d: "15 mars", t: "Les fèves sont sorties de terre." }, { d: "8 mars", t: "Nous avons semé les épinards." }]; let quoi = "epinard", geste = "arroser", image = "";
   function enseignant() {
     $("#legumes").innerHTML = ["feve", "epinard"].map((x) => `<button data-x="${x}" aria-pressed="${x === quoi}"><img src="img/${x}.webp" alt="">${L[x]}</button>`).join("");
@@ -46,7 +46,7 @@
   $("#actions").onclick = (e) => { const b = e.target.closest("button"); if (b) { geste = b.dataset.x; garder("#actions", geste); } };
   $("#fichier").onchange = (e) => { const f = e.target.files[0]; if (!f) return; image = URL.createObjectURL(f); $("#fichierMot").textContent = "Photo prête ✓"; $("#publier").disabled = false; };
   $("#publier").onclick = () => {
-    NEWS.unshift({ d: "22 mars", t: `Nous avons ${GESTES[geste][1]} ${LES[quoi]}.`, image, neuf: true }); image = ""; $("#fichier").value = ""; $("#fichierMot").textContent = "Ajouter une photo de la planche"; $("#publier").disabled = true; nouvelles();
+    NEWS.unshift({ d: "22 mars", t: `Nous avons ${GESTES[geste][1]} ${/ des$/.test(GESTES[geste][1]) ? LES[quoi].slice(4) : LES[quoi]}.`, image, neuf: true }); image = ""; $("#fichier").value = ""; $("#fichierMot").textContent = "Ajouter une photo de la planche"; $("#publier").disabled = true; nouvelles();
     $("#etat").innerHTML = 'C\'est noté ✓ <button type="button">Voir la page des parents</button>'; $("#etat button").onclick = () => { location.hash = "parents"; };
   };
 
@@ -58,7 +58,7 @@
 
   /* ---------- Au jardin ---------- */
   const uneCase = (k, mot) => `<div class="case"><i>${ICO[k]}</i>${mot}</div>`;
-  $("#affiche").innerHTML = `<p class="titre">La planche des CE1</p>` + [["feve", "Récolte en juin"], ["epinard", "Récolte dès la mi-avril"]].map(([x, r]) => `<div class="ligne"><img src="img/${x}.webp" alt=""><b>${L[x]}<small>${r}</small></b>${uneCase("semer", "Semé")}${uneCase("arroser", "Levé").replace(ICO.arroser, trait('<path d="M12 21V10M12 13c-4 0-6-2-6-5 4 0 6 2 6 5zM12 11c0-3 2-5 6-5 0 3-2 5-6 5z"/>'))}${uneCase("recolter", "Récolté")}</div>`).join("") + `<div class="eau">Arrosé ? ${["Lundi", "Mardi", "Jeudi", "Vendredi"].map((j) => `<span>${j}</span>`).join("")}</div>`;
+  $("#affiche").innerHTML = `<p class="titre">La planche des CE1</p>` + [["feve", "Récolte en juin"], ["epinard", "Récolte dès la mi-avril"]].map(([x, r]) => `<div class="ligne"><img src="img/${x}.webp" alt=""><b>${L[x]}<small>${r}</small></b>${uneCase("semer", "Semé")}${uneCase("arroser", "Levé").replace(ICO.arroser, trait('<path d="M12 21V10M12 13c-4 0-6-2-6-5 4 0 6 2 6 5zM12 11c0-3 2-5 6-5 0 3-2 5-6 5z"/>'))}${uneCase("recolter", "Récolté")}</div>`).join("") + `<div class="semaine"><b></b>${["Lundi", "Mardi", "Jeudi", "Vendredi"].map((j) => `<b>${j}</b>`).join("")}${[["arroser", "Arrosé"], ["desherber", "Désherbé"], ["observer", "Observé"]].map(([k, m]) => `<span>${ICO[k]}${m}</span>` + "<i></i>".repeat(4)).join("")}</div>`;
 
   arreter(); montrer(18); enseignant(); nouvelles(); fete(); aller(location.hash.slice(1));
 }
