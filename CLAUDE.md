@@ -17,6 +17,7 @@ Ce n'est pas une application unique : c'est un **conteneur de sites statiques** 
 | `devis/` | Générateur de devis 100 % navigateur (localStorage, jsPDF vendored dans `vendor/`) ; bibliothèque de prix `PRESTATIONS` en tête de `app.js` | Ce dossier |
 | `simulateur/` | Simulateur de prix paysagiste ; `fiche.php` reçoit les fiches artisans : CSV rangé hors de `public_html` (dossier `donnees-simulateur/`, repli `simulateur/prive/`), lu par le Google Sheet via `fiche.php?export=<clé>` ; la clé est générée sur le serveur et ne doit jamais être commitée | Ce dossier |
 | Mister Potager | Déplacé le 2026-12-30 dans son propre dépôt, `mister-potager` (accès réservé). Ne rien en remettre ici | L'autre dépôt |
+| `product-video/` | Atelier de vidéos produit faites en code (page HTML rendue en MP4). Mode d'emploi : skill `video-produit`. `output/` est ignoré par git, les vidéos se livrent dans la conversation | Ce dossier |
 | `simulateur-*.zip` | Archives de `simulateur/` pour upload Hostinger : les fichiers (dont `.htaccess`) **à la racine du zip** (pas de dossier parent) | Régénérer depuis `simulateur/` à chaque changement, en nouvelle version |
 
 ## Nouvelle app

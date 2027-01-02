@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Vidéo produit</title>
+<style>
+/* Polices : les intégrer en base64 avec @font-face, sinon le rendu peut en changer */
+*{box-sizing:border-box;margin:0}html,body{background:#111;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#101418;color:#fff;transform-origin:0 0;font-family:system-ui,sans-serif}
+.a{position:absolute}.t{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;line-height:1.05;font-weight:800}
+</style></head><body><div id="stage">
+ <div id="s1" class="a" style="inset:0"><div class="t" id="accroche" style="top:500px;font-size:104px">Votre accroche</div></div>
+ <div id="s2" class="a" style="inset:0;background:#f2efe6;color:#101418"><div class="t" id="nom" style="top:800px;font-size:120px">Produit</div></div>
+ <div id="point" class="a" style="width:100px;height:100px;left:490px;border-radius:50%;background:#ff4f1a"></div>
+</div>
+<div id="ctl" style="position:fixed;left:12px;bottom:12px;right:12px;display:flex;gap:10px;z-index:9"><button id="pp">Lecture / pause</button><input id="sc" type="range" min="0" max="1" step="0.0005" value="0" style="flex:1"></div>
+<script>
+/* DÉROULÉ : une ligne par moment (temps, image, son)
+ 0  le point tombe, l'accroche est déjà lisible     -
+ 1  il touche le sol                                impact
+ 4  il remplit l'écran : scène suivante             whoosh */
+const B=.5;                                   // durée d'un temps de la musique, en secondes (60 / BPM mesuré)
+window.VIDEO={w:1080,h:1920,duration:8*B};
+// Aides du skill explainer-high-energy (Bart, MIT)
+function spring(t,w=14,z=.82){if(t<=0)return 0;if(z>=1)return 1-Math.exp(-w*t)*(1+w*t);const wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(wd*t)+(z*w/wd)*Math.sin(wd*t))}
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>(x=clamp(x),x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2),lerp=(a,b,k)=>a+(b-a)*k,seg=(t,a,b)=>clamp((t-a)/(b-a));
+const kf=keys=>t=>{if(t<=keys[0][0])return keys[0][1];for(let i=1;i<keys.length;i++){const[a,va]=keys[i-1],[b,vb,e=ease]=keys[i];if(t<=b)return lerp(va,vb,e((t-a)/(b-a)))}return keys[keys.length-1][1]};
+const $=i=>document.getElementById(i),S=(i,o)=>Object.assign($(i).style,o),vis=(i,on)=>S(i,{display:on?'block':'none'});
+// texte visible du temps i au temps o
+function txt(id,b,i,o){const k=spring((b-i)*B,15,.72),f=ease(seg(b,o-.5,o));S(id,{opacity:seg(b,i,i+.3)*(1-f),transform:`translateY(${(1-k)*36-f*50}px)`})}
+(async()=>{
+ // Décoder ici toutes les images (await img.decode()) AVANT de définir seek : le rendu attend que seek existe.
+ // Une vidéo à incruster : extraire ses images avec ffmpeg, puis les dessiner sur un canvas.
+ window.seek=t=>{
+  const b=t/B,y=b<1?lerp(900,1300,b*b):1300-Math.abs(Math.sin((b-1)*Math.PI/1.5))*180*Math.exp(-(b-1)*.5),g=ease(seg(b,3.6,4.8));
+  vis('s1',b<5);S('accroche',{transform:`scale(${lerp(1.12,1,spring(t+.1,16,.6))})`});
+  vis('point',b<4.8);S('point',{top:y-50+'px',transform:`scale(${1+g*3})`,opacity:1-seg(b,3.9,4.4)});
+  vis('s2',b>3.6);S('s2',{clipPath:`circle(${g*1900}px at 540px ${y}px)`});txt('nom',b,4.5,99);
+ };
+ window.seek(0);window.PRET=true;
+})();
+// Son : vrais enregistrements seulement. Ajouter la musique avec jouer('musique.mp3',0,.6).
+// Pour livrer une page autonome, remplacer les chemins par des données base64.
+const SONS='sons/';
+window.buildAudio=async ctx=>{
+ const jouer=async(u,b,g,avance=0)=>{const s=ctx.createBufferSource(),v=ctx.createGain();s.buffer=await ctx.decodeAudioData(await(await fetch(u)).arrayBuffer());v.gain.value=g;s.connect(v).connect(ctx.destination);s.start(Math.max(0,b*B-avance));return v};
+ await jouer(SONS+'impact.ogg',1,1);await jouer(SONS+'whoosh.ogg',4,.5,.1);
+};
+if(location.search.includes('render')){$('ctl').remove()}else{
+ const fit=()=>{const k=Math.min(innerWidth/VIDEO.w,(innerHeight-50)/VIDEO.h);S('stage',{transform:`scale(${k})`,left:(innerWidth-VIDEO.w*k)/2+'px'})};fit();onresize=fit;
+ let buf,ac,src,at=0,off=0,on=false;const now=()=>on?(off+ac.currentTime-at)%VIDEO.duration:off,stop=()=>{if(on){off=now();src.stop();on=false}};
+ const go=async()=>{ac??=new AudioContext();if(!buf){const o=new OfflineAudioContext(2,Math.ceil(48000*VIDEO.duration),48000);await buildAudio(o);buf=await o.startRendering()}src=ac.createBufferSource();src.buffer=buf;src.loop=true;src.connect(ac.destination);src.start(0,off);at=ac.currentTime;on=true};
+ $('pp').onclick=()=>on?stop():go();$('sc').oninput=e=>{stop();off=e.target.value*VIDEO.duration};
+ (function l(){if(window.PRET){seek(now());if(on)$('sc').value=now()/VIDEO.duration}requestAnimationFrame(l)})();
+}
+</script></body></html>
