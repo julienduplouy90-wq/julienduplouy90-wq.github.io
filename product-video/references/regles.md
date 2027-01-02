@@ -8,6 +8,9 @@
 ## Image
 - Vertical 1080 × 1920 par défaut. Zone sûre des textes : rien dans les 270 px du haut ni les 480 px du bas, 130 px de marge à gauche et à droite.
 - Montrer la vraie appli ou le vrai produit plutôt qu'une imitation.
+- Adresse toujours masquée (chiffres et nom de rue floutés) ; la ville au plus.
+- Donner envie dès la première image : le résultat, en gros plan, en lumière d'été, puis un mouvement de caméra continu.
+- Les chiffres à l'écran et ceux des captures de l'appli doivent venir du même exemple.
 - Créditer les images quand la source le demande (ex. « Photo aérienne : IGN »).
 
 ## Son
