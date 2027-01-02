@@ -143,3 +143,4 @@ summary::before{content:"+";font-size:26px;width:26px}[open]>summary::before{con
 .episodes button{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px;border-radius:12px}
 .episodes .doux{flex:none}
 @media(max-width:420px){nav{gap:2px;padding-inline:4px}nav button{font-size:13px}}
+.episodes i{font-style:normal}

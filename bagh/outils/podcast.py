@@ -9,6 +9,7 @@ import sons
 from episodes import EPISODES
 
 SR, APP = 22050, sons.APP
+ESSAIS, LENTEUR = int(os.environ.get("ESSAIS", 0)), float(os.environ.get("LENTEUR", 1.12))
 VOIX = {"n": "siwis", "l": "ganji", "o": "reza_ibrahim"}
 MOTS = json.loads(subprocess.check_output(["node", "-e", f"console.log(JSON.stringify(require({json.dumps(os.path.abspath(APP + '/mots.js'))}).MOTS))"]))
 M = {m["id"]: m for m in MOTS}
@@ -27,7 +28,7 @@ def plan():
         s += [("titre", "Les mots de la semaine"), ("air", "pont")]; n("On commence avec les mots de la semaine. Écoute, puis répète à voix haute dans le silence.")
         for r, i in enumerate(neufs):
             m = M[i]; n(f"{RANGS[r]} mot : {phrase(sens(m))}"); s += [("m", i), ("pause", 1.8), ("m", i), ("pause", 1.8)]
-            n(phrase(m["pfr"])); s += [("p", i), ("pause", 3)]
+            n("Ce mot, ça veut dire quoi ?" if i == 15 else phrase(m["pfr"])); s += [("p", i), ("pause", 3)]
         s += [("titre", "La petite histoire"), ("air", "pont")]; n("Et maintenant, la petite histoire.")
         for x in e["histoire"]:
             if isinstance(x, str): n(x)
@@ -37,7 +38,7 @@ def plan():
         s += [("titre", "À toi de parler"), ("air", "pont")]
         vieux = list(range(1, neufs[0])) or neufs; choix = sorted(sorted(vieux, key=lambda i: (vus[i], i))[:14])
         n("À toi de parler. Je te donne le mot en français, tu le dis en persan avant la réponse.")
-        for i in choix: vus[i] += 1; n(phrase(sens(M[i]))); s += [("pause", 3), ("m", i), ("pause", 1)]
+        for i in choix: vus[i] += 1; n(f"Comment dit-on : {sens(M[i])} ?"); s += [("pause", 3), ("m", i), ("pause", 1)]
         s += [("titre", "Le petit secret"), ("air", "pont")]
         for x in e["secret"]: s += [("n", x)] if isinstance(x, str) else [x, ("pause", .5), ("n", phrase(x[3])), ("pause", .3)]
         n("C'est fini pour aujourd'hui. Ta mission du week-end : choisis une phrase de l'histoire, et dis-la à quelqu'un qui compte." if k < len(EPISODES) else "Quatre-vingt-dix mots, treize épisodes : ton jardin est en fleurs. Ta dernière mission : raconte cette histoire, en persan, à quelqu'un qui compte.")
@@ -57,10 +58,10 @@ def prises(voix, trav, part, parts):
             f = f"{trav}/{nom(x)}.npy"
             if os.path.exists(f): continue
             v, fr, mieux = V[x[0]], x[0] == "n", (-1,)
-            for _ in range(4 if fr else 7):
+            for _ in range(ESSAIS or (4 if fr else 7)):
                 if fr: a = np.concatenate([c.audio_float_array for c in v.synthesize(x[1].replace("Salâm", "Salam"), SynthesisConfig(length_scale=1.06, noise_scale=.6, noise_w_scale=.7))])
                 else:
-                    a = v.phoneme_ids_to_audio(v.phonemes_to_ids(list(sons.phonemes(x[2]))), SynthesisConfig(length_scale=1.12, noise_scale=.5, noise_w_scale=.333)); a = a[0] if isinstance(a, tuple) else a
+                    a = v.phoneme_ids_to_audio(v.phonemes_to_ids(list(sons.phonemes(x[2]))), SynthesisConfig(length_scale=LENTEUR, noise_scale=.5, noise_w_scale=.333)); a = a[0] if isinstance(a, tuple) else a
                 a = np.asarray(a, np.float32).ravel(); y = np.interp(np.arange(0, len(a), SR / 16000), np.arange(len(a)), a).astype(np.float32)
                 q, _ = asr.transcribe(y, language="fr" if fr else "fa", beam_size=1, without_timestamps=True, condition_on_previous_text=False, max_new_tokens=120, temperature=0)
                 lu = " ".join(z.text for z in q).strip(); g = lettres if fr else sons.norm; note = difflib.SequenceMatcher(None, g(x[1]), g(lu), autojunk=False).ratio()

@@ -79,16 +79,16 @@ function vueJour() {
 /* ---------- Podcast ---------- */
 const minute = (t) => `${t / 60 | 0}:${String(t % 60 | 0).padStart(2, "0")}`;
 let choisi = null, allure = 1, suivre = null;
-const lancer = (e, t) => { choisi = e; if (!E.pod.vus.includes(e.n)) { E.pod.vus.push(e.n); garder(); } return Radio.jouer(e, t).then(() => Radio.vitesse(allure)).catch((x) => { if (x?.name !== "AbortError") info("L'épisode n'a pas pu être lu. Il faut du réseau la première fois."); }); };
+const lancer = (e, t) => { choisi = e; if (!E.pod.vus.includes(e.n)) { E.pod.vus.push(e.n); garder(); $(`[data-ep="${e.n}"] i`)?.remove(); } return Radio.jouer(e, t).then(() => Radio.vitesse(allure)).catch((x) => { if (x?.name !== "AbortError") info("L'épisode n'a pas pu être lu. Il faut du réseau la première fois."); }); };
 function vuePodcast() {
   const l = EPISODES.filter(sorti).reverse(), suite = EPISODES.find((e) => !sorti(e)), manque = suite && palier(suite) - appris().length, e = Radio.ep || (l.includes(choisi) ? choisi : l[0]);
-  const quand = suite && (manque > 0 ? `Il attend encore ${manque} mot${s(manque)}. Une fois plantés, il sort le week-end.` : `Il sort ${new Date(sortie(suite) + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}.`);
+  const quand = suite && (manque > 0 ? `Il attend encore ${manque} mot${s(manque)}. Il sortira le week-end qui suit.` : `Il sort ${new Date(sortie(suite) + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}.`);
   $("#vue").innerHTML = typo(`<div class="podcast"><h1>Le podcast du jardin</h1><p>Chaque week-end, une petite histoire avec les mots que tu as plantés depuis le début.</p>
   ${e ? `<section class="carte poste"><h2>${e.n}. ${e.titre}</h2><div class="touches"><button id="p-recul" aria-label="Reculer de 15 secondes">−15 s</button><button id="p-joue"></button><button id="p-avance" aria-label="Avancer de 15 secondes">+15 s</button></div>
     <input type="range" id="p-fil" min="0" max="${e.duree}" value="0" step="1" aria-label="Position dans l'épisode"><div class="temps"><span id="p-temps"></span><button id="p-allure"></button><span>${minute(e.duree)}</span></div>
     <details><summary>Lire le texte en écoutant</summary><p class="doux">Touche une ligne pour l'écouter.</p><div class="texte">${e.lignes.map((x, i) => x.length === 2 ? `<h3>${x[1]}</h3>` : `<button data-i="${i}">${x[1] ? `<span lang="fa">${x[1]}</span><span class="tr">${x[2]}</span>` : x[2]}</button>`).join("")}</div></details></section>` : ""}
   ${suite ? `<section class="carte"><h3>${l.length ? `Prochain épisode : ${suite.titre}` : "Ton premier épisode"}</h3><p>${quand}</p></section>` : ""}
-  ${l.length > 1 ? `<section class="carte"><h2>Tous les épisodes</h2><div class="episodes">${l.map((x) => `<button data-ep="${x.n}" ${x === e ? 'aria-current="true"' : ""}><b>${x.n}. ${x.titre}</b><span class="doux">${Math.round(x.duree / 60)} min${E.pod.vus.includes(x.n) ? "" : ", nouveau"}</span></button>`).join("")}</div></section>` : ""}</div>`);
+  ${l.length > 1 ? `<section class="carte"><h2>Tous les épisodes</h2><div class="episodes">${l.map((x) => `<button data-ep="${x.n}" ${x === e ? 'aria-current="true"' : ""}><b>${x.n}. ${x.titre}</b><span class="doux">${Math.round(x.duree / 60)} min${E.pod.vus.includes(x.n) ? "" : "<i>, nouveau</i>"}</span></button>`).join("")}</div></section>` : ""}</div>`);
   if (suivre) Radio.avis.delete(suivre); suivre = null;
   if (!e) return;
   const lg = $$(".texte button"), fil = $("#p-fil"); let tient = false, actif = null, dessus = null;

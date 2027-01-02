@@ -144,7 +144,7 @@ EPISODES = [
   ("l", "کی؟ من؟", "ki? man?", "Qui ? Moi ?"),
   ("o", "آره، تو!", "âre, to!", "Oui, toi !")],
   "fin": "Ils repartent avec trois pains, un kilo de pistaches, et une histoire à raconter.",
-  "secret": ["Le petit secret de la semaine. Dans une boutique, quand tu demandes le prix, on te répondra peut-être ceci :", ("o", "قابل نداره", "ghâbel nadâre", "ça ne vaut rien, c'est pour vous"), "C'est une politesse, pas un cadeau. Remercie, demande encore une fois, et paie."]},
+  "secret": ["Le petit secret de la semaine. Dans une boutique, quand tu demandes le prix, on te répondra peut-être ceci :", ("o", "قابل نداره", "ghâbel nadâre", "ça ne vaut rien, c'est pour vous"), "C'est une politesse, pas un cadeau. Remercie, puis demande le prix encore une fois."]},
  {"titre": "Le programme de la journée", "histoire": [
   "Il est neuf heures. Omid ouvre les rideaux d'un grand geste.",
   ("o", "صبح بخیر! خوب خوابیدی؟", "sobh bekheyr! khub khâbidi?", "Bonjour ! Tu as bien dormi ?"),
