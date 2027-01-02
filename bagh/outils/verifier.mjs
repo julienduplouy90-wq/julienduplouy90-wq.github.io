@@ -17,5 +17,13 @@ for (const m of MOTS) {
 }
 for (const [id, [l]] of Object.entries(LETTRES)) if (!MOTS[id - 1].fa.includes(l)) pb.push(`lettre ${l} absente du mot ${id}`);
 for (const g of PROCHES) for (const i of g) if (!MOTS[i - 1]) pb.push(`proche ${i} inconnu`);
-console.log(pb.length ? pb.join("\n") : `OK : ${MOTS.length} mots, ${Object.keys(LETTRES).length} lettres, sons présents`);
+const { EPISODES } = createRequire(import.meta.url)(join(app, "podcast.js"));
+if (EPISODES.length !== Math.ceil(MOTS.length / 7)) pb.push(`${EPISODES.length} épisodes`);
+const mp3 = (f) => existsSync(f) ? statSync(f).size : 0;
+for (const e of EPISODES) {
+  if (Math.abs(mp3(join(app, `audio/podcast/e${e.n}.mp3`)) / 5000 - e.duree) > 3) pb.push(`épisode ${e.n} : son absent ou de mauvaise durée`);
+  let t = -1; for (const x of e.lignes) { if (x[0] < t || x[0] > e.duree) pb.push(`épisode ${e.n} : minutage ${x[0]}`); t = x[0]; if (x[3] && (/[^\u0600-\u06FF\u200c «»!؟،.]|[يك]/.test(x[1]) || /[^a-zâ' ,.!?-]/.test(x[2]))) pb.push(`épisode ${e.n} : « ${x[1]} / ${x[2]} »`); }
+  for (const m of MOTS.slice(7 * e.n - 7, 7 * e.n)) if (!e.lignes.some((x) => x[1] === m.fa) || !e.lignes.some((x) => x[1] === m.pfa)) pb.push(`épisode ${e.n} : mot ${m.id} absent`);
+}
+console.log(pb.length ? pb.join("\n") : `OK : ${MOTS.length} mots, ${Object.keys(LETTRES).length} lettres, ${EPISODES.length} épisodes, sons présents`);
 process.exit(pb.length ? 1 : 0);

@@ -8,13 +8,14 @@ const auj = () => jourDe(new Date()), dans = (n) => { const d = new Date(); d.se
 const melange = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const s = (n) => n > 1 ? "s" : "";
 
-const NEUF = () => ({ v: 1, nom: "", accueil: false, latin: true, mots: {}, jours: [], nouveaux: { d: "", n: 0 } });
+const NEUF = () => ({ v: 1, nom: "", accueil: false, latin: true, mots: {}, jours: [], nouveaux: { d: "", n: 0 }, pod: { vus: [], dates: {} } });
 function valide(o) {
   if (!o || o.v !== 1 || typeof o.mots !== "object") return null;
   const e = { ...NEUF(), nom: String(o.nom || "").slice(0, 30), accueil: !!o.accueil, latin: o.latin !== false };
   for (const m of MOTS) { const x = o.mots[m.id]; if (!x) break; e.mots[m.id] = { n: Math.min(6, Math.max(1, x.n | 0)), du: /^\d{4}-\d\d-\d\d$/.test(x.du) ? x.du : auj(), dit: !!x.dit }; }
   e.jours = Array.isArray(o.jours) ? o.jours.filter((d) => /^\d{4}-\d\d-\d\d$/.test(d)) : [];
   if (o.nouveaux?.d) e.nouveaux = { d: String(o.nouveaux.d), n: o.nouveaux.n | 0 };
+  for (const { n } of EPISODES) { if (o.pod?.vus?.includes?.(n)) e.pod.vus.push(n); const d = o.pod?.dates?.[n]; if (/^\d{4}-\d\d-\d\d$/.test(d)) e.pod.dates[n] = d; }
   return e;
 }
 let E; try { E = valide(JSON.parse(localStorage.getItem(CLE))) || NEUF(); } catch { E = NEUF(); }
@@ -23,6 +24,10 @@ const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(E)); } cat
 const appris = () => MOTS.filter((m) => E.mots[m.id]);
 const soif = () => appris().filter((m) => E.mots[m.id].du <= auj());
 const nouveauxDuJour = () => E.nouveaux.d === auj() ? E.nouveaux.n : 0;
+/* Podcast : l'épisode k attend les 7k premiers mots, puis sort le samedi ou le dimanche qui suit (le jour même si on y est). */
+const palier = (e) => Math.min(7 * e.n, MOTS.length);
+function sortie(e) { const d = E.pod.dates[e.n]; if (!d) return ""; const x = new Date(d + "T12:00"), j = x.getDay(); if (j % 6) x.setDate(x.getDate() + 6 - j); return jourDe(x); }
+const sorti = (e) => appris().length >= palier(e) && sortie(e) <= auj();
 const prochain = () => MOTS[appris().length];
 const stade = (m) => Math.min(5, E.mots[m.id]?.n || 0);
 const typo = (h) => h.replace(/« /g, "«\u00a0").replace(/ (?=[»?!:;](?:[\s<"]|$))/g, "\u00a0");
@@ -36,7 +41,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("[data-di
 
 /* ---------- Écrans ---------- */
 let vue = "jour";
-const VUES = { jour: vueJour, jardin: vueJardin, reglages: vueReglages };
+const VUES = { jour: vueJour, jardin: vueJardin, podcast: vuePodcast, reglages: vueReglages };
 function aller(v, focus) {
   vue = VUES[v] ? v : "jour";
   $$("#onglets button").forEach((b) => b.dataset.vue === vue ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
@@ -48,7 +53,7 @@ $("#onglets").onclick = (e) => { const b = e.target.closest("button"); if (b) al
 const montrer = () => VUES[vue]();
 
 function vueJour() {
-  const h = new Date().getHours(), nuit = h < 7 || h >= 20, faits = nouveauxDuJour(), nb = appris().length, p = prochain(), sec = soif();
+  const h = new Date().getHours(), nuit = h < 7 || h >= 20, faits = nouveauxDuJour(), nb = appris().length, p = prochain(), sec = soif(), pod = EPISODES.findLast((e) => sorti(e) && !E.pod.vus.includes(e.n));
   const m = faits ? MOTS[nb - 1] : p || MOTS[nb - 1], neuf = !faits && p, x = E.mots[m.id];
   const plantes = appris().slice(-24).sort((a, b) => stade(a) - stade(b)).slice(-8).map((q) => [q.massif, stade(q), E.mots[q.id].dit]);
   $("#vue").innerHTML = typo(`<div class="jour"><section class="scene ${nuit ? "nuit" : ""}">${arche(plantes, nuit)}
@@ -60,6 +65,7 @@ function vueJour() {
       <div class="carte"><h3>Ta mission</h3><p>${personne(m.mission)}</p><p class="tr">${m.ptr}</p>${ecoute("p" + m.id)}
       ${x.dit ? `<p class="verdict ok">C'est dit ! Un rossignol s'est posé sur ta plante.</p>` : `<button class="btn" id="b-dit">Je l'ai dit !</button>`}</div>`}
     ${sec.length && (neuf ? sec.length > 3 : 1) ? `<div class="carte soif"><p><b>${sec.length} plante${s(sec.length)} ${sec.length > 1 ? "ont" : "a"} soif.</b><br><span class="doux">Quelques questions pour ne pas oublier.</span></p><button class="btn clair" id="b-arroser">Arroser</button></div>` : ""}
+    ${pod ? `<div class="carte soif"><p><b>Épisode ${pod.n} : ${pod.titre}</b><br><span class="doux">Le podcast de la semaine est sorti. Il dure ${Math.round(pod.duree / 60)} minutes.</span></p><button class="btn clair" id="b-pod">Écouter</button></div>` : ""}
     ${!neuf && !sec.length ? `<div class="rang">${p && faits <= PLUS ? `<button class="btn clair" id="b-plus">Un mot de plus</button>` : ""}<button class="btn clair" id="b-rejouer">Rejouer</button></div>` : ""}
   </section></div>`);
   $("#b-decouvrir")?.addEventListener("click", () => E.accueil ? seance(p) : accueil(() => seance(p)));
@@ -67,6 +73,44 @@ function vueJour() {
   $("#b-dit")?.addEventListener("click", () => { x.dit = true; garder(); vueJour(); info("Bravo ! Un rossignol se pose sur ta plante."); });
   $("#b-arroser")?.addEventListener("click", arroser);
   $("#b-rejouer")?.addEventListener("click", arroser);
+  $("#b-pod")?.addEventListener("click", () => { lancer(pod); aller("podcast", true); });
+}
+
+/* ---------- Podcast ---------- */
+const minute = (t) => `${t / 60 | 0}:${String(t % 60 | 0).padStart(2, "0")}`;
+let choisi = null, allure = 1, suivre = null;
+const lancer = (e, t) => { choisi = e; if (!E.pod.vus.includes(e.n)) { E.pod.vus.push(e.n); garder(); } return Radio.jouer(e, t).then(() => Radio.vitesse(allure)).catch((x) => { if (x?.name !== "AbortError") info("L'épisode n'a pas pu être lu. Il faut du réseau la première fois."); }); };
+function vuePodcast() {
+  const l = EPISODES.filter(sorti).reverse(), suite = EPISODES.find((e) => !sorti(e)), manque = suite && palier(suite) - appris().length, e = Radio.ep || (l.includes(choisi) ? choisi : l[0]);
+  const quand = suite && (manque > 0 ? `Il attend encore ${manque} mot${s(manque)}. Une fois plantés, il sort le week-end.` : `Il sort ${new Date(sortie(suite) + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}.`);
+  $("#vue").innerHTML = typo(`<div class="podcast"><h1>Le podcast du jardin</h1><p>Chaque week-end, une petite histoire avec les mots que tu as plantés depuis le début.</p>
+  ${e ? `<section class="carte poste"><h2>${e.n}. ${e.titre}</h2><div class="touches"><button id="p-recul" aria-label="Reculer de 15 secondes">−15 s</button><button id="p-joue"></button><button id="p-avance" aria-label="Avancer de 15 secondes">+15 s</button></div>
+    <input type="range" id="p-fil" min="0" max="${e.duree}" value="0" step="1" aria-label="Position dans l'épisode"><div class="temps"><span id="p-temps"></span><button id="p-allure"></button><span>${minute(e.duree)}</span></div>
+    <details><summary>Lire le texte en écoutant</summary><p class="doux">Touche une ligne pour l'écouter.</p><div class="texte">${e.lignes.map((x, i) => x.length === 2 ? `<h3>${x[1]}</h3>` : `<button data-i="${i}">${x[1] ? `<span lang="fa">${x[1]}</span><span class="tr">${x[2]}</span>` : x[2]}</button>`).join("")}</div></details></section>` : ""}
+  ${suite ? `<section class="carte"><h3>${l.length ? `Prochain épisode : ${suite.titre}` : "Ton premier épisode"}</h3><p>${quand}</p></section>` : ""}
+  ${l.length > 1 ? `<section class="carte"><h2>Tous les épisodes</h2><div class="episodes">${l.map((x) => `<button data-ep="${x.n}" ${x === e ? 'aria-current="true"' : ""}><b>${x.n}. ${x.titre}</b><span class="doux">${Math.round(x.duree / 60)} min${E.pod.vus.includes(x.n) ? "" : ", nouveau"}</span></button>`).join("")}</div></section>` : ""}</div>`);
+  if (suivre) Radio.avis.delete(suivre); suivre = null;
+  if (!e) return;
+  const lg = $$(".texte button"), fil = $("#p-fil"); let tient = false, actif = null, dessus = null;
+  suivre = () => {
+    if (!fil.isConnected) return;
+    if (Radio.ep && Radio.ep !== e) return vuePodcast();
+    const ici = Radio.ep === e, t = tient ? +fil.value : ici ? Radio.temps : 0, joue = ici && Radio.joue;
+    if (dessus !== joue) { dessus = joue; $("#p-joue").innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${joue ? "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" : "M8 4.5v15l12-7.5z"}"/></svg>`; $("#p-joue").setAttribute("aria-label", joue ? "Pause" : "Écouter"); }
+    if (!tient) fil.value = t; $("#p-temps").textContent = minute(t); fil.setAttribute("aria-valuetext", minute(t));
+    const b = ici && lg.findLast((x) => e.lignes[x.dataset.i][0] <= t + .1);
+    if (b !== actif) { actif?.removeAttribute?.("aria-current"); actif = b; if (b) { b.setAttribute("aria-current", "true"); const z = b.parentNode; if (joue && z.clientHeight) z.scrollTo({ top: b.offsetTop - z.clientHeight / 3, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); } }
+  };
+  Radio.avis.add(suivre);
+  const direAllure = () => { $("#p-allure").textContent = allure === 1 ? "Vitesse normale" : "Vitesse lente"; }; direAllure();
+  $("#p-joue").onclick = () => Radio.ep === e && Radio.joue ? Radio.pause() : lancer(e);
+  $("#p-recul").onclick = () => Radio.ep === e && Radio.saut(-15); $("#p-avance").onclick = () => Radio.ep === e && Radio.saut(15);
+  $("#p-allure").onclick = () => { allure = allure === 1 ? .8 : 1; Radio.vitesse(allure); direAllure(); };
+  fil.oninput = () => { tient = true; suivre(); }; fil.onchange = () => { tient = false; Radio.ep === e ? Radio.aller(+fil.value) : lancer(e, +fil.value); };
+  lg.forEach((b) => b.onclick = () => lancer(e, e.lignes[b.dataset.i][0]));
+  $$("[data-ep]").forEach((b) => b.onclick = () => { lancer(EPISODES[b.dataset.ep - 1]); scrollTo(0, 0); });
+  suivre();
+  if (navigator.serviceWorker?.controller && !E.pod.vus.includes(l[0].n)) fetch(`audio/podcast/e${l[0].n}.mp3`).catch(() => {}); // gardé d'avance pour le hors-ligne
 }
 
 function vueJardin() {
@@ -88,7 +132,7 @@ function vueReglages() {
   <section class="carte"><h2>Bien prononcer</h2><dl class="sons">${[["â", "long et profond, entre « a » et « o »"], ["a", "bref et ouvert, comme dans « patte »"], ["e", "comme « é »"], ["u", "comme « ou »"], ["kh", "la jota espagnole, ou le « ch » allemand de « Bach »"], ["gh", "un r français, plus au fond de la gorge"], ["r", "roulé, bref"], ["sh", "comme « ch » dans « chat »"], ["ch", "comme « tch » dans « tchèque »"], ["j", "comme « dj »"], ["'", "une petite coupure dans la voix"]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl><p class="doux">Le persan se lit de droite à gauche. Les voyelles brèves a, e, o ne s'écrivent presque jamais.</p></section>
   <section class="carte hors-apercu"><h2>Sauvegarde</h2><p>Ta progression et les voix sont seulement sur cet appareil. Garde un fichier de côté de temps en temps.</p><div class="rang"><button class="btn clair" id="b-sauver">Enregistrer un fichier</button><button class="btn clair" id="b-relire">Reprendre un fichier</button></div><input type="file" id="fichier" accept=".json,application/json" hidden>
     <button class="lien" id="b-zero">Tout recommencer</button></section>
-  <section class="carte"><h2>À savoir</h2><p>Bâgh (باغ) veut dire « jardin ». Notre mot « paradis » vient d'un vieux mot iranien qui désignait un jardin clos.</p><p class="doux">Persan parlé de Téhéran. Contenu rédigé avec une IA, à faire relire par une personne dont c'est la langue. Voix de synthèse Piper « ganji » et « reza_ibrahim » (CC0). Polices Lalezar et Vazirmatn (SIL OFL).</p></section></div>`);
+  <section class="carte"><h2>À savoir</h2><p>Bâgh (باغ) veut dire « jardin ». Notre mot « paradis » vient d'un vieux mot iranien qui désignait un jardin clos.</p><p class="doux">Persan parlé de Téhéran. Contenu rédigé avec une IA, à faire relire par une personne dont c'est la langue. Voix de synthèse Piper « ganji » et « reza_ibrahim » (CC0), narration du podcast « siwis » (CC BY 4.0). Polices Lalezar et Vazirmatn (SIL OFL).</p></section></div>`);
   $("#nom").oninput = (e) => { E.nom = e.target.value.trim().slice(0, 30); garder(); };
   $("#latin").onchange = (e) => { E.latin = e.target.checked; garder(); };
   $("#b-enr").onclick = () => enregistrer(MOTS.find((m) => !Voix.cles.has("m" + m.id) || !Voix.cles.has("p" + m.id)) || MOTS[0]);
@@ -139,7 +183,7 @@ function seance(m) {
   const e3 = () => { const avant = melange(soif()).sort((a, b) => E.mots[a.id].n - E.mots[b.id].n).slice(0, 5); let anciens = avant; if (avant.length < 3) anciens = [...avant, ...melange(appris().filter((x) => !avant.includes(x))).slice(0, 3 - avant.length)];
     jouer([[m, "ecoute"], ...anciens.map((x) => [x]), [m, "ordre"]], [3, 4], e4, m); };
   const e4 = () => {
-    E.mots[m.id] = { n: 1, du: dans(1), dit: false }; E.nouveaux = { d: auj(), n: nouveauxDuJour() + 1 }; marquerJour(); garder();
+    E.mots[m.id] = { n: 1, du: dans(1), dit: false }; E.nouveaux = { d: auj(), n: nouveauxDuJour() + 1 }; for (const e of EPISODES) if (appris().length === palier(e)) E.pod.dates[e.n] = auj(); marquerJour(); garder();
     ouvrir(`<div class="f">${HAUT(4, 4)}<div class="corps centre">${svgPlante(m.massif, 1, false, "pousse petite").replace("0 0 100 96", "20 52 60 40")}<h2>« ${m.tr} » est planté</h2>${m.id % 10 ? "" : `<p><b>Massif terminé !</b> Tu sais maintenant ${MASSIFS[m.massif].but}.</p>`}<p class="mission">${personne(m.mission)}</p></div><div class="bas"><button class="btn large" id="b-suite">Je relève la mission</button></div></div>`);
     suivant(() => feuille.close());
   };
@@ -254,7 +298,7 @@ function enregistrer(m) {
   });
 }
 
-document.addEventListener("visibilitychange", () => { if (!document.hidden && !feuille.open && vue !== "reglages") montrer(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !feuille.open && (vue === "jour" || vue === "jardin")) montrer(); });
 aller("jour");
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 navigator.storage?.persist?.().catch(() => {});

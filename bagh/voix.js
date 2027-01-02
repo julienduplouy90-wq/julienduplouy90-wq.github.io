@@ -10,7 +10,7 @@ const Voix = (() => {
   const op = async (mode, f) => { const b = await ouvrir(); return new Promise((ok, non) => { const t = b.transaction("voix", mode), r = f(t.objectStore("voix")); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => non(t.error); }); };
   const pret = op("readonly", (s) => s.getAllKeys()).then((k) => k.forEach((x) => cles.add(x))).catch(() => {});
   async function dire(cle, lent) {
-    const moi = ++tour;
+    const moi = ++tour; Radio.pause();
     lecteur.pause();
     await pret;
     let src = self.sonApercu ? await self.sonApercu(cle) : `audio/${cle}.mp3`; // sonApercu : seulement dans l'aperçu fabriqué par outils/apercu.mjs
@@ -20,6 +20,7 @@ const Voix = (() => {
     return lecteur.play();
   }
   async function demarrer() {
+    Radio.pause();
     const flux = await navigator.mediaDevices.getUserMedia({ audio: true });
     const m = new MediaRecorder(flux), bouts = [];
     m.ondataavailable = (e) => e.data.size && bouts.push(e.data);

@@ -120,3 +120,26 @@ dialog::backdrop{background:#04222dd9}
 #info.vu{opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .apercu .hors-apercu{display:none}
+
+/* Podcast */
+.podcast{max-width:640px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 24px;display:grid;gap:16px}
+.podcast>p{color:#d5eaed}
+.touches{display:flex;align-items:center;justify-content:center;gap:18px}
+.touches button{min-width:64px;min-height:52px;font-weight:700;border-radius:16px;background:var(--fond2)}
+#p-joue{width:84px;height:84px;border-radius:50%;background:var(--grenade)}
+#p-joue svg{width:44px;height:44px;fill:#fff;display:block;margin:auto}
+#p-fil{width:100%;height:44px;margin:0;accent-color:var(--turq)}
+.temps{display:flex;justify-content:space-between;align-items:center;font-variant-numeric:tabular-nums}
+#p-allure{min-height:44px;padding:0 14px;color:var(--turq);font-weight:700}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--turq)}
+summary::before{content:"+";font-size:26px;width:26px}[open]>summary::before{content:"−"}
+.texte{position:relative;max-height:min(52vh,460px);overflow-y:auto;overscroll-behavior:contain;margin-top:10px;display:grid;gap:2px;align-content:start}
+.texte h3{margin:16px 0 6px}
+.texte button{text-align:left;padding:8px 12px;border-radius:12px;min-height:44px;line-height:1.4}
+.texte [lang=fa]{display:block;font-size:24px;text-align:right}
+.texte .tr{font-size:17px;display:block}
+.texte [aria-current],.episodes [aria-current]{background:var(--fond2)}
+.episodes{display:grid;gap:4px;margin:0 -8px}
+.episodes button{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;min-height:52px;padding:8px;border-radius:12px}
+.episodes .doux{flex:none}
+@media(max-width:420px){nav{gap:2px;padding-inline:4px}nav button{font-size:13px}}

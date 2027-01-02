@@ -15,7 +15,8 @@ VOY = {"a": "a", "â": "ɑ", "e": "e", "i": "i", "o": "o", "u": "uː"}
 AUTRES = {"j": "dʒ", "y": "j", "g": "ɡ", "'": "ʔ"}
 # Accent hors règle (la règle : dernière syllabe, ou préfixe mi-/ne-/na-/be- des verbes) : rang de la voyelle accentuée
 ACCENT = {"azizam": 1, "delam": 0, "mersi": 0, "negarân": 2, "berenj": 1, "bekheyr": 1, "bale": 0, "khubam": 0, "khubi": 0, "junam": 0, "âre": 0,
-          "dustet": 0, "baladam": 1, "lotfan": 0, "yavâshtar": 2, "khoshgeli": 1, "khoshhâlam": 1, "khoshbakhtam": 1, "esmet": 0, "dastet": 0}
+          "dustet": 0, "baladam": 1, "lotfan": 0, "yavâshtar": 2, "khoshgeli": 1, "khoshhâlam": 1, "khoshbakhtam": 1, "esmet": 0, "dastet": 0,
+          "bokhor": 0, "goshnate": 0, "sardete": 0, "hastam": 0, "khuban": 0, "khâbidam": 1, "dastetun": 0, "mâdarbozorgame": 2, "mâdarbozorget": 2, "dâdâshete": 1, "dâdâshame": 1, "mâmânam": 1, "mâmânet": 1, "baladi": 1}
 
 def mot(w):
     pos = [i for i, c in enumerate(w) if c in VOY]
@@ -66,4 +67,4 @@ def main():
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", "22050", "-ac", "1", "-i", "-", "-af", "loudnorm=I=-17:TP=-2", "-ar", "24000", "-b:a", "40k", sortie], input=mieux[1].tobytes(), check=True)
         print(f"{nom}\t{mieux[0]:.2f}\t{fa}\t{mieux[2].strip()}", flush=True)
 
-main()
+if __name__ == "__main__": main()
